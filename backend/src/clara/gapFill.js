@@ -7,7 +7,7 @@ import { getDayAppointments, todayBerlin } from "./daySchedule.js";
 import { createCase, listCases, addUpdate, setStatus } from "../brain/caseStore.js";
 import { CASE_STATUS } from "../brain/cases.js";
 import { getActivePrompt } from "../brain/livingPrompt.js";
-import { queryRecent } from "../brain/eventStore.js";
+import { queryAllSince } from "../brain/eventStore.js";
 import { normalizePhone } from "./callerLookup.js";
 import { pick as pickPhrase } from "./variation.js";
 import { loadStatsMap, contactsInWindow, isBookedSuppressed, isSpamRisk, nameMitZaehler } from "./outreachStats.js";
@@ -555,10 +555,14 @@ export function sperrSchluessel(events, testnummern = new Set()) {
   return keys;
 }
 
-/** Patients contacted via Lisa within the throttle window (brain = history). */
-async function recentlyContactedKeys(clientId) {
+/**
+ * Patients contacted via Lisa within the throttle window (brain = history).
+ * Liest das ganze Fenster: mit einem Limit kamen nur die ältesten 1000 Einträge zurück, und die Kontakte
+ * der letzten Tage fehlten (Befund 27.11.2026: 1458 Einträge im Fenster).
+ */
+export async function recentlyContactedKeys(clientId, lesen = queryAllSince) {
   const since = Date.now() - THROTTLE_DAYS * 86400000;
-  const events = await queryRecent(clientId, since, 1000).catch(() => []);
+  const events = await lesen(clientId, since, { felder: ["channel", "counterparty.ref", "subject.patientId"] }).catch(() => []);
   return sperrSchluessel(events, testnummernAus());
 }
 

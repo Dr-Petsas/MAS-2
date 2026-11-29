@@ -113,6 +113,36 @@ export async function queryLatest(clientId, sinceTs, limit = 500) {
 }
 
 /**
+ * Seitenweise lesen, bis eine Seite nicht mehr voll ist. `seite(nach, n)` liefert höchstens n Dokumente nach dem
+ * Dokument `nach` (null = von vorn). Bei `hoechstens` ist Schluss; `voll` sagt dann, dass etwas fehlen kann.
+ */
+export async function alleSeiten(seite, { groesse = 1000, hoechstens = 20000 } = {}) {
+  const docs = [];
+  let nach = null;
+  while (docs.length < hoechstens) {
+    const n = Math.min(groesse, hoechstens - docs.length);
+    const teil = await seite(nach, n);
+    docs.push(...teil);
+    if (teil.length < n) return { docs, voll: false };
+    nach = teil.at(-1);
+  }
+  return { docs, voll: true };
+}
+
+/**
+ * Alle Events seit einem Zeitpunkt, das neueste zuerst, ohne die Obergrenze einer einzelnen Abfrage.
+ * Für Regeln, die das ganze Fenster sehen müssen (14-Tage-Sperre): queryRecent mit Limit gibt nur die
+ * ältesten Einträge des Fensters zurück, sobald es mehr sind als das Limit. `felder` beschränkt, was gelesen wird.
+ */
+export async function queryAllSince(clientId, sinceTs, { felder = null, hoechstens = 20000 } = {}) {
+  let q = col(clientId).where("ts", ">=", Number(sinceTs) || 0).orderBy("ts", "desc");
+  if (Array.isArray(felder) && felder.length) q = q.select(...new Set(["ts", ...felder]));
+  const { docs, voll } = await alleSeiten(async (nach, n) => (await (nach ? q.startAfter(nach) : q).limit(n).get()).docs, { hoechstens });
+  if (voll) console.warn(`[brain] queryAllSince: Obergrenze ${hoechstens} erreicht, ältere Events des Fensters fehlen`);
+  return docs.map((d) => d.data());
+}
+
+/**
  * Events about one patient (most recent first). Equality-only query (single
  * field index) + in-memory sort to avoid a composite index.
  */
