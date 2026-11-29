@@ -181,6 +181,27 @@ function planAus(h) {
   try { return E.planNormalisieren(JSON.parse(h.planJson || "{}")); } catch { return null; }
 }
 
+// Ablage des Kassen-HKP: steht in Zeile TP nichts Eigenes, traegt sie die Regelversorgung aus Zeile R (Dr. Petsas 29.11.2026:
+// spaetestens beim Speichern einsetzen). Gerechnet und im Speicher gefuehrt wird weiter der geleerte Plan; planAus leert beim Lesen.
+const planJsonVon = (plan) => JSON.stringify(E.planMitRegelInTp(plan));
+
+/**
+ * Kassen-HKP, fuer den die Engine keine Regelversorgung bestimmen konnte: der Plan traegt keinen Festzuschuss-Befund
+ * und keine Zeile R, und die Rechnung meldet es mit der Stufe "fehler". Liefert den Text dieser Meldung, sonst "".
+ * So ein Plan wird nicht angelegt; die Praxis hoert den Grund und berichtigt den Befund.
+ */
+export function ohneRegelversorgung(r) {
+  const plan = r?.plan;
+  if (!plan || !Array.isArray(plan.befunde) || plan.befunde.length) return "";
+  if (Object.values(plan.zaehne || {}).some((z) => String(z?.R || "").trim())) return "";
+  const fehler = (r.ergebnis?.hinweise || []).filter((h) => h?.stufe === "fehler").map((h) => String(h.text || "").trim()).filter(Boolean);
+  return fehler[0] || "";
+}
+const NICHT_ANGELEGT = "Den Plan habe ich nicht angelegt.";
+const ohneRegelAntwort = (text) => ({ ok: false, angelegt: false, grund: "regelversorgung", message: `${text} ${NICHT_ANGELEGT}` });
+/** Erster Kassen-Teil eines Falls ohne Regelversorgung: Text der Meldung, sonst "". */
+const fallOhneRegel = (teile) => (teile || []).filter((t) => !t.sprachPlan && !t.privat).map((t) => ohneRegelversorgung(t.r)).find(Boolean) || "";
+
 const praxisListen = (p) => ({ preislisten: p.preislisten, eigen: p.eigen, fremd: p.fremd, katalog: p.katalog });
 const alsListe = (x) => (Array.isArray(x) ? x.slice(0, 5000) : []);
 
@@ -514,7 +535,7 @@ router.put("/planr/hkp-link/:id", async (req, res) => {
       if (vorher) plan.patient = vorher.patient;
       const praxis = await praxisLaden(clientId).catch(() => ({ preislisten: [], eigen: [] }));
       const ergebnis = E.rechnen(plan, praxisListen(praxis));
-      Object.assign(felder, { planJson: JSON.stringify(plan), summen: summenAus(ergebnis), zusammenfassung: E.zusammenfassen(plan, ergebnis) });
+      Object.assign(felder, { planJson: planJsonVon(plan), summen: summenAus(ergebnis), zusammenfassung: E.zusammenfassen(plan, ergebnis) });
       was.push("Regler auf dem Handy angepasst");
     }
     was.push("auf dem Handy freigegeben");
@@ -558,7 +579,7 @@ router.put("/planr/hkp-link/:id/plan", async (req, res) => {
     const plan = E.planNormalisieren(b.plan);
     const praxis = await praxisLaden(clientId).catch(() => ({ preislisten: [], eigen: [] }));
     const ergebnis = E.rechnen(plan, praxisListen(praxis));
-    const felder = { planJson: JSON.stringify(plan), summen: summenAus(ergebnis), zusammenfassung: E.zusammenfassen(plan, ergebnis), offeneAenderung: null };
+    const felder = { planJson: planJsonVon(plan), summen: summenAus(ergebnis), zusammenfassung: E.zusammenfassen(plan, ergebnis), offeneAenderung: null };
     const label = `${plan.patient.vorname || ""} ${plan.patient.name || ""}`.trim();
     if (label) Object.assign(felder, { "patient.label": label, "patient.firstName": plan.patient.vorname || "", "patient.lastName": plan.patient.name || "" });
     const h = await hkpAktualisieren(clientId, id, {
@@ -1010,7 +1031,7 @@ router.post("/planr/hkp", planrGuard, async (req, res) => {
       ...(praxis ? { praxis } : {}),
       patient: { id: String(req.body?.patientId || ""), firstName: plan.patient.vorname || "", lastName: plan.patient.name || "", birthDate: plan.patient.geburtsdatum || "", label },
       art: "kasse", status, kiefer, versorgung: "", versorgungText: String(req.body?.versorgungText || "HKP").slice(0, 80),
-      auftragText: "", befundQuelle: { art: "planr" }, planJson: JSON.stringify(plan), summen, zusammenfassung,
+      auftragText: "", befundQuelle: { art: "planr" }, planJson: planJsonVon(plan), summen, zusammenfassung,
       hinweise: [], engineStand: E.ENGINE_STAND, erstelltVon: "planr", verlaufText: "in PlanR angelegt",
     }, werVon(req));
     res.json({ ok: true, hkp: kopf(h) });
@@ -1026,7 +1047,7 @@ router.put("/planr/hkp/:id", planrGuard, async (req, res) => {
     const was = [];
     if (b.plan) {
       const { plan, summen, zusammenfassung } = await ausPlanR(req.planrClientId, b);
-      Object.assign(felder, { planJson: JSON.stringify(plan), summen, zusammenfassung, offeneAenderung: null });
+      Object.assign(felder, { planJson: planJsonVon(plan), summen, zusammenfassung, offeneAenderung: null });
       const label = `${plan.patient.vorname || ""} ${plan.patient.name || ""}`.trim();
       if (label) Object.assign(felder, { "patient.label": label, "patient.firstName": plan.patient.vorname || "", "patient.lastName": plan.patient.name || "" });
       was.push("in PlanR bearbeitet");
@@ -1839,6 +1860,11 @@ function trockenAngelegt(clientId, patient, was) {
 }
 
 async function entwurfAnlegen(clientId, d) {
+  const ohneRegel = ohneRegelversorgung(d.r);
+  if (ohneRegel) {
+    log.info?.(`[hkp] Entwurf nicht angelegt, keine Regelversorgung bestimmbar (Patient ${d.patient?.id})`);
+    return ohneRegelAntwort(ohneRegel);
+  }
   const trocken = trockenAngelegt(clientId, d.patient, d.versorgungText || "Der HKP");
   if (trocken) return trocken;
   const { patient, auftrag, auftragText, befund, r, summen, versorgungText, zusaetzlich, doppelt } = d;
@@ -1847,7 +1873,7 @@ async function entwurfAnlegen(clientId, d) {
     versorgungText: d.fallTitel ? `${d.fallTitel} · ${versorgungText}` : versorgungText, auftragText,
     fallId: d.fallId || "", fallTitel: d.fallTitel || "",
     auftrag: JSON.parse(JSON.stringify(auftrag)), befundQuelle: befund.quelle,
-    befundJson: JSON.stringify(befund.befund), planJson: JSON.stringify(r.plan), summen,
+    befundJson: JSON.stringify(befund.befund), planJson: planJsonVon(r.plan), summen,
     zusammenfassung: r.zusammenfassung, hinweise: [...befund.hinweise, ...r.hinweise], engineStand: E.ENGINE_STAND,
     erstelltVon: "clara",
     verlaufText: `von Clara per Sprache angelegt${d.vorgelesen ? " (vorgelesen und bestätigt)" : ""}${zusaetzlich && doppelt.length ? " (bewusst zusätzlich zu einem bestehenden HKP)" : ""}`,
@@ -2189,6 +2215,8 @@ async function fachRechnen(clientId, patient, b, st, p, { privat, sagen, nurVors
     const frage = r.grund === "restzaehne" && r.zaehne?.length ? restFrage(r.zaehne) : r.frage || "";
     return { rueck: `Die Engine kann "${st.plan}" mit diesem Befund nicht rechnen: ${frage || r.grund}`, frage, grund: r.grund, zaehne: r.zaehne, vorschlag: r.vorschlag };
   }
+  const ohneRegel = alsPrivat ? "" : ohneRegelversorgung(r);
+  if (ohneRegel) return { rueck: `Die Engine kann "${st.plan}" mit diesem Befund nicht rechnen: ${ohneRegel}`, frage: ohneRegel, grund: "regelversorgung" };
   const frage = alsPrivat ? null : ausfuehrungRueckfrage(clientId, patient, st.plan, auftrag, r, system);
   if (frage) return { rueck: `Vor dem Rechnen fehlt die Ausführung (einmal fragen, sonst gilt der Praxis-Standard): ${frage.message}`, frage: frage.message, auswahl: frage.auswahl };
   const jetzt = new Date().toISOString();
@@ -2743,6 +2771,8 @@ router.post("/tools/hkp-create-draft", async (req, res) => {
       return raus({ ok: true, rueckfrage: r.grund, zaehne: r.zaehne, message: restFrage(r.zaehne) });
     }
     if (r.status !== "ok") return raus({ ok: true, rueckfrage: r.grund, zaehne: r.zaehne, message: r.frage });
+    const ohneRegel = privat ? "" : ohneRegelversorgung(r);
+    if (ohneRegel) return raus({ ok: true, rueckfrage: "regelversorgung", message: ohneRegel });
     if (!privat) liveMelden(clientId, { phase: "plan", plan: r.plan, meldung: "" });
     vorgangMelden(clientId, pvsNr, { modul, phase: "planung", plan: planZeilen(r.plan), meldung: befund.quelle?.uebertragen || !befund.neu ? "" : vorab.trim() });
     const frage = privat ? null : ausfuehrungRueckfrage(clientId, patient, auftragText, auftrag, r, system);
@@ -3015,7 +3045,7 @@ router.post("/tools/hkp-position-change", async (req, res) => {
       const summen = summenAus(e.ergebnis);
       await hkpAktualisieren(clientId, h.id, {
         version: h.version,
-        felder: { planJson: JSON.stringify(e.plan), summen, zusammenfassung: e.nachher, offeneAenderung: null },
+        felder: { planJson: planJsonVon(e.plan), summen, zusammenfassung: e.nachher, offeneAenderung: null },
         wer: "Clara", was: `per Sprache: ${e.beschreibung}`,
       });
       return res.json({ ok: true, geaendert: true, betraege: { eigenanteil: summen.eigenanteil, gesamt: summen.gesamt }, ...mitUndo("hkp_aenderung", { id: h.id }), message: `Erledigt: ${e.beschreibung}. Eigenanteil jetzt ${euroSprech(summen.eigenanteil)}, Gesamtkosten ${euroSprech(summen.gesamt)}.${e.warnungen.length ? ` Hinweis: ${e.warnungen[0]}` : ""}` });
@@ -3085,7 +3115,7 @@ async function ausfuehrungBestaetigen(clientId, h, plan, praxis, aenderungId) {
   const summen = summenAus(e.ergebnis);
   const neu = await hkpAktualisieren(clientId, h.id, {
     version: h.version,
-    felder: { planJson: JSON.stringify(e.plan), summen, zusammenfassung: e.nachher, offeneAenderung: null },
+    felder: { planJson: planJsonVon(e.plan), summen, zusammenfassung: e.nachher, offeneAenderung: null },
     wer: "Clara", was: `per Sprache: Ausführung ${e.beschreibung}`,
   });
   log.info?.(`[hkp] ${h.id} Ausfuehrung geaendert: ${e.beschreibung}`);
@@ -3144,6 +3174,8 @@ function vorschauKorrigieren(clientId, vs, text, praxis) {
       patient: vs.r.plan.patient, einstellungen: praxis.einstellungen, implantatSystem: implantatStandard(praxis),
     }, praxisListen(praxis));
   if (r.status !== "ok") return { ok: true, rueckfrage: r.grund, message: r.frage };
+  const ohneRegel = vs.privat ? "" : ohneRegelversorgung(r);
+  if (ohneRegel) return { ok: true, rueckfrage: "regelversorgung", message: ohneRegel };
   const z = r.zusammenfassung;
   const summen = vs.privat ? { gesamt: zahl(z.gesamt), honorar: zahl(z.honorar), labor: zahl(z.labor), material: zahl(z.material) } : summenAus(r.ergebnis);
   vorschauWeg(clientId, vs);
@@ -3311,6 +3343,8 @@ router.post("/tools/plan-rechnen", async (req, res) => {
         praxisPlz: String(praxisFuerFall?.einstellungen?.praxisPlz || ""), kzvNr: String(praxisFuerFall?.einstellungen?.kzv || ""),
       });
       if (x.status !== "ok") return res.json(mitMerken(mitKarte({ ok: true, rueckfrage: "engine", message: x.frage })));
+      const ohneRegel = fallOhneRegel(x.teile);
+      if (ohneRegel) return res.json(mitMerken(mitKarte({ ok: true, rueckfrage: "engine", message: ohneRegel, offen: { grund: "regelversorgung", zaehne: [] } })));
       vorschauMerken(clientId, {
         fall: true, muster: false, patient, teile: x.teile, fallTitel: x.fallTitel,
         befundPaket: { befund: stand || {}, quelle: pb?.ok ? { art: "pvs", pvs: pb.pvs, datum: pb.datum } : null, hinweise: [], pvs: pvsNr ? { nummer: pvsNr } : null },
@@ -3414,6 +3448,8 @@ async function fallAnlegen(clientId, vs) {
   const entwuerfe = [];
   const hkps = [];
   const befund = vs.befundPaket || { befund: {}, hinweise: [], quelle: vs.befundQuelle || null };
+  const ohneRegel = fallOhneRegel(vs.teile);
+  if (ohneRegel) return ohneRegelAntwort(ohneRegel);
   for (const t of vs.teile || []) {
     const anzeige = `Fall ${vs.fallTitel} · ${name} · ${t.kurz}`.slice(0, 160);
     const gemeinsam = { anzeige, fallId, fallTitel: vs.fallTitel, patient, vorgelesen: true, hinweise: t.hinweise || [], pvsNr: vs.pvsNr, befundQuelle: vs.befundQuelle };
@@ -3503,6 +3539,8 @@ router.post("/tools/fall-rechnen", async (req, res) => {
     if (x.status !== "ok") {
       return res.json({ ok: true, rueckfrage: "engine", message: x.frage, ...(x.karte ? { card: x.karte } : {}), ...(befundCard ? { cards: [befundCard] } : {}) });
     }
+    const ohneRegel = muster ? "" : fallOhneRegel(x.teile);
+    if (ohneRegel) return res.json({ ok: true, rueckfrage: "engine", message: ohneRegel, offen: { grund: "regelversorgung", zaehne: [] }, ...(befundCard ? { cards: [befundCard] } : {}) });
     const wer = patient || { id: `muster:${clientId}`, anredeLabel: "die Musterrechnung", label: "Musterrechnung" };
     for (const v of vorschauen(clientId).filter((v) => v.patient?.id === wer.id)) vorschauWeg(clientId, v);
     vorschauMerken(clientId, {

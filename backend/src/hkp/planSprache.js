@@ -207,7 +207,7 @@ async function schreiben(clientId, z, plan, basisStand, d, { betrag, pvs, was })
     const ergebnis = d.E.rechnen(plan, (await laden(clientId, z, d)).einst);
     const neu = await d.hkpAktualisieren(clientId, z.nummer, {
       version: basisStand,
-      felder: { planJson: JSON.stringify(plan), summen: d.summenAus(ergebnis), zusammenfassung: d.E.zusammenfassen(plan, ergebnis), offeneAenderung: null },
+      felder: { planJson: JSON.stringify(d.E.planMitRegelInTp(plan)), summen: d.summenAus(ergebnis), zusammenfassung: d.E.zusammenfassen(plan, ergebnis), offeneAenderung: null },
       wer: "Clara", was,
     });
     return { ok: true, stand: neu?.version ?? Number(basisStand) + 1, summen: d.summenAus(ergebnis) };

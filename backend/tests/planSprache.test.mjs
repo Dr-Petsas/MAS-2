@@ -71,7 +71,10 @@ test("Frage zum Plan: Antwort des Modells, nichts geschrieben", async () => {
   const vorher = lager.get("privat-par|PAR-2026-0007").stand;
   const r = await planSprache(CID, { name: "Privattest", planart: "privat-par", text: "Wie viele Positionen hat der Plan?" }, d);
   assert.equal(r.ok, true);
-  assert.match(r.message, /15 Positionen/);
+  // Die Zahl kommt aus dem Plan, wie der Planer ihn heute anlegt (die Engine-Kopie folgt dem Planer).
+  const erwartet = S.blick("privat-par", lager.get("privat-par|PAR-2026-0007").plan).positionen.length;
+  assert.ok(erwartet > 0);
+  assert.equal(r.message, `Der Plan hat ${erwartet} Positionen.`);
   assert.equal(r.geaendert, undefined);
   assert.equal(lager.get("privat-par|PAR-2026-0007").stand, vorher);
 });

@@ -1,12 +1,37 @@
 // GENERIERT aus F:\PlanR\Start (sprache/index.ts) – nicht von Hand ändern.
-// Neu bauen: cd F:\PlanR\Start && npm run build:sprache   (sha256 24ed0364408a)
+// Neu bauen: cd F:\PlanR\Start && npm run build:sprache   (sha256 365131a55459)
 //#region \0rolldown/runtime.js
 var __commonJSMin = (cb, mod) => () => (mod || (cb((mod = { exports: {} }).exports, mod), cb = null), mod.exports);
 //#endregion
 //#region ../ZE/HKP/src/planKi.ts
+/**
+* Schalter, die der Korrekturlauf in keinem Plan stellt: Sie ändern Zuschuss, Versorgung oder Umfang und sind
+* Entscheidungen der Praxis. Keine Meldung darf sie als Abhilfe nennen.
+*/
+var NIE_ABHILFE = [
+	"bonus",
+	"haertefall",
+	"versorgungsart",
+	"kronenmaterial",
+	"kronenDazu",
+	"bruecke",
+	"zielEigenanteil",
+	"zielbetrag"
+];
+var nieAbhilfe = (name) => NIE_ABHILFE.includes(name) || name.startsWith("reparatur.");
 /** Was das Prüfmodul gerade zeigt; die KI-Zeile liest es mit. */
 var gemerkt$10 = [];
 var pruefGemerkt$10 = () => gemerkt$10;
+/**
+* Hinweise für den KI-Blick: das Prüfmodul ist die Quelle (Art + ids zum Korrigieren).
+* Unvollständige Planer-Hinweise (nur Text, ohne art/ids) dürfen es nicht verdrängen —
+* sonst verwirft der Korrekturlauf jeden Schritt als „ohne Meldung“.
+*/
+function hinweiseMitPruef$10(eigene) {
+	const pruef = pruefGemerkt$10();
+	if (pruef.length) return pruef;
+	return eigene;
+}
 var kiName$8 = (p) => `${p.ebene === "GOAE" ? "GOÄ" : p.ebene} ${p.nr}${p.zahn ? ` (${p.zahn})` : ""}`;
 var istZahn$10 = (z) => z.length === 2 && "1234".includes(z[0]) && "12345678".includes(z[1]);
 /**
@@ -61,7 +86,7 @@ function kiDienst$10(o) {
 			return {
 				...b,
 				kann,
-				hinweise: b.hinweise.length ? b.hinweise : pruefGemerkt$10()
+				hinweise: hinweiseMitPruef$10(b.hinweise)
 			};
 		},
 		aendern: (schritte) => {
@@ -179,16 +204,37 @@ function planPruefen(positionen, o = {}) {
 			text: `${kiName$8(p)} steht ${mal} im Plan${p.zahn ? " am selben Zahn oder Gebiet" : " ohne Zahnangabe"}. Zulässig, wenn die Leistung dort mehrfach erbracht wird (je Implantat, Stelle oder Sitzung); sonst ist eine Zeile zu viel.`
 		});
 	}
-	for (const h of new Set(o.hinweise ?? [])) m.push({
-		stufe: "info",
-		art: "rechnung",
-		text: h
-	});
 	const rang = {
 		fehler: 0,
 		warnung: 1,
 		info: 2
 	};
+	const texte = /* @__PURE__ */ new Set();
+	for (const roh of o.hinweise ?? []) {
+		const h = typeof roh === "string" ? {
+			stufe: "info",
+			text: roh
+		} : roh;
+		if (!h.text || texte.has(h.text)) continue;
+		texte.add(h.text);
+		const ids = (h.ids ?? []).filter((id) => auto.has(id));
+		const gleich = h.art && h.art !== "rechnung" && ids.length ? m.findIndex((x) => !!x.art?.startsWith(h.art) && ids.every((id) => x.ids?.includes(id))) : -1;
+		if (gleich >= 0) {
+			if (rang[h.stufe] < rang[m[gleich].stufe]) m[gleich] = {
+				...m[gleich],
+				stufe: h.stufe
+			};
+			continue;
+		}
+		const abhilfe = (h.abhilfe ?? []).filter((name) => !nieAbhilfe(name));
+		m.push({
+			stufe: h.stufe,
+			art: h.art ?? "rechnung",
+			text: h.text,
+			...ids.length ? { ids } : {},
+			...abhilfe.length ? { abhilfe } : {}
+		});
+	}
 	return m.sort((a, b) => rang[a.stufe] - rang[b.stufe]);
 }
 //#endregion
@@ -318,9 +364,9 @@ var THERAPIE_KUERZEL = {
 	PK: "Teilkrone",
 	PKM: "Teilkrone vollkeramisch oder keramisch vollverblendet",
 	VE: "Veneer",
-	ZA: "vollanatomische Krone",
-	ZAB: "vollanatomisches Brückenglied",
-	ZAS: "vollanatomische implantatgetragene Krone",
+	ZA: "unverblendete Zirkonkrone (amtlich KM)",
+	ZAB: "unverblendetes Zirkonglied (amtlich BM oder SBM)",
+	ZAS: "unverblendete implantatgetragene Zirkonkrone (amtlich SKM)",
 	I1: "einflächiges Inlay",
 	I2: "zweiflächiges Inlay",
 	I3: "dreiflächiges Inlay",
@@ -331,10 +377,10 @@ var THERAPIE_KUERZEL = {
 	C4: "mehrflächiges Keramikinlay",
 	ON: "Onlay",
 	ONK: "Keramikonlay",
-	TZ: "Primärteleskop aus Keramik",
-	TZV: "Primärteleskop aus Keramik, vollverblendet aus Komposite",
-	STZ: "implantatgetragenes Primärteleskop aus Keramik",
-	STZV: "implantatgetragenes Primärteleskop aus Keramik, vollverblendet aus Komposite",
+	TZ: "Zirkon-Primärteleskop (amtlich TM)",
+	TZV: "vollverblendetes Zirkon-Primärteleskop (amtlich TM)",
+	STZ: "implantatgetragenes Zirkon-Primärteleskop (amtlich STM)",
+	STZV: "vollverblendetes implantatgetragenes Zirkon-Primärteleskop (amtlich STM)",
 	PKV: "Teilkrone mit vestibulärer Verblendung",
 	R: "Wurzelstiftkappe",
 	SB: "implantatgetragenes Brückenglied",
@@ -360,6 +406,17 @@ var THERAPIE_KUERZEL = {
 	T2V: "Sekundärteil einer Teleskopkrone mit vestibulärer Verblendung",
 	")(": "Lückenschluss"
 };
+/** Vorschläge für die Zeile TP. Interne Kürzel bleiben gültig, stehen aber nicht mehr zur Auswahl. */
+var NICHT_AMT = /* @__PURE__ */ new Set([
+	"ZA",
+	"ZAB",
+	"ZAS",
+	"TZ",
+	"TZV",
+	"STZ",
+	"STZV"
+]);
+Object.fromEntries(Object.entries(THERAPIE_KUERZEL).filter(([k]) => !NICHT_AMT.has(k)));
 /** Befundkürzel, die einen fehlenden oder zu ersetzenden Zahn bedeuten */
 var FEHLEND = /* @__PURE__ */ new Set([
 	"f",
@@ -1130,12 +1187,13 @@ function zusatzleistungen$2(plan) {
 	const fehlt = (z) => FEHLEND.has(plan.zaehne[z].B.trim().toLowerCase()) || /^(B|E)/.test(plan.zaehne[z].R.trim().toUpperCase());
 	const implantat = (z) => /^S/.test(versorgung(z)) || /^[si]/.test(plan.zaehne[z].B.trim().toLowerCase());
 	const praepariert = zaehne.filter((z) => !fehlt(z) && !implantat(z) && anZahn(z).some((p) => p.ebene === "BEMA" && /^(20[abc]|91[abcd])$/.test(p.nr) || p.ebene === "GOZ" && /^(22[012]0|50[0-4]0)$/.test(p.nr)));
-	/** vollkeramische bzw. keramisch vollverblendete Kronen/Teilkronen – adhäsiv zu befestigen (auch vom Eigenlabor-Regler aufgewertete) */
-	const adhaesiv = praepariert.filter((z) => /^(K|PK)M/.test(versorgung(z)) || anZahn(z).some((p) => p.ebene === "BEB" && (p.nr === "2281" || p.nr === "2534")));
+	/** vollkeramische bzw. keramisch vollverblendete Kronen/Teilkronen – adhäsiv zu befestigen (auch vom Eigenlabor-Regler aufgewertete). Unverblendete Vollanatomie wird zementiert. */
+	const monolith = (z) => plan.zaehne[z].labor === "vollanatomisch";
+	const adhaesiv = praepariert.filter((z) => !monolith(z) && (/^(K|PK)M/.test(versorgung(z)) || anZahn(z).some((p) => p.ebene === "BEB" && (p.nr === "2281" || p.nr === "2534"))));
 	const hatGoz = plan.positionen.some((p) => p.ebene === "GOZ");
 	const implantatKronen = zaehne.filter((z) => /^S(K|B|T)/.test(versorgung(z)) && (anZahn(z).some((p) => p.ebene === "GOZ") || hatGoz));
 	/** keramische Implantatkronen werden wie Keramikkronen adhäsiv befestigt (Wissensbasis Suprakonstruktion) */
-	const adhaesivImplantat = implantatKronen.filter((z) => IMPLANTAT_KERAMIK.has(versorgung(z)));
+	const adhaesivImplantat = implantatKronen.filter((z) => !monolith(z) && IMPLANTAT_KERAMIK.has(versorgung(z)));
 	const teleskope = zaehne.filter((z) => TELESKOP.has(versorgung(z)));
 	const gross = zaehne.some((z) => BRUECKE.has(versorgung(z))) || teleskope.length > 0 || implantatKronen.length >= 4;
 	const herausnehmbar = plan.positionen.some((p) => p.ebene === "BEMA" && /^9[67][abc]$/.test(p.nr) || p.ebene === "GOZ" && /^52[0-5]0$/.test(p.nr));
@@ -1272,6 +1330,99 @@ function brueckenBereiche$1(reihe, kuerzel, marke) {
 }
 /** Pfeiler einer explizit markierten Brücke: alle Kronen im Bereich (auch Doppelanker ohne angrenzendes Glied) */
 var pfeilerIm$1 = (b, kuerzel) => b.zaehne.filter((z) => PFEILER$1.test(kuerzel(z)));
+//#endregion
+//#region ../ZE/HKP/src/engine/tpAmtlich.ts
+var IMPLANTAT_BEFUND = /* @__PURE__ */ new Set([
+	"i",
+	"ix",
+	"sk",
+	"skw",
+	"sb",
+	"sbw",
+	"se",
+	"sew",
+	"so",
+	"sow",
+	"st",
+	"stw"
+]);
+function reiheVon(zahn) {
+	return zahn[0] === "1" || zahn[0] === "2" ? OBERKIEFER$5 : UNTERKIEFER$5;
+}
+function implantKuerzel(code) {
+	const k = code.trim().toUpperCase();
+	return k === "ZAS" || k === "STZ" || k === "STZV" || k.startsWith("S");
+}
+/** Internes Planungskürzel → amtliches Kürzel der Zeile TP (Anlage 15a BMV-Z). */
+function tpAmtlich(code, implantGlied = false) {
+	const k = code.trim().toUpperCase();
+	if (k === "ZA") return "KM";
+	if (k === "ZAS") return "SKM";
+	if (k === "ZAB") return implantGlied ? "SBM" : "BM";
+	if (k === "TZ" || k === "TZV") return "TM";
+	if (k === "STZ" || k === "STZV") return "STM";
+	return code.trim();
+}
+function laborWeg(code) {
+	const k = code.trim().toUpperCase();
+	if (k === "ZA" || k === "ZAS" || k === "ZAB") return "vollanatomisch";
+	if (k === "TZV" || k === "STZV") return "zirkon-teleskop-verblendet";
+	if (k === "TZ" || k === "STZ") return "zirkon-teleskop";
+}
+/** BEB zur Planung. Ohne Laborweg gilt die Tabelle des amtlichen Kürzels. */
+function bebDerPlanung(k, standard, labor) {
+	if (labor === "vollanatomisch" && (k === "KM" || k === "SKM" || k === "ZA" || k === "ZAS")) return ["2251"];
+	if (labor === "vollanatomisch" && (k === "BM" || k === "SBM" || k === "ZAB")) return ["2351"];
+	if (labor === "zirkon-teleskop" && (k === "TM" || k === "STM" || k === "TZ" || k === "STZ")) return ["3001", "6905"];
+	if (labor === "zirkon-teleskop-verblendet" && (k === "TM" || k === "STM" || k === "TZV" || k === "STZV")) return [
+		"3001",
+		"6905",
+		"2602"
+	];
+	return [...standard];
+}
+/** Frontzahn: unverblendete Vollanatomie trägt die Frontposition, nicht die Seitenzahnposition. */
+function bebFront(k, b, front, labor) {
+	if (!front) return b;
+	const krone = k === "ZA" || k === "ZAS" || labor === "vollanatomisch" && (k === "KM" || k === "SKM");
+	const glied = k === "ZAB" || labor === "vollanatomisch" && (k === "BM" || k === "SBM");
+	if (krone && b === "2251") return "2252";
+	if (glied && b === "2351") return "2352";
+	return b;
+}
+/**
+* Schreibt amtliche Kürzel in Zeile TP. Der Laborweg bleibt am Zahn, damit eine
+* unverblendete Vollanatomie und ein Zirkon-Primärteleskop nicht wie die verblendete
+* Keramik abgerechnet werden. Schon amtliche Kürzel bleiben stehen.
+*/
+function planungAmtlich(zaehne) {
+	const tp = (z) => (zaehne[z]?.TP ?? "").trim().toUpperCase();
+	const aus = {};
+	for (const [z, zahn] of Object.entries(zaehne)) {
+		const roh = tp(z);
+		if (!roh) {
+			aus[z] = zahn;
+			continue;
+		}
+		const reihe = reiheVon(z);
+		const i = reihe.indexOf(z);
+		const nachbar = [reihe[i - 1], reihe[i + 1]].some((n) => !!n && implantKuerzel(tp(n)));
+		const befund = (zahn.B ?? "").trim().toLowerCase();
+		const implantGlied = roh === "ZAB" && (nachbar || IMPLANTAT_BEFUND.has(befund));
+		const neu = tpAmtlich(zahn.TP ?? "", implantGlied);
+		const weg = zahn.labor ?? laborWeg(roh);
+		if (neu === (zahn.TP ?? "") && weg === zahn.labor) {
+			aus[z] = zahn;
+			continue;
+		}
+		aus[z] = {
+			...zahn,
+			TP: neu,
+			...weg ? { labor: weg } : {}
+		};
+	}
+	return aus;
+}
 //#endregion
 //#region ../ZE/HKP/src/engine/therapie.ts
 /**
@@ -1593,11 +1744,8 @@ var befundKuerzel = (z) => befundOhneStrich(z?.B ?? "");
 var zahnListe$1 = (zahn) => zahn.split(/[,\s]+/).filter(Boolean);
 var spanne$1 = (zaehne) => zaehne.length === 1 ? zaehne[0] : `${zaehne[0]}-${zaehne[zaehne.length - 1]}`;
 /** Vollanatomische Seitenzahnkrone 2251, Front 2252; Brückenglied 2351 bzw. 2352 */
-function bebFuer$1(k, b, z) {
-	if (!istFrontzahn$4(z)) return b;
-	if ((k === "ZA" || k === "ZAS") && b === "2251") return "2252";
-	if (k === "ZAB" && b === "2351") return "2352";
-	return b;
+function bebFuer$1(k, b, z, labor) {
+	return bebFront(k, b, istFrontzahn$4(z), labor);
 }
 /** Versorgungsform eines Kürzels für die Abgrenzung gleich-/andersartig */
 function kuerzelArt(k) {
@@ -1692,6 +1840,8 @@ function therapieplanAnwenden(regel, zaehne) {
 		}
 		const tpRoh = (z) => zaehne[z]?.TP.trim().toUpperCase() ?? "";
 		const regelProthese = sitz.some((z) => R[z] === "E");
+		const total = regel.befunde.some((b) => /^4\.[1-4]$/.test(b.nr) && b.zahnGebiet === kiefer);
+		const nurZeileR = (z) => total && istWeisheitszahn$1(z) && !tpRoh(z);
 		const ersetzt = sitz.filter((z) => R[z] === "E" && tp[z] && !PROTHESEN_TP.test(tp[z]));
 		const protheseGeplant = sitz.some((z) => PROTHESEN_TP.test(tpRoh(z)));
 		const implantatProthese = sitz.some((z) => tp[z] && IMPLANTAT_PROTHESE$1.test(tp[z]) && !(R[z] ?? "").startsWith("S"));
@@ -1717,10 +1867,10 @@ function therapieplanAnwenden(regel, zaehne) {
 					}
 				}
 			}
-			const rest = sitz.filter((z) => R[z] === "E" && !tp[z]);
+			const rest = sitz.filter((z) => R[z] === "E" && !tp[z] && !nurZeileR(z));
 			hinweis(`${kieferName}: festsitzende Versorgung statt Prothese (andersartig) – die Prothese der Regelversorgung entfällt${rest.length ? `, ${rest.join(", ")} werden nicht ersetzt` : ""}. Für eine Prothese die zu ersetzenden Zähne in Zeile TP mit E kennzeichnen.`);
 		} else if (regelProthese && ersetzt.length) {
-			const ohne = sitz.filter((z) => R[z] === "E" && !tpRoh(z));
+			const ohne = sitz.filter((z) => R[z] === "E" && !tpRoh(z) && !nurZeileR(z));
 			for (const z of ohne) wegfall.add(z);
 			if (ohne.length) hinweis(`${kieferName}: Prothese nur für die in Zeile TP mit E markierten Zähne – ${ohne.join(", ")} werden nicht ersetzt.`);
 		}
@@ -1742,7 +1892,7 @@ function therapieplanAnwenden(regel, zaehne) {
 			return out;
 		};
 		const istPfeiler = (x) => !!x && (PFEILERKRONE$1.test(plan(x)) || plan(x) === "A");
-		const prothesenZaehne = sitz.filter((z) => PROTHESENZAHN$1.test(plan(z)));
+		const prothesenZaehne = sitz.filter((z) => PROTHESENZAHN$1.test(plan(z)) && !nurZeileR(z));
 		const prothese = implantatProthese || !regelProthese && prothesenZaehne.length ? "andersartig" : entfaellt ? "entfaellt" : regelProthese ? "regel" : "keine";
 		const markiert = brueckenBereiche$1(reihe, plan, (z) => zaehne[z]).filter((b) => b.explizit);
 		const bruecken = laeufe((z) => GLIED$3.test(plan(z))).map((l) => {
@@ -1832,8 +1982,9 @@ function therapieplanAnwenden(regel, zaehne) {
 			}
 			const goz = (brueckenAnker.has(z) || GESCHIEBE$1.test(k) || stegAnker.has(z)) && zuo.gozAnker ? zuo.gozAnker : zuo.goz;
 			if (goz) neu.push(pos$3("GOZ", goz, z));
-			for (const b of zuo.beb) neu.push(pos$3("BEB", bebFuer$1(k, b, z), z));
-			if (/^(TM|STM|T2M|TZV|STZV)$/.test(k)) hinweis("Vollverblendete Teleskope: Verblendung aus Kunststoff (Komposite, BEB 2602). Keramik platzt beim Aufsetzen durch die Spannung ab.");
+			const labor = zaehne[z]?.labor;
+			for (const b of bebDerPlanung(k, zuo.beb, labor)) neu.push(pos$3("BEB", bebFuer$1(k, b, z, labor), z));
+			if (/^(TM|STM|T2M|TZV|STZV)$/.test(k) && labor !== "zirkon-teleskop") hinweis("Vollverblendete Teleskope: Verblendung aus Kunststoff (Komposite, BEB 2602). Keramik platzt beim Aufsetzen durch die Spannung ab.");
 			if (/^VEK?$/.test(k)) neu.push(pos$3("GOZ", "2197", z));
 			if (GESCHIEBE$1.test(k)) neu.push(pos$3("GOZ", "5080", z));
 			if (PFEILERKRONE$1.test(k) && (andersZ || !hatte19)) neu.push(pos$3("GOZ", andersZ && brueckenAnker.has(z) ? "5120" : "2270", z));
@@ -1927,31 +2078,397 @@ function therapieplanAnwenden(regel, zaehne) {
 	};
 }
 //#endregion
-//#region ../ZE/HKP/src/engine/begruendung.ts
+//#region ../ZE/HKP/src/engine/reparaturen.ts
 /**
-* Standardbegründungen für GOZ-Faktoren über dem Schwellenwert 2,3 (§ 10 Abs. 3 GOZ).
-* Sie müssen sich auf Schwierigkeit, Zeitaufwand oder Umstände bei der Ausführung beziehen (§ 5 Abs. 2 GOZ)
-* und sind im Einzelfall patientenbezogen zu prüfen.
+* Wiederherstellungen und Erweiterungen nach den Berechnungsbeispielen des KZBV-Kompendiums
+* (Befundklasse 6, 7.3, 7.4, 7.7). Bei Wiederherstellungen bleibt Zeile B leer.
 */
-var GRUPPEN$5 = [
-	[/^(0080|0090|0100)$/, "Erschwerte Anästhesie durch anatomische Besonderheiten und entzündlich verändertes Gewebe; Nachinjektion und verlängerte Einwirkzeit erforderlich."],
-	[/^0065$/, "Erhöhter Zeitaufwand bei der digitalen Abformung durch subgingival liegende Präparationsgrenzen, Blutungsneigung und mehrfache Teilscans."],
-	[/^(2030|2040)$/, "Erschwerte Trockenlegung durch eingeschränkte Mundöffnung, starken Speichelfluss und subgingivale Defektränder."],
-	[/^(2180|2190|2195|2197)$/, "Überdurchschnittlicher Zeitaufwand durch stark zerstörte Zahnhartsubstanz mit tief subgingivalen Defekträndern; aufwendige Trockenlegung und adhäsive Mehrschichttechnik, erschwerte Aufbereitung des Stiftbetts."],
-	[/^(2200|2210|2220)$/, "Erschwerte Präparation durch tief subgingival reichende Defekt- und Füllungsränder; erhöhter Zeitaufwand für Blutstillung, Gingivaretraktion und Darstellung der Präparationsgrenze sowie für Anprobe und Okklusionseinstellung."],
-	[/^(2260|2270|5120|5140|7080|7090)$/, "Erhöhter Zeitaufwand durch individuelle Gestaltung und mehrfache Anpassung des Provisoriums an Okklusion und Gingivaverlauf zur Ausformung des Weichgewebes."],
-	[/^(2290|2300)$/, "Erhöhter Zeitaufwand durch fest zementierte bzw. tief verankerte Versorgung; besonders vorsichtiges Vorgehen zur Vermeidung einer Wurzelfraktur erforderlich."],
-	[/^(2310|2320|5090|5100|5110)$/, "Erhöhter Aufwand für Reinigung, Anpassung und Kontrolle der Passung vor der Wiederbefestigung."],
-	[/^(50[0-4]0)$/, "Erschwerte Präparation divergierender Pfeiler mit Herstellung einer gemeinsamen Einschubrichtung; erhöhter Zeitaufwand bei Abformung, Anprobe und Passungskontrolle mehrerer Pfeiler."],
-	[/^(5050|5060|5070|5080)$/, "Erhöhter Aufwand bei der Verbindung der Pfeiler: wiederholte Anprobe, Kontrolle von Einschubrichtung und Passung des Verbindungselements, Feinjustierung."],
-	[/^(5170|5180|5190)$/, "Schwierige anatomische Verhältnisse (atrophierter Kiefer, ausgeprägte Muskel- und Bandansätze) mit mehrfacher funktioneller Randgestaltung."],
-	[/^(52[0-3]0|5240|5250|5260|5270|5280|5290|5300|5310)$/, "Erhöhter Zeitaufwand durch ungünstige Kieferverhältnisse (Atrophie, Schlotterkamm, ungünstige Pfeilerverteilung) mit mehrfachen Anproben und Korrekturen zur Sicherung von Halt und Funktion."],
-	[/^(80\d0)$/, "Erhöhter Zeitaufwand durch komplexe funktionelle Befunde mit wiederholter Registrierung und Kontrolle der Kieferrelation."],
-	[/^9040$/, "Erschwerte Freilegung bei dicker, befestigter Mukosa; aufwendige Weichgewebsausformung um das Implantat."],
-	[/^(9050|9060)$/, "Erhöhter Zeitaufwand durch mehrfachen Wechsel der Aufbauteile bei erschwerter Zugänglichkeit des Implantats; schonendes Vorgehen zum Schutz des periimplantären Gewebes."]
+var REPARATUR_ARTEN = [
+	{
+		id: "6.0",
+		titel: "Prothese: Wiederherstellung ohne Abformung und ohne Labor (z. B. Klammer aktivieren)",
+		gruppe: "Prothese",
+		je: "kiefer",
+		honorar: () => [[
+			"BEMA",
+			"100a",
+			1
+		]],
+		labor: () => [],
+		befunde: () => [["6.0", 1]]
+	},
+	{
+		id: "6.1",
+		titel: "Prothese: Reparatur ohne Abformung (z. B. Sprung)",
+		gruppe: "Prothese",
+		je: "kiefer",
+		honorar: () => [[
+			"BEMA",
+			"100a",
+			1
+		]],
+		labor: () => [[
+			"BEL",
+			"8010",
+			1
+		], [
+			"BEL",
+			"8021",
+			1
+		]],
+		befunde: () => [["6.1", 1]]
+	},
+	{
+		id: "6.2",
+		titel: "Prothese: Reparatur mit Abformung, Kunststoffbereich (z. B. Bruch)",
+		gruppe: "Prothese",
+		je: "kiefer",
+		honorar: () => [[
+			"BEMA",
+			"100b",
+			1
+		]],
+		labor: () => [
+			[
+				"BEL",
+				"0010",
+				1
+			],
+			[
+				"BEL",
+				"8010",
+				1
+			],
+			[
+				"BEL",
+				"8022",
+				1
+			]
+		],
+		befunde: () => [["6.2", 1]]
+	},
+	{
+		id: "6.3",
+		titel: "Prothese: Reparatur im gegossenen Metallbereich (z. B. Klammer, Halteelement)",
+		gruppe: "Prothese",
+		je: "kiefer",
+		honorar: () => [[
+			"BEMA",
+			"100b",
+			1
+		]],
+		labor: () => [
+			[
+				"BEL",
+				"0010",
+				1
+			],
+			[
+				"BEL",
+				"8010",
+				1
+			],
+			[
+				"BEL",
+				"8070",
+				1
+			]
+		],
+		befunde: () => [["6.3", 1]]
+	},
+	{
+		id: "6.4",
+		titel: "Prothese erweitern, Kunststoffbereich (Zähne angeben)",
+		gruppe: "Prothese",
+		je: "zahn",
+		honorar: () => [[
+			"BEMA",
+			"100b",
+			1
+		]],
+		labor: (n) => [
+			[
+				"BEL",
+				"0010",
+				1
+			],
+			[
+				"BEL",
+				"8010",
+				1
+			],
+			[
+				"BEL",
+				"8023",
+				n
+			]
+		],
+		befunde: (n) => [["6.4", 1], ...n > 1 ? [["6.4.1", n - 1]] : []]
+	},
+	{
+		id: "6.5",
+		titel: "Prothese erweitern, gegossener Metallbereich (Zähne angeben)",
+		gruppe: "Prothese",
+		je: "zahn",
+		honorar: () => [[
+			"BEMA",
+			"100b",
+			1
+		]],
+		labor: (n) => [
+			[
+				"BEL",
+				"0010",
+				1
+			],
+			[
+				"BEL",
+				"8010",
+				1
+			],
+			[
+				"BEL",
+				"8023",
+				n
+			],
+			[
+				"BEL",
+				"8070",
+				1
+			]
+		],
+		befunde: (n) => [["6.5", 1], ...n > 1 ? [["6.5.1", n - 1]] : []],
+		hinweis: "Neue gegossene Halte- und Stützvorrichtung ggf. mit BEMA 98h ergänzen."
+	},
+	{
+		id: "6.6",
+		titel: "Teilprothese unterfüttern (verändertes Prothesenlager)",
+		gruppe: "Prothese",
+		je: "kiefer",
+		honorar: () => [[
+			"BEMA",
+			"100d",
+			1
+		]],
+		labor: () => [[
+			"BEL",
+			"0010",
+			1
+		], [
+			"BEL",
+			"8090",
+			1
+		]],
+		befunde: () => [["6.6", 1]]
+	},
+	{
+		id: "6.7",
+		titel: "Totalprothese/Deckprothese unterfüttern mit funktioneller Randgestaltung",
+		gruppe: "Prothese",
+		je: "kiefer",
+		honorar: (_, k) => [[
+			"BEMA",
+			k === "OK" ? "100e" : "100f",
+			1
+		]],
+		labor: () => [[
+			"BEL",
+			"0010",
+			1
+		], [
+			"BEL",
+			"8090",
+			1
+		]],
+		befunde: () => [["6.7", 1]]
+	},
+	{
+		id: "6.8-krone",
+		titel: "Krone wiedereinsetzen (je Zahn)",
+		gruppe: "Festsitzend",
+		je: "zahn",
+		honorar: (n) => [[
+			"BEMA",
+			"24a",
+			n
+		]],
+		labor: () => [],
+		befunde: (n) => [["6.8", n]]
+	},
+	{
+		id: "6.8-bruecke",
+		titel: "Brücke wiedereinsetzen (Brückenanker angeben)",
+		gruppe: "Festsitzend",
+		je: "zahn",
+		honorar: (n) => [[
+			"BEMA",
+			n > 2 ? "95b" : "95a",
+			1
+		]],
+		labor: () => [],
+		befunde: (n) => [["6.8", n]]
+	},
+	{
+		id: "6.8.1",
+		titel: "Adhäsivbrücke wiederbefestigen (je Flügel)",
+		gruppe: "Festsitzend",
+		je: "zahn",
+		honorar: () => [],
+		labor: (n) => [[
+			"BEL",
+			"1550",
+			n
+		]],
+		befunde: (n) => [["6.8.1", n]],
+		hinweis: "Adhäsivbrücke wiederbefestigen: zahnärztliche Leistung bitte ergänzen."
+	},
+	{
+		id: "6.9-krone",
+		titel: "Facette/Verblendung an Krone oder Sekundärteleskop erneuern (Verblendbereich)",
+		gruppe: "Festsitzend",
+		je: "zahn",
+		honorar: (n) => [[
+			"BEMA",
+			"24b",
+			n
+		]],
+		labor: (n) => [[
+			"BEL",
+			"8200",
+			n
+		], [
+			"BEL",
+			"1620",
+			n
+		]],
+		befunde: (n) => [["6.9", n]]
+	},
+	{
+		id: "6.9-bruecke",
+		titel: "Facette/Verblendung an Brückenanker oder -glied erneuern (Verblendbereich)",
+		gruppe: "Festsitzend",
+		je: "zahn",
+		honorar: (n) => [[
+			"BEMA",
+			"95c",
+			n
+		]],
+		labor: (n) => [[
+			"BEL",
+			"8200",
+			n
+		], [
+			"BEL",
+			"1620",
+			n
+		]],
+		befunde: (n) => [["6.9", n]]
+	},
+	{
+		id: "7.3",
+		titel: "Implantatkrone: Facette/Verblendung wiederherstellen",
+		gruppe: "Implantat",
+		je: "zahn",
+		honorar: (n) => [[
+			"GOZ",
+			"2320",
+			n
+		]],
+		labor: (n) => [[
+			"BEB",
+			"8201",
+			n
+		], [
+			"BEB",
+			"2611",
+			n
+		]],
+		befunde: (n) => [["7.3", n]],
+		hinweis: "Implantatkrone: GOZ statt BEMA; im Ausnahmefall nach Nr. 36 ZE-Richtlinie BEMA 24b (i)."
+	},
+	{
+		id: "7.4",
+		titel: "Implantatkrone/-brückenanker wiedereingliedern",
+		gruppe: "Implantat",
+		je: "zahn",
+		honorar: (n) => [[
+			"GOZ",
+			"2310",
+			n
+		]],
+		labor: () => [],
+		befunde: (n) => [["7.4", n]],
+		hinweis: "Implantatkrone: GOZ statt BEMA; im Ausnahmefall nach Nr. 36 ZE-Richtlinie BEMA 24a (i)."
+	},
+	{
+		id: "7.7",
+		titel: "Implantatgetragene Prothese wiederherstellen",
+		gruppe: "Implantat",
+		je: "kiefer",
+		honorar: () => [[
+			"GOZ",
+			"5260",
+			1
+		]],
+		labor: () => [[
+			"BEB",
+			"8011",
+			1
+		], [
+			"BEB",
+			"8022",
+			1
+		]],
+		befunde: () => [["7.7", 1]],
+		hinweis: "Implantatgetragene Prothese: GOZ statt BEMA; im Ausnahmefall nach Nr. 36 ZE-Richtlinie BEMA 100a/100b (i)."
+	}
 ];
-var ALLGEMEIN$3 = "Überdurchschnittlicher Schwierigkeitsgrad und Zeitaufwand bei der Ausführung aufgrund der individuellen anatomischen und klinischen Verhältnisse.";
-var standardBegruendung$4 = (nr) => GRUPPEN$5.find(([re]) => re.test(nr.trim()))?.[1] ?? ALLGEMEIN$3;
+var reparaturArt = (id) => REPARATUR_ARTEN.find((a) => a.id === id);
+/** Festzuschuss-Befunde und Leistungen aller eingetragenen Wiederherstellungen */
+function reparaturenAnwenden(reparaturen) {
+	const befunde = [];
+	const positionen = [];
+	const hinweise = [];
+	reparaturen.forEach((r, i) => {
+		const art = reparaturArt(r.art);
+		if (!art) return;
+		const { zaehne, kiefer } = gebietAufloesen(r.gebiet);
+		if (!kiefer.size) {
+			hinweise.push(`Wiederherstellung „${art.titel}“: bitte ${art.je === "kiefer" ? "Kiefer (OK/UK)" : "Zähne"} angeben.`);
+			return;
+		}
+		if (art.je === "zahn" && !zaehne.length) {
+			hinweise.push(`Wiederherstellung „${art.titel}“: bitte die betroffenen Zähne angeben.`);
+			return;
+		}
+		const k = [...kiefer][0];
+		const gebiet = art.je === "kiefer" ? k : [...zaehne].sort((x, y) => ALLE_ZAEHNE$6.indexOf(x) - ALLE_ZAEHNE$6.indexOf(y)).join(",");
+		const n = art.je === "kiefer" ? 1 : zaehne.length;
+		let j = 0;
+		const pos = ([ebene, nr, anzahl]) => ({
+			id: `rep-${i}-${j++}`,
+			ebene,
+			nr,
+			zahn: gebiet,
+			anzahl,
+			auto: true
+		});
+		for (const [nr, anzahl] of art.befunde(n)) befunde.push({
+			id: `rep-${i}-b${nr}`,
+			nr,
+			zahnGebiet: gebiet,
+			anzahl,
+			auto: true
+		});
+		positionen.push(...art.honorar(n, k).map(pos), ...art.labor(n).map(pos));
+		if (art.hinweis) hinweise.push(art.hinweis);
+	});
+	return {
+		befunde,
+		positionen,
+		hinweise
+	};
+}
 //#endregion
 //#region ../ZE/HKP/src/data/implantatsysteme.ts
 var KOMPONENTEN$1 = {
@@ -2021,6 +2538,31 @@ var GEGENUEBER = {
 function implantatZaehne$1(zaehne) {
 	return ALLE_ZAEHNE$6.filter((z) => IMPLANTAT_TP.test(kuerzelVon(zaehne[z])));
 }
+var befundVon = (v) => (v?.B ?? "").trim().toLowerCase();
+var nachbarn = (z) => {
+	const reihe = kieferVon$5(z) === "OK" ? OBERKIEFER$5 : UNTERKIEFER$5;
+	const i = reihe.indexOf(z);
+	return [reihe[i - 1], reihe[i + 1]];
+};
+/** Befund 7.1: erneuerungsbedürftige Implantatkrone in einer zahnbegrenzten Einzelzahnlücke – beide Nachbarn sind natürliche Zähne. */
+function supraEinzelzahnluecke(zaehne, z) {
+	if (befundVon(zaehne[z]) !== "skw") return false;
+	return nachbarn(z).every((n) => {
+		if (!n) return false;
+		const k = befundVon(zaehne[n]);
+		return !FEHLEND.has(k) && !k.startsWith("s");
+	});
+}
+/**
+* Ausnahmefall Nr. 36 a) ZE-Richtlinie: Die Suprakonstruktion in einer zahnbegrenzten Einzelzahnlücke ist
+* Regelversorgung, wenn keine parodontale Behandlungsbedürftigkeit besteht und die Nachbarzähne kariesfrei
+* und nicht überkronungsbedürftig bzw. überkront sind. Die Praxis setzt den Fall je Zahn (klinisch.supraRegel);
+* am Zahnschema prüfbar sind die Einzelzahnlücke und Nachbarzähne ohne Befund. Ein überkronter Nachbar (k) schließt
+* den Ausnahmefall aus (Kompendium 9-69: „Richtlinie Nr. 36 a) nicht erfüllt, da Zahn 22 überkront ist“; ebenso DPF 3.2.3).
+*/
+function supraAlsRegelversorgung(zaehne, klinisch, z) {
+	return !!klinisch?.supraRegel?.includes(z) && supraEinzelzahnluecke(zaehne, z) && nachbarn(z).every((n) => befundVon(zaehne[n]) === "");
+}
 var zaehler$2 = 0;
 function pos$2(ebene, nr, zahn, anzahl = 1, extra = {}) {
 	return {
@@ -2076,43 +2618,6 @@ function implantatPositionen(zaehne, a, teileLabor) {
 		positionen,
 		hinweise
 	};
-}
-//#endregion
-//#region ../ZE/HKP/src/engine/eigenlabor.ts
-var bebNorm$4 = (s) => s.trim().padStart(4, "0");
-/**
-* Dieselbe Leistung unter mehreren BEB-Nummern: die Planung setzt eine davon (Keramikkrone 2281,
-* Keramik-Brückenglied 2351), Praxis- und Laborlisten führen oft die andere.
-*/
-var GLEICHWERTIG$4 = [[
-	"2281",
-	"2251",
-	"2252"
-], [
-	"2351",
-	"2352",
-	"2361"
-]];
-/**
-* Praxisposition zu einer Nummer. Von Hand gewählt: die Position mit genau dieser Nummer. Von der Planung
-* gesetzt: die dem Leistungsschritt zugeordnete Position (Variante des Ablaufs zuerst); Positionen ohne
-* Zuordnung wie bisher über gleiche Nummer bzw. „statt BEB-Nr.“.
-*/
-function eigenFinden$4(katalog, nr, k = {}) {
-	if (!katalog?.length || !nr.trim()) return void 0;
-	const t = nr.trim();
-	const ziel = /^\d{1,4}$/.test(t) ? bebNorm$4(t) : t;
-	const gleicheNr = katalog.find((e) => e.nr.trim() === t);
-	if (!k.auto && gleicheNr) return gleicheNr;
-	const ablauf = k.ablauf === "scan" ? "scan" : "abdruck";
-	const gruppe = GLEICHWERTIG$4.find((g) => g.includes(ziel)) ?? [ziel];
-	const fuerNorm = (e) => e.fuer && /^\d{1,4}$/.test(e.fuer) ? bebNorm$4(e.fuer) : e.fuer ?? "";
-	const zugeordnet = katalog.filter((e) => e.fuer && gruppe.includes(fuerNorm(e)) && (!e.wenn || e.wenn === ablauf));
-	const rang = (e) => (fuerNorm(e) === ziel ? 0 : 4) + (e.wenn ? 0 : 2) + (e.nr.trim() === t ? 0 : 1);
-	if (zugeordnet.length) return zugeordnet.reduce((a, b) => rang(b) < rang(a) ? b : a);
-	const ohneZuordnung = (e) => e.fuer === void 0;
-	if (gleicheNr && ohneZuordnung(gleicheNr)) return gleicheNr;
-	return /^\d{1,4}$/.test(t) ? katalog.find((e) => ohneZuordnung(e) && e.ersetzt && bebNorm$4(e.ersetzt) === ziel) : void 0;
 }
 //#endregion
 //#region ../ZE/HKP/src/engine/digital.ts
@@ -2666,7 +3171,7 @@ var PROTHESE_BASIS_GEFRAEST = "0037";
 * ändert nichts. Implantatspezifische Leistungen regelt implantatPositionen.
 * Danach die zweite Abformung für den herausnehmbaren Teil.
 */
-function abformungAnwenden$1(positionen, zaehne, abformung, prothese = "", eigenlabor = false, protheseDigital = "voll") {
+function abformungAnwenden$2(positionen, zaehne, abformung, prothese = "", eigenlabor = false, protheseDigital = "voll") {
 	const erste = abformung === "scan" ? scanAnwenden(positionen, zaehne) : {
 		positionen,
 		hinweise: []
@@ -2814,6 +3319,736 @@ function scanAnwenden(positionen, zaehne) {
 		positionen: [...positionen.filter((p) => !GIPSMODELL(p)), ...neu],
 		hinweise
 	};
+}
+//#endregion
+//#region ../ZE/HKP/src/engine/regeln.ts
+var zaehler = 0;
+var id$51 = () => `auto-${Date.now().toString(36)}-${(zaehler++).toString(36)}`;
+function pos(ebene, nr, zahn, anzahl = 1) {
+	return {
+		id: id$51(),
+		ebene,
+		nr,
+		zahn,
+		anzahl,
+		auto: true
+	};
+}
+function befund(nr, zahnGebiet, anzahl = 1) {
+	return {
+		id: id$51(),
+		nr,
+		zahnGebiet,
+		anzahl,
+		auto: true
+	};
+}
+var kuerzel$1 = (z) => (z?.B ?? "").trim().toLowerCase();
+/**
+* Zähne, die zu ersetzen sind: fehlend, nicht erhaltungswürdig oder mit unbrauchbarem Ersatz. Für i und ix
+* (Implantat ohne Krone, zu entfernendes Implantat) gilt der Befund vor der Implantation, also die Lücke
+* (laut DPF 3.2.3: fi und ix rechnen wie f).
+*/
+var ZU_ERSETZEN = /* @__PURE__ */ new Set([
+	...VERSORGUNG_NOETIG,
+	"i",
+	"ix"
+]);
+/** Vorhandener Ersatz, der bleibt: weder Lücke noch eigener Zahn. Er zählt nicht zu den fehlenden Zähnen (laut DPF 3.2.3). */
+var ERSATZ_BLEIBT = new Set([...FEHLEND].filter((k) => !ZU_ERSETZEN.has(k) && k !== "r" && k !== "rw"));
+var istSchneidezahn = (z) => z[1] === "1" || z[1] === "2";
+/** Analysiert einen Kiefer: eigene Zähne, zu ersetzende Zähne, zahnbegrenzte Lücken, Freiend */
+function kieferAnalyse(reihe, zaehne) {
+	const sitz = reihe.filter((z) => kuerzel$1(zaehne[z]) !== ")(");
+	const fehlt = (z) => ZU_ERSETZEN.has(kuerzel$1(zaehne[z]));
+	const ersatz = (z) => ERSATZ_BLEIBT.has(kuerzel$1(zaehne[z]));
+	const vorhanden = sitz.filter((z) => !fehlt(z) && !ersatz(z));
+	const fehlendOhne8 = sitz.filter((z) => fehlt(z) && !istWeisheitszahn$1(z));
+	const luecken = [];
+	let start = -1;
+	for (let i = 0; i < sitz.length; i++) if (fehlt(sitz[i])) {
+		if (start < 0) start = i;
+	} else {
+		if (start > 0) luecken.push({
+			zaehne: sitz.slice(start, i),
+			vor: sitz[start - 1],
+			nach: sitz[i]
+		});
+		start = -1;
+	}
+	const freiend = [];
+	for (const seite of [sitz, [...sitz].reverse()]) {
+		const distal = [];
+		for (const z of seite) {
+			if (!fehlt(z)) break;
+			distal.push(z);
+		}
+		const ohne8 = distal.filter((z) => !istWeisheitszahn$1(z));
+		if (ohne8.length) freiend.push({
+			zaehne: distal,
+			nur7: ohne8.length === 1
+		});
+	}
+	return {
+		sitz,
+		vorhanden,
+		fehlendOhne8,
+		luecken,
+		freiend,
+		fehlt,
+		ersatz
+	};
+}
+/** Ketten unmittelbar benachbarter Lücken: die nächste Lücke beginnt am Pfeiler, an dem die vorige endet. */
+function lueckenKetten(luecken) {
+	const ketten = [];
+	for (const l of luecken) {
+		const letzte = ketten[ketten.length - 1];
+		if (letzte && letzte[letzte.length - 1].nach === l.vor) letzte.push(l);
+		else ketten.push([l]);
+	}
+	return ketten;
+}
+/**
+* Endpfeiler einer bis zum Eckzahn oder ersten Prämolaren verkürzten oder unterbrochenen Zahnreihe
+* (mindestens zwei nebeneinander fehlende Zähne distal davon) – Voraussetzung für Befund 3.2.
+*/
+function endpfeiler32(seite, fehlt) {
+	const anPosition = (p) => seite.find((z) => Number(z[1]) === p);
+	const fehltPos = (p) => {
+		const z = anPosition(p);
+		return !z || fehlt(z);
+	};
+	for (const p of [4, 3]) {
+		const z = anPosition(p);
+		if (z && !fehlt(z) && fehltPos(p + 1) && fehltPos(p + 2)) return z;
+	}
+}
+var IMPLANTAT_ERNEUERUNG = /* @__PURE__ */ new Set(["skw", "sbw"]);
+var IMPLANTAT_PROTHESE = /* @__PURE__ */ new Set([
+	"sew",
+	"sow",
+	"stw"
+]);
+var istImplantat$1 = (k) => k.startsWith("s");
+/** Alle planbezogenen Eingaben der Regelengine außer dem Zahnschema */
+var regelOptionen = (plan) => ({
+	...plan.weitere,
+	klinisch: plan.klinisch,
+	reparaturen: plan.reparaturen
+});
+var fehlerMerker = /* @__PURE__ */ new Map();
+/**
+* Gründe, aus denen sich für diesen Befund keine Regelversorgung sicher bestimmen lässt (leer = bestimmbar).
+* Gemerkt je Befund, weil die Rechnung bei jedem Reglerschritt neu läuft.
+*/
+function befundFehler(plan) {
+	const optionen = regelOptionen(plan);
+	const schluessel = JSON.stringify([Object.entries(plan.zaehne).map(([z, v]) => [z, v.B]), optionen]);
+	let f = fehlerMerker.get(schluessel);
+	if (!f) {
+		f = regelversorgungErmitteln(plan.zaehne, optionen).fehler ?? [];
+		if (fehlerMerker.size > 200) fehlerMerker.clear();
+		fehlerMerker.set(schluessel, f);
+	}
+	return f;
+}
+var KRONE_R = /^(K|KV|KH|KVH|PK|T|TV|T2|T2V|R)$/;
+/** Zuschlagsbefunde aus klinischen Angaben (1.4, 1.5, 2.6, 4.5, 4.9, 7.6) */
+function zuschlaegeAnsetzen(k, R, anker, befunde, positionen, hinweise) {
+	const hatKrone = (z) => KRONE_R.test(R[z] ?? "") || anker.has(z);
+	const spaeter = new Set(k.stiftNachtraeglich ?? []);
+	const stift = (nr, z, ...ps) => {
+		const n = spaeter.has(z) ? { nachtraeglich: true } : {};
+		befunde.push({
+			...befund(nr, z),
+			...n
+		});
+		positionen.push(...ps.map((p) => ({
+			...p,
+			...n
+		})));
+		if (!hatKrone(z)) hinweise.push(`Zahn ${z}: Stiftaufbau (${nr}) ohne geplante Krone – Befund nur zusammen mit einer Überkronung ansetzbar.`);
+	};
+	const gesehen = /* @__PURE__ */ new Set();
+	for (const [liste, nr, ps] of [
+		[
+			k.stiftKonfektioniert,
+			"1.4",
+			(z) => [pos("BEMA", "18a", z)]
+		],
+		[
+			k.stiftGegossen,
+			"1.5",
+			(z) => [pos("BEMA", "18b", z), pos("BEL", "1050", z)]
+		],
+		[
+			k.stiftAdhaesiv,
+			"1.4",
+			(z) => [
+				pos("GOZ", "2180", z),
+				pos("GOZ", "2195", z),
+				pos("GOZ", "2197", z)
+			]
+		]
+	]) for (const z of liste ?? []) {
+		if (gesehen.has(z)) {
+			hinweise.push(`Zahn ${z}: mehrere Stiftaufbauten angegeben – je Zahn nur ein Befund 1.4 oder 1.5.`);
+			continue;
+		}
+		gesehen.add(z);
+		stift(nr, z, ...ps(z));
+	}
+	for (const z of spaeter) if (!gesehen.has(z)) hinweise.push(`Zahn ${z}: als nachträglicher Stiftbefund markiert, aber kein Stiftaufbau angegeben.`);
+	const disparallel = new Set(k.disparallel ?? []);
+	const luecken = befunde.filter((b) => /^2\.[1-5]$/.test(b.nr));
+	for (const z of disparallel) if (!anker.has(z)) hinweise.push(`Zahn ${z}: als disparallel markiert, ist aber kein Brückenanker (2.6 nur bei festsitzender Brücke).`);
+	for (const l of luecken) {
+		const pfeiler = l.zahnGebiet.split("-").find((z) => disparallel.has(z));
+		if (!pfeiler) continue;
+		befunde.push(befund("2.6", l.zahnGebiet));
+		positionen.push(pos("BEMA", "91e", pfeiler), pos("BEL", "1341", pfeiler));
+	}
+	const total = (kiefer) => befunde.some((b) => /^4\.[1-4]$/.test(b.nr) && b.zahnGebiet === kiefer);
+	for (const kiefer of ["OK", "UK"]) {
+		if (!k[kiefer === "OK" ? "metallbasisOK" : "metallbasisUK"]) continue;
+		if (total(kiefer)) {
+			befunde.push(befund("4.5", kiefer));
+			positionen.push(pos("BEMA", "98e", kiefer), pos("BEL", "2010", kiefer));
+		} else hinweise.push(`${kiefer}: Metallbasis (4.5) nur bei Total- oder schleimhautgetragener Deckprothese (Befund 4.1–4.4), nicht bei Modellguss.`);
+	}
+	if (k.stuetzstift) {
+		const kiefer = ["OK", "UK"].filter(total);
+		if (kiefer.length) {
+			befunde.push(befund("4.9", kiefer.join(",")));
+			positionen.push(pos("BEMA", "98d", kiefer[0]), pos("BEL", "0214", kiefer[0]), pos("BEL", "0230", kiefer[0]));
+		} else hinweise.push("Stützstiftregistrierung (4.9) nur bei Total- oder schleimhautgetragener Deckprothese (Befund 4.1–4.4).");
+	}
+	for (const kiefer of ["OK", "UK"]) {
+		if (!k[kiefer === "OK" ? "atrophieOK" : "atrophieUK"]) continue;
+		if (!befunde.some((b) => b.nr === "7.5" && b.zahnGebiet === kiefer)) {
+			hinweise.push(`${kiefer}: atrophierter Kiefer (7.6) nur als Zuschlag zu Befund 7.5 (implantatgetragene Prothese).`);
+			continue;
+		}
+		const konnektoren = Object.entries(R).filter(([z, r]) => kieferVon$5(z) === kiefer && (r === "SO" || r === "ST")).length;
+		if (!konnektoren) {
+			hinweise.push(`${kiefer}: 7.6 je implantatgetragenem Konnektor – im Zahnschema keine Konnektoren (sow/stw) eingetragen.`);
+			continue;
+		}
+		befunde.push(befund("7.6", kiefer, Math.min(konnektoren, 4)));
+		if (konnektoren > 4) hinweise.push(`${kiefer}: 7.6 höchstens viermal je Kiefer (${konnektoren} Konnektoren).`);
+		hinweise.push(`${kiefer}: Ausnahmefall Nr. 36 ZE-Richtlinie (atrophierter zahnloser Kiefer) – Regelversorgung nach BEMA mit Implantat-Kennzeichnung, bitte Leistungen prüfen.`);
+	}
+}
+function lueckeErsetzen(z, optionen) {
+	return !optionen.nichtErsetzen?.includes(z);
+}
+function regelversorgungErmitteln(zaehne, optionen = {}) {
+	zaehler = 0;
+	const R = {};
+	const befunde = [];
+	const positionen = [];
+	const hinweise = [];
+	const anker = /* @__PURE__ */ new Set();
+	const glieder = /* @__PURE__ */ new Set();
+	const teleskope = /* @__PURE__ */ new Set();
+	const verblend27 = [];
+	let festsitzend = false;
+	/** erneuerte Implantatkronen, die Regelversorgung sind (Ausnahmefall Nr. 36 a ZE-Richtlinie) */
+	const supraRegel = /* @__PURE__ */ new Set();
+	const prothesenKiefer = [];
+	/** Kiefer, in denen neuer Zahnersatz (Brücke oder Modellgussprothese) geplant wird */
+	const ersatzKiefer = [];
+	const teleskopAnker = (z, nr) => {
+		teleskope.add(z);
+		befunde.push(befund(nr, z));
+		R[z] = imVerblendbereich(z) ? "TV" : "T";
+		if (imVerblendbereich(z)) befunde.push(befund("4.7", z));
+		positionen.push(pos("BEMA", "91d", z), pos("BEMA", "19", z), pos("BEL", "1200", z));
+		if (imVerblendbereich(z)) positionen.push(pos("BEL", "1620", z));
+	};
+	/** Brücke über eine zahnbegrenzte Lücke. Anker mit Teilkronenbefund (pw, pkw) bleiben Teilkrone (laut DPF 3.2.3: PK, BEMA 91c). */
+	const brueckeSetzen = (l) => {
+		for (const z of [l.vor, l.nach]) {
+			anker.add(z);
+			R[z] = TEILKRONE_NOETIG.has(kuerzel$1(zaehne[z])) ? "PK" : imVerblendbereich(z) ? "KV" : "K";
+		}
+		for (const z of l.zaehne) {
+			glieder.add(z);
+			R[z] = imVerblendbereich(z) ? "BV" : "B";
+		}
+		positionen.push(pos("BEMA", "92", `${l.vor}-${l.nach}`));
+	};
+	/**
+	* Befunde, aus denen sich keine Regelversorgung sicher bestimmen lässt. Dann setzt die Engine nichts –
+	* keine Zeile R, keinen Festzuschuss – und sagt es im Klartext (die DPF 3.2.3 der KZBV meldet dieselben Lagen als Fehler).
+	*/
+	const fehler = [];
+	const dran = (k) => !optionen.nurKiefer?.length || optionen.nurKiefer.includes(k);
+	for (const [kiefer, reihe] of [["OK", OBERKIEFER$5], ["UK", UNTERKIEFER$5]]) {
+		if (!dran(kiefer)) continue;
+		const a = kieferAnalyse(reihe, zaehne);
+		const kieferName = kiefer === "OK" ? "Oberkiefer" : "Unterkiefer";
+		const b = (z) => z ? kuerzel$1(zaehne[z]) : "";
+		const befundFehler = (text) => fehler.push(`${kieferName}: ${text}`);
+		const echtesFreiend = a.freiend.some((f) => !f.nur7);
+		const neuVersorgung = a.luecken.length > 0 || echtesFreiend;
+		for (const z of a.sitz) if (b(z) === "x" && lueckeErsetzen(z, optionen)) hinweise.push(`Zahn ${z} ist nicht erhaltungswürdig (x) und wird als fehlend geplant.`);
+		if (kiefer === "OK" ? optionen.interimOK : optionen.interimUK) {
+			const luecken = a.fehlendOhne8.filter((z) => lueckeErsetzen(z, optionen));
+			const n = luecken.length;
+			if (a.vorhanden.length === 0) befunde.push(befund("5.4", kiefer));
+			else if (n > 0) befunde.push(befund(n <= 4 ? "5.1" : n <= 8 ? "5.2" : "5.3", kiefer));
+			if (a.vorhanden.length === 0) positionen.push(pos("BEMA", kiefer === "OK" ? "97a" : "97b", kiefer));
+			else if (n > 0) positionen.push(pos("BEMA", n <= 4 ? "96a" : n <= 8 ? "96b" : "96c", kiefer));
+			for (const z of luecken) R[z] = "E";
+			if (n > 0) hinweise.push(`${kieferName}: Interimsprothese (Befund 5.x) – zahntechnische Leistungen bitte ergänzen.`);
+			else hinweise.push(`${kieferName}: Interimsversorgung angekreuzt, aber kein fehlender Zahn im Befund.`);
+			continue;
+		}
+		const t2w = a.sitz.filter((z) => b(z) === "t2w");
+		if (t2w.length && neuVersorgung) hinweise.push(`${kieferName}: t2w bei Neuversorgung des Kiefers – das Teleskop wird mit der neuen Prothese geplant; 6.10 nur bei Erhalt der Prothese.`);
+		else if (t2w.length) {
+			for (const z of t2w) {
+				const verblend = imVerblendbereich(z);
+				teleskope.add(z);
+				R[z] = verblend ? "T2V" : "T2";
+				befunde.push(befund("6.10", z));
+				if (verblend) befunde.push(befund("4.7", z));
+				positionen.push(pos("BEMA", "91d", z), pos("BEL", "1201", z));
+				if (verblend) positionen.push(pos("BEL", "1620", z));
+			}
+			befunde.push(befund("6.3", kiefer));
+			positionen.push(pos("BEMA", "100b", kiefer), pos("BEL", "0010", kiefer), pos("BEL", "8010", kiefer), pos("BEL", "8070", kiefer));
+			hinweise.push(`${kieferName}: Sekundärteleskop ${t2w.join(", ")} erneuern (6.10) mit Einarbeitung in die Prothese (6.3, Modellgussbasis). Bei schleimhautgetragener Deckprothese stattdessen 6.2.`);
+		}
+		for (let i = 0; i < a.sitz.length; i++) {
+			if (b(a.sitz[i]) !== "bw" || b(a.sitz[i - 1]) === "bw") continue;
+			let j = i;
+			while (b(a.sitz[j + 1]) === "bw") j++;
+			const passt = (n) => !!n && (a.fehlt(n) || b(n) === "kw" || b(n) === "pkw");
+			if (!passt(a.sitz[i - 1]) || !passt(a.sitz[j + 1])) befundFehler(`Brückenglied ${a.sitz.slice(i, j + 1).join(", ")} ist erneuerungsbedürftig (bw), die Brückenanker daneben sind es laut Befund nicht. Bitte die Anker als kw eintragen, wenn die Brücke erneuert wird.`);
+		}
+		const ohneErsatz = (kuerzelListe, wo) => {
+			for (const z of a.sitz.filter((z) => kuerzelListe.includes(b(z)))) befundFehler(`Zahn ${z}: Befund ${b(z)} (${b(z) === "ur" ? "unzureichende Retention" : b(z) === "tw" ? "erneuerungsbedürftiges Teleskop" : "erneuerungsbedürftige Wurzelstiftkappe"}) gehört zu einem herausnehmbaren Zahnersatz, den dieser Zahn verankert – ${wo}. Für eine einzelne Krone bitte ww oder kw eintragen.`);
+		};
+		if (!neuVersorgung) {
+			ohneErsatz([
+				"ur",
+				"tw",
+				"rw"
+			], "in diesem Kiefer ist laut Befund kein Zahnersatz zu planen");
+			continue;
+		}
+		if (a.vorhanden.length <= 3) {
+			const bleibt = a.sitz.filter(a.ersatz);
+			if (bleibt.length && a.vorhanden.length) {
+				befundFehler(`Vorhandener Zahnersatz (${bleibt.join(", ")}) bleibt laut Befund bestehen, daneben wäre bei einem Restzahnbestand bis 3 Zähne eine neue Prothese zu planen. Soll der vorhandene Ersatz erneuert werden, bitte als erneuerungsbedürftig eintragen (ew, bw …); eine Erweiterung ist eine Wiederherstellung (Befundklasse 6).`);
+				continue;
+			}
+			const kronen = a.vorhanden.filter((z) => b(z) === "k");
+			if (kronen.length) {
+				befundFehler(`Zahn ${kronen.join(", ")} trägt eine intakte Krone (k), müsste für die Regelversorgung aber eine Teleskopkrone erhalten. Bitte kw eintragen, wenn die Krone ersetzt wird.`);
+				continue;
+			}
+			const nr = a.vorhanden.length === 0 ? kiefer === "OK" ? "4.2" : "4.4" : kiefer === "OK" ? "4.1" : "4.3";
+			befunde.push(befund(nr, kiefer));
+			if (bleibt.length) hinweise.push(`${kieferName}: Der Kiefer ist zahnlos – der vorhandene Zahnersatz (${bleibt.join(", ")}) wird durch die Totalprothese ersetzt. Bleibt er bestehen und wird nur erweitert, ist das eine Wiederherstellung (Befundklasse 6).`);
+			const weg = (z) => a.fehlt(z) || a.ersatz(z) && !istImplantat$1(b(z));
+			for (const z of a.sitz) if (weg(z) && (!istWeisheitszahn$1(z) || weg(`${z[0]}7`))) R[z] = "E";
+			prothesenKiefer.push(kiefer);
+			positionen.push(pos("BEMA", kiefer === "OK" ? "97a" : "97b", kiefer));
+			positionen.push(pos("BEMA", kiefer === "OK" ? "98b" : "98c", kiefer));
+			const n = a.sitz.filter((z) => weg(z) && !istWeisheitszahn$1(z)).length;
+			positionen.push(pos("BEL", "0010", kiefer, 2), pos("BEL", "0211", kiefer), pos("BEL", "0213", kiefer), pos("BEL", "0220", kiefer), pos("BEL", "0120", kiefer), pos("BEL", "3010", kiefer), pos("BEL", "3020", kiefer, n), pos("BEL", "3610", kiefer), pos("BEL", "3620", kiefer, n));
+			for (const z of a.vorhanden) {
+				const k = b(z);
+				if (k === "t" || k === "r" || istImplantat$1(k)) continue;
+				if (k === "rw") {
+					befunde.push(befund("4.8", z));
+					R[z] = "R";
+					positionen.push(pos("BEMA", "90", z), pos("BEL", "1013", z), pos("BEL", "1343", z));
+				} else teleskopAnker(z, "4.6");
+			}
+			if (a.vorhanden.length > 0) hinweise.push(`${kieferName}: Restzahnbestand bis 3 Zähne – Kombinationsversorgung mit Teleskopkronen (4.6/4.7) angesetzt. Notwendigkeit der dentalen Verankerung bitte prüfen.`);
+			continue;
+		}
+		const altAnker = /* @__PURE__ */ new Set();
+		a.sitz.forEach((z, i) => {
+			if (b(z) !== "b" && b(z) !== "ab") return;
+			for (const n of [a.sitz[i - 1], a.sitz[i + 1]]) if (n && a.vorhanden.includes(n)) altAnker.add(n);
+		});
+		/** Warum ein Zahn keine neue Brücke tragen kann – leer, wenn er es kann */
+		const ankerHindernis = (z) => {
+			if (a.ersatz(z)) return `die Lücke grenzt bei ${z} an vorhandenen Zahnersatz (${b(z)}), der laut Befund bestehen bleibt`;
+			if (altAnker.has(z)) return `Zahn ${z} ist Anker einer intakten Brücke, an die laut Befund eine neue Lücke anschließt`;
+			if (istImplantat$1(b(z)) && b(z) !== "skw") return `die Lücke grenzt bei ${z} an eine intakte Suprakonstruktion (${b(z)})`;
+			return "";
+		};
+		const ketten = lueckenKetten(a.luecken);
+		if (!echtesFreiend && a.fehlendOhne8.length <= 4 && a.luecken.every((l) => l.zaehne.length <= 3 || l.zaehne.length === 4 && l.zaehne.every(istFrontzahn$4)) && ketten.every((k) => k.length === 1 || k.length === 2 && k.some((l) => l.zaehne.length === 1))) {
+			ohneErsatz(["rw"], "die Lücken dieses Kiefers werden mit Brücken versorgt");
+			const hindernis = a.luecken.flatMap((l) => [l.vor, l.nach]).map(ankerHindernis).filter(Boolean);
+			if (hindernis.length) {
+				befundFehler(`Für die Brücke fehlt ein Anker: ${[...new Set(hindernis)].join("; ")}.`);
+				continue;
+			}
+			if (a.sitz.some((z) => b(z) === "rw")) continue;
+			festsitzend = true;
+			ersatzKiefer.push(kiefer);
+			for (const kette of ketten) {
+				const zusatz = kette.length === 2 ? kette[1].zaehne.length === 1 ? kette[1] : kette[0] : void 0;
+				for (const l of kette) {
+					if (!l.zaehne.some((z) => lueckeErsetzen(z, optionen))) continue;
+					const n = l.zaehne.length;
+					const nr = l === zusatz ? "2.5" : n === 1 ? "2.1" : n === 2 ? "2.2" : n === 3 ? "2.3" : "2.4";
+					befunde.push(befund(nr, `${l.vor}-${l.nach}`));
+					brueckeSetzen(l);
+				}
+			}
+			continue;
+		}
+		const prothesen = a.sitz.filter((z) => [
+			"e",
+			"se",
+			"so",
+			"st"
+		].includes(b(z)));
+		if (prothesen.length) {
+			befundFehler(`Vorhandener herausnehmbarer Zahnersatz (${prothesen.join(", ")}) bleibt laut Befund bestehen, daneben wäre eine neue Prothese zu planen. Wird die vorhandene Prothese erneuert, bitte ew eintragen; wird sie erweitert, ist das eine Wiederherstellung (Befundklasse 6).`);
+			continue;
+		}
+		const kappen = a.sitz.filter((z) => b(z) === "rw" || b(z) === "r");
+		if (kappen.length) {
+			befundFehler(`Wurzelstiftkappe an Zahn ${kappen.join(", ")}: Sie verankert eine Deckprothese (Restzahnbestand bis 3 Zähne). Bei diesem Restzahnbestand ist eine Modellgussprothese Regelversorgung, zu der die Wurzelstiftkappe nicht gehört.`);
+			continue;
+		}
+		const seite = (q) => a.sitz.filter((z) => q.includes(z[0])).sort((x, y) => Number(x[1]) - Number(y[1]));
+		const pfeiler32 = [endpfeiler32(seite(["1", "4"]), a.fehlt), endpfeiler32(seite(["2", "3"]), a.fehlt)];
+		const telePfeiler = new Set(pfeiler32[0] && pfeiler32[1] ? pfeiler32 : []);
+		const ungeeignet = [...telePfeiler].filter((z) => b(z) === "k" || istImplantat$1(b(z)) || altAnker.has(z));
+		if (ungeeignet.length) {
+			befundFehler(`Zahn ${ungeeignet.join(", ")} müsste als Endpfeiler der beidseitig verkürzten Zahnreihe eine Teleskopkrone erhalten (Befund 3.2), trägt laut Befund aber eine intakte Krone, eine Brücke oder ist ein Implantat. Bitte kw eintragen, wenn die Krone ersetzt wird.`);
+			continue;
+		}
+		befunde.push(befund("3.1", kiefer));
+		prothesenKiefer.push(kiefer);
+		ersatzKiefer.push(kiefer);
+		if (kiefer === "OK" && a.freiend.length === 2) {
+			const front = a.luecken.filter((l) => l.zaehne.some(istSchneidezahn));
+			const l = front[0];
+			if (front.length === 1 && l.zaehne.length <= 2 && l.zaehne.every(istSchneidezahn) && l.zaehne.every((z) => lueckeErsetzen(z, optionen)) && ![l.vor, l.nach].some((z) => telePfeiler.has(z) || ankerHindernis(z))) {
+				befunde.push(befund(l.zaehne.length === 1 ? "2.1" : "2.2", `${l.vor}-${l.nach}`));
+				brueckeSetzen(l);
+				festsitzend = true;
+			}
+		}
+		const zuErsetzen = a.sitz.filter((z) => a.fehlt(z) && !glieder.has(z) && lueckeErsetzen(z, optionen) && (!istWeisheitszahn$1(z) || a.sitz.includes(`${z[0]}7`) && a.fehlt(`${z[0]}7`)));
+		for (const z of zuErsetzen) R[z] = "E";
+		const ersetzt = new Set(zuErsetzen);
+		const rechts = (z) => z[0] === "1" || z[0] === "4";
+		const distal = (z) => a.sitz[a.sitz.indexOf(z) + (rechts(z) ? -1 : 1)];
+		const mesial = (z) => a.sitz[a.sitz.indexOf(z) + (rechts(z) ? 1 : -1)];
+		const klammerfaehig = (z) => !!z && a.vorhanden.includes(z) && !istImplantat$1(b(z)) && !TEILKRONE_NOETIG.has(b(z)) && b(z) !== "t" && !telePfeiler.has(z);
+		const halte = /* @__PURE__ */ new Set();
+		/** Klammer, die ein Nachbar übernimmt, weil der Zahn am Sattel eine Teilkrone bekommt */
+		const vertreter = /* @__PURE__ */ new Set();
+		const klammer = (z) => {
+			if (klammerfaehig(z)) {
+				halte.add(z);
+				return;
+			}
+			const m = mesial(z);
+			if (TEILKRONE_NOETIG.has(b(z)) && klammerfaehig(m) && rechts(m) === rechts(z) && !istSchneidezahn(m)) {
+				halte.add(m);
+				vertreter.add(m);
+			}
+		};
+		for (const z of a.vorhanden) {
+			const d = distal(z);
+			const m = mesial(z);
+			const sattelDistal = !!d && ersetzt.has(d);
+			const sattelMesial = !!m && ersetzt.has(m);
+			if (b(z) === "ur") klammer(z);
+			else if (Number(z[1]) >= 4) {
+				if (sattelDistal || sattelMesial) klammer(z);
+			} else if (z[1] === "3") {
+				if (sattelDistal) klammer(z);
+				else if (sattelMesial && d && Number(d[1]) >= 4) klammer(d);
+			} else if (sattelDistal && a.sitz.filter((y) => rechts(y) === rechts(z) && Number(y[1]) > Number(z[1])).every(a.fehlt)) klammer(z);
+		}
+		const vorher = [...halte];
+		for (const r of [true, false]) {
+			const dort = vorher.filter((z) => rechts(z) !== r);
+			if (vorher.some((z) => rechts(z) === r) || !dort.length || [...telePfeiler].some((z) => rechts(z) === r)) continue;
+			const anStelle = (p) => a.sitz.find((z) => rechts(z) === r && Number(z[1]) === p);
+			for (const h of dort) {
+				const ziel = (Number(h[1]) <= 2 || vertreter.has(h) ? [
+					8,
+					7,
+					6,
+					5,
+					4
+				] : [
+					Math.max(Number(h[1]), 4),
+					7,
+					8,
+					6,
+					5,
+					4
+				]).map(anStelle).find(klammerfaehig);
+				if (ziel) halte.add(ziel);
+			}
+		}
+		if (telePfeiler.size) {
+			for (const z of telePfeiler) teleskopAnker(z, "3.2");
+			hinweise.push(`${kieferName}: Befund 3.2 – Kombinationsversorgung mit Teleskopkronen an ${pfeiler32.join(" und ")}. Notwendigkeit der dentalen Verankerung bitte prüfen.`);
+		}
+		for (const z of halte) R[z] = KRONE_NOETIG.has(b(z)) || b(z) === "tw" || anker.has(z) ? imVerblendbereich(z) ? "KVH" : "KH" : "H";
+		const n = zuErsetzen.length;
+		positionen.push(pos("BEMA", n <= 4 ? "96a" : n <= 8 ? "96b" : "96c", kiefer));
+		positionen.push(pos("BEMA", "98g", kiefer));
+		if (halte.size) positionen.push(pos("BEMA", halte.size >= 2 ? "98h/2" : "98h/1", kiefer));
+		positionen.push(pos("BEL", "0010", kiefer, 2), pos("BEL", "0021", kiefer), pos("BEL", "0213", kiefer), pos("BEL", "0220", kiefer), pos("BEL", "0120", kiefer), pos("BEL", "2010", kiefer));
+		hinweise.push(`${kieferName}: Modellguss – BEMA 98a und BEL 0211 nur bei Abformung mit individuellem Löffel ergänzen (in den Berechnungsbeispielen des Kompendiums nicht enthalten).`);
+		if (halte.size) positionen.push(pos("BEL", "2031", a.sitz.filter((z) => halte.has(z)).join(","), halte.size));
+		positionen.push(pos("BEL", "3010", kiefer), pos("BEL", "3030", kiefer, n), pos("BEL", "3610", kiefer), pos("BEL", "3620", kiefer, n));
+	}
+	if (fehler.length) return {
+		R: {},
+		befunde: [],
+		positionen: [],
+		fehler,
+		hinweise: fehler.map((f) => `${f} Aus diesem Befund lässt sich die Regelversorgung nicht sicher bestimmen: Zeile R und Festzuschuss bleiben leer. Bitte Zeile B prüfen.`)
+	};
+	for (const [kiefer, reihe] of [["OK", OBERKIEFER$5], ["UK", UNTERKIEFER$5]]) {
+		if (!dran(kiefer)) continue;
+		const natuerlich = (z) => {
+			if (!z) return false;
+			const k = kuerzel$1(zaehne[z]);
+			return !FEHLEND.has(k) && !istImplantat$1(k);
+		};
+		const erneuern = reihe.filter((z) => IMPLANTAT_ERNEUERUNG.has(kuerzel$1(zaehne[z])) && !anker.has(z));
+		const einzeln = new Set(erneuern.filter((z) => {
+			const i = reihe.indexOf(z);
+			return kuerzel$1(zaehne[z]) === "skw" && natuerlich(reihe[i - 1]) && natuerlich(reihe[i + 1]);
+		}));
+		const mehrere = erneuern.filter((z) => !einzeln.has(z));
+		const gezaehlt = new Set([...mehrere].sort((x, y) => Number(x[1]) - Number(y[1])).slice(0, 4));
+		const brueckenEinheit = /* @__PURE__ */ new Set();
+		reihe.forEach((z, i) => {
+			if (kuerzel$1(zaehne[z]) !== "sbw" || !erneuern.includes(z)) return;
+			for (const n of [
+				reihe[i - 1],
+				z,
+				reihe[i + 1]
+			]) if (n && erneuern.includes(n)) brueckenEinheit.add(n);
+		});
+		for (const z of erneuern) {
+			const k = kuerzel$1(zaehne[z]);
+			if (einzeln.has(z)) befunde.push(befund("7.1", z));
+			else if (gezaehlt.has(z)) befunde.push(befund("7.2", z));
+			else hinweise.push(`Zahn ${z}: Befund 7.2 ist höchstens viermal je Kiefer ansetzbar.`);
+			const verblend = imVerblendbereich(z);
+			R[z] = (k === "skw" ? "SK" : "SB") + (verblend ? "V" : "");
+			if (verblend && (einzeln.has(z) || gezaehlt.has(z))) {
+				if (brueckenEinheit.has(z)) verblend27.push(z);
+				else if (k === "skw") befunde.push(befund("1.3", z));
+			}
+			if (supraAlsRegelversorgung(zaehne, optionen.klinisch, z)) {
+				supraRegel.add(z);
+				festsitzend = true;
+				positionen.push(pos("BEMA", verblend ? "20b" : "20a", z), pos("BEMA", "19", z));
+				continue;
+			}
+			const zuo = TP_ZUORDNUNG[R[z]];
+			if (zuo.goz) positionen.push(pos("GOZ", zuo.goz, z));
+			for (const b of zuo.beb) positionen.push(pos("BEB", b, z));
+		}
+		const regelFall = reihe.filter((z) => supraRegel.has(z));
+		if (regelFall.length) hinweise.push(`Suprakonstruktion ${regelFall.join(", ")}: Ausnahmefall Nr. 36 a) ZE-Richtlinie (zahnbegrenzte Einzelzahnlücke) – die Krone ist Regelversorgung und steht in Zeile R, berechnet nach BEMA ${[...new Set(regelFall.map((z) => imVerblendbereich(z) ? "20b" : "20a"))].sort().join("/")} und 19. In der Abrechnung tragen beide Nummern das Kennzeichen i (20 i, 19 i). Implantataufbau, Abformung am Implantat und Implantatteile gehören nicht zur Regelversorgung (Nr. 38 ZE-Richtlinie): Sie bleiben privat im Plan, rechnerisch ist er damit gleichartig.`);
+		const abgelehnt = (optionen.klinisch?.supraRegel ?? []).filter((z) => reihe.includes(z) && !supraRegel.has(z));
+		if (abgelehnt.length) hinweise.push(`Zahn ${abgelehnt.join(", ")}: als Ausnahmefall Nr. 36 a) ZE-Richtlinie markiert, die Voraussetzungen liegen laut Zahnschema aber nicht vor (erneuerungsbedürftige Implantatkrone skw in einer Einzelzahnlücke, beide Nachbarzähne ohne Befund – auch nicht überkront) – die Markierung bleibt ohne Wirkung.`);
+		const prothese = reihe.filter((z) => IMPLANTAT_PROTHESE.has(kuerzel$1(zaehne[z])));
+		if (prothese.length) {
+			befunde.push(befund("7.5", kiefer));
+			for (const z of prothese) R[z] = kuerzel$1(zaehne[z]).slice(0, 2).toUpperCase();
+			const zahnlos = reihe.filter((z) => !istWeisheitszahn$1(z)).every((z) => !natuerlich(z));
+			const ersetzt = reihe.filter((z) => /^se/.test(kuerzel$1(zaehne[z]))).length;
+			const konnektoren = reihe.filter((z) => kuerzel$1(zaehne[z]) === "sow").length;
+			const sekundaer = reihe.filter((z) => kuerzel$1(zaehne[z]) === "stw").length;
+			if (zahnlos) {
+				positionen.push(pos("GOZ", kiefer === "OK" ? "5220" : "5230", kiefer), pos("GOZ", kiefer === "OK" ? "5180" : "5190", kiefer));
+				if (konnektoren) positionen.push(pos("GOZ", "5090", kiefer, konnektoren));
+				positionen.push(pos("BEB", "0018", kiefer), pos("BEB", "1108", kiefer), pos("BEB", "6001", kiefer), pos("BEB", "6002", kiefer, ersetzt), pos("BEB", "6301", kiefer), pos("BEB", "6302", kiefer, ersetzt));
+			} else {
+				positionen.push(pos("GOZ", "5210", kiefer));
+				if (sekundaer) positionen.push(pos("GOZ", "5100", kiefer, sekundaer));
+				positionen.push(pos("BEB", "0018", kiefer), pos("BEB", "4001", kiefer), pos("BEB", "6001", kiefer), pos("BEB", "6003", kiefer, ersetzt), pos("BEB", "6311", kiefer), pos("BEB", "6312", kiefer, ersetzt));
+			}
+			hinweise.push(`${kiefer === "OK" ? "Oberkiefer" : "Unterkiefer"}: Implantatgetragene Prothesenkonstruktion (Befund 7.5) – Leistungen nach GOZ/BEB vorgeschlagen, bitte prüfen. Natürliche Pfeiler (tw) werden gesondert geplant.`);
+		}
+		if (reihe.some((z) => IMPLANTAT_ERNEUERUNG.has(kuerzel$1(zaehne[z])) && !supraRegel.has(z))) hinweise.push(`${kiefer === "OK" ? "Oberkiefer" : "Unterkiefer"}: Suprakonstruktionen werden nach GOZ/BEB abgerechnet; der Festzuschuss richtet sich nach Befund 7.1/7.2. Implantologische Leistungen gehören nicht in den HKP.`);
+	}
+	for (const z of [...OBERKIEFER$5, ...UNTERKIEFER$5]) {
+		const k = kuerzel$1(zaehne[z]);
+		if (anker.has(z) || glieder.has(z) || teleskope.has(z)) continue;
+		if (KRONE_NOETIG.has(k) || k === "tw" && ersatzKiefer.includes(kieferVon$5(z))) {
+			festsitzend = true;
+			befunde.push(befund("1.1", z));
+			if (!R[z]?.endsWith("H")) R[z] = imVerblendbereich(z) ? "KV" : "K";
+			if (imVerblendbereich(z)) befunde.push(befund("1.3", z));
+			positionen.push(pos("BEMA", imVerblendbereich(z) ? "20b" : "20a", z), pos("BEMA", "19", z));
+		} else if (TEILKRONE_NOETIG.has(k)) {
+			festsitzend = true;
+			befunde.push(befund("1.2", z));
+			R[z] = "PK";
+			positionen.push(pos("BEMA", "20c", z), pos("BEMA", "19", z));
+		}
+	}
+	for (const z of anker) {
+		if (R[z] === "PK") {
+			positionen.push(pos("BEMA", "91c", z), pos("BEMA", "19", z));
+			continue;
+		}
+		positionen.push(pos("BEMA", imVerblendbereich(z) ? "91b" : "91a", z), pos("BEMA", "19", z));
+		if (imVerblendbereich(z)) verblend27.push(z);
+	}
+	for (const z of glieder) {
+		positionen.push(pos("BEMA", "19", z));
+		if (imVerblendbereich(z)) verblend27.push(z);
+	}
+	if (verblend27.length) befunde.push(befund("2.7", verblend27.join(","), verblend27.length));
+	for (const z of Object.keys(R)) {
+		const r = R[z];
+		if (r === "K" || r === "KH") positionen.push(pos("BEL", "1021", z));
+		if (r === "KV" || r === "KVH") positionen.push(pos("BEL", "1024", z), pos("BEL", "1620", z));
+		if (r === "PK") positionen.push(pos("BEL", "1022", z));
+		if (r === "B") positionen.push(pos("BEL", "1100", z));
+		if (r === "BV") positionen.push(pos("BEL", "1100", z), pos("BEL", "1620", z));
+		if (supraRegel.has(z)) positionen.push(...r === "SKV" ? [pos("BEL", "1024", z), pos("BEL", "1620", z)] : [pos("BEL", "1021", z)]);
+	}
+	const einheit = (z) => /^(K|KV|KH|KVH|PK|B|BV)$/.test(R[z]) || supraRegel.has(z);
+	const einheiten = Object.keys(R).filter(einheit).length;
+	if (festsitzend && einheiten) {
+		const kiefer = new Set(Object.keys(R).filter(einheit).map((z) => z[0] <= "2" ? "OK" : "UK"));
+		positionen.push(pos("BEL", "0010", "", 1), pos("BEL", "0051", [...kiefer].join(","), kiefer.size), pos("BEL", "0120", ""));
+		positionen.push(pos("BEL", "9700", "", einheiten));
+	}
+	zuschlaegeAnsetzen(optionen.klinisch ?? {}, R, anker, befunde, positionen, hinweise);
+	const neuePlanung = befunde.some((b) => !b.nr.startsWith("6.") && !(b.nr === "4.7" && R[b.zahnGebiet]?.startsWith("T2")));
+	const rep = reparaturenAnwenden(optionen.reparaturen ?? []);
+	befunde.push(...rep.befunde);
+	positionen.push(...rep.positionen);
+	hinweise.push(...new Set(rep.hinweise));
+	if (neuePlanung) {
+		positionen.unshift(pos("BEMA", "7b", ""));
+		positionen.push(pos("BEL", "9330", "", 2));
+	}
+	if (!befunde.length) hinweise.push("Aus Zeile B ergibt sich kein Versorgungsbedarf.");
+	return {
+		R,
+		befunde,
+		positionen,
+		hinweise
+	};
+}
+/**
+* Ersetzt für Zähne mit Therapieplanung (TP ≠ R) die zahnärztlichen Leistungen durch GOZ
+* und die zahntechnischen durch BEB. Provisorien und fallbezogene Leistungen bleiben im BEMA/BEL.
+*/
+function therapieAnwenden(regel, zaehne, plan) {
+	const r = therapieplanAnwenden(regel, zaehne);
+	if (!plan) return r;
+	const mitR = {
+		...zaehne,
+		...Object.fromEntries(Object.entries(r.R).map(([z, R]) => [z, {
+			...zaehne[z] ?? {
+				B: "",
+				TP: ""
+			},
+			R
+		}]))
+	};
+	const implantatAbf = implantatAbformung(plan);
+	const imp = implantatPositionen(mitR, {
+		...plan.implantat,
+		abformung: implantatAbf
+	}, plan.einstellungen.labor === "gewerbe" ? "fremd" : void 0);
+	const abformung = plan.abformung || (implantatAbf === "scan" && imp.positionen.length ? "scan" : "");
+	const abf = abformungAnwenden$2([...r.positionen, ...imp.positionen], mitR, abformung, plan.abformungProthese ?? "", plan.einstellungen.labor === "praxis", plan.einstellungen.protheseDigital ?? "voll");
+	return {
+		...r,
+		positionen: abf.positionen,
+		hinweise: [
+			...r.hinweise,
+			...imp.hinweise,
+			...abf.hinweise
+		]
+	};
+}
+//#endregion
+//#region ../ZE/HKP/src/engine/begruendung.ts
+/**
+* Standardbegründungen für GOZ-Faktoren über dem Schwellenwert 2,3 (§ 10 Abs. 3 GOZ).
+* Sie müssen sich auf Schwierigkeit, Zeitaufwand oder Umstände bei der Ausführung beziehen (§ 5 Abs. 2 GOZ)
+* und sind im Einzelfall patientenbezogen zu prüfen.
+*/
+var GRUPPEN$5 = [
+	[/^(0080|0090|0100)$/, "Erschwerte Anästhesie durch anatomische Besonderheiten und entzündlich verändertes Gewebe; Nachinjektion und verlängerte Einwirkzeit erforderlich."],
+	[/^0065$/, "Erhöhter Zeitaufwand bei der digitalen Abformung durch subgingival liegende Präparationsgrenzen, Blutungsneigung und mehrfache Teilscans."],
+	[/^(2030|2040)$/, "Erschwerte Trockenlegung durch eingeschränkte Mundöffnung, starken Speichelfluss und subgingivale Defektränder."],
+	[/^(2180|2190|2195|2197)$/, "Überdurchschnittlicher Zeitaufwand durch stark zerstörte Zahnhartsubstanz mit tief subgingivalen Defekträndern; aufwendige Trockenlegung und adhäsive Mehrschichttechnik, erschwerte Aufbereitung des Stiftbetts."],
+	[/^(2200|2210|2220)$/, "Erschwerte Präparation durch tief subgingival reichende Defekt- und Füllungsränder; erhöhter Zeitaufwand für Blutstillung, Gingivaretraktion und Darstellung der Präparationsgrenze sowie für Anprobe und Okklusionseinstellung."],
+	[/^(2260|2270|5120|5140|7080|7090)$/, "Erhöhter Zeitaufwand durch individuelle Gestaltung und mehrfache Anpassung des Provisoriums an Okklusion und Gingivaverlauf zur Ausformung des Weichgewebes."],
+	[/^(2290|2300)$/, "Erhöhter Zeitaufwand durch fest zementierte bzw. tief verankerte Versorgung; besonders vorsichtiges Vorgehen zur Vermeidung einer Wurzelfraktur erforderlich."],
+	[/^(2310|2320|5090|5100|5110)$/, "Erhöhter Aufwand für Reinigung, Anpassung und Kontrolle der Passung vor der Wiederbefestigung."],
+	[/^(50[0-4]0)$/, "Erschwerte Präparation divergierender Pfeiler mit Herstellung einer gemeinsamen Einschubrichtung; erhöhter Zeitaufwand bei Abformung, Anprobe und Passungskontrolle mehrerer Pfeiler."],
+	[/^(5050|5060|5070|5080)$/, "Erhöhter Aufwand bei der Verbindung der Pfeiler: wiederholte Anprobe, Kontrolle von Einschubrichtung und Passung des Verbindungselements, Feinjustierung."],
+	[/^(5170|5180|5190)$/, "Schwierige anatomische Verhältnisse (atrophierter Kiefer, ausgeprägte Muskel- und Bandansätze) mit mehrfacher funktioneller Randgestaltung."],
+	[/^(52[0-3]0|5240|5250|5260|5270|5280|5290|5300|5310)$/, "Erhöhter Zeitaufwand durch ungünstige Kieferverhältnisse (Atrophie, Schlotterkamm, ungünstige Pfeilerverteilung) mit mehrfachen Anproben und Korrekturen zur Sicherung von Halt und Funktion."],
+	[/^(80\d0)$/, "Erhöhter Zeitaufwand durch komplexe funktionelle Befunde mit wiederholter Registrierung und Kontrolle der Kieferrelation."],
+	[/^9040$/, "Erschwerte Freilegung bei dicker, befestigter Mukosa; aufwendige Weichgewebsausformung um das Implantat."],
+	[/^(9050|9060)$/, "Erhöhter Zeitaufwand durch mehrfachen Wechsel der Aufbauteile bei erschwerter Zugänglichkeit des Implantats; schonendes Vorgehen zum Schutz des periimplantären Gewebes."]
+];
+var ALLGEMEIN$3 = "Überdurchschnittlicher Schwierigkeitsgrad und Zeitaufwand bei der Ausführung aufgrund der individuellen anatomischen und klinischen Verhältnisse.";
+var standardBegruendung$4 = (nr) => GRUPPEN$5.find(([re]) => re.test(nr.trim()))?.[1] ?? ALLGEMEIN$3;
+//#endregion
+//#region ../ZE/HKP/src/engine/eigenlabor.ts
+var bebNorm$4 = (s) => s.trim().padStart(4, "0");
+/**
+* Dieselbe Leistung unter mehreren BEB-Nummern: die Planung setzt eine davon (Keramikkrone 2281,
+* Keramik-Brückenglied 2351), Praxis- und Laborlisten führen oft die andere.
+*/
+var GLEICHWERTIG$4 = [[
+	"2281",
+	"2251",
+	"2252"
+], [
+	"2351",
+	"2352",
+	"2361"
+]];
+/**
+* Praxisposition zu einer Nummer. Von Hand gewählt: die Position mit genau dieser Nummer. Von der Planung
+* gesetzt: die dem Leistungsschritt zugeordnete Position (Variante des Ablaufs zuerst); Positionen ohne
+* Zuordnung wie bisher über gleiche Nummer bzw. „statt BEB-Nr.“.
+*/
+function eigenFinden$4(katalog, nr, k = {}) {
+	if (!katalog?.length || !nr.trim()) return void 0;
+	const t = nr.trim();
+	const ziel = /^\d{1,4}$/.test(t) ? bebNorm$4(t) : t;
+	const gleicheNr = katalog.find((e) => e.nr.trim() === t);
+	if (!k.auto && gleicheNr) return gleicheNr;
+	const ablauf = k.ablauf === "scan" ? "scan" : "abdruck";
+	const gruppe = GLEICHWERTIG$4.find((g) => g.includes(ziel)) ?? [ziel];
+	const fuerNorm = (e) => e.fuer && /^\d{1,4}$/.test(e.fuer) ? bebNorm$4(e.fuer) : e.fuer ?? "";
+	const zugeordnet = katalog.filter((e) => e.fuer && gruppe.includes(fuerNorm(e)) && (!e.wenn || e.wenn === ablauf));
+	const rang = (e) => (fuerNorm(e) === ziel ? 0 : 4) + (e.wenn ? 0 : 2) + (e.nr.trim() === t ? 0 : 1);
+	if (zugeordnet.length) return zugeordnet.reduce((a, b) => rang(b) < rang(a) ? b : a);
+	const ohneZuordnung = (e) => e.fuer === void 0;
+	if (gleicheNr && ohneZuordnung(gleicheNr)) return gleicheNr;
+	return /^\d{1,4}$/.test(t) ? katalog.find((e) => ohneZuordnung(e) && e.ersetzt && bebNorm$4(e.ersetzt) === ziel) : void 0;
 }
 var beb_itz_2024_default$6 = {
 	typ: "beb",
@@ -4338,26 +5573,26 @@ var UMZUG$4 = [{
 	alt: /metall/i,
 	neu: "2362"
 }];
-var norm$4 = (nr) => nr.trim().padStart(4, "0");
+var norm$5 = (nr) => nr.trim().padStart(4, "0");
 /** Ergänzt eine BEB-Liste um die fehlenden Standardpositionen; ohne Änderung kommt dieselbe Liste zurück. */
 function bebErgaenzen$4(liste) {
 	const eintraege = [...liste.eintraege];
 	let geaendert = false;
 	for (const u of UMZUG$4) {
-		const i = eintraege.findIndex((e) => norm$4(e.nr) === u.nr);
+		const i = eintraege.findIndex((e) => norm$5(e.nr) === u.nr);
 		if (i < 0 || !u.alt.test(eintraege[i].text)) continue;
 		const [alt] = eintraege.splice(i, 1);
-		if (!eintraege.some((e) => norm$4(e.nr) === u.neu)) eintraege.push({
+		if (!eintraege.some((e) => norm$5(e.nr) === u.neu)) eintraege.push({
 			...alt,
 			nr: u.neu
 		});
 		geaendert = true;
 	}
-	const fehlend = BEB_STANDARD$4.filter((s) => !eintraege.some((e) => norm$4(e.nr) === s.nr));
+	const fehlend = BEB_STANDARD$4.filter((s) => !eintraege.some((e) => norm$5(e.nr) === s.nr));
 	if (!fehlend.length && !geaendert) return liste;
 	return {
 		...liste,
-		eintraege: [...eintraege, ...fehlend].sort((a, b) => norm$4(a.nr).localeCompare(norm$4(b.nr)))
+		eintraege: [...eintraege, ...fehlend].sort((a, b) => norm$5(a.nr).localeCompare(norm$5(b.nr)))
 	};
 }
 //#endregion
@@ -4797,17 +6032,30 @@ function finden(liste, nr, norm = (s) => s.trim().toLowerCase()) {
 	return liste?.eintraege.find((e) => norm(e.nr) === n);
 }
 var nummer = (s) => s.trim().toLowerCase();
+/**
+* Andere Leistung, nur nach § 6 wie diese GOZ-Nummer bewertet (PAR-Befundevaluation,
+* UPT). Sie trägt dieselbe Endung, ersetzt die GOZ-Leistung aber nicht.
+*/
+function nurBewertungsbezug(text) {
+	const t = text.toLowerCase();
+	return t.includes("entsprechend goz") || t.includes("gemäß §") || t.includes("gemaess §");
+}
 /** Praxiseigene Analogposition zu einer GOZ-Nummer: analogZu, Endung a (2330a) oder Textanfang „2330 analog“. */
 function analogPosition$1(liste, nr) {
 	const ziel = nummer(nr);
 	if (!liste || !/^\d{4}$/.test(ziel)) return void 0;
 	const treffer = liste.eintraege.filter((e) => {
 		if (nummer(e.nr) === ziel) return false;
-		if (e.analogZu && nummer(e.analogZu) === ziel) return true;
-		const endung = nummer(e.nr).match(/^(\d{4})a$/);
-		if (endung && endung[1] === ziel) return true;
-		const text = e.text.trim().toLowerCase().match(/^(\d{4})\s+analog\b/);
-		return !!text && text[1] === ziel;
+		let passt = !!(e.analogZu && nummer(e.analogZu) === ziel);
+		if (!passt) {
+			const endung = nummer(e.nr).match(/^(\d{4})a$/);
+			passt = !!(endung && endung[1] === ziel);
+		}
+		if (!passt) {
+			const text = e.text.trim().toLowerCase().match(/^(\d{4})\s+analog\b/);
+			passt = !!(text && text[1] === ziel);
+		}
+		return passt && !nurBewertungsbezug(e.text);
 	});
 	return treffer.length === 1 ? treffer[0] : void 0;
 }
@@ -4829,11 +6077,34 @@ function zaehneVon$1(gebiet) {
 	}
 	return [...zaehne];
 }
-/** Zähne, deren Planung (TP) andersartig gegenüber der Regelversorgung ist */
+/** Befunde einer erneuerungsbedürftigen Suprakonstruktion (Befundklasse 7) */
+var SUPRA_FESTSITZEND = /* @__PURE__ */ new Set(["skw", "sbw"]);
+var SUPRA_PROTHESE = /* @__PURE__ */ new Set([
+	"sew",
+	"sow",
+	"stw"
+]);
+/**
+* Zähne, an denen eine Suprakonstruktion erneuert wird (Befunde 7.1, 7.2, 7.5). Das ist andersartig: Auf dem HKP
+* bleibt Zeile R leer, die Suprakonstruktion steht in Zeile TP (BMV-Z Anlage 14d). Ausgenommen sind die Ausnahmefälle
+* Nr. 36 ZE-Richtlinie: Befund 7.6 (atrophierter zahnloser Kiefer) und die von der Praxis gesetzte Einzelzahnlücke
+* (klinisch.supraRegel, Befund 7.1) – dort ist die Suprakonstruktion Regelversorgung.
+* Im Plan selbst trägt Zeile R das Kürzel weiter – als Rechengrundlage für Festzuschuss und Leistungen.
+*/
+function supraErneuerung(plan) {
+	return ALLE_ZAEHNE$6.filter((z) => {
+		const v = plan.zaehne[z];
+		if (!v || !(v.TP.trim() || v.R.trim()).toUpperCase().startsWith("S")) return false;
+		const b = v.B.trim().toLowerCase();
+		if (SUPRA_FESTSITZEND.has(b)) return !supraAlsRegelversorgung(plan.zaehne, plan.klinisch, z);
+		return SUPRA_PROTHESE.has(b) && !(kieferVon$5(z) === "OK" ? plan.klinisch?.atrophieOK : plan.klinisch?.atrophieUK);
+	});
+}
+/** Zähne, deren Planung andersartig gegenüber der Regelversorgung ist: abweichende Zeile TP oder erneuerte Suprakonstruktion */
 function andersartigeZaehne(plan) {
 	const eintraege = Object.entries(plan.zaehne);
 	const prothesenKiefer = new Set(eintraege.filter(([, v]) => v.R === "E").map(([z]) => kieferVon$5(z)));
-	return new Set(eintraege.filter(([z, v]) => v.TP.trim() && andersartig(v.R, v.TP, prothesenKiefer.has(kieferVon$5(z)))).map(([z]) => z));
+	return /* @__PURE__ */ new Set([...eintraege.filter(([z, v]) => v.TP.trim() && andersartig(v.R, v.TP, prothesenKiefer.has(kieferVon$5(z)))).map(([z]) => z), ...supraErneuerung(plan)]);
 }
 /**
 * Direktabrechnung (Festzuschuss von der Kasse an den Versicherten): bei andersartiger Versorgung;
@@ -5124,7 +6395,8 @@ function rollenMaterial(plan, positionen, listen) {
 	};
 	const prothesenKiefer = ["OK", "UK"].filter((k) => positionen.some((p) => p.zahn === k && PROTHESE$1(p)));
 	for (const k of prothesenKiefer) {
-		const ersetzt = Object.entries(plan.zaehne).filter(([z, v]) => kieferVon$5(z) === k && (v.TP.trim() || v.R || "").toUpperCase() === "E").map(([z]) => z);
+		const total = plan.befunde.some((b) => /^4\.[1-4]$/.test(b.nr) && b.zahnGebiet === k);
+		const ersetzt = Object.entries(plan.zaehne).filter(([z, v]) => kieferVon$5(z) === k && (v.TP.trim() || v.R || "").toUpperCase() === "E" && !(total && z[1] === "8" && !v.TP.trim())).map(([z]) => z);
 		const laborPos = positionen.find((p) => p.zahn === k && (p.ebene === "BEL" || p.ebene === "BEB"));
 		const labor = laborPos ? laborVon(laborPos, plan) : plan.einstellungen.labor === "praxis" ? "eigen" : "fremd";
 		dazu("zahn-front", k, ersetzt.filter((z) => /^[1-4][1-3]$/.test(z)).length, labor);
@@ -5158,7 +6430,9 @@ function berechnen(plan, listen) {
 	});
 	const positionen = allePositionen.map((p) => positionBerechnen(p, listen, plan));
 	const summe = (f) => runden$11(positionen.filter(f).reduce((s, p) => s + p.betrag, 0));
-	const bemaHonorar = summe((p) => p.ebene === "BEMA");
+	const nachPunkten = (p) => p.ebene === "BEMA" && p.punktwert !== void 0;
+	const bemaPunkte = positionen.filter((p) => p.ebene === "BEMA").reduce((s, p) => s + (p.punkte ?? 0) * p.anzahl, 0);
+	const bemaHonorar = runden$11(runden$11(positionen.filter(nachPunkten).reduce((s, p) => s + (p.punkte ?? 0) * p.anzahl, 0) * (listen.bema?.punktwert ?? 0)) + summe((p) => p.ebene === "BEMA" && !nachPunkten(p)));
 	const gozHonorar = summe((p) => p.ebene === "GOZ");
 	const belNetto = summe((p) => p.ebene === "BEL");
 	const bebNetto = summe((p) => p.ebene === "BEB");
@@ -5178,7 +6452,6 @@ function berechnen(plan, listen) {
 	const laborMwst = runden$11(eigenMwst + fremdMwst + materialMwst);
 	const materialUndLabor = runden$11(eigenNetto + fremdNetto + laborMwst + material);
 	const gesamt = runden$11(bemaHonorar + gozHonorar + materialUndLabor);
-	const bemaPunkte = positionen.filter((p) => p.ebene === "BEMA").reduce((s, p) => s + (p.punkte ?? 0) * p.anzahl, 0);
 	const stufe = plan.zuschuss.haertefall ? "100" : plan.zuschuss.bonus;
 	const befunde = plan.befunde.map((b) => {
 		const e = finden(listen.fz, b.nr);
@@ -5218,7 +6491,8 @@ function berechnen(plan, listen) {
 	});
 	for (const p of positionen) if (p.fehler) hinweise.push({
 		stufe: "fehler",
-		text: p.fehler
+		text: p.fehler,
+		ids: [p.id]
 	});
 	const richtpreise = [...new Set(positionen.filter((p) => p.richtpreis).map((p) => p.nr))].sort();
 	if (richtpreise.length) hinweise.push({
@@ -5228,6 +6502,10 @@ function berechnen(plan, listen) {
 	for (const b of befunde) if (b.fehler) hinweise.push({
 		stufe: "fehler",
 		text: b.fehler
+	});
+	for (const f of befundFehler(plan)) hinweise.push({
+		stufe: "fehler",
+		text: `Keine Regelversorgung gesetzt – ${f} Bitte Zeile B prüfen.`
 	});
 	if (!plan.befunde.length) hinweise.push({
 		stufe: "fehler",
@@ -5260,11 +6538,15 @@ function berechnen(plan, listen) {
 		const f = p.faktor ?? 0;
 		if (f > 3.5) hinweise.push({
 			stufe: "warnung",
-			text: `GOZ ${p.nr} (Zahn ${p.zahn || "–"}): Faktor ${f} über 3,5 – schriftliche Vereinbarung nach § 2 GOZ vor Behandlung nötig.`
+			text: `GOZ ${p.nr} (Zahn ${p.zahn || "–"}): Faktor ${f} über 3,5 – schriftliche Vereinbarung nach § 2 GOZ vor Behandlung nötig.`,
+			ids: [p.id],
+			art: "faktor_ueber_35"
 		});
 		if (f < 1) hinweise.push({
 			stufe: "fehler",
-			text: `GOZ ${p.nr}: Faktor unter 1,0 ist nicht zulässig.`
+			text: `GOZ ${p.nr}: Faktor unter 1,0 ist nicht zulässig.`,
+			ids: [p.id],
+			art: "faktor_unter_1"
 		});
 	}
 	const begruendet = positionen.filter((p) => p.ebene === "GOZ" && p.faktorBegruendung);
@@ -5279,7 +6561,8 @@ function berechnen(plan, listen) {
 	for (const p of positionen) if (p.ebene === "GOZ" && p.nr === "9050") for (const z of p.zahn.split(/[^0-9]+/).filter(Boolean)) je9050.set(z, (je9050.get(z) ?? 0) + p.anzahl);
 	for (const [z, n] of je9050) if (n > 3) hinweise.push({
 		stufe: "warnung",
-		text: `GOZ 9050 an Implantat ${z}: ${n}× – höchstens dreimal je Implantat und einmal je Sitzung.`
+		text: `GOZ 9050 an Implantat ${z}: ${n}× – höchstens dreimal je Implantat und einmal je Sitzung.`,
+		ids: positionen.filter((p) => p.ebene === "GOZ" && p.nr === "9050" && p.zahn.split(/[^0-9]+/).includes(z)).map((p) => p.id)
 	});
 	const ohne9050 = implantatZaehne$1(plan.zaehne).filter((z) => !je9050.has(z) && positionen.some((p) => p.ebene === "GOZ" && p.zahn.split(/[^0-9]+/).includes(z)));
 	if (ohne9050.length) hinweise.push({
@@ -5303,13 +6586,21 @@ function berechnen(plan, listen) {
 		stufe: "info",
 		text: direkt.direkt ? `Direktabrechnung: andersartige Versorgung${direkt.anteil < 1 ? ` (${Math.round(direkt.anteil * 100)} % des Honorars andersartig)` : ""} – der Patient erhält die Rechnung über die Gesamtkosten, die Kasse zahlt ihm den Festzuschuss (Vordruck 3e).` : `Mischfall: nur ${Math.round(direkt.anteil * 100)} % des Honorars andersartig (Grenze 50 %) – Abrechnung des Festzuschusses über die KZV, keine Direktabrechnung.`
 	});
+	const supra = supraErneuerung(plan);
+	if (supra.length && versorgungsart === "andersartig") hinweise.push({
+		stufe: "info",
+		text: `Erneuerung der Suprakonstruktion (${supra.join(", ")}): andersartige Versorgung. Auf dem HKP bleibt Zeile R an diesen Zähnen leer, die Suprakonstruktion steht in Zeile TP (BMV-Z Anlage 14d) – so geht der Plan auch an das PVS. Regelversorgung ist sie nur im Ausnahmefall nach Nr. 36 ZE-Richtlinie.`
+	});
 	if (plan.zuschuss.haertefall && versorgungsart !== "regel") hinweise.push({
 		stufe: "info",
 		text: "Härtefall bei gleich-/andersartiger Versorgung: Zuschuss ist auf den Festzuschuss in Höhe von 100 % begrenzt."
 	});
-	if (positionen.some(GIPSMODELL) && positionen.some((p) => p.ebene === "BEB" && p.nr === "0009")) hinweise.push({
+	const gedruckt = (p) => p.ebene === "BEB" && p.nr === "0009";
+	if (positionen.some(GIPSMODELL) && positionen.some(gedruckt)) hinweise.push({
 		stufe: "fehler",
-		text: "Gipsmodell und gedrucktes Modell (BEB 0009) zugleich – entweder klassische Abformung oder Intraoralscan, nie beide Modelle."
+		text: "Gipsmodell und gedrucktes Modell (BEB 0009) zugleich – entweder klassische Abformung oder Intraoralscan, nie beide Modelle.",
+		ids: positionen.filter((p) => GIPSMODELL(p) || gedruckt(p)).map((p) => p.id),
+		art: "ausschluss"
 	});
 	if (!plan.verwaltung.herstellungsort.trim()) hinweise.push({
 		stufe: "warnung",
@@ -5349,851 +6640,6 @@ function berechnen(plan, listen) {
 		},
 		hinweise,
 		zusatzNichtAngesetzt: zusatz.nichtAngesetzt
-	};
-}
-//#endregion
-//#region ../ZE/HKP/src/engine/reparaturen.ts
-/**
-* Wiederherstellungen und Erweiterungen nach den Berechnungsbeispielen des KZBV-Kompendiums
-* (Befundklasse 6, 7.3, 7.4, 7.7). Bei Wiederherstellungen bleibt Zeile B leer.
-*/
-var REPARATUR_ARTEN = [
-	{
-		id: "6.0",
-		titel: "Prothese: Wiederherstellung ohne Abformung und ohne Labor (z. B. Klammer aktivieren)",
-		gruppe: "Prothese",
-		je: "kiefer",
-		honorar: () => [[
-			"BEMA",
-			"100a",
-			1
-		]],
-		labor: () => [],
-		befunde: () => [["6.0", 1]]
-	},
-	{
-		id: "6.1",
-		titel: "Prothese: Reparatur ohne Abformung (z. B. Sprung)",
-		gruppe: "Prothese",
-		je: "kiefer",
-		honorar: () => [[
-			"BEMA",
-			"100a",
-			1
-		]],
-		labor: () => [[
-			"BEL",
-			"8010",
-			1
-		], [
-			"BEL",
-			"8021",
-			1
-		]],
-		befunde: () => [["6.1", 1]]
-	},
-	{
-		id: "6.2",
-		titel: "Prothese: Reparatur mit Abformung, Kunststoffbereich (z. B. Bruch)",
-		gruppe: "Prothese",
-		je: "kiefer",
-		honorar: () => [[
-			"BEMA",
-			"100b",
-			1
-		]],
-		labor: () => [
-			[
-				"BEL",
-				"0010",
-				1
-			],
-			[
-				"BEL",
-				"8010",
-				1
-			],
-			[
-				"BEL",
-				"8022",
-				1
-			]
-		],
-		befunde: () => [["6.2", 1]]
-	},
-	{
-		id: "6.3",
-		titel: "Prothese: Reparatur im gegossenen Metallbereich (z. B. Klammer, Halteelement)",
-		gruppe: "Prothese",
-		je: "kiefer",
-		honorar: () => [[
-			"BEMA",
-			"100b",
-			1
-		]],
-		labor: () => [
-			[
-				"BEL",
-				"0010",
-				1
-			],
-			[
-				"BEL",
-				"8010",
-				1
-			],
-			[
-				"BEL",
-				"8070",
-				1
-			]
-		],
-		befunde: () => [["6.3", 1]]
-	},
-	{
-		id: "6.4",
-		titel: "Prothese erweitern, Kunststoffbereich (Zähne angeben)",
-		gruppe: "Prothese",
-		je: "zahn",
-		honorar: () => [[
-			"BEMA",
-			"100b",
-			1
-		]],
-		labor: (n) => [
-			[
-				"BEL",
-				"0010",
-				1
-			],
-			[
-				"BEL",
-				"8010",
-				1
-			],
-			[
-				"BEL",
-				"8023",
-				n
-			]
-		],
-		befunde: (n) => [["6.4", 1], ...n > 1 ? [["6.4.1", n - 1]] : []]
-	},
-	{
-		id: "6.5",
-		titel: "Prothese erweitern, gegossener Metallbereich (Zähne angeben)",
-		gruppe: "Prothese",
-		je: "zahn",
-		honorar: () => [[
-			"BEMA",
-			"100b",
-			1
-		]],
-		labor: (n) => [
-			[
-				"BEL",
-				"0010",
-				1
-			],
-			[
-				"BEL",
-				"8010",
-				1
-			],
-			[
-				"BEL",
-				"8023",
-				n
-			],
-			[
-				"BEL",
-				"8070",
-				1
-			]
-		],
-		befunde: (n) => [["6.5", 1], ...n > 1 ? [["6.5.1", n - 1]] : []],
-		hinweis: "Neue gegossene Halte- und Stützvorrichtung ggf. mit BEMA 98h ergänzen."
-	},
-	{
-		id: "6.6",
-		titel: "Teilprothese unterfüttern (verändertes Prothesenlager)",
-		gruppe: "Prothese",
-		je: "kiefer",
-		honorar: () => [[
-			"BEMA",
-			"100d",
-			1
-		]],
-		labor: () => [[
-			"BEL",
-			"0010",
-			1
-		], [
-			"BEL",
-			"8090",
-			1
-		]],
-		befunde: () => [["6.6", 1]]
-	},
-	{
-		id: "6.7",
-		titel: "Totalprothese/Deckprothese unterfüttern mit funktioneller Randgestaltung",
-		gruppe: "Prothese",
-		je: "kiefer",
-		honorar: (_, k) => [[
-			"BEMA",
-			k === "OK" ? "100e" : "100f",
-			1
-		]],
-		labor: () => [[
-			"BEL",
-			"0010",
-			1
-		], [
-			"BEL",
-			"8090",
-			1
-		]],
-		befunde: () => [["6.7", 1]]
-	},
-	{
-		id: "6.8-krone",
-		titel: "Krone wiedereinsetzen (je Zahn)",
-		gruppe: "Festsitzend",
-		je: "zahn",
-		honorar: (n) => [[
-			"BEMA",
-			"24a",
-			n
-		]],
-		labor: () => [],
-		befunde: (n) => [["6.8", n]]
-	},
-	{
-		id: "6.8-bruecke",
-		titel: "Brücke wiedereinsetzen (Brückenanker angeben)",
-		gruppe: "Festsitzend",
-		je: "zahn",
-		honorar: (n) => [[
-			"BEMA",
-			n > 2 ? "95b" : "95a",
-			1
-		]],
-		labor: () => [],
-		befunde: (n) => [["6.8", n]]
-	},
-	{
-		id: "6.8.1",
-		titel: "Adhäsivbrücke wiederbefestigen (je Flügel)",
-		gruppe: "Festsitzend",
-		je: "zahn",
-		honorar: () => [],
-		labor: (n) => [[
-			"BEL",
-			"1550",
-			n
-		]],
-		befunde: (n) => [["6.8.1", n]],
-		hinweis: "Adhäsivbrücke wiederbefestigen: zahnärztliche Leistung bitte ergänzen."
-	},
-	{
-		id: "6.9-krone",
-		titel: "Facette/Verblendung an Krone oder Sekundärteleskop erneuern (Verblendbereich)",
-		gruppe: "Festsitzend",
-		je: "zahn",
-		honorar: (n) => [[
-			"BEMA",
-			"24b",
-			n
-		]],
-		labor: (n) => [[
-			"BEL",
-			"8200",
-			n
-		], [
-			"BEL",
-			"1620",
-			n
-		]],
-		befunde: (n) => [["6.9", n]]
-	},
-	{
-		id: "6.9-bruecke",
-		titel: "Facette/Verblendung an Brückenanker oder -glied erneuern (Verblendbereich)",
-		gruppe: "Festsitzend",
-		je: "zahn",
-		honorar: (n) => [[
-			"BEMA",
-			"95c",
-			n
-		]],
-		labor: (n) => [[
-			"BEL",
-			"8200",
-			n
-		], [
-			"BEL",
-			"1620",
-			n
-		]],
-		befunde: (n) => [["6.9", n]]
-	},
-	{
-		id: "7.3",
-		titel: "Implantatkrone: Facette/Verblendung wiederherstellen",
-		gruppe: "Implantat",
-		je: "zahn",
-		honorar: (n) => [[
-			"GOZ",
-			"2320",
-			n
-		]],
-		labor: (n) => [[
-			"BEB",
-			"8201",
-			n
-		], [
-			"BEB",
-			"2611",
-			n
-		]],
-		befunde: (n) => [["7.3", n]],
-		hinweis: "Implantatkrone: GOZ statt BEMA; im Ausnahmefall nach Nr. 36 ZE-Richtlinie BEMA 24b (i)."
-	},
-	{
-		id: "7.4",
-		titel: "Implantatkrone/-brückenanker wiedereingliedern",
-		gruppe: "Implantat",
-		je: "zahn",
-		honorar: (n) => [[
-			"GOZ",
-			"2310",
-			n
-		]],
-		labor: () => [],
-		befunde: (n) => [["7.4", n]],
-		hinweis: "Implantatkrone: GOZ statt BEMA; im Ausnahmefall nach Nr. 36 ZE-Richtlinie BEMA 24a (i)."
-	},
-	{
-		id: "7.7",
-		titel: "Implantatgetragene Prothese wiederherstellen",
-		gruppe: "Implantat",
-		je: "kiefer",
-		honorar: () => [[
-			"GOZ",
-			"5260",
-			1
-		]],
-		labor: () => [[
-			"BEB",
-			"8011",
-			1
-		], [
-			"BEB",
-			"8022",
-			1
-		]],
-		befunde: () => [["7.7", 1]],
-		hinweis: "Implantatgetragene Prothese: GOZ statt BEMA; im Ausnahmefall nach Nr. 36 ZE-Richtlinie BEMA 100a/100b (i)."
-	}
-];
-var reparaturArt = (id) => REPARATUR_ARTEN.find((a) => a.id === id);
-/** Festzuschuss-Befunde und Leistungen aller eingetragenen Wiederherstellungen */
-function reparaturenAnwenden(reparaturen) {
-	const befunde = [];
-	const positionen = [];
-	const hinweise = [];
-	reparaturen.forEach((r, i) => {
-		const art = reparaturArt(r.art);
-		if (!art) return;
-		const { zaehne, kiefer } = gebietAufloesen(r.gebiet);
-		if (!kiefer.size) {
-			hinweise.push(`Wiederherstellung „${art.titel}“: bitte ${art.je === "kiefer" ? "Kiefer (OK/UK)" : "Zähne"} angeben.`);
-			return;
-		}
-		if (art.je === "zahn" && !zaehne.length) {
-			hinweise.push(`Wiederherstellung „${art.titel}“: bitte die betroffenen Zähne angeben.`);
-			return;
-		}
-		const k = [...kiefer][0];
-		const gebiet = art.je === "kiefer" ? k : [...zaehne].sort((x, y) => ALLE_ZAEHNE$6.indexOf(x) - ALLE_ZAEHNE$6.indexOf(y)).join(",");
-		const n = art.je === "kiefer" ? 1 : zaehne.length;
-		let j = 0;
-		const pos = ([ebene, nr, anzahl]) => ({
-			id: `rep-${i}-${j++}`,
-			ebene,
-			nr,
-			zahn: gebiet,
-			anzahl,
-			auto: true
-		});
-		for (const [nr, anzahl] of art.befunde(n)) befunde.push({
-			id: `rep-${i}-b${nr}`,
-			nr,
-			zahnGebiet: gebiet,
-			anzahl,
-			auto: true
-		});
-		positionen.push(...art.honorar(n, k).map(pos), ...art.labor(n).map(pos));
-		if (art.hinweis) hinweise.push(art.hinweis);
-	});
-	return {
-		befunde,
-		positionen,
-		hinweise
-	};
-}
-//#endregion
-//#region ../ZE/HKP/src/engine/regeln.ts
-var zaehler = 0;
-var id$51 = () => `auto-${Date.now().toString(36)}-${(zaehler++).toString(36)}`;
-function pos(ebene, nr, zahn, anzahl = 1) {
-	return {
-		id: id$51(),
-		ebene,
-		nr,
-		zahn,
-		anzahl,
-		auto: true
-	};
-}
-function befund(nr, zahnGebiet, anzahl = 1) {
-	return {
-		id: id$51(),
-		nr,
-		zahnGebiet,
-		anzahl,
-		auto: true
-	};
-}
-var kuerzel = (z) => (z?.B ?? "").trim().toLowerCase();
-/** i: Implantat ohne Suprakonstruktion. ix: schon als nicht erhaltungswürdig markiert. */
-var implantatNackt = (k) => k === "i" || k === "ix";
-/** Analysiert einen Kiefer: vorhandene Zähne, Lücken, Freiend */
-function kieferAnalyse(reihe, zaehne) {
-	const sitz = reihe.filter((z) => kuerzel(zaehne[z]) !== ")(");
-	const fehlt = (z) => FEHLEND.has(kuerzel(zaehne[z]));
-	const vorhanden = sitz.filter((z) => !fehlt(z) && !implantatNackt(kuerzel(zaehne[z])));
-	const fehlendOhne8 = sitz.filter((z) => fehlt(z) && !istWeisheitszahn$1(z));
-	const luecken = [];
-	let start = -1;
-	for (let i = 0; i < sitz.length; i++) if (fehlt(sitz[i])) {
-		if (start < 0) start = i;
-	} else {
-		if (start > 0) luecken.push({
-			zaehne: sitz.slice(start, i),
-			vor: sitz[start - 1],
-			nach: sitz[i]
-		});
-		start = -1;
-	}
-	const freiendSeiten = [];
-	for (const seite of [sitz, [...sitz].reverse()]) {
-		const distal = [];
-		for (const z of seite) {
-			if (!fehlt(z)) break;
-			distal.push(z);
-		}
-		const ohne8 = distal.filter((z) => !istWeisheitszahn$1(z));
-		const bedarf = ohne8.some((z) => VERSORGUNG_NOETIG.has(kuerzel(zaehne[z])));
-		if (ohne8.length >= 2 || ohne8.length === 1 && bedarf && kuerzel(zaehne[ohne8[0]]) !== "f") freiendSeiten.push({
-			zaehne: ohne8,
-			bedarf
-		});
-	}
-	return {
-		sitz,
-		vorhanden,
-		fehlendOhne8,
-		luecken,
-		freiendSeiten,
-		fehlt
-	};
-}
-/**
-* Endpfeiler einer bis zum Eckzahn oder ersten Prämolaren verkürzten oder unterbrochenen Zahnreihe
-* (mindestens zwei nebeneinander fehlende Zähne distal davon) – Voraussetzung für Befund 3.2.
-*/
-function endpfeiler32(seite, fehlt) {
-	const anPosition = (p) => seite.find((z) => Number(z[1]) === p);
-	const fehltPos = (p) => {
-		const z = anPosition(p);
-		return !z || fehlt(z);
-	};
-	for (const p of [4, 3]) {
-		const z = anPosition(p);
-		if (z && !fehlt(z) && fehltPos(p + 1) && fehltPos(p + 2)) return z;
-	}
-}
-var IMPLANTAT_ERNEUERUNG = /* @__PURE__ */ new Set(["skw", "sbw"]);
-var IMPLANTAT_PROTHESE = /* @__PURE__ */ new Set([
-	"sew",
-	"sow",
-	"stw"
-]);
-var istImplantat$1 = (k) => k.startsWith("s");
-/** Alle planbezogenen Eingaben der Regelengine außer dem Zahnschema */
-var regelOptionen = (plan) => ({
-	...plan.weitere,
-	klinisch: plan.klinisch,
-	reparaturen: plan.reparaturen
-});
-var KRONE_R = /^(K|KV|KH|KVH|PK|T|TV|T2|T2V|R)$/;
-/** Zuschlagsbefunde aus klinischen Angaben (1.4, 1.5, 2.6, 4.5, 4.9, 7.6) */
-function zuschlaegeAnsetzen(k, R, anker, befunde, positionen, hinweise) {
-	const hatKrone = (z) => KRONE_R.test(R[z] ?? "") || anker.has(z);
-	const spaeter = new Set(k.stiftNachtraeglich ?? []);
-	const stift = (nr, z, ...ps) => {
-		const n = spaeter.has(z) ? { nachtraeglich: true } : {};
-		befunde.push({
-			...befund(nr, z),
-			...n
-		});
-		positionen.push(...ps.map((p) => ({
-			...p,
-			...n
-		})));
-		if (!hatKrone(z)) hinweise.push(`Zahn ${z}: Stiftaufbau (${nr}) ohne geplante Krone – Befund nur zusammen mit einer Überkronung ansetzbar.`);
-	};
-	const gesehen = /* @__PURE__ */ new Set();
-	for (const [liste, nr, ps] of [
-		[
-			k.stiftKonfektioniert,
-			"1.4",
-			(z) => [pos("BEMA", "18a", z)]
-		],
-		[
-			k.stiftGegossen,
-			"1.5",
-			(z) => [pos("BEMA", "18b", z), pos("BEL", "1050", z)]
-		],
-		[
-			k.stiftAdhaesiv,
-			"1.4",
-			(z) => [
-				pos("GOZ", "2180", z),
-				pos("GOZ", "2195", z),
-				pos("GOZ", "2197", z)
-			]
-		]
-	]) for (const z of liste ?? []) {
-		if (gesehen.has(z)) {
-			hinweise.push(`Zahn ${z}: mehrere Stiftaufbauten angegeben – je Zahn nur ein Befund 1.4 oder 1.5.`);
-			continue;
-		}
-		gesehen.add(z);
-		stift(nr, z, ...ps(z));
-	}
-	for (const z of spaeter) if (!gesehen.has(z)) hinweise.push(`Zahn ${z}: als nachträglicher Stiftbefund markiert, aber kein Stiftaufbau angegeben.`);
-	const disparallel = new Set(k.disparallel ?? []);
-	const luecken = befunde.filter((b) => /^2\.[1-5]$/.test(b.nr));
-	for (const z of disparallel) if (!anker.has(z)) hinweise.push(`Zahn ${z}: als disparallel markiert, ist aber kein Brückenanker (2.6 nur bei festsitzender Brücke).`);
-	for (const l of luecken) {
-		const pfeiler = l.zahnGebiet.split("-").find((z) => disparallel.has(z));
-		if (!pfeiler) continue;
-		befunde.push(befund("2.6", l.zahnGebiet));
-		positionen.push(pos("BEMA", "91e", pfeiler), pos("BEL", "1341", pfeiler));
-	}
-	const total = (kiefer) => befunde.some((b) => /^4\.[1-4]$/.test(b.nr) && b.zahnGebiet === kiefer);
-	for (const kiefer of ["OK", "UK"]) {
-		if (!k[kiefer === "OK" ? "metallbasisOK" : "metallbasisUK"]) continue;
-		if (total(kiefer)) {
-			befunde.push(befund("4.5", kiefer));
-			positionen.push(pos("BEMA", "98e", kiefer), pos("BEL", "2010", kiefer));
-		} else hinweise.push(`${kiefer}: Metallbasis (4.5) nur bei Total- oder schleimhautgetragener Deckprothese (Befund 4.1–4.4), nicht bei Modellguss.`);
-	}
-	if (k.stuetzstift) {
-		const kiefer = ["OK", "UK"].filter(total);
-		if (kiefer.length) {
-			befunde.push(befund("4.9", kiefer.join(",")));
-			positionen.push(pos("BEMA", "98d", kiefer[0]), pos("BEL", "0214", kiefer[0]), pos("BEL", "0230", kiefer[0]));
-		} else hinweise.push("Stützstiftregistrierung (4.9) nur bei Total- oder schleimhautgetragener Deckprothese (Befund 4.1–4.4).");
-	}
-	for (const kiefer of ["OK", "UK"]) {
-		if (!k[kiefer === "OK" ? "atrophieOK" : "atrophieUK"]) continue;
-		if (!befunde.some((b) => b.nr === "7.5" && b.zahnGebiet === kiefer)) {
-			hinweise.push(`${kiefer}: atrophierter Kiefer (7.6) nur als Zuschlag zu Befund 7.5 (implantatgetragene Prothese).`);
-			continue;
-		}
-		const konnektoren = Object.entries(R).filter(([z, r]) => kieferVon$5(z) === kiefer && (r === "SO" || r === "ST")).length;
-		if (!konnektoren) {
-			hinweise.push(`${kiefer}: 7.6 je implantatgetragenem Konnektor – im Zahnschema keine Konnektoren (sow/stw) eingetragen.`);
-			continue;
-		}
-		befunde.push(befund("7.6", kiefer, Math.min(konnektoren, 4)));
-		if (konnektoren > 4) hinweise.push(`${kiefer}: 7.6 höchstens viermal je Kiefer (${konnektoren} Konnektoren).`);
-		hinweise.push(`${kiefer}: Ausnahmefall Nr. 36 ZE-Richtlinie (atrophierter zahnloser Kiefer) – Regelversorgung nach BEMA mit Implantat-Kennzeichnung, bitte Leistungen prüfen.`);
-	}
-}
-function lueckeErsetzen(z, optionen) {
-	return !optionen.nichtErsetzen?.includes(z);
-}
-function regelversorgungErmitteln(zaehne, optionen = {}) {
-	zaehler = 0;
-	const R = {};
-	const befunde = [];
-	const positionen = [];
-	const hinweise = [];
-	const anker = /* @__PURE__ */ new Set();
-	const glieder = /* @__PURE__ */ new Set();
-	const teleskope = /* @__PURE__ */ new Set();
-	const verblend27 = [];
-	let festsitzend = false;
-	const prothesenKiefer = [];
-	const teleskopAnker = (z, nr) => {
-		teleskope.add(z);
-		befunde.push(befund(nr, z));
-		R[z] = imVerblendbereich(z) ? "TV" : "T";
-		if (imVerblendbereich(z)) befunde.push(befund("4.7", z));
-		positionen.push(pos("BEMA", "91d", z), pos("BEMA", "19", z), pos("BEL", "1200", z));
-		if (imVerblendbereich(z)) positionen.push(pos("BEL", "1620", z));
-	};
-	const dran = (k) => !optionen.nurKiefer?.length || optionen.nurKiefer.includes(k);
-	for (const [kiefer, reihe] of [["OK", OBERKIEFER$5], ["UK", UNTERKIEFER$5]]) {
-		if (!dran(kiefer)) continue;
-		const a = kieferAnalyse(reihe, zaehne);
-		const kieferName = kiefer === "OK" ? "Oberkiefer" : "Unterkiefer";
-		const versorgungsLuecken = a.luecken.filter((l) => l.zaehne.some((z) => VERSORGUNG_NOETIG.has(kuerzel(zaehne[z]))));
-		const neuVersorgung = versorgungsLuecken.length > 0 || a.freiendSeiten.some((f) => f.bedarf);
-		for (const z of a.sitz) if (kuerzel(zaehne[z]) === "x" && lueckeErsetzen(z, optionen)) hinweise.push(`Zahn ${z} ist nicht erhaltungswürdig (x) und wird als fehlend geplant.`);
-		if (kiefer === "OK" ? optionen.interimOK : optionen.interimUK) {
-			const luecken = a.fehlendOhne8.filter((z) => !istImplantat$1(kuerzel(zaehne[z])) && lueckeErsetzen(z, optionen));
-			const n = luecken.length;
-			if (a.vorhanden.length === 0) befunde.push(befund("5.4", kiefer));
-			else if (n > 0) befunde.push(befund(n <= 4 ? "5.1" : n <= 8 ? "5.2" : "5.3", kiefer));
-			if (a.vorhanden.length === 0) positionen.push(pos("BEMA", kiefer === "OK" ? "97a" : "97b", kiefer));
-			else if (n > 0) positionen.push(pos("BEMA", n <= 4 ? "96a" : n <= 8 ? "96b" : "96c", kiefer));
-			for (const z of luecken) R[z] = "E";
-			if (n > 0) hinweise.push(`${kieferName}: Interimsprothese (Befund 5.x) – zahntechnische Leistungen bitte ergänzen.`);
-			else hinweise.push(`${kieferName}: Interimsversorgung angekreuzt, aber kein fehlender Zahn im Befund.`);
-			continue;
-		}
-		const t2w = a.sitz.filter((z) => kuerzel(zaehne[z]) === "t2w");
-		if (t2w.length && neuVersorgung) hinweise.push(`${kieferName}: t2w bei Neuversorgung des Kiefers – das Teleskop wird mit der neuen Prothese geplant; 6.10 nur bei Erhalt der Prothese.`);
-		else if (t2w.length) {
-			for (const z of t2w) {
-				const verblend = imVerblendbereich(z);
-				teleskope.add(z);
-				R[z] = verblend ? "T2V" : "T2";
-				befunde.push(befund("6.10", z));
-				if (verblend) befunde.push(befund("4.7", z));
-				positionen.push(pos("BEMA", "91d", z), pos("BEL", "1201", z));
-				if (verblend) positionen.push(pos("BEL", "1620", z));
-			}
-			befunde.push(befund("6.3", kiefer));
-			positionen.push(pos("BEMA", "100b", kiefer), pos("BEL", "0010", kiefer), pos("BEL", "8010", kiefer), pos("BEL", "8070", kiefer));
-			hinweise.push(`${kieferName}: Sekundärteleskop ${t2w.join(", ")} erneuern (6.10) mit Einarbeitung in die Prothese (6.3, Modellgussbasis). Bei schleimhautgetragener Deckprothese stattdessen 6.2.`);
-		}
-		const zahnlosTrotzImplantat = a.vorhanden.length === 0 && a.sitz.some((z) => implantatNackt(kuerzel(zaehne[z])));
-		if (!neuVersorgung && !zahnlosTrotzImplantat) continue;
-		if (a.vorhanden.length <= 3) {
-			const nr = a.vorhanden.length === 0 ? kiefer === "OK" ? "4.2" : "4.4" : kiefer === "OK" ? "4.1" : "4.3";
-			befunde.push(befund(nr, kiefer));
-			const luecke = (z) => a.fehlt(z) || implantatNackt(kuerzel(zaehne[z]));
-			for (const z of a.sitz) if (luecke(z) && !istWeisheitszahn$1(z) && kuerzel(zaehne[z]) !== "rw" && !istImplantat$1(kuerzel(zaehne[z]))) R[z] = "E";
-			prothesenKiefer.push(kiefer);
-			positionen.push(pos("BEMA", kiefer === "OK" ? "97a" : "97b", kiefer));
-			positionen.push(pos("BEMA", kiefer === "OK" ? "98b" : "98c", kiefer));
-			const n = a.sitz.filter((z) => luecke(z) && !istWeisheitszahn$1(z)).length;
-			positionen.push(pos("BEL", "0010", kiefer, 2), pos("BEL", "0211", kiefer), pos("BEL", "0213", kiefer), pos("BEL", "0220", kiefer), pos("BEL", "0120", kiefer), pos("BEL", "3010", kiefer), pos("BEL", "3020", kiefer, n), pos("BEL", "3610", kiefer), pos("BEL", "3620", kiefer, n));
-			for (const z of a.vorhanden) {
-				const k = kuerzel(zaehne[z]);
-				if (k === "t" || istImplantat$1(k)) continue;
-				teleskopAnker(z, "4.6");
-			}
-			for (const z of a.sitz.filter((z) => kuerzel(zaehne[z]) === "rw")) {
-				befunde.push(befund("4.8", z));
-				R[z] = "R";
-				positionen.push(pos("BEMA", "90", z), pos("BEL", "1013", z), pos("BEL", "1343", z));
-			}
-			if (a.vorhanden.length > 0) hinweise.push(`${kieferName}: Restzahnbestand bis 3 Zähne – Kombinationsversorgung mit Teleskopkronen (4.6/4.7) angesetzt. Notwendigkeit der dentalen Verankerung bitte prüfen.`);
-			continue;
-		}
-		if (a.freiendSeiten.length === 0 && a.fehlendOhne8.length <= 4 && versorgungsLuecken.every((l) => l.zaehne.length <= 3 || l.zaehne.length === 4 && l.zaehne.every(istFrontzahn$4))) {
-			festsitzend = true;
-			let vorherige;
-			for (const l of versorgungsLuecken) {
-				if (!l.zaehne.some((z) => lueckeErsetzen(z, optionen))) continue;
-				const n = l.zaehne.length;
-				let nr = n === 1 ? "2.1" : n === 2 ? "2.2" : n === 3 ? "2.3" : "2.4";
-				if (n === 1 && vorherige && vorherige.nach === l.vor) nr = "2.5";
-				befunde.push(befund(nr, `${l.vor}-${l.nach}`));
-				for (const z of [l.vor, l.nach]) {
-					anker.add(z);
-					R[z] = imVerblendbereich(z) ? "KV" : "K";
-				}
-				for (const z of l.zaehne) {
-					glieder.add(z);
-					R[z] = imVerblendbereich(z) ? "BV" : "B";
-				}
-				positionen.push(pos("BEMA", "92", `${l.vor}-${l.nach}`));
-				vorherige = l;
-			}
-			continue;
-		}
-		befunde.push(befund("3.1", kiefer));
-		prothesenKiefer.push(kiefer);
-		const zuErsetzen = a.sitz.filter((z) => a.fehlt(z) && !istImplantat$1(kuerzel(zaehne[z])) && lueckeErsetzen(z, optionen) && (!istWeisheitszahn$1(z) || a.sitz.includes(`${z[0]}7`) && a.fehlt(`${z[0]}7`)));
-		for (const z of zuErsetzen) R[z] = "E";
-		const halte = /* @__PURE__ */ new Set();
-		for (let i = 0; i < a.sitz.length; i++) {
-			const z = a.sitz[i];
-			if (a.fehlt(z)) continue;
-			if (i > 0 && a.fehlt(a.sitz[i - 1]) || i < a.sitz.length - 1 && a.fehlt(a.sitz[i + 1])) halte.add(z);
-		}
-		const seite = (q) => a.sitz.filter((z) => q.includes(z[0])).sort((x, y) => Number(x[1]) - Number(y[1]));
-		const pfeiler32 = [endpfeiler32(seite(["1", "4"]), a.fehlt), endpfeiler32(seite(["2", "3"]), a.fehlt)];
-		if (pfeiler32[0] && pfeiler32[1]) {
-			for (const z of pfeiler32) {
-				halte.delete(z);
-				teleskopAnker(z, "3.2");
-			}
-			hinweise.push(`${kieferName}: Befund 3.2 – Kombinationsversorgung mit Teleskopkronen an ${pfeiler32.join(" und ")}. Notwendigkeit der dentalen Verankerung bitte prüfen.`);
-		}
-		for (const z of halte) R[z] = KRONE_NOETIG.has(kuerzel(zaehne[z])) ? imVerblendbereich(z) ? "KVH" : "KH" : "H";
-		const n = zuErsetzen.length;
-		positionen.push(pos("BEMA", n <= 4 ? "96a" : n <= 8 ? "96b" : "96c", kiefer));
-		positionen.push(pos("BEMA", "98g", kiefer));
-		if (halte.size) positionen.push(pos("BEMA", halte.size >= 2 ? "98h/2" : "98h/1", kiefer));
-		positionen.push(pos("BEL", "0010", kiefer, 2), pos("BEL", "0021", kiefer), pos("BEL", "0213", kiefer), pos("BEL", "0220", kiefer), pos("BEL", "0120", kiefer), pos("BEL", "2010", kiefer));
-		hinweise.push(`${kieferName}: Modellguss – BEMA 98a und BEL 0211 nur bei Abformung mit individuellem Löffel ergänzen (in den Berechnungsbeispielen des Kompendiums nicht enthalten).`);
-		if (halte.size) positionen.push(pos("BEL", "2031", [...halte].join(","), halte.size));
-		positionen.push(pos("BEL", "3010", kiefer), pos("BEL", "3030", kiefer, n), pos("BEL", "3610", kiefer), pos("BEL", "3620", kiefer, n));
-	}
-	for (const [kiefer, reihe] of [["OK", OBERKIEFER$5], ["UK", UNTERKIEFER$5]]) {
-		if (!dran(kiefer)) continue;
-		const natuerlich = (z) => {
-			if (!z) return false;
-			const k = kuerzel(zaehne[z]);
-			return !FEHLEND.has(k) && !istImplantat$1(k);
-		};
-		let n72 = 0;
-		for (let i = 0; i < reihe.length; i++) {
-			const z = reihe[i];
-			const k = kuerzel(zaehne[z]);
-			if (!IMPLANTAT_ERNEUERUNG.has(k)) continue;
-			if (k === "skw" && natuerlich(reihe[i - 1]) && natuerlich(reihe[i + 1])) befunde.push(befund("7.1", z));
-			else if (n72 < 4) {
-				befunde.push(befund("7.2", z));
-				n72++;
-			} else hinweise.push(`Zahn ${z}: Befund 7.2 ist höchstens viermal je Kiefer ansetzbar.`);
-			const verblend = imVerblendbereich(z);
-			R[z] = (k === "skw" ? "SK" : "SB") + (verblend ? "V" : "");
-			if (k === "skw" && verblend) befunde.push(befund("1.3", z));
-			const zuo = TP_ZUORDNUNG[R[z]];
-			if (zuo.goz) positionen.push(pos("GOZ", zuo.goz, z));
-			for (const b of zuo.beb) positionen.push(pos("BEB", b, z));
-		}
-		const prothese = reihe.filter((z) => IMPLANTAT_PROTHESE.has(kuerzel(zaehne[z])));
-		if (prothese.length) {
-			befunde.push(befund("7.5", kiefer));
-			for (const z of prothese) R[z] = kuerzel(zaehne[z]).slice(0, 2).toUpperCase();
-			const zahnlos = reihe.filter((z) => !istWeisheitszahn$1(z)).every((z) => !natuerlich(z));
-			const ersetzt = reihe.filter((z) => /^se/.test(kuerzel(zaehne[z]))).length;
-			const konnektoren = reihe.filter((z) => kuerzel(zaehne[z]) === "sow").length;
-			const sekundaer = reihe.filter((z) => kuerzel(zaehne[z]) === "stw").length;
-			if (zahnlos) {
-				positionen.push(pos("GOZ", kiefer === "OK" ? "5220" : "5230", kiefer), pos("GOZ", kiefer === "OK" ? "5180" : "5190", kiefer));
-				if (konnektoren) positionen.push(pos("GOZ", "5090", kiefer, konnektoren));
-				positionen.push(pos("BEB", "0018", kiefer), pos("BEB", "1108", kiefer), pos("BEB", "6001", kiefer), pos("BEB", "6002", kiefer, ersetzt), pos("BEB", "6301", kiefer), pos("BEB", "6302", kiefer, ersetzt));
-			} else {
-				positionen.push(pos("GOZ", "5210", kiefer));
-				if (sekundaer) positionen.push(pos("GOZ", "5100", kiefer, sekundaer));
-				positionen.push(pos("BEB", "0018", kiefer), pos("BEB", "4001", kiefer), pos("BEB", "6001", kiefer), pos("BEB", "6003", kiefer, ersetzt), pos("BEB", "6311", kiefer), pos("BEB", "6312", kiefer, ersetzt));
-			}
-			hinweise.push(`${kiefer === "OK" ? "Oberkiefer" : "Unterkiefer"}: Implantatgetragene Prothesenkonstruktion (Befund 7.5) – Leistungen nach GOZ/BEB vorgeschlagen, bitte prüfen. Natürliche Pfeiler (tw) werden gesondert geplant.`);
-		}
-		if (reihe.some((z) => IMPLANTAT_ERNEUERUNG.has(kuerzel(zaehne[z])))) hinweise.push(`${kiefer === "OK" ? "Oberkiefer" : "Unterkiefer"}: Suprakonstruktionen werden nach GOZ/BEB abgerechnet; der Festzuschuss richtet sich nach Befund 7.1/7.2. Implantologische Leistungen gehören nicht in den HKP.`);
-	}
-	for (const z of [...OBERKIEFER$5, ...UNTERKIEFER$5]) {
-		const k = kuerzel(zaehne[z]);
-		if (anker.has(z) || glieder.has(z) || teleskope.has(z)) continue;
-		if (KRONE_NOETIG.has(k)) {
-			festsitzend = true;
-			befunde.push(befund("1.1", z));
-			if (!R[z]?.endsWith("H")) R[z] = imVerblendbereich(z) ? "KV" : "K";
-			if (imVerblendbereich(z)) befunde.push(befund("1.3", z));
-			positionen.push(pos("BEMA", imVerblendbereich(z) ? "20b" : "20a", z), pos("BEMA", "19", z));
-		} else if (TEILKRONE_NOETIG.has(k)) {
-			festsitzend = true;
-			befunde.push(befund("1.2", z));
-			R[z] = "PK";
-			positionen.push(pos("BEMA", "20c", z), pos("BEMA", "19", z));
-		}
-	}
-	for (const z of anker) {
-		positionen.push(pos("BEMA", imVerblendbereich(z) ? "91b" : "91a", z), pos("BEMA", "19", z));
-		if (imVerblendbereich(z)) verblend27.push(z);
-	}
-	for (const z of glieder) {
-		positionen.push(pos("BEMA", "19", z));
-		if (imVerblendbereich(z)) verblend27.push(z);
-	}
-	if (verblend27.length) befunde.push(befund("2.7", verblend27.join(","), verblend27.length));
-	for (const z of Object.keys(R)) {
-		const r = R[z];
-		if (r === "K" || r === "KH") positionen.push(pos("BEL", "1021", z));
-		if (r === "KV" || r === "KVH") positionen.push(pos("BEL", "1024", z), pos("BEL", "1620", z));
-		if (r === "PK") positionen.push(pos("BEL", "1022", z));
-		if (r === "B") positionen.push(pos("BEL", "1100", z));
-		if (r === "BV") positionen.push(pos("BEL", "1100", z), pos("BEL", "1620", z));
-	}
-	const einheiten = Object.values(R).filter((r) => /^(K|KV|KH|KVH|PK|B|BV)$/.test(r)).length;
-	if (festsitzend && einheiten) {
-		const kiefer = new Set(Object.keys(R).filter((z) => /^(K|KV|KH|KVH|PK|B|BV)$/.test(R[z])).map((z) => z[0] <= "2" ? "OK" : "UK"));
-		positionen.push(pos("BEL", "0010", "", 1), pos("BEL", "0051", [...kiefer].join(","), kiefer.size), pos("BEL", "0120", ""));
-		positionen.push(pos("BEL", "9700", "", einheiten));
-	}
-	zuschlaegeAnsetzen(optionen.klinisch ?? {}, R, anker, befunde, positionen, hinweise);
-	const neuePlanung = befunde.some((b) => !b.nr.startsWith("6.") && !(b.nr === "4.7" && R[b.zahnGebiet]?.startsWith("T2")));
-	const rep = reparaturenAnwenden(optionen.reparaturen ?? []);
-	befunde.push(...rep.befunde);
-	positionen.push(...rep.positionen);
-	hinweise.push(...new Set(rep.hinweise));
-	if (neuePlanung) {
-		positionen.unshift(pos("BEMA", "7b", ""));
-		positionen.push(pos("BEL", "9330", "", 2));
-	}
-	if (!befunde.length) hinweise.push("Aus Zeile B ergibt sich kein Versorgungsbedarf.");
-	return {
-		R,
-		befunde,
-		positionen,
-		hinweise
-	};
-}
-/**
-* Ersetzt für Zähne mit Therapieplanung (TP ≠ R) die zahnärztlichen Leistungen durch GOZ
-* und die zahntechnischen durch BEB. Provisorien und fallbezogene Leistungen bleiben im BEMA/BEL.
-*/
-function therapieAnwenden(regel, zaehne, plan) {
-	const r = therapieplanAnwenden(regel, zaehne);
-	if (!plan) return r;
-	const mitR = {
-		...zaehne,
-		...Object.fromEntries(Object.entries(r.R).map(([z, R]) => [z, {
-			...zaehne[z] ?? {
-				B: "",
-				TP: ""
-			},
-			R
-		}]))
-	};
-	const implantatAbf = implantatAbformung(plan);
-	const imp = implantatPositionen(mitR, {
-		...plan.implantat,
-		abformung: implantatAbf
-	}, plan.einstellungen.labor === "gewerbe" ? "fremd" : void 0);
-	const abformung = plan.abformung || (implantatAbf === "scan" && imp.positionen.length ? "scan" : "");
-	const abf = abformungAnwenden$1([...r.positionen, ...imp.positionen], mitR, abformung, plan.abformungProthese ?? "", plan.einstellungen.labor === "praxis", plan.einstellungen.protheseDigital ?? "voll");
-	return {
-		...r,
-		positionen: abf.positionen,
-		hinweise: [
-			...r.hinweise,
-			...imp.hinweise,
-			...abf.hinweise
-		]
 	};
 }
 //#endregion
@@ -6284,7 +6730,7 @@ function zielTp(r, stufe) {
 	return tp && tp !== r ? tp : void 0;
 }
 var zahnListe = (zahn) => zahn.split(/[,\s]+/).filter(Boolean);
-var freiOderEigen = (plan, z) => !plan.zaehne[z].TP || plan.zaehne[z].TP === (plan.einstellungen.eigenPrivatTp ?? {})[z];
+var freiOderEigen = (plan, z) => !plan.zaehne[z].TP || plan.zaehne[z].TP === plan.zaehne[z].R || plan.zaehne[z].TP === (plan.einstellungen.eigenPrivatTp ?? {})[z];
 function eigeneLaborGebiete(plan) {
 	return new Set(plan.positionen.filter((x) => (x.ebene === "BEL" || x.ebene === "BEB") && laborVon(x, plan) === "eigen").flatMap((x) => zahnListe(x.zahn)));
 }
@@ -27750,6 +28196,18 @@ function starten$10() {
 /** Gilt für die ganze Sitzung; ein Wechsel lädt die Seite neu, damit alle Speicher den neuen Mandanten lesen. */
 var MANDANT_ID$10 = starten$10().aktiv.id;
 var mk$10 = (key) => schluessel$12(key, MANDANT_ID$10);
+/**
+* Praxis des angemeldeten PlanR-Kontos. Nur deren Ablage geht an die Übersicht; meldet sich an diesem Browser ein
+* anderes Konto an, bekommt es einen eigenen Speicher – Pläne und Einstellungen zweier Praxen mischen sich nie.
+*/
+var KONTO_KEY$10 = "planr.konto.v1";
+(() => {
+	try {
+		return kennung$20(speicher$10()?.getItem(KONTO_KEY$10) ?? "") || "standard";
+	} catch {
+		return STANDARD_ID$10;
+	}
+})();
 //#endregion
 //#region ../ZE/HKP/src/daten.ts
 var SPEICHER$10 = (datei) => `planr.daten.${datei}`;
@@ -28044,6 +28502,42 @@ function eigenlaborMischen(bisher, k) {
 	return [...bisher.filter((e) => e.quelle !== "pvs" && !nummern.has(e.nr)), ...neu];
 }
 //#endregion
+//#region ../ZE/HKP/src/engine/regelInTp.ts
+var kuerzel = (s) => (s ?? "").trim().toUpperCase();
+var wieRegel = (v) => !!kuerzel(v.TP) && kuerzel(v.TP) === kuerzel(v.R);
+/** Eigene Therapieplanung: mindestens ein Eintrag in Zeile TP, der von Zeile R abweicht */
+var hatEigeneTp = (zaehne) => Object.values(zaehne).some((v) => !!kuerzel(v.TP) && !wieRegel(v));
+/** Der Plan trägt die Regelversorgung in Zeile TP (und sonst nichts) */
+var regelStehtInTp = (zaehne) => !hatEigeneTp(zaehne) && Object.values(zaehne).some(wieRegel);
+/** Füllt Zeile TP mit Zeile R, wenn der Plan keine eigene Therapieplanung hat. */
+function regelInTp(zaehne) {
+	if (hatEigeneTp(zaehne) || !Object.values(zaehne).some((v) => kuerzel(v.R) && !kuerzel(v.TP))) return zaehne;
+	return Object.fromEntries(Object.entries(zaehne).map(([z, v]) => [z, kuerzel(v.R) && !kuerzel(v.TP) ? {
+		...v,
+		TP: kuerzel(v.R)
+	} : v]));
+}
+/** Nimmt die Kopie der Regelversorgung wieder aus Zeile TP – nur, wenn der Plan keine eigene Therapieplanung hat. */
+function ohneRegelInTp(zaehne) {
+	if (!regelStehtInTp(zaehne)) return zaehne;
+	return Object.fromEntries(Object.entries(zaehne).map(([z, v]) => [z, wieRegel(v) ? {
+		...v,
+		TP: ""
+	} : v]));
+}
+/** Plan zum Speichern und Übergeben: Zeile TP bei reiner Regelversorgung ausgefüllt */
+function planMitRegelInTp(plan) {
+	const zaehne = regelInTp(plan.zaehne);
+	return zaehne === plan.zaehne ? plan : {
+		...plan,
+		zaehne
+	};
+}
+/** Gibt den geänderten Plan so zurück, wie der Eingang war: kam er mit gefüllter Zeile TP, geht er gefüllt zurück. */
+function fuellstandWie(eingang, plan) {
+	return eingang.zaehne && regelStehtInTp(eingang.zaehne) ? planMitRegelInTp(plan) : plan;
+}
+//#endregion
 //#region ../ZE/HKP/src/stammdaten.ts
 var leererPatient$10 = () => ({
 	anrede: "",
@@ -28209,7 +28703,8 @@ function leererPlan() {
 			metallbasisUK: false,
 			stuetzstift: false,
 			atrophieOK: false,
-			atrophieUK: false
+			atrophieUK: false,
+			supraRegel: []
 		},
 		reparaturen: [],
 		abformung: "",
@@ -28266,7 +28761,6 @@ function abformungMigrieren(p) {
 		abformungProthese: p.abformungProthese ?? ""
 	};
 }
-/** Ergänzt fehlende Felder, z. B. nach dem Import eines älteren Plans. */
 function planNormalisieren(p) {
 	const leer = leererPlan();
 	return {
@@ -28277,7 +28771,7 @@ function planNormalisieren(p) {
 			...leer.verwaltung,
 			...p.verwaltung
 		},
-		zaehne: Object.fromEntries(ALLE_ZAEHNE$6.map((z) => {
+		zaehne: ohneRegelInTp(planungAmtlich(Object.fromEntries(ALLE_ZAEHNE$6.map((z) => {
 			const zahn = p.zaehne?.[z];
 			const d = {
 				...leer.zaehne[z],
@@ -28293,7 +28787,7 @@ function planNormalisieren(p) {
 				bAnfang: d.bAnfang || m.bAnfang,
 				bEnde: d.bEnde || m.bEnde
 			}];
-		})),
+		})))),
 		weitere: {
 			...leer.weitere,
 			...p.weitere
@@ -28340,13 +28834,97 @@ function listenMigrieren(e) {
 }
 //#endregion
 //#region ../ZE/HKP/src/engine/auftrag.ts
+/**
+* Gesprochene Kiefer-Wörter vereinheitlichen: „Oberkieferprothese“ → „oberkiefer prothese“,
+* STT-Hörfehler „Oberkäfer“, „Ober- und Unterkiefer“ → beide Kiefer ausgeschrieben.
+*/
+var kieferWorte = (t) => t.replace(/\bober-?\s+(und|oder|sowie)\s+unter/g, "oberkiefer $1 unter").replace(/\bunter-?\s+(und|oder|sowie)\s+ober/g, "unterkiefer $1 ober").replace(/\b(ober|unter)-?\s?k(?:ie|ä|ae|i|e)ff?er(s)?\b-?/g, " $1kiefer ").replace(/\b(ober|unter)k(?:ie|ä|ae|i|e)ff?er(?=[a-zäöüß])/g, " $1kiefer ");
+/**
+* Gesprochene Stellen (Live 15.10.2026): „die Zähne vier, fünf, sechs, sieben“ → „die vierer, fünfer, sechser und siebener“,
+* „Zähne vier bis sieben“ ebenso; „Weisheitszähne“ → „achter“. Nur direkt nach „Zähne“ – „zwei Teleskopprothesen“ bleibt.
+*/
+var STELLE = {
+	eins: 1,
+	zwei: 2,
+	drei: 3,
+	vier: 4,
+	fünf: 5,
+	fuenf: 5,
+	sechs: 6,
+	sieben: 7,
+	acht: 8
+};
+var STELLE_NAME = [
+	"",
+	"einser",
+	"zweier",
+	"dreier",
+	"vierer",
+	"fünfer",
+	"sechser",
+	"siebener",
+	"achter"
+];
 var STELLE_WORT = "(?:eins|zwei|drei|vier|f(?:ü|ue)nf|sechs|sieben|acht|[1-8])";
-new RegExp(`\\bz(?:ä|ae)hne?\\s+(${STELLE_WORT}(?:\\s*(?:,|und|bis|-)\\s*${STELLE_WORT})*)\\b`, "g");
+var STELLEN_LISTE = new RegExp(`\\bz(?:ä|ae)hne?\\s+(${STELLE_WORT}(?:\\s*(?:,|und|bis|-)\\s*${STELLE_WORT})*)\\b`, "g");
+var stellenWorte = (t) => t.replace(/\bweisheitsz(?:ä|ae)hnen?\b(?!\s*\d)/g, "achter").replace(STELLEN_LISTE, (_, liste) => {
+	const stellen = [];
+	let bis = false;
+	for (const w of liste.match(new RegExp(`${STELLE_WORT}|bis|-`, "g")) ?? []) {
+		if (w === "bis" || w === "-") {
+			bis = true;
+			continue;
+		}
+		const n = STELLE[w] ?? Number(w);
+		const von = stellen[stellen.length - 1];
+		if (bis && von && n > von) for (let i = von + 1; i < n; i++) stellen.push(i);
+		if (!stellen.includes(n)) stellen.push(n);
+		bis = false;
+	}
+	const namen = stellen.map((n) => STELLE_NAME[n]);
+	return namen.length > 1 ? `${namen.slice(0, -1).join(", ")} und ${namen[namen.length - 1]}` : namen.join("");
+});
+var norm$4 = (t) => ` ${stellenWorte(kieferWorte(t.toLowerCase().replace(/[‐–—]/g, "-"))).replace(/\s+/g, " ")} `;
 var GLIED_WORT = "(?:br(?:ü|ue)cken|zwischen)?glied(?:er|ern)?";
 var ZAHN_LISTE = "[1-4][1-8](?:\\s*(?:,|und)\\s*[1-4][1-8])*";
 new RegExp(`\\b(${ZAHN_LISTE})\\s+(?:(ist|sind|wird|werden|als)\\s+)?(?:(?:ein|eine|das|die|der|zum|zu)\\s+)?${GLIED_WORT}`, "g");
 new RegExp(`${GLIED_WORT}\\s+(?:(?:auf|in|bei|regio|f(?:ü|ue)r|an)\\s+)?(?:zahn\\s*)?(${ZAHN_LISTE})`, "g");
 new RegExp(`(?:^|\\s)(${[...Object.keys(BEFUND_KUERZEL$2), "i"].sort((a, b) => b.length - a.length).map((k) => k.replace(/[()]/g, "\\$&")).join("|")})$`);
+new Map([
+	["nicht erhaltungswürdig", "x"],
+	["weitgehend zerstört", "ww"],
+	["mit Teildefekt", "pw"],
+	["Teilkrone erneuerungsbedürftig", "pkw"],
+	["unzureichende Retention", "ur"],
+	["überkront", "k"],
+	["Krone erneuerungsbedürftig", "kw"],
+	["Teleskop vorhanden", "t"],
+	["Teleskop erneuerungsbedürftig", "tw"],
+	["Teleskop-Sekundärteil erneuerungsbedürftig", "t2w"],
+	["durch Prothese ersetzt", "e"],
+	["durch Prothese ersetzt und erneuerungsbedürftig", "ew"],
+	["Brückenglied", "b"],
+	["Brückenglied erneuerungsbedürftig", "bw"],
+	["Adhäsivbrückenanker", "a"],
+	["Adhäsivbrückenanker erneuerungsbedürftig", "aw"],
+	["Adhäsivbrückenglied", "ab"],
+	["Adhäsivbrückenglied erneuerungsbedürftig", "abw"],
+	["Wurzelstiftkappe", "r"],
+	["Wurzelstiftkappe erneuerungsbedürftig", "rw"],
+	["Implantat ohne Suprakonstruktion", "i"],
+	["Implantat nicht erhaltungswürdig", "ix"],
+	["Implantatkrone", "sk"],
+	["Implantatkrone erneuerungsbedürftig", "skw"],
+	["Implantatbrückenglied", "sb"],
+	["Implantatbrückenglied erneuerungsbedürftig", "sbw"],
+	["Implantatteleskop", "st"],
+	["Implantatteleskop erneuerungsbedürftig", "stw"],
+	["ersetzt durch Implantatprothese", "se"],
+	["ersetzt durch Implantatprothese und erneuerungsbedürftig", "sew"],
+	["Implantatverbindungselement", "so"],
+	["Implantatverbindungselement erneuerungsbedürftig", "sow"],
+	["Lückenschluss", ")("]
+].map(([wort, code]) => [norm$4(wort).trim(), code]));
 var ZAHN_WORT = "(?:[1-4][1-8]|(?:einser|zweier|dreier|vierer|f(?:ü|ue)nfer|sechser|siebe?ner|achter)n?|eckz(?:ah|äh|aeh)ne?n?|front\\w*)";
 new RegExp(`^(?:(?:die|der|den|zahn|z(?:ä|ae)hne)\\s+)?(${ZAHN_WORT}(?:\\s*(?:bis|-|,)\\s*${ZAHN_WORT})*)\\s*(.*)$`);
 new RegExp(`^(?:(?:die|der|den|zahn|z(?:ä|ae)hne)\\s+)?${ZAHN_WORT}(?:\\s*(?:bis|-)\\s*${ZAHN_WORT})?$`);
@@ -28449,7 +29027,7 @@ function aufZielpreis(plan, ziel, praxis = {}) {
 	}
 	const b = beste;
 	return {
-		plan: b.plan,
+		plan: fuellstandWie(plan, b.plan),
 		ergebnis: b.ergebnis,
 		stand: b.stand,
 		eigenanteil: b.ergebnis.summen.eigenanteil,
@@ -28636,7 +29214,7 @@ function positionAendern(planRoh, a, praxis = {}) {
 	warnungen.push(...nachher.warnungen.filter((w) => !vorher.warnungen.includes(w)));
 	return {
 		ok: true,
-		plan: neu,
+		plan: fuellstandWie(planRoh, neu),
 		ergebnis,
 		beschreibung,
 		vorher,
@@ -28698,13 +29276,13 @@ var EUR = new Intl.NumberFormat("de-DE", {
 });
 new Intl.NumberFormat("de-DE", { maximumFractionDigits: 4 });
 var euro$3 = (n) => EUR.format(n || 0);
-var neueId$1 = () => crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}-${Math.random()}`;
+var neueId$2 = () => crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}-${Math.random()}`;
 //#endregion
 //#region ../ZE/HKP/src/kiPlan.ts
 var ZAHNFELDER$6 = [
 	{
 		name: "befund",
-		text: "Befund (Zeile B, Kleinbuchstaben)",
+		text: "Befund (Zeile B). Neue Krone an einem Zahn: befund ww (kw, wenn eine Krone erneuert wird), ohne planung und ohne Rückfrage. f nur, wenn der Arzt sagt, dass der Zahn fehlt.",
 		werte: {
 			"": "leer, kein Befund",
 			...BEFUND_KUERZEL$2
@@ -28712,7 +29290,7 @@ var ZAHNFELDER$6 = [
 	},
 	{
 		name: "planung",
-		text: "Therapieplanung (Zeile TP, Großbuchstaben; leer = Regelversorgung gilt)",
+		text: "Therapieplanung (Zeile TP; leer = Regelversorgung gilt). Nur für eine Versorgung, die von der Regelversorgung abweicht; eine gewöhnliche Krone folgt aus dem Befund.",
 		werte: {
 			"": "leer, keine abweichende Planung",
 			...THERAPIE_KUERZEL
@@ -28845,6 +29423,11 @@ function schalter$2(plan, praxis) {
 			text: "Bemerkungen auf dem Heil- und Kostenplan (freier Text)",
 			wert: plan.bemerkungen ?? ""
 		},
+		{
+			name: "kronenDazu",
+			text: "Neue Kronen dazunehmen: Wert = Zahnnummern mit Komma, z. B. 24,25. Das ist der Weg für jeden Auftrag »Krone dazu« oder »Zahn X braucht eine Krone«, auch für Zähne, die bisher nicht im Plan stehen: genau dieser eine Schritt, kein Schritt zahn, keine Rückfrage nach Befund oder Material. Den Befund trägt der Planer selbst ein, das Material folgt dem Plan.",
+			wert: ""
+		},
 		...REPARATUR_ARTEN.map((a) => ({
 			name: `reparatur.${a.id}`,
 			text: `Wiederherstellung ${a.id.split("-")[0]}: ${a.titel.slice(0, 110)}; Wert = Gebiet (${a.je === "kiefer" ? "OK oder UK" : "Zahnnummern mit Komma, z. B. 14,15"}), leer = nicht geplant`,
@@ -28866,6 +29449,18 @@ function zielSchalter$8(plan, praxis) {
 		wert: Math.round(jetzt * 100) / 100
 	}];
 }
+/** Kronen und Teilkronen sitzen auf einem vorhandenen Zahn, nie auf einer Lücke. */
+var KRONE_AUF_ZAHN = /* @__PURE__ */ new Set([
+	"K",
+	"KV",
+	"KM",
+	"KH",
+	"KVH",
+	"KMH",
+	"PK",
+	"PKV",
+	"PKM"
+]);
 /** Trägt Befund und Planung eines Zahns ein wie das Zahnschema in Teil 1. */
 function zahnSetzen$6(plan, zahn, w) {
 	const alt = plan.zaehne[zahn] ?? {
@@ -28877,12 +29472,14 @@ function zahnSetzen$6(plan, zahn, w) {
 	if (w.befund !== void 0) neu.B = String(w.befund);
 	if (w.planung !== void 0) neu.TP = String(w.planung);
 	else if (w.befund === "") neu.TP = "";
+	else if (w.befund !== void 0 && neu.B !== alt.B && alt.TP && alt.TP === alt.R) neu.TP = "";
 	if (w.brueckeAnfang !== void 0) neu.bAnfang = w.brueckeAnfang === true || void 0;
 	if (w.brueckeEnde !== void 0) neu.bEnde = w.brueckeEnde === true || void 0;
 	if (!neu.TP) {
 		neu.bAnfang = void 0;
 		neu.bEnde = void 0;
 	}
+	if (neu.B === "f" && KRONE_AUF_ZAHN.has(neu.TP) && (neu.B !== alt.B || neu.TP !== alt.TP)) return `Zahn ${zahn}: eine Krone (${neu.TP}) kann nicht auf einem fehlenden Zahn (Befund f) stehen. Steht der Zahn und braucht eine neue Krone, ist der Befund ww und die Planung bleibt leer; soll eine Krone erneuert werden, kw.`;
 	if (neu.B === alt.B && neu.TP === alt.TP && !!neu.bAnfang === !!alt.bAnfang && !!neu.bEnde === !!alt.bEnde) return `Zahn ${zahn} steht schon so im Plan.`;
 	return {
 		plan: {
@@ -28900,12 +29497,16 @@ function zahnSetzen$6(plan, zahn, w) {
 }
 /** Regelversorgung und Positionen aus dem Zahnschema, wie »Berechnen« im Planer. */
 function neuRechnen(q) {
-	const stufe = q.einstellungen.eigenPrivatStufe ?? 0;
-	const privat = stufe > 0 ? privatStufeAnwenden(q, stufe) : void 0;
-	const zaehne = privat?.plan.zaehne ?? q.zaehne;
-	const regel = therapieAnwenden(regelversorgungErmitteln(zaehne, regelOptionen(q)), zaehne, q);
+	const migriert = {
+		...q,
+		zaehne: planungAmtlich(q.zaehne)
+	};
+	const stufe = migriert.einstellungen.eigenPrivatStufe ?? 0;
+	const privat = stufe > 0 ? privatStufeAnwenden(migriert, stufe) : void 0;
+	const zaehne = privat?.plan.zaehne ?? migriert.zaehne;
+	const regel = therapieAnwenden(regelversorgungErmitteln(zaehne, regelOptionen(migriert)), zaehne, migriert);
 	return {
-		plan: privat ? privat.plan : regelUebernehmen(q, regel),
+		plan: privat ? privat.plan : regelUebernehmen(migriert, regel),
 		hinweise: [...regel.hinweise, ...privat?.hinweise ?? []]
 	};
 }
@@ -28959,8 +29560,13 @@ function positionSchritt(plan, s, praxis) {
 		aend.faktor = s.faktor;
 		was.push(`Faktor ${String(s.faktor).replace(".", ",")}`);
 	}
+	if (s.begruendung !== void 0) {
+		if (p.ebene !== "GOZ") return `${kiName$8(p)}: eine Begründung nach § 10 Abs. 3 GOZ gibt es nur bei GOZ-Positionen.`;
+		aend.faktorBegruendung = s.begruendung;
+		was.push("Begründung eingetragen");
+	}
 	if (s.preis !== void 0) return `${kiName$8(p)}: der Preis folgt aus der Gebühren- bzw. Preisliste. Einen eigenen Preis trage ich im Kassen-HKP nicht ein.`;
-	if (!was.length) return `${kiName$8(p)}: es fehlt, was sich ändern soll (Anzahl oder GOZ-Faktor).`;
+	if (!was.length) return `${kiName$8(p)}: es fehlt, was sich ändern soll (Anzahl, GOZ-Faktor oder Begründung).`;
 	return {
 		plan: {
 			...plan,
@@ -28998,7 +29604,7 @@ function reparaturSetzen(plan, artId, roh) {
 		...r,
 		gebiet: sauber
 	} : r) : [...plan.reparaturen, {
-		id: neueId$1(),
+		id: neueId$2(),
 		art: art.id,
 		gebiet: sauber
 	}];
@@ -29067,6 +29673,36 @@ function hkpAnwenden(plan, schritte, praxis = {}) {
 				bemerkungen: neu
 			};
 			getan.push(neu ? `Bemerkung eingetragen: »${neu.length > 80 ? `${neu.slice(0, 80)}…` : neu}«` : "Bemerkung geleert");
+			continue;
+		}
+		if (s.name === "kronenDazu") {
+			const zz = gebietAufloesen(String(s.wert ?? "")).zaehne;
+			if (!zz.length) {
+				nicht.push("Neue Kronen: ich brauche die Zahnnummern.");
+				continue;
+			}
+			for (const z of zz) {
+				const b = p.zaehne[z]?.B ?? "";
+				if (b === "f") {
+					nicht.push(`Zahn ${z} fehlt laut Befund; eine Krone kann dort nicht stehen.`);
+					continue;
+				}
+				if (b === "ww" || b === "kw" || b === "pw") {
+					nicht.push(`Zahn ${z} bekommt in diesem Plan schon eine Krone.`);
+					continue;
+				}
+				if (b && b !== "k") {
+					nicht.push(`Zahn ${z} trägt den Befund ${b}; eine neue Krone trage ich dort nicht von selbst ein.`);
+					continue;
+				}
+				const r = zahnSetzen$6(p, z, { befund: b === "k" ? "kw" : "ww" });
+				if (typeof r === "string") nicht.push(r);
+				else {
+					p = r.plan;
+					getan.push(`Zahn ${z}: neue Krone (Befund ${b === "k" ? "kw, vorhandene Krone wird erneuert" : "ww"})`);
+					rechnen = true;
+				}
+			}
 			continue;
 		}
 		if (s.name.startsWith("reparatur.")) {
@@ -29177,10 +29813,13 @@ function hkpAnwenden(plan, schritte, praxis = {}) {
 	}
 	if (ausfText.length) {
 		const r = ausfuehrungAnwenden(p, ausf);
-		p = r.plan;
-		getan.push(...ausfText);
-		hinweise.push(...r.hinweise);
-		rechnen = true;
+		if (Object.keys(ausf).length === 1 && ausf.verblendung && JSON.stringify(r.plan.zaehne) === JSON.stringify(p.zaehne)) nicht.push("Die Kronen und Brücken dieses Plans sind schon so verblendet; am Plan ändert sich dadurch nichts.");
+		else {
+			p = r.plan;
+			getan.push(...ausfText);
+			hinweise.push(...r.hinweise);
+			rechnen = true;
+		}
 	}
 	for (const [zahn, w] of stoffe) {
 		const info = WERKSTOFFE$1[w];
@@ -29265,6 +29904,22 @@ function hkpKi(lesen, schreiben) {
 				return teile.length ? `${nr}: ${teile.join(", ")}` : "";
 			}).filter(Boolean);
 			const s = e.summen;
+			const positionen = e.positionen.map((p) => {
+				const begruendung = p.faktorBegruendung || p.begruendung;
+				return {
+					id: p.id,
+					ebene: p.ebene,
+					nr: p.nr,
+					zahn: p.zahn,
+					anzahl: p.anzahl,
+					...p.faktor !== void 0 ? { faktor: p.faktor } : {},
+					einzel: p.einzelpreis,
+					betrag: p.betrag,
+					text: p.bezeichnung,
+					...p.auto ? { auto: true } : {},
+					...begruendung ? { begruendung } : {}
+				};
+			});
 			return {
 				planart: "kassen-hkp",
 				name: "Heil- und Kostenplan Zahnersatz der gesetzlichen Kasse (BEMA, GOZ, BEL II/BEB, Festzuschüsse)",
@@ -29279,19 +29934,7 @@ function hkpKi(lesen, schreiben) {
 					"zurueck"
 				],
 				ebenen: EBENEN$4,
-				positionen: e.positionen.map((p) => ({
-					id: p.id,
-					ebene: p.ebene,
-					nr: p.nr,
-					zahn: p.zahn,
-					anzahl: p.anzahl,
-					...p.faktor !== void 0 ? { faktor: p.faktor } : {},
-					einzel: p.einzelpreis,
-					betrag: p.betrag,
-					text: p.bezeichnung,
-					...p.auto ? { auto: true } : {},
-					...p.begruendung ? { begruendung: p.begruendung } : {}
-				})),
+				positionen,
 				summen: {
 					bemaHonorar: s.bemaHonorar,
 					gozHonorar: s.gozHonorar,
@@ -29312,15 +29955,15 @@ function hkpKi(lesen, schreiben) {
 						return `${x.zahn}: ${WERKSTOFFE$1[w.werkstoff].kurz}${w.gewaehlt ? "" : " (Vorgabe, noch nicht gewählt)"}`;
 					}).join("; ") || "keine Einheit mit Kronenmaterial",
 					...e.zusatzNichtAngesetzt.length ? { nichtAngesetzt: e.zusatzNichtAngesetzt.join("; ") } : {},
-					aufbau: "Ich kann Befund und Therapieplanung je Zahn im Zahnschema ändern und die Angaben aus SCHALTER setzen (Bonus, Härtefall, Versorgungsart, Abformung, Labor, Kronenmaterial, Verblendung, Implantatangaben, Bemerkung, Wiederherstellungen, Zielbetrag); der Planer rechnet daraus Regelversorgung, Festzuschüsse und Positionen neu. Einzelne Positionen (BEMA, GOZ, BEL, BEB) kann ich hinzufügen, in Anzahl oder GOZ-Faktor ändern und entfernen. Was aus Zahnschema oder Ausführung folgt, ändere ich dort und nicht an der einzelnen Zeile. Die Regelversorgung folgt hier allein aus dem Befund: Soll die Versorgung eines Zahns ganz entfallen, leere ich seinen Befund (Feld befund auf leer); die Therapieplanung zu leeren heißt nur zurück zur Regelversorgung.",
+					aufbau: "Ich kann Befund und Therapieplanung je Zahn im Zahnschema ändern und die Angaben aus SCHALTER setzen (Bonus, Härtefall, Versorgungsart, Abformung, Labor, Kronenmaterial, Verblendung, Implantatangaben, Bemerkung, Wiederherstellungen, Zielbetrag); der Planer rechnet daraus Regelversorgung, Festzuschüsse und Positionen neu. Einzelne Positionen (BEMA, GOZ, BEL, BEB) kann ich hinzufügen, in Anzahl oder GOZ-Faktor ändern und entfernen. Was aus Zahnschema oder Ausführung folgt, ändere ich dort und nicht an der einzelnen Zeile. Die Regelversorgung folgt hier allein aus dem Befund: Soll die Versorgung eines Zahns ganz entfallen, leere ich seinen Befund (Feld befund auf leer); die Therapieplanung zu leeren heißt nur zurück zur Regelversorgung. Eine neue Krone an einem Zahn plane ich über seinen Befund: ww (erhaltungswürdiger Zahn mit weitgehender Zerstörung), wenn die Praxis keinen Befund nennt; kw, wenn dort eine vorhandene Krone erneuert wird. Die Therapieplanung bleibt dabei leer, die Krone ergibt sich als Regelversorgung. Das gilt auch für einen Zahn, der bisher nicht im Plan steht: ich trage ihn so ein und frage weder nach Befund noch nach Kronenmaterial (dafür gilt die Vorgabe). Den Befund f (fehlend) setze ich nur, wenn die Praxis sagt, dass der Zahn fehlt; ein fehlender Zahn bekommt nie eine Krone.",
 					...plan.reparaturen.length ? { wiederherstellungen: plan.reparaturen.map((r) => `${r.art}: ${r.gebiet || "ohne Gebiet"}`).join("; ") } : {}
 				},
 				schalter: schalter$2(plan, lesen().praxis),
 				zahnfelder: ZAHNFELDER$6,
-				hinweise: e.hinweise.map((h) => ({
-					stufe: h.stufe,
-					text: h.text
-				}))
+				hinweise: planPruefen(positionen, {
+					begruendung: true,
+					hinweise: e.hinweise
+				})
 			};
 		}
 	});
@@ -33214,11 +33857,8 @@ var IMPLANTAT = /^S(K|T|O)|^ZAS$/;
 var FESTSITZEND = /^(S?K|PK|VE|ZA$|ZAS$|ZAB$|I\d|C\d|ONK?|S?B|AB|A$|R$)/;
 var VENEER = /^VEK?$/;
 var spanne = (z) => z.length === 1 ? z[0] : `${z[0]}-${z[z.length - 1]}`;
-function bebFuer(k, b, z) {
-	if (!istFrontzahn$3(z)) return b;
-	if ((k === "ZA" || k === "ZAS") && b === "2251") return "2252";
-	if (k === "ZAB" && b === "2351") return "2352";
-	return b;
+function bebFuer(k, b, z, labor) {
+	return bebFront(k, b, istFrontzahn$3(z), labor);
 }
 /** Kieferhälften und Frontzahnbereiche für die optisch-elektronische Abformung (GOZ 0065) */
 function scanBereich(zahn) {
@@ -33312,6 +33952,9 @@ function planen$1(zaehne, abformung, implantat = STANDARD_IMPLANTAT$1, prothese 
 		positionen,
 		hinweise: ["Noch keine Planung eingetragen – Kürzel in der Zeile „Planung“ eintragen (z. B. KM, BM, SK, T, E)."]
 	};
+	pos("GOZ", "0010", "");
+	pos("GOAE", "3", "");
+	pos("GOAE", "6", "");
 	for (const z of geplant) if (P(z) !== ")(" && !ZUORDNUNG[P(z)] && !PROTHESENZAHN.test(P(z)) && !["H", "R"].includes(P(z))) hinweise.push(`Kürzel „${P(z)}“ an Zahn ${z} ist unbekannt.`);
 	hinweise.push(...befundAbgleich$1(geplant, B, P));
 	pos("GOZ", "0030", "");
@@ -33389,8 +34032,9 @@ function planen$1(zaehne, abformung, implantat = STANDARD_IMPLANTAT$1, prothese 
 			if (!zuo) continue;
 			const goz = (brueckenAnker.has(z) || GESCHIEBE.test(k) || stegAnker.has(z) || prothesenZaehne.length > 0 && /^S?T/.test(k)) && zuo.anker ? zuo.anker : zuo.goz;
 			if (goz) pos("GOZ", goz, z);
-			for (const b of zuo.beb) pos("BEB", bebFuer(k, b, z), z);
-			if (/^(TM|STM|T2M|TZV|STZV)$/.test(k) && !hinweise.some((h) => h.startsWith("Vollverblendete Teleskope"))) hinweise.push("Vollverblendete Teleskope: Verblendung aus Kunststoff (Komposite, BEB 2602). Keramik platzt beim Aufsetzen durch die Spannung ab.");
+			const labor = zaehne[z]?.labor;
+			for (const b of bebDerPlanung(k, zuo.beb, labor)) pos("BEB", bebFuer(k, b, z, labor), z);
+			if (/^(TM|STM|T2M|TZV|STZV)$/.test(k) && labor !== "zirkon-teleskop" && !hinweise.some((h) => h.startsWith("Vollverblendete Teleskope"))) hinweise.push("Vollverblendete Teleskope: Verblendung aus Kunststoff (Komposite, BEB 2602). Keramik platzt beim Aufsetzen durch die Spannung ab.");
 			if (VENEER.test(k)) pos("GOZ", "2197", z);
 			if (GESCHIEBE.test(k)) pos("GOZ", "5080", z);
 			if (PFEILERKRONE.test(k)) pos("GOZ", brueckenAnker.has(z) ? "5120" : "2270", z);
@@ -33767,7 +34411,7 @@ function zusatzleistungen$1({ zaehne, abformung, basis, gozStufe, laborStufe, au
 	if (fuehrung) nichtAngesetzt.push(`Regler folgt der Wissensbasis: ${fuehrung.titel}`);
 	const gruppe = (e, name, goz) => {
 		const liste = name && e.gruppen[name] || [];
-		return einzelzaehne.filter((z) => liste.includes(TP(z)) && (!goz?.length || anZahn(z).some((p) => p.ebene === "GOZ" && goz.includes(p.nr))));
+		return einzelzaehne.filter((z) => liste.includes(TP(z)) && !(name === "keramik" && zaehne[z]?.labor === "vollanatomisch") && (!goz?.length || anZahn(z).some((p) => p.ebene === "GOZ" && goz.includes(p.nr))));
 	};
 	for (const e of treffer) for (const zeile of e.stufen) {
 		if (zeile.stufe >= 4 && e !== fuehrung) continue;
@@ -34259,6 +34903,29 @@ function eigenKatalog$3(k = LEER$3) {
 	if (!z) zugeordnet$6.set(k, z = katalogZuordnen$3(mitDigital$3(k)));
 	return z;
 }
+var GOAE_PUNKTWERT$5 = .0582873;
+var GOAE_B = {
+	"1": {
+		punkte: 80,
+		text: "Beratung – auch mittels Fernsprecher"
+	},
+	"3": {
+		punkte: 150,
+		text: "Eingehende, das gewöhnliche Maß übersteigende Beratung – auch mittels Fernsprecher –, mindestens 10 Minuten"
+	},
+	"5": {
+		punkte: 80,
+		text: "Symptombezogene Untersuchung"
+	},
+	"6": {
+		punkte: 100,
+		text: "Vollständige Untersuchung mindestens eines Organsystems (Kauorgan)"
+	},
+	"34": {
+		punkte: 300,
+		text: "Erörterung der Auswirkungen einer Erkrankung auf die Lebensgestaltung, mindestens 20 Minuten (Aufklärungsgespräch)"
+	}
+};
 var runden$8 = (x) => Math.round(x * 100) / 100;
 function gozEinzel$5(nr, faktor) {
 	return runden$8((GOZ$9.get(nr)?.punkte ?? 0) * GOZ_PUNKTWERT$8 * faktor);
@@ -34326,6 +34993,21 @@ function kalkulieren$1(plan, e) {
 			begruendung: faktor > 2.3 ? p.begruendung || standardBegruendung$3(p.nr) : void 0,
 			betrag: runden$8(einzel * p.anzahl)
 		});
+	} else if (p.ebene === "GOAE") {
+		const eintrag = GOAE_B[p.nr];
+		const faktor = p.faktor ?? standardFaktor;
+		const einzel = runden$8((eintrag?.punkte ?? 0) * GOAE_PUNKTWERT$5 * faktor);
+		if (!eintrag) hinweise.push(`GOÄ ${p.nr} ist im Gebührenverzeichnis nicht vorhanden.`);
+		if (faktor > 3.5) hinweise.push(`GOÄ ${p.nr}: Faktor ${faktor.toFixed(1).replace(".", ",")} über 3,5 erfordert eine schriftliche Vereinbarung nach § 2 GOÄ vor Behandlungsbeginn.`);
+		honorar.push({
+			...p,
+			faktor,
+			einzel,
+			punkte: eintrag?.punkte,
+			text: p.text || eintrag?.text || "–",
+			begruendung: faktor > 2.3 ? p.begruendung : void 0,
+			betrag: runden$8(einzel * p.anzahl)
+		});
 	} else if (p.ebene === "BEB") {
 		const eigen = eigenFinden$3(eigenKatalog$3(e.eigenlabor), p.nr, {
 			ablauf: plan.abformung,
@@ -34387,6 +35069,16 @@ function kalkulieren$1(plan, e) {
 /** Was das Prüfmodul gerade zeigt; die KI-Zeile liest es mit. */
 var gemerkt$9 = [];
 var pruefGemerkt$9 = () => gemerkt$9;
+/**
+* Hinweise für den KI-Blick: das Prüfmodul ist die Quelle (Art + ids zum Korrigieren).
+* Unvollständige Planer-Hinweise (nur Text, ohne art/ids) dürfen es nicht verdrängen —
+* sonst verwirft der Korrekturlauf jeden Schritt als „ohne Meldung“.
+*/
+function hinweiseMitPruef$9(eigene) {
+	const pruef = pruefGemerkt$9();
+	if (pruef.length) return pruef;
+	return eigene;
+}
 var zahl$9 = (x) => x.toLocaleString("de-DE", { maximumFractionDigits: 2 });
 var kiName$7 = (p) => `${p.ebene === "GOAE" ? "GOÄ" : p.ebene} ${p.nr}${p.zahn ? ` (${p.zahn})` : ""}`;
 var istZahn$9 = (z) => z.length === 2 && "1234".includes(z[0]) && "12345678".includes(z[1]);
@@ -34558,7 +35250,7 @@ function kiDienst$9(o) {
 			return {
 				...b,
 				kann,
-				hinweise: b.hinweise.length ? b.hinweise : pruefGemerkt$9()
+				hinweise: hinweiseMitPruef$9(b.hinweise)
 			};
 		},
 		aendern: (schritte) => {
@@ -34845,6 +35537,18 @@ function zahnSetzen$5(plan, zahn, w) {
 		...plan,
 		zaehne
 	};
+	if (!neu.TP && !gleich) {
+		const werkstoffe = { ...p.werkstoffe ?? {} };
+		delete werkstoffe[zahn];
+		const { werkstoff: _, ...rest } = w;
+		return {
+			plan: {
+				...p,
+				werkstoffe
+			},
+			text: zahnText$4(ZAHNFELDER$5, zahn, rest)
+		};
+	}
 	if (w.werkstoff !== void 0) {
 		const stoff = String(w.werkstoff);
 		const e = einheitenVon(p).find((x) => x.zahn === zahn);
@@ -35012,9 +35716,16 @@ function zeKi(lesen, schreiben) {
 //#region ../ZE/Privat-HKP/src/pvsplan.ts
 var r2$4 = (x) => Math.round(x * 100) / 100;
 var FDI$3 = /^[1-4][1-8]$/;
-/** Zahnangabe wie DS-Win sie annimmt: Zahn, Liste, Spanne, OK/UK; Regionen und Freitext entfallen. */
+/** Seitenzahn-Region als Spanne: DS-Win und DENS behalten die, eine nackte Region wie OK-R verwerfen sie. */
+var REGION_SPANNE$3 = {
+	"OK-R": "14-18",
+	"OK-L": "24-28",
+	"UK-R": "44-48",
+	"UK-L": "34-38"
+};
+/** Zahnangabe wie DS-Win sie annimmt: Zahn, Liste, Spanne, OK/UK. */
 function pvsZahn$3(z) {
-	const gut = String(z ?? "").split(/[,\s]+/).filter(Boolean).filter((t) => FDI$3.test(t) || /^[1-4][1-8]-[1-4][1-8]$/.test(t) || t === "OK" || t === "UK");
+	const gut = String(z ?? "").split(/[,\s]+/).filter(Boolean).map((t) => REGION_SPANNE$3[t] ?? t).filter((t) => FDI$3.test(t) || /^[1-4][1-8]-[1-4][1-8]$/.test(t) || t === "OK" || t === "UK");
 	const kiefer = gut.filter((t) => t === "OK" || t === "UK");
 	if (kiefer.length) return kiefer.length === 2 ? "OK,UK" : kiefer[0];
 	return gut.join(",").slice(0, 30);
@@ -35095,7 +35806,7 @@ function pvsPlaene$4(plan, kalk) {
 	});
 	const positionen = [
 		...kalk.honorar.filter((z) => gueltig(z) && NR$4.test(z.nr)).map((z) => ({
-			ebene: "GOZ",
+			ebene: z.ebene === "GOAE" ? "GOAE" : "GOZ",
 			nr: z.nr,
 			zahn: pvsZahn$3(z.zahn),
 			anzahl: z.anzahl,
@@ -36511,6 +37222,72 @@ async function arztUebernehmen$9(roh) {
 	if (typeof window !== "undefined") window.dispatchEvent(new Event(ARZT_EREIGNIS$9));
 }
 //#endregion
+//#region ../ZE/Privat-HKP/src/mandant.ts
+var LISTE_KEY$11 = "planr.mandanten.v1";
+var AKTIV_KEY$9 = "planr.mandant.v1";
+/** Der Standard-Mandant liest die alten Schlüssel ohne Zusatz – vorhandene Daten bleiben ihm erhalten. */
+var STANDARD_ID$9 = "standard";
+var STANDARD$9 = {
+	id: STANDARD_ID$9,
+	name: "Praxis"
+};
+var speicher$9 = () => typeof localStorage === "undefined" ? null : localStorage;
+function kennung$18(text) {
+	return text.toLowerCase().replace(/ß/g, "ss").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 40);
+}
+/** Speicherschlüssel eines Mandanten */
+var schluessel$9 = (key, mandantId) => mandantId === "standard" ? key : `${key}@${mandantId}`;
+function lesen$9() {
+	let liste = [];
+	try {
+		const roh = JSON.parse(speicher$9()?.getItem(LISTE_KEY$11) ?? "[]");
+		if (Array.isArray(roh)) liste = roh.filter((m) => m && typeof m.id === "string" && kennung$18(m.id) === m.id && m.id);
+	} catch {
+		liste = [];
+	}
+	return [liste.find((m) => m.id === "standard") ?? STANDARD$9, ...liste.filter((m) => m.id !== STANDARD_ID$9)].map((m) => ({
+		id: m.id,
+		name: String(m.name || m.id)
+	}));
+}
+var schreiben$9 = (liste) => speicher$9()?.setItem(LISTE_KEY$11, JSON.stringify(liste));
+/** Aktiver Mandant beim Laden der Seite; ?mandant=kürzel wählt (und legt bei Bedarf an). */
+function starten$9() {
+	const liste = lesen$9();
+	let id = speicher$9()?.getItem(AKTIV_KEY$9) ?? "standard";
+	const aufruf = typeof location === "undefined" ? null : new URLSearchParams(location.search).get("mandant");
+	if (aufruf && kennung$18(aufruf)) {
+		id = kennung$18(aufruf);
+		if (!liste.some((m) => m.id === id)) {
+			liste.push({
+				id,
+				name: aufruf.trim()
+			});
+			schreiben$9(liste);
+		}
+		speicher$9()?.setItem(AKTIV_KEY$9, id);
+	}
+	return {
+		liste,
+		aktiv: liste.find((m) => m.id === id) ?? liste[0]
+	};
+}
+/** Gilt für die ganze Sitzung; ein Wechsel lädt die Seite neu, damit alle Speicher den neuen Mandanten lesen. */
+var MANDANT_ID$9 = starten$9().aktiv.id;
+var mk$9 = (key) => schluessel$9(key, MANDANT_ID$9);
+/**
+* Praxis des angemeldeten PlanR-Kontos. Nur deren Ablage geht an die Übersicht; meldet sich an diesem Browser ein
+* anderes Konto an, bekommt es einen eigenen Speicher – Pläne und Einstellungen zweier Praxen mischen sich nie.
+*/
+var KONTO_KEY$9 = "planr.konto.v1";
+(() => {
+	try {
+		return kennung$18(speicher$9()?.getItem(KONTO_KEY$9) ?? "") || "standard";
+	} catch {
+		return STANDARD_ID$9;
+	}
+})();
+//#endregion
 //#region ../ZE/Privat-HKP/src/ablage.ts
 /**
 * Ablage gespeicherter Pläne mit Freigabe-Status (im Browser, localStorage).
@@ -36532,6 +37309,7 @@ function nummerMitReihe$9(nummer) {
 	const alt = String(nummer || "").match(NUMMER_ALT$9);
 	return alt ? `${alt[1]}-${alt[2]}-A${alt[3]}` : nummer;
 }
+`${encodeURIComponent(MANDANT_ID$9)}`;
 /** PlanR-Übersicht; die Sitzung (Cookie) gilt für denselben Host, daher nicht fest 127.0.0.1 */
 var hubAdresse$9 = () => typeof location === "undefined" ? "http://127.0.0.1:5189/api/plaene" : location.pathname.startsWith("/planer/") ? `${location.origin}/api/plaene` : location.hostname.endsWith(".pickadoc-tunnel.com") ? "https://planr.pickadoc-tunnel.com/api/plaene" : `http://${location.hostname}:5189/api/plaene`;
 /** Praxiskopf vom Server holen; beim ersten neuen Stand einmal neu laden, damit die Planer-Einstellungen ihn übernehmen. */
@@ -36587,60 +37365,6 @@ function neuerPlan$8(nummer) {
 		bemerkung: ""
 	};
 }
-//#endregion
-//#region ../ZE/Privat-HKP/src/mandant.ts
-var LISTE_KEY$11 = "planr.mandanten.v1";
-var AKTIV_KEY$9 = "planr.mandant.v1";
-/** Der Standard-Mandant liest die alten Schlüssel ohne Zusatz – vorhandene Daten bleiben ihm erhalten. */
-var STANDARD_ID$9 = "standard";
-var STANDARD$9 = {
-	id: STANDARD_ID$9,
-	name: "Praxis"
-};
-var speicher$9 = () => typeof localStorage === "undefined" ? null : localStorage;
-function kennung$18(text) {
-	return text.toLowerCase().replace(/ß/g, "ss").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 40);
-}
-/** Speicherschlüssel eines Mandanten */
-var schluessel$9 = (key, mandantId) => mandantId === "standard" ? key : `${key}@${mandantId}`;
-function lesen$9() {
-	let liste = [];
-	try {
-		const roh = JSON.parse(speicher$9()?.getItem(LISTE_KEY$11) ?? "[]");
-		if (Array.isArray(roh)) liste = roh.filter((m) => m && typeof m.id === "string" && kennung$18(m.id) === m.id && m.id);
-	} catch {
-		liste = [];
-	}
-	return [liste.find((m) => m.id === "standard") ?? STANDARD$9, ...liste.filter((m) => m.id !== STANDARD_ID$9)].map((m) => ({
-		id: m.id,
-		name: String(m.name || m.id)
-	}));
-}
-var schreiben$9 = (liste) => speicher$9()?.setItem(LISTE_KEY$11, JSON.stringify(liste));
-/** Aktiver Mandant beim Laden der Seite; ?mandant=kürzel wählt (und legt bei Bedarf an). */
-function starten$9() {
-	const liste = lesen$9();
-	let id = speicher$9()?.getItem(AKTIV_KEY$9) ?? "standard";
-	const aufruf = typeof location === "undefined" ? null : new URLSearchParams(location.search).get("mandant");
-	if (aufruf && kennung$18(aufruf)) {
-		id = kennung$18(aufruf);
-		if (!liste.some((m) => m.id === id)) {
-			liste.push({
-				id,
-				name: aufruf.trim()
-			});
-			schreiben$9(liste);
-		}
-		speicher$9()?.setItem(AKTIV_KEY$9, id);
-	}
-	return {
-		liste,
-		aktiv: liste.find((m) => m.id === id) ?? liste[0]
-	};
-}
-/** Gilt für die ganze Sitzung; ein Wechsel lädt die Seite neu, damit alle Speicher den neuen Mandanten lesen. */
-var MANDANT_ID$9 = starten$9().aktiv.id;
-var mk$9 = (key) => schluessel$9(key, MANDANT_ID$9);
 mk$9("privat-kv.plan.v1");
 mk$9("privat-kv.einstellungen.v1");
 mk$9("privat-kv.liste.v1");
@@ -37093,17 +37817,17 @@ function planen(plan, _einst) {
 		const o = plan.regionen[r] ?? {};
 		const simultan = Object.keys(plan.zaehne).some((z) => regionVon$2(z) === r && IMPLANTAT_KUERZEL.has(tpVon(plan, z)));
 		const opSitz = simultan ? 3 : 2;
-		const sinus = !!(o.sinusIntern || o.sinusExtern);
+		const kavitaeten = Object.keys(plan.zaehne).filter((z) => regionVon$2(z) === r && IMPLANTAT_KUERZEL.has(tpVon(plan, z))).length;
+		const intern = !!o.sinusIntern && kavitaeten > 0;
+		if (o.sinusIntern && !kavitaeten) hinweise.push(`${r}: Interner Sinuslift nur zusammen mit einem Implantat, nicht angesetzt.`);
+		const sinus = intern || !!o.sinusExtern;
 		const kamm = o.augmentation === true || sinus && o.augmentation !== false && !o.boneSplitting;
 		if (kamm) push(goz("9100", r, opSitz, "Aufbau des Alveolarfortsatzes (GBR)"));
 		if (o.boneSplitting) push(goz("9130", r, opSitz, "Bone Splitting / Spreading"));
-		if (o.sinusIntern) {
-			const kavitaeten = Object.keys(plan.zaehne).filter((z) => regionVon$2(z) === r && IMPLANTAT_KUERZEL.has(tpVon(plan, z))).length;
-			push({
-				...goz("9110", r, opSitz, "Interner Sinuslift (geschlossene Sinusbodenelevation)"),
-				anzahl: Math.max(1, kavitaeten)
-			});
-		}
+		if (intern) push({
+			...goz("9110", r, opSitz, "Interner Sinuslift (geschlossene Sinusbodenelevation)"),
+			anzahl: kavitaeten
+		});
 		if (o.sinusExtern) push(goz("9120", r, opSitz, "Externer Sinuslift (Knochenfensterung)"));
 		if (sinus) {
 			push({
@@ -37185,6 +37909,25 @@ function planen(plan, _einst) {
 		}
 	}
 	if (positionen.some((p) => p.nr === "9110" || p.nr === "9120")) hinweise.push("Sinuslift: das Einbringen von Knochenersatz und Membran steckt in 9110/9120, berechnet wird nur das Material. Der Kammaufbau 9100 gilt daneben nur anteilig und verdrängt 9090 und die plastische Deckung 3100. Der Verschluss der Höhle steckt in 9120, deshalb keine 3090. Die Spülung GOÄ 1479 ist eine spätere Sitzung.");
+	if (positionen.length) {
+		const da = (ebene, nr) => positionen.some((p) => p.ebene === ebene && p.nr === nr);
+		const vorn = [];
+		if (!da("GOZ", "0010")) vorn.push(goz("0010", "", 1, "Eingehende Untersuchung"));
+		const gespraech = (nr, grund) => ({
+			id: `auto:goae:${nr}::1`,
+			ebene: "GOAE",
+			nr,
+			zahn: "",
+			anzahl: 1,
+			sitzung: 1,
+			grund,
+			auto: true
+		});
+		if (!da("GOAE", "3")) vorn.push(gespraech("3", "Eingehende Beratung, mindestens 10 Minuten"));
+		if (!da("GOAE", "6")) vorn.push(gespraech("6", "Untersuchung des Kauorgans"));
+		if (!da("GOAE", "34")) vorn.push(gespraech("34", "Aufklärungsgespräch, mindestens 20 Minuten"));
+		positionen.unshift(...vorn);
+	}
 	return {
 		positionen,
 		hinweise
@@ -38740,6 +39483,51 @@ var goae_zahnarzt_default = {
 	punktwert: .0582873,
 	hinweis: "Nur die nach § 6 Abs. 2 GOZ für Zahnärzte zugänglichen Nummern. Faktorrahmen nach § 5 GOÄ: persönliche Leistungen 1,0–3,5 (Schwelle 2,3); Abschnitte A/E/O 1,0–2,5 (Schwelle 1,8); Nr. 250 höchstens 2,5; Zuschlag 5377 nur einfacher Satz.",
 	eintraege: [
+		{
+			"nr": "1",
+			"text": "Beratung – auch mittels Fernsprecher",
+			"punkte": 80,
+			"abschnitt": "B",
+			"kat": "B",
+			"maxFaktor": 3.5,
+			"schwelle": 2.3
+		},
+		{
+			"nr": "3",
+			"text": "Eingehende, das gewöhnliche Maß übersteigende Beratung – auch mittels Fernsprecher –, mindestens 10 Minuten",
+			"punkte": 150,
+			"abschnitt": "B",
+			"kat": "B",
+			"maxFaktor": 3.5,
+			"schwelle": 2.3
+		},
+		{
+			"nr": "5",
+			"text": "Symptombezogene Untersuchung",
+			"punkte": 80,
+			"abschnitt": "B",
+			"kat": "B",
+			"maxFaktor": 3.5,
+			"schwelle": 2.3
+		},
+		{
+			"nr": "6",
+			"text": "Vollständige Untersuchung mindestens eines Organsystems (Kauorgan)",
+			"punkte": 100,
+			"abschnitt": "B",
+			"kat": "B",
+			"maxFaktor": 3.5,
+			"schwelle": 2.3
+		},
+		{
+			"nr": "34",
+			"text": "Erörterung der Auswirkungen einer Erkrankung auf die Lebensgestaltung, mindestens 20 Minuten (Aufklärungsgespräch)",
+			"punkte": 300,
+			"abschnitt": "B",
+			"kat": "B",
+			"maxFaktor": 3.5,
+			"schwelle": 2.3
+		},
 		{
 			"nr": "250",
 			"text": "Blutentnahme mittels Spritze, Kanüle oder Katheter aus der Vene",
@@ -43691,6 +44479,16 @@ function implantateSetzen(plan, implantate) {
 /** Was das Prüfmodul gerade zeigt; die KI-Zeile liest es mit. */
 var gemerkt$8 = [];
 var pruefGemerkt$8 = () => gemerkt$8;
+/**
+* Hinweise für den KI-Blick: das Prüfmodul ist die Quelle (Art + ids zum Korrigieren).
+* Unvollständige Planer-Hinweise (nur Text, ohne art/ids) dürfen es nicht verdrängen —
+* sonst verwirft der Korrekturlauf jeden Schritt als „ohne Meldung“.
+*/
+function hinweiseMitPruef$8(eigene) {
+	const pruef = pruefGemerkt$8();
+	if (pruef.length) return pruef;
+	return eigene;
+}
 var zahl$8 = (x) => x.toLocaleString("de-DE", { maximumFractionDigits: 2 });
 var kiName$6 = (p) => `${p.ebene === "GOAE" ? "GOÄ" : p.ebene} ${p.nr}${p.zahn ? ` (${p.zahn})` : ""}`;
 var istZahn$8 = (z) => z.length === 2 && "1234".includes(z[0]) && "12345678".includes(z[1]);
@@ -43862,7 +44660,7 @@ function kiDienst$8(o) {
 			return {
 				...b,
 				kann,
-				hinweise: b.hinweise.length ? b.hinweise : pruefGemerkt$8()
+				hinweise: hinweiseMitPruef$8(b.hinweise)
 			};
 		},
 		aendern: (schritte) => {
@@ -44371,9 +45169,16 @@ function implKi(lesen, schreiben) {
 //#region ../Implantologie/Privat-Impl/src/pvsplan.ts
 var r2$3 = (x) => Math.round(x * 100) / 100;
 var FDI$2 = /^[1-4][1-8]$/;
-/** Zahnangabe wie DS-Win sie annimmt: Zahn, Liste, Spanne, OK/UK; Regionen und Freitext entfallen. */
+/** Seitenzahn-Region als Spanne: DS-Win und DENS behalten die, eine nackte Region wie OK-R verwerfen sie. */
+var REGION_SPANNE$2 = {
+	"OK-R": "14-18",
+	"OK-L": "24-28",
+	"UK-R": "44-48",
+	"UK-L": "34-38"
+};
+/** Zahnangabe wie DS-Win sie annimmt: Zahn, Liste, Spanne, OK/UK. */
 function pvsZahn$2(z) {
-	const gut = String(z ?? "").split(/[,\s]+/).filter(Boolean).filter((t) => FDI$2.test(t) || /^[1-4][1-8]-[1-4][1-8]$/.test(t) || t === "OK" || t === "UK");
+	const gut = String(z ?? "").split(/[,\s]+/).filter(Boolean).map((t) => REGION_SPANNE$2[t] ?? t).filter((t) => FDI$2.test(t) || /^[1-4][1-8]-[1-4][1-8]$/.test(t) || t === "OK" || t === "UK");
 	const kiefer = gut.filter((t) => t === "OK" || t === "UK");
 	if (kiefer.length) return kiefer.length === 2 ? "OK,UK" : kiefer[0];
 	return gut.join(",").slice(0, 30);
@@ -44708,6 +45513,72 @@ async function arztUebernehmen$8(roh) {
 	if (typeof window !== "undefined") window.dispatchEvent(new Event(ARZT_EREIGNIS$8));
 }
 //#endregion
+//#region ../Implantologie/Privat-Impl/src/mandant.ts
+var LISTE_KEY$9 = "planr.mandanten.v1";
+var AKTIV_KEY$8 = "planr.mandant.v1";
+/** Der Standard-Mandant liest die alten Schlüssel ohne Zusatz – vorhandene Daten bleiben ihm erhalten. */
+var STANDARD_ID$8 = "standard";
+var STANDARD$8 = {
+	id: STANDARD_ID$8,
+	name: "Praxis"
+};
+var speicher$8 = () => typeof localStorage === "undefined" ? null : localStorage;
+function kennung$16(text) {
+	return text.toLowerCase().replace(/ß/g, "ss").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 40);
+}
+/** Speicherschlüssel eines Mandanten */
+var schluessel$8 = (key, mandantId) => mandantId === "standard" ? key : `${key}@${mandantId}`;
+function lesen$8() {
+	let liste = [];
+	try {
+		const roh = JSON.parse(speicher$8()?.getItem(LISTE_KEY$9) ?? "[]");
+		if (Array.isArray(roh)) liste = roh.filter((m) => m && typeof m.id === "string" && kennung$16(m.id) === m.id && m.id);
+	} catch {
+		liste = [];
+	}
+	return [liste.find((m) => m.id === "standard") ?? STANDARD$8, ...liste.filter((m) => m.id !== STANDARD_ID$8)].map((m) => ({
+		id: m.id,
+		name: String(m.name || m.id)
+	}));
+}
+var schreiben$8 = (liste) => speicher$8()?.setItem(LISTE_KEY$9, JSON.stringify(liste));
+/** Aktiver Mandant beim Laden der Seite; ?mandant=kürzel wählt (und legt bei Bedarf an). */
+function starten$8() {
+	const liste = lesen$8();
+	let id = speicher$8()?.getItem(AKTIV_KEY$8) ?? "standard";
+	const aufruf = typeof location === "undefined" ? null : new URLSearchParams(location.search).get("mandant");
+	if (aufruf && kennung$16(aufruf)) {
+		id = kennung$16(aufruf);
+		if (!liste.some((m) => m.id === id)) {
+			liste.push({
+				id,
+				name: aufruf.trim()
+			});
+			schreiben$8(liste);
+		}
+		speicher$8()?.setItem(AKTIV_KEY$8, id);
+	}
+	return {
+		liste,
+		aktiv: liste.find((m) => m.id === id) ?? liste[0]
+	};
+}
+/** Gilt für die ganze Sitzung; ein Wechsel lädt die Seite neu, damit alle Speicher den neuen Mandanten lesen. */
+var MANDANT_ID$8 = starten$8().aktiv.id;
+var mk$8 = (key) => schluessel$8(key, MANDANT_ID$8);
+/**
+* Praxis des angemeldeten PlanR-Kontos. Nur deren Ablage geht an die Übersicht; meldet sich an diesem Browser ein
+* anderes Konto an, bekommt es einen eigenen Speicher – Pläne und Einstellungen zweier Praxen mischen sich nie.
+*/
+var KONTO_KEY$8 = "planr.konto.v1";
+(() => {
+	try {
+		return kennung$16(speicher$8()?.getItem(KONTO_KEY$8) ?? "") || "standard";
+	} catch {
+		return STANDARD_ID$8;
+	}
+})();
+//#endregion
 //#region ../Implantologie/Privat-Impl/src/ablage.ts
 /**
 * Ablage gespeicherter Pläne mit Freigabe-Status (im Browser, localStorage).
@@ -44729,6 +45600,7 @@ function nummerMitReihe$8(nummer) {
 	const alt = String(nummer || "").match(NUMMER_ALT$8);
 	return alt ? `${alt[1]}-${alt[2]}-A${alt[3]}` : nummer;
 }
+`${encodeURIComponent(MANDANT_ID$8)}`;
 /** PlanR-Übersicht; die Sitzung (Cookie) gilt für denselben Host, daher nicht fest 127.0.0.1 */
 var hubAdresse$8 = () => typeof location === "undefined" ? "http://127.0.0.1:5189/api/plaene" : location.pathname.startsWith("/planer/") ? `${location.origin}/api/plaene` : location.hostname.endsWith(".pickadoc-tunnel.com") ? "https://planr.pickadoc-tunnel.com/api/plaene" : `http://${location.hostname}:5189/api/plaene`;
 /** Praxiskopf vom Server holen; beim ersten neuen Stand einmal neu laden, damit die Planer-Einstellungen ihn übernehmen. */
@@ -44802,60 +45674,6 @@ function neuerPlan$7(nummer) {
 		bemerkung: ""
 	};
 }
-//#endregion
-//#region ../Implantologie/Privat-Impl/src/mandant.ts
-var LISTE_KEY$9 = "planr.mandanten.v1";
-var AKTIV_KEY$8 = "planr.mandant.v1";
-/** Der Standard-Mandant liest die alten Schlüssel ohne Zusatz – vorhandene Daten bleiben ihm erhalten. */
-var STANDARD_ID$8 = "standard";
-var STANDARD$8 = {
-	id: STANDARD_ID$8,
-	name: "Praxis"
-};
-var speicher$8 = () => typeof localStorage === "undefined" ? null : localStorage;
-function kennung$16(text) {
-	return text.toLowerCase().replace(/ß/g, "ss").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 40);
-}
-/** Speicherschlüssel eines Mandanten */
-var schluessel$8 = (key, mandantId) => mandantId === "standard" ? key : `${key}@${mandantId}`;
-function lesen$8() {
-	let liste = [];
-	try {
-		const roh = JSON.parse(speicher$8()?.getItem(LISTE_KEY$9) ?? "[]");
-		if (Array.isArray(roh)) liste = roh.filter((m) => m && typeof m.id === "string" && kennung$16(m.id) === m.id && m.id);
-	} catch {
-		liste = [];
-	}
-	return [liste.find((m) => m.id === "standard") ?? STANDARD$8, ...liste.filter((m) => m.id !== STANDARD_ID$8)].map((m) => ({
-		id: m.id,
-		name: String(m.name || m.id)
-	}));
-}
-var schreiben$8 = (liste) => speicher$8()?.setItem(LISTE_KEY$9, JSON.stringify(liste));
-/** Aktiver Mandant beim Laden der Seite; ?mandant=kürzel wählt (und legt bei Bedarf an). */
-function starten$8() {
-	const liste = lesen$8();
-	let id = speicher$8()?.getItem(AKTIV_KEY$8) ?? "standard";
-	const aufruf = typeof location === "undefined" ? null : new URLSearchParams(location.search).get("mandant");
-	if (aufruf && kennung$16(aufruf)) {
-		id = kennung$16(aufruf);
-		if (!liste.some((m) => m.id === id)) {
-			liste.push({
-				id,
-				name: aufruf.trim()
-			});
-			schreiben$8(liste);
-		}
-		speicher$8()?.setItem(AKTIV_KEY$8, id);
-	}
-	return {
-		liste,
-		aktiv: liste.find((m) => m.id === id) ?? liste[0]
-	};
-}
-/** Gilt für die ganze Sitzung; ein Wechsel lädt die Seite neu, damit alle Speicher den neuen Mandanten lesen. */
-var MANDANT_ID$8 = starten$8().aktiv.id;
-var mk$8 = (key) => schluessel$8(key, MANDANT_ID$8);
 mk$8("privat-impl.plan.v1");
 mk$8("privat-impl.einstellungen.v1");
 mk$8("privat-impl.liste.v1");
@@ -45379,6 +46197,18 @@ function starten$7() {
 /** Gilt für die ganze Sitzung; ein Wechsel lädt die Seite neu, damit alle Speicher den neuen Mandanten lesen. */
 var MANDANT_ID$7 = starten$7().aktiv.id;
 var mk$7 = (key) => schluessel$7(key, MANDANT_ID$7);
+/**
+* Praxis des angemeldeten PlanR-Kontos. Nur deren Ablage geht an die Übersicht; meldet sich an diesem Browser ein
+* anderes Konto an, bekommt es einen eigenen Speicher – Pläne und Einstellungen zweier Praxen mischen sich nie.
+*/
+var KONTO_KEY$7 = "planr.konto.v1";
+(() => {
+	try {
+		return kennung$15(speicher$7()?.getItem(KONTO_KEY$7) ?? "") || "standard";
+	} catch {
+		return STANDARD_ID$7;
+	}
+})();
 //#endregion
 //#region ../KONS/MKV/src/punktwerte.ts
 /**
@@ -49353,6 +50183,16 @@ function rechnen$6(plan, einst) {
 /** Was das Prüfmodul gerade zeigt; die KI-Zeile liest es mit. */
 var gemerkt$7 = [];
 var pruefGemerkt$7 = () => gemerkt$7;
+/**
+* Hinweise für den KI-Blick: das Prüfmodul ist die Quelle (Art + ids zum Korrigieren).
+* Unvollständige Planer-Hinweise (nur Text, ohne art/ids) dürfen es nicht verdrängen —
+* sonst verwirft der Korrekturlauf jeden Schritt als „ohne Meldung“.
+*/
+function hinweiseMitPruef$7(eigene) {
+	const pruef = pruefGemerkt$7();
+	if (pruef.length) return pruef;
+	return eigene;
+}
 var zahl$7 = (x) => x.toLocaleString("de-DE", { maximumFractionDigits: 2 });
 var istZahn$7 = (z) => z.length === 2 && "1234".includes(z[0]) && "12345678".includes(z[1]);
 /**
@@ -49407,7 +50247,7 @@ function kiDienst$7(o) {
 			return {
 				...b,
 				kann,
-				hinweise: b.hinweise.length ? b.hinweise : pruefGemerkt$7()
+				hinweise: hinweiseMitPruef$7(b.hinweise)
 			};
 		},
 		aendern: (schritte) => {
@@ -49538,6 +50378,10 @@ function listenZeilen$6(zeilen, o = {}) {
 			anzahl: z.anzahl,
 			...z.faktor !== void 0 ? { faktor: z.faktor } : {},
 			...z.einzel !== void 0 ? { einzel: z.einzel } : {},
+			...z.punkte !== void 0 && z.punktwert !== void 0 ? {
+				punkte: z.punkte,
+				punktwert: z.punktwert
+			} : {},
 			betrag: z.summe ?? z.betrag ?? 0,
 			text: z.text,
 			...z.auto || !z.id || o.frei && !o.frei(id) ? { auto: true } : {},
@@ -49850,6 +50694,7 @@ function mkvKi(lesen, schreiben) {
 					zaehne: Object.entries(plan.zaehne).map(([nr, z]) => `${nr}: ${z.therapie}, ${z.flaechen} Flächen${z.austausch ? ", Austausch intakter Füllung" : ""}`).join("; ") || "noch kein Zahn geplant",
 					regler: `Modell ${plan.regler.modell}, Faktor ${plan.regler.faktor}, Inlay-Faktor ${plan.regler.inlayFaktor}, Laborklasse ${plan.regler.laborKlasse}`,
 					punktwert: `${r.punktwert}; ${r.punktwertHinweis}`,
+					kassenabzug: r.zaehne.map((z) => z.kasse ? `${z.zahn}: BEMA ${z.kasse.nr} (${z.kasse.text}), ${z.kasse.summe.toFixed(2)} EUR` : `${z.zahn}: kein Kassenanteil`).join("; ") || "noch kein Zahn geplant",
 					aufbau: "Alle Zeilen errechnet der Planer aus Therapie und Flächen je Zahn und den Reglern. Freie Positionen nimmt dieser Plan nicht auf. Ich kann Füllungen je Zahn eintragen, ändern und herausnehmen und die Regler und Angaben aus SCHALTER setzen.",
 					...plan.bemerkung ? { bemerkung: plan.bemerkung.slice(0, 400) } : {}
 				},
@@ -49864,9 +50709,16 @@ function mkvKi(lesen, schreiben) {
 //#region ../KONS/MKV/src/pvsplan.ts
 var r2$2 = (x) => Math.round(x * 100) / 100;
 var FDI$1 = /^[1-4][1-8]$/;
-/** Zahnangabe wie DS-Win sie annimmt: Zahn, Liste, Spanne, OK/UK; Regionen und Freitext entfallen. */
+/** Seitenzahn-Region als Spanne: DS-Win und DENS behalten die, eine nackte Region wie OK-R verwerfen sie. */
+var REGION_SPANNE$1 = {
+	"OK-R": "14-18",
+	"OK-L": "24-28",
+	"UK-R": "44-48",
+	"UK-L": "34-38"
+};
+/** Zahnangabe wie DS-Win sie annimmt: Zahn, Liste, Spanne, OK/UK. */
 function pvsZahn$1(z) {
-	const gut = String(z ?? "").split(/[,\s]+/).filter(Boolean).filter((t) => FDI$1.test(t) || /^[1-4][1-8]-[1-4][1-8]$/.test(t) || t === "OK" || t === "UK");
+	const gut = String(z ?? "").split(/[,\s]+/).filter(Boolean).map((t) => REGION_SPANNE$1[t] ?? t).filter((t) => FDI$1.test(t) || /^[1-4][1-8]-[1-4][1-8]$/.test(t) || t === "OK" || t === "UK");
 	const kiefer = gut.filter((t) => t === "OK" || t === "UK");
 	if (kiefer.length) return kiefer.length === 2 ? "OK,UK" : kiefer[0];
 	return gut.join(",").slice(0, 30);
@@ -51445,6 +52297,7 @@ function nummerMitReihe$7(nummer) {
 	const alt = String(nummer || "").match(NUMMER_ALT$7);
 	return alt ? `${alt[1]}-${alt[2]}-A${alt[3]}` : nummer;
 }
+`${encodeURIComponent(MANDANT_ID$7)}`;
 /** PlanR-Übersicht; die Sitzung (Cookie) gilt für denselben Host, daher nicht fest 127.0.0.1 */
 var hubAdresse$7 = () => typeof location === "undefined" ? "http://127.0.0.1:5189/api/plaene" : location.pathname.startsWith("/planer/") ? `${location.origin}/api/plaene` : location.hostname.endsWith(".pickadoc-tunnel.com") ? "https://planr.pickadoc-tunnel.com/api/plaene" : `http://${location.hostname}:5189/api/plaene`;
 /** Praxiskopf vom Server holen; beim ersten neuen Stand einmal neu laden, damit die Planer-Einstellungen ihn übernehmen. */
@@ -57506,12 +58359,38 @@ function mwstZeile(zeilen) {
 		summe: betrag
 	} : null;
 }
+var GOZ_HOECHSTSATZ$4 = 3.5;
 var gozPunkte$4 = (nr) => GOZ$6.get(nr)?.punkte ?? 0;
 var gozEinfach = (nr) => runden$5(gozPunkte$4(nr) * GOZ_PUNKTWERT$5);
 var gozText$5 = (nr) => GOZ$6.get(nr)?.text ?? "";
 /** GOÄ für die Röntgen-Messaufnahmen der Endo (technische Leistung, Faktor 1,8). */
 var GOAE_PUNKTWERT$3 = .0582873;
 var GOAE$3 = {
+	"1": {
+		nr: "1",
+		text: "Beratung – auch mittels Fernsprecher",
+		punkte: 80
+	},
+	"3": {
+		nr: "3",
+		text: "Eingehende, das gewöhnliche Maß übersteigende Beratung – auch mittels Fernsprecher –, mindestens 10 Minuten",
+		punkte: 150
+	},
+	"5": {
+		nr: "5",
+		text: "Symptombezogene Untersuchung",
+		punkte: 80
+	},
+	"6": {
+		nr: "6",
+		text: "Vollständige Untersuchung mindestens eines Organsystems (Kauorgan)",
+		punkte: 100
+	},
+	"34": {
+		nr: "34",
+		text: "Erörterung der Auswirkungen einer Erkrankung auf die Lebensgestaltung, mindestens 20 Minuten (Aufklärungsgespräch)",
+		punkte: 300
+	},
 	"5000": {
 		nr: "5000",
 		text: "Röntgen Zähne, je Projektion",
@@ -57649,6 +58528,21 @@ function gozZeile(nr, faktor, anzahl, text) {
 		faktor,
 		einzel,
 		summe: runden$5(einzel * anzahl)
+	};
+}
+/** GOÄ Abschnitt B (Beratung, Untersuchung, Aufklärung): Faktorrahmen 1,0–3,5, nicht der Röntgenfaktor. */
+function goaeBeratung(nr, faktor) {
+	const e = GOAE$3[nr];
+	const f = Math.min(Math.max(faktor, 1), GOZ_HOECHSTSATZ$4);
+	const einzel = runden$5(e.punkte * GOAE_PUNKTWERT$3 * f);
+	return {
+		ebene: "GOAE",
+		nr,
+		text: e.text,
+		anzahl: 1,
+		faktor: f,
+		einzel,
+		summe: einzel
 	};
 }
 function analogZeile(bezug, faktor, anzahl, titel) {
@@ -58033,6 +58927,7 @@ function rechnen$5(plan, einst) {
 			zusatz: "scan"
 		});
 	}
+	if (zaehne.some((z) => !z.ausgeschlossen)) begleit.unshift(gozZeile("0010", faktor, 1), goaeBeratung("3", faktor), goaeBeratung("6", faktor), goaeBeratung("34", faktor));
 	begleit.push(...labor.auftrag);
 	const frei = plan.frei.filter((p) => gozPunkte$4(p.nr) > 0).map((p) => ({
 		...gozZeile(p.nr, p.faktor, p.anzahl),
@@ -58082,6 +58977,16 @@ function rechnen$5(plan, einst) {
 /** Was das Prüfmodul gerade zeigt; die KI-Zeile liest es mit. */
 var gemerkt$6 = [];
 var pruefGemerkt$6 = () => gemerkt$6;
+/**
+* Hinweise für den KI-Blick: das Prüfmodul ist die Quelle (Art + ids zum Korrigieren).
+* Unvollständige Planer-Hinweise (nur Text, ohne art/ids) dürfen es nicht verdrängen —
+* sonst verwirft der Korrekturlauf jeden Schritt als „ohne Meldung“.
+*/
+function hinweiseMitPruef$6(eigene) {
+	const pruef = pruefGemerkt$6();
+	if (pruef.length) return pruef;
+	return eigene;
+}
 var zahl$6 = (x) => x.toLocaleString("de-DE", { maximumFractionDigits: 2 });
 var kiName$5 = (p) => `${p.ebene === "GOAE" ? "GOÄ" : p.ebene} ${p.nr}${p.zahn ? ` (${p.zahn})` : ""}`;
 var istZahn$6 = (z) => z.length === 2 && "1234".includes(z[0]) && "12345678".includes(z[1]);
@@ -58145,7 +59050,7 @@ function kiDienst$6(o) {
 			return {
 				...b,
 				kann,
-				hinweise: b.hinweise.length ? b.hinweise : pruefGemerkt$6()
+				hinweise: hinweiseMitPruef$6(b.hinweise)
 			};
 		},
 		aendern: (schritte) => {
@@ -58276,6 +59181,10 @@ function listenZeilen$5(zeilen, o = {}) {
 			anzahl: z.anzahl,
 			...z.faktor !== void 0 ? { faktor: z.faktor } : {},
 			...z.einzel !== void 0 ? { einzel: z.einzel } : {},
+			...z.punkte !== void 0 && z.punktwert !== void 0 ? {
+				punkte: z.punkte,
+				punktwert: z.punktwert
+			} : {},
 			betrag: z.summe ?? z.betrag ?? 0,
 			text: z.text,
 			...z.auto || !z.id || o.frei && !o.frei(id) ? { auto: true } : {},
@@ -58347,9 +59256,9 @@ function listeAnwenden$5(liste, schritte, zeilen, o) {
 		const aend = {
 			...s.anzahl !== void 0 ? { anzahl: s.anzahl } : {},
 			...s.faktor !== void 0 ? { faktor: s.faktor } : {},
-			...s.preis !== void 0 ? { preis: s.preis } : {}
+			...s.preis !== void 0 ? { preis: s.preis } : {},
+			...s.begruendung !== void 0 ? { begruendung: s.begruendung } : {}
 		};
-		if (s.begruendung !== void 0) nicht.push(`${kiName$5(z)}: die Begründung führt dieser Planer im Dokument; dort steht ein Vorschlag, den Sie anpassen können.`);
 		if (!Object.keys(aend).length) continue;
 		l = l.map((x) => x.id === s.id ? {
 			...x,
@@ -58358,7 +59267,8 @@ function listeAnwenden$5(liste, schritte, zeilen, o) {
 		const was = [
 			s.anzahl !== void 0 ? `Anzahl ${s.anzahl}` : "",
 			s.faktor !== void 0 ? `Faktor ${zahl$6(s.faktor)}` : "",
-			s.preis !== void 0 ? `Preis ${zahl$6(s.preis)} €` : ""
+			s.preis !== void 0 ? `Preis ${zahl$6(s.preis)} €` : "",
+			s.begruendung !== void 0 ? "Begründung eingetragen" : ""
 		].filter(Boolean).join(", ");
 		getan.push(`${kiName$5(z)}: ${was}`);
 	}
@@ -58770,9 +59680,16 @@ function konsKi(lesen, schreiben) {
 //#region ../KONS/Privat-Kons/src/pvsplan.ts
 var r2$1 = (x) => Math.round(x * 100) / 100;
 var FDI = /^[1-4][1-8]$/;
-/** Zahnangabe wie DS-Win sie annimmt: Zahn, Liste, Spanne, OK/UK; Regionen und Freitext entfallen. */
+/** Seitenzahn-Region als Spanne: DS-Win und DENS behalten die, eine nackte Region wie OK-R verwerfen sie. */
+var REGION_SPANNE = {
+	"OK-R": "14-18",
+	"OK-L": "24-28",
+	"UK-R": "44-48",
+	"UK-L": "34-38"
+};
+/** Zahnangabe wie DS-Win sie annimmt: Zahn, Liste, Spanne, OK/UK. */
 function pvsZahn(z) {
-	const gut = String(z ?? "").split(/[,\s]+/).filter(Boolean).filter((t) => FDI.test(t) || /^[1-4][1-8]-[1-4][1-8]$/.test(t) || t === "OK" || t === "UK");
+	const gut = String(z ?? "").split(/[,\s]+/).filter(Boolean).map((t) => REGION_SPANNE[t] ?? t).filter((t) => FDI.test(t) || /^[1-4][1-8]-[1-4][1-8]$/.test(t) || t === "OK" || t === "UK");
 	const kiefer = gut.filter((t) => t === "OK" || t === "UK");
 	if (kiefer.length) return kiefer.length === 2 ? "OK,UK" : kiefer[0];
 	return gut.join(",").slice(0, 30);
@@ -59118,78 +60035,6 @@ async function arztUebernehmen$6(roh) {
 	if (typeof window !== "undefined") window.dispatchEvent(new Event(ARZT_EREIGNIS$6));
 }
 //#endregion
-//#region ../KONS/Privat-Kons/src/ablage.ts
-/**
-* Ablage gespeicherter Pläne mit Freigabe-Status (im Browser, localStorage).
-* Die Form der Einträge entspricht dem späteren MAS-Register, damit die Ablage
-* für die Clara-Anbindung umziehen kann, ohne dass sich die Oberfläche ändert.
-*/
-/** Lauf 1 ist A001, 934 ist A934, 1000 ist B001. Clara-Nummern wie C002 bleiben unverändert. */
-function planNummer$6(praefix, lauf, jahr = (/* @__PURE__ */ new Date()).getFullYear()) {
-	const n = Math.max(1, Math.floor(lauf) || 1);
-	const reihe = Math.floor((n - 1) / 999);
-	const ziffer = String((n - 1) % 999 + 1).padStart(3, "0");
-	return `${praefix}-${jahr}-${String.fromCharCode(65 + reihe % 26)}${ziffer}`;
-}
-var NUMMER_REIHE$6 = /^[A-Za-z]{2,8}-\d{4}-[A-Z]\d{3}$/;
-var NUMMER_ALT$6 = /^([A-Za-z]{2,8})-(\d{4})-(\d{3})$/;
-/** IMPL-2026-001 wird IMPL-2026-A001. Eine Nummer mit Buchstabe bleibt. */
-function nummerMitReihe$6(nummer) {
-	if (NUMMER_REIHE$6.test(nummer)) return nummer;
-	const alt = String(nummer || "").match(NUMMER_ALT$6);
-	return alt ? `${alt[1]}-${alt[2]}-A${alt[3]}` : nummer;
-}
-/** PlanR-Übersicht; die Sitzung (Cookie) gilt für denselben Host, daher nicht fest 127.0.0.1 */
-var hubAdresse$6 = () => typeof location === "undefined" ? "http://127.0.0.1:5189/api/plaene" : location.pathname.startsWith("/planer/") ? `${location.origin}/api/plaene` : location.hostname.endsWith(".pickadoc-tunnel.com") ? "https://planr.pickadoc-tunnel.com/api/plaene" : `http://${location.hostname}:5189/api/plaene`;
-/** Praxiskopf vom Server holen; beim ersten neuen Stand einmal neu laden, damit die Planer-Einstellungen ihn übernehmen. */
-function praxisAbgleichen$6() {
-	if (typeof fetch !== "function" || typeof localStorage === "undefined" || typeof location === "undefined") return;
-	fetch(hubAdresse$6().replace(/\/plaene$/, "/praxisdaten"), {
-		cache: "no-store",
-		credentials: "include"
-	}).then((r) => r.ok ? r.json() : null).then((d) => {
-		arztUebernehmen$6(d?.arzt);
-		if (!d?.praxis || !Object.keys(d.praxis).length) return;
-		const neu = JSON.stringify(d.praxis);
-		if (localStorage.getItem("planr.praxis.zentral.v1") === neu) return;
-		localStorage.setItem(ZENTRALE_PRAXIS_KEY$6, neu);
-		if (sessionStorage.getItem("planr.praxis.zentral.v1")) return;
-		sessionStorage.setItem(ZENTRALE_PRAXIS_KEY$6, "1");
-		location.reload();
-	}).catch(() => {});
-}
-praxisAbgleichen$6();
-typeof location === "undefined" || (new URLSearchParams(location.search).get("plan") ?? "").trim().slice(0, 80);
-//#endregion
-//#region ../KONS/Privat-Kons/src/planNeu.ts
-var STANDARD_EINSTELLUNGEN$6 = {
-	praxis: standardPraxis$6(),
-	faktor: 2.3,
-	stufe: 2,
-	gueltigMonate: 6,
-	naechsteNummer: 1,
-	laborPreise: STANDARD_LABOR.map((l) => ({ ...l })),
-	materialPreise: STANDARD_MATERIAL.map((m) => ({ ...m }))
-};
-var nummerFormat$6 = (n) => planNummer$6("PK", n);
-function neuerPlan$5(nummer, einst) {
-	return {
-		nummer,
-		datum: (/* @__PURE__ */ new Date()).toISOString().slice(0, 10),
-		patient: leererPatient$6(),
-		vereinbarung: "pkv",
-		behandlungstage: 0,
-		zaehne: {},
-		frei: [],
-		regler: {
-			faktor: einst.faktor,
-			stufe: einst.stufe,
-			materialKlasse: 1
-		},
-		bemerkung: ""
-	};
-}
-//#endregion
 //#region ../KONS/Privat-Kons/src/mandant.ts
 var LISTE_KEY$6 = "planr.mandanten.v1";
 var AKTIV_KEY$6 = "planr.mandant.v1";
@@ -59243,6 +60088,91 @@ function starten$6() {
 /** Gilt für die ganze Sitzung; ein Wechsel lädt die Seite neu, damit alle Speicher den neuen Mandanten lesen. */
 var MANDANT_ID$6 = starten$6().aktiv.id;
 var mk$6 = (key) => schluessel$6(key, MANDANT_ID$6);
+/**
+* Praxis des angemeldeten PlanR-Kontos. Nur deren Ablage geht an die Übersicht; meldet sich an diesem Browser ein
+* anderes Konto an, bekommt es einen eigenen Speicher – Pläne und Einstellungen zweier Praxen mischen sich nie.
+*/
+var KONTO_KEY$6 = "planr.konto.v1";
+(() => {
+	try {
+		return kennung$12(speicher$6()?.getItem(KONTO_KEY$6) ?? "") || "standard";
+	} catch {
+		return STANDARD_ID$6;
+	}
+})();
+//#endregion
+//#region ../KONS/Privat-Kons/src/ablage.ts
+/**
+* Ablage gespeicherter Pläne mit Freigabe-Status (im Browser, localStorage).
+* Die Form der Einträge entspricht dem späteren MAS-Register, damit die Ablage
+* für die Clara-Anbindung umziehen kann, ohne dass sich die Oberfläche ändert.
+*/
+/** Lauf 1 ist A001, 934 ist A934, 1000 ist B001. Clara-Nummern wie C002 bleiben unverändert. */
+function planNummer$6(praefix, lauf, jahr = (/* @__PURE__ */ new Date()).getFullYear()) {
+	const n = Math.max(1, Math.floor(lauf) || 1);
+	const reihe = Math.floor((n - 1) / 999);
+	const ziffer = String((n - 1) % 999 + 1).padStart(3, "0");
+	return `${praefix}-${jahr}-${String.fromCharCode(65 + reihe % 26)}${ziffer}`;
+}
+var NUMMER_REIHE$6 = /^[A-Za-z]{2,8}-\d{4}-[A-Z]\d{3}$/;
+var NUMMER_ALT$6 = /^([A-Za-z]{2,8})-(\d{4})-(\d{3})$/;
+/** IMPL-2026-001 wird IMPL-2026-A001. Eine Nummer mit Buchstabe bleibt. */
+function nummerMitReihe$6(nummer) {
+	if (NUMMER_REIHE$6.test(nummer)) return nummer;
+	const alt = String(nummer || "").match(NUMMER_ALT$6);
+	return alt ? `${alt[1]}-${alt[2]}-A${alt[3]}` : nummer;
+}
+`${encodeURIComponent(MANDANT_ID$6)}`;
+/** PlanR-Übersicht; die Sitzung (Cookie) gilt für denselben Host, daher nicht fest 127.0.0.1 */
+var hubAdresse$6 = () => typeof location === "undefined" ? "http://127.0.0.1:5189/api/plaene" : location.pathname.startsWith("/planer/") ? `${location.origin}/api/plaene` : location.hostname.endsWith(".pickadoc-tunnel.com") ? "https://planr.pickadoc-tunnel.com/api/plaene" : `http://${location.hostname}:5189/api/plaene`;
+/** Praxiskopf vom Server holen; beim ersten neuen Stand einmal neu laden, damit die Planer-Einstellungen ihn übernehmen. */
+function praxisAbgleichen$6() {
+	if (typeof fetch !== "function" || typeof localStorage === "undefined" || typeof location === "undefined") return;
+	fetch(hubAdresse$6().replace(/\/plaene$/, "/praxisdaten"), {
+		cache: "no-store",
+		credentials: "include"
+	}).then((r) => r.ok ? r.json() : null).then((d) => {
+		arztUebernehmen$6(d?.arzt);
+		if (!d?.praxis || !Object.keys(d.praxis).length) return;
+		const neu = JSON.stringify(d.praxis);
+		if (localStorage.getItem("planr.praxis.zentral.v1") === neu) return;
+		localStorage.setItem(ZENTRALE_PRAXIS_KEY$6, neu);
+		if (sessionStorage.getItem("planr.praxis.zentral.v1")) return;
+		sessionStorage.setItem(ZENTRALE_PRAXIS_KEY$6, "1");
+		location.reload();
+	}).catch(() => {});
+}
+praxisAbgleichen$6();
+typeof location === "undefined" || (new URLSearchParams(location.search).get("plan") ?? "").trim().slice(0, 80);
+//#endregion
+//#region ../KONS/Privat-Kons/src/planNeu.ts
+var STANDARD_EINSTELLUNGEN$6 = {
+	praxis: standardPraxis$6(),
+	faktor: 2.3,
+	stufe: 2,
+	gueltigMonate: 6,
+	naechsteNummer: 1,
+	laborPreise: STANDARD_LABOR.map((l) => ({ ...l })),
+	materialPreise: STANDARD_MATERIAL.map((m) => ({ ...m }))
+};
+var nummerFormat$6 = (n) => planNummer$6("PK", n);
+function neuerPlan$5(nummer, einst) {
+	return {
+		nummer,
+		datum: (/* @__PURE__ */ new Date()).toISOString().slice(0, 10),
+		patient: leererPatient$6(),
+		vereinbarung: "pkv",
+		behandlungstage: 0,
+		zaehne: {},
+		frei: [],
+		regler: {
+			faktor: einst.faktor,
+			stufe: einst.stufe,
+			materialKlasse: 1
+		},
+		bemerkung: ""
+	};
+}
 mk$6("privat-kons.plan.v2");
 mk$6("privat-kons.einstellungen.v2");
 mk$6("privat-kons.liste.v2");
@@ -59391,610 +60321,6 @@ function uptFrequenz(grad) {
 		sitzungen: 6,
 		abstandMon: 3,
 		dMax: 4
-	};
-}
-//#endregion
-//#region ../PAR/Kassen-PAR/src/engine/termine.ts
-var parse = (iso) => {
-	const [y, m, d] = iso.split("-").map(Number);
-	return new Date(Date.UTC(y, m - 1, d));
-};
-var iso = (d) => d.toISOString().slice(0, 10);
-function plusTage(datum, tage) {
-	const d = parse(datum);
-	d.setUTCDate(d.getUTCDate() + tage);
-	return iso(d);
-}
-/** Monate addieren; Monatsende wird gekappt (31.01. + 1 = 28./29.02.). */
-function plusMonate(datum, monate) {
-	const d = parse(datum);
-	const tag = d.getUTCDate();
-	d.setUTCDate(1);
-	d.setUTCMonth(d.getUTCMonth() + monate);
-	const letzter = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 0)).getUTCDate();
-	d.setUTCDate(Math.min(tag, letzter));
-	return iso(d);
-}
-/** Auf den naechsten Praxistag schieben (5-Tage-Woche: Mo-Fr, 6: Mo-Sa). */
-function werktag(datum, werktage) {
-	let d = datum;
-	for (let i = 0; i < 3; i++) {
-		const wt = parse(d).getUTCDay();
-		if (wt === 0 || wt === 6 && werktage === 5) d = plusTage(d, 1);
-		else break;
-	}
-	return d;
-}
-var tageZwischen = (a, b) => Math.round((parse(b).getTime() - parse(a).getTime()) / 864e5);
-/** b liegt mindestens n Kalendermonate nach a. */
-var mindestensMonate = (a, b, n) => b >= plusMonate(a, n);
-/**
-* Fruehestes UPT-Schema bei Mindestabstaenden. Regeln BEMA Teil 4:
-*  - UPT a/b/c/e/f: Grad A 2x (>= 10 Mon.), B 4x (>= 5), C 6x (>= 3)
-*  - UPT d: Grad B 2x, C 4x; erstmals >= 5 bzw. 3 Mon. nach der ersten UPT,
-*    danach >= 5 bzw. 3 Mon. nach der letzten UPT d oder UPT g
-*  - UPT g: einmal, >= 10 Mon. nach der ersten UPT und bei Grad B >= 5,
-*    bei Grad C >= 3 Mon. nach der letzten UPT d
-*  - Verlaengerung (5d): in der Regel bis 6 Monate; Abstaende zur zuletzt
-*    erbrachten identischen Leistung
-*/
-function uptSchema(grad, verlaengerungMonate = 0) {
-	const f = uptFrequenz(grad);
-	const zeilen = [];
-	let dZahl = 0;
-	let gGemacht = false;
-	let letztesDoderG = null;
-	let letztesD = null;
-	const dMoeglich = (m) => dZahl < f.dMax && m - (letztesDoderG ?? 0) >= f.abstandMon;
-	for (let i = 0; i < f.sitzungen; i++) {
-		const monat = i * f.abstandMon;
-		const module = [
-			"a",
-			"b",
-			"c",
-			"e",
-			"f"
-		];
-		if (i > 0) {
-			if (!gGemacht && monat >= 10 && (f.dMax === 0 || letztesD != null && monat - letztesD >= f.abstandMon)) {
-				module.push("g");
-				gGemacht = true;
-				letztesDoderG = monat;
-			} else if (dMoeglich(monat)) {
-				module.push("d");
-				dZahl++;
-				letztesD = monat;
-				letztesDoderG = monat;
-			}
-		}
-		zeilen.push({
-			nr: i + 1,
-			monat,
-			module: sortiere(module),
-			verlaengerung: false
-		});
-	}
-	if (verlaengerungMonate > 0) {
-		const ende = 24 + Math.min(verlaengerungMonate, 24);
-		let monat = Math.max(zeilen[zeilen.length - 1].monat + f.abstandMon, 24);
-		let nr = zeilen.length;
-		let dImV = 0;
-		while (monat <= ende) {
-			const module = [
-				"a",
-				"b",
-				"c",
-				"e",
-				"f"
-			];
-			if (f.dMax > 0 && dImV < f.dMax && monat - (letztesDoderG ?? 0) >= f.abstandMon) {
-				module.push("d");
-				dImV++;
-				letztesDoderG = monat;
-			}
-			zeilen.push({
-				nr: ++nr,
-				monat,
-				module: sortiere(module),
-				verlaengerung: true
-			});
-			monat += f.abstandMon;
-		}
-	}
-	return zeilen;
-}
-var sortiere = (m) => [...m].sort();
-var ART_LABEL = {
-	befund: "Befundaufnahme / Parodontalstatus",
-	atg: "Aufklärung (ATG) + Mundhygiene (MHU)",
-	pzr: "Vorbehandlung (PZR, privat)",
-	ait: "Antiinfektiöse Therapie (AIT)",
-	bev: "Befundevaluation (BEV a)",
-	cpt: "Chirurgische Therapie (CPT)",
-	nachbehandlung: "Nachbehandlung (111)",
-	bevb: "Befundevaluation (BEV b)",
-	upt: "Unterstützende Parodontitistherapie (UPT)",
-	kontrolle: "Kontrolle"
-};
-function leererTermin(schluessel, art, titel, datum) {
-	return {
-		id: schluessel + "-" + Math.random().toString(36).slice(2, 8),
-		schluessel,
-		art,
-		titel,
-		datum,
-		datumManuell: false,
-		erbracht: false,
-		zaehne: null,
-		module: [],
-		verlaengerung: false,
-		auswahl: [],
-		abgewaehlt: [],
-		auto: [],
-		mengen: {},
-		faktoren: {},
-		roentgen: "",
-		bemerkung: ""
-	};
-}
-var TEIL_TITEL = {
-	1: [""],
-	2: [" – Oberkiefer", " – Unterkiefer"],
-	4: [
-		" – 1. Quadrant",
-		" – 2. Quadrant",
-		" – 3. Quadrant",
-		" – 4. Quadrant"
-	]
-};
-/**
-* Termine aus Planung + Diagnose (neu) aufbauen. Bestehende Termine mit
-* gleichem Schluessel behalten Auswahl, Mengen, Faktoren, Zaehne und – wenn
-* verschoben oder erbracht – ihr Datum. Von Hand angelegte Termine (Schluessel
-* "extra-...") bleiben erhalten.
-*/
-function terminePlanen(fall, diag) {
-	const p = fall.planung;
-	const alt = new Map(fall.termine.map((t) => [t.schluessel, t]));
-	const out = [];
-	const wt = (d) => werktag(d, p.werktage);
-	const setze = (schluessel, art, titel, vorschlag, extra) => {
-		const vorher = alt.get(schluessel);
-		const t = vorher ? {
-			...vorher,
-			art,
-			titel,
-			...extra
-		} : {
-			...leererTermin(schluessel, art, titel, wt(vorschlag)),
-			...extra
-		};
-		if (!vorher || !(vorher.datumManuell || vorher.erbracht)) t.datum = wt(vorschlag);
-		out.push(t);
-		return t.datum;
-	};
-	const start = p.start || fall.datum;
-	const einstieg = fall.uebernahmefall ? p.einstieg : "komplett";
-	let d = start;
-	const mitVorphase = einstieg === "komplett";
-	const mitAit = einstieg === "komplett" || einstieg === "ait";
-	const mitBev = !p.par22a && (mitAit || einstieg === "bev");
-	if (mitVorphase) {
-		d = setze("befund", "befund", ART_LABEL.befund, d);
-		if (!p.par22a) d = setze("atg", "atg", ART_LABEL.atg, plusTage(d, p.genehmigungTage));
-		if (p.mitPzr) d = setze("pzr", "pzr", ART_LABEL.pzr, plusTage(d, 7));
-	}
-	let letzteAit = d;
-	if (mitAit) {
-		const n = p.aitSitzungen;
-		for (let i = 0; i < n; i++) {
-			const vorschlag = i === 0 ? mitVorphase ? plusTage(d, p.par22a ? p.genehmigungTage : 7) : d : plusTage(letzteAit, p.aitAbstandTage);
-			letzteAit = setze(`ait-${i + 1}`, "ait", `AIT${TEIL_TITEL[n][i]}`, vorschlag);
-		}
-		d = letzteAit;
-	}
-	let uptStartVorschlag = d;
-	if (mitBev) {
-		const bev = setze("bev", "bev", ART_LABEL.bev, mitAit ? plusMonate(letzteAit, 3) : d);
-		uptStartVorschlag = bev;
-		if (fall.mitCPT) {
-			let letzteCpt = bev;
-			const n = p.cptSitzungen;
-			for (let i = 0; i < n; i++) {
-				letzteCpt = setze(`cpt-${i + 1}`, "cpt", `CPT${TEIL_TITEL[n][i]}`, i === 0 ? plusMonate(bev, 1) : plusTage(letzteCpt, 7));
-				setze(`nb-${i + 1}`, "nachbehandlung", `Nachbehandlung${TEIL_TITEL[n][i]}`, plusTage(letzteCpt, 7));
-			}
-			uptStartVorschlag = setze("bevb", "bevb", ART_LABEL.bevb, plusMonate(letzteCpt, 3));
-		}
-	} else if (p.par22a && mitAit) uptStartVorschlag = plusMonate(letzteAit, 3);
-	const schema = p.par22a ? par22aSchema() : uptSchema(diag.grad, p.verlaengerungMonate);
-	const abNr = einstieg === "upt" ? Math.max(1, p.uptAb) : 1;
-	const f = uptFrequenz(diag.grad);
-	let vorige = null;
-	let ersteUpt = null;
-	const ersteMonat = schema.find((z) => z.nr >= abNr)?.monat ?? 0;
-	for (const z of schema) {
-		if (z.nr < abNr) continue;
-		const abstand = p.par22a ? 5 : f.abstandMon;
-		let vorschlag = vorige == null ? p.uptStart || (einstieg === "upt" ? start : uptStartVorschlag) : plusMonate(vorige, abstand);
-		if (ersteUpt && z.verlaengerung) {
-			const nachSchema = plusMonate(ersteUpt, z.monat - ersteMonat);
-			if (nachSchema > vorschlag) vorschlag = nachSchema;
-		}
-		vorige = setze(`upt-${z.nr}`, "upt", `${z.nr}. UPT${z.verlaengerung ? " (Verlängerung)" : ""}`, vorschlag, {
-			module: z.module,
-			verlaengerung: z.verlaengerung
-		});
-		ersteUpt ??= vorige;
-	}
-	for (const t of fall.termine) if (t.schluessel.startsWith("extra-")) out.push(t);
-	return out.sort((a, b) => (a.datum || "").localeCompare(b.datum || "") || reihenfolge(a) - reihenfolge(b));
-}
-var RANG = {
-	befund: 0,
-	atg: 1,
-	pzr: 2,
-	ait: 3,
-	bev: 4,
-	cpt: 5,
-	nachbehandlung: 6,
-	bevb: 7,
-	upt: 8,
-	kontrolle: 9
-};
-var reihenfolge = (t) => RANG[t.art];
-/**
-* § 22a-Strecke (Prototyp): AIT, nach 3 Monaten 1. UPT, dann drei weitere
-* UPT im Abstand von 5 Monaten. Vor Abrechnung gegen die Behandlungsrichtlinie
-* B V pruefen; angezeigt werden auf 5e nur 4, AIT und CPT.
-*/
-function par22aSchema() {
-	return [
-		1,
-		2,
-		3,
-		4
-	].map((nr) => ({
-		nr,
-		monat: (nr - 1) * 5,
-		module: [
-			"a",
-			"b",
-			"c",
-			"e",
-			"f"
-		],
-		verlaengerung: false
-	}));
-}
-/** Prueft die Termine gegen BEMA-Mindestabstaende und Richtwerte. */
-function fristenPruefen(fall, diag) {
-	const m = [];
-	const t = [...fall.termine].filter((x) => x.datum).sort((a, b) => a.datum.localeCompare(b.datum));
-	const von = (art) => t.filter((x) => x.art === art);
-	const atg = von("atg")[0];
-	const ait = von("ait");
-	const bev = von("bev")[0];
-	const cpt = von("cpt");
-	const bevb = von("bevb")[0];
-	const upt = von("upt");
-	if (atg && ait[0]) {
-		const tage = tageZwischen(atg.datum, ait[0].datum);
-		if (tage < 0) m.push({
-			terminId: ait[0].id,
-			art: "fehler",
-			text: "AIT liegt vor dem Aufklärungsgespräch (ATG)."
-		});
-		else if (tage > 28) m.push({
-			terminId: ait[0].id,
-			art: "warnung",
-			text: `AIT beginnt ${tage} Tage nach dem ATG (Richtwert bis 4 Wochen).`
-		});
-	}
-	const aitEnde = ait.at(-1);
-	if (bev && aitEnde) {
-		const fr = plusMonate(aitEnde.datum, 3);
-		if (bev.datum < fr) m.push({
-			terminId: bev.id,
-			art: "fehler",
-			text: "BEV a frühestens 3 Monate nach Abschluss der AIT.",
-			fruehestens: fr
-		});
-		else if (bev.datum > plusMonate(aitEnde.datum, 6)) m.push({
-			terminId: bev.id,
-			art: "warnung",
-			text: "BEV a später als 6 Monate nach Abschluss der AIT."
-		});
-	}
-	const cptEnde = cpt.at(-1);
-	if (bevb && cptEnde) {
-		const fr = plusMonate(cptEnde.datum, 3);
-		if (bevb.datum < fr) m.push({
-			terminId: bevb.id,
-			art: "fehler",
-			text: "BEV b frühestens 3 Monate nach Abschluss der CPT.",
-			fruehestens: fr
-		});
-		else if (bevb.datum > plusMonate(cptEnde.datum, 6)) m.push({
-			terminId: bevb.id,
-			art: "warnung",
-			text: "BEV b später als 6 Monate nach Abschluss der CPT."
-		});
-	}
-	if (bev && cpt[0] && cpt[0].datum < bev.datum) m.push({
-		terminId: cpt[0].id,
-		art: "fehler",
-		text: "CPT erst nach der Befundevaluation (BEV a)."
-	});
-	const uptVorher = bevb ?? bev;
-	if (uptVorher && upt[0] && upt[0].datum < uptVorher.datum) m.push({
-		terminId: upt[0].id,
-		art: "fehler",
-		text: "Die UPT beginnt erst mit bzw. nach der Befundevaluation.",
-		fruehestens: uptVorher.datum
-	});
-	if (!upt.length || fall.planung.par22a) return m;
-	const f = uptFrequenz(diag.grad);
-	const erste = upt[0].datum;
-	const verlEnde = plusMonate(erste, 24 + Math.min(fall.planung.verlaengerungMonate, 24));
-	let dZahl = 0;
-	let gZahl = 0;
-	let letzteUpt = null;
-	let letztesD = null;
-	let letztesDoderG = null;
-	let regulaer = 0;
-	for (const u of upt) {
-		if (!u.verlaengerung) regulaer++;
-		if (letzteUpt && !mindestensMonate(letzteUpt, u.datum, f.abstandMon)) m.push({
-			terminId: u.id,
-			art: "fehler",
-			text: `UPT a/b/c/e/f: Mindestabstand ${f.abstandMon} Monate (Grad ${diag.grad}) zur vorigen UPT.`,
-			fruehestens: plusMonate(letzteUpt, f.abstandMon)
-		});
-		if (!u.verlaengerung && u.datum >= plusMonate(erste, 24)) m.push({
-			terminId: u.id,
-			art: "warnung",
-			text: "Liegt nach dem zweijährigen UPT-Zeitraum – Verlängerung (5d) nötig."
-		});
-		if (u.verlaengerung && u.datum > verlEnde) m.push({
-			terminId: u.id,
-			art: "fehler",
-			text: "Liegt nach dem beantragten Verlängerungszeitraum."
-		});
-		if (u.module.includes("d")) {
-			dZahl++;
-			const bezug = letztesDoderG ?? erste;
-			if (!mindestensMonate(bezug, u.datum, f.abstandMon)) m.push({
-				terminId: u.id,
-				art: "fehler",
-				text: `UPT d: Mindestabstand ${f.abstandMon} Monate zur ${letztesDoderG ? "letzten UPT d/g" : "ersten UPT"}.`,
-				fruehestens: plusMonate(bezug, f.abstandMon)
-			});
-			if (!u.verlaengerung && dZahl > f.dMax) m.push({
-				terminId: u.id,
-				art: "fehler",
-				text: f.dMax === 0 ? "UPT d ist bei Grad A nicht vorgesehen." : `UPT d höchstens ${f.dMax}× bei Grad ${diag.grad}.`
-			});
-			letztesD = u.datum;
-			letztesDoderG = u.datum;
-		}
-		if (u.module.includes("g")) {
-			gZahl++;
-			if (gZahl > 1) m.push({
-				terminId: u.id,
-				art: "fehler",
-				text: "UPT g nur einmal im UPT-Zeitraum."
-			});
-			const fr10 = plusMonate(erste, 10);
-			if (u.datum < fr10) m.push({
-				terminId: u.id,
-				art: "fehler",
-				text: "UPT g frühestens 10 Monate nach der ersten UPT.",
-				fruehestens: fr10
-			});
-			if (letztesD && f.dMax > 0 && !mindestensMonate(letztesD, u.datum, f.abstandMon)) m.push({
-				terminId: u.id,
-				art: "fehler",
-				text: `UPT g: Mindestabstand ${f.abstandMon} Monate zur letzten UPT d.`,
-				fruehestens: plusMonate(letztesD, f.abstandMon)
-			});
-			letztesDoderG = u.datum;
-		}
-		letzteUpt = u.datum;
-	}
-	if (regulaer > f.sitzungen) m.push({
-		terminId: upt[f.sitzungen].id,
-		art: "fehler",
-		text: `Grad ${diag.grad}: höchstens ${f.sitzungen} UPT-Sitzungen in zwei Jahren.`
-	});
-	return m;
-}
-//#endregion
-//#region ../PAR/Kassen-PAR/src/engine/pruefung.ts
-/** Befund-Pruefungen nach den Ausfuellhinweisen (KZVLB/KZV-SH). */
-function pruefeBefund(b) {
-	const m = [];
-	const w = (text, art = "warnung") => m.push({
-		art,
-		bereich: "Blatt 2",
-		text: `${b.bezeichnung}: ${text}`
-	});
-	let ohneMessung = 0;
-	let zuWenig = 0;
-	for (const [zahn, z] of Object.entries(b.zaehne)) {
-		const messwerte = z.st.some((x) => x != null) || z.lockerung > 0 || z.fb > 0;
-		if (!istBehandelbar(z.zs)) {
-			if (z.zs === 1 && messwerte) w(`Zahn ${zahn} ist fehlend (X), trägt aber Messwerte.`);
-			if (z.zs === 2 && messwerte) w(`Zahn ${zahn} ist nicht erhaltungswürdig – keine Messwerte eintragen.`);
-			if (z.zs === 5 && messwerte) w(`Zahn ${zahn} ist ersetzt (Brückenglied) – keine Messwerte.`);
-			if (z.zs === 6 && z.aitOverride === true) w(`Implantat ${zahn} wird in AIT a/b nicht gezählt.`);
-			if (z.zs !== 6 && z.aitOverride === true) w(`Zahn ${zahn}: AIT bei Zahnstatus ${z.zs} nicht möglich.`);
-			continue;
-		}
-		const gesetzt = z.st.filter((x) => x != null);
-		if (gesetzt.length === 0) {
-			ohneMessung++;
-			continue;
-		}
-		if (gesetzt.length < 2) zuWenig++;
-		if (z.st.some((x) => x != null && !Number.isInteger(x))) w(`Zahn ${zahn}: Sondierungstiefen in ganzen Millimetern.`);
-		const tief = z.st.some((x) => x != null && x >= 4);
-		if (z.aitOverride === true && !tief) w(`Zahn ${zahn}: AIT markiert, aber keine Sondierungstiefe ≥ 4 mm.`);
-		if (z.fb > 0 && !hatFbFeld(zahn)) w(`Zahn ${zahn}: Furkationsbefall nur an Zähnen mit FB-Kästchen.`, "hinweis");
-		if (z.bop.some((x, i) => x && z.st[i] == null)) w(`Zahn ${zahn}: Sondierungsbluten ohne Sondierungstiefe an derselben Stelle.`, "hinweis");
-	}
-	if (ohneMessung > 0) w(`${ohneMessung} vorhandene Zähne ohne Sondierungstiefen.`, "hinweis");
-	if (zuWenig > 0) w(`${zuWenig} Zähne mit weniger als 2 Messstellen (mesial und distal).`);
-	return m;
-}
-/** Vollstaendige Pruefung des Falls. */
-function pruefeFall(fall, _einst, diag) {
-	const m = [];
-	const p = fall.patient;
-	const add = (art, bereich, text) => m.push({
-		art,
-		bereich,
-		text
-	});
-	if (!p.name.trim()) add("fehler", "Stammdaten", "Name des Versicherten fehlt.");
-	if (!p.geburtsdatum) add("fehler", "Stammdaten", "Geburtsdatum fehlt.");
-	if (!p.kassenNr) add("warnung", "Stammdaten", "Kostenträgerkennung (IK der Kasse) fehlt.");
-	if (!p.versichertenNr) add("warnung", "Stammdaten", "Versicherten-Nr. fehlt.");
-	const d = fall.diagnose;
-	if (d.alter <= 0) add("warnung", "Blatt 1", "Alter fehlt – Grading (%/Alter) nicht berechenbar.");
-	if (d.diagnoseTyp === "parodontitis" && diag.befalleneZaehne === 0) add("warnung", "Blatt 1", "Diagnose Parodontitis, aber kein Zahn mit ST ≥ 4 mm im Befund.");
-	if (fall.anamnese.tabakkonsum && d.raucher === "nein") add("hinweis", "Blatt 1", "Anamnese Tabakkonsum, aber Grading-Raucherstatus „nein\".");
-	if (fall.anamnese.diabetesMellitus && d.diabetes === "nein") add("hinweis", "Blatt 1", "Anamnese Diabetes, aber Grading-Diabetes „nein\".");
-	if (d.knochenabbauProzent > 0 && !d.knochenabbauZahn) add("hinweis", "Blatt 1", "Zahn mit dem stärksten Knochenabbau angeben.");
-	if (diag.stadium >= 3 && d.calMax < 5 && d.knochenabbauProzent <= 33 && !d.st6plus && !d.vertikalerKA3 && !d.furkationII_III && d.zahnverlustPar === 0) add("hinweis", "Blatt 1", "Stadium III/IV ohne begründenden Wert (CAL, KA, Komplexität, Zahnverlust).");
-	for (const b of fall.befunde) m.push(...pruefeBefund(b));
-	if (fall.mitCPT) {
-		const beva = befundFuer(fall, "beva");
-		if (!beva) add("hinweis", "Blatt 2", "CPT geplant: BEV-a-Befund erfassen (CPT nur an Zähnen mit ST ≥ 6 mm).");
-		else if (cptZaehne(beva).ein.length + cptZaehne(beva).mehr.length === 0) add("warnung", "Blatt 2", "CPT geplant, aber im BEV-a-Befund kein Zahn mit ST ≥ 6 mm.");
-	}
-	if (initialBefund(fall) && fall.befunde.length && !fall.befunde.some((b) => b.phase === "initial")) add("hinweis", "Blatt 2", "Kein Befund als Initialbefund gekennzeichnet.");
-	for (const f of fristenPruefen(fall, diag)) {
-		const t = fall.termine.find((x) => x.id === f.terminId);
-		add(f.art, "Strecke", `${t?.titel ?? "Termin"}: ${f.text}`);
-	}
-	for (const t of fall.termine) if (t.erbracht && !t.datum) add("fehler", "Strecke", `${t.titel}: als erbracht markiert, aber ohne Datum.`);
-	return m;
-}
-//#endregion
-//#region ../PAR/Kassen-PAR/src/engine/diagnose.ts
-/** Ein Zahn gilt als parodontal betroffen, wenn eine ST >= 4 mm vorliegt. */
-var zahnBetroffen = (st) => st.some((w) => w != null && w >= 4);
-/** Vorhandene (nicht fehlende) Zähne im Befund. */
-var vorhandeneZaehne = (befund) => Object.values(befund.zaehne).filter((z) => z.zs !== 1).length;
-var betroffeneZaehne = (befund) => Object.values(befund.zaehne).filter((z) => z.zs !== 1 && zahnBetroffen(z.st)).length;
-/**
-* Staging nach der Klassifikation 2018 (vereinfacht, auf die im PAR-Status
-* erfassbaren Parameter gestützt):
-*  I   CAL 1–2 mm
-*  II  CAL 3–4 mm
-*  III CAL >= 5 mm, ST >= 6 mm / vertikaler KA / Furkation II–III / Zahnverlust <= 4
-*  IV  wie III + komplexe Rehabilitation / >= 5 verlorene Zähne
-*/
-function stadiumBerechnen(d) {
-	let stadium = 1;
-	if (d.calMax >= 5 || d.knochenabbauProzent > 33) stadium = 3;
-	else if (d.calMax >= 3 || d.knochenabbauProzent >= 15) stadium = 2;
-	else stadium = 1;
-	if (d.st6plus || d.vertikalerKA3 || d.furkationII_III) stadium = Math.max(stadium, 3);
-	if (d.zahnverlustPar >= 1 && d.zahnverlustPar <= 4) stadium = Math.max(stadium, 3);
-	if (d.zahnverlustPar >= 5 || d.komplexeReha) stadium = 4;
-	return {
-		stadium,
-		text: STADIUM_TEXT[stadium]
-	};
-}
-/**
-* Grading nach %/Alter (röntgenologischer Knochenabbau in % geteilt durch das
-* Patientenalter): < 0,25 = A, 0,25–1,0 = B, > 1,0 = C.
-* Raucher und Diabetes heben das Grading (Grad-Modifikatoren).
-*/
-/** Klasse des Knochenabbauindex (A < 0,25, B 0,25-1,0, C > 1,0); null ohne KA/Alter. */
-function kaIndexKlasse(d) {
-	if (d.kaIndexManuell) return d.kaIndexManuell;
-	if (d.alter <= 0 || d.knochenabbauProzent <= 0) return null;
-	const index = d.knochenabbauProzent / d.alter;
-	return index > 1 ? "C" : index >= .25 ? "B" : "A";
-}
-function gradBerechnen(d) {
-	const index = d.alter > 0 ? d.knochenabbauProzent / d.alter : 0;
-	let grad = kaIndexKlasse(d) ?? "A";
-	const teile = [d.kaIndexManuell ? `Knochenabbauindex von Hand: ${{
-		A: "< 0,25",
-		B: "0,25 - 1,0",
-		C: "> 1,0"
-	}[d.kaIndexManuell]}` : `KA ${d.knochenabbauProzent}% / Alter ${d.alter} = ${index.toFixed(2)}`];
-	const hebeAuf = (ziel, grund) => {
-		const rang = {
-			A: 0,
-			B: 1,
-			C: 2
-		};
-		if (rang[ziel] > rang[grad]) {
-			grad = ziel;
-			teile.push(grund);
-		}
-	};
-	if (d.raucher === "unter10") hebeAuf("B", "Raucher < 10 Zig./Tag → mind. Grad B");
-	if (d.raucher === "ab10") hebeAuf("C", "Raucher ≥ 10 Zig./Tag → Grad C");
-	if (d.diabetes === "hba1c_unter7") hebeAuf("B", "Diabetes HbA1c < 7,0 % → mind. Grad B");
-	if (d.diabetes === "hba1c_ab7") hebeAuf("C", "Diabetes HbA1c ≥ 7,0 % → Grad C");
-	return {
-		grad,
-		basis: teile.join("; "),
-		index
-	};
-}
-var STADIUM_TEXT = {
-	1: "Stadium I – initiale Parodontitis",
-	2: "Stadium II – moderate Parodontitis",
-	3: "Stadium III – schwere Parodontitis mit möglichem Zahnverlust",
-	4: "Stadium IV – schwere Parodontitis mit Verlust der Kaufunktion"
-};
-function diagnostizieren(d, initial) {
-	const hinweise = [];
-	const roem = [
-		"",
-		"I",
-		"II",
-		"III",
-		"IV"
-	];
-	const rechnung = stadiumBerechnen(d);
-	const stadium = d.stadiumManuell ?? rechnung.stadium;
-	if (d.stadiumManuell && d.stadiumManuell !== rechnung.stadium) hinweise.push(`Stadium von Hand auf ${roem[stadium]} gesetzt (aus den Angaben: ${roem[rechnung.stadium]}).`);
-	const text = STADIUM_TEXT[stadium];
-	const gr = gradBerechnen(d);
-	const grad = d.gradManuell ?? gr.grad;
-	if (d.gradManuell && d.gradManuell !== gr.grad) hinweise.push(`Grad von Hand auf ${grad} gesetzt (aus den Angaben: ${gr.grad}).`);
-	const { basis, index } = gr;
-	const gesamt = vorhandeneZaehne(initial);
-	const befallen = betroffeneZaehne(initial);
-	const anteil = gesamt > 0 ? befallen / gesamt * 100 : 0;
-	const ausmassBefund = anteil >= 30 ? "generalisiert" : "lokalisiert";
-	const ausmass = d.mipMuster ? "molaren-inzisiven" : d.ausmassManuell ?? ausmassBefund;
-	if (!d.mipMuster && d.ausmassManuell && d.ausmassManuell !== ausmassBefund) hinweise.push(`Ausmaß von Hand „${d.ausmassManuell}", laut Blatt 2 ${ausmassBefund} (${Math.round(anteil)} % der Zähne).`);
-	if (gesamt === 0) hinweise.push("Noch kein Befund erfasst – Staging/Ausmaß vorläufig.");
-	if (d.alter === 0) hinweise.push("Alter fehlt – Grading (%/Alter) nicht berechenbar.");
-	if (grad === "C") hinweise.push("Grad C → UPT-Intervall 3 Monate (6× in 2 Jahren).");
-	else if (grad === "B") hinweise.push("Grad B → UPT-Intervall ca. 5 Monate (4× in 2 Jahren).");
-	else hinweise.push("Grad A → UPT-Intervall ca. 10 Monate (2× in 2 Jahren).");
-	return {
-		stadium,
-		stadiumText: text,
-		ausmass,
-		grad,
-		gradBasis: basis,
-		kaIndex: index,
-		befalleneZaehne: befallen,
-		gesamtZaehne: gesamt,
-		anteilProzent: Math.round(anteil),
-		hinweise
 	};
 }
 //#endregion
@@ -61926,18 +62252,24 @@ var mmp8 = k("mmp8", "aMMP-8-Test", "zusatz", "Diagnostik privat", [AN("mmp8")])
 var speicheltest = k("speicheltest", "Speicheltest / Risikoanalyse", "zusatz", "Diagnostik privat", [AN("speicheltest")]);
 var fluorid = k("fluorid", "Fluoridierung", "zusatz", "Prophylaxe privat", [G$2("1020")]);
 var zunge = k("zunge", "Zungenreinigung", "zusatz", "Prophylaxe privat", [AN("zungenreinigung")]);
-var sensibel = k("sensibel", "Überempfindliche Zahnflächen", "zusatz", "Prophylaxe privat", [G$2("2010", "kiefer")]);
-var kanten = k("kanten", "Scharfe Zahnkanten beseitigen", "zusatz", "Prophylaxe privat", [G$2("4030", "haelften")]);
-var spuelung = k("spuelung", "Antiseptische Taschenspülung", "zusatz", "Adjuvante Therapie privat", [G$2("4020")]);
+var sensibel = k("sensibel", "Überempfindliche Zahnflächen", "zusatz", "Prophylaxe privat", [G$2("2010", "kiefer")], { kasseGrund: "Kassenleistung (BEMA 10)" });
+var kanten = k("kanten", "Scharfe Zahnkanten beseitigen", "zusatz", "Prophylaxe privat", [G$2("4030", "haelften")], { kasseGrund: "Kassenleistung (BEMA 106)" });
+var spuelung = k("spuelung", "Antiseptische Taschenspülung", "zusatz", "Adjuvante Therapie privat", [G$2("4020")], { kasseGrund: "lokale Behandlung der Taschen gehört zur Kassen-PAR (AIT, UPT, Nachbehandlung 111, BEMA 105)" });
 var medikament = (anteil) => k("medikament", "Lokale Medikamentenapplikation", "zusatz", "Adjuvante Therapie privat", [G$2("4025", { anteil })], { hinweis: `je Zahn, vorgeschlagen für ${Math.round(anteil * 100)} % der behandelten Zähne` });
 var pdt = k("pdt", "Photodynamische Therapie", "zusatz", "Adjuvante Therapie privat", [AN("pdt1", "eins"), AN("pdtw", "ohneErsten")], { hinweis: "erster Zahn + je weiterer Zahn" });
 var laser = k("laser", "Laser-Dekontamination", "zusatz", "Adjuvante Therapie privat", [AN("laser", "behandelt")], { hinweis: "je behandeltem Zahn" });
 var schienung = k("schienung", "Parodontale Schienung (adhäsiv)", "zusatz", "Adjuvante Therapie privat", [AN("schienung", "eins")], { hinweis: "je Interdentalraum – Menge eintragen" });
-var gewohnheiten = k("gewohnheiten", "Beratung schädliche Gewohnheiten (Rauchstopp)", "zusatz", "Beratung privat", [G$2("6190")]);
-var psi = k("psi", "PSI / Gingivalindex (3. und 4. Mal im Jahr)", "zusatz", "Diagnostik privat", [AN("psi")], { hinweis: "BZÄK 08/2026: 3210a, erst ab der dritten Erhebung im Jahr" });
+var gewohnheiten = k("gewohnheiten", "Beratung schädliche Gewohnheiten (Rauchstopp)", "zusatz", "Beratung privat", [G$2("6190")], { kasseGrund: "Beratung zu Risikofaktoren ist Inhalt von ATG, MHU und UPT b" });
+var psi = k("psi", "PSI / Gingivalindex (3. und 4. Mal im Jahr)", "zusatz", "Diagnostik privat", [AN("psi")], {
+	hinweis: "BZÄK 08/2026: 3210a, erst ab der dritten Erhebung im Jahr",
+	kasseGrund: "Sondierungstiefen und Bluten erhebt die Kassen-UPT (UPT d, UPT g)"
+});
 var zungenindex = k("zungenindex", "Zungenbelag-Index / Halitosis-Messung", "zusatz", "Diagnostik privat", [AN("zungenindex")]);
 var hba1c = k("hba1c", "Diabetes-Screening (HbA1c-Schnelltest)", "zusatz", "Diagnostik privat", [AN("hba1c")], { hinweis: "Parodontitis und Diabetes: Schnelltest in der Praxis, Material gesondert" });
-var biofilm = k("biofilm", "Subgingivale Biofilmentfernung (Pulverstrahl)", "zusatz", "Prophylaxe privat", [AN("biofilm", { anteil: .3 })], { hinweis: "nicht in GOZ 1040 enthalten; je Zahn mit Taschen, vorgeschlagen für 30 %" });
+var biofilm = k("biofilm", "Subgingivale Biofilmentfernung (Pulverstrahl)", "zusatz", "Prophylaxe privat", [AN("biofilm", { anteil: .3 })], {
+	hinweis: "nicht in GOZ 1040 enthalten; je Zahn mit Taschen, vorgeschlagen für 30 %",
+	kasseGrund: "subgingivale Instrumentierung ist Inhalt von AIT und UPT e/f"
+});
 var hyaluron = (anteil) => k("hyaluron", "Hyaluronsäure subgingival", "zusatz", "Adjuvante Therapie privat", [AN("hyaluron", { anteil })], { hinweis: `je Zahn inkl. Material, vorgeschlagen für ${Math.round(anteil * 100)} % der behandelten Zähne` });
 var hypochlorit = k("hypochlorit", "Hypochlorit-Gel (z. B. Perisolv)", "zusatz", "Adjuvante Therapie privat", [AN("hypochlorit", { anteil: .3 })], { hinweis: "Taschenkonditionierung vor der Instrumentierung, je Zahn" });
 var ozon = k("ozon", "Ozon-Desinfektion der Taschen", "zusatz", "Adjuvante Therapie privat", [AN("ozon", "behandelt")], { hinweis: "je behandeltem Zahn" });
@@ -61946,7 +62278,10 @@ var periimplantitis = [
 	k("implmed", "Periimplantitis: Lokalantibiotikum je Implantat", "zusatz", "Periimplantitis privat", [AN("implMed", "implantate")]),
 	k("implpdt", "Periimplantitis: aPDT je Implantat", "zusatz", "Periimplantitis privat", [AN("implPdt", "implantate")])
 ];
-var beratungPrivat = k("beratung", "Eingehende Beratung (Ernährung, Risiko)", "zusatz", "Beratung privat", [A$3("3")], { hinweis: "GOÄ 3, mind. 10 Minuten" });
+var beratungPrivat = k("beratung", "Eingehende Beratung (Ernährung, Risiko)", "zusatz", "Beratung privat", [A$3("3")], {
+	hinweis: "GOÄ 3, mind. 10 Minuten",
+	kasseGrund: "Aufklärung und Beratung sind Inhalt von ATG und MHU"
+});
 var KATALOG = {
 	befund: [
 		kasse("par4", "Parodontalstatus (4)", [B$2("4")]),
@@ -62011,11 +62346,14 @@ var KATALOG = {
 		infiltration(true),
 		leitung(true),
 		oberflaeche,
-		k("mikroskop", "OP-Mikroskop (Zuschlag 0110)", "zusatz", "Chirurgie privat", [G$2("0110", "eins")]),
+		k("mikroskop", "OP-Mikroskop (Zuschlag 0110)", "zusatz", "Chirurgie privat", [G$2("0110", "eins")], { kasseGrund: "Zuschlag nur zu den in der GOZ genannten Leistungen, nicht zu einer BEMA-Leistung" }),
 		k("knochen", "Knochendefekte auffüllen (4110)", "zusatz", "Chirurgie privat", [G$2("4110", { anteil: .25 })], { hinweis: "je Zahn" }),
 		k("membran", "Membran / GTR (4138)", "zusatz", "Chirurgie privat", [G$2("4138", { anteil: .25 })], { hinweis: "je Zahn" }),
 		k("osteoplastik", "Osteoplastik (4136)", "zusatz", "Chirurgie privat", [G$2("4136", { anteil: .25 })], { hinweis: "je Zahn" }),
-		k("lappen", "Gestielter Schleimhautlappen (4120)", "zusatz", "Chirurgie privat", [G$2("4120", "eins")], { hinweis: "je Kieferhälfte" }),
+		k("lappen", "Gestielter Schleimhautlappen (4120)", "zusatz", "Chirurgie privat", [G$2("4120", "eins")], {
+			hinweis: "je Kieferhälfte",
+			kasseGrund: "Lappenbildung ist Inhalt der CPT"
+		}),
 		k("fst", "Schleimhauttransplantat (4130)", "zusatz", "Chirurgie privat", [G$2("4130", "eins")]),
 		k("bgt", "Bindegewebstransplantat (4133)", "zusatz", "Chirurgie privat", [G$2("4133", "eins")]),
 		k("emdogain", "Schmelzmatrixproteine (Emdogain)", "zusatz", "Chirurgie privat", [AN("emdogain", { anteil: .25 })], { hinweis: "regenerative Therapie, je Zahn" }),
@@ -62153,7 +62491,7 @@ function infiltrationen(zaehne) {
 function leitungen(zaehne) {
 	return [3, 4].filter((q) => zaehne.some((z) => quadrant$1(z) === q)).length;
 }
-function menge(regel, ctx) {
+function menge$1(regel, ctx) {
 	const b = ctx.behandelt;
 	if (typeof regel === "object") return b.length ? Math.max(1, Math.ceil(b.length * regel.anteil)) : 0;
 	switch (regel) {
@@ -62189,7 +62527,7 @@ function positionBauen(p, kachelId, ctx, t, preise) {
 		nr = w;
 	}
 	const schluessel = `${p.sys}|${nr}`;
-	const m = t.mengen[schluessel] ?? (p.menge === "roentgen" ? 1 : menge(p.menge, ctx));
+	const m = t.mengen[schluessel] ?? (p.menge === "roentgen" ? 1 : menge$1(p.menge, ctx));
 	let punkte = 0;
 	let titel = nr;
 	let faktor = null;
@@ -62252,7 +62590,7 @@ function grundIds(t, kacheln) {
 }
 function aktiveIds(t, kacheln) {
 	const ids = grundIds(t, kacheln);
-	for (const id of t.auto) if (kacheln.some((k) => k.id === id) && !t.abgewaehlt.includes(id)) ids.add(id);
+	for (const id of t.auto) if (kacheln.some((k) => k.id === id && !k.kasseGrund) && !t.abgewaehlt.includes(id)) ids.add(id);
 	return ids;
 }
 /** Aktive zuerst, dann der Reihe nach alles, was sich nicht ausschliesst. */
@@ -62298,7 +62636,7 @@ function terminRechnen(fall, t, preise) {
 		privat,
 		kasse: summe - privat,
 		basis: stand.filter((s) => grund.has(s.kachel.id)).reduce((x, s) => x + s.wert, 0),
-		potential: vertraeglich(stand).reduce((x, s) => x + s.wert, 0),
+		potential: vertraeglich(stand).filter((s) => s.aktiv || !s.kachel.kasseGrund).reduce((x, s) => x + s.wert, 0),
 		punkteKasse: positionen.filter((p) => !p.privat).reduce((s, p) => s + p.punkte * p.menge, 0)
 	};
 }
@@ -62310,7 +62648,7 @@ var STUFE_RANG = {
 /** Kandidaten fuer den Regler: nicht aktiv, nicht abgewaehlt, Wert > 0. */
 function kandidaten(r, t) {
 	const grund = new Set(r.kacheln.filter((s) => s.aktiv && !s.auto).map((s) => s.kachel.id));
-	return r.kacheln.filter((s) => !grund.has(s.kachel.id) && !t.abgewaehlt.includes(s.kachel.id) && s.wert > 0).sort((a, b) => STUFE_RANG[a.kachel.stufe] - STUFE_RANG[b.kachel.stufe] || b.wert - a.wert);
+	return r.kacheln.filter((s) => !grund.has(s.kachel.id) && !t.abgewaehlt.includes(s.kachel.id) && s.wert > 0 && !s.kachel.kasseGrund).sort((a, b) => STUFE_RANG[a.kachel.stufe] - STUFE_RANG[b.kachel.stufe] || b.wert - a.wert);
 }
 /**
 * Gesamt-Regler: Ziel ueber alle offenen Termine im Rundlauf verteilen
@@ -62359,6 +62697,620 @@ function streckeRechnen(fall, preise) {
 		potential: sum((x) => x.r.potential),
 		erbracht: sum((x) => x.termin.erbracht ? x.r.summe : 0),
 		erbrachtKasse: sum((x) => x.termin.erbracht ? x.r.kasse : 0)
+	};
+}
+//#endregion
+//#region ../PAR/Kassen-PAR/src/engine/termine.ts
+var parse = (iso) => {
+	const [y, m, d] = iso.split("-").map(Number);
+	return new Date(Date.UTC(y, m - 1, d));
+};
+var iso = (d) => d.toISOString().slice(0, 10);
+function plusTage(datum, tage) {
+	const d = parse(datum);
+	d.setUTCDate(d.getUTCDate() + tage);
+	return iso(d);
+}
+/** Monate addieren; Monatsende wird gekappt (31.01. + 1 = 28./29.02.). */
+function plusMonate(datum, monate) {
+	const d = parse(datum);
+	const tag = d.getUTCDate();
+	d.setUTCDate(1);
+	d.setUTCMonth(d.getUTCMonth() + monate);
+	const letzter = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 0)).getUTCDate();
+	d.setUTCDate(Math.min(tag, letzter));
+	return iso(d);
+}
+/** Auf den naechsten Praxistag schieben (5-Tage-Woche: Mo-Fr, 6: Mo-Sa). */
+function werktag(datum, werktage) {
+	let d = datum;
+	for (let i = 0; i < 3; i++) {
+		const wt = parse(d).getUTCDay();
+		if (wt === 0 || wt === 6 && werktage === 5) d = plusTage(d, 1);
+		else break;
+	}
+	return d;
+}
+var tageZwischen = (a, b) => Math.round((parse(b).getTime() - parse(a).getTime()) / 864e5);
+/** b liegt mindestens n Kalendermonate nach a. */
+var mindestensMonate = (a, b, n) => b >= plusMonate(a, n);
+/**
+* Fruehestes UPT-Schema bei Mindestabstaenden. Regeln BEMA Teil 4:
+*  - UPT a/b/c/e/f: Grad A 2x (>= 10 Mon.), B 4x (>= 5), C 6x (>= 3)
+*  - UPT d: Grad B 2x, C 4x; erstmals >= 5 bzw. 3 Mon. nach der ersten UPT,
+*    danach >= 5 bzw. 3 Mon. nach der letzten UPT d oder UPT g
+*  - UPT g: einmal, >= 10 Mon. nach der ersten UPT und bei Grad B >= 5,
+*    bei Grad C >= 3 Mon. nach der letzten UPT d
+*  - Verlaengerung (5d): in der Regel bis 6 Monate; Abstaende zur zuletzt
+*    erbrachten identischen Leistung
+*/
+function uptSchema(grad, verlaengerungMonate = 0) {
+	const f = uptFrequenz(grad);
+	const zeilen = [];
+	let dZahl = 0;
+	let gGemacht = false;
+	let letztesDoderG = null;
+	let letztesD = null;
+	const dMoeglich = (m) => dZahl < f.dMax && m - (letztesDoderG ?? 0) >= f.abstandMon;
+	for (let i = 0; i < f.sitzungen; i++) {
+		const monat = i * f.abstandMon;
+		const module = [
+			"a",
+			"b",
+			"c",
+			"e",
+			"f"
+		];
+		if (i > 0) {
+			if (!gGemacht && monat >= 10 && (f.dMax === 0 || letztesD != null && monat - letztesD >= f.abstandMon)) {
+				module.push("g");
+				gGemacht = true;
+				letztesDoderG = monat;
+			} else if (dMoeglich(monat)) {
+				module.push("d");
+				dZahl++;
+				letztesD = monat;
+				letztesDoderG = monat;
+			}
+		}
+		zeilen.push({
+			nr: i + 1,
+			monat,
+			module: sortiere(module),
+			verlaengerung: false
+		});
+	}
+	if (verlaengerungMonate > 0) {
+		const ende = 24 + Math.min(verlaengerungMonate, 24);
+		let monat = Math.max(zeilen[zeilen.length - 1].monat + f.abstandMon, 24);
+		let nr = zeilen.length;
+		let dImV = 0;
+		while (monat <= ende) {
+			const module = [
+				"a",
+				"b",
+				"c",
+				"e",
+				"f"
+			];
+			if (f.dMax > 0 && dImV < f.dMax && monat - (letztesDoderG ?? 0) >= f.abstandMon) {
+				module.push("d");
+				dImV++;
+				letztesDoderG = monat;
+			}
+			zeilen.push({
+				nr: ++nr,
+				monat,
+				module: sortiere(module),
+				verlaengerung: true
+			});
+			monat += f.abstandMon;
+		}
+	}
+	return zeilen;
+}
+var sortiere = (m) => [...m].sort();
+var ART_LABEL = {
+	befund: "Befundaufnahme / Parodontalstatus",
+	atg: "Aufklärung (ATG) + Mundhygiene (MHU)",
+	pzr: "Vorbehandlung (PZR, privat)",
+	ait: "Antiinfektiöse Therapie (AIT)",
+	bev: "Befundevaluation (BEV a)",
+	cpt: "Chirurgische Therapie (CPT)",
+	nachbehandlung: "Nachbehandlung (111)",
+	bevb: "Befundevaluation (BEV b)",
+	upt: "Unterstützende Parodontitistherapie (UPT)",
+	kontrolle: "Kontrolle"
+};
+function leererTermin(schluessel, art, titel, datum) {
+	return {
+		id: schluessel + "-" + Math.random().toString(36).slice(2, 8),
+		schluessel,
+		art,
+		titel,
+		datum,
+		datumManuell: false,
+		erbracht: false,
+		zaehne: null,
+		module: [],
+		verlaengerung: false,
+		auswahl: [],
+		abgewaehlt: [],
+		auto: [],
+		mengen: {},
+		faktoren: {},
+		roentgen: "",
+		bemerkung: ""
+	};
+}
+var TEIL_TITEL = {
+	1: [""],
+	2: [" – Oberkiefer", " – Unterkiefer"],
+	4: [
+		" – 1. Quadrant",
+		" – 2. Quadrant",
+		" – 3. Quadrant",
+		" – 4. Quadrant"
+	]
+};
+/**
+* Termine aus Planung + Diagnose (neu) aufbauen. Bestehende Termine mit
+* gleichem Schluessel behalten Auswahl, Mengen, Faktoren, Zaehne und – wenn
+* verschoben oder erbracht – ihr Datum. Von Hand angelegte Termine (Schluessel
+* "extra-...") bleiben erhalten.
+*/
+function terminePlanen(fall, diag) {
+	const p = fall.planung;
+	const alt = new Map(fall.termine.map((t) => [t.schluessel, t]));
+	const out = [];
+	const wt = (d) => werktag(d, p.werktage);
+	const setze = (schluessel, art, titel, vorschlag, extra) => {
+		const vorher = alt.get(schluessel);
+		const t = vorher ? {
+			...vorher,
+			art,
+			titel,
+			...extra
+		} : {
+			...leererTermin(schluessel, art, titel, wt(vorschlag)),
+			...extra
+		};
+		if (!vorher || !(vorher.datumManuell || vorher.erbracht)) t.datum = wt(vorschlag);
+		out.push(t);
+		return t.datum;
+	};
+	const start = p.start || fall.datum;
+	const einstieg = fall.uebernahmefall ? p.einstieg : "komplett";
+	let d = start;
+	const mitVorphase = einstieg === "komplett";
+	const mitAit = einstieg === "komplett" || einstieg === "ait";
+	const mitBev = !p.par22a && (mitAit || einstieg === "bev");
+	if (mitVorphase) {
+		d = setze("befund", "befund", ART_LABEL.befund, d);
+		if (!p.par22a) d = setze("atg", "atg", ART_LABEL.atg, plusTage(d, p.genehmigungTage));
+		if (p.mitPzr) d = setze("pzr", "pzr", ART_LABEL.pzr, plusTage(d, 7));
+	}
+	let letzteAit = d;
+	if (mitAit) {
+		const n = p.aitSitzungen;
+		for (let i = 0; i < n; i++) {
+			const vorschlag = i === 0 ? mitVorphase ? plusTage(d, p.par22a ? p.genehmigungTage : 7) : d : plusTage(letzteAit, p.aitAbstandTage);
+			letzteAit = setze(`ait-${i + 1}`, "ait", `AIT${TEIL_TITEL[n][i]}`, vorschlag);
+		}
+		d = letzteAit;
+	}
+	let uptStartVorschlag = d;
+	if (mitBev) {
+		const bev = setze("bev", "bev", ART_LABEL.bev, mitAit ? plusMonate(letzteAit, 3) : d);
+		uptStartVorschlag = bev;
+		if (fall.mitCPT) {
+			let letzteCpt = bev;
+			const n = p.cptSitzungen;
+			for (let i = 0; i < n; i++) {
+				letzteCpt = setze(`cpt-${i + 1}`, "cpt", `CPT${TEIL_TITEL[n][i]}`, i === 0 ? plusMonate(bev, 1) : plusTage(letzteCpt, 7));
+				setze(`nb-${i + 1}`, "nachbehandlung", `Nachbehandlung${TEIL_TITEL[n][i]}`, plusTage(letzteCpt, 7));
+			}
+			uptStartVorschlag = setze("bevb", "bevb", ART_LABEL.bevb, plusMonate(letzteCpt, 3));
+		}
+	} else if (p.par22a && mitAit) uptStartVorschlag = plusMonate(letzteAit, 3);
+	const schema = p.par22a ? par22aSchema() : uptSchema(diag.grad, p.verlaengerungMonate);
+	const abNr = einstieg === "upt" ? Math.max(1, p.uptAb) : 1;
+	const f = uptFrequenz(diag.grad);
+	let vorige = null;
+	let ersteUpt = null;
+	const ersteMonat = schema.find((z) => z.nr >= abNr)?.monat ?? 0;
+	for (const z of schema) {
+		if (z.nr < abNr) continue;
+		const abstand = p.par22a ? 5 : f.abstandMon;
+		let vorschlag = vorige == null ? p.uptStart || (einstieg === "upt" ? start : uptStartVorschlag) : plusMonate(vorige, abstand);
+		if (ersteUpt && z.verlaengerung) {
+			const nachSchema = plusMonate(ersteUpt, z.monat - ersteMonat);
+			if (nachSchema > vorschlag) vorschlag = nachSchema;
+		}
+		vorige = setze(`upt-${z.nr}`, "upt", `${z.nr}. UPT${z.verlaengerung ? " (Verlängerung)" : ""}`, vorschlag, {
+			module: z.module,
+			verlaengerung: z.verlaengerung
+		});
+		ersteUpt ??= vorige;
+	}
+	for (const t of fall.termine) if (t.schluessel.startsWith("extra-")) out.push(t);
+	return out.sort((a, b) => (a.datum || "").localeCompare(b.datum || "") || reihenfolge(a) - reihenfolge(b));
+}
+var RANG = {
+	befund: 0,
+	atg: 1,
+	pzr: 2,
+	ait: 3,
+	bev: 4,
+	cpt: 5,
+	nachbehandlung: 6,
+	bevb: 7,
+	upt: 8,
+	kontrolle: 9
+};
+var reihenfolge = (t) => RANG[t.art];
+/**
+* § 22a-Strecke (Prototyp): AIT, nach 3 Monaten 1. UPT, dann drei weitere
+* UPT im Abstand von 5 Monaten. Vor Abrechnung gegen die Behandlungsrichtlinie
+* B V pruefen; angezeigt werden auf 5e nur 4, AIT und CPT.
+*/
+function par22aSchema() {
+	return [
+		1,
+		2,
+		3,
+		4
+	].map((nr) => ({
+		nr,
+		monat: (nr - 1) * 5,
+		module: [
+			"a",
+			"b",
+			"c",
+			"e",
+			"f"
+		],
+		verlaengerung: false
+	}));
+}
+/** Prueft die Termine gegen BEMA-Mindestabstaende und Richtwerte. */
+function fristenPruefen(fall, diag) {
+	const m = [];
+	const t = [...fall.termine].filter((x) => x.datum).sort((a, b) => a.datum.localeCompare(b.datum));
+	const von = (art) => t.filter((x) => x.art === art);
+	const atg = von("atg")[0];
+	const ait = von("ait");
+	const bev = von("bev")[0];
+	const cpt = von("cpt");
+	const bevb = von("bevb")[0];
+	const upt = von("upt");
+	if (atg && ait[0]) {
+		const tage = tageZwischen(atg.datum, ait[0].datum);
+		if (tage < 0) m.push({
+			terminId: ait[0].id,
+			art: "fehler",
+			text: "AIT liegt vor dem Aufklärungsgespräch (ATG)."
+		});
+		else if (tage > 28) m.push({
+			terminId: ait[0].id,
+			art: "warnung",
+			text: `AIT beginnt ${tage} Tage nach dem ATG (Richtwert bis 4 Wochen).`
+		});
+	}
+	const aitEnde = ait.at(-1);
+	if (bev && aitEnde) {
+		const fr = plusMonate(aitEnde.datum, 3);
+		if (bev.datum < fr) m.push({
+			terminId: bev.id,
+			art: "fehler",
+			text: "BEV a frühestens 3 Monate nach Abschluss der AIT.",
+			fruehestens: fr
+		});
+		else if (bev.datum > plusMonate(aitEnde.datum, 6)) m.push({
+			terminId: bev.id,
+			art: "warnung",
+			text: "BEV a später als 6 Monate nach Abschluss der AIT."
+		});
+	}
+	const cptEnde = cpt.at(-1);
+	if (bevb && cptEnde) {
+		const fr = plusMonate(cptEnde.datum, 3);
+		if (bevb.datum < fr) m.push({
+			terminId: bevb.id,
+			art: "fehler",
+			text: "BEV b frühestens 3 Monate nach Abschluss der CPT.",
+			fruehestens: fr
+		});
+		else if (bevb.datum > plusMonate(cptEnde.datum, 6)) m.push({
+			terminId: bevb.id,
+			art: "warnung",
+			text: "BEV b später als 6 Monate nach Abschluss der CPT."
+		});
+	}
+	if (bev && cpt[0] && cpt[0].datum < bev.datum) m.push({
+		terminId: cpt[0].id,
+		art: "fehler",
+		text: "CPT erst nach der Befundevaluation (BEV a)."
+	});
+	const uptVorher = bevb ?? bev;
+	if (uptVorher && upt[0] && upt[0].datum < uptVorher.datum) m.push({
+		terminId: upt[0].id,
+		art: "fehler",
+		text: "Die UPT beginnt erst mit bzw. nach der Befundevaluation.",
+		fruehestens: uptVorher.datum
+	});
+	if (!upt.length || fall.planung.par22a) return m;
+	const f = uptFrequenz(diag.grad);
+	const erste = upt[0].datum;
+	const verlEnde = plusMonate(erste, 24 + Math.min(fall.planung.verlaengerungMonate, 24));
+	let dZahl = 0;
+	let gZahl = 0;
+	let letzteUpt = null;
+	let letztesD = null;
+	let letztesDoderG = null;
+	let regulaer = 0;
+	for (const u of upt) {
+		if (!u.verlaengerung) regulaer++;
+		if (letzteUpt && !mindestensMonate(letzteUpt, u.datum, f.abstandMon)) m.push({
+			terminId: u.id,
+			art: "fehler",
+			text: `UPT a/b/c/e/f: Mindestabstand ${f.abstandMon} Monate (Grad ${diag.grad}) zur vorigen UPT.`,
+			fruehestens: plusMonate(letzteUpt, f.abstandMon)
+		});
+		if (!u.verlaengerung && u.datum >= plusMonate(erste, 24)) m.push({
+			terminId: u.id,
+			art: "warnung",
+			text: "Liegt nach dem zweijährigen UPT-Zeitraum – Verlängerung (5d) nötig."
+		});
+		if (u.verlaengerung && u.datum > verlEnde) m.push({
+			terminId: u.id,
+			art: "fehler",
+			text: "Liegt nach dem beantragten Verlängerungszeitraum."
+		});
+		if (u.module.includes("d")) {
+			dZahl++;
+			const bezug = letztesDoderG ?? erste;
+			if (!mindestensMonate(bezug, u.datum, f.abstandMon)) m.push({
+				terminId: u.id,
+				art: "fehler",
+				text: `UPT d: Mindestabstand ${f.abstandMon} Monate zur ${letztesDoderG ? "letzten UPT d/g" : "ersten UPT"}.`,
+				fruehestens: plusMonate(bezug, f.abstandMon)
+			});
+			if (!u.verlaengerung && dZahl > f.dMax) m.push({
+				terminId: u.id,
+				art: "fehler",
+				text: f.dMax === 0 ? "UPT d ist bei Grad A nicht vorgesehen." : `UPT d höchstens ${f.dMax}× bei Grad ${diag.grad}.`
+			});
+			letztesD = u.datum;
+			letztesDoderG = u.datum;
+		}
+		if (u.module.includes("g")) {
+			gZahl++;
+			if (gZahl > 1) m.push({
+				terminId: u.id,
+				art: "fehler",
+				text: "UPT g nur einmal im UPT-Zeitraum."
+			});
+			const fr10 = plusMonate(erste, 10);
+			if (u.datum < fr10) m.push({
+				terminId: u.id,
+				art: "fehler",
+				text: "UPT g frühestens 10 Monate nach der ersten UPT.",
+				fruehestens: fr10
+			});
+			if (letztesD && f.dMax > 0 && !mindestensMonate(letztesD, u.datum, f.abstandMon)) m.push({
+				terminId: u.id,
+				art: "fehler",
+				text: `UPT g: Mindestabstand ${f.abstandMon} Monate zur letzten UPT d.`,
+				fruehestens: plusMonate(letztesD, f.abstandMon)
+			});
+			letztesDoderG = u.datum;
+		}
+		letzteUpt = u.datum;
+	}
+	if (regulaer > f.sitzungen) m.push({
+		terminId: upt[f.sitzungen].id,
+		art: "fehler",
+		text: `Grad ${diag.grad}: höchstens ${f.sitzungen} UPT-Sitzungen in zwei Jahren.`
+	});
+	return m;
+}
+//#endregion
+//#region ../PAR/Kassen-PAR/src/engine/pruefung.ts
+/** Befund-Pruefungen nach den Ausfuellhinweisen (KZVLB/KZV-SH). */
+function pruefeBefund(b) {
+	const m = [];
+	const w = (text, art = "warnung") => m.push({
+		art,
+		bereich: "Blatt 2",
+		text: `${b.bezeichnung}: ${text}`
+	});
+	let ohneMessung = 0;
+	let zuWenig = 0;
+	for (const [zahn, z] of Object.entries(b.zaehne)) {
+		const messwerte = z.st.some((x) => x != null) || z.lockerung > 0 || z.fb > 0;
+		if (!istBehandelbar(z.zs)) {
+			if (z.zs === 1 && messwerte) w(`Zahn ${zahn} ist fehlend (X), trägt aber Messwerte.`);
+			if (z.zs === 2 && messwerte) w(`Zahn ${zahn} ist nicht erhaltungswürdig – keine Messwerte eintragen.`);
+			if (z.zs === 5 && messwerte) w(`Zahn ${zahn} ist ersetzt (Brückenglied) – keine Messwerte.`);
+			if (z.zs === 6 && z.aitOverride === true) w(`Implantat ${zahn} wird in AIT a/b nicht gezählt.`);
+			if (z.zs !== 6 && z.aitOverride === true) w(`Zahn ${zahn}: AIT bei Zahnstatus ${z.zs} nicht möglich.`);
+			continue;
+		}
+		const gesetzt = z.st.filter((x) => x != null);
+		if (gesetzt.length === 0) {
+			ohneMessung++;
+			continue;
+		}
+		if (gesetzt.length < 2) zuWenig++;
+		if (z.st.some((x) => x != null && !Number.isInteger(x))) w(`Zahn ${zahn}: Sondierungstiefen in ganzen Millimetern.`);
+		const tief = z.st.some((x) => x != null && x >= 4);
+		if (z.aitOverride === true && !tief) w(`Zahn ${zahn}: AIT markiert, aber keine Sondierungstiefe ≥ 4 mm.`);
+		if (z.fb > 0 && !hatFbFeld(zahn)) w(`Zahn ${zahn}: Furkationsbefall nur an Zähnen mit FB-Kästchen.`, "hinweis");
+		if (z.bop.some((x, i) => x && z.st[i] == null)) w(`Zahn ${zahn}: Sondierungsbluten ohne Sondierungstiefe an derselben Stelle.`, "hinweis");
+	}
+	if (ohneMessung > 0) w(`${ohneMessung} vorhandene Zähne ohne Sondierungstiefen.`, "hinweis");
+	if (zuWenig > 0) w(`${zuWenig} Zähne mit weniger als 2 Messstellen (mesial und distal).`);
+	return m;
+}
+/** Vollstaendige Pruefung des Falls. */
+function pruefeFall(fall, _einst, diag) {
+	const m = [];
+	const p = fall.patient;
+	const add = (art, bereich, text) => m.push({
+		art,
+		bereich,
+		text
+	});
+	if (!p.name.trim()) add("fehler", "Stammdaten", "Name des Versicherten fehlt.");
+	if (!p.geburtsdatum) add("fehler", "Stammdaten", "Geburtsdatum fehlt.");
+	if (!p.kassenNr) add("warnung", "Stammdaten", "Kostenträgerkennung (IK der Kasse) fehlt.");
+	if (!p.versichertenNr) add("warnung", "Stammdaten", "Versicherten-Nr. fehlt.");
+	const d = fall.diagnose;
+	if (d.alter <= 0) add("warnung", "Blatt 1", "Alter fehlt – Grading (%/Alter) nicht berechenbar.");
+	if (d.diagnoseTyp === "parodontitis" && diag.befalleneZaehne === 0) add("warnung", "Blatt 1", "Diagnose Parodontitis, aber kein Zahn mit ST ≥ 4 mm im Befund.");
+	if (fall.anamnese.tabakkonsum && d.raucher === "nein") add("hinweis", "Blatt 1", "Anamnese Tabakkonsum, aber Grading-Raucherstatus „nein\".");
+	if (fall.anamnese.diabetesMellitus && d.diabetes === "nein") add("hinweis", "Blatt 1", "Anamnese Diabetes, aber Grading-Diabetes „nein\".");
+	if (d.knochenabbauProzent > 0 && !d.knochenabbauZahn) add("hinweis", "Blatt 1", "Zahn mit dem stärksten Knochenabbau angeben.");
+	if (diag.stadium >= 3 && d.calMax < 5 && d.knochenabbauProzent <= 33 && !d.st6plus && !d.vertikalerKA3 && !d.furkationII_III && d.zahnverlustPar === 0) add("hinweis", "Blatt 1", "Stadium III/IV ohne begründenden Wert (CAL, KA, Komplexität, Zahnverlust).");
+	for (const b of fall.befunde) m.push(...pruefeBefund(b));
+	if (fall.mitCPT) {
+		const beva = befundFuer(fall, "beva");
+		if (!beva) add("hinweis", "Blatt 2", "CPT geplant: BEV-a-Befund erfassen (CPT nur an Zähnen mit ST ≥ 6 mm).");
+		else if (cptZaehne(beva).ein.length + cptZaehne(beva).mehr.length === 0) add("warnung", "Blatt 2", "CPT geplant, aber im BEV-a-Befund kein Zahn mit ST ≥ 6 mm.");
+	}
+	if (initialBefund(fall) && fall.befunde.length && !fall.befunde.some((b) => b.phase === "initial")) add("hinweis", "Blatt 2", "Kein Befund als Initialbefund gekennzeichnet.");
+	for (const f of fristenPruefen(fall, diag)) {
+		const t = fall.termine.find((x) => x.id === f.terminId);
+		add(f.art, "Strecke", `${t?.titel ?? "Termin"}: ${f.text}`);
+	}
+	for (const t of fall.termine) if (t.erbracht && !t.datum) add("fehler", "Strecke", `${t.titel}: als erbracht markiert, aber ohne Datum.`);
+	let privat = false;
+	for (const t of fall.termine) {
+		const kacheln = kachelnFuer(t, fall.modus);
+		for (const k of kacheln) {
+			if (k.stufe !== "zusatz" || !aktiveIds(t, kacheln).has(k.id)) continue;
+			privat = true;
+			if (k.kasseGrund) add("warnung", "Strecke", `${t.titel}: „${k.label}“ ist neben der Kassen-PAR nicht privat berechenbar – ${k.kasseGrund}.`);
+		}
+	}
+	if (privat) add("hinweis", "Strecke", "Private Zusatzleistungen beim gesetzlich Versicherten: nur auf Wunsch des Patienten und mit schriftlicher Vereinbarung vor der Behandlung (§ 8 Abs. 7 BMV-Z); Analogleistungen nach § 6 Abs. 1 GOZ.");
+	return m;
+}
+//#endregion
+//#region ../PAR/Kassen-PAR/src/engine/diagnose.ts
+/** Ein Zahn gilt als parodontal betroffen, wenn eine ST >= 4 mm vorliegt. */
+var zahnBetroffen = (st) => st.some((w) => w != null && w >= 4);
+/** Vorhandene (nicht fehlende) Zähne im Befund. */
+var vorhandeneZaehne = (befund) => Object.values(befund.zaehne).filter((z) => z.zs !== 1).length;
+var betroffeneZaehne = (befund) => Object.values(befund.zaehne).filter((z) => z.zs !== 1 && zahnBetroffen(z.st)).length;
+/**
+* Staging nach der Klassifikation 2018 (vereinfacht, auf die im PAR-Status
+* erfassbaren Parameter gestützt):
+*  I   CAL 1–2 mm
+*  II  CAL 3–4 mm
+*  III CAL >= 5 mm, ST >= 6 mm / vertikaler KA / Furkation II–III / Zahnverlust <= 4
+*  IV  wie III + komplexe Rehabilitation / >= 5 verlorene Zähne
+*/
+function stadiumBerechnen(d) {
+	let stadium = 1;
+	if (d.calMax >= 5 || d.knochenabbauProzent > 33) stadium = 3;
+	else if (d.calMax >= 3 || d.knochenabbauProzent >= 15) stadium = 2;
+	else stadium = 1;
+	if (d.st6plus || d.vertikalerKA3 || d.furkationII_III) stadium = Math.max(stadium, 3);
+	if (d.zahnverlustPar >= 1 && d.zahnverlustPar <= 4) stadium = Math.max(stadium, 3);
+	if (d.zahnverlustPar >= 5 || d.komplexeReha) stadium = 4;
+	return {
+		stadium,
+		text: STADIUM_TEXT[stadium]
+	};
+}
+/**
+* Grading nach %/Alter (röntgenologischer Knochenabbau in % geteilt durch das
+* Patientenalter): < 0,25 = A, 0,25–1,0 = B, > 1,0 = C.
+* Raucher und Diabetes heben das Grading (Grad-Modifikatoren).
+*/
+/** Klasse des Knochenabbauindex (A < 0,25, B 0,25-1,0, C > 1,0); null ohne KA/Alter. */
+function kaIndexKlasse(d) {
+	if (d.kaIndexManuell) return d.kaIndexManuell;
+	if (d.alter <= 0 || d.knochenabbauProzent <= 0) return null;
+	const index = d.knochenabbauProzent / d.alter;
+	return index > 1 ? "C" : index >= .25 ? "B" : "A";
+}
+function gradBerechnen(d) {
+	const index = d.alter > 0 ? d.knochenabbauProzent / d.alter : 0;
+	let grad = kaIndexKlasse(d) ?? "A";
+	const teile = [d.kaIndexManuell ? `Knochenabbauindex von Hand: ${{
+		A: "< 0,25",
+		B: "0,25 - 1,0",
+		C: "> 1,0"
+	}[d.kaIndexManuell]}` : `KA ${d.knochenabbauProzent}% / Alter ${d.alter} = ${index.toFixed(2)}`];
+	const hebeAuf = (ziel, grund) => {
+		const rang = {
+			A: 0,
+			B: 1,
+			C: 2
+		};
+		if (rang[ziel] > rang[grad]) {
+			grad = ziel;
+			teile.push(grund);
+		}
+	};
+	if (d.raucher === "unter10") hebeAuf("B", "Raucher < 10 Zig./Tag → mind. Grad B");
+	if (d.raucher === "ab10") hebeAuf("C", "Raucher ≥ 10 Zig./Tag → Grad C");
+	if (d.diabetes === "hba1c_unter7") hebeAuf("B", "Diabetes HbA1c < 7,0 % → mind. Grad B");
+	if (d.diabetes === "hba1c_ab7") hebeAuf("C", "Diabetes HbA1c ≥ 7,0 % → Grad C");
+	return {
+		grad,
+		basis: teile.join("; "),
+		index
+	};
+}
+var STADIUM_TEXT = {
+	1: "Stadium I – initiale Parodontitis",
+	2: "Stadium II – moderate Parodontitis",
+	3: "Stadium III – schwere Parodontitis mit möglichem Zahnverlust",
+	4: "Stadium IV – schwere Parodontitis mit Verlust der Kaufunktion"
+};
+function diagnostizieren(d, initial) {
+	const hinweise = [];
+	const roem = [
+		"",
+		"I",
+		"II",
+		"III",
+		"IV"
+	];
+	const rechnung = stadiumBerechnen(d);
+	const stadium = d.stadiumManuell ?? rechnung.stadium;
+	if (d.stadiumManuell && d.stadiumManuell !== rechnung.stadium) hinweise.push(`Stadium von Hand auf ${roem[stadium]} gesetzt (aus den Angaben: ${roem[rechnung.stadium]}).`);
+	const text = STADIUM_TEXT[stadium];
+	const gr = gradBerechnen(d);
+	const grad = d.gradManuell ?? gr.grad;
+	if (d.gradManuell && d.gradManuell !== gr.grad) hinweise.push(`Grad von Hand auf ${grad} gesetzt (aus den Angaben: ${gr.grad}).`);
+	const { basis, index } = gr;
+	const gesamt = vorhandeneZaehne(initial);
+	const befallen = betroffeneZaehne(initial);
+	const anteil = gesamt > 0 ? befallen / gesamt * 100 : 0;
+	const ausmassBefund = anteil >= 30 ? "generalisiert" : "lokalisiert";
+	const ausmass = d.mipMuster ? "molaren-inzisiven" : d.ausmassManuell ?? ausmassBefund;
+	if (!d.mipMuster && d.ausmassManuell && d.ausmassManuell !== ausmassBefund) hinweise.push(`Ausmaß von Hand „${d.ausmassManuell}", laut Blatt 2 ${ausmassBefund} (${Math.round(anteil)} % der Zähne).`);
+	if (gesamt === 0) hinweise.push("Noch kein Befund erfasst – Staging/Ausmaß vorläufig.");
+	if (d.alter === 0) hinweise.push("Alter fehlt – Grading (%/Alter) nicht berechenbar.");
+	if (grad === "C") hinweise.push("Grad C → UPT-Intervall 3 Monate (6× in 2 Jahren).");
+	else if (grad === "B") hinweise.push("Grad B → UPT-Intervall ca. 5 Monate (4× in 2 Jahren).");
+	else hinweise.push("Grad A → UPT-Intervall ca. 10 Monate (2× in 2 Jahren).");
+	return {
+		stadium,
+		stadiumText: text,
+		ausmass,
+		grad,
+		gradBasis: basis,
+		kaIndex: index,
+		befalleneZaehne: befallen,
+		gesamtZaehne: gesamt,
+		anteilProzent: Math.round(anteil),
+		hinweise
 	};
 }
 //#endregion
@@ -63749,49 +64701,6 @@ async function arztUebernehmen$5(roh) {
 	if (typeof window !== "undefined") window.dispatchEvent(new Event(ARZT_EREIGNIS$5));
 }
 //#endregion
-//#region ../PAR/Kassen-PAR/src/ablage.ts
-/**
-* Ablage gespeicherter Pläne mit Freigabe-Status (im Browser, localStorage).
-* Die Form der Einträge entspricht dem späteren MAS-Register, damit die Ablage
-* für die Clara-Anbindung umziehen kann, ohne dass sich die Oberfläche ändert.
-*/
-/** Lauf 1 ist A001, 934 ist A934, 1000 ist B001. Clara-Nummern wie C002 bleiben unverändert. */
-function planNummer$5(praefix, lauf, jahr = (/* @__PURE__ */ new Date()).getFullYear()) {
-	const n = Math.max(1, Math.floor(lauf) || 1);
-	const reihe = Math.floor((n - 1) / 999);
-	const ziffer = String((n - 1) % 999 + 1).padStart(3, "0");
-	return `${praefix}-${jahr}-${String.fromCharCode(65 + reihe % 26)}${ziffer}`;
-}
-var NUMMER_REIHE$5 = /^[A-Za-z]{2,8}-\d{4}-[A-Z]\d{3}$/;
-var NUMMER_ALT$5 = /^([A-Za-z]{2,8})-(\d{4})-(\d{3})$/;
-/** IMPL-2026-001 wird IMPL-2026-A001. Eine Nummer mit Buchstabe bleibt. */
-function nummerMitReihe$5(nummer) {
-	if (NUMMER_REIHE$5.test(nummer)) return nummer;
-	const alt = String(nummer || "").match(NUMMER_ALT$5);
-	return alt ? `${alt[1]}-${alt[2]}-A${alt[3]}` : nummer;
-}
-/** PlanR-Übersicht; die Sitzung (Cookie) gilt für denselben Host, daher nicht fest 127.0.0.1 */
-var hubAdresse$5 = () => typeof location === "undefined" ? "http://127.0.0.1:5189/api/plaene" : location.pathname.startsWith("/planer/") ? `${location.origin}/api/plaene` : location.hostname.endsWith(".pickadoc-tunnel.com") ? "https://planr.pickadoc-tunnel.com/api/plaene" : `http://${location.hostname}:5189/api/plaene`;
-/** Praxiskopf vom Server holen; beim ersten neuen Stand einmal neu laden, damit die Planer-Einstellungen ihn übernehmen. */
-function praxisAbgleichen$5() {
-	if (typeof fetch !== "function" || typeof localStorage === "undefined" || typeof location === "undefined") return;
-	fetch(hubAdresse$5().replace(/\/plaene$/, "/praxisdaten"), {
-		cache: "no-store",
-		credentials: "include"
-	}).then((r) => r.ok ? r.json() : null).then((d) => {
-		arztUebernehmen$5(d?.arzt);
-		if (!d?.praxis || !Object.keys(d.praxis).length) return;
-		const neu = JSON.stringify(d.praxis);
-		if (localStorage.getItem("planr.praxis.zentral.v1") === neu) return;
-		localStorage.setItem(ZENTRALE_PRAXIS_KEY$5, neu);
-		if (sessionStorage.getItem("planr.praxis.zentral.v1")) return;
-		sessionStorage.setItem(ZENTRALE_PRAXIS_KEY$5, "1");
-		location.reload();
-	}).catch(() => {});
-}
-praxisAbgleichen$5();
-typeof location === "undefined" || (new URLSearchParams(location.search).get("plan") ?? "").trim().slice(0, 80);
-//#endregion
 //#region ../PAR/Kassen-PAR/src/mandant.ts
 var LISTE_KEY$5 = "planr.mandanten.v1";
 var AKTIV_KEY$5 = "planr.mandant.v1";
@@ -63845,6 +64754,62 @@ function starten$5() {
 /** Gilt für die ganze Sitzung; ein Wechsel lädt die Seite neu, damit alle Speicher den neuen Mandanten lesen. */
 var MANDANT_ID$5 = starten$5().aktiv.id;
 var mk$5 = (key) => schluessel$5(key, MANDANT_ID$5);
+/**
+* Praxis des angemeldeten PlanR-Kontos. Nur deren Ablage geht an die Übersicht; meldet sich an diesem Browser ein
+* anderes Konto an, bekommt es einen eigenen Speicher – Pläne und Einstellungen zweier Praxen mischen sich nie.
+*/
+var KONTO_KEY$5 = "planr.konto.v1";
+(() => {
+	try {
+		return kennung$10(speicher$5()?.getItem(KONTO_KEY$5) ?? "") || "standard";
+	} catch {
+		return STANDARD_ID$5;
+	}
+})();
+//#endregion
+//#region ../PAR/Kassen-PAR/src/ablage.ts
+/**
+* Ablage gespeicherter Pläne mit Freigabe-Status (im Browser, localStorage).
+* Die Form der Einträge entspricht dem späteren MAS-Register, damit die Ablage
+* für die Clara-Anbindung umziehen kann, ohne dass sich die Oberfläche ändert.
+*/
+/** Lauf 1 ist A001, 934 ist A934, 1000 ist B001. Clara-Nummern wie C002 bleiben unverändert. */
+function planNummer$5(praefix, lauf, jahr = (/* @__PURE__ */ new Date()).getFullYear()) {
+	const n = Math.max(1, Math.floor(lauf) || 1);
+	const reihe = Math.floor((n - 1) / 999);
+	const ziffer = String((n - 1) % 999 + 1).padStart(3, "0");
+	return `${praefix}-${jahr}-${String.fromCharCode(65 + reihe % 26)}${ziffer}`;
+}
+var NUMMER_REIHE$5 = /^[A-Za-z]{2,8}-\d{4}-[A-Z]\d{3}$/;
+var NUMMER_ALT$5 = /^([A-Za-z]{2,8})-(\d{4})-(\d{3})$/;
+/** IMPL-2026-001 wird IMPL-2026-A001. Eine Nummer mit Buchstabe bleibt. */
+function nummerMitReihe$5(nummer) {
+	if (NUMMER_REIHE$5.test(nummer)) return nummer;
+	const alt = String(nummer || "").match(NUMMER_ALT$5);
+	return alt ? `${alt[1]}-${alt[2]}-A${alt[3]}` : nummer;
+}
+`${encodeURIComponent(MANDANT_ID$5)}`;
+/** PlanR-Übersicht; die Sitzung (Cookie) gilt für denselben Host, daher nicht fest 127.0.0.1 */
+var hubAdresse$5 = () => typeof location === "undefined" ? "http://127.0.0.1:5189/api/plaene" : location.pathname.startsWith("/planer/") ? `${location.origin}/api/plaene` : location.hostname.endsWith(".pickadoc-tunnel.com") ? "https://planr.pickadoc-tunnel.com/api/plaene" : `http://${location.hostname}:5189/api/plaene`;
+/** Praxiskopf vom Server holen; beim ersten neuen Stand einmal neu laden, damit die Planer-Einstellungen ihn übernehmen. */
+function praxisAbgleichen$5() {
+	if (typeof fetch !== "function" || typeof localStorage === "undefined" || typeof location === "undefined") return;
+	fetch(hubAdresse$5().replace(/\/plaene$/, "/praxisdaten"), {
+		cache: "no-store",
+		credentials: "include"
+	}).then((r) => r.ok ? r.json() : null).then((d) => {
+		arztUebernehmen$5(d?.arzt);
+		if (!d?.praxis || !Object.keys(d.praxis).length) return;
+		const neu = JSON.stringify(d.praxis);
+		if (localStorage.getItem("planr.praxis.zentral.v1") === neu) return;
+		localStorage.setItem(ZENTRALE_PRAXIS_KEY$5, neu);
+		if (sessionStorage.getItem("planr.praxis.zentral.v1")) return;
+		sessionStorage.setItem(ZENTRALE_PRAXIS_KEY$5, "1");
+		location.reload();
+	}).catch(() => {});
+}
+praxisAbgleichen$5();
+typeof location === "undefined" || (new URLSearchParams(location.search).get("plan") ?? "").trim().slice(0, 80);
 mk$5("kassen-par.fall.v2");
 mk$5("kassen-par.einstellungen.v2");
 mk$5("kassen-par.liste.v1");
@@ -64132,6 +65097,16 @@ function fallMigrieren(roh) {
 /** Was das Prüfmodul gerade zeigt; die KI-Zeile liest es mit. */
 var gemerkt$5 = [];
 var pruefGemerkt$5 = () => gemerkt$5;
+/**
+* Hinweise für den KI-Blick: das Prüfmodul ist die Quelle (Art + ids zum Korrigieren).
+* Unvollständige Planer-Hinweise (nur Text, ohne art/ids) dürfen es nicht verdrängen —
+* sonst verwirft der Korrekturlauf jeden Schritt als „ohne Meldung“.
+*/
+function hinweiseMitPruef$5(eigene) {
+	const pruef = pruefGemerkt$5();
+	if (pruef.length) return pruef;
+	return eigene;
+}
 var zahl$5 = (x) => x.toLocaleString("de-DE", { maximumFractionDigits: 2 });
 var istZahn$5 = (z) => z.length === 2 && "1234".includes(z[0]) && "12345678".includes(z[1]);
 /**
@@ -64186,7 +65161,7 @@ function kiDienst$5(o) {
 			return {
 				...b,
 				kann,
-				hinweise: b.hinweise.length ? b.hinweise : pruefGemerkt$5()
+				hinweise: hinweiseMitPruef$5(b.hinweise)
 			};
 		},
 		aendern: (schritte) => {
@@ -66701,6 +67676,36 @@ function rechnen$4(plan) {
 			fest: ZUSCHLAEGE.has(nr)
 		});
 	};
+	const GOAE_B = {
+		"3": {
+			punkte: 150,
+			text: "Eingehende, das gewöhnliche Maß übersteigende Beratung – auch mittels Fernsprecher –, mindestens 10 Minuten"
+		},
+		"6": {
+			punkte: 100,
+			text: "Vollständige Untersuchung mindestens eines Organsystems (Kauorgan)"
+		},
+		"34": {
+			punkte: 300,
+			text: "Erörterung der Auswirkungen einer Erkrankung auf die Lebensgestaltung, mindestens 20 Minuten (Aufklärungsgespräch)"
+		}
+	};
+	const goaeZeile = (phase, nr) => {
+		const e = GOAE_B[nr];
+		const faktor = plan.faktor;
+		const einzel = runden$4(e.punkte * .0582873 * faktor);
+		zeilen.push({
+			id: `${phase}-ae${nr}`,
+			phase,
+			nr,
+			katalog: "GOAE",
+			text: e.text,
+			anzahl: 1,
+			faktor,
+			einzel,
+			summe: einzel
+		});
+	};
 	const analogZeile = (phase, a, anzahl) => {
 		if (anzahl <= 0) return;
 		const nr = analogNr(a, v);
@@ -66723,6 +67728,10 @@ function rechnen$4(plan) {
 	const n = vorhanden.length;
 	const cpt = plan.cpt.filter((z) => vorhanden.includes(z));
 	const o = plan.optionen;
+	gozZeile("diagnostik", "0010", 1);
+	goaeZeile("diagnostik", "3");
+	goaeZeile("diagnostik", "6");
+	goaeZeile("diagnostik", "34");
 	gozZeile("diagnostik", "4005", 1);
 	analogZeile("diagnostik", "diagnostik", 1);
 	analogZeile("diagnostik", "formblatt", 1);
@@ -66866,6 +67875,16 @@ function begruendungText$2(z) {
 /** Was das Prüfmodul gerade zeigt; die KI-Zeile liest es mit. */
 var gemerkt$4 = [];
 var pruefGemerkt$4 = () => gemerkt$4;
+/**
+* Hinweise für den KI-Blick: das Prüfmodul ist die Quelle (Art + ids zum Korrigieren).
+* Unvollständige Planer-Hinweise (nur Text, ohne art/ids) dürfen es nicht verdrängen —
+* sonst verwirft der Korrekturlauf jeden Schritt als „ohne Meldung“.
+*/
+function hinweiseMitPruef$4(eigene) {
+	const pruef = pruefGemerkt$4();
+	if (pruef.length) return pruef;
+	return eigene;
+}
 var zahl$4 = (x) => x.toLocaleString("de-DE", { maximumFractionDigits: 2 });
 var kiName$4 = (p) => `${p.ebene === "GOAE" ? "GOÄ" : p.ebene} ${p.nr}${p.zahn ? ` (${p.zahn})` : ""}`;
 var istZahn$4 = (z) => z.length === 2 && "1234".includes(z[0]) && "12345678".includes(z[1]);
@@ -66918,7 +67937,7 @@ function kiDienst$4(o) {
 			return {
 				...b,
 				kann,
-				hinweise: b.hinweise.length ? b.hinweise : pruefGemerkt$4()
+				hinweise: hinweiseMitPruef$4(b.hinweise)
 			};
 		},
 		aendern: (schritte) => {
@@ -67049,6 +68068,10 @@ function listenZeilen$4(zeilen, o = {}) {
 			anzahl: z.anzahl,
 			...z.faktor !== void 0 ? { faktor: z.faktor } : {},
 			...z.einzel !== void 0 ? { einzel: z.einzel } : {},
+			...z.punkte !== void 0 && z.punktwert !== void 0 ? {
+				punkte: z.punkte,
+				punktwert: z.punktwert
+			} : {},
 			betrag: z.summe ?? z.betrag ?? 0,
 			text: z.text,
 			...z.auto || !z.id || o.frei && !o.frei(id) ? { auto: true } : {},
@@ -67120,9 +68143,9 @@ function listeAnwenden$4(liste, schritte, zeilen, o) {
 		const aend = {
 			...s.anzahl !== void 0 ? { anzahl: s.anzahl } : {},
 			...s.faktor !== void 0 ? { faktor: s.faktor } : {},
-			...s.preis !== void 0 ? { preis: s.preis } : {}
+			...s.preis !== void 0 ? { preis: s.preis } : {},
+			...s.begruendung !== void 0 ? { begruendung: s.begruendung } : {}
 		};
-		if (s.begruendung !== void 0) nicht.push(`${kiName$4(z)}: die Begründung führt dieser Planer im Dokument; dort steht ein Vorschlag, den Sie anpassen können.`);
 		if (!Object.keys(aend).length) continue;
 		l = l.map((x) => x.id === s.id ? {
 			...x,
@@ -67131,7 +68154,8 @@ function listeAnwenden$4(liste, schritte, zeilen, o) {
 		const was = [
 			s.anzahl !== void 0 ? `Anzahl ${s.anzahl}` : "",
 			s.faktor !== void 0 ? `Faktor ${zahl$4(s.faktor)}` : "",
-			s.preis !== void 0 ? `Preis ${zahl$4(s.preis)} €` : ""
+			s.preis !== void 0 ? `Preis ${zahl$4(s.preis)} €` : "",
+			s.begruendung !== void 0 ? "Begründung eingetragen" : ""
 		].filter(Boolean).join(", ");
 		getan.push(`${kiName$4(z)}: ${was}`);
 	}
@@ -68874,49 +69898,6 @@ async function arztUebernehmen$4(roh) {
 	if (typeof window !== "undefined") window.dispatchEvent(new Event(ARZT_EREIGNIS$4));
 }
 //#endregion
-//#region ../PAR/Privat-PAR/src/ablage.ts
-/**
-* Ablage gespeicherter Pläne mit Freigabe-Status (im Browser, localStorage).
-* Die Form der Einträge entspricht dem späteren MAS-Register, damit die Ablage
-* für die Clara-Anbindung umziehen kann, ohne dass sich die Oberfläche ändert.
-*/
-/** Lauf 1 ist A001, 934 ist A934, 1000 ist B001. Clara-Nummern wie C002 bleiben unverändert. */
-function planNummer$4(praefix, lauf, jahr = (/* @__PURE__ */ new Date()).getFullYear()) {
-	const n = Math.max(1, Math.floor(lauf) || 1);
-	const reihe = Math.floor((n - 1) / 999);
-	const ziffer = String((n - 1) % 999 + 1).padStart(3, "0");
-	return `${praefix}-${jahr}-${String.fromCharCode(65 + reihe % 26)}${ziffer}`;
-}
-var NUMMER_REIHE$4 = /^[A-Za-z]{2,8}-\d{4}-[A-Z]\d{3}$/;
-var NUMMER_ALT$4 = /^([A-Za-z]{2,8})-(\d{4})-(\d{3})$/;
-/** IMPL-2026-001 wird IMPL-2026-A001. Eine Nummer mit Buchstabe bleibt. */
-function nummerMitReihe$4(nummer) {
-	if (NUMMER_REIHE$4.test(nummer)) return nummer;
-	const alt = String(nummer || "").match(NUMMER_ALT$4);
-	return alt ? `${alt[1]}-${alt[2]}-A${alt[3]}` : nummer;
-}
-/** PlanR-Übersicht; die Sitzung (Cookie) gilt für denselben Host, daher nicht fest 127.0.0.1 */
-var hubAdresse$4 = () => typeof location === "undefined" ? "http://127.0.0.1:5189/api/plaene" : location.pathname.startsWith("/planer/") ? `${location.origin}/api/plaene` : location.hostname.endsWith(".pickadoc-tunnel.com") ? "https://planr.pickadoc-tunnel.com/api/plaene" : `http://${location.hostname}:5189/api/plaene`;
-/** Praxiskopf vom Server holen; beim ersten neuen Stand einmal neu laden, damit die Planer-Einstellungen ihn übernehmen. */
-function praxisAbgleichen$4() {
-	if (typeof fetch !== "function" || typeof localStorage === "undefined" || typeof location === "undefined") return;
-	fetch(hubAdresse$4().replace(/\/plaene$/, "/praxisdaten"), {
-		cache: "no-store",
-		credentials: "include"
-	}).then((r) => r.ok ? r.json() : null).then((d) => {
-		arztUebernehmen$4(d?.arzt);
-		if (!d?.praxis || !Object.keys(d.praxis).length) return;
-		const neu = JSON.stringify(d.praxis);
-		if (localStorage.getItem("planr.praxis.zentral.v1") === neu) return;
-		localStorage.setItem(ZENTRALE_PRAXIS_KEY$4, neu);
-		if (sessionStorage.getItem("planr.praxis.zentral.v1")) return;
-		sessionStorage.setItem(ZENTRALE_PRAXIS_KEY$4, "1");
-		location.reload();
-	}).catch(() => {});
-}
-praxisAbgleichen$4();
-typeof location === "undefined" || (new URLSearchParams(location.search).get("plan") ?? "").trim().slice(0, 80);
-//#endregion
 //#region ../PAR/Privat-PAR/src/mandant.ts
 var LISTE_KEY$4 = "planr.mandanten.v1";
 var AKTIV_KEY$4 = "planr.mandant.v1";
@@ -68970,6 +69951,62 @@ function starten$4() {
 /** Gilt für die ganze Sitzung; ein Wechsel lädt die Seite neu, damit alle Speicher den neuen Mandanten lesen. */
 var MANDANT_ID$4 = starten$4().aktiv.id;
 var mk$4 = (key) => schluessel$4(key, MANDANT_ID$4);
+/**
+* Praxis des angemeldeten PlanR-Kontos. Nur deren Ablage geht an die Übersicht; meldet sich an diesem Browser ein
+* anderes Konto an, bekommt es einen eigenen Speicher – Pläne und Einstellungen zweier Praxen mischen sich nie.
+*/
+var KONTO_KEY$4 = "planr.konto.v1";
+(() => {
+	try {
+		return kennung$8(speicher$4()?.getItem(KONTO_KEY$4) ?? "") || "standard";
+	} catch {
+		return STANDARD_ID$4;
+	}
+})();
+//#endregion
+//#region ../PAR/Privat-PAR/src/ablage.ts
+/**
+* Ablage gespeicherter Pläne mit Freigabe-Status (im Browser, localStorage).
+* Die Form der Einträge entspricht dem späteren MAS-Register, damit die Ablage
+* für die Clara-Anbindung umziehen kann, ohne dass sich die Oberfläche ändert.
+*/
+/** Lauf 1 ist A001, 934 ist A934, 1000 ist B001. Clara-Nummern wie C002 bleiben unverändert. */
+function planNummer$4(praefix, lauf, jahr = (/* @__PURE__ */ new Date()).getFullYear()) {
+	const n = Math.max(1, Math.floor(lauf) || 1);
+	const reihe = Math.floor((n - 1) / 999);
+	const ziffer = String((n - 1) % 999 + 1).padStart(3, "0");
+	return `${praefix}-${jahr}-${String.fromCharCode(65 + reihe % 26)}${ziffer}`;
+}
+var NUMMER_REIHE$4 = /^[A-Za-z]{2,8}-\d{4}-[A-Z]\d{3}$/;
+var NUMMER_ALT$4 = /^([A-Za-z]{2,8})-(\d{4})-(\d{3})$/;
+/** IMPL-2026-001 wird IMPL-2026-A001. Eine Nummer mit Buchstabe bleibt. */
+function nummerMitReihe$4(nummer) {
+	if (NUMMER_REIHE$4.test(nummer)) return nummer;
+	const alt = String(nummer || "").match(NUMMER_ALT$4);
+	return alt ? `${alt[1]}-${alt[2]}-A${alt[3]}` : nummer;
+}
+`${encodeURIComponent(MANDANT_ID$4)}`;
+/** PlanR-Übersicht; die Sitzung (Cookie) gilt für denselben Host, daher nicht fest 127.0.0.1 */
+var hubAdresse$4 = () => typeof location === "undefined" ? "http://127.0.0.1:5189/api/plaene" : location.pathname.startsWith("/planer/") ? `${location.origin}/api/plaene` : location.hostname.endsWith(".pickadoc-tunnel.com") ? "https://planr.pickadoc-tunnel.com/api/plaene" : `http://${location.hostname}:5189/api/plaene`;
+/** Praxiskopf vom Server holen; beim ersten neuen Stand einmal neu laden, damit die Planer-Einstellungen ihn übernehmen. */
+function praxisAbgleichen$4() {
+	if (typeof fetch !== "function" || typeof localStorage === "undefined" || typeof location === "undefined") return;
+	fetch(hubAdresse$4().replace(/\/plaene$/, "/praxisdaten"), {
+		cache: "no-store",
+		credentials: "include"
+	}).then((r) => r.ok ? r.json() : null).then((d) => {
+		arztUebernehmen$4(d?.arzt);
+		if (!d?.praxis || !Object.keys(d.praxis).length) return;
+		const neu = JSON.stringify(d.praxis);
+		if (localStorage.getItem("planr.praxis.zentral.v1") === neu) return;
+		localStorage.setItem(ZENTRALE_PRAXIS_KEY$4, neu);
+		if (sessionStorage.getItem("planr.praxis.zentral.v1")) return;
+		sessionStorage.setItem(ZENTRALE_PRAXIS_KEY$4, "1");
+		location.reload();
+	}).catch(() => {});
+}
+praxisAbgleichen$4();
+typeof location === "undefined" || (new URLSearchParams(location.search).get("plan") ?? "").trim().slice(0, 80);
 mk$4("privat-par.plan.v1");
 mk$4("privat-par.einstellungen.v1");
 mk$4("privat-par.liste.v1");
@@ -69441,6 +70478,18 @@ function starten$3() {
 /** Gilt für die ganze Sitzung; ein Wechsel lädt die Seite neu, damit alle Speicher den neuen Mandanten lesen. */
 var MANDANT_ID$3 = starten$3().aktiv.id;
 var mk$3 = (key) => schluessel$3(key, MANDANT_ID$3);
+/**
+* Praxis des angemeldeten PlanR-Kontos. Nur deren Ablage geht an die Übersicht; meldet sich an diesem Browser ein
+* anderes Konto an, bekommt es einen eigenen Speicher – Pläne und Einstellungen zweier Praxen mischen sich nie.
+*/
+var KONTO_KEY$3 = "planr.konto.v1";
+(() => {
+	try {
+		return kennung$7(speicher$3()?.getItem(KONTO_KEY$3) ?? "") || "standard";
+	} catch {
+		return STANDARD_ID$3;
+	}
+})();
 //#endregion
 //#region ../KB/Kassen-KB/src/punktwerte.ts
 /**
@@ -69575,8 +70624,16 @@ var PRIVAT_LABOR = {
 	"0036": {
 		text: "Versandkosten bei Datenlieferung (BEB 0036)",
 		preis: 8.52
+	},
+	"2960": {
+		text: "Mehraufwand Konstruktion und Fräsen, CAD/CAM, gegenüber BEL 401 0 (BEB 2960) – Betrag laut Laborrechnung",
+		preis: 0
 	}
 };
+/** Adjustierte Aufbissbehelfe der BEL II, die nach Intraoralscan konstruiert und gefräst werden */
+var BEL_ADJUSTIERT = ["4010"];
+/** Konstruktion und Fräsen (CAD/CAM) – steht nicht in der BEL II, Privatanteil */
+var PRIVAT_CADCAM = "2960";
 /** Modellpositionen der BEL II, die beim Intraoralscan durch gedruckte Modelle ersetzt werden */
 var BEL_MODELLE = ["0010", "0015"];
 /** Entfallen beim Intraoralscan: Doublieren und individueller Löffel */
@@ -87032,7 +88089,7 @@ var pwText$1 = (x) => x.toLocaleString("de-DE", {
 	minimumFractionDigits: 4,
 	maximumFractionDigits: 4
 });
-var neueId = () => Math.random().toString(36).slice(2, 10);
+var neueId$1 = () => Math.random().toString(36).slice(2, 10);
 var ABFORMUNG_TEXT = "Abformung (Pauschale, Ordnungsnummer 605)";
 function rechnen$3(plan, einst) {
 	const kassenart = plan.patient.kassenart;
@@ -87165,6 +88222,8 @@ function rechnen$3(plan, einst) {
 		hinweise.push(ukps ? "Intraoralscan: in UP2 enthalten – kein Zusatzhonorar und keine Abformpauschale. Das Labor arbeitet auf gedruckten Modellen; die stehen nicht in der BEL II." : "Intraoralscan: keine Abformpauschale; das Labor arbeitet auf gedruckten Modellen, die nicht in der BEL II stehen.");
 		if (plan.positionen.some((p) => p.ebene === "BEL" && BEL_MODELLE.includes(p.nr) && p.anzahl > 0)) warnungen.push("Intraoralscan gewählt, aber Gipsmodelle (BEL 001 0/001 5) im Plan – Abformung umschalten oder Modelle prüfen.");
 	}
+	if (plan.positionen.some((p) => p.ebene === "PRIVAT" && p.nr === "2960" && p.anzahl > 0)) hinweise.push("Konstruktion und Fräsen (CAD/CAM) stehen nicht in der BEL II. Die Kasse zahlt den Aufbissbehelf nach BEL 401 0; als Privatanteil darf nur der Mehraufwand stehen, den das Labor gegenüber der Kassenleistung gesondert ausweist – nie die Herstellung ein zweites Mal. Die Zeile ist deshalb ohne Betrag vorbelegt: Mehrbetrag laut Laborrechnung eintragen oder die Zeile löschen.");
+	if (privat.some((z) => z.nr === "2960" && z.summe === 0)) warnungen.push("Mehraufwand CAD/CAM (BEB 2960) steht ohne Betrag im Plan – Mehrbetrag laut Laborrechnung eintragen oder die Zeile löschen.");
 	if (privat.length) hinweise.push("Laborleistungen ohne BEL-II-Nummer sind keine Kassenleistung: Privatanteil vor Behandlungsbeginn schriftlich mit dem Patienten vereinbaren (§ 8 Abs. 7 BMV-Z).");
 	if (ueberHoechstpreis.length) warnungen.push(`Laborpreis über dem BEL-II-Höchstpreis der KZV (${ueberHoechstpreis.join(", ")}) – die Kasse erstattet höchstens den Listenpreis.`);
 	if (plan.fremdlabor.import) hinweise.push(`Laborpreise aus dem Labor-XML ${plan.fremdlabor.import.datei} (Rechnung ${plan.fremdlabor.import.rechnungsnummer || "—"}, ${euro$1(plan.fremdlabor.import.netto)} netto).`);
@@ -87210,15 +88269,34 @@ function rechnen$3(plan, einst) {
 }
 var istUkps$1 = (positionen) => positionen.some((p) => p.ebene === "BEMA" && p.nr.startsWith("UP") && p.anzahl > 0);
 var mengeVon = (positionen, ebene, nrs) => positionen.filter((p) => p.ebene === ebene && nrs.includes(p.nr) && p.anzahl > 0).reduce((s, p) => s + p.anzahl, 0);
+/** Setzt eine Privat-Laborzeile ohne eigenen Preis auf genau diese Anzahl (0 = entfernen). */
+function privatSetzen(positionen, nr, anzahl) {
+	const auto = (p) => p.ebene === "PRIVAT" && p.nr === nr && p.preis == null;
+	const da = positionen.find(auto);
+	const rest = positionen.filter((p) => !auto(p) || p === da);
+	if (!anzahl) return rest.filter((p) => p !== da);
+	if (da) return rest.map((p) => p === da ? {
+		...p,
+		anzahl
+	} : p);
+	return [...rest, {
+		id: neueId$1(),
+		ebene: "PRIVAT",
+		nr,
+		anzahl
+	}];
+}
 /**
 * Stellt den Laborweg auf die Abformung um. Intraoralscan: Gipsmodelle der BEL II werden zu gedruckten
-* Modellen (Privatanteil), Doublieren, individueller Löffel und Abformpauschale entfallen. Abdruck: zurück.
-* Artikulator, Bissgabel, Schiene und Versand bleiben – das Labor fertigt auf den Modellen wie gewohnt.
+* Modellen (Privatanteil), Doublieren, individueller Löffel und Abformpauschale entfallen; je adjustiertem
+* Aufbissbehelf (BEL 401 0) kommt Konstruktion und Fräsen als Privatanteil dazu. Die Kassenposition bleibt,
+* die Zeile ist ein Vorschlag und lässt sich löschen. Abdruck: zurück.
 */
-function abformungAnwenden(positionen, ziel) {
+function abformungAnwenden$1(positionen, ziel) {
 	if (ziel === "scan") {
 		const modelle = mengeVon(positionen, "BEL", BEL_MODELLE);
-		const rest = positionen.filter((p) => !(p.ebene === "BEL" && (BEL_MODELLE.includes(p.nr) || BEL_NUR_ABDRUCK.includes(p.nr)) || p.ebene === "MATERIAL" && p.nr === "605"));
+		let rest = positionen.filter((p) => !(p.ebene === "BEL" && (BEL_MODELLE.includes(p.nr) || BEL_NUR_ABDRUCK.includes(p.nr)) || p.ebene === "MATERIAL" && p.nr === "605"));
+		rest = privatSetzen(rest, PRIVAT_CADCAM, mengeVon(rest, "BEL", BEL_ADJUSTIERT));
 		const da = rest.find((p) => p.ebene === "PRIVAT" && p.nr === "0009" && p.preis == null);
 		if (!modelle) return rest;
 		if (da) return rest.map((p) => p === da ? {
@@ -87226,23 +88304,24 @@ function abformungAnwenden(positionen, ziel) {
 			anzahl: p.anzahl + modelle
 		} : p);
 		return [...rest, {
-			id: neueId(),
+			id: neueId$1(),
 			ebene: "PRIVAT",
 			nr: "0009",
 			anzahl: modelle
 		}];
 	}
+	positionen = privatSetzen(positionen, PRIVAT_CADCAM, 0);
 	const gedruckt = positionen.filter((p) => p.ebene === "PRIVAT" && p.nr === "0009" && p.preis == null && p.anzahl > 0).reduce((s, p) => s + p.anzahl, 0);
 	if (!gedruckt) return positionen;
 	const rest = positionen.filter((p) => !(p.ebene === "PRIVAT" && p.nr === "0009" && p.preis == null));
 	const neu = [{
-		id: neueId(),
+		id: neueId$1(),
 		ebene: "BEL",
 		nr: istUkps$1(positionen) ? "0015" : "0010",
 		anzahl: gedruckt
 	}];
 	if (!istUkps$1(positionen) && !rest.some((p) => p.ebene === "MATERIAL" && p.nr === "605")) neu.push({
-		id: neueId(),
+		id: neueId$1(),
 		ebene: "MATERIAL",
 		nr: "605",
 		anzahl: gedruckt
@@ -87254,6 +88333,16 @@ function abformungAnwenden(positionen, ziel) {
 /** Was das Prüfmodul gerade zeigt; die KI-Zeile liest es mit. */
 var gemerkt$3 = [];
 var pruefGemerkt$3 = () => gemerkt$3;
+/**
+* Hinweise für den KI-Blick: das Prüfmodul ist die Quelle (Art + ids zum Korrigieren).
+* Unvollständige Planer-Hinweise (nur Text, ohne art/ids) dürfen es nicht verdrängen —
+* sonst verwirft der Korrekturlauf jeden Schritt als „ohne Meldung“.
+*/
+function hinweiseMitPruef$3(eigene) {
+	const pruef = pruefGemerkt$3();
+	if (pruef.length) return pruef;
+	return eigene;
+}
 var zahl$3 = (x) => x.toLocaleString("de-DE", { maximumFractionDigits: 2 });
 var kiName$3 = (p) => `${p.ebene === "GOAE" ? "GOÄ" : p.ebene} ${p.nr}${p.zahn ? ` (${p.zahn})` : ""}`;
 var istZahn$3 = (z) => z.length === 2 && "1234".includes(z[0]) && "12345678".includes(z[1]);
@@ -87306,7 +88395,7 @@ function kiDienst$3(o) {
 			return {
 				...b,
 				kann,
-				hinweise: b.hinweise.length ? b.hinweise : pruefGemerkt$3()
+				hinweise: hinweiseMitPruef$3(b.hinweise)
 			};
 		},
 		aendern: (schritte) => {
@@ -87396,6 +88485,10 @@ function listenZeilen$3(zeilen, o = {}) {
 			anzahl: z.anzahl,
 			...z.faktor !== void 0 ? { faktor: z.faktor } : {},
 			...z.einzel !== void 0 ? { einzel: z.einzel } : {},
+			...z.punkte !== void 0 && z.punktwert !== void 0 ? {
+				punkte: z.punkte,
+				punktwert: z.punktwert
+			} : {},
 			betrag: z.summe ?? z.betrag ?? 0,
 			text: z.text,
 			...z.auto || !z.id || o.frei && !o.frei(id) ? { auto: true } : {},
@@ -87467,9 +88560,9 @@ function listeAnwenden$3(liste, schritte, zeilen, o) {
 		const aend = {
 			...s.anzahl !== void 0 ? { anzahl: s.anzahl } : {},
 			...s.faktor !== void 0 ? { faktor: s.faktor } : {},
-			...s.preis !== void 0 ? { preis: s.preis } : {}
+			...s.preis !== void 0 ? { preis: s.preis } : {},
+			...s.begruendung !== void 0 ? { begruendung: s.begruendung } : {}
 		};
-		if (s.begruendung !== void 0) nicht.push(`${kiName$3(z)}: die Begründung führt dieser Planer im Dokument; dort steht ein Vorschlag, den Sie anpassen können.`);
 		if (!Object.keys(aend).length) continue;
 		l = l.map((x) => x.id === s.id ? {
 			...x,
@@ -87478,7 +88571,8 @@ function listeAnwenden$3(liste, schritte, zeilen, o) {
 		const was = [
 			s.anzahl !== void 0 ? `Anzahl ${s.anzahl}` : "",
 			s.faktor !== void 0 ? `Faktor ${zahl$3(s.faktor)}` : "",
-			s.preis !== void 0 ? `Preis ${zahl$3(s.preis)} €` : ""
+			s.preis !== void 0 ? `Preis ${zahl$3(s.preis)} €` : "",
+			s.begruendung !== void 0 ? "Begründung eingetragen" : ""
 		].filter(Boolean).join(", ");
 		getan.push(`${kiName$3(z)}: ${was}`);
 	}
@@ -87674,7 +88768,7 @@ var FELDER$2 = [
 		setzen: (p, w) => ({
 			...p,
 			abformung: w,
-			positionen: abformungAnwenden(p.positionen, w)
+			positionen: abformungAnwenden$1(p.positionen, w)
 		})
 	},
 	{
@@ -89148,6 +90242,7 @@ function nummerMitReihe$3(nummer) {
 	const alt = String(nummer || "").match(NUMMER_ALT$3);
 	return alt ? `${alt[1]}-${alt[2]}-A${alt[3]}` : nummer;
 }
+`${encodeURIComponent(MANDANT_ID$3)}`;
 /** PlanR-Übersicht; die Sitzung (Cookie) gilt für denselben Host, daher nicht fest 127.0.0.1 */
 var hubAdresse$3 = () => typeof location === "undefined" ? "http://127.0.0.1:5189/api/plaene" : location.pathname.startsWith("/planer/") ? `${location.origin}/api/plaene` : location.hostname.endsWith(".pickadoc-tunnel.com") ? "https://planr.pickadoc-tunnel.com/api/plaene" : `http://${location.hostname}:5189/api/plaene`;
 /** Praxiskopf vom Server holen; beim ersten neuen Stand einmal neu laden, damit die Planer-Einstellungen ihn übernehmen. */
@@ -89555,7 +90650,9 @@ var SCHIENEN = [
 		pos: [
 			G$1("0065", 4),
 			G$1("7010"),
-			L$2("2957"),
+			L$2("0009", 2),
+			L$2("0402"),
+			L$2("2960"),
 			L$2("0732")
 		]
 	}
@@ -89668,6 +90765,45 @@ var FUNKTION = [
 ];
 /** Gipsmodelle, die beim Intraoralscan durch gedruckte Modelle ersetzt werden */
 var LABOR_GIPSMODELLE = ["0001", "0002"];
+/** Entfallen beim Intraoralscan */
+var LABOR_NUR_ABDRUCK = ["0241"];
+/** Harte, adjustierte Schienen werden nach Scan konstruiert und gefräst – Position der Laborliste, Konstruktion inbegriffen */
+var SCHIENE_GEFRAEST = {
+	"7621": "2960",
+	"7603": "2960"
+};
+/** Zurück auf Abdruck: gefräste Schiene → konventionelle Schiene */
+var SCHIENE_ABDRUCK = { "2960": "7621" };
+/**
+* Pläne aus der Fassung vom 18.11.2026 trugen bei Intraoralscan digitale Einzelschritte mit geschätzten Preisen
+* (0007, 0901, 0902, D120), die in keiner Laborliste stehen. Nach § 9 GOZ zählen nur die tatsächlichen Laborkosten:
+* die Zeilen fallen weg, Konstruktion und Fräsen stehen als eine Position der Laborliste im Plan.
+* Zeilen mit eigenem Preis (Labor-XML, Handeintrag) bleiben unberührt.
+*/
+function digitalAltlast(positionen) {
+	const auto = (p) => p.ebene === "LABOR" && p.preis == null && !p.analog;
+	if (!positionen.some((p) => auto(p) && [
+		"D120",
+		"0007",
+		"0901",
+		"0902"
+	].includes(p.nr))) return positionen;
+	const tausch = {
+		"0902": "0402",
+		...positionen.some((p) => auto(p) && p.nr === "D120") ? {
+			"2957": "2960",
+			"2958": "2959"
+		} : {}
+	};
+	return positionen.filter((p) => !(auto(p) && [
+		"D120",
+		"0007",
+		"0901"
+	].includes(p.nr))).map((p) => auto(p) && tausch[p.nr] ? {
+		...p,
+		nr: tausch[p.nr]
+	} : p);
+}
 var LABOR_KLASSE_FAKTOR$1 = [
 	.85,
 	1,
@@ -92649,17 +93785,50 @@ var goae_kb_default = {
 	name: "GOÄ – Röntgen für Schienentherapie und Funktionsdiagnostik (für Zahnärzte nach § 6 Abs. 2 GOZ)",
 	punktwert: .0582873,
 	quelle: "https://www.gesetze-im-internet.de/go__1982/anlage.html",
-	eintraege: [{
-		"nr": "5004",
-		"punkte": 400,
-		"kat": "O",
-		"text": "Panoramaschichtaufnahme der Kiefer (OPG)"
-	}, {
-		"nr": "5090",
-		"punkte": 400,
-		"kat": "O",
-		"text": "Schädel-Übersicht in zwei Ebenen (Fernröntgenseitenbild)"
-	}]
+	eintraege: [
+		{
+			"nr": "1",
+			"punkte": 80,
+			"kat": "B",
+			"text": "Beratung – auch mittels Fernsprecher"
+		},
+		{
+			"nr": "3",
+			"punkte": 150,
+			"kat": "B",
+			"text": "Eingehende, das gewöhnliche Maß übersteigende Beratung – auch mittels Fernsprecher –, mindestens 10 Minuten"
+		},
+		{
+			"nr": "5",
+			"punkte": 80,
+			"kat": "B",
+			"text": "Symptombezogene Untersuchung"
+		},
+		{
+			"nr": "6",
+			"punkte": 100,
+			"kat": "B",
+			"text": "Vollständige Untersuchung mindestens eines Organsystems (Kauorgan)"
+		},
+		{
+			"nr": "34",
+			"punkte": 300,
+			"kat": "B",
+			"text": "Erörterung der Auswirkungen einer Erkrankung auf die Lebensgestaltung, mindestens 20 Minuten (Aufklärungsgespräch)"
+		},
+		{
+			"nr": "5004",
+			"punkte": 400,
+			"kat": "O",
+			"text": "Panoramaschichtaufnahme der Kiefer (OPG)"
+		},
+		{
+			"nr": "5090",
+			"punkte": 400,
+			"kat": "O",
+			"text": "Schädel-Übersicht in zwei Ebenen (Fernröntgenseitenbild)"
+		}
+	]
 };
 //#endregion
 //#region ../KB/Privat-KB/src/daten.ts
@@ -92713,6 +93882,7 @@ var euro = (x) => x.toLocaleString("de-DE", {
 	minimumFractionDigits: 2,
 	maximumFractionDigits: 2
 });
+var neueId = () => Math.random().toString(36).slice(2, 10);
 /** Praxispreis, sonst Listenpreis der gleichbedeutenden Labornummer, sonst Platzhalter des Fremdlabors. */
 function laborGrundpreis$1(nr, einst) {
 	if (einst.laborPreise[nr] != null) return einst.laborPreise[nr];
@@ -92721,7 +93891,7 @@ function laborGrundpreis$1(nr, einst) {
 }
 /** Fremdlabor-Leistung ohne eigenen Preis und ohne Praxispreis: gerechnet wird mit dem Platzhalter aus dem Katalog. */
 var istPlatzhalter = (p, einst) => p.preis == null && einst.laborPreise[p.nr] == null && !!BEB.get(p.nr)?.fremd;
-var positionsFaktor$1 = (p, plan) => p.faktor ?? (p.ebene === "GOAE" ? roentgenFaktor(plan.regler.faktor) : istFunktionsanalyse(p.nr) ? plan.regler.faFaktor : plan.regler.faktor);
+var positionsFaktor$1 = (p, plan) => p.faktor ?? (p.ebene === "GOAE" ? istRoentgen$2(p.nr) ? roentgenFaktor(plan.regler.faktor) : plan.regler.faktor : istFunktionsanalyse(p.nr) ? plan.regler.faFaktor : plan.regler.faktor);
 /** Begründungsschwelle und Höchstsatz der Zeile (GOÄ-Röntgen 1,8/2,5, sonst GOZ 2,3/3,5) */
 var grenzen$1 = (z) => z.ebene === "GOAE" && istRoentgen$2(z.nr) ? {
 	schwelle: ROE_SCHWELLE$1,
@@ -92839,7 +94009,7 @@ function rechnen$2(plan, einst) {
 	if (platzhalter.length) warnungen.push(`Fremdlabor-Platzhalter (${platzhalter.map((z) => z.nr).join(", ")}): Kostenvoranschlag des Labors als XML einlesen oder Preis eintragen.`);
 	if (plan.fremdlabor.import) hinweise.push(`Laborpreise aus dem Labor-XML ${plan.fremdlabor.import.datei} (Rechnung ${plan.fremdlabor.import.rechnungsnummer || "—"}, ${euro(plan.fremdlabor.import.netto)} netto).`);
 	if (plan.abformung === "scan") {
-		hinweise.push("Intraoralscan: GOZ 0065 je Kieferhälfte bzw. Frontzahnbereich statt 0060; das Labor druckt die Modelle (BEB 0009) und bekommt die Daten digital (Versand 0036).");
+		hinweise.push("Intraoralscan: GOZ 0065 je Kieferhälfte bzw. Frontzahnbereich statt 0060. Das Labor arbeitet auf gedruckten Modellen (0009) statt Gips; adjustierte harte Schienen werden konstruiert und gefräst (2960, Konstruktion inbegriffen), weiche und tiefgezogene Schienen entstehen auf dem gedruckten Modell. Versand bei Datenlieferung (0036). Laborkosten nach § 9 GOZ: maßgeblich ist die Rechnung des Labors.");
 		if (plan.positionen.some((p) => p.ebene === "LABOR" && LABOR_GIPSMODELLE.includes(p.nr) && p.anzahl > 0)) warnungen.push("Intraoralscan gewählt, aber Gipsmodelle im Plan – Abformung umschalten oder Modelle prüfen.");
 	}
 	return {
@@ -92857,6 +94027,53 @@ function rechnen$2(plan, einst) {
 	};
 }
 var istUkps = (positionen) => positionen.some((p) => p.anzahl > 0 && (p.nr.startsWith("F-UKPS") || p.ebene === "LABOR" && p.nr === "7607" || p.analog && /protrusion/i.test(p.text ?? "")));
+/** Laborzeile mit festem Fremdlaborpreis (Vorlage oder Labor-XML) – bleibt beim Umstellen des Abformwegs unberührt. */
+var festpreis = (p) => p.ebene === "LABOR" && p.preis != null;
+var menge = (positionen, ebene, nrs) => positionen.filter((p) => p.ebene === ebene && !p.analog && !festpreis(p) && nrs.includes(p.nr) && p.anzahl > 0).reduce((s, p) => s + p.anzahl, 0);
+function ersetzen(positionen, ebene, alt, nr, anzahl) {
+	const rest = positionen.filter((p) => !(p.ebene === ebene && !p.analog && !festpreis(p) && alt.includes(p.nr)));
+	if (!anzahl) return rest;
+	const da = rest.find((p) => p.ebene === ebene && p.nr === nr && !p.analog && p.preis == null && p.faktor == null);
+	if (da) return rest.map((p) => p === da ? {
+		...p,
+		anzahl: p.anzahl + anzahl
+	} : p);
+	return [...rest, {
+		id: neueId(),
+		ebene,
+		nr,
+		anzahl
+	}];
+}
+var umstellbar = (p) => p.ebene === "LABOR" && !p.analog && !festpreis(p);
+/** Tauscht Labornummern nach Tabelle; gleiche Zielpositionen ohne eigenen Preis werden zusammengezählt. */
+function umnummern(positionen, tabelle) {
+	let pos = positionen;
+	for (const [alt, nr] of Object.entries(tabelle)) pos = ersetzen(pos, "LABOR", [alt], nr, menge(pos, "LABOR", [alt]));
+	return pos;
+}
+/**
+* Stellt Honorar und Labor auf den Abformweg um. Intraoralscan: 0060 → 0065 für beide Kiefer, Gipsmodelle →
+* gedruckte Modelle (BEB 0009), Doublieren entfällt, adjustierte harte Schienen → Konstruktion und Fräsen (2960),
+* Versand → Versand bei Datenlieferung. Es kommen nur Positionen der Laborliste in den Plan. Weiche und tiefgezogene
+* Schienen bleiben und entstehen auf dem gedruckten Modell. Fremdlabor-Festpreise bleiben unberührt. Abdruck: zurück.
+*/
+function abformungAnwenden(positionen, ziel) {
+	let pos = positionen;
+	if (ziel === "scan") {
+		const abdruck = menge(pos, "GOZ", ["0060"]);
+		if (abdruck) pos = ersetzen(pos, "GOZ", ["0060"], "0065", 4 * abdruck);
+		pos = ersetzen(pos, "LABOR", LABOR_GIPSMODELLE, "0009", menge(pos, "LABOR", LABOR_GIPSMODELLE));
+		pos = pos.filter((p) => !(umstellbar(p) && LABOR_NUR_ABDRUCK.includes(p.nr)));
+		pos = umnummern(pos, SCHIENE_GEFRAEST);
+		return ersetzen(pos, "LABOR", ["0701"], "0036", menge(pos, "LABOR", ["0701"]));
+	}
+	const scan = menge(pos, "GOZ", ["0065"]);
+	if (scan) pos = ersetzen(pos, "GOZ", ["0065"], "0060", Math.max(1, Math.round(scan / 4)));
+	pos = ersetzen(pos, "LABOR", ["0009"], "0002", menge(pos, "LABOR", ["0009"]));
+	pos = umnummern(pos, SCHIENE_ABDRUCK);
+	return ersetzen(pos, "LABOR", ["0036"], "0701", menge(pos, "LABOR", ["0036"]));
+}
 //#endregion
 //#region ../KB/Privat-KB/src/engine/begruendung.ts
 var UKPS = [
@@ -92892,6 +94109,16 @@ function begruendungText$1(z) {
 /** Was das Prüfmodul gerade zeigt; die KI-Zeile liest es mit. */
 var gemerkt$2 = [];
 var pruefGemerkt$2 = () => gemerkt$2;
+/**
+* Hinweise für den KI-Blick: das Prüfmodul ist die Quelle (Art + ids zum Korrigieren).
+* Unvollständige Planer-Hinweise (nur Text, ohne art/ids) dürfen es nicht verdrängen —
+* sonst verwirft der Korrekturlauf jeden Schritt als „ohne Meldung“.
+*/
+function hinweiseMitPruef$2(eigene) {
+	const pruef = pruefGemerkt$2();
+	if (pruef.length) return pruef;
+	return eigene;
+}
 var zahl$2 = (x) => x.toLocaleString("de-DE", { maximumFractionDigits: 2 });
 var kiName$2 = (p) => `${p.ebene === "GOAE" ? "GOÄ" : p.ebene} ${p.nr}${p.zahn ? ` (${p.zahn})` : ""}`;
 var istZahn$2 = (z) => z.length === 2 && "1234".includes(z[0]) && "12345678".includes(z[1]);
@@ -92944,7 +94171,7 @@ function kiDienst$2(o) {
 			return {
 				...b,
 				kann,
-				hinweise: b.hinweise.length ? b.hinweise : pruefGemerkt$2()
+				hinweise: hinweiseMitPruef$2(b.hinweise)
 			};
 		},
 		aendern: (schritte) => {
@@ -93075,6 +94302,10 @@ function listenZeilen$2(zeilen, o = {}) {
 			anzahl: z.anzahl,
 			...z.faktor !== void 0 ? { faktor: z.faktor } : {},
 			...z.einzel !== void 0 ? { einzel: z.einzel } : {},
+			...z.punkte !== void 0 && z.punktwert !== void 0 ? {
+				punkte: z.punkte,
+				punktwert: z.punktwert
+			} : {},
 			betrag: z.summe ?? z.betrag ?? 0,
 			text: z.text,
 			...z.auto || !z.id || o.frei && !o.frei(id) ? { auto: true } : {},
@@ -93146,9 +94377,9 @@ function listeAnwenden$2(liste, schritte, zeilen, o) {
 		const aend = {
 			...s.anzahl !== void 0 ? { anzahl: s.anzahl } : {},
 			...s.faktor !== void 0 ? { faktor: s.faktor } : {},
-			...s.preis !== void 0 ? { preis: s.preis } : {}
+			...s.preis !== void 0 ? { preis: s.preis } : {},
+			...s.begruendung !== void 0 ? { begruendung: s.begruendung } : {}
 		};
-		if (s.begruendung !== void 0) nicht.push(`${kiName$2(z)}: die Begründung führt dieser Planer im Dokument; dort steht ein Vorschlag, den Sie anpassen können.`);
 		if (!Object.keys(aend).length) continue;
 		l = l.map((x) => x.id === s.id ? {
 			...x,
@@ -93157,7 +94388,8 @@ function listeAnwenden$2(liste, schritte, zeilen, o) {
 		const was = [
 			s.anzahl !== void 0 ? `Anzahl ${s.anzahl}` : "",
 			s.faktor !== void 0 ? `Faktor ${zahl$2(s.faktor)}` : "",
-			s.preis !== void 0 ? `Preis ${zahl$2(s.preis)} €` : ""
+			s.preis !== void 0 ? `Preis ${zahl$2(s.preis)} €` : "",
+			s.begruendung !== void 0 ? "Begründung eingetragen" : ""
 		].filter(Boolean).join(", ");
 		getan.push(`${kiName$2(z)}: ${was}`);
 	}
@@ -93313,7 +94545,8 @@ var FELDER$1 = [
 		lesen: (p) => p.abformung,
 		setzen: (p, w) => ({
 			...p,
-			abformung: w
+			abformung: w,
+			positionen: abformungAnwenden(p.positionen, w)
 		})
 	},
 	{
@@ -94904,49 +96137,6 @@ async function arztUebernehmen$2(roh) {
 	if (typeof window !== "undefined") window.dispatchEvent(new Event(ARZT_EREIGNIS$2));
 }
 //#endregion
-//#region ../KB/Privat-KB/src/ablage.ts
-/**
-* Ablage gespeicherter Pläne mit Freigabe-Status (im Browser, localStorage).
-* Die Form der Einträge entspricht dem späteren MAS-Register, damit die Ablage
-* für die Clara-Anbindung umziehen kann, ohne dass sich die Oberfläche ändert.
-*/
-/** Lauf 1 ist A001, 934 ist A934, 1000 ist B001. Clara-Nummern wie C002 bleiben unverändert. */
-function planNummer$2(praefix, lauf, jahr = (/* @__PURE__ */ new Date()).getFullYear()) {
-	const n = Math.max(1, Math.floor(lauf) || 1);
-	const reihe = Math.floor((n - 1) / 999);
-	const ziffer = String((n - 1) % 999 + 1).padStart(3, "0");
-	return `${praefix}-${jahr}-${String.fromCharCode(65 + reihe % 26)}${ziffer}`;
-}
-var NUMMER_REIHE$2 = /^[A-Za-z]{2,8}-\d{4}-[A-Z]\d{3}$/;
-var NUMMER_ALT$2 = /^([A-Za-z]{2,8})-(\d{4})-(\d{3})$/;
-/** IMPL-2026-001 wird IMPL-2026-A001. Eine Nummer mit Buchstabe bleibt. */
-function nummerMitReihe$2(nummer) {
-	if (NUMMER_REIHE$2.test(nummer)) return nummer;
-	const alt = String(nummer || "").match(NUMMER_ALT$2);
-	return alt ? `${alt[1]}-${alt[2]}-A${alt[3]}` : nummer;
-}
-/** PlanR-Übersicht; die Sitzung (Cookie) gilt für denselben Host, daher nicht fest 127.0.0.1 */
-var hubAdresse$2 = () => typeof location === "undefined" ? "http://127.0.0.1:5189/api/plaene" : location.pathname.startsWith("/planer/") ? `${location.origin}/api/plaene` : location.hostname.endsWith(".pickadoc-tunnel.com") ? "https://planr.pickadoc-tunnel.com/api/plaene" : `http://${location.hostname}:5189/api/plaene`;
-/** Praxiskopf vom Server holen; beim ersten neuen Stand einmal neu laden, damit die Planer-Einstellungen ihn übernehmen. */
-function praxisAbgleichen$2() {
-	if (typeof fetch !== "function" || typeof localStorage === "undefined" || typeof location === "undefined") return;
-	fetch(hubAdresse$2().replace(/\/plaene$/, "/praxisdaten"), {
-		cache: "no-store",
-		credentials: "include"
-	}).then((r) => r.ok ? r.json() : null).then((d) => {
-		arztUebernehmen$2(d?.arzt);
-		if (!d?.praxis || !Object.keys(d.praxis).length) return;
-		const neu = JSON.stringify(d.praxis);
-		if (localStorage.getItem("planr.praxis.zentral.v1") === neu) return;
-		localStorage.setItem(ZENTRALE_PRAXIS_KEY$2, neu);
-		if (sessionStorage.getItem("planr.praxis.zentral.v1")) return;
-		sessionStorage.setItem(ZENTRALE_PRAXIS_KEY$2, "1");
-		location.reload();
-	}).catch(() => {});
-}
-praxisAbgleichen$2();
-typeof location === "undefined" || (new URLSearchParams(location.search).get("plan") ?? "").trim().slice(0, 80);
-//#endregion
 //#region ../KB/Privat-KB/src/mandant.ts
 var LISTE_KEY$2 = "planr.mandanten.v1";
 var AKTIV_KEY$2 = "planr.mandant.v1";
@@ -95000,6 +96190,62 @@ function starten$2() {
 /** Gilt für die ganze Sitzung; ein Wechsel lädt die Seite neu, damit alle Speicher den neuen Mandanten lesen. */
 var MANDANT_ID$2 = starten$2().aktiv.id;
 var mk$2 = (key) => schluessel$2(key, MANDANT_ID$2);
+/**
+* Praxis des angemeldeten PlanR-Kontos. Nur deren Ablage geht an die Übersicht; meldet sich an diesem Browser ein
+* anderes Konto an, bekommt es einen eigenen Speicher – Pläne und Einstellungen zweier Praxen mischen sich nie.
+*/
+var KONTO_KEY$2 = "planr.konto.v1";
+(() => {
+	try {
+		return kennung$4(speicher$2()?.getItem(KONTO_KEY$2) ?? "") || "standard";
+	} catch {
+		return STANDARD_ID$2;
+	}
+})();
+//#endregion
+//#region ../KB/Privat-KB/src/ablage.ts
+/**
+* Ablage gespeicherter Pläne mit Freigabe-Status (im Browser, localStorage).
+* Die Form der Einträge entspricht dem späteren MAS-Register, damit die Ablage
+* für die Clara-Anbindung umziehen kann, ohne dass sich die Oberfläche ändert.
+*/
+/** Lauf 1 ist A001, 934 ist A934, 1000 ist B001. Clara-Nummern wie C002 bleiben unverändert. */
+function planNummer$2(praefix, lauf, jahr = (/* @__PURE__ */ new Date()).getFullYear()) {
+	const n = Math.max(1, Math.floor(lauf) || 1);
+	const reihe = Math.floor((n - 1) / 999);
+	const ziffer = String((n - 1) % 999 + 1).padStart(3, "0");
+	return `${praefix}-${jahr}-${String.fromCharCode(65 + reihe % 26)}${ziffer}`;
+}
+var NUMMER_REIHE$2 = /^[A-Za-z]{2,8}-\d{4}-[A-Z]\d{3}$/;
+var NUMMER_ALT$2 = /^([A-Za-z]{2,8})-(\d{4})-(\d{3})$/;
+/** IMPL-2026-001 wird IMPL-2026-A001. Eine Nummer mit Buchstabe bleibt. */
+function nummerMitReihe$2(nummer) {
+	if (NUMMER_REIHE$2.test(nummer)) return nummer;
+	const alt = String(nummer || "").match(NUMMER_ALT$2);
+	return alt ? `${alt[1]}-${alt[2]}-A${alt[3]}` : nummer;
+}
+`${encodeURIComponent(MANDANT_ID$2)}`;
+/** PlanR-Übersicht; die Sitzung (Cookie) gilt für denselben Host, daher nicht fest 127.0.0.1 */
+var hubAdresse$2 = () => typeof location === "undefined" ? "http://127.0.0.1:5189/api/plaene" : location.pathname.startsWith("/planer/") ? `${location.origin}/api/plaene` : location.hostname.endsWith(".pickadoc-tunnel.com") ? "https://planr.pickadoc-tunnel.com/api/plaene" : `http://${location.hostname}:5189/api/plaene`;
+/** Praxiskopf vom Server holen; beim ersten neuen Stand einmal neu laden, damit die Planer-Einstellungen ihn übernehmen. */
+function praxisAbgleichen$2() {
+	if (typeof fetch !== "function" || typeof localStorage === "undefined" || typeof location === "undefined") return;
+	fetch(hubAdresse$2().replace(/\/plaene$/, "/praxisdaten"), {
+		cache: "no-store",
+		credentials: "include"
+	}).then((r) => r.ok ? r.json() : null).then((d) => {
+		arztUebernehmen$2(d?.arzt);
+		if (!d?.praxis || !Object.keys(d.praxis).length) return;
+		const neu = JSON.stringify(d.praxis);
+		if (localStorage.getItem("planr.praxis.zentral.v1") === neu) return;
+		localStorage.setItem(ZENTRALE_PRAXIS_KEY$2, neu);
+		if (sessionStorage.getItem("planr.praxis.zentral.v1")) return;
+		sessionStorage.setItem(ZENTRALE_PRAXIS_KEY$2, "1");
+		location.reload();
+	}).catch(() => {});
+}
+praxisAbgleichen$2();
+typeof location === "undefined" || (new URLSearchParams(location.search).get("plan") ?? "").trim().slice(0, 80);
 //#endregion
 //#region ../KB/Privat-KB/src/store.ts
 var UKPS_STAND = "bzaek-2026-07";
@@ -95049,7 +96295,7 @@ function planMigrieren$2(roh, einst) {
 			...basis.regler,
 			...p.regler
 		},
-		positionen: Array.isArray(p.positionen) ? p.positionen : [],
+		positionen: Array.isArray(p.positionen) ? digitalAltlast(p.positionen) : [],
 		abformung: p.abformung === "scan" ? "scan" : "abdruck",
 		fremdlabor: {
 			...basis.fremdlabor,
@@ -95470,6 +96716,18 @@ function starten$1() {
 /** Gilt für die ganze Sitzung; ein Wechsel lädt die Seite neu, damit alle Speicher den neuen Mandanten lesen. */
 var MANDANT_ID$1 = starten$1().aktiv.id;
 var mk$1 = (key) => schluessel$1(key, MANDANT_ID$1);
+/**
+* Praxis des angemeldeten PlanR-Kontos. Nur deren Ablage geht an die Übersicht; meldet sich an diesem Browser ein
+* anderes Konto an, bekommt es einen eigenen Speicher – Pläne und Einstellungen zweier Praxen mischen sich nie.
+*/
+var KONTO_KEY$1 = "planr.konto.v1";
+(() => {
+	try {
+		return kennung$3(speicher$1()?.getItem(KONTO_KEY$1) ?? "") || "standard";
+	} catch {
+		return STANDARD_ID$1;
+	}
+})();
 //#endregion
 //#region ../KFO/Kassen-KFO/src/punktwerte.ts
 /**
@@ -115082,6 +116340,16 @@ function rechnen$1(plan, einst) {
 /** Was das Prüfmodul gerade zeigt; die KI-Zeile liest es mit. */
 var gemerkt$1 = [];
 var pruefGemerkt$1 = () => gemerkt$1;
+/**
+* Hinweise für den KI-Blick: das Prüfmodul ist die Quelle (Art + ids zum Korrigieren).
+* Unvollständige Planer-Hinweise (nur Text, ohne art/ids) dürfen es nicht verdrängen —
+* sonst verwirft der Korrekturlauf jeden Schritt als „ohne Meldung“.
+*/
+function hinweiseMitPruef$1(eigene) {
+	const pruef = pruefGemerkt$1();
+	if (pruef.length) return pruef;
+	return eigene;
+}
 var zahl$1 = (x) => x.toLocaleString("de-DE", { maximumFractionDigits: 2 });
 var kiName$1 = (p) => `${p.ebene === "GOAE" ? "GOÄ" : p.ebene} ${p.nr}${p.zahn ? ` (${p.zahn})` : ""}`;
 var istZahn$1 = (z) => z.length === 2 && "1234".includes(z[0]) && "12345678".includes(z[1]);
@@ -115134,7 +116402,7 @@ function kiDienst$1(o) {
 			return {
 				...b,
 				kann,
-				hinweise: b.hinweise.length ? b.hinweise : pruefGemerkt$1()
+				hinweise: hinweiseMitPruef$1(b.hinweise)
 			};
 		},
 		aendern: (schritte) => {
@@ -115184,6 +116452,10 @@ function listenZeilen$1(zeilen, o = {}) {
 			anzahl: z.anzahl,
 			...z.faktor !== void 0 ? { faktor: z.faktor } : {},
 			...z.einzel !== void 0 ? { einzel: z.einzel } : {},
+			...z.punkte !== void 0 && z.punktwert !== void 0 ? {
+				punkte: z.punkte,
+				punktwert: z.punktwert
+			} : {},
 			betrag: z.summe ?? z.betrag ?? 0,
 			text: z.text,
 			...z.auto || !z.id || o.frei && !o.frei(id) ? { auto: true } : {},
@@ -115255,9 +116527,9 @@ function listeAnwenden$1(liste, schritte, zeilen, o) {
 		const aend = {
 			...s.anzahl !== void 0 ? { anzahl: s.anzahl } : {},
 			...s.faktor !== void 0 ? { faktor: s.faktor } : {},
-			...s.preis !== void 0 ? { preis: s.preis } : {}
+			...s.preis !== void 0 ? { preis: s.preis } : {},
+			...s.begruendung !== void 0 ? { begruendung: s.begruendung } : {}
 		};
-		if (s.begruendung !== void 0) nicht.push(`${kiName$1(z)}: die Begründung führt dieser Planer im Dokument; dort steht ein Vorschlag, den Sie anpassen können.`);
 		if (!Object.keys(aend).length) continue;
 		l = l.map((x) => x.id === s.id ? {
 			...x,
@@ -115266,7 +116538,8 @@ function listeAnwenden$1(liste, schritte, zeilen, o) {
 		const was = [
 			s.anzahl !== void 0 ? `Anzahl ${s.anzahl}` : "",
 			s.faktor !== void 0 ? `Faktor ${zahl$1(s.faktor)}` : "",
-			s.preis !== void 0 ? `Preis ${zahl$1(s.preis)} €` : ""
+			s.preis !== void 0 ? `Preis ${zahl$1(s.preis)} €` : "",
+			s.begruendung !== void 0 ? "Begründung eingetragen" : ""
 		].filter(Boolean).join(", ");
 		getan.push(`${kiName$1(z)}: ${was}`);
 	}
@@ -116846,6 +118119,7 @@ function nummerMitReihe$1(nummer) {
 	const alt = String(nummer || "").match(NUMMER_ALT$1);
 	return alt ? `${alt[1]}-${alt[2]}-A${alt[3]}` : nummer;
 }
+`${encodeURIComponent(MANDANT_ID$1)}`;
 /** PlanR-Übersicht; die Sitzung (Cookie) gilt für denselben Host, daher nicht fest 127.0.0.1 */
 var hubAdresse$1 = () => typeof location === "undefined" ? "http://127.0.0.1:5189/api/plaene" : location.pathname.startsWith("/planer/") ? `${location.origin}/api/plaene` : location.hostname.endsWith(".pickadoc-tunnel.com") ? "https://planr.pickadoc-tunnel.com/api/plaene" : `http://${location.hostname}:5189/api/plaene`;
 /** Praxiskopf vom Server holen; beim ersten neuen Stand einmal neu laden, damit die Planer-Einstellungen ihn übernehmen. */
@@ -120025,9 +121299,27 @@ var goae_kfo_default = {
 			"kat": "B"
 		},
 		{
+			"nr": "3",
+			"text": "Eingehende, das gewöhnliche Maß übersteigende Beratung – auch mittels Fernsprecher –, mindestens 10 Minuten",
+			"punkte": 150,
+			"kat": "B"
+		},
+		{
 			"nr": "5",
 			"text": "Symptombezogene Untersuchung",
 			"punkte": 80,
+			"kat": "B"
+		},
+		{
+			"nr": "6",
+			"text": "Vollständige Untersuchung mindestens eines Organsystems (Kauorgan)",
+			"punkte": 100,
+			"kat": "B"
+		},
+		{
+			"nr": "34",
+			"text": "Erörterung der Auswirkungen einer Erkrankung auf die Lebensgestaltung, mindestens 20 Minuten (Aufklärungsgespräch)",
+			"punkte": 300,
 			"kat": "B"
 		},
 		{
@@ -120368,6 +121660,16 @@ function begruendungText(z) {
 /** Was das Prüfmodul gerade zeigt; die KI-Zeile liest es mit. */
 var gemerkt = [];
 var pruefGemerkt = () => gemerkt;
+/**
+* Hinweise für den KI-Blick: das Prüfmodul ist die Quelle (Art + ids zum Korrigieren).
+* Unvollständige Planer-Hinweise (nur Text, ohne art/ids) dürfen es nicht verdrängen —
+* sonst verwirft der Korrekturlauf jeden Schritt als „ohne Meldung“.
+*/
+function hinweiseMitPruef(eigene) {
+	const pruef = pruefGemerkt();
+	if (pruef.length) return pruef;
+	return eigene;
+}
 var zahl = (x) => x.toLocaleString("de-DE", { maximumFractionDigits: 2 });
 var kiName = (p) => `${p.ebene === "GOAE" ? "GOÄ" : p.ebene} ${p.nr}${p.zahn ? ` (${p.zahn})` : ""}`;
 var istZahn = (z) => z.length === 2 && "1234".includes(z[0]) && "12345678".includes(z[1]);
@@ -120420,7 +121722,7 @@ function kiDienst(o) {
 			return {
 				...b,
 				kann,
-				hinweise: b.hinweise.length ? b.hinweise : pruefGemerkt()
+				hinweise: hinweiseMitPruef(b.hinweise)
 			};
 		},
 		aendern: (schritte) => {
@@ -120551,6 +121853,10 @@ function listenZeilen(zeilen, o = {}) {
 			anzahl: z.anzahl,
 			...z.faktor !== void 0 ? { faktor: z.faktor } : {},
 			...z.einzel !== void 0 ? { einzel: z.einzel } : {},
+			...z.punkte !== void 0 && z.punktwert !== void 0 ? {
+				punkte: z.punkte,
+				punktwert: z.punktwert
+			} : {},
 			betrag: z.summe ?? z.betrag ?? 0,
 			text: z.text,
 			...z.auto || !z.id || o.frei && !o.frei(id) ? { auto: true } : {},
@@ -120622,9 +121928,9 @@ function listeAnwenden(liste, schritte, zeilen, o) {
 		const aend = {
 			...s.anzahl !== void 0 ? { anzahl: s.anzahl } : {},
 			...s.faktor !== void 0 ? { faktor: s.faktor } : {},
-			...s.preis !== void 0 ? { preis: s.preis } : {}
+			...s.preis !== void 0 ? { preis: s.preis } : {},
+			...s.begruendung !== void 0 ? { begruendung: s.begruendung } : {}
 		};
-		if (s.begruendung !== void 0) nicht.push(`${kiName(z)}: die Begründung führt dieser Planer im Dokument; dort steht ein Vorschlag, den Sie anpassen können.`);
 		if (!Object.keys(aend).length) continue;
 		l = l.map((x) => x.id === s.id ? {
 			...x,
@@ -120633,7 +121939,8 @@ function listeAnwenden(liste, schritte, zeilen, o) {
 		const was = [
 			s.anzahl !== void 0 ? `Anzahl ${s.anzahl}` : "",
 			s.faktor !== void 0 ? `Faktor ${zahl(s.faktor)}` : "",
-			s.preis !== void 0 ? `Preis ${zahl(s.preis)} €` : ""
+			s.preis !== void 0 ? `Preis ${zahl(s.preis)} €` : "",
+			s.begruendung !== void 0 ? "Begründung eingetragen" : ""
 		].filter(Boolean).join(", ");
 		getan.push(`${kiName(z)}: ${was}`);
 	}
@@ -122349,49 +123656,6 @@ async function arztUebernehmen(roh) {
 	if (typeof window !== "undefined") window.dispatchEvent(new Event(ARZT_EREIGNIS));
 }
 //#endregion
-//#region ../KFO/Privat-KFO/src/ablage.ts
-/**
-* Ablage gespeicherter Pläne mit Freigabe-Status (im Browser, localStorage).
-* Die Form der Einträge entspricht dem späteren MAS-Register, damit die Ablage
-* für die Clara-Anbindung umziehen kann, ohne dass sich die Oberfläche ändert.
-*/
-/** Lauf 1 ist A001, 934 ist A934, 1000 ist B001. Clara-Nummern wie C002 bleiben unverändert. */
-function planNummer(praefix, lauf, jahr = (/* @__PURE__ */ new Date()).getFullYear()) {
-	const n = Math.max(1, Math.floor(lauf) || 1);
-	const reihe = Math.floor((n - 1) / 999);
-	const ziffer = String((n - 1) % 999 + 1).padStart(3, "0");
-	return `${praefix}-${jahr}-${String.fromCharCode(65 + reihe % 26)}${ziffer}`;
-}
-var NUMMER_REIHE = /^[A-Za-z]{2,8}-\d{4}-[A-Z]\d{3}$/;
-var NUMMER_ALT = /^([A-Za-z]{2,8})-(\d{4})-(\d{3})$/;
-/** IMPL-2026-001 wird IMPL-2026-A001. Eine Nummer mit Buchstabe bleibt. */
-function nummerMitReihe(nummer) {
-	if (NUMMER_REIHE.test(nummer)) return nummer;
-	const alt = String(nummer || "").match(NUMMER_ALT);
-	return alt ? `${alt[1]}-${alt[2]}-A${alt[3]}` : nummer;
-}
-/** PlanR-Übersicht; die Sitzung (Cookie) gilt für denselben Host, daher nicht fest 127.0.0.1 */
-var hubAdresse = () => typeof location === "undefined" ? "http://127.0.0.1:5189/api/plaene" : location.pathname.startsWith("/planer/") ? `${location.origin}/api/plaene` : location.hostname.endsWith(".pickadoc-tunnel.com") ? "https://planr.pickadoc-tunnel.com/api/plaene" : `http://${location.hostname}:5189/api/plaene`;
-/** Praxiskopf vom Server holen; beim ersten neuen Stand einmal neu laden, damit die Planer-Einstellungen ihn übernehmen. */
-function praxisAbgleichen() {
-	if (typeof fetch !== "function" || typeof localStorage === "undefined" || typeof location === "undefined") return;
-	fetch(hubAdresse().replace(/\/plaene$/, "/praxisdaten"), {
-		cache: "no-store",
-		credentials: "include"
-	}).then((r) => r.ok ? r.json() : null).then((d) => {
-		arztUebernehmen(d?.arzt);
-		if (!d?.praxis || !Object.keys(d.praxis).length) return;
-		const neu = JSON.stringify(d.praxis);
-		if (localStorage.getItem("planr.praxis.zentral.v1") === neu) return;
-		localStorage.setItem(ZENTRALE_PRAXIS_KEY, neu);
-		if (sessionStorage.getItem("planr.praxis.zentral.v1")) return;
-		sessionStorage.setItem(ZENTRALE_PRAXIS_KEY, "1");
-		location.reload();
-	}).catch(() => {});
-}
-praxisAbgleichen();
-typeof location === "undefined" || (new URLSearchParams(location.search).get("plan") ?? "").trim().slice(0, 80);
-//#endregion
 //#region ../KFO/Privat-KFO/src/mandant.ts
 var LISTE_KEY = "planr.mandanten.v1";
 var AKTIV_KEY = "planr.mandant.v1";
@@ -122445,6 +123709,62 @@ function starten() {
 /** Gilt für die ganze Sitzung; ein Wechsel lädt die Seite neu, damit alle Speicher den neuen Mandanten lesen. */
 var MANDANT_ID = starten().aktiv.id;
 var mk = (key) => schluessel(key, MANDANT_ID);
+/**
+* Praxis des angemeldeten PlanR-Kontos. Nur deren Ablage geht an die Übersicht; meldet sich an diesem Browser ein
+* anderes Konto an, bekommt es einen eigenen Speicher – Pläne und Einstellungen zweier Praxen mischen sich nie.
+*/
+var KONTO_KEY = "planr.konto.v1";
+(() => {
+	try {
+		return kennung(speicher()?.getItem(KONTO_KEY) ?? "") || "standard";
+	} catch {
+		return STANDARD_ID;
+	}
+})();
+//#endregion
+//#region ../KFO/Privat-KFO/src/ablage.ts
+/**
+* Ablage gespeicherter Pläne mit Freigabe-Status (im Browser, localStorage).
+* Die Form der Einträge entspricht dem späteren MAS-Register, damit die Ablage
+* für die Clara-Anbindung umziehen kann, ohne dass sich die Oberfläche ändert.
+*/
+/** Lauf 1 ist A001, 934 ist A934, 1000 ist B001. Clara-Nummern wie C002 bleiben unverändert. */
+function planNummer(praefix, lauf, jahr = (/* @__PURE__ */ new Date()).getFullYear()) {
+	const n = Math.max(1, Math.floor(lauf) || 1);
+	const reihe = Math.floor((n - 1) / 999);
+	const ziffer = String((n - 1) % 999 + 1).padStart(3, "0");
+	return `${praefix}-${jahr}-${String.fromCharCode(65 + reihe % 26)}${ziffer}`;
+}
+var NUMMER_REIHE = /^[A-Za-z]{2,8}-\d{4}-[A-Z]\d{3}$/;
+var NUMMER_ALT = /^([A-Za-z]{2,8})-(\d{4})-(\d{3})$/;
+/** IMPL-2026-001 wird IMPL-2026-A001. Eine Nummer mit Buchstabe bleibt. */
+function nummerMitReihe(nummer) {
+	if (NUMMER_REIHE.test(nummer)) return nummer;
+	const alt = String(nummer || "").match(NUMMER_ALT);
+	return alt ? `${alt[1]}-${alt[2]}-A${alt[3]}` : nummer;
+}
+`${encodeURIComponent(MANDANT_ID)}`;
+/** PlanR-Übersicht; die Sitzung (Cookie) gilt für denselben Host, daher nicht fest 127.0.0.1 */
+var hubAdresse = () => typeof location === "undefined" ? "http://127.0.0.1:5189/api/plaene" : location.pathname.startsWith("/planer/") ? `${location.origin}/api/plaene` : location.hostname.endsWith(".pickadoc-tunnel.com") ? "https://planr.pickadoc-tunnel.com/api/plaene" : `http://${location.hostname}:5189/api/plaene`;
+/** Praxiskopf vom Server holen; beim ersten neuen Stand einmal neu laden, damit die Planer-Einstellungen ihn übernehmen. */
+function praxisAbgleichen() {
+	if (typeof fetch !== "function" || typeof localStorage === "undefined" || typeof location === "undefined") return;
+	fetch(hubAdresse().replace(/\/plaene$/, "/praxisdaten"), {
+		cache: "no-store",
+		credentials: "include"
+	}).then((r) => r.ok ? r.json() : null).then((d) => {
+		arztUebernehmen(d?.arzt);
+		if (!d?.praxis || !Object.keys(d.praxis).length) return;
+		const neu = JSON.stringify(d.praxis);
+		if (localStorage.getItem("planr.praxis.zentral.v1") === neu) return;
+		localStorage.setItem(ZENTRALE_PRAXIS_KEY, neu);
+		if (sessionStorage.getItem("planr.praxis.zentral.v1")) return;
+		sessionStorage.setItem(ZENTRALE_PRAXIS_KEY, "1");
+		location.reload();
+	}).catch(() => {});
+}
+praxisAbgleichen();
+typeof location === "undefined" || (new URLSearchParams(location.search).get("plan") ?? "").trim().slice(0, 80);
 mk("privat-kfo.plan.v1");
 mk("privat-kfo.einstellungen.v1");
 mk("privat-kfo.liste.v1");
@@ -122508,7 +123828,7 @@ function planMigrieren(roh, einst) {
 }
 //#endregion
 //#region sprache/index.ts
-var ENGINE_STAND = "2026-11-18 09:03";
+var ENGINE_STAND = "2026-11-30 00:39";
 var kparPreise = (fall, einst) => {
 	const kassenart = fall?.patient?.kassenart;
 	const pw = (bereich) => ermittlePunktwert$2({
