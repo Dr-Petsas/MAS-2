@@ -5,7 +5,7 @@
  */
 import { log } from "../log.js";
 import { chat, strongLlm } from "../mail/llm.js";
-import { PLAN_KI_SYSTEM, blickSaeubern, planKiLesen, planKiNachricht, tabelleFuer } from "./planKi.js";
+import { PLAN_KI_SYSTEM, blickSaeubern, meldungenZahl, mitAusschluessen, planKiLesen, planKiNachricht, tabelleFuer, zahlSatz } from "./planKi.js";
 import { wissenSuchen } from "./wissen.js";
 
 /**
@@ -44,10 +44,21 @@ export function planKiForm(blick) {
   };
 }
 
+/** Der Blick, wie das Modell ihn bekommt: gesäubert, mit den Ausschlüssen zwischen den Positionen als Meldungen. */
+export const planKiBlick = (roh) => mitAusschluessen(blickSaeubern(roh));
+
+/**
+ * b: { text, blick, verlauf, nachlauf, korrektur }. korrektur=true legt der Aufrufer fest (Knopf im Planer oder
+ * Werkzeugfeld): der Zug ist dann ein Korrekturlauf, gleich was das Modell meldet.
+ * Antwort: { ok, antwort, schritte, verworfen, pruefung, art, offen: { fehler, warnungen, hinweise }, frage? }.
+ * offen zählt das Programm am Plan, wie er in diesen Zug hineinging.
+ */
 export async function planKiZug(b = {}) {
   const text = String(b.text || "").trim().slice(0, 1200);
-  const blick = blickSaeubern(b.blick);
+  const blick = planKiBlick(b.blick);
   if (!text || !blick.planart) return { ok: false, message: "Kein Text oder kein Plan." };
+  const korrektur = b.korrektur === true;
+  const lesen = (roh) => planKiLesen(roh, blick, { text, verlauf: b.verlauf, korrektur });
   const tabelle = tabelleFuer(text, blick);
   // Zu doppelt gemeldeten Leistungen die Bestimmungen mitsuchen: das Modell beurteilt, ob die Doppelung zulaessig ist.
   const doppelte = [...new Set(blick.hinweise.filter((x) => x.art === "doppelt").flatMap((x) => x.ids || [])
@@ -56,7 +67,7 @@ export async function planKiZug(b = {}) {
   const { base, model } = strongLlm();
   const nachrichten = [
     { role: "system", content: PLAN_KI_SYSTEM },
-    { role: "user", content: planKiNachricht({ text, blick, verlauf: b.verlauf, tabelle, wissen, nachlauf: b.nachlauf }) },
+    { role: "user", content: planKiNachricht({ text, blick, verlauf: b.verlauf, tabelle, wissen, nachlauf: b.nachlauf, korrektur }) },
   ];
   const beginn = Date.now();
   const frist = Number(process.env.MAS_PLAN_KI_MS || 55000);
@@ -76,13 +87,13 @@ export async function planKiZug(b = {}) {
     return chat(nachrichten, { ...o, timeoutMs });
   };
   let antwort = await fragen(frist);
-  let ergebnis = antwort.ok ? planKiLesen(antwort.text, blick) : null;
+  let ergebnis = antwort.ok ? lesen(antwort.text) : null;
   // Kam kein lesbares JSON und ist noch Zeit, ein zweiter Versuch statt einer leeren Antwort.
   const rest = frist - (Date.now() - beginn);
   if (!ergebnis && antwort.ok && rest > 15000) {
     log.warn?.("[planr] plan-ki: Antwort ohne JSON, zweiter Versuch");
     antwort = await fragen(rest);
-    ergebnis = antwort.ok ? planKiLesen(antwort.text, blick) : null;
+    ergebnis = antwort.ok ? lesen(antwort.text) : null;
   }
   // Entscheidung der Praxis angekommen, aber kein Schritt dazu: einmal nachhaken statt einer leeren Zusage.
   const ohneSchritt = (e) => e && e.entschieden && !e.schritte.length;
@@ -90,7 +101,7 @@ export async function planKiZug(b = {}) {
     log.warn?.("[planr] plan-ki: entschieden ohne Schritt, zweiter Versuch");
     nachrichten.push({ role: "assistant", content: antwort.text }, { role: "user", content: 'Du hast "entschieden":true gesetzt, aber "schritte" ist leer. Gib dieselbe Antwort noch einmal als JSON, diesmal mit den Schritten für genau das, was der Arzt entschieden hat. Bringt kein SCHALTER die Position, nimm "weg" mit ihrer id. Hat er entschieden, dass alles bleibt, lass "schritte" leer und sage in "antwort" nur, dass nichts geändert wird.' });
     const zweite = await fragen(frist - (Date.now() - beginn));
-    const neu = zweite.ok ? planKiLesen(zweite.text, blick) : null;
+    const neu = zweite.ok ? lesen(zweite.text) : null;
     if (neu && neu.entschieden) ergebnis = neu;
   }
   // Aenderung angekuendigt ("aendert":true), aber kein Schritt geliefert und keiner verworfen: einmal nachhaken.
@@ -99,7 +110,7 @@ export async function planKiZug(b = {}) {
     log.warn?.(`[planr] plan-ki: Aenderung angekuendigt ohne Schritt, zweiter Versuch (verworfen: ${ergebnis.verworfen.join(", ") || "-"}) ${process.env.MAS_PLAN_KI_ROH ? antwort.text.slice(0, 900) : ""}`);
     nachrichten.push({ role: "assistant", content: antwort.text }, { role: "user", content: 'Du hast eine Änderung angekündigt, aber es ist kein gültiger Schritt angekommen. So ändert sich am Plan nichts (ein Schritt mit einem Feld oder Wert, den ZAHNSCHEMA, SCHALTER oder PLAN nicht kennt, wird verworfen).' + (ergebnis.gruende.length ? ` Verworfen wurde: ${ergebnis.gruende.slice(0, 6).join(" ")}` : "") + ' Gib dieselbe Antwort noch einmal als JSON, diesmal mit den Schritten für genau diese Änderung (für Befund, Planung und Angaben je Zahn der Schritt "zahn" mit den Feldern aus ZAHNSCHEMA). Ist die Änderung nicht möglich, setze "aendert":false und nenne in "antwort" den Grund.' });
     const zweite = await fragen(frist - (Date.now() - beginn));
-    const neu = zweite.ok ? planKiLesen(zweite.text, blick) : null;
+    const neu = zweite.ok ? lesen(zweite.text) : null;
     if (neu) ergebnis = neu;
   }
   if (!ergebnis) {
@@ -115,5 +126,13 @@ export async function planKiZug(b = {}) {
     : ohneSchritt(ergebnis)
     ? `${ergebnis.antwort} Am Plan ist damit nichts geändert.`
     : leer ? "Dafür habe ich keinen zulässigen Schritt gefunden. Am Plan habe ich nichts geändert." : ergebnis.antwort;
-  return { ok: true, antwort: antwortText, schritte: ergebnis.schritte, verworfen: ergebnis.verworfen.length, pruefung: ergebnis.pruefung, ...(ergebnis.frage ? { frage: ergebnis.frage } : {}) };
+  const offen = meldungenZahl(blick);
+  // Korrekturlauf ohne Schritt: den Stand nennt das Programm, nicht das Modell. Nach Schritten prüft der Planer neu und meldet selbst.
+  const stand = ergebnis.pruefung && !ergebnis.schritte.length && !b.nachlauf
+    ? ` ${offen.fehler + offen.warnungen ? `Das Prüfmodul meldet an diesem Plan ${zahlSatz(offen)}.` : "Das Prüfmodul meldet an diesem Plan keinen Fehler und keine Warnung."}`
+    : "";
+  return {
+    ok: true, antwort: `${antwortText}${stand}`, schritte: ergebnis.schritte, verworfen: ergebnis.verworfen.length, pruefung: ergebnis.pruefung,
+    art: ergebnis.art, offen, ...(ergebnis.frage ? { frage: ergebnis.frage } : {}),
+  };
 }

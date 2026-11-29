@@ -52,8 +52,9 @@ import { fetchPatientsByIds, findInCatalog } from "../clara/patientCatalog.js";
 import { planNurPvs, pvsKennungAufloesen, sucheImPvs } from "../hkp/planrPvs.js";
 import { kontoNachEmail, praxisRegistrieren, RegistrierungFehler, testaboFreigeben } from "../hkp/planrRegistrierung.js";
 import { befundSatz, jahrgangWahl, vetternFrage, vorleseSatz, zahnBefundSatz } from "../hkp/vorlesen.js";
-import { befundMerken, entfernenMarken, planartKorrigieren, rueckfrageMerken, zahnListe } from "../hkp/mitdenken.js";
+import { befundMerken, entfernenMarken, kronenBefundAntwort, kronenBefundAuswahl, planartKorrigieren, rueckfrageMerken, zahnListe } from "../hkp/mitdenken.js";
 import { reglerSatz, spanneSatz, zielpreisAus } from "../hkp/zielpreis.js";
+import { AKTION_AUSWAHL, AUSFUEHRUNG_FRAGEN, ausfuehrungAuswahl, ausfuehrungFragen, werkzeugAntwort } from "../hkp/werkzeugAntwort.js";
 import { mitUndo } from "../clara/rueckgaengig.js";
 import { planSprache, planSpracheAn } from "../hkp/planSprache.js";
 import { abrechnungAntwort, antwortVerstehen, befundListe, fachEntscheiden, nackteNichtEntfernen, planIntent, befundSatz as befundAusAntwort } from "../hkp/antwortVerstehen.js";
@@ -187,15 +188,50 @@ const alsListe = (x) => (Array.isArray(x) ? x.slice(0, 5000) : []);
 // (Chef 10.10.2026). Notaus MAS_HKP_ZIELPREIS=0: Summen wie bisher beim Vorlesen.
 const zielpreisAn = () => process.env.MAS_HKP_ZIELPREIS !== "0";
 
-function spanneVon(plan, praxis) {
-  if (!zielpreisAn()) return "";
+/** Spanne des Eigenanteils als Zahlen, oder null (Zielpreis aus, keine Spanne, nicht rechenbar). */
+function spanneZahlen(plan, praxis) {
+  if (!zielpreisAn()) return null;
   try {
     const s = E.preisSpanne(plan, praxisListen(praxis));
-    return s.max - s.min >= 1 ? spanneSatz(s) : "";
+    return s.max - s.min >= 1 ? { min: s.min, max: s.max } : null;
   } catch (e) {
     log.warn?.(`[hkp] Preisspanne: ${e?.message || e}`);
-    return "";
+    return null;
   }
+}
+
+function spanneVon(plan, praxis) {
+  const s = spanneZahlen(plan, praxis);
+  return s ? spanneSatz(s) : "";
+}
+
+// Die Planwerkzeuge antworten mit dem Satz zum Vorlesen und mit Tatsachen daneben (hkp/werkzeugAntwort.js):
+// Beträge als Zahl, der Satz in Ziffern, Auswahlpunkte als Liste, jede Frage mit Kennung. Der Aufrufer verlangt
+// mit merken_getrennt, dass merken nur den Befundstand trägt und die Anweisung an das Modell in anweisung steht.
+function mitTatsachen(req, res, dazu = null) {
+  const senden = res.json.bind(res);
+  res.json = (x) => {
+    const istAntwort = x && typeof x === "object" && !Array.isArray(x) && !x.error;
+    return senden(werkzeugAntwort(istAntwort && dazu ? dazu(x) : x, { merkenGetrennt: wahr(req.body?.merken_getrennt) }));
+  };
+}
+
+/** Die Frage nach dem Patienten trägt ihre Kennung. */
+const patientFrage = (a) => (a && typeof a === "object" && !a.rueckfrage ? { ...a, rueckfrage: "patient" } : a);
+
+/** Beträge einer gerechneten, noch nicht angelegten Vorschau. Die Spanne wie im Satz auf ganze Euro. */
+function vorschauBetraege(vs) {
+  if (!vs) return null;
+  if (vs.fall) return { teile: (vs.teile || []).map((t) => ({ planart: t.planart, ...(t.summen || {}) })) };
+  const s = vs.summen || {};
+  if (vs.sprachPlan) return { ...s, gesamt: SPRACH_PLAENE[vs.sprachPlan]?.betrag(s) };
+  if (vs.privat) return s;
+  const bonus = Number(vs.r?.plan?.zuschuss?.bonus);
+  return {
+    ...s,
+    ...(vs.spanne ? { eigenanteilVon: Math.round(vs.spanne.min), eigenanteilBis: Math.round(vs.spanne.max) } : {}),
+    ...(bonus > 0 ? { zuschussProzent: bonus } : {}),
+  };
 }
 
 /** Vorschau mit Reglern auf den Wunsch-Eigenanteil */
@@ -243,13 +279,7 @@ export function ausfuehrungFehlt(auftrag, z) {
 }
 
 export function ausfuehrungFrage(fehlt, { nurTeleskope = false, system = "medentis-icx" } = {}) {
-  const teile = [];
-  if (fehlt.includes("werkstoff")) {
-    teile.push(nurTeleskope ? "Teleskope in Nichtedelmetall oder Gold?" : "Welches Material – Nichtedelmetall, Zirkon, Presskeramik oder Gold?");
-    teile.push("Teilverblendung, vestibuläre Verblendung oder Vollverblendung?");
-  }
-  if (fehlt.includes("abformung")) teile.push("Intraoralscan oder konventioneller Abdruck?");
-  if (fehlt.includes("labor")) teile.push("Eigenlabor oder Fremdlabor?");
+  const teile = ausfuehrungFragen(fehlt, { nurTeleskope }).map((k) => AUSFUEHRUNG_FRAGEN[k].frage);
   if (fehlt.includes("implantatSystem")) teile.push(`Implantatsystem wie üblich ${E.systemSprech(system)} oder ein anderes?`);
   return `Noch zur Ausführung: ${teile.join(" ")}`;
 }
@@ -274,7 +304,7 @@ export function ausfuehrungRueckfrage(clientId, patient, auftragText, auftrag, e
   ausfuehrungMerken(clientId, patient);
   const z = entwurf.zusammenfassung;
   const nurTeleskope = z.teleskope.length > 0 && !z.kronen.length && !z.implantatkronen.length;
-  return { ok: true, rueckfrage: "ausfuehrung", fehlt, message: ausfuehrungFrage(fehlt, { nurTeleskope, system }) };
+  return { ok: true, rueckfrage: "ausfuehrung", fehlt, auswahl: ausfuehrungAuswahl(fehlt, { nurTeleskope }), message: ausfuehrungFrage(fehlt, { nurTeleskope, system }) };
 }
 
 const ausfuehrungText = (plan) => (plan?.positionen?.length ? E.ausfuehrungSatz(E.ausfuehrungVon(plan)) : "");
@@ -1414,7 +1444,7 @@ async function hkpAufloesen(clientId, body, askWho) {
     }
   }
   const p = await patientAufloesen(clientId, body, askWho);
-  if (p.antwort) return p;
+  if (p.antwort) return { ...p, patientFrage: true };
   const hkps = await hkpsVonPatient(clientId, p.patient);
   if (!hkps.length) return { antwort: { ok: true, message: `Für ${p.patient.anredeLabel} gibt es noch keinen HKP.` } };
   const h = waehleHkp(hkps, body?.auswahl || body?.hint);
@@ -2160,7 +2190,7 @@ async function fachRechnen(clientId, patient, b, st, p, { privat, sagen, nurVors
     return { rueck: `Die Engine kann "${st.plan}" mit diesem Befund nicht rechnen: ${frage || r.grund}`, frage, grund: r.grund, zaehne: r.zaehne, vorschlag: r.vorschlag };
   }
   const frage = alsPrivat ? null : ausfuehrungRueckfrage(clientId, patient, st.plan, auftrag, r, system);
-  if (frage) return { rueck: `Vor dem Rechnen fehlt die Ausführung (einmal fragen, sonst gilt der Praxis-Standard): ${frage.message}`, frage: frage.message };
+  if (frage) return { rueck: `Vor dem Rechnen fehlt die Ausführung (einmal fragen, sonst gilt der Praxis-Standard): ${frage.message}`, frage: frage.message, auswahl: frage.auswahl };
   const jetzt = new Date().toISOString();
   const name = p.name || "";
   const befund = {
@@ -2183,7 +2213,7 @@ async function fachRechnen(clientId, patient, b, st, p, { privat, sagen, nurVors
     const e = await (privat ? privatAnlegen : entwurfAnlegen)(clientId, daten);
     return { fertig: e.message ? { ...e, message: `${vorweg}${e.message}` } : e };
   }
-  vorschauMerken(clientId, { ...daten, namenGesagt: [String(b.name || "").trim()], at: Date.now() });
+  vorschauMerken(clientId, { ...daten, spanne: alsPrivat ? null : spanneZahlen(r.plan, praxis), namenGesagt: [String(b.name || "").trim()], at: Date.now() });
   const voll = vorleseSatz({
     patient, versorgungText, kiefer: geplanteKiefer(auftrag, z), zaehne: r.plan.zaehne, versorgung: versorgungSatz(z),
     ausfuehrung: alsPrivat ? "" : ausfuehrungText(r.plan), summen: alsPrivat ? privatSummenSatz(summen) : summenSatz(summen),
@@ -2750,9 +2780,10 @@ router.post("/tools/hkp-befund", async (req, res) => {
     const clientId = await claraVorspann(req, res);
     if (!clientId) return;
     const b = req.body || {};
+    mitTatsachen(req, res);
     const p = await patientAufloesen(clientId, b, "Von welchem Patienten soll ich den Befund nehmen?");
     mundVorschalten(res, clientId, () => String(b.aenderung || b.chef_satz || b.auftrag || ""), () => "");
-    if (p.antwort) return res.json(p.antwort);
+    if (p.antwort) return res.json(patientFrage(p.antwort));
     const { nummer, pvsOhne, ...r } = await befundWerkzeugMitNummer(clientId, p.patient, {
       aenderung: String(b.aenderung || "").trim(), uebernehmen: wahr(b.uebernehmen), verwerfen: wahr(b.verwerfen),
       wer: await getAssistantName(clientId).catch(() => DEFAULT_ASSISTANT_NAME),
@@ -2958,8 +2989,9 @@ router.post("/tools/hkp-position-change", async (req, res) => {
     const clientId = await claraVorspann(req, res);
     if (!clientId) return;
     const b = req.body || {};
+    mitTatsachen(req, res);
     const r = await hkpAufloesen(clientId, b, "In welchem HKP soll ich etwas ändern – für welchen Patienten?");
-    if (r.antwort) return res.json(r.antwort);
+    if (r.antwort) return res.json(r.patientFrage ? patientFrage(r.antwort) : r.antwort);
     const h = r.hkp;
     if (h.status !== "wartet_auf_freigabe") {
       return res.json({ ok: false, message: `Der ${hkpTitel(h)} ist ${STATUS_TEXT[h.status]} – ändern kann ich nur HKPs, die auf Freigabe warten. Für Änderungen bitte einen Änderungs-HKP in PlanR anlegen.` });
@@ -2986,13 +3018,13 @@ router.post("/tools/hkp-position-change", async (req, res) => {
         felder: { planJson: JSON.stringify(e.plan), summen, zusammenfassung: e.nachher, offeneAenderung: null },
         wer: "Clara", was: `per Sprache: ${e.beschreibung}`,
       });
-      return res.json({ ok: true, geaendert: true, ...mitUndo("hkp_aenderung", { id: h.id }), message: `Erledigt: ${e.beschreibung}. Eigenanteil jetzt ${euroSprech(summen.eigenanteil)}, Gesamtkosten ${euroSprech(summen.gesamt)}.${e.warnungen.length ? ` Hinweis: ${e.warnungen[0]}` : ""}` });
+      return res.json({ ok: true, geaendert: true, betraege: { eigenanteil: summen.eigenanteil, gesamt: summen.gesamt }, ...mitUndo("hkp_aenderung", { id: h.id }), message: `Erledigt: ${e.beschreibung}. Eigenanteil jetzt ${euroSprech(summen.eigenanteil)}, Gesamtkosten ${euroSprech(summen.gesamt)}.${e.warnungen.length ? ` Hinweis: ${e.warnungen[0]}` : ""}` });
     }
 
     const aktion = AKTIONEN[String(b.aktion || "").toLowerCase().replace(/ä/g, "ae").replace(/ü/g, "ue").replace(/ö/g, "oe")];
-    if (!aktion) return res.json({ ok: true, message: "Soll ich die Position entfernen, hinzufügen, die Anzahl oder den Faktor ändern?" });
+    if (!aktion) return res.json({ ok: true, rueckfrage: "aktion", auswahl: [AKTION_AUSWAHL], message: "Soll ich die Position entfernen, hinzufügen, die Anzahl oder den Faktor ändern?" });
     const pos = positionLesen(b);
-    if (!pos?.ebene) return res.json({ ok: true, message: `Welche Position genau – BEMA, GOZ, BEL oder BEB, und welche Nummer?` });
+    if (!pos?.ebene) return res.json({ ok: true, rueckfrage: "position", message: `Welche Position genau – BEMA, GOZ, BEL oder BEB, und welche Nummer?` });
     const aenderung = {
       aktion, ebene: pos.ebene, nr: pos.nr, zahn: String(b.zahn || "").trim(),
       ...(b.anzahl !== undefined && b.anzahl !== "" ? { anzahl: Number(b.anzahl) } : {}),
@@ -3008,6 +3040,7 @@ router.post("/tools/hkp-position-change", async (req, res) => {
     });
     return res.json({
       ok: true, needsConfirm: true, aenderungId: id,
+      betraege: { eigenanteil: e.nachher.eigenanteil, eigenanteilVorher: e.vorher.eigenanteil, gesamt: e.nachher.gesamt, gesamtVorher: e.vorher.gesamt },
       message: `Ich würde ${e.beschreibung}. Der Eigenanteil wäre dann ${euroSprech(e.nachher.eigenanteil)} statt ${euroSprech(e.vorher.eigenanteil)}.${e.warnungen.length ? ` ${e.warnungen[0]}` : ""} Soll ich das so ändern?`,
     });
   } catch (e) {
@@ -3026,6 +3059,7 @@ router.post("/tools/plan-ki", async (req, res) => {
     const clientId = await claraVorspann(req, res);
     if (!clientId) return;
     if (!planSpracheAn()) return res.json({ ok: false, message: "Pläne ändern per Sprache ist gerade abgeschaltet. Bitte in PlanR ändern." });
+    mitTatsachen(req, res);
     res.json(await planSprache(clientId, req.body || {}, planSpracheZugang()));
   } catch (e) {
     if (e instanceof KonfliktFehler) return res.json({ ok: false, message: "Der Plan wurde gerade in PlanR geändert. Bitte noch einmal versuchen." });
@@ -3057,7 +3091,7 @@ async function ausfuehrungBestaetigen(clientId, h, plan, praxis, aenderungId) {
   log.info?.(`[hkp] ${h.id} Ausfuehrung geaendert: ${e.beschreibung}`);
   const card = hkpKarte(neu || h, clientId);
   return {
-    ok: true, geaendert: true, ...(card ? { card } : {}), ...mitUndo("hkp_aenderung", { id: h.id }),
+    ok: true, geaendert: true, betraege: { gesamt: summen.gesamt, eigenanteil: summen.eigenanteil }, ...(card ? { card } : {}), ...mitUndo("hkp_aenderung", { id: h.id }),
     message: `Erledigt: ${e.beschreibung}. Gesamtkosten jetzt ${euroSprech(summen.gesamt)}, Eigenanteil ${euroSprech(summen.eigenanteil)}.`,
   };
 }
@@ -3090,7 +3124,7 @@ function vorschauKorrigieren(clientId, vs, text, praxis) {
         vorschauMerken(clientId, { ...vs, at: Date.now() });
       } else {
         vorschauMerken(clientId, {
-          ...vs, r: { ...vs.r, plan: e.plan, ergebnis: e.ergebnis, zusammenfassung: e.nachher }, summen, at: Date.now(),
+          ...vs, r: { ...vs.r, plan: e.plan, ergebnis: e.ergebnis, zusammenfassung: e.nachher }, summen, spanne: spanneZahlen(e.plan, praxis), at: Date.now(),
         });
       }
       return { ok: true, geaendert: true, message: `Am offenen Plan geändert: ${e.beschreibung}. Der übrige Plan bleibt.` };
@@ -3113,7 +3147,7 @@ function vorschauKorrigieren(clientId, vs, text, praxis) {
   const z = r.zusammenfassung;
   const summen = vs.privat ? { gesamt: zahl(z.gesamt), honorar: zahl(z.honorar), labor: zahl(z.labor), material: zahl(z.material) } : summenAus(r.ergebnis);
   vorschauWeg(clientId, vs);
-  vorschauMerken(clientId, { ...vs, auftrag, auftragText, r, summen, at: Date.now() });
+  vorschauMerken(clientId, { ...vs, auftrag, auftragText, r, summen, spanne: vs.privat ? null : spanneZahlen(r.plan, praxis), at: Date.now() });
   return {
     ok: true, rueckfrage: "vorlesen",
     message: vorleseSatz({
@@ -3130,14 +3164,19 @@ router.post("/tools/hkp-ausfuehrung-aendern", async (req, res) => {
     const clientId = await claraVorspann(req, res);
     if (!clientId) return;
     const b = req.body || {};
+    mitTatsachen(req, res);
     const text = String(b.aenderung || "").trim();
     const praxis = await praxisLaden(clientId).catch(() => ({ preislisten: [], eigen: [], einstellungen: {} }));
     if (!wahr(b.bestaetigt)) {
       const vs = vorschauFuerAenderung(clientId, b);
-      if (vs) return res.json(vorschauKorrigieren(clientId, vs, text, praxis));
+      if (vs) {
+        const x = vorschauKorrigieren(clientId, vs, text, praxis);
+        const neu = x.rueckfrage === "vorlesen" ? vorschauBetraege(vorschauen(clientId).find((v) => v.patient?.id === vs.patient?.id)) : null;
+        return res.json(neu ? { ...x, betraege: neu } : x);
+      }
     }
     const r = await hkpAufloesen(clientId, b, "In welchem HKP soll ich die Ausführung ändern – für welchen Patienten?");
-    if (r.antwort) return res.json(r.antwort);
+    if (r.antwort) return res.json(r.patientFrage ? patientFrage(r.antwort) : r.antwort);
     const h = r.hkp;
     if (h.status !== "wartet_auf_freigabe") {
       return res.json({ ok: false, message: `Der ${hkpTitel(h)} ist ${STATUS_TEXT[h.status]} – ändern kann ich nur HKPs, die auf Freigabe warten. Für Änderungen bitte einen Änderungs-HKP in PlanR anlegen.` });
@@ -3156,6 +3195,7 @@ router.post("/tools/hkp-ausfuehrung-aendern", async (req, res) => {
     const warnung = kurzeWarnung(e.warnungen);
     return res.json({
       ok: true, needsConfirm: true, aenderungId: id,
+      betraege: { gesamt: e.nachher.gesamt, gesamtVorher: e.vorher.gesamt, eigenanteil: e.nachher.eigenanteil, eigenanteilVorher: e.vorher.eigenanteil },
       message: `Beim ${hkpTitel(h)} für ${r.patient.anredeLabel} würde ich ändern: ${e.beschreibung}. Gesamtkosten dann ${euroSprech(e.nachher.gesamt)} statt ${euroSprech(e.vorher.gesamt)}, Eigenanteil ${euroSprech(e.nachher.eigenanteil)}.${warnung ? ` ${warnung}` : ""} Soll ich die Ausführung so ändern?`,
     });
   } catch (e) {
@@ -3193,6 +3233,12 @@ router.post("/tools/plan-rechnen", async (req, res) => {
     const clientId = await claraVorspann(req, res);
     if (!clientId) return;
     const b = req.body || {};
+    let vorschauVon = "";
+    mitTatsachen(req, res, (x) => {
+      if (x.betraege || !vorschauVon || !["freigabe", "vorlesen"].includes(x.rueckfrage)) return x;
+      const neu = vorschauBetraege(vorschauen(clientId).find((v) => v.patient?.id === vorschauVon));
+      return neu ? { ...x, betraege: neu } : x;
+    });
     const entwicklung = entwicklungAntwort(b);
     if (entwicklung) return res.json(entwicklung);
     const planart = String(b.planart || "").trim().toLowerCase();
@@ -3204,8 +3250,9 @@ router.post("/tools/plan-rechnen", async (req, res) => {
     if (planart === "privat" && privatAus()) return res.json({ ok: false, message: PRIVAT_AUS_SATZ });
     if (SPRACH_PLAENE[planart]?.aus()) return res.json({ ok: false, message: SPRACH_PLAENE[planart].ausSatz });
     const p = await patientAufloesen(clientId, b, "Für welchen Patienten soll ich den Plan rechnen?");
-    if (p.antwort) return res.json(p.antwort);
+    if (p.antwort) return res.json(patientFrage(p.antwort));
     const patient = p.patient;
+    vorschauVon = patient.id;
     if (schiene) {
       for (const v of vorschauen(clientId).filter((v) => v.patient?.id === patient.id)) vorschauWeg(clientId, v);
       log.info?.(`[hkp] plan-rechnen schiene: Patient ${patient.id}: ${schiene.vorlagen.join(", ") || "ohne Vorlage"}${schiene.abformung ? ` (${schiene.abformung})` : ""}`);
@@ -3247,11 +3294,12 @@ router.post("/tools/plan-rechnen", async (req, res) => {
     if (erhalten.length) versorgung = `${versorgung.replace(/[.\s]+$/, "")}, die Zähne ${erhalten.join(", ")} bleiben`;
     const card = pvsNr ? befundKarte(clientId, pvsNr, patient) : null;
     const mitKarte = (x) => (card && !x.card ? { ...x, card } : x);
-    const stand = pb?.ok ? { ...(pb.befund || {}), ...(pb.offen || {}) } : null;
+    let stand = pb?.ok ? { ...(pb.befund || {}), ...(pb.offen || {}) } : null;
+    // Befundstand und Anweisung an das Modell gehen getrennt hinaus; werkzeugAntwort fügt sie zu merken, solange der Aufrufer nichts anderes verlangt.
     const mitMerken = (x, extra = "") => {
-      const merken = [stand ? befundMerken(stand) : "", extra].filter(Boolean).join("\n");
+      const befundstand = stand ? befundMerken(stand) : "";
       const y = markiert && x.message ? { ...x, message: markiert + x.message } : x;
-      return merken ? { ...y, merken } : y;
+      return { ...y, ...(befundstand ? { befundstand } : {}), ...(extra ? { anweisung: extra } : {}) };
     };
     const praxisFuerFall = await praxisLaden(clientId).catch(() => ({ einstellungen: {} }));
     if (verbundSatz(versorgung)) {
@@ -3284,8 +3332,8 @@ router.post("/tools/plan-rechnen", async (req, res) => {
     if (stand) {
       const korrektur = planartKorrigieren(art, versorgung, stand);
       if (korrektur?.antwort) {
-        const merken = [befundMerken(stand), korrektur.hinweis].filter(Boolean).join("\n");
-        return res.json(mitKarte(merken ? { ...korrektur.antwort, merken } : korrektur.antwort));
+        const befundstand = befundMerken(stand);
+        return res.json(mitKarte({ ...korrektur.antwort, ...(befundstand ? { befundstand } : {}), ...(korrektur.hinweis ? { anweisung: korrektur.hinweis } : {}) }));
       }
       if (korrektur?.planart && korrektur.planart !== art) {
         log.info?.(`[hkp] plan-rechnen ${art} -> ${korrektur.planart}: Versorgung auf vorhandenen Implantaten`);
@@ -3308,11 +3356,46 @@ router.post("/tools/plan-rechnen", async (req, res) => {
     const pz = pb?.ok
       ? { ok: true, name: pb.pvs, datum: pb.datum ? datumDe(pb.datum) : "", nummer: pb.nummer, befund: pb.befund || {}, offen: pb.offen || {} }
       : { ok: false, name: pb?.pvs || "", befund: {}, offen: {} };
-    const r = await fachRechnen(clientId, patient, b, { plan: versorgung, offen: { ...pz.offen }, uebertragen: "" }, pz,
+    const rechnenMit = (dazu = {}) => fachRechnen(clientId, patient, b, { plan: versorgung, offen: { ...pz.offen, ...dazu }, uebertragen: "" }, pz,
       { privat: art === "privat", sagen: "", nurVorschau: true });
+    let r = await rechnenMit();
+    // Die Engine fragt nach der Kronenbedürftigkeit und liest den Befund nur aus der Befundkarte. Die Antwort der
+    // Praxis (Feld zahnbefund oder der Befundteil der Versorgung, den die Engine selbst liest) wird deshalb Befund
+    // dieser Zähne; gerechnet wird damit erneut. Was die Frage nicht erledigt, bleibt ohne Wirkung.
+    if (r.rueck && r.grund === "krone_befund" && zahnListe(r.zaehne).length) {
+      const gefragt = zahnListe(r.zaehne);
+      let antwort = kronenBefundAntwort({
+        feld: b.zahnbefund, satz: versorgung, zaehne: gefragt, kuerzel: Object.keys(E.BEFUND_KUERZEL || {}),
+        lesen: E.befundVerstehen, befundTeil: E.befundAusAuftrag,
+      });
+      const nochOffen = (x) => (x.rueck && x.grund === "krone_befund" ? zahnListe(x.zaehne) : []);
+      let mit = Object.keys(antwort).length ? await rechnenMit(antwort) : null;
+      if (mit && Object.keys(antwort).some((z) => nochOffen(mit).includes(z))) {
+        antwort = Object.fromEntries(Object.entries(antwort).filter(([z]) => !nochOffen(mit).includes(z)));
+        mit = Object.keys(antwort).length ? await rechnenMit(antwort) : null;
+      }
+      if (mit) {
+        log.info?.(`[hkp] plan-rechnen: Kronenbefund aus der Antwort übernommen: ${Object.entries(antwort).map(([z, c]) => `${z} ${c}`).join(", ")}`);
+        r = mit;
+        pz.offen = { ...pz.offen, ...antwort };
+        if (pb?.ok && pvsNr) {
+          // Der Befund steht wie jede gesagte Änderung offen im Zahnschema (Handy, PlanR); ins Praxisprogramm geht er erst mit der Freigabe dort.
+          const a = await Promise.race([
+            befundAendernPvs(clientId, pvsNr, antwort, await getAssistantName(clientId).catch(() => DEFAULT_ASSISTANT_NAME)).catch(() => null),
+            new Promise((x) => setTimeout(x, 15000, null)),
+          ]);
+          if (a?.ok) {
+            pb.offen = { ...(pb.offen || {}), ...antwort };
+            stand = { ...(stand || {}), ...antwort };
+            markiert = `${markiert}Auf dem Handy steht jetzt: ${zahnBefundSatz(antwort)}. `;
+          }
+        }
+      }
+    }
     // offen: worauf die Engine wartet (Grund und Zaehne), damit der Aufrufer die Antwort zuordnen kann.
     if (r.rueck) return res.json(mitMerken(mitKarte({
       ok: true, rueckfrage: "engine", message: r.frage || r.rueck,
+      ...(r.auswahl ? { auswahl: r.auswahl } : r.grund === "krone_befund" && zahnListe(r.zaehne).length ? { auswahl: [kronenBefundAuswahl(r.zaehne)] } : {}),
       ...(r.grund ? { offen: { grund: String(r.grund), zaehne: zahnListe(r.zaehne) } } : {}),
     }), rueckfrageMerken(r.grund, r.zaehne, r.vorschlag)));
     return res.json(mitMerken(mitKarte({ ok: true, rueckfrage: "freigabe", message: r.vorschau, ...(r.doppelt?.length ? { doppelt: r.doppelt.map((h) => h.id) } : {}) })));
@@ -3436,6 +3519,22 @@ router.post("/tools/fall-rechnen", async (req, res) => {
   }
 });
 
+/**
+ * Das Ablegen als Tatsache: angelegt, Planart und Beträge. Die Kennung `plan` (Modul|Nummer, wie /tools/plan-ki sie
+ * nimmt) hat sofort nur der Kassen-HKP; ein Entwurf der anderen Planer bekommt seine Nummer erst, wenn PlanR ihn abholt.
+ */
+function angelegtAntwort(a, vs, planart) {
+  if (!a?.ok || a.rueckfrage) return a;
+  const echt = (id) => (id && id !== "trocken" ? String(id) : "");
+  const hkpId = echt(a.hkpId), entwurfId = echt(a.entwurfId);
+  const angelegt = !!(hkpId || entwurfId);
+  return {
+    ...a, angelegt, ...(angelegt ? {} : { trocken: true }), planart,
+    ...(hkpId ? { plan: `hkp|${hkpId}`, nummer: hkpId } : {}),
+    betraege: vorschauBetraege(vs),
+  };
+}
+
 router.post("/tools/plan-ablegen", async (req, res) => {
   try {
     const clientId = await claraVorspann(req, res);
@@ -3451,22 +3550,26 @@ router.post("/tools/plan-ablegen", async (req, res) => {
         });
       }
     }
+    mitTatsachen(req, res);
     const p = await patientAufloesen(clientId, b, "Für welchen Patienten soll ich den Plan ablegen?");
-    if (p.antwort) return res.json(p.antwort);
+    if (p.antwort) return res.json(patientFrage(p.antwort));
     const patient = p.patient;
     const vs = vorschauen(clientId).find((v) => v.patient?.id === patient.id);
-    if (!vs) return res.json({ ok: false, message: `Für ${patient.anredeLabel} habe ich noch keinen gerechneten Plan. Ich rechne ihn zuerst.` });
-    if (!wahr(b.freigabe)) return res.json({ ok: false, rueckfrage: "freigabe", message: "Soll ich den Plan so anlegen?" });
+    if (!vs) return res.json({ ok: false, angelegt: false, message: `Für ${patient.anredeLabel} habe ich noch keinen gerechneten Plan. Ich rechne ihn zuerst.` });
+    if (!wahr(b.freigabe)) return res.json({ ok: false, angelegt: false, rueckfrage: "freigabe", betraege: vorschauBetraege(vs), message: "Soll ich den Plan so anlegen?" });
     vorschauWeg(clientId, vs);
     log.info?.(`[hkp] plan-ablegen: Patient ${patient.id} (${vs.fall ? "fall" : vs.sprachPlan || (vs.privat ? "privat" : "kasse")})`);
-    if (vs.fall) return res.json(await fallAnlegen(clientId, vs));
-    if (vs.sprachPlan) return res.json(await sprachPlanAnlegen(clientId, vs));
-    if (vs.privat) return res.json(await privatAnlegen(clientId, { ...vs, vorgelesen: true }));
+    if (vs.fall) return res.json(angelegtAntwort(await fallAnlegen(clientId, vs), vs, "fall"));
+    if (vs.sprachPlan) return res.json(angelegtAntwort(await sprachPlanAnlegen(clientId, vs), vs, SPRACH_PLAENE[vs.sprachPlan].modul));
+    if (vs.privat) return res.json(angelegtAntwort(await privatAnlegen(clientId, { ...vs, vorgelesen: true }), vs, "privat-kv"));
     // Wunsch-Eigenanteil aus dem Feld eigenanteil (das Modell fuellt es): Regler wie im festen Ablauf stellen
     const ziel = zielpreisAn() ? zielpreisAus(b.eigenanteil) : null;
     const praxisZiel = ziel ? await praxisLaden(clientId).catch(() => null) : null;
     const kasse = ziel && praxisZiel ? aufZielpreis(vs, ziel, praxisZiel) : vs;
-    return res.json(await entwurfAnlegen(clientId, { ...kasse, vorgelesen: true, zusaetzlich: true, alteVerwerfen: wahr(b.alte_verwerfen) }));
+    return res.json(angelegtAntwort(
+      await entwurfAnlegen(clientId, { ...kasse, vorgelesen: true, zusaetzlich: true, alteVerwerfen: wahr(b.alte_verwerfen) }),
+      { ...kasse, spanne: null }, "hkp",
+    ));
   } catch (e) {
     log.error?.(`[hkp] plan-ablegen: ${e?.stack || e}`);
     res.status(400).json({ error: String(e?.message || e) });

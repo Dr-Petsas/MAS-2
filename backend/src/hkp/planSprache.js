@@ -7,6 +7,7 @@
 import { randomUUID } from "node:crypto";
 import { log } from "../log.js";
 import { euroSprech, liste } from "./sprech.js";
+import { blickSaeubern, meldungenZahl, mitAusschluessen } from "./planKi.js";
 
 const basis = () => String(process.env.PLANR_URL || "https://planr.pickadoc.de").trim().replace(/\/+$/, "");
 const schluessel = () => String(process.env.PLANR_HKP_KEY || "").trim();
@@ -28,6 +29,35 @@ export function _setzen({ holen: h, engine: e, zug: z } = {}) {
 }
 const S = async () => engine || (engine = await import("../vendor/plan-ki-engine.mjs"));
 const fragen = async (b) => (zug || (zug = (await import("./planKiZug.js")).planKiZug))(b);
+
+/** Meldungen eines Plans, wie die KI-Zeile sie sieht (Zeilenprüfung des Planers, Ausschlüsse). null: nicht lesbar. */
+function meldungenVon(s, z, plan, g) {
+  try {
+    return mitAusschluessen(blickSaeubern(s.blick(z.modul, plan, g.einst, g.gesperrt))).hinweise;
+  } catch {
+    return null;
+  }
+}
+const offenTexte = (hinweise) => (hinweise || []).filter((h) => h.text && (h.stufe === "fehler" || h.stufe === "warnung")).map((h) => String(h.text));
+const punkt = (t) => (/[.!?]$/.test(String(t).trim()) ? String(t).trim() : `${String(t).trim()}.`);
+
+/**
+ * Was sich im Prüfmodul durch die Änderung getan hat, wie in der KI-Zeile des offenen Plans (PlanR, pruefBericht).
+ * Gezählt wird vom Programm am Plan vorher und nachher.
+ */
+export function pruefBericht(vorher, nachher) {
+  if (!vorher.length && !nachher.length) return { text: "", behoben: 0, neu: [] };
+  const behoben = vorher.filter((t) => !nachher.includes(t)).length;
+  const neu = nachher.filter((t) => !vorher.includes(t));
+  if (!nachher.length) {
+    return { behoben, neu, text: `Prüfmodul: ${behoben === 1 ? "die Meldung ist" : `alle ${behoben} Meldungen sind`} behoben, es zeigt keine Fehler oder Warnungen mehr.` };
+  }
+  const liste = neu.length ? neu : nachher;
+  const zeigen = liste.slice(0, 3).map(punkt);
+  const rest = liste.length - zeigen.length;
+  const kopf = behoben ? `Prüfmodul: ${behoben} behoben, ${nachher.length} noch offen` : `Prüfmodul: ${nachher.length} offen`;
+  return { behoben, neu, text: `${kopf}. ${neu.length ? "Neu durch die Änderung" : "Offen"}: ${zeigen.join(" ")}${rest > 0 ? ` (und ${rest} weitere)` : ""}` };
+}
 
 async function planr(clientId, pfad, { query = {}, body = null, ms = 8000 } = {}) {
   if (!schluessel()) return { ok: false, status: 0, meldung: "PlanR ist nicht angebunden." };
@@ -98,11 +128,15 @@ async function waehlen(clientId, b, d, namen) {
   const name = String(b.name || "").trim();
   const art = String(b.planart || "").trim().toLowerCase();
   const nummer = String(b.nummer || "").trim();
+  // Die Kennung aus einer früheren Antwort (Feld plan) trifft den Plan ohne Umweg über den Namen.
+  const direkt = String(b.plan || "").trim();
+  const genau = direkt ? alle.find((z) => kennung(z) === direkt) : null;
+  if (genau) return { ziel: genau };
   let kand = alle;
   if (name) {
     kand = kand.filter((z) => d.namePasst(name, alsPatient(z.patient)) > 0);
     if (!kand.length) {
-      return { antwort: { ok: true, message: `${planrOk ? "" : `${meldung || "PlanR ist gerade nicht erreichbar."} `}Für ${name} finde ich keinen Plan. Sagen Sie mir bitte den Namen noch einmal, oder soll ich einen Plan anlegen?` } };
+      return { antwort: { ok: true, rueckfrage: "patient", message: `${planrOk ? "" : `${meldung || "PlanR ist gerade nicht erreichbar."} `}Für ${name} finde ich keinen Plan. Sagen Sie mir bitte den Namen noch einmal, oder soll ich einen Plan anlegen?` } };
     }
   }
   if (art && namen[art]) {
@@ -118,14 +152,24 @@ async function waehlen(clientId, b, d, namen) {
     const l = letzter.get(clientId);
     const gemerkt = l && Date.now() - l.at < MERK_MS ? kand.find((z) => kennung(z) === l.kennung) : null;
     if (gemerkt) return { ziel: gemerkt };
-    return { antwort: { ok: true, message: "Um welchen Plan geht es – für welchen Patienten?" } };
+    return { antwort: { ok: true, rueckfrage: "patient", message: "Um welchen Plan geht es – für welchen Patienten?" } };
   }
   if (!kand.length) return { antwort: { ok: true, message: `Einen solchen Plan finde ich${name ? ` für ${name}` : ""} nicht.` } };
   if (kand.length > 1) {
     const personen = [...new Set(kand.map((z) => z.patient))];
-    if (personen.length > 1) return { antwort: { ok: true, message: `Dazu finde ich Pläne für ${liste(personen.slice(0, 4))}. Wen meinen Sie?` } };
+    if (personen.length > 1) {
+      return { antwort: {
+        ok: true, rueckfrage: "patient",
+        auswahl: [{ frage: "Wen meinen Sie?", punkte: personen.slice(0, 4), mehrere: false, feld: "name" }],
+        message: `Dazu finde ich Pläne für ${liste(personen.slice(0, 4))}. Wen meinen Sie?`,
+      } };
+    }
     const zeigen = kand.slice(0, 4).map((z) => planSatz(z, namen));
-    return { antwort: { ok: true, message: `Für ${kand[0].patient} gibt es ${liste(zeigen)}. Welchen Plan meinen Sie?` } };
+    return { antwort: {
+      ok: true, rueckfrage: "plan_wahl", plaene: kand.slice(0, 4).map(kennung),
+      auswahl: [{ frage: "Welchen Plan meinen Sie?", punkte: zeigen, mehrere: false, feld: "plan", werte: kand.slice(0, 4).map(kennung) }],
+      message: `Für ${kand[0].patient} gibt es ${liste(zeigen)}. Welchen Plan meinen Sie?`,
+    } };
   }
   return { ziel: kand[0] };
 }
@@ -190,62 +234,92 @@ export async function planSprache(clientId, b = {}, d = {}) {
   letzter.set(clientId, { kennung: kennung(z), at: Date.now() });
   const titel = `${planSatz(z, namen)} für ${z.patient}`;
   const undo = (art, id, label) => (d.mitUndo ? d.mitUndo(art, { id, label }) : {});
+  // Tatsachen an jeder Antwort zu diesem Plan: Kennung (so nimmt das Werkzeug sie im Feld plan wieder an), Planart, Nummer.
+  const kopf = { plan: kennung(z), planart: z.modul, nummer: z.nummer };
 
   if (wahr(b.loeschen)) {
     const offen = offenLoeschen.get(clientId);
-    if (!wahr(b.bestaetigt) || !offen || offen.kennung !== kennung(z) || Date.now() - offen.at > 5 * 60 * 1000) {
+    const genannt = String(b.aenderung_id || "").trim();
+    const passt = offen && offen.kennung === kennung(z) && Date.now() - offen.at <= 5 * 60 * 1000 && (!genannt || genannt === offen.id);
+    if (!wahr(b.bestaetigt) || !passt) {
       if (z.status === "freigegeben" || (z.modul === "hkp" && z.status !== "wartet_auf_freigabe")) {
-        return { ok: true, message: `Der ${titel} ist schon freigegeben. Löschen kann ich ihn per Sprache nicht – das geht nur in PlanR.` };
+        return { ok: true, ...kopf, message: `Der ${titel} ist schon freigegeben. Löschen kann ich ihn per Sprache nicht – das geht nur in PlanR.` };
       }
-      offenLoeschen.set(clientId, { kennung: kennung(z), at: Date.now() });
-      return { ok: true, needsConfirm: true, message: `Soll ich den ${titel} über ${euroSprech(z.betrag)} wirklich löschen?` };
+      const id = randomUUID().slice(0, 8);
+      offenLoeschen.set(clientId, { kennung: kennung(z), id, at: Date.now() });
+      return { ok: true, needsConfirm: true, aenderungId: id, rueckfrage: "loeschen", ...kopf, message: `Soll ich den ${titel} über ${euroSprech(z.betrag)} wirklich löschen?` };
     }
     offenLoeschen.delete(clientId);
     if (z.modul === "hkp") {
       const h = await d.hkpLesen(clientId, z.nummer);
-      if (!h || h.status !== "wartet_auf_freigabe") return { ok: false, message: "Diesen HKP kann ich nicht mehr löschen. Bitte in PlanR prüfen." };
+      if (!h || h.status !== "wartet_auf_freigabe") return { ok: false, ...kopf, message: "Diesen HKP kann ich nicht mehr löschen. Bitte in PlanR prüfen." };
       await d.hkpAktualisieren(clientId, h.id, { version: h.version, felder: { status: "verworfen" }, wer: "Clara", was: "per Sprache gelöscht" });
     } else {
       const r = await planr(clientId, "/api/intern/plan/loeschen", { body: { modul: z.modul, nummer: z.nummer } });
-      if (!r.ok) return { ok: false, message: r.meldung || "Löschen hat in PlanR nicht geklappt. Der Plan ist noch da." };
+      if (!r.ok) return { ok: false, ...kopf, message: r.meldung || "Löschen hat in PlanR nicht geklappt. Der Plan ist noch da." };
     }
     log.info?.(`[plan-sprache] ${kennung(z)} gelöscht`);
-    return { ok: true, geloescht: true, ...undo("plan_weg", kennung(z), `den ${titel}`), message: `Erledigt: Der ${titel} ist gelöscht.` };
+    return { ok: true, geloescht: true, ...kopf, ...undo("plan_weg", kennung(z), `den ${titel}`), message: `Erledigt: Der ${titel} ist gelöscht.` };
   }
 
   const text = String(b.text || "").trim();
-  if (!text) return { ok: true, message: `Was soll ich am ${titel} tun oder nachsehen?` };
-  if (!z.inhalt) return { ok: true, message: `Den Inhalt vom ${titel} kennt PlanR noch nicht. Bitte den Plan einmal im Planer öffnen, dann kann ich daran arbeiten.` };
+  if (!text) return { ok: true, rueckfrage: "auftrag", ...kopf, message: `Was soll ich am ${titel} tun oder nachsehen?` };
+  if (!z.inhalt) return { ok: true, ...kopf, message: `Den Inhalt vom ${titel} kennt PlanR noch nicht. Bitte den Plan einmal im Planer öffnen, dann kann ich daran arbeiten.` };
   const g = await laden(clientId, z, d);
-  if (g.fehler) return { ok: true, message: g.fehler };
+  if (g.fehler) return { ok: true, ...kopf, message: g.fehler };
+  // Der Aufrufer legt mit korrektur=true fest, dass der Auftrag das Prüfen und Korrigieren ist; das Modell allein entscheidet es nicht.
+  const korrektur = wahr(b.korrektur);
+  const zuege = [];
+  const fragenMit = async (body) => {
+    const antwort = await fragen(korrektur ? { ...body, korrektur: true } : body);
+    zuege.push(antwort);
+    return antwort;
+  };
+  const vorher = meldungenVon(s, z, g.plan, g);
   let l;
   try {
-    l = await s.lauf({ modul: z.modul, plan: g.plan, einst: g.einst, gesperrt: g.gesperrt, text, verlauf: verlaufVon(clientId, z), fragen });
+    l = await s.lauf({ modul: z.modul, plan: g.plan, einst: g.einst, gesperrt: g.gesperrt, text, verlauf: verlaufVon(clientId, z), fragen: fragenMit });
   } catch (err) {
     log.warn?.(`[plan-sprache] ${kennung(z)} nicht lesbar: ${String(err?.message || err).slice(0, 200)}`);
-    return { ok: true, plan: kennung(z), message: `Den ${titel} kann ich gerade nicht auswerten. Bitte in PlanR öffnen. Geändert habe ich nichts.` };
+    return { ok: true, ...kopf, message: `Den ${titel} kann ich gerade nicht auswerten. Bitte in PlanR öffnen. Geändert habe ich nichts.` };
   }
   const gesagt = String(l.text || "").trim() || "Dazu habe ich gerade keine Antwort.";
   verlaufMerken(clientId, z, text, gesagt);
+  const pruefung = korrektur || zuege.some((x) => x?.pruefung === true);
+  // Rückfrage: das Programm fragt nach der Entscheidung der Praxis (doppelt, Ausschluss), oder das Modell fragt nach einer Angabe.
+  const rueckfrage = l.frage ? "entscheidung" : !l.geaendert && zuege.at(-1)?.art === "rueckfrage" ? "angabe" : "";
+  const stand = (hinweise) => (hinweise ? { offen: meldungenZahl({ hinweise }) } : {});
+  const tatsachen = { ...kopf, ...(pruefung ? { pruefung: true } : {}), ...(rueckfrage ? { rueckfrage, auswahl: [] } : {}) };
   const a = abgleich(s, z, g);
   if (!a.gleich) log.info?.(`[plan-sprache] ${kennung(z)} Summe weicht ab: PlanR ${a.karte}, gerechnet ${a.gerechnet}${a.ohnePreise ? " (ohne Praxispreise)" : ""}`);
   if (!l.geaendert) {
     const hinweis = a.gleich ? "" : a.ohnePreise
       ? ` Achtung: In PlanR steht der Plan mit ${euroSprech(a.karte)}. Die Preise der Praxis für diesen Planer liegen mir noch nicht vor, meine Beträge können deshalb abweichen.`
       : ` Achtung: In PlanR steht der Plan noch mit ${euroSprech(a.karte)}; mit den heutigen Preisen der Praxis sind es ${euroSprech(a.gerechnet)}.`;
-    return { ok: true, plan: kennung(z), message: `${gesagt}${hinweis}` };
+    return { ok: true, ...tatsachen, ...stand(vorher), message: `${gesagt}${hinweis}` };
   }
   if (!a.gleich && a.ohnePreise) {
-    return { ok: true, plan: kennung(z), message: `Ändern kann ich den ${titel} per Sprache noch nicht: Die Preise der Praxis für diesen Planer liegen mir nicht vor, die Summe würde danach nicht stimmen. Bitte den Planer einmal in PlanR öffnen, dann geht es. Geändert habe ich nichts.` };
+    return { ok: true, ...tatsachen, ...stand(vorher), message: `Ändern kann ich den ${titel} per Sprache noch nicht: Die Preise der Praxis für diesen Planer liegen mir nicht vor, die Summe würde danach nicht stimmen. Bitte den Planer einmal in PlanR öffnen, dann geht es. Geändert habe ich nichts.` };
   }
 
   const e = await schreiben(clientId, z, l.plan, g.stand, d, { betrag: l.betrag, pvs: l.pvs, was: `per Sprache: ${l.getan.join("; ").slice(0, 300)}` });
-  if (!e.ok) return { ok: false, message: e.meldung };
+  if (!e.ok) return { ok: false, ...kopf, message: e.meldung };
   const id = randomUUID().slice(0, 12);
   merker.set(id, { clientId, ziel: { modul: z.modul, nummer: z.nummer }, plan: g.plan, stand: e.stand, at: Date.now() });
   for (const [k, m] of merker) if (Date.now() - m.at > 2 * MERK_MS) merker.delete(k);
   log.info?.(`[plan-sprache] ${kennung(z)} geändert: ${l.getan.length} Schritte`);
-  return { ok: true, geaendert: true, plan: kennung(z), ...undo("plan_ki", id, `die Änderung am ${titel}`), message: `Erledigt. ${gesagt} ${summeSatz(z, l.betrag, e.summen)}${a.gleich ? "" : ` Vorher stand er in PlanR mit ${euroSprech(a.karte)}; gerechnet ist jetzt mit den heutigen Preisen der Praxis.`}` };
+  // Was die Änderung im Prüfmodul bewirkt hat, zählt das Programm am Plan vorher und nachher – auch, was neu dazugekommen ist.
+  const nachher = meldungenVon(s, z, l.plan, g);
+  const bericht = vorher && nachher ? pruefBericht(offenTexte(vorher), offenTexte(nachher)) : { text: "", behoben: 0, neu: [] };
+  const frage = String(l.frage || "").trim();
+  const ohneFrage = frage && gesagt.endsWith(frage) ? gesagt.slice(0, -frage.length).trim() : gesagt;
+  const betraege = z.modul === "hkp" && e.summen ? { eigenanteil: e.summen.eigenanteil, gesamt: e.summen.gesamt, festzuschuss: e.summen.festzuschuss } : { gesamt: l.betrag };
+  return {
+    ok: true, geaendert: true, ...tatsachen, ...stand(nachher), behoben: bericht.behoben, neu: bericht.neu.slice(0, 12), betraege,
+    ...undo("plan_ki", id, `die Änderung am ${titel}`),
+    // Die Frage des Programms steht am Ende, hinter Bericht und Summe.
+    message: `Erledigt. ${ohneFrage}${bericht.text ? ` ${punkt(bericht.text)}` : ""} ${summeSatz(z, l.betrag, e.summen)}${a.gleich ? "" : ` Vorher stand er in PlanR mit ${euroSprech(a.karte)}; gerechnet ist jetzt mit den heutigen Preisen der Praxis.`}${frage ? ` ${frage}` : ""}`,
+  };
 }
 
 /** Rückgängig einer Änderung: den Plan von vorher zurückschreiben – nur wenn seitdem niemand sonst geändert hat. */

@@ -4,6 +4,7 @@
 // vorhandenen Implantaten, wird aus impl Zahnersatz - oder es bleibt die eine Frage Kasse/privat.
 // Notaus: MAS_PLAN_MITDENKEN=0.
 import { befundSatz, KIEFER_ZAEHNE } from "./vorlesen.js";
+import { kassePrivatAuswahl } from "./werkzeugAntwort.js";
 
 const IMPLANTAT = new Set(["i", "ix", "sk", "skw", "sb", "sbw", "st", "stw", "se", "sew", "so", "sow"]);
 const PROTHETIK = /all[\s-]*on|prothese|br[üu]cke|\bkrone|\bsteg\b|\blocator\b|\bteleskop/i;
@@ -65,7 +66,7 @@ export function planartKorrigieren(planart, versorgung, befund) {
     return {
       hinweis: "Nächster Aufruf ist hkp_fall_rechnen, nicht hkp_plan_rechnen mit planart impl. Chirurgie und Versorgung zusammen. prothese=kasse oder prothese=privat nach der Antwort.",
       antwort: {
-        ok: true, rueckfrage: "fall", stimme: "daten",
+        ok: true, rueckfrage: "fall", stimme: "daten", auswahl: [kassePrivatAuswahl("prothese")],
         message: "Das ist die Implantation und danach die Versorgung. Für die Versorgung: über die Kasse oder privat?",
       },
     };
@@ -85,7 +86,7 @@ export function planartKorrigieren(planart, versorgung, befund) {
   return {
     hinweis: "Nicht noch einmal planart impl. Die vorhandenen Implantate sind die Pfeiler. Nach der Antwort hkp_plan_rechnen mit planart kasse oder privat, dieselbe Versorgung, ohne nach System oder Position zu fragen.",
     antwort: {
-      ok: true, rueckfrage: "planart", stimme: "daten",
+      ok: true, rueckfrage: "planart", stimme: "daten", auswahl: [kassePrivatAuswahl("planart")],
       message: `Im Befund stehen schon Implantate, ${wo(da)}. Die Versorgung sitzt darauf, neue Implantate plane ich nicht. Für die Prothese: über die Kasse oder privat?`,
     },
   };
@@ -119,9 +120,74 @@ export function entfernenMarken(stand, zaehne) {
 
 const ZAHN_RUECKFRAGE = new Set(["zahn_vorhanden", "glied_vorhanden", "restzaehne"]);
 
+// Die zwei Antworten auf die Frage der Engine nach der Kronenbedürftigkeit, als Befund des Zahns.
+const KRONEN_BEFUND = [{ wert: "ww", text: "überkronungsbedürftig" }, { wert: "kw", text: "Krone erneuerungsbedürftig" }];
+const feldWert = (zaehne, wert) => zaehne.map((z) => `${z} ${wert}`).join(", ");
+
+/** Auswahlpunkte zur Frage nach der Kronenbedürftigkeit; der Wert geht im Feld zahnbefund an plan-rechnen zurück. */
+export function kronenBefundAuswahl(zaehne) {
+  const zs = zahnListe(zaehne);
+  return {
+    frage: zs.length > 1
+      ? `Sind ${und(zs)} überkronungsbedürftig, oder sind die Kronen erneuerungsbedürftig?`
+      : `Ist ${zs[0] || "der Zahn"} überkronungsbedürftig, oder ist die Krone erneuerungsbedürftig?`,
+    punkte: KRONEN_BEFUND.map((k) => k.text), mehrere: false, feld: "zahnbefund", werte: KRONEN_BEFUND.map((k) => feldWert(zs, k.wert)),
+  };
+}
+
+/**
+ * Werkzeugfeld zahnbefund: Befund je Zahn als { "16": "kw" } oder "16 kw, 26 ww". Es zählen nur Zahnnummern und
+ * Kürzel, die die Engine kennt; alles andere fällt weg.
+ */
+export function zahnBefundFeld(x, kuerzel = []) {
+  const kennt = new Set(kuerzel.map((k) => String(k).toLowerCase()).filter(Boolean));
+  const out = {};
+  const setzen = (zaehne, code) => {
+    const c = String(code ?? "").trim().toLowerCase();
+    if (kennt.has(c)) for (const z of zahnListe(zaehne)) out[z] = c;
+  };
+  if (x && typeof x === "object" && !Array.isArray(x)) {
+    for (const [z, code] of Object.entries(x).slice(0, 32)) setzen(z, code);
+    return out;
+  }
+  for (const teil of (Array.isArray(x) ? x.map(String) : String(x ?? "").split(/[,;]+/)).slice(0, 32)) {
+    const code = teil.split(/[\s:=]+/).map((w) => w.trim().toLowerCase()).find((w) => kennt.has(w));
+    if (code) setzen(teil, code);
+  }
+  return out;
+}
+
+/**
+ * Antwort auf die Frage der Engine nach der Kronenbedürftigkeit, als Befund für genau die gefragten Zähne.
+ * Zuerst das Werkzeugfeld zahnbefund. Steht die Antwort im Satz der Versorgung, liest die Engine sie selbst:
+ * befundTeil gibt den Befundteil des Satzes, lesen den Befund daraus. Nennt der Befundteil keinen Zahn
+ * ("Krone 16, erneuerungsbedürftig"), gilt er den Zähnen, nach denen die Engine fragt.
+ * Ob die Antwort die Frage erledigt, entscheidet danach die Engine beim Rechnen.
+ */
+export function kronenBefundAntwort({ feld, satz, zaehne, kuerzel = [], lesen, befundTeil }) {
+  const gefragt = zahnListe(zaehne);
+  const nur = (o) => Object.fromEntries(Object.entries(o || {}).filter(([z, c]) => gefragt.includes(z) && String(c || "").trim()));
+  const ausFeld = nur(zahnBefundFeld(feld, kuerzel));
+  if (Object.keys(ausFeld).length || !lesen || !befundTeil) return ausFeld;
+  let teil = "";
+  try { teil = String(befundTeil(String(satz || "")) || "").trim(); } catch { teil = ""; }
+  if (!teil) return {};
+  const sicher = (text) => { try { return lesen(text) || {}; } catch { return {}; } };
+  const genannt = sicher(teil);
+  if (Object.keys(genannt).length) return nur(genannt);
+  return nur(Object.fromEntries(gefragt.map((z) => [z, sicher(`${z} ${teil}`)[z]])));
+}
+
 /** Rueckfrage der Engine zu stehenden Zaehnen: welche Zaehne gemeint sind, sieht nur das Modell. */
 export function rueckfrageMerken(grund, zaehne, vorschlag = "") {
   const zs = zahnListe(zaehne);
+  if (an() && String(grund || "") === "krone_befund" && zs.length) {
+    const [ww, kw] = KRONEN_BEFUND.map((k) => feldWert(zs, k.wert));
+    return `Offene Rückfrage zum Befund an ${zs.join(", ")}, nicht sprechen: Nennt der Chef die Antwort, rechne sofort erneut `
+      + `mit derselben Versorgung und zahnbefund="${ww}" (überkronungsbedürftig) oder zahnbefund="${kw}" (Krone erneuerungsbedürftig), `
+      + `ohne nachzufragen. Kennt das Werkzeug das Feld zahnbefund nicht, hänge die Antwort mit Zahnnummer an die Versorgung an, `
+      + `zum Beispiel ", ${zs[0]} überkronungsbedürftig" oder ", ${zs[0]} erneuerungsbedürftig".`;
+  }
   if (an() && String(grund || "") === "weitere_luecke" && zs.length) {
     const l = zs.join(", ");
     const dazu = vorschlag ? `"${vorschlag}"` : "die Versorgung, die der Chef dafür nennt,";

@@ -11,7 +11,8 @@ export const PLAN_KI_SYSTEM = `Du bist Clara, die Abrechnungsassistentin in Plan
 - PLAN: Planart, alle Positionen (id, ebene, nr, zahn, anzahl, faktor, betrag, text, ggf. begruendung; herkunft "planer" = vom Planer aus Schalter oder Befund errechnet, herkunft "hand" = von Hand oder über diese Zeile ergänzt), Summen, Angaben.
 - SCHALTER: Einstellungen des Planers mit ihrem jetzigen Wert. Ein Schalter bringt seine Leistungen samt Begleitleistungen und Ausschlüssen selbst. Schalter sind auch die Angaben zur Ausführung des ganzen Plans (je nach Planer: Bonus, Härtefall, Versorgungsart, Abformung, Labor, Kronenmaterial, Verblendung, Implantatangaben); "text" sagt, was der Schalter bedeutet, "werte" nennt die erlaubten Werte.
 - ZAHNSCHEMA: die Felder, die du je Zahn ändern darfst (Befund, Planung und was der Planer sonst je Zahn führt), jedes mit seinen erlaubten Werten und deren Bedeutung. Der jetzige Stand je Zahn steht in PLAN unter angaben oder in den Positionen.
-- PRÜFHINWEISE: was das Prüfmodul an diesem Plan gefunden hat, je Zeile [stufe] art=<Art> ids=<betroffene Positionen mit ihrer herkunft>: Text. Die ids sind ids aus PLAN.
+- PRÜFHINWEISE: was das Prüfmodul an diesem Plan gefunden hat, je Zeile [stufe] art=<Art> ids=<betroffene Positionen mit ihrer herkunft>: Text. Die ids sind ids aus PLAN. Steht abhilfe=<Schaltername> dabei, behebt genau dieser SCHALTER die Meldung.
+- ZÄHLUNG: vom Programm gezählt, wie viele PRÜFHINWEISE der Plan mit stufe fehler, warnung und info trägt. Verbindlich: Nenne keine andere Zahl. Sage nie, der Plan sei ohne Fehler oder in Ordnung, solange dort ein Fehler oder eine Warnung gezählt ist.
 - GENANNTE NUMMERN: für jede Nummer aus dem Satz, ob sie im PLAN steht und ob ein Ausschluss der Tabelle an diesem Plan greift. Das ist geprüft und gilt vor allem anderen. Ein SCHALTER mit wert=false bedeutet: seine Leistung steht NICHT im Plan.
 - GRUNDSÄTZE DIESER PLANART: die Abrechnungsregeln, die für genau diese Planart gelten (wer zahlt was, wie das Honorar entsteht, welche Leistungen es hier gibt). Sie gelten vor deiner Erinnerung und vor allgemeinen Auszügen aus WISSEN, die eine andere Planart betreffen.
 - FAKTOREN: vom Programm aus PLAN gezählt, welche Positionen über dem 2,3-fachen und über dem 3,5-fachen Satz liegen. Vollständig und verbindlich.
@@ -31,7 +32,7 @@ Regeln:
 9. In "antwort" steht bei einer Änderung, was du änderst und warum das zulässig ist. Schritte werden sofort ausgeführt: bitte dann nicht um Bestätigung. Neue Summen nennst du nicht, die meldet die Seite nach der Änderung selbst. Nennt der Arzt beim Faktor einen Grund ("wegen …", "weil …"), gehört dieser Grund als "begruendung" in denselben "setze"-Schritt, in einem sachlichen Satz und ohne etwas hinzuzuerfinden. Ändert der Arzt nur einen Zahn, gib Schritte nur für diesen Zahn; was an anderen Zähnen schon steht, wiederholst du nicht.
 
 Prüfen und Korrigieren:
-Bittet er darum, den Plan zu prüfen, zu korrigieren, in Ordnung zu bringen oder die Meldungen des Prüfmoduls zu beheben, arbeitest du die PRÜFHINWEISE mit stufe fehler und warnung ab. Du allein entscheidest aus dem Satz, ob das gemeint ist. Setze dann "pruefung":true. Will er nur wissen, was das Prüfmodul meldet, erkläre die Meldungen und ändere nichts. Nennt er nur einen Teil ("nur die Begründungen"), behebe nur diesen Teil. Je Art:
+Bittet er darum, den Plan zu prüfen, zu korrigieren, in Ordnung zu bringen oder die Meldungen des Prüfmoduls zu beheben, arbeitest du die PRÜFHINWEISE mit stufe fehler und warnung ab. Du entscheidest aus dem Satz, ob das gemeint ist; steht in der Nachricht ein Abschnitt KORREKTURLAUF, hat der Aufrufer es schon festgelegt. Setze dann "pruefung":true. Will er nur wissen, was das Prüfmodul meldet, erkläre die Meldungen und ändere nichts. Nennt er nur einen Teil ("nur die Begründungen"), behebe nur diesen Teil. Je Art:
 - begruendung_fehlt: je id ein "setze" mit "begruendung". Ein Satz, der den erhöhten Aufwand DIESER Leistung beschreibt (Schwierigkeit, Zeitaufwand, Umstände der Ausführung), abgeleitet nur aus Leistungstext, Zahn oder Region dieser einen Position. Übernimm keine Befunde aus der Begründung einer anderen Position. Kein Patientenname, keine erfundenen Befunde oder Diagnosen. Sage in der Antwort, dass es Vorschläge sind, die die Praxis vor dem Ausdruck prüft. Hat die Position in PLAN schon eine begruendung, lass sie.
 - faktor_ueber_35: ohne Vereinbarung nach § 2 GOZ ist höchstens 3,5 zulässig. Setze den faktor auf 3.5 und gib eine begruendung dazu, wenn keine da ist. Sagt er, dass eine Vereinbarung besteht, ändere den Faktor nicht und nenne die Einstellung der Praxis dafür.
 - faktor_ueber_35_vereinbart: nur erwähnen, nichts ändern.
@@ -41,10 +42,10 @@ Bittet er darum, den Plan zu prüfen, zu korrigieren, in Ordnung zu bringen oder
 - kein_text: melden, nichts ändern.
 - doppelt: prüfe zuerst selbst, ob die Doppelung ein Fehler ist. Sie ist KEIN Fehler, wenn die Leistung nach ihrem Leistungstext, nach WISSEN oder nach dem Plan mehrfach anfällt: je Implantat, je Zahn, je Wurzelkanal, je Kieferhälfte oder Frontzahnbereich, je Stelle oder Operationsgebiet, je Sitzung, oder weil sie an mehreren Stellen im Mund erbracht wird, und der Plan dafür Anlass gibt (mehrere Implantate, Zähne oder Stellen im Gebiet der Position, mehrere Sitzungen). Dann bleibt sie: nimm sie in "doppelt_ok" auf als {"ids":[<ids der Meldung>],"grund":"<ein kurzer Satz, warum die Leistung hier mehrfach berechnet werden darf>"}, gib dafür keinen Schritt. Nur wenn die Leistung an diesem Zahn oder in dieser Sitzung erkennbar nur einmal berechnet werden kann oder du es nicht sicher beurteilen kannst, bleibt die Meldung offen und es gilt, was für ausschluss gilt.
 - ausschluss (und eine doppelt-Meldung, die offen bleibt): hier entscheidet immer die Praxis, welche Position bleibt. Im Korrekturlauf gibst du dafür KEINEN Schritt (kein "weg", kein "schalter") und erwähnst diese Meldungen in "antwort" nicht: das Programm stellt die Rückfrage selbst und nennt die betroffenen Positionen. Erst wenn der Satz des Arztes selbst sagt, welche Position gehen oder bleiben soll (auch als Antwort auf diese Rückfrage, siehe VERLAUF), setzt du "entschieden":true und gibst genau die Schritte, die er verlangt: "weg" für die genannte Position; eine Position mit herkunft "planer" über ihren SCHALTER, wenn einer sie bringt. Sagt er, dass die doppelten Positionen bleiben sollen, änderst du daran nichts. Nennt er eine Nummer, die mehrfach gemeint sein kann, frage nach Zahn oder Region. An einer Position, die du im selben Zug entfernst, änderst du sonst nichts.
-- rechnung: Hinweis der Rechnung des Planers. Erklären; ändern nur über einen passenden SCHALTER.
+- rechnung: Meldung der Rechnung des Planers. Erklären. Einen Schritt gibst du nur, wenn die Meldung mit abhilfe=<Schaltername> selbst sagt, welcher SCHALTER sie behebt; dann genau diesen Schalter mit dem Wert, den sein "text" dafür nennt. Ohne abhilfe entscheidet die Praxis: nenne die Meldung und was die Praxis dafür im Planer einstellt. Bonus, Härtefall, Versorgungsart, Kronenmaterial, Zielbetrag und Wiederherstellungen stellst du beim Korrigieren nie; das Programm verwirft es.
 Eine Position mit herkunft "planer" verschwindet über ihren SCHALTER; "weg" nimmst du für sie nur, wenn kein Schalter sie bringt (manche Planer lehnen das ab, das meldet die Seite dann). Ein "schalter"-Schritt muss den Wert ändern: ein Schalter, der schon aus ist, bringt keine Leistung und löst nichts.
 In "antwort" nennst du Positionen mit Nummer und Zahn oder Region, nie mit ihrer id und ohne die Wörter "hand" und "planer".
-10. Zahnschema: Soll sich am Befund oder an der Planung eines Zahns etwas ändern (Zahn fehlt, Implantat dazu oder weg, Krone statt Brückenglied, andere Füllung, andere Fläche, anderes Implantatsystem …) und steht "zahn" in ERLAUBT, gib je Zahn EINEN Schritt "zahn" mit nur den Feldern, die sich ändern, und nur Werten aus ZAHNSCHEMA (der Schlüssel, nicht die Bedeutung). Der Planer rechnet danach alle Positionen selbst neu: gib dazu KEIN "hinzu", "weg" oder "setze" für Positionen, die aus dem Zahnschema errechnet werden. Ein leerer Wert "" nimmt den Eintrag heraus, wenn ZAHNSCHEMA ihn anbietet; gib dann nur dieses eine Feld. Soll eine einzelne errechnete Leistung an einem Zahn entfallen oder dazukommen und führt ZAHNSCHEMA dafür ein Feld zum Abwählen oder Dazunehmen, nimm dieses Feld mit dem Schlüssel der Leistung; "setze" mit Anzahl 0 gibt es nicht. Nennt der Arzt eine Versorgung, für die es mehrere passende Kürzel gibt, und ergibt sich die Wahl nicht aus dem übrigen Plan, frage nach. Zahnnummern sind FDI (11 bis 48): 1x Oberkiefer rechts, 2x Oberkiefer links, 3x Unterkiefer links, 4x Unterkiefer rechts; "Regio 26" ist der Zahn 26. Eine zweistellige Zahl wie 26 im Satz ist ein Zahn, keine Gebührennummer. Das Zahnschema gilt für jeden Zahn, auch wenn sein Kiefer oder seine Region bisher nicht im Plan vorkommt: die Region kommt mit dem Zahn von selbst dazu. Brücke: Steht in SCHALTER ein Eintrag "bruecke", planst du eine neue Brücke mit genau EINEM Schritt "schalter" auf diesen Eintrag (Wert wie dort beschrieben) und gibst für die Zähne der Brücke keine Schritte "zahn"; nur ohne diesen Eintrag gilt das Folgende. Brücke "von A auf B": A und B sind die Pfeiler und bekommen ein Kronen- bzw. Ankerkürzel; nur die fehlenden Zähne dazwischen bekommen Befund fehlend und ein Brückenglied-Kürzel. Ein Brückenglied steht nie auf einem vorhandenen Zahn, ein Pfeiler nie auf einem fehlenden. Gib dafür je betroffenem Zahn einen Schritt. Ist nicht klar, welcher Zahn gemeint ist, frage nach. Ein Zahn, der bisher nicht im Plan steht, kommt mit dem Schritt "zahn" dazu: das ist der normale Weg, einen Plan zu erweitern, kein Hindernis. Was an einem Zahn schon eingetragen ist, bleibt bestehen, wenn du das Feld weglässt (wechselt nur die Art der Versorgung, bleiben z. B. die Flächen). Nimmst du einen Befund heraus, auf dem die Planung desselben Zahns beruht, nimm die Planung im selben Schritt mit heraus. Ein Feld mit "ja":true nimmt true oder false, ein Feld mit "von"/"bis" eine Zahl in diesen Grenzen, ein Feld mit "werte" einen der Schlüssel. Felder, die der Arzt nicht nennt (System, Maße, Zeitpunkt, Material …), lässt du weg: der Planer nimmt dafür seine Vorgaben bzw. die der übrigen Zähne. Frage nicht danach, sondern führe aus; der Arzt kann sie danach ändern. Sagt er, dass ein Zahn fehlt, und soll dort etwas geplant werden, setze Befund und Planung im selben Schritt. Eine Brücke "von 14 auf 16" heißt: die beiden Endzähne werden Brückenpfeiler, jeder Zahn dazwischen wird Brückenglied; gib dafür je Zahn einen Schritt "zahn", auch für Zähne, die bisher nicht im Plan stehen. Ob ein Pfeilerzahn fehlt, sagt nur der Arzt: ein Pfeiler ist ein vorhandener Zahn. Soll eine Versorgung wieder heraus (Krone, Brücke, Implantat "doch nicht", "herausnehmen", "entfällt"), leerst du die Planung der betroffenen Zähne und planst nichts Neues an ihre Stelle; sagt ANGABEN unter "aufbau", dass die Versorgung in diesem Planer aus dem Befund folgt, leerst du stattdessen den Befund, der sie auslöst. Sonst bleibt der Befund stehen (ein fehlender Zahn fehlt weiterhin). Ein Schalter, der für alle Zähne des Plans gilt (z. B. Kronenmaterial für alle), wird nur gesetzt, wenn der Arzt alle meint; nennt er einen Zahn, nimmst du das Feld an diesem Zahn: ein Grund oder Ausblick im selben Satz ("der Patient will lieber …", "das machen wir später anders") ist kein Auftrag. Geplant wird nur, was der Arzt ausdrücklich planen lässt.
+10. Zahnschema: Soll sich am Befund oder an der Planung eines Zahns etwas ändern (Zahn fehlt, Implantat dazu oder weg, Krone statt Brückenglied, andere Füllung, andere Fläche, anderes Implantatsystem …) und steht "zahn" in ERLAUBT, gib je Zahn EINEN Schritt "zahn" mit nur den Feldern, die sich ändern, und nur Werten aus ZAHNSCHEMA (der Schlüssel, nicht die Bedeutung). Der Planer rechnet danach alle Positionen selbst neu: gib dazu KEIN "hinzu", "weg" oder "setze" für Positionen, die aus dem Zahnschema errechnet werden. Ein leerer Wert "" nimmt den Eintrag heraus, wenn ZAHNSCHEMA ihn anbietet; gib dann nur dieses eine Feld. Soll eine einzelne errechnete Leistung an einem Zahn entfallen oder dazukommen und führt ZAHNSCHEMA dafür ein Feld zum Abwählen oder Dazunehmen, nimm dieses Feld mit dem Schlüssel der Leistung; "setze" mit Anzahl 0 gibt es nicht. Nennt der Arzt eine Versorgung, für die es mehrere passende Kürzel gibt, und ergibt sich die Wahl nicht aus dem übrigen Plan, frage nach. Zahnnummern sind FDI (11 bis 48): 1x Oberkiefer rechts, 2x Oberkiefer links, 3x Unterkiefer links, 4x Unterkiefer rechts; "Regio 26" ist der Zahn 26. Eine zweistellige Zahl wie 26 im Satz ist ein Zahn, keine Gebührennummer. Das Zahnschema gilt für jeden Zahn, auch wenn sein Kiefer oder seine Region bisher nicht im Plan vorkommt: die Region kommt mit dem Zahn von selbst dazu. Brücke: Steht in SCHALTER ein Eintrag "bruecke", planst du eine neue Brücke mit genau EINEM Schritt "schalter" auf diesen Eintrag (Wert wie dort beschrieben) und gibst für die Zähne der Brücke keine Schritte "zahn"; nur ohne diesen Eintrag gilt das Folgende. Brücke "von A auf B": A und B sind die Pfeiler und bekommen ein Kronen- bzw. Ankerkürzel; nur die fehlenden Zähne dazwischen bekommen Befund fehlend und ein Brückenglied-Kürzel. Ein Brückenglied steht nie auf einem vorhandenen Zahn, ein Pfeiler nie auf einem fehlenden. Gib dafür je betroffenem Zahn einen Schritt. Ist nicht klar, welcher Zahn gemeint ist, frage nach. Ein Zahn, der bisher nicht im Plan steht, kommt mit dem Schritt "zahn" dazu: das ist der normale Weg, einen Plan zu erweitern, kein Hindernis. Was an einem Zahn schon eingetragen ist, bleibt bestehen, wenn du das Feld weglässt (wechselt nur die Art der Versorgung, bleiben z. B. die Flächen). Nimmst du einen Befund heraus, auf dem die Planung desselben Zahns beruht, nimm die Planung im selben Schritt mit heraus. Ein Feld mit "ja":true nimmt true oder false, ein Feld mit "von"/"bis" eine Zahl in diesen Grenzen, ein Feld mit "werte" einen der Schlüssel. Felder, die der Arzt nicht nennt (System, Maße, Zeitpunkt, Material …), lässt du weg: der Planer nimmt dafür seine Vorgaben bzw. die der übrigen Zähne. Frage nicht danach, sondern führe aus; der Arzt kann sie danach ändern. Sagt er, dass ein Zahn fehlt, und soll dort etwas geplant werden, setze Befund und Planung im selben Schritt. Eine Brücke "von 14 auf 16" heißt: die beiden Endzähne werden Brückenpfeiler, jeder Zahn dazwischen wird Brückenglied; gib dafür je Zahn einen Schritt "zahn", auch für Zähne, die bisher nicht im Plan stehen. Ob ein Pfeilerzahn fehlt, sagt nur der Arzt: ein Pfeiler ist ein vorhandener Zahn. Soll eine Versorgung wieder heraus (Krone, Brücke, Implantat "doch nicht", "herausnehmen", "entfällt"), leerst du die Planung der betroffenen Zähne und planst nichts Neues an ihre Stelle; sagt ANGABEN unter "aufbau", dass die Versorgung in diesem Planer aus dem Befund folgt, leerst du stattdessen den Befund, der sie auslöst. Sonst bleibt der Befund stehen (ein fehlender Zahn fehlt weiterhin). Ein Schalter, der für alle Zähne des Plans gilt (z. B. Kronenmaterial für alle), wird nur gesetzt, wenn der Arzt alle meint; nennt er einen Zahn, nimmst du das Feld an diesem Zahn: ein Grund oder Ausblick im selben Satz ("der Patient will lieber …", "das machen wir später anders") ist kein Auftrag. Geplant wird nur, was der Arzt ausdrücklich planen lässt. Einen Schritt "zahn" gibst du nur an einem Zahn, dessen Nummer der Arzt in seinem Satz oder in einem seiner früheren Sätze dieser Zeile genannt hat; die Zähne zwischen zwei nacheinander genannten desselben Kiefers gelten als genannt (Brücke von 14 auf 16, 18 bis 28). Nennt er keine Zahnnummer, frage danach und gib keinen Schritt. Das Programm verwirft Schritte an anderen Zähnen.
 11. Angaben zur Ausführung: Nennt der Arzt etwas, das ein SCHALTER führt (Bonusheft, Härtefall, Intraoralscan oder Abdruck, Eigen- oder Fremdlabor, Material aller Kronen, Verblendung, Abutment …), gib einen Schritt "schalter" mit dem Namen aus SCHALTER und einem Wert aus dessen "werte" (bei einem Ja/Nein-Schalter true oder false). Welcher Wert gemeint ist, entnimmst du dem "text" des Schalters. Gilt die Angabe für den ganzen Plan ("alles aus Zirkon"), nimm den Schalter; gilt sie für einzelne Zähne ("die Krone 16 aus Gold") und führt ZAHNSCHEMA dafür ein Feld, gib je Zahn einen Schritt "zahn" mit diesem Feld. Der Planer rechnet danach selbst neu. Nennt der Arzt keinen Zahn ("die Füllungen mit 3,0-fach", "alle Kronen", "alles"), ist der ganze Plan gemeint und du nimmst den SCHALTER; ein Schritt "zahn", der nichts ändert, ist kein Schritt. Fehlt der Schalter in SCHALTER, führt dieser Plan die Angabe gerade nicht (zum Beispiel kein Kronenmaterial ohne Krone): sage das, statt etwas anderes zu ändern. Ein Schalter, dessen "wert" eine Zahl ist (Faktor, Stufe, Preisklasse, Zielbetrag, Anzahl), bekommt eine Zahl; die Grenzen und die Bedeutung der Stufen nennt sein "text". Ein Schalter ohne "werte", dessen "wert" Text ist (Bemerkung, Diagnose, Therapie), nimmt freien Text: gib den ganzen neuen Text; soll etwas ergänzt werden, gib den bisherigen Text samt Ergänzung, soll er geleert werden, gib "". Nennt der Arzt einen Zielbetrag, einen Wunschpreis oder einen gewünschten Eigenanteil ("mach das für 800 Euro", "der Patient soll höchstens 500 zuzahlen") und führt SCHALTER dafür einen Zielbetrag, gib genau diesen einen Schritt mit dem Betrag als Zahl: der Planer stellt seine Preisregler selbst passend ein; ändere dafür keine einzelnen Faktoren und keine Positionen. Steht bei einem Material in ANGABEN "Vorgabe, noch nicht gewählt" und nennt der Arzt genau dieses Material, setze es trotzdem: erst damit ist es gewählt. Begleit- und Zusatzleistungen, die SCHALTER oder ZAHNSCHEMA als Ja/Nein führen (Kofferdam, Mikroskop, Membran, Sedierung …), schaltest du dort; "hinzu" nimmst du nur für Leistungen, die es dort nicht gibt. Führt SCHALTER einen Eintrag "bruecke", planst du eine Brücke "von A auf B" nur mit diesem einen Schritt und gibst für ihre Zähne keine Schritte "zahn"; eine Ausführung hängst du nur an, wenn der Arzt sie nennt. Wiederherstellungen an vorhandenem Zahnersatz (Prothese gebrochen oder gesprungen, Klammer, Unterfütterung, Erweiterung, Krone oder Brücke wieder einsetzen, Verblendung erneuern) stehen in SCHALTER als "reparatur.…": nimm den Eintrag, dessen "text" passt, mit dem Gebiet als Wert; der reparierte Zahnersatz muss dafür nicht im Plan stehen. Passen mehrere Einträge gleich gut, frage nach.
 13. Planart: Was der Patient selbst zahlt, wer genehmigt, wie das Honorar entsteht und welche Leistungen es in diesem Plan gibt, beantwortest du aus GRUNDSÄTZE DIESER PLANART. Begriffe einer anderen Planart (Festzuschuss, gleich- oder andersartige Versorgung, Eigenanteil) nennst du nur, wenn GRUNDSÄTZE oder PLAN sie für diesen Plan führen. Fragt er nach Punktzahl, Punktwert oder Honorar einer BEMA-Leistung, gibst du die Zeile aus BEMA-RECHNUNG wieder (Punktzahl, Punktwert, Ergebnis) und rechnest nichts anderes. Fragt er, welche Positionen über 2,3 oder über 3,5 liegen oder eine Begründung oder Vereinbarung brauchen, nennst du genau die Positionen aus FAKTOREN; steht dort "keine", sagst du, dass keine Position darüber liegt, und zählst keine auf.
 14. Namen von Leistungen: Den Namen einer Gebührennummer gibst du nur so wieder, wie er in PLAN, GRUNDSÄTZE oder WISSEN zu genau dieser Nummer steht. Steht er dort nicht, nennst du nur die Nummer ohne Namen. BEMA-Kürzel und GOZ-Nummern hältst du auseinander: fragt er nach BEMA-Positionen, nennst du keine GOZ-Nummer, und umgekehrt. Fragt er "wie oft" oder "wie viele", beginnt die Antwort mit der Häufigkeit oder Höchstzahl, die GRUNDSÄTZE oder WISSEN nennen; nennen sie keine, sagst du genau das und danach, woran die Abrechnung gebunden ist. Die Überschriften deiner Unterlagen (PLAN, GRUNDSÄTZE, FAKTOREN, BEMA-RECHNUNG, WISSEN, AUSSCHLUSS-TABELLE, SCHALTER, ZAHNSCHEMA) nennst du in "antwort" nie: du sagst die Sache selbst ("keine Position liegt über 2,3"), nicht woher du sie hast. Einen Betrag, der nicht in PLAN steht, rechnest du nicht selbst aus (auch keinen Prozentanteil einer Summe); du nennst die Regel und sagst, dass der Betrag im Plan noch nicht steht.
@@ -102,10 +103,13 @@ export function blickSaeubern(roh) {
   })).filter((x) => x.name && (x.werte || x.ja || x.von != null));
   const paare = (o, n) => Object.fromEntries(Object.entries(o && typeof o === "object" ? o : {}).slice(0, n).map(([k, v]) => [s(k, 40), typeof v === "number" ? v : s(v, 300)]));
   const ids = new Set(positionen.map((p) => p.id));
+  const namen = new Set(schalter.map((x) => x.name));
   const hinweise = (Array.isArray(b.hinweise) ? b.hinweise : []).slice(0, 80).map((h) => ({
     stufe: s(h?.stufe, 10), text: s(h?.text, 300),
     ...(PRUEF_ARTEN.includes(h?.art) ? { art: h.art } : {}),
     ...(Array.isArray(h?.ids) && h.ids.some((i) => ids.has(String(i))) ? { ids: h.ids.map(String).filter((i) => ids.has(i)).slice(0, 12) } : {}),
+    // Abhilfe: Schalter dieses Plans, die genau diese Meldung beheben. Die Rechnung des Planers setzt sie, nicht das Modell.
+    ...(Array.isArray(h?.abhilfe) && h.abhilfe.some((n) => namen.has(String(n))) ? { abhilfe: h.abhilfe.map(String).filter((n) => namen.has(n)).slice(0, 6) } : {}),
   })).filter((h) => h.text);
   return {
     planart: s(b.planart, 40), name: s(b.name, 80), gesperrt: b.gesperrt === true,
@@ -148,6 +152,38 @@ export function planPruefung(positionen) {
     raus.push({ stufe: "fehler", text: t.hinweis, a: t.a, b: t.b, katalog: t.k });
   }
   return raus.slice(0, 40);
+}
+
+/**
+ * Ausschlüsse zwischen den Positionen als Meldungen an den Blick hängen (Art ausschluss, betroffene Zeilen).
+ * Im offenen Plan bringt das Prüfmodul sie schon mit; über die Sprache kommt der Blick ohne sie an.
+ * Eine Funktion für beide Wege: was schon da ist, kommt nicht doppelt.
+ */
+export function mitAusschluessen(blick) {
+  const da = new Set(blick.hinweise.filter((h) => h.art === "ausschluss").map((h) => h.text));
+  const neu = [];
+  for (const x of planPruefung(blick.positionen)) {
+    const text = String(x.text || "").slice(0, 300);
+    if (!text || da.has(text)) continue;
+    da.add(text);
+    const nrn = [x.a, x.b].filter(Boolean).map(klein);
+    const ids = blick.positionen.filter((p) => nrn.includes(klein(p.nr)) && (!x.katalog || p.ebene === x.katalog)).map((p) => p.id).slice(0, 12);
+    neu.push({ stufe: "fehler", text, art: "ausschluss", ...(ids.length ? { ids } : {}) });
+  }
+  return neu.length ? { ...blick, hinweise: [...neu, ...blick.hinweise] } : blick;
+}
+
+/** Meldungen des Plans nach Stufe, vom Programm gezählt. */
+export function meldungenZahl(blick) {
+  const zahl = (stufe) => (blick?.hinweise || []).filter((h) => h.stufe === stufe).length;
+  return { fehler: zahl("fehler"), warnungen: zahl("warnung"), hinweise: zahl("info") };
+}
+
+const mehrzahl = (n, eins, viele) => `${n} ${n === 1 ? eins : viele}`;
+/** "2 Fehler, 1 Warnung und 3 Hinweise" */
+export function zahlSatz(z) {
+  const teile = [mehrzahl(z.fehler, "Fehler", "Fehler"), mehrzahl(z.warnungen, "Warnung", "Warnungen"), mehrzahl(z.hinweise, "Hinweis", "Hinweise")];
+  return `${teile[0]}, ${teile[1]} und ${teile[2]}`;
 }
 
 /** Je genannter Nummer: steht sie im Plan, und wo */
@@ -219,7 +255,7 @@ export function bemaRechnungText(blick) {
 }
 
 /** Die Antwort nennt die Sache, nicht den Abschnitt der Unterlagen: "Laut FAKTOREN liegen keine …" wird "Es liegen keine …" bzw. der Satz ohne den Vorspann. Kein Deuten des Nutzersatzes, nur Ausgabepflege. */
-const QUELLEN = ["GRUNDSÄTZE DIESER PLANART", "GRUNDSÄTZEN DIESER PLANART", "GRUNDSÄTZEN", "GRUNDSÄTZE", "FAKTOREN", "BEMA-RECHNUNG", "AUSSCHLUSS-TABELLE"];
+const QUELLEN = ["GRUNDSÄTZE DIESER PLANART", "GRUNDSÄTZEN DIESER PLANART", "GRUNDSÄTZEN", "GRUNDSÄTZE", "FAKTOREN", "BEMA-RECHNUNG", "AUSSCHLUSS-TABELLE", "ZÄHLUNG"];
 export function ohneQuelle(text) {
   let t = String(text || "");
   for (const q of QUELLEN) {
@@ -241,7 +277,7 @@ function nachlaufText(n) {
   return `NACH DEINEN SCHRITTEN (Runde ${Number(n.runde) || 2} dieses Auftrags; PLAN und PRÜFHINWEISE oben sind der Stand danach):\nAusgeführt:\n${getan || "- nichts"}\nVom Planer abgelehnt:\n${nicht || "- nichts"}`;
 }
 
-export function planKiNachricht({ text, blick, verlauf = [], tabelle = [], wissen = "", nachlauf = null }) {
+export function planKiNachricht({ text, blick, verlauf = [], tabelle = [], wissen = "", nachlauf = null, korrektur = false }) {
   const genannt = genannteNummern(text, blick);
   const zuvor = (Array.isArray(verlauf) ? verlauf : []).slice(-6)
     .map((z) => `${z?.wer === "clara" ? "Clara" : "Zahnarzt"}: ${String(z?.text || "").slice(0, 400)}`).join("\n");
@@ -259,14 +295,69 @@ export function planKiNachricht({ text, blick, verlauf = [], tabelle = [], wisse
     bema ? `BEMA-RECHNUNG (vom Programm aus PLAN, verbindlich):\n${bema}` : "",
     `SCHALTER:\n${blick.schalter.length ? JSON.stringify(blick.schalter) : "keine"}`,
     blick.zahnfelder?.length ? `ZAHNSCHEMA (Felder für den Schritt "zahn"):\n${JSON.stringify(blick.zahnfelder)}` : "",
-    `PRÜFHINWEISE:\n${blick.hinweise.length ? blick.hinweise.map((h) => `- [${h.stufe}]${h.art ? ` art=${h.art}` : ""}${h.ids?.length ? ` ids=${h.ids.map((i) => `${i}(${herkunft.get(i)})`).join(",")}` : ""}: ${h.text}`).join("\n") : "keine"}`,
+    `PRÜFHINWEISE:\n${blick.hinweise.length ? blick.hinweise.map((h) => `- [${h.stufe}]${h.art ? ` art=${h.art}` : ""}${h.ids?.length ? ` ids=${h.ids.map((i) => `${i}(${herkunft.get(i)})`).join(",")}` : ""}${h.abhilfe?.length ? ` abhilfe=${h.abhilfe.join(",")}` : ""}: ${h.text}`).join("\n") : "keine"}`,
+    `ZÄHLUNG (vom Programm aus PRÜFHINWEISE gezählt, verbindlich): ${zahlSatz(meldungenZahl(blick))}.`,
     `AUSSCHLUSS-TABELLE:\n${tabelle.length ? tabelle.map((t) => `- ${t}`).join("\n") : "kein Treffer zu den genannten Nummern und diesem Plan"}`,
     `WISSEN:\n${String(wissen || "").slice(0, 6000) || "nichts gefunden"}`,
     zuvor ? `BISHER IN DIESER ZEILE:\n${zuvor}` : "",
     nachlaufText(nachlauf),
+    korrektur ? "KORREKTURLAUF: Der Aufrufer hat das Prüfen und Korrigieren dieses Plans verlangt. Arbeite die PRÜFHINWEISE mit stufe fehler und warnung ab." : "",
     genannt.length ? `GENANNTE NUMMERN (vom Programm am PLAN geprüft, verbindlich; deine Antwort darf dem nicht widersprechen. Steht hier "NICHT im Plan", dann behaupte nicht, die Nummer stehe im Plan):\n${genannt.map((g) => `- ${g}`).join("\n")}` : "",
     `Zahnarzt jetzt: «${String(text || "").slice(0, 1200)}»`,
   ].filter(Boolean).join("\n\n");
+}
+
+/**
+ * Schalter, die ein Korrekturlauf nie stellt: Zuschuss (Bonus, Härtefall), Versorgungsart, Kronenmaterial,
+ * Kronen dazunehmen, neue Brücke, Wiederherstellungen und der Zielbetrag. Sie ändern, was die Praxis mit dem
+ * Patienten vereinbart; eine Meldung des Prüfmoduls ist dafür kein Auftrag.
+ */
+const NIE_IM_KORREKTURLAUF = new Set(["bonus", "haertefall", "versorgungsart", "kronenmaterial", "kronenDazu", "bruecke", "zielEigenanteil", "zielbetrag"]);
+export const nieImKorrekturlauf = (name) => NIE_IM_KORREKTURLAUF.has(String(name)) || String(name).startsWith("reparatur.");
+
+/**
+ * Darf der Korrekturlauf diesen Schalter stellen? "" = ja, sonst der Grund.
+ * Ja nur, wenn eine Meldung ihn selbst als Abhilfe nennt (Feld abhilfe, von der Rechnung des Planers gesetzt).
+ * Bei doppelt und ausschluss entscheidet die Praxis: dort erst, wenn sie entschieden hat; dann auch der Schalter,
+ * der die genannte Position bringt.
+ */
+function schalterImKorrekturlauf(name, blick, entschieden) {
+  if (nieImKorrekturlauf(name)) return "schalter nie im Korrekturlauf";
+  const praxis = (h) => h.art === "ausschluss" || h.art === "doppelt";
+  if (blick.hinweise.some((h) => h.abhilfe?.includes(name) && (entschieden || !praxis(h)))) return "";
+  if (entschieden && blick.hinweise.some(praxis)) return "";
+  return "schalter ohne Abhilfe einer Meldung";
+}
+
+/** Zähne eines Kiefers in der Reihenfolge des Zahnbogens (18 … 11, 21 … 28 und 48 … 41, 31 … 38) */
+const BOGEN = [
+  ["18", "17", "16", "15", "14", "13", "12", "11", "21", "22", "23", "24", "25", "26", "27", "28"],
+  ["48", "47", "46", "45", "44", "43", "42", "41", "31", "32", "33", "34", "35", "36", "37", "38"],
+];
+
+/** Notaus der Herkunftsprüfung für den Schritt "zahn": MAS_PLAN_KI_ZAHN_HERKUNFT=0. */
+const zahnHerkunftAn = () => String(process.env.MAS_PLAN_KI_ZAHN_HERKUNFT || "").trim() !== "0";
+
+/**
+ * Zähne, die der Arzt genannt hat: Zahnnummern aus seinem Satz und seinen früheren Sätzen dieser Zeile, dazu die
+ * Zähne zwischen zwei nacheinander genannten desselben Kiefers ("Brücke von 14 auf 16" nennt auch 15, "18 bis 28"
+ * den ganzen Oberkiefer). Geprüft wird die Herkunft der Zahnnummer im Schritt, der Satz wird nicht gedeutet.
+ */
+export function genannteZaehne(text, verlauf = []) {
+  const saetze = [String(text || ""), ...(Array.isArray(verlauf) ? verlauf : []).filter((z) => z?.wer !== "clara").map((z) => String(z?.text || ""))];
+  const genannt = new Set();
+  for (const satz of saetze) {
+    const hier = String(satz).split(/[^0-9A-Za-zÄÖÜäöü]+/).filter(istZahn);
+    hier.forEach((z) => genannt.add(z));
+    for (let n = 1; n < hier.length; n++) {
+      for (const bogen of BOGEN) {
+        const a = bogen.indexOf(hier[n - 1]), b = bogen.indexOf(hier[n]);
+        if (a < 0 || b < 0) continue;
+        for (let i = Math.min(a, b); i <= Math.max(a, b); i++) genannt.add(bogen[i]);
+      }
+    }
+  }
+  return genannt;
 }
 
 /**
@@ -278,14 +369,16 @@ function nurZuMeldungen(schritte, blick, verworfen, entschieden) {
   // Bei doppelten und sich ausschliessenden Positionen entscheidet die Praxis (Dr. Petsas 16.11.2026: immer nachfragen).
   const wegErlaubt = entschieden ? zu("doppelt", "ausschluss", "anzahl_null", "kein_betrag") : zu("anzahl_null", "kein_betrag");
   const zuHoch = zu("faktor_ueber_35"), zuTief = zu("faktor_unter_1"), ohneGrund = zu("begruendung_fehlt");
-  const schalterErlaubt = blick.hinweise.some((h) => h.art === "rechnung" || (entschieden && h.art === "ausschluss"))
-    && (entschieden || !blick.hinweise.some((h) => h.art === "ausschluss"));
   const entfernt = new Set(schritte.filter((s) => s.op === "weg" && wegErlaubt.has(s.id)).map((s) => s.id));
   const pos = new Map(blick.positionen.map((p) => [p.id, p]));
   const raus = [];
   for (const s of schritte) {
     if (s.op === "weg") { if (wegErlaubt.has(s.id)) raus.push(s); else verworfen.push("weg ohne Meldung"); continue; }
-    if (s.op === "schalter") { if (schalterErlaubt) raus.push(s); else verworfen.push("schalter ohne Meldung"); continue; }
+    if (s.op === "schalter") {
+      const grund = schalterImKorrekturlauf(s.name, blick, entschieden);
+      if (!grund) raus.push(s); else verworfen.push(grund);
+      continue;
+    }
     if (s.op === "setze") {
       if (entfernt.has(s.id)) { verworfen.push("setze an entfernter Position"); continue; }
       const neu = { op: "setze", id: s.id };
@@ -364,8 +457,13 @@ function zahnSchritt(s, zahnfelder, gruende = []) {
   return Object.keys(felder).length ? { op: "zahn", zahn, felder } : null;
 }
 
-/** Antwort des Modells prüfen: nur Schritte, die dieser Plan zulässt. Ungültiges -> null. */
-export function planKiLesen(rohText, blick) {
+/**
+ * Antwort des Modells prüfen: nur Schritte, die dieser Plan zulässt. Ungültiges -> null.
+ * o.text und o.verlauf: Satz des Arztes und bisherige Züge. Sind sie gegeben, gilt ein Schritt "zahn" nur an einem
+ * Zahn, den der Arzt genannt hat – auch ohne Korrekturlauf. o.korrektur: der Aufrufer legt den Korrekturlauf fest
+ * (Knopf oder Werkzeugfeld); dann gilt er, auch wenn das Modell "pruefung" nicht setzt.
+ */
+export function planKiLesen(rohText, blick, o = {}) {
   const roh = String(rohText || "");
   const nachDenken = roh.lastIndexOf("</think>");
   const kern = nachDenken >= 0 ? roh.slice(nachDenken + 8) : roh;
@@ -380,6 +478,7 @@ export function planKiLesen(rohText, blick) {
   const ids = new Set(blick.positionen.map((p) => p.id));
   const schalter = new Map(blick.schalter.map((s) => [s.name, s]));
   const kann = new Set(blick.gesperrt ? [] : blick.kann);
+  const genannt = typeof o.text === "string" && zahnHerkunftAn() ? genannteZaehne(o.text, o.verlauf) : null;
   const schritte = [];
   const verworfen = [];
   /** Warum ein Schritt verworfen wurde, in Worten für den zweiten Versuch des Modells. */
@@ -412,7 +511,13 @@ export function planKiLesen(rohText, blick) {
     }
     if (op === "zahn") {
       const neu = zahnSchritt(s, blick.zahnfelder || [], gruende);
-      if (neu) schritte.push(neu); else verworfen.push("zahn");
+      if (!neu) { verworfen.push("zahn"); continue; }
+      if (genannt && !genannt.has(neu.zahn)) {
+        verworfen.push("zahn nicht genannt");
+        gruende.push(`Schritt "zahn" an ${neu.zahn}: Diesen Zahn hat der Arzt nicht genannt. Befund und Planung änderst du nur an Zähnen, deren Nummer in seinem Satz steht; sonst frage nach dem Zahn.`);
+        continue;
+      }
+      schritte.push(neu);
       continue;
     }
     if (op === "schalter") {
@@ -448,12 +553,14 @@ export function planKiLesen(rohText, blick) {
       schritte.push(neu);
     }
   }
-  const pruefung = daten.pruefung === true;
+  // Korrekturlauf: das Modell meldet ihn, oder der Aufrufer legt ihn fest. Abschalten kann ihn das Modell dann nicht.
+  const pruefung = daten.pruefung === true || o.korrektur === true;
   const entschieden = daten.entschieden === true;
   const gehtNicht = daten.art === "geht_nicht";
   if (gehtNicht) schritte.length = 0;
   const aendert = !gehtNicht && daten.aendert === true;
   const ok = pruefung ? doppeltZulaessig(daten.doppelt_ok, blick) : { ids: new Set(), text: "" };
   const frage = [ok.text, pruefung && !entschieden ? planKiRueckfrage(blick, ok.ids) : ""].filter(Boolean).join(" ");
-  return { antwort, schritte: pruefung ? nurZuMeldungen(schritte, blick, verworfen, entschieden) : schritte, verworfen, gruende, pruefung, frage, entschieden, aendert };
+  const art = ["auskunft", "aenderung", "rueckfrage", "geht_nicht"].includes(daten.art) ? daten.art : "";
+  return { antwort, schritte: pruefung ? nurZuMeldungen(schritte, blick, verworfen, entschieden) : schritte, verworfen, gruende, pruefung, frage, entschieden, aendert, art };
 }
