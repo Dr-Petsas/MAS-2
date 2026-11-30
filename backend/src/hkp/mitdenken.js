@@ -196,6 +196,11 @@ export function rueckfrageMerken(grund, zaehne, vorschlag = "") {
       + `Soll die Lücke ohne Ersatz bleiben: dieselbe Versorgung und erhalten="${l}". `
       + `Fragt er nach, erkläre kurz: Der Befund zeigt dort eine Lücke, die Kasse sieht dafür eine eigene Regelversorgung vor.`;
   }
+  // Ein Zahn in der bestellten Brücke, den der Befund nicht nennt: Die Engine rechnet erst, wenn er im Befund steht.
+  if (an() && String(grund || "") === "glied_unbekannt" && zs.length) {
+    return `Offene Rückfrage zum Befund an ${zs.join(", ")}, nicht sprechen: Der Befund nennt ${zs.length > 1 ? "diese Zähne" : "diesen Zahn"} nicht. `
+      + `Nennt der Chef die Antwort, trage sie mit hkp_befund in den Befund ein (fehlt: f) und rechne danach erneut mit derselben Versorgung, ohne nachzufragen.`;
+  }
   if (!an() || !ZAHN_RUECKFRAGE.has(String(grund || "")) || !zs.length) return "";
   const liste = zs.join(", ");
   return `Offene Rückfrage zu den Zähnen ${liste}, nicht sprechen: Sagt der Chef, sie kommen raus, `

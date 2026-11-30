@@ -1,5 +1,5 @@
 // GENERIERT aus F:\PlanR\ZE\Privat-HKP (src/clara/index.ts) – nicht von Hand ändern.
-// Neu bauen: cd F:\PlanR\ZE\Privat-HKP && npm run build:engine   (sha256 7af99b90094a)
+// Neu bauen: cd F:\PlanR\ZE\Privat-HKP && npm run build:engine   (sha256 fb438a9a72bb)
 //#region \0rolldown/runtime.js
 var __commonJSMin = (cb, mod) => () => (mod || (cb((mod = { exports: {} }).exports, mod), cb = null), mod.exports);
 //#endregion
@@ -2624,7 +2624,8 @@ var KIEFER_BEREICHE = {
 };
 /**
 * Zweite Abformung für den herausnehmbaren Teil (z. B. über die eingesetzten Primärkronen):
-* Scan → GOZ 0065 für beide Kieferhälften und gedrucktes Modell;
+* Scan → GOZ 0065 für beide Kieferhälften und gedrucktes Modell; die Abformung mit individuellem Löffel der Modellgussprothese
+* (BEMA 98a/BEL 0211) entfällt dann;
 * Abdruck → individueller Löffel (BEMA 98a/BEL 0211 bei Kassenprothese, sonst GOZ 5170/BEB 1006).
 * Kiefer mit Funktionsabformung (zahnlos, BEMA 98b/c bzw. GOZ 5180/5190) bekommen keine zweite Abformung (Scan dort: zahnlosScannen).
 */
@@ -2644,6 +2645,7 @@ function protheseAbformen(positionen, art, erste) {
 	const neu = [];
 	const funktion = [];
 	const bearbeitet = [];
+	const gescannt = [];
 	for (const k of kiefer) {
 		const imKiefer = positionen.filter((p) => p.zahn === k);
 		if (imKiefer.some(FUNKTIONSABFORMUNG)) {
@@ -2652,6 +2654,7 @@ function protheseAbformen(positionen, art, erste) {
 		}
 		bearbeitet.push(k);
 		if (art === "scan") {
+			gescannt.push(k);
 			neu.push(...KIEFER_BEREICHE[k].map((b) => pos$2("GOZ", "0065", b, { text: `Optisch-elektronische Abformung ${k} für den herausnehmbaren Teil` })));
 			neu.push(pos$2("BEB", "0009", k, { text: `Modell aus Kunststoff ${k} (herausnehmbarer Teil)` }));
 			continue;
@@ -2667,8 +2670,9 @@ function protheseAbformen(positionen, art, erste) {
 	const hinweise = [];
 	if (bearbeitet.length) hinweise.push(art === "scan" ? `Herausnehmbarer Teil ${bearbeitet.join(", ")}: zweiter Intraoralscan – GOZ 0065 je Kieferhälfte und gedrucktes Modell (BEB 0009); Gipsmodelle der Prothese ggf. streichen.` : `Herausnehmbarer Teil ${bearbeitet.join(", ")}: Überabdruck mit individuellem Löffel${neu.length ? ` (${neu.map((p) => `${p.ebene} ${p.nr}`).join(", ")})` : ""}, Meistermodell aus Gips.`);
 	if (funktion.length && art !== "scan") hinweise.push(`${funktion.join(", ")}: Funktionsabformung mit individuellem Löffel ist schon enthalten – bleibt konventionell.`);
+	const loeffel = (p) => gescannt.includes(p.zahn) && (p.ebene === "BEMA" && p.nr === "98a" || p.ebene === "BEL" && p.nr === "0211");
 	return {
-		positionen: [...positionen, ...neu],
+		positionen: [...positionen.filter((p) => !loeffel(p)), ...neu],
 		hinweise
 	};
 }
@@ -2729,7 +2733,7 @@ function zahnlosScannen(positionen, digital) {
 		positionen: alle,
 		hinweise
 	};
-	const ohneAnker = kiefer.filter((k) => !alle.some((p) => /^\d\d$/.test(p.zahn) && kieferVon$1(p.zahn) === k));
+	const ohneAnker = kiefer.filter((k) => !alle.some((p) => /^\d\d$/.test(p.zahn) && kieferVon$1(p.zahn) === k) && !alle.some((p) => p.zahn === k && p.ebene === "BEMA" && /^96[abc]$/.test(p.nr)));
 	if (!ohneAnker.length) return {
 		positionen: alle,
 		hinweise
@@ -3260,6 +3264,27 @@ function andersartig(r, tp, prothesenKiefer) {
 	if (r.trim().toUpperCase() === "H" && b === "krone") return !/H$/.test(tp.trim().toUpperCase());
 	return a !== b;
 }
+/** Krone der Regelversorgung am Zahn (Befund 1.1), auch als Klammerzahn der Prothese */
+var REGELKRONE = /^KV?H?$/;
+/** Teleskop- oder Konuskrone auf dem natürlichen Zahn */
+var TELESKOP = /^T(V|M|Z|ZV)?$/;
+/**
+* Ausnahme nach Anlage 2 BMV-Z (Kompendium 5.5, S. 5-04, und 9-40): Sieht die Regelversorgung einen herausnehmbaren Zahnersatz
+* nur mit Halte- und Stützelementen vor (Befund 3.1 ohne 3.2), machen Verbindungselemente die Versorgung andersartig –
+* »dies gilt nicht, wenn an allen Ankerzähnen Befunde nach der Nr. 1.1 ansetzbar sind. In diesen Fällen gilt die Versorgung
+* als gleichartig.« Laut DPF 3.2.3 (erfundene Lagen GA03–GA07, GA10–GA13, GA24, GA26, GA27 in
+* pruefsammlung/dpf-3.2.3-therapie.json): Teleskope an Zähnen, deren Zeile R eine Krone führt, sind gleichartig; trägt auch
+* nur ein Zahn ohne Kronenbefund (Zeile R: H) ein Verbindungselement, ist die Versorgung andersartig.
+* Liefert die Zähne eines Kiefers, deren Teleskop danach gleichartig ist.
+*/
+function teleskopeGleichartig(zaehne, r, tp) {
+	const R = (z) => r(z).trim().toUpperCase();
+	const T = (z) => tp(z).trim().toUpperCase();
+	if (!zaehne.some((z) => R(z) === "E") || zaehne.some((z) => kuerzelArt(R(z)) === "kombi")) return /* @__PURE__ */ new Set();
+	const traeger = zaehne.filter((z) => T(z) !== R(z) && (TELESKOP.test(T(z)) || GESCHIEBE$1.test(T(z))));
+	if (!traeger.length || !traeger.every((z) => REGELKRONE.test(R(z)))) return /* @__PURE__ */ new Set();
+	return new Set(traeger.filter((z) => TELESKOP.test(T(z))));
+}
 /**
 * Wendet die Therapieplanung (Zeile TP) auf die Regelversorgung an – nach den Berechnungsbeispielen
 * des KZBV-Kompendiums: Zähne mit abweichender Planung werden nach GOZ/BEB berechnet, gleichartige
@@ -3392,7 +3417,9 @@ function therapieplanAnwenden(regel, zaehne) {
 		const brueckenAnker = new Set(bruecken.flatMap((b) => b.anker));
 		const stege = laeufe((z) => STEGZAHN$1.test(plan(z)));
 		const stegAnker = new Set(stege.flatMap((s) => [s.links, s.rechts]).filter((x) => !!x));
-		const anders = new Set(sitz.filter((z) => tp[z] && andersartig(R[z] ?? "", tp[z], regelProthese)));
+		const gleichTeleskop = teleskopeGleichartig(sitz, (z) => R[z] ?? "", (z) => tp[z] ?? R[z] ?? "");
+		if (gleichTeleskop.size) hinweis(`${kieferName}: Teleskopkrone an ${[...gleichTeleskop].join(", ")} statt der Krone der Regelversorgung – gleichartig, weil an allen Ankerzähnen der Befund 1.1 ansetzbar ist (Anlage 2 BMV-Z). Teleskop nach GOZ, Prothese nach BEMA.`);
+		const anders = new Set(sitz.filter((z) => tp[z] && !gleichTeleskop.has(z) && andersartig(R[z] ?? "", tp[z], regelProthese)));
 		if (prothese === "andersartig") for (const z of sitz) {
 			const k = plan(z);
 			if (PROTHESENZAHN$1.test(k) || /^S?T/.test(k) || GESCHIEBE$1.test(k) || /H$/.test(k) || stegAnker.has(z)) anders.add(z);
@@ -3679,7 +3706,8 @@ var istImplantat = (k) => k.startsWith("s");
 var regelOptionen = (plan) => ({
 	...plan.weitere,
 	klinisch: plan.klinisch,
-	reparaturen: plan.reparaturen
+	reparaturen: plan.reparaturen,
+	...plan.unversorgt?.length ? { unversorgt: plan.unversorgt } : {}
 });
 var KRONE_R = /^(K|KV|KH|KVH|PK|T|TV|T2|T2V|R)$/;
 /** Zuschlagsbefunde aus klinischen Angaben (1.4, 1.5, 2.6, 4.5, 4.9, 7.6) */
@@ -3737,20 +3765,20 @@ function zuschlaegeAnsetzen(k, R, anker, befunde, positionen, hinweise) {
 		befunde.push(befund("2.6", l.zahnGebiet));
 		positionen.push(pos("BEMA", "91e", pfeiler), pos("BEL", "1341", pfeiler));
 	}
-	const total = (kiefer) => befunde.some((b) => /^4\.[1-4]$/.test(b.nr) && b.zahnGebiet === kiefer);
+	const total = (kiefer) => befunde.some((b) => /^4\.[1-4]$/.test(b.nr) && b.zahnGebiet === kiefer) && positionen.some((p) => p.ebene === "BEMA" && /^97[ab]$/.test(p.nr) && p.zahn === kiefer);
 	for (const kiefer of ["OK", "UK"]) {
 		if (!k[kiefer === "OK" ? "metallbasisOK" : "metallbasisUK"]) continue;
 		if (total(kiefer)) {
 			befunde.push(befund("4.5", kiefer));
 			positionen.push(pos("BEMA", "98e", kiefer), pos("BEL", "2010", kiefer));
-		} else hinweise.push(`${kiefer}: Metallbasis (4.5) nur bei Total- oder schleimhautgetragener Deckprothese (Befund 4.1–4.4), nicht bei Modellguss.`);
+		} else hinweise.push(`${kiefer}: Metallbasis (4.5) nur bei Total- oder schleimhautgetragener Deckprothese (Befund 4.1–4.4), nicht bei Modellguss. Bei Restzähnen dazu unter »Klinische Angaben« die Deckprothese wählen.`);
 	}
 	if (k.stuetzstift) {
 		const kiefer = ["OK", "UK"].filter(total);
 		if (kiefer.length) {
 			befunde.push(befund("4.9", kiefer.join(",")));
 			positionen.push(pos("BEMA", "98d", kiefer[0]), pos("BEL", "0214", kiefer[0]), pos("BEL", "0230", kiefer[0]));
-		} else hinweise.push("Stützstiftregistrierung (4.9) nur bei Total- oder schleimhautgetragener Deckprothese (Befund 4.1–4.4).");
+		} else hinweise.push("Stützstiftregistrierung (4.9) nur bei Total- oder schleimhautgetragener Deckprothese (Befund 4.1–4.4), nicht bei einer Prothese mit Modellgussbasis.");
 	}
 	for (const kiefer of ["OK", "UK"]) {
 		if (!k[kiefer === "OK" ? "atrophieOK" : "atrophieUK"]) continue;
@@ -3771,7 +3799,47 @@ function zuschlaegeAnsetzen(k, R, anker, befunde, positionen, hinweise) {
 function lueckeErsetzen(z, optionen) {
 	return !optionen.nichtErsetzen?.includes(z);
 }
+/** Fehlende Zähne der Option unversorgt, die in einem gerechneten Kiefer liegen */
+function unversorgteLuecken(zaehne, optionen) {
+	const dran = (z) => !optionen.nurKiefer?.length || optionen.nurKiefer.includes(kieferVon$1(z));
+	const genannt = new Set(optionen.unversorgt ?? []);
+	return [...OBERKIEFER$1, ...UNTERKIEFER$1].filter((z) => genannt.has(z) && dran(z) && FEHLEND.has(kuerzel(zaehne[z])));
+}
+/**
+* Regelversorgung aus Zeile B.
+*
+* Teilplanung (Option unversorgt, Entscheidung Michael 30.11.2026): Bleiben Lücken eines Kiefers in diesem Plan ohne Ersatz,
+* gelten Festzuschuss-Befunde und Leistungen nur dem geplanten Teil – »im Datenfeld ›Befunde für Festzuschüsse‹ diejenigen
+* Befund-Nrn., die für den geplanten Therapieschritt angesetzt werden können« (KZBV-Kompendium, Kapitel 3). Zeile R zeigt
+* trotzdem die vollständige Regelversorgung des Kiefers (Ergebnisfeld zeileR), damit sichtbar bleibt, was der Befund verlangt.
+*/
 function regelversorgungErmitteln(zaehne, optionen = {}) {
+	const offen = unversorgteLuecken(zaehne, optionen);
+	if (!offen.length) return regelRechnen(zaehne, optionen);
+	const voll = regelRechnen(zaehne, {
+		...optionen,
+		nichtErsetzen: (optionen.nichtErsetzen ?? []).filter((z) => !offen.includes(z))
+	});
+	const teil = regelRechnen(zaehne, {
+		...optionen,
+		nichtErsetzen: [.../* @__PURE__ */ new Set([...optionen.nichtErsetzen ?? [], ...offen])]
+	});
+	if (teil.fehler?.length || voll.fehler?.length) return teil;
+	const zeileR = {};
+	const hinweise = [...teil.hinweise];
+	for (const [kiefer, reihe] of [["OK", OBERKIEFER$1], ["UK", UNTERKIEFER$1]]) {
+		const ohne = reihe.filter((z) => offen.includes(z));
+		if (!ohne.length) continue;
+		for (const z of reihe) zeileR[z] = voll.R[z] ?? "";
+		hinweise.push(`${kiefer === "OK" ? "Oberkiefer" : "Unterkiefer"}: Teilplanung – ${ohne.join(", ")} ${ohne.length > 1 ? "bleiben" : "bleibt"} in diesem Plan ohne Ersatz. Zeile R zeigt die vollständige Regelversorgung des Kiefers; Festzuschuss und Leistungen gelten nur dem geplanten Teil.`);
+	}
+	return {
+		...teil,
+		hinweise,
+		zeileR
+	};
+}
+function regelRechnen(zaehne, optionen = {}) {
 	zaehler = 0;
 	const R = {};
 	const befunde = [];
@@ -3885,10 +3953,21 @@ function regelversorgungErmitteln(zaehne, optionen = {}) {
 			const weg = (z) => a.fehlt(z) || a.ersatz(z) && !istImplantat(b(z));
 			for (const z of a.sitz) if (weg(z) && (!istWeisheitszahn$1(z) || weg(`${z[0]}7`))) R[z] = "E";
 			prothesenKiefer.push(kiefer);
-			positionen.push(pos("BEMA", kiefer === "OK" ? "97a" : "97b", kiefer));
-			positionen.push(pos("BEMA", kiefer === "OK" ? "98b" : "98c", kiefer));
 			const n = a.sitz.filter((z) => weg(z) && !istWeisheitszahn$1(z)).length;
-			positionen.push(pos("BEL", "0010", kiefer, 2), pos("BEL", "0211", kiefer), pos("BEL", "0213", kiefer), pos("BEL", "0220", kiefer), pos("BEL", "0120", kiefer), pos("BEL", "3010", kiefer), pos("BEL", "3020", kiefer, n), pos("BEL", "3610", kiefer), pos("BEL", "3620", kiefer, n));
+			const deckprothese = !!optionen.klinisch?.[kiefer === "OK" ? "deckprotheseOK" : "deckprotheseUK"];
+			const modellguss = a.vorhanden.length > 0 && !deckprothese;
+			const nurKappen = a.vorhanden.every((z) => b(z) === "r");
+			if (modellguss) {
+				const ersetzt = a.sitz.filter((z) => R[z] === "E").length;
+				positionen.push(pos("BEMA", ersetzt <= 4 ? "96a" : ersetzt <= 8 ? "96b" : "96c", kiefer));
+				positionen.push(pos("BEMA", kiefer === "OK" ? "98b" : "98c", kiefer));
+				if (!nurKappen) positionen.push(pos("BEMA", "98g", kiefer));
+				positionen.push(pos("BEL", "0010", kiefer, 2), pos("BEL", "0021", kiefer), pos("BEL", "0211", kiefer), pos("BEL", "0213", kiefer), pos("BEL", "0220", kiefer), pos("BEL", "0120", kiefer), pos("BEL", "2010", kiefer), pos("BEL", "3010", kiefer), pos("BEL", "3030", kiefer, n), pos("BEL", "3610", kiefer), pos("BEL", "3620", kiefer, n));
+			} else {
+				positionen.push(pos("BEMA", kiefer === "OK" ? "97a" : "97b", kiefer));
+				positionen.push(pos("BEMA", kiefer === "OK" ? "98b" : "98c", kiefer));
+				positionen.push(pos("BEL", "0010", kiefer, 2), pos("BEL", "0211", kiefer), pos("BEL", "0213", kiefer), pos("BEL", "0220", kiefer), pos("BEL", "0120", kiefer), pos("BEL", "3010", kiefer), pos("BEL", "3020", kiefer, n), pos("BEL", "3610", kiefer), pos("BEL", "3620", kiefer, n));
+			}
 			for (const z of a.vorhanden) {
 				const k = b(z);
 				if (k === "t" || k === "r" || istImplantat(k)) continue;
@@ -3898,7 +3977,11 @@ function regelversorgungErmitteln(zaehne, optionen = {}) {
 					positionen.push(pos("BEMA", "90", z), pos("BEL", "1013", z), pos("BEL", "1343", z));
 				} else teleskopAnker(z, "4.6");
 			}
-			if (a.vorhanden.length > 0) hinweise.push(`${kieferName}: Restzahnbestand bis 3 Zähne – Kombinationsversorgung mit Teleskopkronen (4.6/4.7) angesetzt. Notwendigkeit der dentalen Verankerung bitte prüfen.`);
+			if (a.vorhanden.length > 0) {
+				hinweise.push(`${kieferName}: Restzahnbestand bis 3 Zähne – Kombinationsversorgung mit Teleskopkronen (4.6/4.7) angesetzt. Notwendigkeit der dentalen Verankerung bitte prüfen.`);
+				hinweise.push(modellguss ? `${kieferName}: Prothese mit Modellgussbasis angesetzt (BEMA 96c, 98g und Funktionsabformung). Ist eine schleimhautgetragene Deckprothese (Cover-Denture) geplant, unter »Klinische Angaben« die Deckprothese wählen – dann BEMA ${kiefer === "OK" ? "97a" : "97b"}.` : `${kieferName}: schleimhautgetragene Deckprothese (Cover-Denture) angesetzt – BEMA ${kiefer === "OK" ? "97a" : "97b"} statt der Prothese mit Modellgussbasis.`);
+				if (modellguss && nurKappen) hinweise.push(`${kieferName}: Im Kiefer stehen nur intakte Wurzelstiftkappen. BEMA 98g (Metallbasis mit Halte- und Stützvorrichtungen) ist nicht angesetzt – bitte prüfen und bei Bedarf ergänzen.`);
+			}
 			continue;
 		}
 		const altAnker = /* @__PURE__ */ new Set();
@@ -4035,10 +4118,10 @@ function regelversorgungErmitteln(zaehne, optionen = {}) {
 		for (const z of halte) R[z] = KRONE_NOETIG.has(b(z)) || b(z) === "tw" || anker.has(z) ? imVerblendbereich(z) ? "KVH" : "KH" : "H";
 		const n = zuErsetzen.length;
 		positionen.push(pos("BEMA", n <= 4 ? "96a" : n <= 8 ? "96b" : "96c", kiefer));
+		positionen.push(pos("BEMA", "98a", kiefer));
 		positionen.push(pos("BEMA", "98g", kiefer));
 		if (halte.size) positionen.push(pos("BEMA", halte.size >= 2 ? "98h/2" : "98h/1", kiefer));
-		positionen.push(pos("BEL", "0010", kiefer, 2), pos("BEL", "0021", kiefer), pos("BEL", "0213", kiefer), pos("BEL", "0220", kiefer), pos("BEL", "0120", kiefer), pos("BEL", "2010", kiefer));
-		hinweise.push(`${kieferName}: Modellguss – BEMA 98a und BEL 0211 nur bei Abformung mit individuellem Löffel ergänzen (in den Berechnungsbeispielen des Kompendiums nicht enthalten).`);
+		positionen.push(pos("BEL", "0010", kiefer, 2), pos("BEL", "0021", kiefer), pos("BEL", "0211", kiefer), pos("BEL", "0213", kiefer), pos("BEL", "0220", kiefer), pos("BEL", "0120", kiefer), pos("BEL", "2010", kiefer));
 		if (halte.size) positionen.push(pos("BEL", "2031", a.sitz.filter((z) => halte.has(z)).join(","), halte.size));
 		positionen.push(pos("BEL", "3010", kiefer), pos("BEL", "3030", kiefer, n), pos("BEL", "3610", kiefer), pos("BEL", "3620", kiefer, n));
 	}
@@ -5890,8 +5973,10 @@ function regelUebernehmen(p, regel, zaehne = p.zaehne, laborFuer = () => void 0)
 			...labor && (x.ebene === "BEL" || x.ebene === "BEB") ? { labor } : {}
 		};
 	}).filter((x) => !(p.fremdlabor.import && (x.ebene === "BEL" || x.ebene === "BEB" || x.ebene === "MAT") && laborVon(x, p) === "fremd"));
+	const { zeileR: _vorher, ...ohne } = p;
 	return {
-		...p,
+		...ohne,
+		...regel.zeileR && Object.keys(regel.zeileR).some((z) => regel.zeileR[z] !== (regel.R[z] ?? "")) ? { zeileR: regel.zeileR } : {},
 		zaehne: Object.fromEntries(Object.entries(zaehne).map(([z, v]) => [z, {
 			...v,
 			R: regel.R[z] ?? ""
@@ -7456,7 +7541,13 @@ function brueckePlanen(auftrag, befund, tp, hinweise) {
 		zaehne: stehen,
 		frage: `Laut Befund ${stehen.length > 1 ? "sind" : "ist"} ${liste(stehen)} noch vorhanden. Soll ich ${stehen.length > 1 ? "sie" : "ihn"} als zu entfernen planen? Dann sagen Sie zum Beispiel: ${stehen[0]} wird entfernt.`
 	};
-	for (const z of glieder) if (!(z in befund)) befund[z] = "f";
+	const unbekannt = glieder.filter((z) => !(z in befund));
+	if (unbekannt.length) return {
+		status: "rueckfrage",
+		grund: "glied_unbekannt",
+		zaehne: unbekannt,
+		frage: `${unbekannt.length > 1 ? "Die Zähne" : "Zahn"} ${liste(unbekannt)} ${unbekannt.length > 1 ? "liegen" : "liegt"} in der bestellten Brücke, ${unbekannt.length > 1 ? "sind" : "ist"} im Befund aber nicht genannt. ${unbekannt.length > 1 ? "Fehlen sie, oder stehen sie" : "Fehlt er, oder steht er"} noch? Sagen Sie zum Beispiel: ${unbekannt[0]} fehlt.`
+	};
 	const keramik = !!(auftrag.werkstoff && WERKSTOFFE$1[auftrag.werkstoff].art === "keramik");
 	const vollverblendet = auftrag.verblendung === "voll";
 	if (implant) {
@@ -7800,12 +7891,19 @@ function planRechnen(auftrag, teile, befund, tp, hinweise, optionen) {
 		immediatOK: teile.some((t) => !!t.immediat && t.kiefer === "OK" && prothese(t)),
 		immediatUK: teile.some((t) => !!t.immediat && t.kiefer === "UK" && prothese(t))
 	};
+	for (const t of teile) if (t.coverDenture && t.kiefer) plan.klinisch = {
+		...plan.klinisch,
+		[t.kiefer === "OK" ? "deckprotheseOK" : "deckprotheseUK"]: true
+	};
 	const geplant = /* @__PURE__ */ new Set();
 	for (const t of teile) if (t.kiefer) geplant.add(t.kiefer);
 	if (!geplant.size) for (const z of Object.keys(tp)) geplant.add(kieferVon$1(z));
 	const andereLuecken = lueckenAusserhalb(teile, befund, tp);
 	const nichtErsetzen = [.../* @__PURE__ */ new Set([...auftrag.erhalten, ...andereLuecken])];
 	const unversorgt = andereLuecken.filter((z) => !/8$/.test(z) && (befund[z] === "f" || befund[z] === "x"));
+	const brueckenKiefer = new Set(teile.filter((t) => t.versorgung === "bruecke").flatMap((t) => [...t.pfeiler, ...t.glieder ?? []].map(kieferVon$1)));
+	const teilbestellung = unversorgt.filter((z) => brueckenKiefer.has(kieferVon$1(z)));
+	if (teilbestellung.length) plan.unversorgt = teilbestellung;
 	if (unversorgt.length) hinweise.push(`${liste(unversorgt)} ${unversorgt.length > 1 ? "fehlen" : "fehlt"} ebenfalls, ${unversorgt.length > 1 ? "gehören" : "gehört"} aber nicht zum Auftrag und ${unversorgt.length > 1 ? "bleiben" : "bleibt"} ohne Ersatz.`);
 	const regelOpt = {
 		...regelOptionen(plan),
@@ -14293,7 +14391,7 @@ function neuerPlan(nummer) {
 * HKP-Engine (gleiche Kürzel), gerechnet wird mit der Engine dieses Planers. `npm run build:engine` baut
 * daraus MAS-2/backend/src/vendor/privat-ze-engine.mjs.
 */
-var ENGINE_STAND = "2026-11-30 00:39";
+var ENGINE_STAND = "2026-11-30 07:05";
 var AUS_DEM_AUFTRAG = /angenommen|cover-denture|passt nicht|all-on|druckknopf|kugelkopf|implantatsteg|galvano|tabletop|inlay|onlay|abutment|verschraub|zementier/i;
 var NUR_KASSE = /bonus|festzuschuss|härtefall|kasse|bema|richtlinie|hkp/i;
 var sortiert = (zs) => [...zs].sort((a, b) => ALLE_ZAEHNE$1.indexOf(a) - ALLE_ZAEHNE$1.indexOf(b));

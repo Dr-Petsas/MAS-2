@@ -55,7 +55,7 @@ import { befundSatz, jahrgangWahl, vetternFrage, vorleseSatz, zahnBefundSatz } f
 import { befundMerken, entfernenMarken, kronenBefundAntwort, kronenBefundAuswahl, planartKorrigieren, rueckfrageMerken, zahnListe } from "../hkp/mitdenken.js";
 import { reglerSatz, spanneSatz, zielpreisAus } from "../hkp/zielpreis.js";
 import {
-  AKTION_AUSWAHL, AUSFUEHRUNG_FRAGEN, ausfuehrungAuswahl, ausfuehrungFragen, ausfuehrungWorte, kassePrivatAuswahl, planartModul, planartWort, werkzeugAntwort,
+  AKTION_AUSWAHL, AUSFUEHRUNG_FRAGEN, ausfuehrungAuswahl, ausfuehrungFragen, ausfuehrungWorte, kassePrivatAuswahl, planartWort, werkzeugAntwort,
 } from "../hkp/werkzeugAntwort.js";
 import { mitUndo } from "../clara/rueckgaengig.js";
 import { planSprache, planSpracheAn } from "../hkp/planSprache.js";
@@ -245,7 +245,7 @@ const patientFrage = (a) => (a && typeof a === "object" && !a.rueckfrage ? { ...
 /** Beträge einer gerechneten, noch nicht angelegten Vorschau. Die Spanne wie im Satz auf ganze Euro. */
 function vorschauBetraege(vs) {
   if (!vs) return null;
-  if (vs.fall) return { teile: (vs.teile || []).map((t) => ({ planart: planartModul(t.planart), ...(t.summen || {}) })) };
+  if (vs.fall) return { teile: (vs.teile || []).map((t) => ({ planart: t.planart, ...(t.summen || {}) })) };
   const s = vs.summen || {};
   if (vs.sprachPlan) return { ...s, gesamt: SPRACH_PLAENE[vs.sprachPlan]?.betrag(s) };
   if (vs.privat) return s;
@@ -273,6 +273,16 @@ export function annahmenSatz(hinweise = [], warnungen = [], { ausfuehrungGesagt 
   const mat = warnungen.find((w) => w.startsWith("Kronenmaterial nicht gewählt"));
   if (mat && !ausfuehrungGesagt) a.push("Nichtedelmetall als Kronenmaterial");
   return a.length ? ` Angenommen habe ich ${liste(a)} – das können Sie in PlanR anpassen.` : "";
+}
+
+/**
+ * Teilplanung als Tatsache des Plans: Die Engine führt in `unversorgt` die Zähne, die in diesem Plan ohne Ersatz
+ * bleiben. Zeile R zeigt dann die Regelversorgung des ganzen Kiefers, gerechnet wird nur der geplante Teil.
+ */
+export function teilplanungSatz(plan) {
+  const zs = zahnListe(plan?.unversorgt);
+  if (!zs.length) return "";
+  return `Teilplanung: ${liste(zs)} ${zs.length > 1 ? "bleiben" : "bleibt"} in diesem Plan ohne Ersatz. Zeile R zeigt die ganze Regelversorgung des Kiefers, Festzuschuss und Leistungen gelten nur dem geplanten Teil.`;
 }
 
 // Ausfuehrung klaeren wie eine Helferin, die PlanR bedient (Chef 06.10.2026: "sie sagte NEM, ich wollte
@@ -2257,19 +2267,20 @@ async function fachRechnen(clientId, patient, b, st, p, { privat, sagen, nurVors
     return { fertig: e.message ? { ...e, message: `${vorweg}${e.message}` } : e };
   }
   vorschauMerken(clientId, { ...daten, spanne: alsPrivat ? null : spanneZahlen(r.plan, praxis), namenGesagt: [String(b.name || "").trim()], at: Date.now() });
+  const teilplanung = alsPrivat ? "" : teilplanungSatz(r.plan);
   const voll = vorleseSatz({
     patient, versorgungText, kiefer: geplanteKiefer(auftrag, z), zaehne: r.plan.zaehne, versorgung: versorgungSatz(z),
     ausfuehrung: alsPrivat ? "" : ausfuehrungText(r.plan), summen: alsPrivat ? privatSummenSatz(summen) : summenSatz(summen),
     spanne: alsPrivat ? "" : spanneVon(r.plan, praxis),
     doppelt: doppelt.length ? doppelungHinweis(doppelt, alteWeg) : "", befundFreigegeben: !!st.uebertragen,
-    hinweis: ausschlussHinweise(r, patient).join(" "),
+    hinweis: [...ausschlussHinweise(r, patient), teilplanung].filter(Boolean).join(" "),
   });
   const preis = alsPrivat ? privatSummenSatz(summen) : (spanneVon(r.plan, praxis) || summenSatz(summen));
   const wen = patient?.anredeLabel || [patient?.firstName, patient?.lastName].filter(Boolean).join(" ");
   const vorschau = nurVorschau
-    ? `${versorgungText} für ${wen}. ${String(preis).replace(/\.+\s*$/, "")}. Anlegen?`.replace(/\s+\./g, ".").replace(/\s+/g, " ")
+    ? `${versorgungText} für ${wen}. ${String(preis).replace(/\.+\s*$/, "")}. ${teilplanung ? `${teilplanung} ` : ""}Anlegen?`.replace(/\s+\./g, ".").replace(/\s+/g, " ")
     : voll;
-  return { vorschau: `${vorweg}${vorschau}`, doppelt };
+  return { vorschau: `${vorweg}${vorschau}`, doppelt, ...(teilplanung ? { unversorgt: zahnListe(r.plan.unversorgt) } : {}) };
 }
 
 /** Ein Zug im Fachgespraech. -> Antwort fuer Clara ({ message, rueckfrage, stimme, card }) */
@@ -3463,7 +3474,10 @@ router.post("/tools/plan-rechnen", async (req, res) => {
       ...(r.auswahl ? { auswahl: r.auswahl } : r.grund === "krone_befund" && zahnListe(r.zaehne).length ? { auswahl: [kronenBefundAuswahl(r.zaehne)] } : {}),
       ...(r.grund ? { offen: { grund: String(r.grund), zaehne: zahnListe(r.zaehne) } } : {}),
     }), rueckfrageMerken(r.grund, r.zaehne, r.vorschlag)));
-    return res.json(mitMerken(mitKarte({ ok: true, rueckfrage: "freigabe", message: r.vorschau, ...(r.doppelt?.length ? { doppelt: r.doppelt.map((h) => h.id) } : {}) })));
+    return res.json(mitMerken(mitKarte({
+      ok: true, rueckfrage: "freigabe", message: r.vorschau, ...(r.doppelt?.length ? { doppelt: r.doppelt.map((h) => h.id) } : {}),
+      ...(r.unversorgt?.length ? { teilplanung: { unversorgt: r.unversorgt } } : {}),
+    })));
   } catch (e) {
     log.error?.(`[hkp] plan-rechnen: ${e?.stack || e}`);
     res.status(400).json({ error: String(e?.message || e) });

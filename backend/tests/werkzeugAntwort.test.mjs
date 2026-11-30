@@ -77,11 +77,11 @@ test("ausfuehrungWorte: Wert oder Text des Punkts wird das Wort der Engine; Unbe
   assert.deepEqual(ausfuehrungWorte(undefined), {});
 });
 
-test("Planart: ein Wort je Planart in den Antworten (Name des Planers); im Aufruf gelten beide Schreibweisen", () => {
-  assert.deepEqual(PLANART_AUSWAHL.werte, ["hkp", "privat-kv", "privat-impl", "privat-kons", "kons-mkv", "privat-kb"]);
+test("Planart: die Auswahl nennt die kurzen Wörter; im Aufruf gelten sie wie die Namen der Planer", () => {
+  assert.deepEqual(PLANART_AUSWAHL.werte, ["kasse", "privat", "impl", "kons", "mkv", "schiene"]);
   assert.equal(PLANART_AUSWAHL.punkte.length, PLANART_AUSWAHL.werte.length);
-  assert.deepEqual(kassePrivatAuswahl("planart").werte, ["hkp", "privat-kv"]);
-  assert.deepEqual(kassePrivatAuswahl().werte, ["hkp", "privat-kv"]);
+  assert.deepEqual(kassePrivatAuswahl("planart").werte, ["kasse", "privat"]);
+  assert.deepEqual(kassePrivatAuswahl().werte, ["kasse", "privat"]);
   assert.deepEqual(kassePrivatAuswahl("prothese").werte, ["kasse", "privat"]);
   for (const [wort, modul] of Object.entries(PLANART_MODUL)) {
     assert.equal(planartModul(wort), modul);
@@ -108,7 +108,7 @@ test("werkzeugAntwort: Satz bleibt, Schrift, Kennung und Auswahl kommen dazu", (
   const planart = werkzeugAntwort({ ok: false, fehlt: "planart", message: "Welche Planart: …?" });
   assert.equal(planart.rueckfrage, "planart");
   assert.equal(planart.fehlt, "planart");
-  assert.deepEqual(planart.auswahl[0].werte, ["hkp", "privat-kv", "privat-impl", "privat-kons", "kons-mkv", "privat-kb"]);
+  assert.deepEqual(planart.auswahl[0].werte, ["kasse", "privat", "impl", "kons", "mkv", "schiene"]);
   assert.equal(planart.auswahl[0].punkte.length, 6);
 
   const versorgung = werkzeugAntwort({ ok: false, fehlt: "versorgung", message: "Welche Versorgung soll ich rechnen?" });

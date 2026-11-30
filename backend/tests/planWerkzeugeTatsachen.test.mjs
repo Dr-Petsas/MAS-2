@@ -85,8 +85,7 @@ test("Rückfrage planart: Kennung und die Planarten als Auswahl; Rückfrage vers
   assert.equal(p.auswahl[0].mehrere, false);
   assert.equal(p.auswahl[0].feld, "planart");
   assert.equal(p.auswahl[0].punkte.length, p.auswahl[0].werte.length);
-  // Die Werte sind die Namen der Planer, wie sie auch in der Plankennung und im Feld planart der Ablage stehen.
-  assert.deepEqual(p.auswahl[0].werte, ["hkp", "privat-kv", "privat-impl", "privat-kons", "kons-mkv", "privat-kb"]);
+  assert.deepEqual(p.auswahl[0].werte, ["kasse", "privat", "impl", "kons", "mkv", "schiene"]);
   const v = await rufe("/tools/plan-rechnen", { planart: "mkv" });
   assert.equal(v.rueckfrage, "versorgung");
   assert.deepEqual(v.auswahl, []);
@@ -273,8 +272,7 @@ test("Fall aus Implantation und Versorgung: die Frage nennt das Feld prothese, d
     assert.doesNotMatch(weiter.message, /Kasse/);
     const fall = await rufe("/tools/plan-rechnen", { planart: "privat-impl", versorgung: satz, prothese: "privat", entfernen: "48, 47, 45, 44, 43, 42, 41, 31, 32, 33, 34, 35, 36, 37, 38" });
     assert.equal(fall.rueckfrage, "freigabe", fall.message);
-    // Je Teilplan dasselbe Wort wie überall: der Name des Planers.
-    assert.deepEqual(fall.betraege.teile.map((t) => t.planart), ["privat-impl", "privat-kv"]);
+    assert.deepEqual(fall.betraege.teile.map((t) => t.planart), ["impl", "privat"]);
     for (const t of fall.betraege.teile) assert.ok(Object.values(t).some((v) => typeof v === "number" && v > 0), JSON.stringify(t));
   } finally {
     offen = { ...start };

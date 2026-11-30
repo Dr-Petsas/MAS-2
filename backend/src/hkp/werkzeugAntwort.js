@@ -90,8 +90,9 @@ export function betraege(roh) {
 const punkt = (frage, punkte, feld = "", werte = null) => ({ frage, punkte, mehrere: false, ...(feld ? { feld } : {}), ...(werte ? { werte } : {}) });
 
 /**
- * Ein Wort je Planart in allen Antworten: der Name des Planers, wie er auch in der Plankennung steht ("hkp|…").
- * Die kurzen Wörter, mit denen /tools/plan-rechnen bisher gerufen wird, gelten im Aufruf weiter.
+ * Zwei Schreibweisen je Planart: das kurze Wort von /tools/plan-rechnen ("kasse") und der Name des Planers, wie er in
+ * der Plankennung steht ("hkp|…"). Im Aufruf gelten beide. Die Auswahl zur Planart nennt weiter die kurzen Wörter,
+ * bis Claras Werkzeug die Namen der Planer kennt.
  */
 export const PLANART_MODUL = { kasse: "hkp", privat: "privat-kv", impl: "privat-impl", kons: "privat-kons", mkv: "kons-mkv", schiene: "privat-kb" };
 const PLANART_WORT = Object.fromEntries(Object.entries(PLANART_MODUL).map(([wort, modul]) => [modul, wort]));
@@ -105,11 +106,10 @@ export const planartWort = (v) => PLANART_WORT[kleinText(v)] || kleinText(v);
 export const PLANART_AUSWAHL = punkt(
   "Welche Planart?",
   ["Kassen-HKP", "privater Zahnersatz", "Implantologie", "private Kons", "Füllungs-MKV", "Schiene privat"],
-  "planart", ["kasse", "privat", "impl", "kons", "mkv", "schiene"].map(planartModul),
+  "planart", ["kasse", "privat", "impl", "kons", "mkv", "schiene"],
 );
 
-/** Kasse oder privat: als Planart die Namen der Planer, in einem anderen Feld (etwa prothese) die Wörter kasse und privat. */
-export const kassePrivatAuswahl = (feld = "planart") => punkt("Über die Kasse oder privat?", ["Kasse", "privat"], feld, feld === "planart" ? ["hkp", "privat-kv"] : ["kasse", "privat"]);
+export const kassePrivatAuswahl = (feld = "planart") => punkt("Über die Kasse oder privat?", ["Kasse", "privat"], feld, ["kasse", "privat"]);
 
 /**
  * Fragen zur Ausführung: der Satz, wie er gesprochen wird, seine Punkte, das Feld des Werkzeugs für die Antwort und
