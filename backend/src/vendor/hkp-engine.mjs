@@ -1,5 +1,5 @@
 // GENERIERT aus F:\PlanR\ZE\HKP (src/clara/index.ts) – nicht von Hand ändern.
-// Neu bauen: cd F:\PlanR\ZE\HKP && npm run build:engine   (sha256 b7c696498f1f)
+// Neu bauen: cd F:\PlanR\ZE\HKP && npm run build:engine   (sha256 f49451217e11)
 //#region \0rolldown/runtime.js
 var __commonJSMin = (cb, mod) => () => (mod || (cb((mod = { exports: {} }).exports, mod), cb = null), mod.exports);
 var bel2_bayern_2026_default = {
@@ -22702,9 +22702,17 @@ function eigenlaborMischen(bisher, k) {
 //#endregion
 //#region src/engine/regelInTp.ts
 var kuerzel$1 = (s) => (s ?? "").trim().toUpperCase();
-var wieRegel = (v) => !!kuerzel$1(v.TP) && kuerzel$1(v.TP) === kuerzel$1(v.R);
+/**
+* Einträge in Zeile TP, die die Regelversorgung mitbestimmen (laut DPF 3.2.3): Adhäsivbrücke (Flügel A, Glied ABV/ABM) und
+* geplante Wurzelstiftkappe (R am Zahn, der laut Befund noch keine Kappe trägt). Sie sind keine Kopie von Zeile R und bleiben
+* beim Laden stehen – ohne sie rechnete die Engine die übliche Brücke bzw. die Prothese ohne Kappe. An der vorhandenen Kappe
+* (Befund r, rw) folgt R aus dem Befund; dort ist der Eintrag eine Kopie wie jede andere.
+*/
+var bestimmtRegel = (v) => /^(A|AB[VM]?)$/.test(kuerzel$1(v.TP)) || kuerzel$1(v.TP) === "R" && !/^rw?$/i.test((v.B ?? "").trim());
+var wieRegel = (v) => !!kuerzel$1(v.TP) && kuerzel$1(v.TP) === kuerzel$1(v.R) && !bestimmtRegel(v);
+var eigen = (v) => !!kuerzel$1(v.TP) && kuerzel$1(v.TP) !== kuerzel$1(v.R);
 /** Eigene Therapieplanung: mindestens ein Eintrag in Zeile TP, der von Zeile R abweicht */
-var hatEigeneTp = (zaehne) => Object.values(zaehne).some((v) => !!kuerzel$1(v.TP) && !wieRegel(v));
+var hatEigeneTp = (zaehne) => Object.values(zaehne).some(eigen);
 /** Der Plan trägt die Regelversorgung in Zeile TP (und sonst nichts) */
 var regelStehtInTp = (zaehne) => !hatEigeneTp(zaehne) && Object.values(zaehne).some(wieRegel);
 /** Füllt Zeile TP mit Zeile R, wenn der Plan keine eigene Therapieplanung hat. */
@@ -22952,7 +22960,7 @@ var KRONE_NOETIG = /* @__PURE__ */ new Set([
 var TEILKRONE_NOETIG = /* @__PURE__ */ new Set(["pw", "pkw"]);
 //#endregion
 //#region src/engine/bruecken.ts
-var GLIED$1 = /^(S?B|AB)[VM]?$/;
+var GLIED$2 = /^(S?B|AB)[VM]?$/;
 var PFEILER = /^(S?K|PK|S?T|A$)/;
 /** Eingabe „-KM“, „KM-“ oder „-KM-“ → Kürzel und Brückenmarken */
 function markeLesen(eingabe) {
@@ -23007,7 +23015,7 @@ function brueckenBereiche(reihe, kuerzel, marke) {
 		akt = [];
 	};
 	reihe.forEach((z, i) => {
-		if (GLIED$1.test(kuerzel(z)) && !markiert.has(z)) akt.push(i);
+		if (GLIED$2.test(kuerzel(z)) && !markiert.has(z)) akt.push(i);
 		else abschliessen();
 	});
 	abschliessen();
@@ -24486,7 +24494,7 @@ var TP_ZUORDNUNG = {
 	}
 };
 /** Brückenglied, auch implantatgetragen oder adhäsiv */
-var GLIED = /^(S?B|AB)[VM]?$|^ZAB$/;
+var GLIED$1 = /^(S?B|AB)[VM]?$|^ZAB$/;
 /** ersetzter Zahn einer Prothese, auch über einem Steg oder auf einem Implantat-Verbindungselement */
 var PROTHESENZAHN = /^(S?EO?|SO)$/;
 /** ersetzter Zahn über einem Steg */
@@ -24499,8 +24507,8 @@ var IMPLANTAT_PROTHESE$1 = /^(SE|SEO|SO|ST[VM]?|STZ|STZV)$/;
 /** Kürzel, die eine Prothese im Kiefer voraussetzen (ersetzte Zähne, Teleskope, Geschiebe, Halteelemente) */
 var PROTHESEN_TP = /^(S?EO?|SO|S?T|S?K[VM]?O|K[VM]?H|H)$/;
 var ZAHN_BEMA = /^(20[abc]|91[abd]|90)$/;
-var ZAHN_BEL = /^(1013|1021|1022|1024|1026|1100|1200|1201|1343|1620)$/;
-var PROTHESE_BEMA = /^(96[abc]|97[ab]|98[abceg]|98h\/[12])$/;
+var ZAHN_BEL = /^(1013|1021|1022|1023|1024|1026|1100|1200|1201|1343|1550|1620)$/;
+var PROTHESE_BEMA = /^(96[abc]|97[ab]|98[abcefg]|98h\/[12])$/;
 var PROTHESE_BEL = /* @__PURE__ */ new Set([
 	"0010",
 	"0021",
@@ -24521,7 +24529,7 @@ var EINHEIT_BEL = /* @__PURE__ */ new Set([
 	"1024",
 	"1100"
 ]);
-var ZAHNARBEIT_BEL = /^(1013|1021|1022|1024|1026|1100|1200|1201)$/;
+var ZAHNARBEIT_BEL = /^(1013|1021|1022|1023|1024|1026|1100|1200|1201)$/;
 var zaehler$3 = 0;
 function pos$3(ebene, nr, zahn, anzahl = 1) {
 	return {
@@ -24570,22 +24578,45 @@ function andersartig(r, tp, prothesenKiefer) {
 var REGELKRONE = /^KV?H?$/;
 /** Teleskop- oder Konuskrone auf dem natürlichen Zahn */
 var TELESKOP = /^T(V|M|Z|ZV)?$/;
+/** Krone mit Geschiebe auf dem natürlichen Zahn */
+var GESCHIEBE_ZAHN = /^K[VM]?O$/;
 /**
 * Ausnahme nach Anlage 2 BMV-Z (Kompendium 5.5, S. 5-04, und 9-40): Sieht die Regelversorgung einen herausnehmbaren Zahnersatz
 * nur mit Halte- und Stützelementen vor (Befund 3.1 ohne 3.2), machen Verbindungselemente die Versorgung andersartig –
 * »dies gilt nicht, wenn an allen Ankerzähnen Befunde nach der Nr. 1.1 ansetzbar sind. In diesen Fällen gilt die Versorgung
 * als gleichartig.« Laut DPF 3.2.3 (erfundene Lagen GA03–GA07, GA10–GA13, GA24, GA26, GA27 in
 * pruefsammlung/dpf-3.2.3-therapie.json): Teleskope an Zähnen, deren Zeile R eine Krone führt, sind gleichartig; trägt auch
-* nur ein Zahn ohne Kronenbefund (Zeile R: H) ein Verbindungselement, ist die Versorgung andersartig.
-* Liefert die Zähne eines Kiefers, deren Teleskop danach gleichartig ist.
+* nur ein Zahn ohne Kronenbefund (Zeile R: H oder leer) ein Verbindungselement, ist die Versorgung andersartig – dann der
+* ganze herausnehmbare Zahnersatz des Kiefers (siehe verbindungAndersartig).
+*
+* Sieht die Regelversorgung selbst Teleskopkronen vor (Befund 3.2), sind weitere Teleskope und Geschiebe an den übrigen Zähnen
+* gleichartig, auch am Klammerzahn ohne Kronenbefund – laut DPF 3.2.3 (Lagen GD05, GD11–GD13, GD19, GD23; Entscheidung
+* 30.11.2026: wie die Planungshilfe). Das Kompendium nennt für Befund 3.2 nur die Abwandlung der Teleskope selbst als gleichartig.
+*
+* Liefert die Zähne eines Kiefers, deren Verbindungselement danach gleichartig ist.
 */
 function teleskopeGleichartig(zaehne, r, tp) {
 	const R = (z) => r(z).trim().toUpperCase();
 	const T = (z) => tp(z).trim().toUpperCase();
-	if (!zaehne.some((z) => R(z) === "E") || zaehne.some((z) => kuerzelArt(R(z)) === "kombi")) return /* @__PURE__ */ new Set();
-	const traeger = zaehne.filter((z) => T(z) !== R(z) && (TELESKOP.test(T(z)) || GESCHIEBE.test(T(z))));
+	if (!zaehne.some((z) => R(z) === "E")) return /* @__PURE__ */ new Set();
+	const traeger = zaehne.filter((z) => T(z) !== R(z) && (TELESKOP.test(T(z)) || GESCHIEBE_ZAHN.test(T(z))));
+	if (zaehne.some((z) => kuerzelArt(R(z)) === "kombi")) return new Set(traeger.filter((z) => !R(z) || R(z) === "H" || REGELKRONE.test(R(z))));
 	if (!traeger.length || !traeger.every((z) => REGELKRONE.test(R(z)))) return /* @__PURE__ */ new Set();
 	return new Set(traeger.filter((z) => TELESKOP.test(T(z))));
+}
+/**
+* Regelversorgung ist eine Prothese nur mit Halte- und Stützelementen (Befund 3.1 ohne 3.2), geplant ist ein Teleskop oder
+* Geschiebe an einem Zahn, an dem kein Befund 1.1 ansetzbar ist: Die Versorgung ist andersartig (Anlage 2 BMV-Z, Kompendium 5.5),
+* und zwar der ganze herausnehmbare Zahnersatz des Kiefers. Laut DPF 3.2.3 (Lagen GA06, GA13, GA27, GD01–GD04, GD06, GD08–GD10,
+* GD14, GD16–GD18, GD20, GD21, GD26; Entscheidung 30.11.2026) rechnet er nach GOZ: 5210 und 5170 je Kiefer, 5070 je Sattel, je
+* Teleskop 5040 und 2270, je Geschiebe 5010, 5080 und 2270 – ohne BEMA 96, 98a, 98g, 98h. Kronen und Brücken daneben bleiben BEMA.
+*/
+function verbindungAndersartig(zaehne, r, tp) {
+	const R = (z) => r(z).trim().toUpperCase();
+	const T = (z) => tp(z).trim().toUpperCase();
+	if (!zaehne.some((z) => R(z) === "E") || zaehne.some((z) => kuerzelArt(R(z)) === "kombi")) return false;
+	const gleich = teleskopeGleichartig(zaehne, r, tp);
+	return zaehne.some((z) => T(z) !== R(z) && (TELESKOP.test(T(z)) || GESCHIEBE_ZAHN.test(T(z))) && !gleich.has(z) && andersartig(R(z), T(z), true));
 }
 /**
 * Wendet die Therapieplanung (Zeile TP) auf die Regelversorgung an – nach den Berechnungsbeispielen
@@ -24630,9 +24661,9 @@ function therapieplanAnwenden(regel, zaehne) {
 			const b = sitz.indexOf(bis);
 			return sitz.slice(Math.min(a, b) + 1, Math.max(a, b));
 		};
-		const bleibendeSpannen = spannen.filter((p) => glieder(p).every((z) => GLIED.test(roh(z))));
+		const bleibendeSpannen = spannen.filter((p) => glieder(p).every((z) => GLIED$1.test(roh(z))));
 		const bleibend = new Set(bleibendeSpannen.flatMap((p) => p.zahn.split("-")));
-		const aufgeloest = spannen.filter((p) => glieder(p).every((z) => !GLIED.test(roh(z))));
+		const aufgeloest = spannen.filter((p) => glieder(p).every((z) => !GLIED$1.test(roh(z))));
 		for (const p of spannen) if (!bleibendeSpannen.includes(p) && !aufgeloest.includes(p)) hinweis(`Brücke ${p.zahn}: nur teilweise ersetzt – Leistungen bitte prüfen.`);
 		for (const p of aufgeloest) {
 			for (const x of p.zahn.split("-")) {
@@ -24707,9 +24738,10 @@ function therapieplanAnwenden(regel, zaehne) {
 		};
 		const istPfeiler = (x) => !!x && (PFEILERKRONE.test(plan(x)) || plan(x) === "A");
 		const prothesenZaehne = sitz.filter((z) => PROTHESENZAHN.test(plan(z)) && !nurZeileR(z));
-		const prothese = implantatProthese || !regelProthese && prothesenZaehne.length ? "andersartig" : entfaellt ? "entfaellt" : regelProthese ? "regel" : "keine";
+		const nurVerbindung = !implantatProthese && !entfaellt && verbindungAndersartig(sitz, (z) => R[z] ?? "", (z) => tp[z] ?? R[z] ?? "");
+		const prothese = implantatProthese || nurVerbindung || !regelProthese && prothesenZaehne.length ? "andersartig" : entfaellt ? "entfaellt" : regelProthese ? "regel" : "keine";
 		const markiert = brueckenBereiche(reihe, plan, (z) => zaehne[z]).filter((b) => b.explizit);
-		const bruecken = laeufe((z) => GLIED.test(plan(z))).map((l) => {
+		const bruecken = laeufe((z) => GLIED$1.test(plan(z))).map((l) => {
 			const m = markiert.find((b) => l.zaehne.every((z) => b.zaehne.includes(z)));
 			return {
 				...l,
@@ -24717,14 +24749,22 @@ function therapieplanAnwenden(regel, zaehne) {
 			};
 		});
 		const brueckenAnker = new Set(bruecken.flatMap((b) => b.anker));
+		const adhBruecken = bruecken.filter((b) => b.zaehne.every((z) => /^AB[VM]?$/.test(plan(z))));
+		const adhGeaendert = adhBruecken.filter((b) => [...b.zaehne, ...b.anker].some((z) => tp[z]));
+		const adhZaehne = new Set(adhGeaendert.flatMap((b) => [...b.zaehne, ...b.anker.filter((z) => plan(z) === "A")]));
+		for (const b of adhGeaendert) {
+			entfernen((p) => p.ebene === "BEMA" && /^93[ab]$/.test(p.nr) && p.zahn === spanne(b.zaehne));
+			neu.push(pos$3("GOZ", "5150", spanne(b.zaehne)));
+			hinweis(`Adhäsivbrücke für Zahn ${b.zaehne.join(", ")}: zahnärztlich GOZ 5150 je Brücke (laut DPF 3.2.3), Flügel und Brückenglied nach BEB.`);
+		}
 		const stege = laeufe((z) => STEGZAHN.test(plan(z)));
 		const stegAnker = new Set(stege.flatMap((s) => [s.links, s.rechts]).filter((x) => !!x));
 		const gleichTeleskop = teleskopeGleichartig(sitz, (z) => R[z] ?? "", (z) => tp[z] ?? R[z] ?? "");
-		if (gleichTeleskop.size) hinweis(`${kieferName}: Teleskopkrone an ${[...gleichTeleskop].join(", ")} statt der Krone der Regelversorgung – gleichartig, weil an allen Ankerzähnen der Befund 1.1 ansetzbar ist (Anlage 2 BMV-Z). Teleskop nach GOZ, Prothese nach BEMA.`);
+		if (gleichTeleskop.size) hinweis(sitz.some((z) => kuerzelArt(R[z] ?? "") === "kombi") ? `${kieferName}: Teleskop oder Geschiebe zusätzlich an ${[...gleichTeleskop].join(", ")} – gleichartig, weil die Regelversorgung dieses Kiefers selbst Teleskopkronen vorsieht (laut DPF 3.2.3). Verbindungselement nach GOZ, Prothese nach BEMA.` : `${kieferName}: Teleskopkrone an ${[...gleichTeleskop].join(", ")} statt der Krone der Regelversorgung – gleichartig, weil an allen Ankerzähnen der Befund 1.1 ansetzbar ist (Anlage 2 BMV-Z). Teleskop nach GOZ, Prothese nach BEMA.`);
 		const anders = new Set(sitz.filter((z) => tp[z] && !gleichTeleskop.has(z) && andersartig(R[z] ?? "", tp[z], regelProthese)));
 		if (prothese === "andersartig") for (const z of sitz) {
 			const k = plan(z);
-			if (PROTHESENZAHN.test(k) || /^S?T/.test(k) || GESCHIEBE.test(k) || /H$/.test(k) || stegAnker.has(z)) anders.add(z);
+			if (PROTHESENZAHN.test(k) || /^S?T/.test(k) || GESCHIEBE.test(k) || /H$/.test(k) && !(nurVerbindung && !tp[z]) || stegAnker.has(z)) anders.add(z);
 		}
 		for (const b of bruecken) {
 			const teile = [...b.zaehne, ...b.anker];
@@ -24768,7 +24808,7 @@ function therapieplanAnwenden(regel, zaehne) {
 			if (halte.length && !hatte) positionen.push(pos$3("BEMA", halte.length >= 2 ? "98h/2" : "98h/1", kiefer), pos$3("BEL", "2031", halte.join(","), halte.length));
 		}
 		for (const z of sitz) {
-			if (!tp[z] && !anders.has(z)) continue;
+			if (!tp[z] && !anders.has(z) && !adhZaehne.has(z)) continue;
 			const k = plan(z);
 			const andersZ = anders.has(z);
 			const hatte19 = positionen.some((p) => p.ebene === "BEMA" && p.nr === "19" && p.zahn === z);
@@ -24790,7 +24830,6 @@ function therapieplanAnwenden(regel, zaehne) {
 				}
 			}
 			if (!k || PROTHESENZAHN.test(k) || k === "H" || k === "R" || k === ")(") continue;
-			if (k === "A") hinweis("Adhäsivbrücke: GOZ 5150 (erste Spanne) bzw. 5160 (jede weitere) je Spanne ansetzen.");
 			const zuo = TP_ZUORDNUNG[k];
 			if (!zuo) {
 				hinweis(`Für Therapiekürzel ${k} (Zahn ${z}) ist keine GOZ/BEB-Zuordnung hinterlegt – bitte manuell ergänzen.`);
@@ -24812,6 +24851,7 @@ function therapieplanAnwenden(regel, zaehne) {
 		}
 		const regelSpannen = new Set(spannen.map((p) => p.zahn));
 		for (const b of bruecken) {
+			if (adhBruecken.includes(b)) continue;
 			const ankerSpanne = `${b.links && b.anker.includes(b.links) ? b.links : b.zaehne[0]}-${b.rechts && b.anker.includes(b.rechts) ? b.rechts : b.zaehne[b.zaehne.length - 1]}`;
 			const andersB = b.zaehne.some((z) => anders.has(z));
 			if (!regelSpannen.has(ankerSpanne) && (b.zaehne.some((z) => tp[z]) || andersB)) neu.push(pos$3("GOZ", "5070", spanne(b.zaehne)));
@@ -24840,16 +24880,17 @@ function therapieplanAnwenden(regel, zaehne) {
 				neu.push(pos$3("BEB", "6001", kiefer), pos$3("BEB", "6002", kiefer, n), pos$3("BEB", "6301", kiefer), pos$3("BEB", "6302", kiefer, n));
 			} else {
 				neu.push(pos$3("GOZ", "5210", kiefer));
-				for (const l of laeufe((z) => PROTHESENZAHN.test(plan(z)) && !STEGZAHN.test(plan(z)))) if (!prothesenSpannen.has(spanne(l.zaehne)) && [l.links, l.rechts].some((x) => !!x && PFEILERKRONE.test(plan(x)))) neu.push(pos$3("GOZ", "5070", spanne(l.zaehne)));
+				if (nurVerbindung) neu.push(pos$3("GOZ", "5170", kiefer));
+				for (const l of laeufe((z) => PROTHESENZAHN.test(plan(z)) && !STEGZAHN.test(plan(z)))) if (!prothesenSpannen.has(spanne(l.zaehne)) && (nurVerbindung || [l.links, l.rechts].some((x) => !!x && PFEILERKRONE.test(plan(x))))) neu.push(pos$3("GOZ", "5070", spanne(l.zaehne)));
 				neu.push(pos$3("BEB", "4001", kiefer), pos$3("BEB", "6001", kiefer), pos$3("BEB", "6003", kiefer, n), pos$3("BEB", "6311", kiefer), pos$3("BEB", "6312", kiefer, n));
 			}
 			hinweis(`${kieferName}: ${implantatProthese ? "implantatgetragene Prothese" : regelProthese ? "Prothese mit anderer Verankerung" : "Prothese statt Brücke"} – andersartige Versorgung, Leistungen nach GOZ/BEB.`);
 		}
 		for (const z of sitz) {
-			if (!tp[z] || !/^SK/.test(tp[z]) || !anders.has(z) || !GLIED.test(R[z] ?? "")) continue;
+			if (!tp[z] || !/^SK/.test(tp[z]) || !anders.has(z) || !GLIED$1.test(R[z] ?? "")) continue;
 			const i = sitz.indexOf(z);
 			const [l, r] = [sitz[i - 1], sitz[i + 1]];
-			if (l && r && !B(l) && !B(r) && !GLIED.test(R[l] ?? "") && !GLIED.test(R[r] ?? "")) hinweis(`Implantat ${z} in einer Einzelzahnlücke mit gesunden Nachbarzähnen: liegt ein Ausnahmefall nach Nr. 36 a) ZE-Richtlinie vor (keine Parodontalbehandlung nötig), ist die Suprakonstruktion Regel- bzw. gleichartige Versorgung (BEMA 20 i/19 i). Berechnet ist der Normalfall (andersartig, GOZ 2270).`);
+			if (l && r && !B(l) && !B(r) && !GLIED$1.test(R[l] ?? "") && !GLIED$1.test(R[r] ?? "")) hinweis(`Implantat ${z} in einer Einzelzahnlücke mit gesunden Nachbarzähnen: liegt ein Ausnahmefall nach Nr. 36 a) ZE-Richtlinie vor (keine Parodontalbehandlung nötig), ist die Suprakonstruktion Regel- bzw. gleichartige Versorgung (BEMA 20 i/19 i). Berechnet ist der Normalfall (andersartig, GOZ 2270).`);
 		}
 	}
 	const einheiten = positionen.filter((p) => p.ebene === "BEL" && EINHEIT_BEL.has(p.nr)).reduce((s, p) => s + p.anzahl, 0);
@@ -26141,6 +26182,63 @@ function scanAnwenden(positionen, zaehne) {
 	};
 }
 //#endregion
+//#region src/engine/adhaesiv.ts
+var istSchneidezahn$1 = (z) => z[1] === "1" || z[1] === "2";
+var TEIL = /^(A|AB[VM]?)$/;
+var GLIED = /^AB[VM]?$/;
+/** Liest die Adhäsivbrücken eines Kiefers aus Zeile TP und prüft sie gegen das, was die DPF annimmt. */
+function adhaesivPlanung(sitz, befund, tp) {
+	const B = (z) => befund(z).trim().toLowerCase();
+	const T = (z) => tp(z).trim().toUpperCase();
+	if (!sitz.some((z) => TEIL.test(T(z)))) return {
+		bruecken: [],
+		fehler: []
+	};
+	const bruecken = [];
+	const fehler = [];
+	const alsFluegel = /* @__PURE__ */ new Set();
+	for (let i = 0; i < sitz.length; i++) {
+		if (!GLIED.test(T(sitz[i])) || i > 0 && GLIED.test(T(sitz[i - 1]))) continue;
+		let j = i;
+		while (j + 1 < sitz.length && GLIED.test(T(sitz[j + 1]))) j++;
+		const glieder = sitz.slice(i, j + 1);
+		const nachbarn = [sitz[i - 1], sitz[j + 1]].filter((z) => !!z);
+		const fluegel = nachbarn.filter((z) => T(z) === "A");
+		for (const z of fluegel) alsFluegel.add(z);
+		const gruende = [];
+		if (glieder.some((z) => T(z) === "AB")) gruende.push("das Brückenglied ist ohne Verblendung eingetragen (AB), vorgesehen sind ABV mit Metallgerüst und ABM mit Keramikgerüst");
+		else if (new Set(glieder.map(T)).size > 1) gruende.push("die Brückenglieder mischen Metall- und Keramikgerüst (ABV und ABM)");
+		if (glieder.some((z) => B(z) === "abw" || B(z) === "ab")) gruende.push("dort sitzt schon eine Adhäsivbrücke – ihre Erneuerung plant die Planungshilfe als übliche Brücke");
+		else {
+			const steht = glieder.filter((z) => B(z) !== "f" && B(z) !== "x");
+			if (steht.length) gruende.push(`Zahn ${steht.join(", ")} ist laut Befund keine Lücke (f oder x)`);
+		}
+		if (!glieder.every(istSchneidezahn$1)) gruende.push("sie ersetzt einen Eck- oder Seitenzahn, vorgesehen ist sie für Schneidezähne");
+		else if (glieder.length > 2) gruende.push("sie ersetzt mehr als zwei nebeneinander fehlende Schneidezähne");
+		if (nachbarn.length < 2) gruende.push("die Lücke liegt am Ende der Zahnreihe");
+		if (!fluegel.length) gruende.push("an keinem Nachbarzahn ist ein Flügel (A) geplant");
+		else if (glieder.length > 1 && fluegel.length < 2) gruende.push("zwei Brückenglieder brauchen an beiden Nachbarzähnen einen Flügel (A)");
+		for (const z of fluegel) if (FEHLEND.has(B(z))) gruende.push(`der Flügel ${z} sitzt auf einem fehlenden oder ersetzten Zahn (Befund ${B(z)})`);
+		else if (B(z) !== "" && B(z) !== "k") gruende.push(`der Flügelzahn ${z} hat den Befund ${B(z)}, ein Flügel braucht einen Zahn ohne Befund oder mit intakter Krone`);
+		for (const z of nachbarn.filter((x) => !fluegel.includes(x))) if (FEHLEND.has(B(z))) gruende.push(`die Lücke reicht über die Brückenglieder hinaus (Zahn ${z}: ${B(z)})`);
+		else if (B(z) !== "") gruende.push(`der Nachbarzahn ${z} ohne Flügel hat den Befund ${B(z)}, einflügelig geht es nur neben einem Zahn ohne Befund`);
+		if (gruende.length) fehler.push(`Adhäsivbrücke für Zahn ${glieder.join(", ")}: ${gruende.join("; ")}`);
+		else bruecken.push({
+			glieder,
+			fluegel,
+			keramik: T(glieder[0]) === "ABM"
+		});
+	}
+	const lose = sitz.filter((z) => T(z) === "A" && !alsFluegel.has(z));
+	if (lose.length) fehler.push(`Flügel einer Adhäsivbrücke (A) an Zahn ${lose.join(", ")}: daneben ist kein Brückenglied (ABV oder ABM) geplant`);
+	return {
+		bruecken,
+		fehler
+	};
+}
+/** Satz, der an jede Ablehnung angehängt wird */
+var ADHAESIV_NICHT_ANGENOMMEN = "Die Planungshilfe der KZBV (DPF 3.2.3) nimmt diese Planung nicht an. Angenommen wird die Adhäsivbrücke zum Ersatz von einem oder zwei nebeneinander fehlenden Schneidezähnen; für die übliche Brücke die Einträge A, ABV, ABM aus Zeile TP nehmen.";
+//#endregion
 //#region src/engine/regeln.ts
 var zaehler = 0;
 var id = () => `auto-${Date.now().toString(36)}-${(zaehler++).toString(36)}`;
@@ -26265,7 +26363,11 @@ var fehlerMerker = /* @__PURE__ */ new Map();
 */
 function befundFehler(plan) {
 	const optionen = regelOptionen(plan);
-	const schluessel = JSON.stringify([Object.entries(plan.zaehne).map(([z, v]) => [z, v.B]), optionen]);
+	const schluessel = JSON.stringify([Object.entries(plan.zaehne).map(([z, v]) => [
+		z,
+		v.B,
+		v.TP
+	]), optionen]);
 	let f = fehlerMerker.get(schluessel);
 	if (!f) {
 		f = regelversorgungErmitteln(plan.zaehne, optionen).fehler ?? [];
@@ -26413,6 +26515,14 @@ function regelRechnen(zaehne, optionen = {}) {
 	const anker = /* @__PURE__ */ new Set();
 	const glieder = /* @__PURE__ */ new Set();
 	const teleskope = /* @__PURE__ */ new Set();
+	/** Brückenglieder einer Adhäsivbrücke, die Regelversorgung ist */
+	const adhGlieder = /* @__PURE__ */ new Set();
+	/** Adhäsivbrücken aus Zeile TP, die im Kiefer noch keine belegte Stelle gefunden haben */
+	const adhOffen = [];
+	/** Adhäsivbrücken, die als Regelversorgung gesetzt sind */
+	const adhGesetzt = [];
+	/** Restzähne, die eine Wurzelstiftkappe bekommen (Befund 4.8) */
+	const kappenZaehne = /* @__PURE__ */ new Set();
 	const verblend27 = [];
 	let festsitzend = false;
 	/** erneuerte Implantatkronen, die Regelversorgung sind (Ausnahmefall Nr. 36 a ZE-Richtlinie) */
@@ -26441,10 +26551,27 @@ function regelRechnen(zaehne, optionen = {}) {
 		positionen.push(pos("BEMA", "92", `${l.vor}-${l.nach}`));
 	};
 	/**
+	* Adhäsivbrücke über eine Lücke aus ein oder zwei Schneidezähnen, wie sie in Zeile TP geplant ist (siehe adhaesiv.ts) –
+	* laut DPF 3.2.3 Regelversorgung: Zeile R mit Flügel A und Glied ABV (auch beim Keramikgerüst, das dann gleichartig ist),
+	* BEMA 93a mit einem, 93b mit zwei Flügeln. Der Flügelzahn ist kein Brückenanker: keine Ankerkrone, kein Provisorium (BEMA 19)
+	* und kein Verblendzuschlag 2.7 (FZ-RL B 2.7: »nicht ansetzbar für Flügel einer Adhäsivbrücke«).
+	*/
+	const adhaesivSetzen = (l, x) => {
+		for (const z of x.fluegel) R[z] = "A";
+		for (const z of l.zaehne) {
+			adhGlieder.add(z);
+			R[z] = "ABV";
+		}
+		positionen.push(pos("BEMA", x.fluegel.length === 2 ? "93b" : "93a", l.zaehne.length === 1 ? l.zaehne[0] : `${l.zaehne[0]}-${l.zaehne[l.zaehne.length - 1]}`));
+		hinweise.push(`Adhäsivbrücke für Zahn ${l.zaehne.join(", ")} mit ${x.fluegel.length === 2 ? "zwei Flügeln" : "einem Flügel"} an ${x.fluegel.join(" und ")}: laut Planungshilfe der KZBV (DPF 3.2.3) ${x.keramik ? "mit Keramikgerüst gleichartig (GOZ 5150)" : `Regelversorgung (BEMA ${x.fluegel.length === 2 ? "93b" : "93a"})`}, Festzuschuss 2.7 nur für das Brückenglied. Voraussetzung ist ausreichendes orales Schmelzangebot an den Pfeilerzähnen (ZE-Richtlinie Nr. 22).${!x.keramik && l.zaehne.length === 2 ? " Das KZBV-Kompendium (5.5) führt die Adhäsivbrücke mit Metallgerüst für zwei nebeneinander fehlende Schneidezähne ab dem 21. Lebensjahr als gleichartig – bitte prüfen." : ""}`);
+	};
+	/**
 	* Befunde, aus denen sich keine Regelversorgung sicher bestimmen lässt. Dann setzt die Engine nichts –
 	* keine Zeile R, keinen Festzuschuss – und sagt es im Klartext (die DPF 3.2.3 der KZBV meldet dieselben Lagen als Fehler).
 	*/
 	const fehler = [];
+	/** Fehler, die nicht am Befund liegen, sondern an der Planung in Zeile TP */
+	const ausPlanung = /* @__PURE__ */ new Set();
 	const dran = (k) => !optionen.nurKiefer?.length || optionen.nurKiefer.includes(k);
 	for (const [kiefer, reihe] of [["OK", OBERKIEFER], ["UK", UNTERKIEFER]]) {
 		if (!dran(kiefer)) continue;
@@ -26452,9 +26579,33 @@ function regelRechnen(zaehne, optionen = {}) {
 		const kieferName = kiefer === "OK" ? "Oberkiefer" : "Unterkiefer";
 		const b = (z) => z ? kuerzel(zaehne[z]) : "";
 		const befundFehler = (text) => fehler.push(`${kieferName}: ${text}`);
+		const planungsFehler = (text) => {
+			befundFehler(text);
+			ausPlanung.add(fehler[fehler.length - 1]);
+		};
 		const echtesFreiend = a.freiend.some((f) => !f.nur7);
 		const neuVersorgung = a.luecken.length > 0 || echtesFreiend;
 		for (const z of a.sitz) if (b(z) === "x" && lueckeErsetzen(z, optionen)) hinweise.push(`Zahn ${z} ist nicht erhaltungswürdig (x) und wird als fehlend geplant.`);
+		const adh = adhaesivPlanung(a.sitz, b, (z) => zaehne[z]?.TP ?? "");
+		if (adh.fehler.length) {
+			for (const f of adh.fehler) planungsFehler(`${f}. ${ADHAESIV_NICHT_ANGENOMMEN}`);
+			continue;
+		}
+		const adhHier = adh.bruecken.map((bruecke) => ({
+			kieferName,
+			bruecke
+		}));
+		adhOffen.push(...adhHier);
+		const adhFuer = (l) => adhHier.find((x) => x.bruecke.glieder.length === l.zaehne.length && x.bruecke.glieder.every((z) => l.zaehne.includes(z)));
+		const adhErledigt = (x) => adhOffen.splice(adhOffen.findIndex((y) => y.bruecke === x.bruecke), 1);
+		/** Brücke der Regelversorgung über die Lücke: üblich, oder als Adhäsivbrücke, wenn sie so geplant und angenommen ist */
+		const lueckeUeberbruecken = (l) => {
+			const x = adhFuer(l);
+			if (!x) return brueckeSetzen(l);
+			adhaesivSetzen(l, x.bruecke);
+			adhGesetzt.push(x);
+			adhErledigt(x);
+		};
 		if (kiefer === "OK" ? optionen.interimOK : optionen.interimUK) {
 			const luecken = a.fehlendOhne8.filter((z) => lueckeErsetzen(z, optionen));
 			const n = luecken.length;
@@ -26521,12 +26672,31 @@ function regelRechnen(zaehne, optionen = {}) {
 			const n = a.sitz.filter((z) => weg(z) && !istWeisheitszahn(z)).length;
 			const deckprothese = !!optionen.klinisch?.[kiefer === "OK" ? "deckprotheseOK" : "deckprotheseUK"];
 			const modellguss = a.vorhanden.length > 0 && !deckprothese;
-			const nurKappen = a.vorhanden.every((z) => b(z) === "r");
+			const geplanteKappe = (z) => (zaehne[z]?.TP ?? "").trim().toUpperCase() === "R" && ![
+				"r",
+				"rw",
+				"t"
+			].includes(b(z)) && !istImplantat(b(z));
+			const kappen = a.vorhanden.filter((z) => b(z) === "r" || b(z) === "rw" || geplanteKappe(z));
+			const andere = a.vorhanden.filter((z) => !kappen.includes(z));
+			if (kappen.length && andere.length) {
+				const geplant = kappen.filter(geplanteKappe);
+				if (geplant.length) {
+					planungsFehler(`Wurzelstiftkappe an Zahn ${geplant.join(", ")} geplant (Zeile TP: R), an Zahn ${andere.join(", ")} nicht. Für diese Verbindung gibt die Planungshilfe der KZBV (DPF 3.2.3) keine Regelversorgung zurück. Bitte an allen Restzähnen Wurzelstiftkappen planen oder an keinem.`);
+					continue;
+				}
+				if (kappen.length > 1) {
+					befundFehler(`Wurzelstiftkappen an Zahn ${kappen.join(", ")} und daneben Zahn ${andere.join(", ")}: Für diesen Restzahnbestand gibt die Planungshilfe der KZBV (DPF 3.2.3) keine eindeutige Regelversorgung zurück.`);
+					continue;
+				}
+			}
+			const nurKappen = kappen.length > 0 && !andere.length;
+			const nurIntakt = nurKappen && kappen.every((z) => b(z) === "r");
 			if (modellguss) {
 				const ersetzt = a.sitz.filter((z) => R[z] === "E").length;
 				positionen.push(pos("BEMA", ersetzt <= 4 ? "96a" : ersetzt <= 8 ? "96b" : "96c", kiefer));
 				positionen.push(pos("BEMA", kiefer === "OK" ? "98b" : "98c", kiefer));
-				if (!nurKappen) positionen.push(pos("BEMA", "98g", kiefer));
+				positionen.push(pos("BEMA", nurIntakt ? "98f" : "98g", kiefer));
 				positionen.push(pos("BEL", "0010", kiefer, 2), pos("BEL", "0021", kiefer), pos("BEL", "0211", kiefer), pos("BEL", "0213", kiefer), pos("BEL", "0220", kiefer), pos("BEL", "0120", kiefer), pos("BEL", "2010", kiefer), pos("BEL", "3010", kiefer), pos("BEL", "3030", kiefer, n), pos("BEL", "3610", kiefer), pos("BEL", "3620", kiefer, n));
 			} else {
 				positionen.push(pos("BEMA", kiefer === "OK" ? "97a" : "97b", kiefer));
@@ -26536,16 +26706,29 @@ function regelRechnen(zaehne, optionen = {}) {
 			for (const z of a.vorhanden) {
 				const k = b(z);
 				if (k === "t" || k === "r" || istImplantat(k)) continue;
-				if (k === "rw") {
+				if (kappen.includes(z)) {
+					if (!nurKappen) {
+						hinweise.push(`Wurzelstiftkappe ${z} ist erneuerungsbedürftig (rw). Daneben steht Zahn ${andere.join(", ")}, der die Prothese trägt: Die Kappe bleibt ohne Befund 4.8 und ohne Regelversorgung (laut DPF 3.2.3). Bitte prüfen.`);
+						continue;
+					}
 					befunde.push(befund("4.8", z));
 					R[z] = "R";
-					positionen.push(pos("BEMA", "90", z), pos("BEL", "1013", z), pos("BEL", "1343", z));
+					kappenZaehne.add(z);
+					positionen.push(pos("BEMA", "21", z));
+					if (modellguss) positionen.push(pos("GOZ", "5030", z), pos("GOZ", "5080", z));
+					else positionen.push(pos("BEMA", "90", z));
+					positionen.push(pos("BEL", "1013", z), pos("BEL", "1343", z));
 				} else teleskopAnker(z, "4.6");
 			}
-			if (a.vorhanden.length > 0) {
+			const erneuert = kappen.filter((z) => R[z] === "R");
+			if (erneuert.length && modellguss) hinweise.push(`${kieferName}: Wurzelstiftkappe ${erneuert.join(", ")} an der Prothese mit Modellgussbasis – gleichartige Versorgung: zahnärztlich GOZ 5030 und 5080 je Kappe, dazu BEMA 21 (laut DPF 3.2.3). Zahntechnische Leistungen bitte prüfen.`);
+			if (nurKappen) {
+				hinweise.push(`${kieferName}: Im Kiefer stehen nur Wurzelstiftkappen – ${erneuert.length ? `erneuert ${erneuert.length > 1 ? "werden" : "wird"} ${erneuert.join(", ")} (Befund 4.8)` : "sie bleiben, wie sie sind"}.`);
+				hinweise.push(modellguss ? `${kieferName}: Prothese mit Modellgussbasis angesetzt (BEMA 96c, ${nurIntakt ? "98f" : "98g"} und Funktionsabformung). Ist eine schleimhautgetragene Deckprothese (Cover-Denture) geplant, unter »Klinische Angaben« die Deckprothese wählen – dann BEMA ${kiefer === "OK" ? "97a" : "97b"}.` : `${kieferName}: schleimhautgetragene Deckprothese (Cover-Denture) angesetzt – BEMA ${kiefer === "OK" ? "97a" : "97b"} statt der Prothese mit Modellgussbasis.`);
+				if (nurIntakt && modellguss) hinweise.push(`${kieferName}: Stehen nur intakte Wurzelstiftkappen, steht BEMA 98f an der Stelle von 98g (laut DPF 3.2.3) – bitte prüfen.`);
+			} else if (a.vorhanden.length > 0) {
 				hinweise.push(`${kieferName}: Restzahnbestand bis 3 Zähne – Kombinationsversorgung mit Teleskopkronen (4.6/4.7) angesetzt. Notwendigkeit der dentalen Verankerung bitte prüfen.`);
 				hinweise.push(modellguss ? `${kieferName}: Prothese mit Modellgussbasis angesetzt (BEMA 96c, 98g und Funktionsabformung). Ist eine schleimhautgetragene Deckprothese (Cover-Denture) geplant, unter »Klinische Angaben« die Deckprothese wählen – dann BEMA ${kiefer === "OK" ? "97a" : "97b"}.` : `${kieferName}: schleimhautgetragene Deckprothese (Cover-Denture) angesetzt – BEMA ${kiefer === "OK" ? "97a" : "97b"} statt der Prothese mit Modellgussbasis.`);
-				if (modellguss && nurKappen) hinweise.push(`${kieferName}: Im Kiefer stehen nur intakte Wurzelstiftkappen. BEMA 98g (Metallbasis mit Halte- und Stützvorrichtungen) ist nicht angesetzt – bitte prüfen und bei Bedarf ergänzen.`);
 			}
 			continue;
 		}
@@ -26579,7 +26762,7 @@ function regelRechnen(zaehne, optionen = {}) {
 					const n = l.zaehne.length;
 					const nr = l === zusatz ? "2.5" : n === 1 ? "2.1" : n === 2 ? "2.2" : n === 3 ? "2.3" : "2.4";
 					befunde.push(befund(nr, `${l.vor}-${l.nach}`));
-					brueckeSetzen(l);
+					lueckeUeberbruecken(l);
 				}
 			}
 			continue;
@@ -26615,11 +26798,11 @@ function regelRechnen(zaehne, optionen = {}) {
 			const l = front[0];
 			if (front.length === 1 && l.zaehne.length <= 2 && l.zaehne.every(istSchneidezahn) && l.zaehne.every((z) => lueckeErsetzen(z, optionen)) && ![l.vor, l.nach].some((z) => telePfeiler.has(z) || ankerHindernis(z))) {
 				befunde.push(befund(l.zaehne.length === 1 ? "2.1" : "2.2", `${l.vor}-${l.nach}`));
-				brueckeSetzen(l);
+				lueckeUeberbruecken(l);
 				festsitzend = true;
 			}
 		}
-		const zuErsetzen = a.sitz.filter((z) => a.fehlt(z) && !glieder.has(z) && lueckeErsetzen(z, optionen) && (!istWeisheitszahn(z) || a.sitz.includes(`${z[0]}7`) && a.fehlt(`${z[0]}7`)));
+		const zuErsetzen = a.sitz.filter((z) => a.fehlt(z) && !glieder.has(z) && !adhGlieder.has(z) && lueckeErsetzen(z, optionen) && (!istWeisheitszahn(z) || a.sitz.includes(`${z[0]}7`) && a.fehlt(`${z[0]}7`)));
 		for (const z of zuErsetzen) R[z] = "E";
 		const ersetzt = new Set(zuErsetzen);
 		const rechts = (z) => z[0] === "1" || z[0] === "4";
@@ -26681,6 +26864,11 @@ function regelRechnen(zaehne, optionen = {}) {
 			hinweise.push(`${kieferName}: Befund 3.2 – Kombinationsversorgung mit Teleskopkronen an ${pfeiler32.join(" und ")}. Notwendigkeit der dentalen Verankerung bitte prüfen.`);
 		}
 		for (const z of halte) R[z] = KRONE_NOETIG.has(b(z)) || b(z) === "tw" || anker.has(z) ? imVerblendbereich(z) ? "KVH" : "KH" : "H";
+		for (const x of adhHier.filter((y) => adhOffen.includes(y))) {
+			if (telePfeiler.size || !x.bruecke.glieder.every((z) => R[z] === "E") || x.bruecke.fluegel.some((z) => R[z])) continue;
+			adhErledigt(x);
+			hinweise.push(`${kieferName}: Adhäsivbrücke für Zahn ${x.bruecke.glieder.join(", ")} statt der Prothese der Regelversorgung – andersartig, zahnärztlich GOZ 5150 (laut DPF 3.2.3).`);
+		}
 		const n = zuErsetzen.length;
 		positionen.push(pos("BEMA", n <= 4 ? "96a" : n <= 8 ? "96b" : "96c", kiefer));
 		positionen.push(pos("BEMA", "98a", kiefer));
@@ -26690,12 +26878,21 @@ function regelRechnen(zaehne, optionen = {}) {
 		if (halte.size) positionen.push(pos("BEL", "2031", a.sitz.filter((z) => halte.has(z)).join(","), halte.size));
 		positionen.push(pos("BEL", "3010", kiefer), pos("BEL", "3030", kiefer, n), pos("BEL", "3610", kiefer), pos("BEL", "3620", kiefer, n));
 	}
+	for (const x of adhGesetzt) {
+		const b = x.bruecke;
+		if (b.fluegel.every((z) => R[z] === "A" && !anker.has(z) && !teleskope.has(z)) && b.glieder.every((z) => R[z] === "ABV")) continue;
+		adhOffen.push(x);
+	}
+	for (const x of adhOffen) {
+		fehler.push(`${x.kieferName}: Adhäsivbrücke für Zahn ${x.bruecke.glieder.join(", ")}: Für diesen Befund ist nicht belegt, wie die Planungshilfe der KZBV (DPF 3.2.3) sie rechnet. ${ADHAESIV_NICHT_ANGENOMMEN}`);
+		ausPlanung.add(fehler[fehler.length - 1]);
+	}
 	if (fehler.length) return {
 		R: {},
 		befunde: [],
 		positionen: [],
 		fehler,
-		hinweise: fehler.map((f) => `${f} Aus diesem Befund lässt sich die Regelversorgung nicht sicher bestimmen: Zeile R und Festzuschuss bleiben leer. Bitte Zeile B prüfen.`)
+		hinweise: fehler.map((f) => ausPlanung.has(f) ? `${f} Für diese Planung lässt sich die Regelversorgung nicht sicher bestimmen: Zeile R und Festzuschuss bleiben leer. Bitte Zeile TP ändern.` : `${f} Aus diesem Befund lässt sich die Regelversorgung nicht sicher bestimmen: Zeile R und Festzuschuss bleiben leer. Bitte Zeile B prüfen.`)
 	};
 	for (const [kiefer, reihe] of [["OK", OBERKIEFER], ["UK", UNTERKIEFER]]) {
 		if (!dran(kiefer)) continue;
@@ -26768,7 +26965,7 @@ function regelRechnen(zaehne, optionen = {}) {
 	}
 	for (const z of [...OBERKIEFER, ...UNTERKIEFER]) {
 		const k = kuerzel(zaehne[z]);
-		if (anker.has(z) || glieder.has(z) || teleskope.has(z)) continue;
+		if (anker.has(z) || glieder.has(z) || teleskope.has(z) || kappenZaehne.has(z)) continue;
 		if (KRONE_NOETIG.has(k) || k === "tw" && ersatzKiefer.includes(kieferVon(z))) {
 			festsitzend = true;
 			befunde.push(befund("1.1", z));
@@ -26794,6 +26991,7 @@ function regelRechnen(zaehne, optionen = {}) {
 		positionen.push(pos("BEMA", "19", z));
 		if (imVerblendbereich(z)) verblend27.push(z);
 	}
+	for (const z of adhGlieder) if (imVerblendbereich(z)) verblend27.push(z);
 	if (verblend27.length) befunde.push(befund("2.7", verblend27.join(","), verblend27.length));
 	for (const z of Object.keys(R)) {
 		const r = R[z];
@@ -26802,9 +27000,11 @@ function regelRechnen(zaehne, optionen = {}) {
 		if (r === "PK") positionen.push(pos("BEL", "1022", z));
 		if (r === "B") positionen.push(pos("BEL", "1100", z));
 		if (r === "BV") positionen.push(pos("BEL", "1100", z), pos("BEL", "1620", z));
+		if (r === "A") positionen.push(pos("BEL", "1023", z), pos("BEL", "1550", z));
+		if (r === "ABV") positionen.push(pos("BEL", "1100", z), pos("BEL", "1620", z));
 		if (supraRegel.has(z)) positionen.push(...r === "SKV" ? [pos("BEL", "1024", z), pos("BEL", "1620", z)] : [pos("BEL", "1021", z)]);
 	}
-	const einheit = (z) => /^(K|KV|KH|KVH|PK|B|BV)$/.test(R[z]) || supraRegel.has(z);
+	const einheit = (z) => /^(K|KV|KH|KVH|PK|B|BV|A|ABV)$/.test(R[z]) || supraRegel.has(z);
 	const einheiten = Object.keys(R).filter(einheit).length;
 	if (festsitzend && einheiten) {
 		const kiefer = new Set(Object.keys(R).filter(einheit).map((z) => z[0] <= "2" ? "OK" : "UK"));
@@ -28597,7 +28797,6 @@ var VERBLEND_V = {
 	ST: "STV",
 	T: "TV",
 	T2: "T2V",
-	A: "ABV",
 	KM: "KV",
 	KMH: "KVH",
 	BM: "BV",
@@ -28607,7 +28806,6 @@ var VERBLEND_V = {
 	STM: "STV",
 	TM: "TV",
 	T2M: "T2V",
-	ABM: "ABV",
 	KV: "KV",
 	KVH: "KVH",
 	BV: "BV",
@@ -28616,8 +28814,7 @@ var VERBLEND_V = {
 	SBV: "SBV",
 	STV: "STV",
 	TV: "TV",
-	T2V: "T2V",
-	ABV: "ABV"
+	T2V: "T2V"
 };
 var VERBLEND_M = {
 	K: "KM",
@@ -28646,10 +28843,7 @@ var VERBLEND_M = {
 	TM: "TM",
 	T2: "T2M",
 	T2V: "T2M",
-	T2M: "T2M",
-	A: "ABM",
-	ABV: "ABM",
-	ABM: "ABM"
+	T2M: "T2M"
 };
 var VERBLEND_OHNE = {
 	KV: "K",
@@ -28669,9 +28863,7 @@ var VERBLEND_OHNE = {
 	TV: "T",
 	TM: "T",
 	T2V: "T2",
-	T2M: "T2",
-	ABV: "A",
-	ABM: "A"
+	T2M: "T2"
 };
 function codeFuerVerblendung(code, zahn, art) {
 	const c = code.trim().toUpperCase();
@@ -28718,7 +28910,7 @@ function verblendungLage(plan) {
 			voll = true;
 			continue;
 		}
-		if (/V$/.test(c) || c === "KVH" || c === "ABV") {
+		if (/V$/.test(c) || c === "KVH") {
 			irgend = true;
 			if (!imVerblendbereich(z)) aussen = true;
 		}
@@ -29446,6 +29638,15 @@ function brueckeVerstehen(t, a) {
 	if (!glieder.length && pfeiler.length === 2 && kieferVon(pfeiler[0]) === kieferVon(pfeiler[1])) dazu(zahnSpanne(pfeiler[0], pfeiler[1]).slice(1, -1));
 	a.pfeiler = pfeiler;
 	a.glieder = glieder;
+	if (ADHAESIV_WORT.test(t) && !spannen.length) {
+		const m = t.match(/fl(?:ü|ue)g\S*(?:\s+(?:adh(?:ä|ae)siv|klebe|maryland)\S*)?\s+(?:an|am|auf)\s+(?:zahn\s+)?([1-4][1-8](?:\s+und\s+[1-4][1-8])?)\b/);
+		const fluegel = m ? nummern(m[1]) : [];
+		const rest = [...new Set(nummern(t))].filter((z) => !fluegel.includes(z));
+		if (fluegel.length && rest.length) {
+			a.pfeiler = fluegel;
+			a.glieder = rest;
+		}
+	}
 }
 var BEFUND_BEGINN = /\b(?:ersetz\w*|(?:es )?fehl\w*|vorhanden|extrah\w*|entfern\w*)\b/;
 /** „… und die Zähne 14 bis 17 ersetzen“: ab hier stehen Befund-Zähne, das Verb folgt erst am Ende */
@@ -29905,7 +30106,27 @@ function planAusAuftrag(auftrag, befundRoh, optionen = {}) {
 		const frage = weitereLueckeFragen(auftrag, teile, befund, tp);
 		if (frage) return frage;
 	}
-	return planRechnen(auftrag, teile, befund, tp, hinweise, optionen);
+	const ergebnis = planRechnen(auftrag, teile, befund, tp, hinweise, optionen);
+	const offen = teile.some(adhaesivBestellt) && ergebnis.hinweise.find((h) => h.includes("Adhäsivbrücke") && h.includes("Zeile R und Festzuschuss bleiben leer"));
+	if (offen) return adhaesivFrage([offen.replace(/\s*Für diese Planung lässt sich.*$/, "").replace(/\s*Die Planungshilfe der KZBV \(DPF 3\.2\.3\) nimmt diese Planung nicht an\..*$/, "").replace(/\.$/, "")], teile.find(adhaesivBestellt));
+	return ergebnis;
+}
+/** Bestellt ist eine Adhäsivbrücke (Klebebrücke, Marylandbrücke) – nicht die übliche Brücke mit Ankerkronen */
+var ADHAESIV_WORT = /adh(?:ä|ae)siv|klebe[- ]?br(?:ü|ue)cke|maryland/i;
+var adhaesivBestellt = (a) => a.versorgung === "bruecke" && ADHAESIV_WORT.test(a.text);
+/**
+* Die bestellte Adhäsivbrücke nimmt die Planungshilfe der KZBV (DPF 3.2.3) so nicht an (siehe adhaesiv.ts). Still die übliche
+* Brücke zu planen wäre eine andere Versorgung, als bestellt ist – deshalb die Rückfrage (Entscheidung 30.11.2026).
+*/
+function adhaesivFrage(gruende, auftrag) {
+	const [a, b] = auftrag.pfeiler;
+	const beispiel = a && b ? `Brücke von ${a} auf ${b}` : "Brücke von 11 auf 22";
+	return {
+		status: "rueckfrage",
+		grund: "adhaesiv",
+		zaehne: auftrag.glieder ?? [],
+		frage: `Die Adhäsivbrücke kann ich so nicht planen. ${gruende.join(". ")}. Die Planungshilfe der KZBV nimmt sie nur an, wenn sie einen oder zwei nebeneinander fehlende Schneidezähne ersetzt und die Flügel an Zähnen ohne Befund oder mit intakter Krone sitzen. Soll es stattdessen eine übliche Brücke werden? Dann sagen Sie zum Beispiel: ${beispiel}.`
+	};
 }
 /** Brücke, Kronen, Implantatkronen, Inlays nennen ihre Zähne: die übrigen Lücken der geplanten Kiefer. */
 function lueckenAusserhalb(teile, befund, tp) {
@@ -29968,7 +30189,13 @@ function weitereLueckeFragen(auftrag, teile, befund, tp) {
 function brueckePlanen(auftrag, befund, tp, hinweise) {
 	const anker = auftrag.pfeiler;
 	const glieder = auftrag.glieder ?? [];
-	if (anker.length < 2 || !glieder.length || new Set([...anker, ...glieder].map(kieferVon)).size > 1) return {
+	const adhaesiv = adhaesivBestellt(auftrag);
+	if (adhaesiv && (anker.length < 1 || anker.length > 2 || !glieder.length || new Set([...anker, ...glieder].map(kieferVon)).size > 1)) return {
+		status: "rueckfrage",
+		grund: "pfeiler",
+		frage: "An welchen Zähnen sitzen die Flügel der Adhäsivbrücke, und welcher Zahn wird ersetzt – zum Beispiel: Adhäsivbrücke von 11 auf 22?"
+	};
+	if (!adhaesiv && (anker.length < 2 || !glieder.length || new Set([...anker, ...glieder].map(kieferVon)).size > 1)) return {
 		status: "rueckfrage",
 		grund: "pfeiler",
 		frage: "Von welchem bis zu welchem Zahn soll die Brücke gehen – zum Beispiel von 14 auf 16?"
@@ -29997,6 +30224,16 @@ function brueckePlanen(auftrag, befund, tp, hinweise) {
 	};
 	const keramik = !!(auftrag.werkstoff && WERKSTOFFE[auftrag.werkstoff].art === "keramik");
 	const vollverblendet = auftrag.verblendung === "voll";
+	if (adhaesiv) {
+		for (const z of anker) tp[z] = "A";
+		for (const z of glieder) tp[z] = keramik || vollverblendet || auftrag.form === "vollanatomisch" ? "ABM" : "ABV";
+		const pruefung = adhaesivPlanung((kieferVon(glieder[0]) === "OK" ? OBERKIEFER : UNTERKIEFER).filter((z) => befund[z] !== ")("), (z) => befund[z] ?? "", (z) => tp[z] ?? "");
+		if (pruefung.fehler.length) {
+			for (const z of [...anker, ...glieder]) delete tp[z];
+			return adhaesivFrage(pruefung.fehler, auftrag);
+		}
+		return;
+	}
 	if (implant) {
 		for (const z of anker) {
 			if (!(z in befund)) befund[z] = "f";
@@ -30578,7 +30815,7 @@ function aufZielpreis(plan, ziel, praxis = {}) {
 }
 //#endregion
 //#region src/clara/index.ts
-var ENGINE_STAND = "2026-11-30 07:05";
+var ENGINE_STAND = "2026-11-30 15:43";
 var ausKatalog = /* @__PURE__ */ new WeakMap();
 /** Eigenlabor-Katalog und Praxis-GOZ wie im Browser nach dem PVS-Abgleich (je Katalog einmal gebildet) */
 function katalogTeile(k, eigen) {
