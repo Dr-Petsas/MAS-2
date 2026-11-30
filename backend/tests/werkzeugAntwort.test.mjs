@@ -3,7 +3,11 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { euroSprech, zahlWort, summenSatz } from "../src/hkp/sprech.js";
 import { spanneSatz, reglerSatz } from "../src/hkp/zielpreis.js";
-import { AUSFUEHRUNG_FRAGEN, ausfuehrungAuswahl, betraege, inSchrift, werkzeugAntwort, wortZahl } from "../src/hkp/werkzeugAntwort.js";
+import * as E from "../src/vendor/hkp-engine.mjs";
+import {
+  AUSFUEHRUNG_FELDER, AUSFUEHRUNG_FRAGEN, PLANART_AUSWAHL, PLANART_MODUL, ausfuehrungAuswahl, ausfuehrungWorte, betraege, inSchrift,
+  kassePrivatAuswahl, planartModul, planartWort, werkzeugAntwort, wortZahl,
+} from "../src/hkp/werkzeugAntwort.js";
 
 test("wortZahl ist die Umkehrung von zahlWort", () => {
   for (let n = 0; n <= 30000; n++) assert.equal(wortZahl(zahlWort(n)), n, `${n}: ${zahlWort(n)}`);
@@ -51,6 +55,48 @@ test("Ausführung: der gesprochene Satz und die Auswahlpunkte kommen aus einer Q
   assert.deepEqual(ausfuehrungAuswahl(["implantatSystem"]), []);
 });
 
+// Wunsch bc-72f55c29, 30.11.2026: jede Ausführungsfrage nennt das Feld für die Antwort und je Punkt den Wert.
+test("Ausführung: feld und werte passen zu den Punkten; jeder Punkt ist das Wort, das die Engine als diesen Wert liest", () => {
+  const a = ausfuehrungAuswahl(["werkstoff", "abformung", "labor"]);
+  assert.deepEqual(a.map((x) => x.feld), ["werkstoff", "verblendung", "abformung", "labor"]);
+  assert.deepEqual(a.map((x) => x.werte), [["nem", "zirkon", "presskeramik", "hochgold"], ["teil", "vestibulaer", "voll"], ["scan", "abdruck"], ["praxis", "gewerbe"]]);
+  assert.deepEqual(ausfuehrungAuswahl(["werkstoff"], { nurTeleskope: true })[0], {
+    frage: AUSFUEHRUNG_FRAGEN.werkstoffTeleskop.frage, punkte: ["Nichtedelmetall", "Gold"], mehrere: false, feld: "werkstoff", werte: ["nem", "hochgold"],
+  });
+  for (const f of Object.values(AUSFUEHRUNG_FRAGEN)) {
+    assert.ok(AUSFUEHRUNG_FELDER.includes(f.feld), f.feld);
+    assert.equal(f.punkte.length, f.werte.length, f.frage);
+    f.punkte.forEach((p, i) => assert.equal(E.ausfuehrungIn(`Krone 16, ${p}`)[f.feld], f.werte[i], p));
+  }
+});
+
+test("ausfuehrungWorte: Wert oder Text des Punkts wird das Wort der Engine; Unbekanntes bleibt ohne Wirkung", () => {
+  assert.deepEqual(ausfuehrungWorte({ werkstoff: "zirkon", verblendung: "Vollverblendung", abformung: " SCAN ", labor: "gewerbe" }),
+    { werkstoff: "Zirkon", verblendung: "Vollverblendung", abformung: "Intraoralscan", labor: "Fremdlabor" });
+  assert.deepEqual(ausfuehrungWorte({ werkstoff: "Titan", labor: "", abformung: null, name: "zirkon" }), {});
+  assert.deepEqual(ausfuehrungWorte(undefined), {});
+});
+
+test("Planart: ein Wort je Planart in den Antworten (Name des Planers); im Aufruf gelten beide Schreibweisen", () => {
+  assert.deepEqual(PLANART_AUSWAHL.werte, ["hkp", "privat-kv", "privat-impl", "privat-kons", "kons-mkv", "privat-kb"]);
+  assert.equal(PLANART_AUSWAHL.punkte.length, PLANART_AUSWAHL.werte.length);
+  assert.deepEqual(kassePrivatAuswahl("planart").werte, ["hkp", "privat-kv"]);
+  assert.deepEqual(kassePrivatAuswahl().werte, ["hkp", "privat-kv"]);
+  assert.deepEqual(kassePrivatAuswahl("prothese").werte, ["kasse", "privat"]);
+  for (const [wort, modul] of Object.entries(PLANART_MODUL)) {
+    assert.equal(planartModul(wort), modul);
+    assert.equal(planartModul(modul), modul);
+    assert.equal(planartWort(modul), wort);
+    assert.equal(planartWort(wort), wort);
+  }
+  assert.equal(planartWort(" HKP "), "kasse");
+  assert.equal(planartModul("Kasse"), "hkp");
+  // Was keine Planart ist, bleibt, wie es kam: die Werkzeuge fragen dann nach der Planart.
+  assert.equal(planartWort("irgendwas"), "irgendwas");
+  assert.equal(planartModul("privat-par"), "privat-par");
+  assert.equal(planartWort(undefined), "");
+});
+
 test("werkzeugAntwort: Satz bleibt, Schrift, Kennung und Auswahl kommen dazu", () => {
   const satz = `Teleskop-HKP für Herrn Probe. ${summenSatz({ gesamt: 2144.01, festzuschuss: 1650.66, eigenanteil: 493.35 })}. Anlegen?`;
   const a = werkzeugAntwort({ ok: true, rueckfrage: "freigabe", message: satz, betraege: { gesamt: 2144.01, festzuschuss: 1650.66, eigenanteil: 493.35, zuschussProzent: 70 } });
@@ -62,7 +108,7 @@ test("werkzeugAntwort: Satz bleibt, Schrift, Kennung und Auswahl kommen dazu", (
   const planart = werkzeugAntwort({ ok: false, fehlt: "planart", message: "Welche Planart: …?" });
   assert.equal(planart.rueckfrage, "planart");
   assert.equal(planart.fehlt, "planart");
-  assert.deepEqual(planart.auswahl[0].werte, ["kasse", "privat", "impl", "kons", "mkv", "schiene"]);
+  assert.deepEqual(planart.auswahl[0].werte, ["hkp", "privat-kv", "privat-impl", "privat-kons", "kons-mkv", "privat-kb"]);
   assert.equal(planart.auswahl[0].punkte.length, 6);
 
   const versorgung = werkzeugAntwort({ ok: false, fehlt: "versorgung", message: "Welche Versorgung soll ich rechnen?" });

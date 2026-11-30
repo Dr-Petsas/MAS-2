@@ -54,7 +54,9 @@ import { kontoNachEmail, praxisRegistrieren, RegistrierungFehler, testaboFreigeb
 import { befundSatz, jahrgangWahl, vetternFrage, vorleseSatz, zahnBefundSatz } from "../hkp/vorlesen.js";
 import { befundMerken, entfernenMarken, kronenBefundAntwort, kronenBefundAuswahl, planartKorrigieren, rueckfrageMerken, zahnListe } from "../hkp/mitdenken.js";
 import { reglerSatz, spanneSatz, zielpreisAus } from "../hkp/zielpreis.js";
-import { AKTION_AUSWAHL, AUSFUEHRUNG_FRAGEN, ausfuehrungAuswahl, ausfuehrungFragen, werkzeugAntwort } from "../hkp/werkzeugAntwort.js";
+import {
+  AKTION_AUSWAHL, AUSFUEHRUNG_FRAGEN, ausfuehrungAuswahl, ausfuehrungFragen, ausfuehrungWorte, kassePrivatAuswahl, planartModul, planartWort, werkzeugAntwort,
+} from "../hkp/werkzeugAntwort.js";
 import { mitUndo } from "../clara/rueckgaengig.js";
 import { planSprache, planSpracheAn } from "../hkp/planSprache.js";
 import { abrechnungAntwort, antwortVerstehen, befundListe, fachEntscheiden, nackteNichtEntfernen, planIntent, befundSatz as befundAusAntwort } from "../hkp/antwortVerstehen.js";
@@ -243,7 +245,7 @@ const patientFrage = (a) => (a && typeof a === "object" && !a.rueckfrage ? { ...
 /** Beträge einer gerechneten, noch nicht angelegten Vorschau. Die Spanne wie im Satz auf ganze Euro. */
 function vorschauBetraege(vs) {
   if (!vs) return null;
-  if (vs.fall) return { teile: (vs.teile || []).map((t) => ({ planart: t.planart, ...(t.summen || {}) })) };
+  if (vs.fall) return { teile: (vs.teile || []).map((t) => ({ planart: planartModul(t.planart), ...(t.summen || {}) })) };
   const s = vs.summen || {};
   if (vs.sprachPlan) return { ...s, gesamt: SPRACH_PLAENE[vs.sprachPlan]?.betrag(s) };
   if (vs.privat) return s;
@@ -326,6 +328,19 @@ export function ausfuehrungRueckfrage(clientId, patient, auftragText, auftrag, e
   const z = entwurf.zusammenfassung;
   const nurTeleskope = z.teleskope.length > 0 && !z.kronen.length && !z.implantatkronen.length;
   return { ok: true, rueckfrage: "ausfuehrung", fehlt, auswahl: ausfuehrungAuswahl(fehlt, { nurTeleskope }), message: ausfuehrungFrage(fehlt, { nurTeleskope, system }) };
+}
+
+/**
+ * Antworten auf die Ausführungsfragen als Felder des Werkzeugs (werkstoff, verblendung, abformung, labor): was der Auftrag
+ * nicht selbst nennt, steht danach in den Worten der Engine im Auftrag. Gelesen und gerechnet wird wie bisher von ihr.
+ */
+export function mitAusfuehrung(versorgung, b) {
+  const text = String(versorgung || "").trim();
+  const worte = ausfuehrungWorte(b);
+  if (!Object.keys(worte).length) return text;
+  const gesagt = E.ausfuehrungIn(text);
+  const dazu = Object.entries(worte).filter(([k]) => !gesagt[k]).map(([, wort]) => wort);
+  return dazu.length ? [text.replace(/[,.\s]+$/, ""), ...dazu].filter(Boolean).join(", ") : text;
 }
 
 const ausfuehrungText = (plan) => (plan?.positionen?.length ? E.ausfuehrungSatz(E.ausfuehrungVon(plan)) : "");
@@ -2218,7 +2233,7 @@ async function fachRechnen(clientId, patient, b, st, p, { privat, sagen, nurVors
   const ohneRegel = alsPrivat ? "" : ohneRegelversorgung(r);
   if (ohneRegel) return { rueck: `Die Engine kann "${st.plan}" mit diesem Befund nicht rechnen: ${ohneRegel}`, frage: ohneRegel, grund: "regelversorgung" };
   const frage = alsPrivat ? null : ausfuehrungRueckfrage(clientId, patient, st.plan, auftrag, r, system);
-  if (frage) return { rueck: `Vor dem Rechnen fehlt die Ausführung (einmal fragen, sonst gilt der Praxis-Standard): ${frage.message}`, frage: frage.message, auswahl: frage.auswahl };
+  if (frage) return { rueck: `Vor dem Rechnen fehlt die Ausführung (einmal fragen, sonst gilt der Praxis-Standard): ${frage.message}`, frage: frage.message, auswahl: frage.auswahl, grund: "ausfuehrung" };
   const jetzt = new Date().toISOString();
   const name = p.name || "";
   const befund = {
@@ -3273,11 +3288,14 @@ router.post("/tools/plan-rechnen", async (req, res) => {
     });
     const entwicklung = entwicklungAntwort(b);
     if (entwicklung) return res.json(entwicklung);
-    const planart = String(b.planart || "").trim().toLowerCase();
+    // Im Aufruf gilt das kurze Wort wie der Name des Planers ("kasse" wie "hkp"); gerechnet wird mit dem kurzen.
+    const planart = planartWort(b.planart);
+    if (b.planart !== undefined) b.planart = planart;
     let versorgung = String(b.versorgung || b.auftrag || "").trim();
     if (!PLANARTEN.includes(planart)) return res.json({ ok: false, fehlt: "planart", message: PLANART_FRAGE });
     const schiene = planart === "schiene" ? schieneAuftrag(b) : null;
     if (schiene && !versorgung) versorgung = schiene.vorlagen.join(", ") || "Schiene";
+    if (planart === "kasse" || planart === "privat") versorgung = mitAusfuehrung(versorgung, b);
     if (!versorgung) return res.json({ ok: false, fehlt: "versorgung", message: "Welche Versorgung soll ich rechnen?" });
     if (planart === "privat" && privatAus()) return res.json({ ok: false, message: PRIVAT_AUS_SATZ });
     if (SPRACH_PLAENE[planart]?.aus()) return res.json({ ok: false, message: SPRACH_PLAENE[planart].ausSatz });
@@ -3334,15 +3352,24 @@ router.post("/tools/plan-rechnen", async (req, res) => {
       return { ...y, ...(befundstand ? { befundstand } : {}), ...(extra ? { anweisung: extra } : {}) };
     };
     const praxisFuerFall = await praxisLaden(clientId).catch(() => ({ einstellungen: {} }));
-    if (verbundSatz(versorgung)) {
-      const x = fallRechnen({ versorgung, bonus: b.bonus, bonusAusBesuchen: b.bonusAusBesuchen, bonusHinweis: b.bonusHinweis }, {
+    // Implantation und Versorgung in einem Auftrag sind ein Fall aus mehreren Teilplänen. Die Antwort auf
+    // "Für die Versorgung: Kasse oder privat?" kommt im Feld prothese. sonst(): Antwort, wenn kein Fall daraus wird.
+    const protheseFeld = String(b.prothese || "").trim().toLowerCase();
+    const prothese = protheseFeld === "kasse" || protheseFeld === "privat" ? protheseFeld : "";
+    const alsFall = (sonst = null) => {
+      const x = fallRechnen({ versorgung, prothese, bonus: b.bonus, bonusAusBesuchen: b.bonusAusBesuchen, bonusHinweis: b.bonusHinweis }, {
         muster: false, befund: stand || {},
         patientDaten: patientFuerEngine(patient), patientLabel: patient.anredeLabel || "",
         akte: akteVon(patient), einstellungen: praxisFuerFall.einstellungen || {}, listen: praxisListen(praxisFuerFall),
         implantatSystem: implantatStandard(praxisFuerFall),
         praxisPlz: String(praxisFuerFall?.einstellungen?.praxisPlz || ""), kzvNr: String(praxisFuerFall?.einstellungen?.kzv || ""),
       });
-      if (x.status !== "ok") return res.json(mitMerken(mitKarte({ ok: true, rueckfrage: "engine", message: x.frage })));
+      if (sonst && !(x.status === "ok" && x.teile.length > 1)) return sonst();
+      if (x.status !== "ok") {
+        const frage = x.grund === "prothese" ? { rueckfrage: "fall", auswahl: [kassePrivatAuswahl("prothese")] }
+          : x.grund === "planart" ? { rueckfrage: "planart" } : { rueckfrage: "engine" };
+        return res.json(mitMerken(mitKarte({ ok: true, ...frage, message: x.frage })));
+      }
       const ohneRegel = fallOhneRegel(x.teile);
       if (ohneRegel) return res.json(mitMerken(mitKarte({ ok: true, rueckfrage: "engine", message: ohneRegel, offen: { grund: "regelversorgung", zaehne: [] } })));
       vorschauMerken(clientId, {
@@ -3352,7 +3379,8 @@ router.post("/tools/plan-rechnen", async (req, res) => {
         namenGesagt: [String(b.name || "").trim()], at: Date.now(),
       });
       return res.json(mitMerken(mitKarte({ ok: true, rueckfrage: "freigabe", message: x.message, cards: [x.card, card].filter(Boolean) })));
-    }
+    };
+    if (verbundSatz(versorgung)) return alsFall();
     if (!/(?<!\d)[1-4][1-8](?!\d)/.test(versorgung)) {
       const a = E.ausfuehrungIn(versorgung);
       if (a.werkstoff || a.abformung || a.labor || a.verblendung || a.implantatSystem) {
@@ -3367,7 +3395,10 @@ router.post("/tools/plan-rechnen", async (req, res) => {
       const korrektur = planartKorrigieren(art, versorgung, stand);
       if (korrektur?.antwort) {
         const befundstand = befundMerken(stand);
-        return res.json(mitKarte({ ...korrektur.antwort, ...(befundstand ? { befundstand } : {}), ...(korrektur.hinweis ? { anweisung: korrektur.hinweis } : {}) }));
+        const fragen = () => res.json(mitKarte({ ...korrektur.antwort, ...(befundstand ? { befundstand } : {}), ...(korrektur.hinweis ? { anweisung: korrektur.hinweis } : {}) }));
+        // Die Frage nach Kasse oder privat für die Versorgung ist schon beantwortet: Chirurgie und Versorgung zusammen rechnen.
+        const beantwortet = prothese && (korrektur.antwort.auswahl || []).some((a) => a.feld === "prothese");
+        return beantwortet ? alsFall(fragen) : fragen();
       }
       if (korrektur?.planart && korrektur.planart !== art) {
         log.info?.(`[hkp] plan-rechnen ${art} -> ${korrektur.planart}: Versorgung auf vorhandenen Implantaten`);
@@ -3537,7 +3568,8 @@ router.post("/tools/fall-rechnen", async (req, res) => {
       kzvNr: String(praxis?.einstellungen?.kzv || ""),
     });
     if (x.status !== "ok") {
-      return res.json({ ok: true, rueckfrage: "engine", message: x.frage, ...(x.karte ? { card: x.karte } : {}), ...(befundCard ? { cards: [befundCard] } : {}) });
+      const frage = x.grund === "prothese" ? { rueckfrage: "fall", auswahl: [kassePrivatAuswahl("prothese")] } : { rueckfrage: "engine" };
+      return res.json({ ok: true, ...frage, message: x.frage, ...(x.karte ? { card: x.karte } : {}), ...(befundCard ? { cards: [befundCard] } : {}) });
     }
     const ohneRegel = muster ? "" : fallOhneRegel(x.teile);
     if (ohneRegel) return res.json({ ok: true, rueckfrage: "engine", message: ohneRegel, offen: { grund: "regelversorgung", zaehne: [] }, ...(befundCard ? { cards: [befundCard] } : {}) });

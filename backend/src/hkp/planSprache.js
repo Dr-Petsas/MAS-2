@@ -8,6 +8,7 @@ import { randomUUID } from "node:crypto";
 import { log } from "../log.js";
 import { euroSprech, liste } from "./sprech.js";
 import { blickSaeubern, meldungenZahl, mitAusschluessen } from "./planKi.js";
+import { inSchrift, planartModul } from "./werkzeugAntwort.js";
 
 const basis = () => String(process.env.PLANR_URL || "https://planr.pickadoc.de").trim().replace(/\/+$/, "");
 const schluessel = () => String(process.env.PLANR_HKP_KEY || "").trim();
@@ -122,11 +123,40 @@ function planSatz(z, namen) {
   return `${namen[z.modul] || z.modul}${z.modul === "hkp" ? "" : ` ${z.nummer}`}${wann ? ` vom ${wann}` : ""}`;
 }
 
+const uhrzeitDe = (iso) => {
+  const d = new Date(iso);
+  return Number.isNaN(d.getTime()) ? "" : `${d.getHours()}:${String(d.getMinutes()).padStart(2, "0")} Uhr`;
+};
+
+/**
+ * Die Pläne einer Auswahl, jeder für sich erkennbar (Live 29.11.2026: drei Punkte "Heil- und Kostenplan vom 29.11.").
+ * Heißen zwei gleich, kommt dazu, was sie trennt: erst die Versorgung, dann die Uhrzeit der letzten Änderung, dann der Betrag.
+ */
+export function planSaetze(kand, namen) {
+  let saetze = kand.map((z) => planSatz(z, namen));
+  const mehrfach = (s) => saetze.filter((x) => x === s).length > 1;
+  const zusaetze = [
+    (z) => String(z.hkp?.versorgungText || "").trim(),
+    (z) => uhrzeitDe(z.geaendert),
+    (z) => (z.betrag ? `${z.modul === "hkp" ? "Eigenanteil " : ""}${euroSprech(z.betrag)}` : ""),
+  ];
+  for (const zusatz of zusaetze) {
+    if (!saetze.some(mehrfach)) break;
+    const gleich = saetze.map(mehrfach);
+    saetze = saetze.map((s, i) => {
+      const t = gleich[i] ? zusatz(kand[i]) : "";
+      return t ? `${s}, ${t}` : s;
+    });
+  }
+  return saetze;
+}
+
 /** Welcher Plan ist gemeint? Name, Planart und Nummer grenzen ein; sonst der zuletzt besprochene. */
 async function waehlen(clientId, b, d, namen) {
   const { liste: alle, planrOk, meldung } = await ziele(clientId, d);
   const name = String(b.name || "").trim();
-  const art = String(b.planart || "").trim().toLowerCase();
+  // Im Aufruf gilt das kurze Wort von /tools/plan-rechnen wie der Name des Planers ("kasse" wie "hkp").
+  const art = planartModul(b.planart);
   const nummer = String(b.nummer || "").trim();
   // Die Kennung aus einer früheren Antwort (Feld plan) trifft den Plan ohne Umweg über den Namen.
   const direkt = String(b.plan || "").trim();
@@ -139,9 +169,12 @@ async function waehlen(clientId, b, d, namen) {
       return { antwort: { ok: true, rueckfrage: "patient", message: `${planrOk ? "" : `${meldung || "PlanR ist gerade nicht erreichbar."} `}Für ${name} finde ich keinen Plan. Sagen Sie mir bitte den Namen noch einmal, oder soll ich einen Plan anlegen?` } };
     }
   }
+  // Passt die genannte Planart auf keinen Plan des Patienten, stehen seine Pläne zur Wahl (statt "finde ich nicht").
+  let artFehlt = "";
   if (art && namen[art]) {
     const nach = kand.filter((z) => z.modul === art);
-    if (nach.length || name) kand = nach;
+    if (nach.length) kand = nach;
+    else if (name && kand.length) artFehlt = namen[art];
   }
   if (nummer) {
     const ziff = nummer.replace(/\D/g, "");
@@ -155,20 +188,22 @@ async function waehlen(clientId, b, d, namen) {
     return { antwort: { ok: true, rueckfrage: "patient", message: "Um welchen Plan geht es – für welchen Patienten?" } };
   }
   if (!kand.length) return { antwort: { ok: true, message: `Einen solchen Plan finde ich${name ? ` für ${name}` : ""} nicht.` } };
-  if (kand.length > 1) {
+  if (kand.length > 1 || artFehlt) {
     const personen = [...new Set(kand.map((z) => z.patient))];
     if (personen.length > 1) {
       return { antwort: {
         ok: true, rueckfrage: "patient",
-        auswahl: [{ frage: "Wen meinen Sie?", punkte: personen.slice(0, 4), mehrere: false, feld: "name" }],
+        auswahl: [{ frage: "Wen meinen Sie?", punkte: personen.slice(0, 4), mehrere: false, feld: "name", werte: personen.slice(0, 4) }],
         message: `Dazu finde ich Pläne für ${liste(personen.slice(0, 4))}. Wen meinen Sie?`,
       } };
     }
-    const zeigen = kand.slice(0, 4).map((z) => planSatz(z, namen));
+    const zeigen = planSaetze(kand.slice(0, 4), namen);
     return { antwort: {
       ok: true, rueckfrage: "plan_wahl", plaene: kand.slice(0, 4).map(kennung),
-      auswahl: [{ frage: "Welchen Plan meinen Sie?", punkte: zeigen, mehrere: false, feld: "plan", werte: kand.slice(0, 4).map(kennung) }],
-      message: `Für ${kand[0].patient} gibt es ${liste(zeigen)}. Welchen Plan meinen Sie?`,
+      auswahl: [{ frage: "Welchen Plan meinen Sie?", punkte: zeigen.map(inSchrift), mehrere: false, feld: "plan", werte: kand.slice(0, 4).map(kennung) }],
+      message: artFehlt
+        ? `${artFehlt}: einen solchen Plan finde ich für ${kand[0].patient} nicht. Es gibt ${liste(zeigen)}. ${kand.length > 1 ? "Welchen Plan meinen Sie?" : "Meinen Sie den?"}`
+        : `Für ${kand[0].patient} gibt es ${liste(zeigen)}. Welchen Plan meinen Sie?`,
     } };
   }
   return { ziel: kand[0] };

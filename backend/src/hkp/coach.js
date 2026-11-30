@@ -243,10 +243,10 @@ export function teileAufloesen(body, { engineArt = false, akte = "" } = {}) {
   teile = teile.map((t) => (t.planart === "privat" || (engineArt && !t.planart)) && nurKons(t.versorgung)
     ? { ...t, planart: "kons" } : t);
   if (teile.some((t) => !t.planart && PROTHESE.test(t.versorgung))) {
-    return { teile, frage: "Für die Prothese: über die Kasse mit Festzuschuss, oder privat?" };
+    return { teile, frage: "Für die Prothese: über die Kasse mit Festzuschuss, oder privat?", grund: "prothese" };
   }
   if (teile.some((t) => !ARTEN.has(t.planart))) {
-    return { teile, frage: "Welche Planart: Kassen-HKP, privater Zahnersatz, Implantologie, private Kons, Füllungs-MKV oder Schiene privat?" };
+    return { teile, frage: "Welche Planart: Kassen-HKP, privater Zahnersatz, Implantologie, private Kons, Füllungs-MKV oder Schiene privat?", grund: "planart" };
   }
   return { teile, frage: "", versicherungQuelle };
 }
@@ -526,7 +526,7 @@ export function fallRechnen(body, ctx = {}) {
   const annahme = annahmeSatz(body, ctx);
   const akte = ctx.akte || akteVon(ctx.patientDaten);
   const auf = teileAufloesen(body || {}, { engineArt: Boolean(ctx.muster), akte: akte.versicherung });
-  if (auf.frage) return { status: "rueckfrage", frage: auf.frage };
+  if (auf.frage) return { status: "rueckfrage", frage: auf.frage, ...(auf.grund ? { grund: auf.grund } : {}) };
   const kasseText = auf.teile.filter((t) => t.planart === "kasse").map((t) => t.versorgung).join(" ");
   const kasseDabei = auf.teile.some((t) => t.planart === "kasse");
   let bonus = bonusAus(`${body?.versorgung || ""} ${kasseText}`, body?.bonus, akte.bonus)

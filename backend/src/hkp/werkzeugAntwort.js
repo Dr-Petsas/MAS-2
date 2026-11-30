@@ -89,23 +89,57 @@ export function betraege(roh) {
 
 const punkt = (frage, punkte, feld = "", werte = null) => ({ frage, punkte, mehrere: false, ...(feld ? { feld } : {}), ...(werte ? { werte } : {}) });
 
+/**
+ * Ein Wort je Planart in allen Antworten: der Name des Planers, wie er auch in der Plankennung steht ("hkp|…").
+ * Die kurzen Wörter, mit denen /tools/plan-rechnen bisher gerufen wird, gelten im Aufruf weiter.
+ */
+export const PLANART_MODUL = { kasse: "hkp", privat: "privat-kv", impl: "privat-impl", kons: "privat-kons", mkv: "kons-mkv", schiene: "privat-kb" };
+const PLANART_WORT = Object.fromEntries(Object.entries(PLANART_MODUL).map(([wort, modul]) => [modul, wort]));
+const kleinText = (v) => String(v ?? "").trim().toLowerCase();
+/** Planart im Aufruf -> Name des Planers ("kasse" -> "hkp"); ein Planername bleibt, wie er ist. */
+export const planartModul = (v) => PLANART_MODUL[kleinText(v)] || kleinText(v);
+/** Planart im Aufruf -> kurzes Wort, mit dem gerechnet wird ("hkp" -> "kasse"); ein kurzes Wort bleibt, wie es ist. */
+export const planartWort = (v) => PLANART_WORT[kleinText(v)] || kleinText(v);
+
 /** Die Frage nach der Planart: Text der Punkte und der Wert, den das Werkzeug dafür nimmt. */
 export const PLANART_AUSWAHL = punkt(
   "Welche Planart?",
   ["Kassen-HKP", "privater Zahnersatz", "Implantologie", "private Kons", "Füllungs-MKV", "Schiene privat"],
-  "planart", ["kasse", "privat", "impl", "kons", "mkv", "schiene"],
+  "planart", ["kasse", "privat", "impl", "kons", "mkv", "schiene"].map(planartModul),
 );
 
-export const kassePrivatAuswahl = (feld = "planart") => punkt("Über die Kasse oder privat?", ["Kasse", "privat"], feld, ["kasse", "privat"]);
+/** Kasse oder privat: als Planart die Namen der Planer, in einem anderen Feld (etwa prothese) die Wörter kasse und privat. */
+export const kassePrivatAuswahl = (feld = "planart") => punkt("Über die Kasse oder privat?", ["Kasse", "privat"], feld, feld === "planart" ? ["hkp", "privat-kv"] : ["kasse", "privat"]);
 
-/** Fragen zur Ausführung: der Satz, wie er gesprochen wird, und seine Punkte. Eine Quelle für beides. */
+/**
+ * Fragen zur Ausführung: der Satz, wie er gesprochen wird, seine Punkte, das Feld des Werkzeugs für die Antwort und
+ * je Punkt der Wert. Die Werte sind die der Engine (ausfuehrungIn); jeder Punkt ist das Wort, das die Engine als
+ * diesen Wert liest (tests/werkzeugAntwort.test.mjs hält beides zusammen).
+ */
 export const AUSFUEHRUNG_FRAGEN = {
-  werkstoff: { frage: "Welches Material – Nichtedelmetall, Zirkon, Presskeramik oder Gold?", punkte: ["Nichtedelmetall", "Zirkon", "Presskeramik", "Gold"] },
-  werkstoffTeleskop: { frage: "Teleskope in Nichtedelmetall oder Gold?", punkte: ["Nichtedelmetall", "Gold"] },
-  verblendung: { frage: "Teilverblendung, vestibuläre Verblendung oder Vollverblendung?", punkte: ["Teilverblendung", "vestibuläre Verblendung", "Vollverblendung"] },
-  abformung: { frage: "Intraoralscan oder konventioneller Abdruck?", punkte: ["Intraoralscan", "konventioneller Abdruck"] },
-  labor: { frage: "Eigenlabor oder Fremdlabor?", punkte: ["Eigenlabor", "Fremdlabor"] },
+  werkstoff: { feld: "werkstoff", frage: "Welches Material – Nichtedelmetall, Zirkon, Presskeramik oder Gold?", punkte: ["Nichtedelmetall", "Zirkon", "Presskeramik", "Gold"], werte: ["nem", "zirkon", "presskeramik", "hochgold"] },
+  werkstoffTeleskop: { feld: "werkstoff", frage: "Teleskope in Nichtedelmetall oder Gold?", punkte: ["Nichtedelmetall", "Gold"], werte: ["nem", "hochgold"] },
+  verblendung: { feld: "verblendung", frage: "Teilverblendung, vestibuläre Verblendung oder Vollverblendung?", punkte: ["Teilverblendung", "vestibuläre Verblendung", "Vollverblendung"], werte: ["teil", "vestibulaer", "voll"] },
+  abformung: { feld: "abformung", frage: "Intraoralscan oder konventioneller Abdruck?", punkte: ["Intraoralscan", "konventioneller Abdruck"], werte: ["scan", "abdruck"] },
+  labor: { feld: "labor", frage: "Eigenlabor oder Fremdlabor?", punkte: ["Eigenlabor", "Fremdlabor"], werte: ["praxis", "gewerbe"] },
 };
+export const AUSFUEHRUNG_FELDER = ["werkstoff", "verblendung", "abformung", "labor"];
+
+/**
+ * Antworten auf die Ausführungsfragen aus den Feldern des Werkzeugs: je Feld das Wort, das die Engine im Auftrag liest.
+ * Angenommen wird der Wert aus `werte` oder der Text des Punkts; alles andere bleibt ohne Wirkung.
+ */
+export function ausfuehrungWorte(b) {
+  const aus = {};
+  for (const k of AUSFUEHRUNG_FELDER) {
+    const v = String(b?.[k] ?? "").trim().toLowerCase();
+    if (!v) continue;
+    const f = AUSFUEHRUNG_FRAGEN[k];
+    const i = f.werte.includes(v) ? f.werte.indexOf(v) : f.punkte.findIndex((p) => p.toLowerCase() === v);
+    if (i >= 0) aus[k] = f.punkte[i];
+  }
+  return aus;
+}
 
 /** Welche Fragen zur Ausführung gestellt werden, in der Reihenfolge des Satzes. Das Implantatsystem ist eine offene Frage. */
 export function ausfuehrungFragen(fehlt, { nurTeleskope = false } = {}) {
@@ -117,7 +151,10 @@ export function ausfuehrungFragen(fehlt, { nurTeleskope = false } = {}) {
   ];
 }
 
-export const ausfuehrungAuswahl = (fehlt, o) => ausfuehrungFragen(fehlt, o).map((k) => punkt(AUSFUEHRUNG_FRAGEN[k].frage, AUSFUEHRUNG_FRAGEN[k].punkte));
+export const ausfuehrungAuswahl = (fehlt, o) => ausfuehrungFragen(fehlt, o).map((k) => {
+  const f = AUSFUEHRUNG_FRAGEN[k];
+  return punkt(f.frage, f.punkte, f.feld, f.werte);
+});
 
 export const AKTION_AUSWAHL = punkt(
   "Was soll ich an der Position ändern?",

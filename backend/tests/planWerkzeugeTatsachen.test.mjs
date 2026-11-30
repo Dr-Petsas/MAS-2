@@ -85,10 +85,16 @@ test("Rückfrage planart: Kennung und die Planarten als Auswahl; Rückfrage vers
   assert.equal(p.auswahl[0].mehrere, false);
   assert.equal(p.auswahl[0].feld, "planart");
   assert.equal(p.auswahl[0].punkte.length, p.auswahl[0].werte.length);
-  assert.ok(p.auswahl[0].werte.includes("kasse") && p.auswahl[0].werte.includes("privat"), JSON.stringify(p.auswahl[0].werte));
+  // Die Werte sind die Namen der Planer, wie sie auch in der Plankennung und im Feld planart der Ablage stehen.
+  assert.deepEqual(p.auswahl[0].werte, ["hkp", "privat-kv", "privat-impl", "privat-kons", "kons-mkv", "privat-kb"]);
   const v = await rufe("/tools/plan-rechnen", { planart: "mkv" });
   assert.equal(v.rueckfrage, "versorgung");
   assert.deepEqual(v.auswahl, []);
+  // Der Wert aus der Auswahl wird im Aufruf genommen wie das kurze Wort.
+  const m = await rufe("/tools/plan-rechnen", { planart: "kons-mkv" });
+  assert.equal(m.rueckfrage, "versorgung");
+  const fremd = await rufe("/tools/plan-rechnen", { planart: "privat-par", versorgung: "Komposit 37 o" });
+  assert.equal(fremd.rueckfrage, "planart");
 });
 
 test("Kassen-HKP: Beträge als Zahlen, Text mit Ziffern neben dem gesprochenen Satz, Ablegen meldet angelegt und die Plankennung", async () => {
@@ -208,6 +214,68 @@ test("Kronenbedürftigkeit: das Feld zahnbefund beantwortet die Frage; was sie n
     assert.deepEqual(zwei.offen, { grund: "krone_befund", zaehne: ["22"] });
     assert.deepEqual(aenderungen.at(-1), { 11: "kw" });
     assert.deepEqual(zwei.auswahl[0].werte, ["22 ww", "22 kw"]);
+  } finally {
+    offen = { ...start };
+    aenderungen.length = 0;
+  }
+});
+
+// Wünsche bc-72f55c29, 30.11.2026.
+test("Planart: der Name des Planers rechnet wie das kurze Wort", async () => {
+  const satz = { versorgung: "Brücke von 45 auf 47, ohne Bonus" };
+  const kurz = await rufe("/tools/plan-rechnen", { planart: "kasse", ...satz });
+  const lang = await rufe("/tools/plan-rechnen", { planart: "hkp", ...satz });
+  assert.equal(lang.rueckfrage, "freigabe", lang.message);
+  assert.deepEqual(lang.betraege, kurz.betraege);
+  assert.equal(lang.message, kurz.message);
+});
+
+test("Ausführung: jede Frage nennt feld und werte; die Antwort in den Feldern rechnet wie dieselbe Antwort im Satz", async () => {
+  const satz = "Brücke von 45 auf 47, ohne Bonus";
+  process.env.MAS_HKP_AUSFUEHRUNG_FRAGE = "1";
+  try {
+    const frage = await rufe("/tools/plan-rechnen", { planart: "hkp", versorgung: satz });
+    assert.equal(frage.rueckfrage, "engine", frage.message);
+    assert.deepEqual(frage.offen, { grund: "ausfuehrung", zaehne: [] });
+    assert.ok(frage.auswahl.length >= 3, JSON.stringify(frage.auswahl));
+    for (const a of frage.auswahl) {
+      assert.ok(["werkstoff", "verblendung", "abformung", "labor"].includes(a.feld), a.frage);
+      assert.equal(a.punkte.length, a.werte.length, a.frage);
+    }
+    // Die Antworten kommen als Werte der Auswahl zurück.
+    const felder = await rufe("/tools/plan-rechnen", { planart: "hkp", versorgung: satz, werkstoff: "zirkon", verblendung: "voll", abformung: "scan", labor: "gewerbe" });
+    assert.equal(felder.rueckfrage, "freigabe", felder.message);
+    const gesagt = await rufe("/tools/plan-rechnen", { planart: "hkp", versorgung: `${satz}, Zirkon, Vollverblendung, Intraoralscan, Fremdlabor` });
+    assert.deepEqual(felder.betraege, gesagt.betraege);
+    assert.equal(felder.message, gesagt.message);
+    // Eine andere Antwort ist ein anderer Plan: die Felder wirken.
+    const anders = await rufe("/tools/plan-rechnen", { planart: "hkp", versorgung: satz, werkstoff: "nem", abformung: "abdruck", labor: "praxis" });
+    assert.equal(anders.rueckfrage, "freigabe", anders.message);
+    assert.notEqual(anders.betraege.gesamt, felder.betraege.gesamt);
+    // Was der Satz selbst sagt, gilt vor dem Feld.
+    const satzGilt = await rufe("/tools/plan-rechnen", { planart: "hkp", versorgung: `${satz}, Zirkon, Vollverblendung, Intraoralscan, Fremdlabor`, werkstoff: "nem", labor: "praxis" });
+    assert.deepEqual(satzGilt.betraege, gesagt.betraege);
+  } finally {
+    process.env.MAS_HKP_AUSFUEHRUNG_FRAGE = "0";
+  }
+});
+
+test("Fall aus Implantation und Versorgung: die Frage nennt das Feld prothese, die Antwort darin rechnet beide Teile", async () => {
+  const satz = "Implantatversorgung UK mit 4 Implantaten an 32, 34, 42 und 44 inklusive der späteren All-on-4-Prothetik";
+  const frage = await rufe("/tools/plan-rechnen", { planart: "privat-impl", versorgung: satz });
+  assert.equal(frage.rueckfrage, "fall", frage.message);
+  assert.deepEqual(frage.auswahl, [{ frage: "Über die Kasse oder privat?", punkte: ["Kasse", "privat"], mehrere: false, feld: "prothese", werte: ["kasse", "privat"] }]);
+  const start = { ...offen };
+  try {
+    // Mit der Antwort fragt das Werkzeug nicht noch einmal nach Kasse oder privat; jetzt spricht die Engine (der Kiefer ist nicht zahnlos).
+    const weiter = await rufe("/tools/plan-rechnen", { planart: "privat-impl", versorgung: satz, prothese: "privat" });
+    assert.equal(weiter.rueckfrage, "engine", weiter.message);
+    assert.doesNotMatch(weiter.message, /Kasse/);
+    const fall = await rufe("/tools/plan-rechnen", { planart: "privat-impl", versorgung: satz, prothese: "privat", entfernen: "48, 47, 45, 44, 43, 42, 41, 31, 32, 33, 34, 35, 36, 37, 38" });
+    assert.equal(fall.rueckfrage, "freigabe", fall.message);
+    // Je Teilplan dasselbe Wort wie überall: der Name des Planers.
+    assert.deepEqual(fall.betraege.teile.map((t) => t.planart), ["privat-impl", "privat-kv"]);
+    for (const t of fall.betraege.teile) assert.ok(Object.values(t).some((v) => typeof v === "number" && v > 0), JSON.stringify(t));
   } finally {
     offen = { ...start };
     aenderungen.length = 0;

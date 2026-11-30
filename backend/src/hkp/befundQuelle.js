@@ -113,14 +113,18 @@ async function planrBefund(clientId, patient, { body = null, ms, pfad = "/api/in
       ...(body ? { body: JSON.stringify(body) } : {}),
       signal: AbortSignal.timeout(ms),
     });
-    const d = await r.json().catch(() => ({}));
+    const d = await r.json().catch(() => null);
     if (r.ok && d?.ok) return d;
-    // Ohne PVS-Namen ist die Praxis keine PlanR-Praxis bzw. dort ist kein Praxisprogramm eingestellt.
-    return d?.pvs ? { ok: false, pvs: String(d.pvs), meldung: String(d.meldung || `HTTP ${r.status}`) } : null;
+    if (d?.pvs) return { ok: false, pvs: String(d.pvs), meldung: String(d.meldung || `HTTP ${r.status}`) };
+    // PlanR selbst hat geantwortet und nennt kein Praxisprogramm: keine PlanR-Praxis bzw. dort ist keins eingestellt.
+    // Keine lesbare Antwort oder ein Serverfehler (PlanR startet neu, Proxy antwortet statt PlanR) ist ein Aussetzer
+    // und kein fehlendes Praxisprogramm (Live 30.11.2026, 00:38: Deploy von PlanR, Clara meldete "kein Praxisprogramm angebunden").
+    return d && r.status < 500 ? null : planrAussetzer();
   } catch {
-    return body ? { ok: false, pvs: "", meldung: "PlanR antwortet gerade nicht." } : null;
+    return planrAussetzer();
   }
 }
+const planrAussetzer = () => ({ ok: false, pvs: "", meldung: "PlanR antwortet gerade nicht.", aussetzer: true });
 
 const obj = (x) => (x && typeof x === "object" && !Array.isArray(x) ? x : {});
 
@@ -153,6 +157,7 @@ export async function karteiNotiz(clientId, patient, text, wer = "") {
  */
 const befundFrisch = new Map();
 const BEFUND_FRISCH_MS = 90_000;
+const BEFUND_FEHLT_MS = 10_000;
 const befundSchluessel = (clientId, patient) => `${clientId}|${JSON.stringify(pvsKennung(patient))}`;
 function befundCacheWeg(clientId) {
   for (const key of befundFrisch.keys()) if (key.startsWith(`${clientId}|`)) befundFrisch.delete(key);
@@ -161,7 +166,9 @@ function befundCacheWeg(clientId) {
 export async function pvsBefund(clientId, patient) {
   const key = befundSchluessel(clientId, patient);
   const alt = befundFrisch.get(key);
-  if (alt && Date.now() - alt.at < BEFUND_FRISCH_MS) return alt.wert;
+  // Ein Fehlschlag (Aussetzer, Bridge kurz weg) gilt nur wenige Sekunden: sonst meldete Clara ihn noch anderthalb Minuten,
+  // nachdem PlanR laengst wieder da war.
+  if (alt && Date.now() - alt.at < (alt.wert && !alt.wert.ok ? BEFUND_FEHLT_MS : BEFUND_FRISCH_MS)) return alt.wert;
   const d = await planrBefund(clientId, patient, { ms: 4000 });
   const wert = !d?.ok ? d : {
     ok: true, pvs: String(d.pvs || "dem Praxisprogramm"), datum: String(d.datum || ""),
@@ -291,7 +298,7 @@ export function neuFrage(kiefer, pvsName, vorweg = "") {
 }
 
 const pvsDatum = (p) => (p.datum ? ` vom ${datumDe(p.datum)}` : "");
-const pvsFehler = (p) => (p ? `Den Befund aus ${p.pvs} kann ich gerade nicht lesen: ${p.meldung} ` : "");
+const pvsFehler = (p) => (p ? `Den Befund aus ${p.pvs || "dem Praxisprogramm"} kann ich gerade nicht lesen: ${p.meldung} ` : "");
 
 /** Rueckfrage nach der Quelle; das Praxisprogramm mit Namen und Datum */
 export function quelleFrage(patient, { p, l, gesagt = false }) {

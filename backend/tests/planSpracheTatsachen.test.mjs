@@ -94,6 +94,53 @@ test("mehrere Pläne: Rückfrage plan_wahl mit den Kennungen zur Auswahl", async
   assert.equal(niemand.rueckfrage, "patient");
 });
 
+// Wünsche bc-72f55c29, 30.11.2026.
+test("Planart ohne passenden Plan: die Pläne des Patienten stehen zur Wahl, keiner wird stillschweigend genommen", async () => {
+  const vorher = gefragt.length;
+  for (const planart of ["privat-kv", "privat"]) {
+    const r = await planSprache(CID, { name: "Privattest", planart, text: "Was kostet das?" }, d);
+    assert.equal(r.rueckfrage, "plan_wahl", r.message);
+    assert.deepEqual([...r.plaene].sort(), ["privat-kb|KB-2026-0032", "privat-par|PAR-2026-0031"]);
+    assert.deepEqual(r.auswahl[0].werte, r.plaene);
+    assert.equal(r.auswahl[0].feld, "plan");
+    assert.match(r.message, /einen solchen Plan finde ich für Petra Privattest nicht\. Es gibt .+ Welchen Plan meinen Sie\?$/);
+  }
+  assert.equal(gefragt.length, vorher, "ohne gewählten Plan läuft kein Zug");
+  // Ein einziger Plan anderer Art wird ebenfalls nur angeboten.
+  lager.get("privat-kb|KB-2026-0032").weg = true;
+  try {
+    const einer = await planSprache(CID, { name: "Privattest", planart: "hkp", text: "Was kostet das?" }, d);
+    assert.equal(einer.rueckfrage, "plan_wahl", einer.message);
+    assert.deepEqual(einer.plaene, ["privat-par|PAR-2026-0031"]);
+    assert.match(einer.message, /Meinen Sie den\?$/);
+    assert.equal(gefragt.length, vorher);
+  } finally {
+    lager.get("privat-kb|KB-2026-0032").weg = false;
+  }
+});
+
+test("Planart im Aufruf: das kurze Wort von plan-rechnen gilt wie der Name des Planers", async () => {
+  const kurz = await planSprache(CID, { name: "Privattest", planart: "schiene", text: "Was steht im Plan?" }, d);
+  assert.equal(kurz.plan, "privat-kb|KB-2026-0032");
+  assert.equal(kurz.planart, "privat-kb");
+  const lang = await planSprache(CID, { name: "Privattest", planart: "privat-kb", text: "Was steht im Plan?" }, d);
+  assert.equal(lang.plan, kurz.plan);
+});
+
+test("Wen meinen Sie: die Namen stehen als punkte und als werte zum Feld name", async () => {
+  const plan = S.neu("privat-kb");
+  lager.set("privat-kb|KB-2026-0040", { karte: { modul: "privat-kb", nummer: "KB-2026-0040", patient: "Paul Privattest", betrag: S.bewerten("privat-kb", plan).betrag, status: "entwurf", geaendert: "2026-11-18T10:00:00.000Z" }, plan, stand: "2026-11-18T10:00:00.000Z", weg: false });
+  try {
+    const r = await planSprache(CID, { name: "Privattest", text: "Was kostet das?" }, d);
+    assert.equal(r.rueckfrage, "patient", r.message);
+    assert.equal(r.auswahl.length, 1);
+    assert.equal(r.auswahl[0].feld, "name");
+    assert.deepEqual([...r.auswahl[0].punkte].sort(), ["Paul Privattest", "Petra Privattest"]);
+    assert.deepEqual(r.auswahl[0].werte, r.auswahl[0].punkte);
+  } finally {
+    lager.delete("privat-kb|KB-2026-0040");
+  }
+});
 test("Korrekturlauf vom Aufrufer geht in jeden Zug mit; die Antwort trägt pruefung", async () => {
   antworten = () => ({ ok: true, art: "auskunft", antwort: "Geprüft.", schritte: [], pruefung: false });
   const r = await planSprache(CID, { ...par, text: "Plan prüfen", korrektur: true }, d);
