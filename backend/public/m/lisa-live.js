@@ -100,7 +100,7 @@ export function mountLisaLive(host, { getAuth, onClaraHold, onReleaseMic } = {})
     <div class="ll-lines" data-ll-lines><div class="ll-empty">Noch kein Wort — Lisa wählt.</div></div>
     <div class="ll-actions">
       <button type="button" class="ll-btn take" data-ll-take>Gespräch übernehmen</button>
-      <div class="ll-hint" data-ll-hint>Ein Tipp — Sie sprechen hier weiter. Lisa wird stumm. Clara hört nicht zu.</div>
+      <div class="ll-hint" data-ll-hint>Ein Tipp — Sie sprechen hier weiter, Lisa wird stumm. Bis dahin reden Sie mit Clara normal weiter.</div>
       <div class="ll-sms-fix" data-ll-sms-fix>
         <label for="ll-sms-phone">Nummer nachtragen</label>
         <input id="ll-sms-phone" data-ll-sms-phone type="tel" inputmode="tel" autocomplete="tel"
@@ -163,6 +163,15 @@ export function mountLisaLive(host, { getAuth, onClaraHold, onReleaseMic } = {})
     voiceCall = null;
     try { voiceDevice?.destroy(); } catch { /* schon tot */ }
     voiceDevice = null;
+    uebernahmeEnde();
+  }
+
+  // Clara bleibt im Gespraech, solange Lisa telefoniert (Michael 01.12.2026). Stumm wird sie nur, solange der
+  // Chef selbst in Lisas Leitung ist (Gespraech uebernehmen); danach ist sie sofort wieder da.
+  function uebernahmeEnde() {
+    if (!host.classList.contains("is-takeover")) return;
+    host.classList.remove("is-takeover");
+    setHold(false);
   }
 
   function hide() {
@@ -172,6 +181,7 @@ export function mountLisaLive(host, { getAuth, onClaraHold, onReleaseMic } = {})
     if (stepTimer) { clearTimeout(stepTimer); stepTimer = 0; }
     hangupVoice();
     if (wasOn) setHold(false);
+    host.classList.remove("is-takeover");
   }
 
   function paint(snap, card) {
@@ -195,7 +205,7 @@ export function mountLisaLive(host, { getAuth, onClaraHold, onReleaseMic } = {})
     if (els.hint) {
       els.hint.textContent = phase === "takeover"
         ? "Lisa ist stumm — Sie sprechen hier. Zurück legt auf."
-        : "Ein Tipp — Sie sprechen hier weiter. Lisa wird stumm. Clara hört nicht zu.";
+        : "Ein Tipp — Sie sprechen hier weiter, Lisa wird stumm. Bis dahin reden Sie mit Clara normal weiter.";
     }
 
     const rows = Array.isArray(snap.transcript) ? snap.transcript : [];
@@ -269,13 +279,15 @@ export function mountLisaLive(host, { getAuth, onClaraHold, onReleaseMic } = {})
       voiceCall = await voiceDevice.connect({
         params: { clientId: auth.clientId, taskId },
       });
+      host.classList.add("is-takeover");
+      setHold(true);
       els.phase.textContent = PHASE.takeover;
       els.phase.classList.add("is-talk");
       els.phase.classList.remove("is-end");
       els.take.hidden = true;
       if (els.hint) els.hint.textContent = "Lisa ist stumm — Sie sprechen hier. Zurück legt auf.";
       if (!timer) timer = setInterval(() => poll({}), 2500);
-      voiceCall.on("disconnect", () => { voiceCall = null; });
+      voiceCall.on("disconnect", () => { voiceCall = null; uebernahmeEnde(); });
     } catch (err) {
       await hangupVoice();
       els.take.disabled = false;
@@ -427,14 +439,13 @@ export function mountLisaLive(host, { getAuth, onClaraHold, onReleaseMic } = {})
         els.hint.hidden = false;
         els.hint.textContent = preview
           ? "Clara fragt, ob das die richtige Person ist. Noch wird niemand angerufen."
-          : "Ein Tipp — Sie sprechen hier weiter. Lisa wird stumm. Clara hört nicht zu.";
+          : "Ein Tipp — Sie sprechen hier weiter, Lisa wird stumm. Bis dahin reden Sie mit Clara normal weiter.";
       }
       if (els.smsFix) els.smsFix.classList.remove("is-on");
       host.classList.add("is-on");
-      // 14.08.2026 (Live 20:11): Bei "scheduled" laeuft KEIN Anruf — der
-      // Hold wuergte genau die Ansage ab, die das Einplanen erklaert hat.
-      // Hold nur, wenn Lisa wirklich waehlt/spricht.
-      setHold(!preview && card?.status !== "scheduled");
+      // 01.12.2026 (Michael): Waehrend Lisa telefoniert, laeuft das Gespraech mit Clara weiter, und Clara meldet
+      // Lisas Ergebnis von selbst. Frueher schaltete die Karte Clara hier stumm (Hold) und gab sie erst bei
+      // "Zurueck" wieder frei: Clara schwieg nach jeder Delegation. Stumm nur noch bei "Gespraech uebernehmen".
       paint({
         phase: preview ? "confirm" : (card.status === "scheduled" ? "scheduled" : "dialing"),
         phone: card.phone,
@@ -453,5 +464,6 @@ export function mountLisaLive(host, { getAuth, onClaraHold, onReleaseMic } = {})
     },
     stop: hide,
     isOn: () => host.classList.contains("is-on"),
+    isTakeover: () => host.classList.contains("is-takeover"),
   };
 }

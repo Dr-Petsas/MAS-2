@@ -1938,7 +1938,7 @@
   <script type="module">
     import { Room, RoomEvent, Track } from "https://cdn.jsdelivr.net/npm/livekit-client@2.7.5/dist/livekit-client.esm.mjs";
     import { mountClaraChat, renderOverviewCard } from "/m/clara-chat.js?v=karten-7";
-    import { mountLisaLive } from "/m/lisa-live.js?v=8";
+    import { mountLisaLive } from "/m/lisa-live.js?v=9";
     import { bindCrewChips } from "/m/crew.js?v=1";
 
     const qs = new URLSearchParams(location.search);
@@ -2069,7 +2069,8 @@
         claraHoldForLisa(false);
         return;
       }
-      claraHoldForLisa(isLandscape() || flipped);
+      // Stumm nur, solange der Chef Lisas Gespraech uebernommen hat (lisa-live.js, 01.12.2026).
+      claraHoldForLisa(!!document.getElementById("lisaLiveHost")?.classList.contains("is-takeover"));
     }
     function setFlipped(on) {
       flipped = !!on;

@@ -563,7 +563,7 @@
     import { Room, RoomEvent, Track } from "https://cdn.jsdelivr.net/npm/livekit-client@2.7.5/dist/livekit-client.esm.mjs";
     // ?v= bustet den HTTP-Cache installierter PWAs beim Modul-Update.
     import { mountClaraChat, renderOverviewCard } from "/m/clara-chat.js?v=karten-7";
-    import { mountLisaLive } from "/m/lisa-live.js?v=8";
+    import { mountLisaLive } from "/m/lisa-live.js?v=9";
     import { bindCrewChips } from "/m/crew.js?v=1";
 
     const qs = new URLSearchParams(location.search);
@@ -741,8 +741,9 @@
       try { room?.localParticipant?.setMicrophoneEnabled(false); } catch { /* Track fehlt */ }
     }
     function syncClaraHoldToLisaFlip() {
-      const lisaOn = !!document.getElementById("lisaLiveHost")?.classList.contains("is-on");
-      claraHoldForLisa(lisaOn && flipped);
+      // Stumm nur, solange der Chef Lisas Gespraech uebernommen hat (lisa-live.js, 01.12.2026).
+      const host = document.getElementById("lisaLiveHost");
+      claraHoldForLisa(!!host?.classList.contains("is-on") && !!host?.classList.contains("is-takeover"));
     }
 
     function setFlipped(on) {
