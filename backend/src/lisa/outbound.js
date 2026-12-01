@@ -620,6 +620,42 @@ async function telefonkiOutboundCall(clientId, { taskId, to, auftrag, name, book
   }
 }
 
+// Wortlaut eines Anrufs von Lisa V8 (GET /anruf/{id}, id = outboundUuid aus /api/outbound/dial). Lisa haelt ihn nur
+// im Speicher: MAS holt ihn waehrend des Anrufs (Live-Ansicht) und beim Abschluss und legt ihn am Auftrag ab
+// (Michael 01.12.2026: "Unter MAS Lisa fehlen die Transkripte"). Vorher kam der Wortlaut nur ueber ElevenLabs.
+
+/** Zeilen aus dem Stand von Lisa V8 in der Form von transcriptItems (rein). */
+export function lisaV8Zeilen(stand) {
+  return (Array.isArray(stand?.zuege) ? stand.zuege : [])
+    .map((z) => ({ role: z?.wer === "lisa" ? "agent" : "user", message: String(z?.text || "").trim(), timeInCallSecs: -1 }))
+    .filter((z) => z.message);
+}
+
+/** Dieselben Zeilen als transcriptText ("Lisa: ..." / "Angerufener: ...", liest getLisaTaskDetail zurueck) (rein). */
+export function lisaV8Text(zeilen) {
+  return (zeilen || []).map((z) => `${z.role === "agent" ? "Lisa" : "Angerufener"}: ${z.message}`).join("\n");
+}
+
+async function lisaV8Stand(uuid) {
+  const basis = env("LISA_OUTBOUND_BASE_URL").replace(/\/+$/, "");
+  const id = String(uuid || "").trim();
+  if (!basis || !id) return null;
+  const headers = { Accept: "application/json" };
+  const token = env("LISA_OUTBOUND_API_TOKEN");
+  if (token) {
+    headers.Authorization = `Bearer ${token}`;
+    headers["x-api-key"] = token;
+  }
+  try {
+    const r = await fetch(`${basis}/anruf/${encodeURIComponent(id)}`, { headers, signal: AbortSignal.timeout(8000) });
+    if (!r.ok) return null;
+    const d = await r.json().catch(() => null);
+    return d?.ok ? d : null;
+  } catch {
+    return null;
+  }
+}
+
 async function elevenGetConversation(conversationId) {
   const r = await fetch(`https://api.elevenlabs.io/v1/convai/conversations/${conversationId}`, {
     headers: { "xi-api-key": env("ELEVENLABS_API_KEY") },
@@ -1037,15 +1073,25 @@ async function telefonkiAbschliessen(clientId, doc, task) {
   const who = task.contactName || task.phone;
   // Ein Bericht von Lisa V8 kann auch "nicht erreicht" heissen.
   const outcome = report && !(report.anruf && report.anruf.erreicht !== "person") ? "reached" : "no_answer";
-  const dialogSummary = report
+  // Wortlaut von Lisa V8 holen und am Auftrag ablegen; die Zusammenfassung kommt dann aus dem ganzen Gespraech
+  // statt aus dem Satz, den MAS fuer Bianca baut ("Laut Anruf (Bianca): ...", Live 01.12.2026).
+  const stand = await lisaV8Stand(task.outboundUuid);
+  const zeilen = lisaV8Zeilen(stand);
+  const transcriptText = lisaV8Text(zeilen);
+  const berichtSatz = report
     ? String(report.summary || "").trim()
     : "Es ist kein Gespräch zustande gekommen (nicht abgenommen, besetzt oder sofort aufgelegt).";
+  const dialogSummary = transcriptText
+    ? await dialogZusammenfassung(transcriptText, who, berichtSatz)
+    : berichtSatz;
   await doc.ref.update({
     status: report ? "done" : "failed",
     outcome,
     resultSummary: clip(dialogSummary, 320) || null,
     dialogSummary: clip(dialogSummary, 700) || null,
     reportEventId: report?.id || null,
+    ...(zeilen.length ? { transcriptItems: zeilen, transcriptText, hasAudio: false } : {}),
+    ...(Number(stand?.dauer_s) > 0 ? { durationSecs: Math.round(Number(stand.dauer_s)) } : {}),
     endedAt: FieldValue.serverTimestamp(),
   });
   if (schreibtLisaResult(report)) await appendEvent(clientId, {
@@ -1062,7 +1108,7 @@ async function telefonkiAbschliessen(clientId, doc, task) {
     extractor: "lisa@outbound",
     tags: ["lisa", "call", "result"],
   });
-  const push = await meldeErgebnis(clientId, { who, outcome, summary: dialogSummary, taskId: task.id, transcriptText: "" });
+  const push = await meldeErgebnis(clientId, { who, outcome, summary: dialogSummary, taskId: task.id, transcriptText });
   log.info("lisa.call.finalized", { clientId, taskId: task.id, provider: "telefonki", outcome, gemeldet: !!push.ok });
   return true;
 }
@@ -1331,6 +1377,20 @@ export async function getLisaTaskDetail(clientId, taskId) {
       if (Object.keys(patch).length) await doc.ref.update(patch).catch(() => {});
     } catch (e) {
       log.warn("lisa.task_detail.provider_failed", { clientId, taskId, error: String(e?.message || e) });
+    }
+  }
+
+  // Lisa V8: waehrend des Anrufs bei jedem Abruf neu (Live-Ansicht), danach aus dem Auftrag.
+  if (task.provider === "telefonki" && task.outboundUuid && (task.status === "calling" || !transcript)) {
+    const stand = await lisaV8Stand(task.outboundUuid);
+    const zeilen = lisaV8Zeilen(stand);
+    if (zeilen.length) {
+      transcript = zeilen;
+      hasAudio = false;
+      durationSecs = Math.round(Number(stand?.dauer_s || 0)) || durationSecs;
+      await doc.ref.update({
+        transcriptItems: zeilen, transcriptText: lisaV8Text(zeilen), ...(durationSecs ? { durationSecs } : {}),
+      }).catch(() => {});
     }
   }
 
