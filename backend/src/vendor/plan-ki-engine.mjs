@@ -1,5 +1,5 @@
 // GENERIERT aus F:\PlanR\Start (sprache/index.ts) – nicht von Hand ändern.
-// Neu bauen: cd F:\PlanR\Start && npm run build:sprache   (sha256 2e6f63d452d4)
+// Neu bauen: cd F:\PlanR\Start && npm run build:sprache   (sha256 56d6047ac2f7)
 //#region \0rolldown/runtime.js
 var __commonJSMin = (cb, mod) => () => (mod || (cb((mod = { exports: {} }).exports, mod), cb = null), mod.exports);
 //#endregion
@@ -2045,8 +2045,8 @@ function therapieplanAnwenden(regel, zaehne) {
 		}
 		for (const z of sitz) {
 			if (tp[z] !== "R" || stegAnker.has(z)) continue;
-			hinweis(`Wurzelstiftkappe ${z}: zahnärztlich GOZ 5030, zahntechnische Leistung bitte ergänzen.`);
-			neu.push(pos$3("GOZ", "5030", z));
+			hinweis(`Wurzelstiftkappe ${z}: zahnärztlich GOZ 5030, zahntechnisch BEB 2012. Ein Verankerungselement auf der Kappe (Anker, Geschiebe) bitte ergänzen, falls geplant.`);
+			neu.push(pos$3("GOZ", "5030", z), pos$3("BEB", "2012", z));
 		}
 		const regelSpannen = new Set(spannen.map((p) => p.zahn));
 		for (const b of bruecken) {
@@ -3223,6 +3223,38 @@ function zahnlosScannen(positionen, digital) {
 		hinweise: [...hinweise, `Totalprothese ${ohneAnker.join(", ")} voll digital: Oralscan aufbereiten, CAD-Auftragsdaten und digitale Kieferrelation; je Kiefer CAD-Aufstellung, gedruckte Anprobe, gefräste Basis (BEB 0037) und Einsetzen der Zähne statt Meistermodell, Mittelwertartikulator, Wachsaufstellung und Fertigstellung. Löffel, Bissschablone und Funktionsabformung bleiben (Einstellung „Totalprothese nach Scan“).`]
 	};
 }
+/**
+* Interimsprothese (Befundklasse 5, BEMA 96a–c bzw. 97a/b im genannten Kiefer) nach Intraoralscan: wie beim zahnlosen Kiefer
+* ersetzt der Scan die anatomische Erstabformung – GOZ 0065 für beide Kieferhälften und ein gedrucktes Modell (BEB 0009)
+* statt des Situationsmodells aus Gips. Das Gegenkiefermodell, Bissregistrierung, Aufstellung, Fertigstellung und die
+* Klammern bleiben, im Eigenlabor wie im Fremdlabor (Chef 01.12.2026: das Labor darf auch nach Scan nicht fehlen).
+*/
+function interimScannen(positionen, kiefer) {
+	const dran = kiefer.filter((k) => positionen.some((p) => p.zahn === k && p.ebene === "BEMA" && /^(96[abc]|97[ab])$/.test(p.nr)));
+	if (!dran.length) return {
+		positionen,
+		hinweise: []
+	};
+	let out = positionen;
+	const neu = [];
+	for (const k of dran) {
+		const gescannt = new Set([...out, ...neu].filter((p) => p.ebene === "GOZ" && p.nr === "0065").map((p) => p.zahn));
+		neu.push(...zweiJeKiefer([...KIEFER_BEREICHE[k]], [...gescannt]).map((b) => pos$1("GOZ", "0065", b, { text: `Optisch-elektronische Abformung ${k} (Interimsprothese)` })));
+		const modell = out.find(SITUATIONSMODELL(k));
+		if (modell) out = out.flatMap((p) => p !== modell ? [p] : (p.anzahl ?? 1) > 1 ? [{
+			...p,
+			anzahl: (p.anzahl ?? 1) - 1
+		}] : []);
+		if (!out.some((p) => p.ebene === "BEB" && p.nr === "0009" && p.zahn === k)) neu.push(pos$1("BEB", "0009", k, {
+			text: `Modell aus Kunststoff ${k} (gedruckt)`,
+			...modell?.labor ? { labor: modell.labor } : {}
+		}));
+	}
+	return {
+		positionen: [...out, ...neu],
+		hinweise: [`Interimsprothese ${dran.join(", ")}: Intraoralscan statt Abformung – GOZ 0065 je Kieferhälfte, gedrucktes Modell (BEB 0009) statt Situationsmodell; Gegenkiefermodell, Bissregistrierung, Aufstellung und Fertigstellung bleiben.`]
+	};
+}
 /** BEB-ITZ 0037: Konstruieren und Fräsen einer Basis aus Kunststoff */
 var PROTHESE_BASIS_GEFRAEST = "0037";
 /**
@@ -3541,6 +3573,42 @@ function endpfeiler32(seite, fehlt) {
 		if (z && !fehlt(z) && fehltPos(p + 1) && fehltPos(p + 2)) return z;
 	}
 }
+/**
+* Klammerzähne der Interimsprothese (Vorgabe Chef 01.12.2026: je nach Befund, in der Regel zwei Klammern je Lücke):
+* die eigenen Zähne, die eine Lücke begrenzen. Ein Zahn zwischen zwei Lücken trägt eine Klammer. Am Freiendsattel steht
+* nur ein Zahn an der Lücke – die zweite Klammer sitzt dann am letzten Zahn der anderen Kieferhälfte (möglichst kein 8er).
+* Implantate tragen keine Klammer.
+*/
+function interimsKlammern(a, ersetzt, implantat) {
+	const traegt = (z) => !!z && a.vorhanden.includes(z) && !implantat(z);
+	const rechts = (z) => z[0] === "1" || z[0] === "4";
+	const klammern = /* @__PURE__ */ new Set();
+	const gegenseite = [];
+	let i = 0;
+	while (i < a.sitz.length) {
+		if (!a.fehlt(a.sitz[i])) {
+			i++;
+			continue;
+		}
+		let j = i;
+		while (j < a.sitz.length && a.fehlt(a.sitz[j])) j++;
+		const lauf = a.sitz.slice(i, j);
+		if (lauf.some((z) => ersetzt.has(z))) {
+			const nachbarn = [a.sitz[i - 1], a.sitz[j]].filter(traegt);
+			for (const z of nachbarn) klammern.add(z);
+			if (nachbarn.length === 1 && (i === 0 || j === a.sitz.length)) gegenseite.push(!rechts(lauf[i === 0 ? 0 : lauf.length - 1]));
+		}
+		i = j;
+	}
+	for (const seiteRechts of gegenseite) {
+		if ([...klammern].some((z) => rechts(z) === seiteRechts)) continue;
+		const dort = a.sitz.filter((z) => rechts(z) === seiteRechts && traegt(z));
+		const reihe = seiteRechts ? dort : [...dort].reverse();
+		const ziel = reihe.find((z) => !istWeisheitszahn$1(z)) ?? reihe[0];
+		if (ziel) klammern.add(ziel);
+	}
+	return a.sitz.filter((z) => klammern.has(z));
+}
 var IMPLANTAT_ERNEUERUNG = /* @__PURE__ */ new Set(["skw", "sbw"]);
 var IMPLANTAT_PROTHESE = /* @__PURE__ */ new Set([
 	"sew",
@@ -3813,8 +3881,14 @@ function regelRechnen(zaehne, optionen = {}) {
 			if (a.vorhanden.length === 0) positionen.push(pos("BEMA", kiefer === "OK" ? "97a" : "97b", kiefer));
 			else if (n > 0) positionen.push(pos("BEMA", n <= 4 ? "96a" : n <= 8 ? "96b" : "96c", kiefer));
 			for (const z of luecken) R[z] = "E";
-			if (n > 0) hinweise.push(`${kieferName}: Interimsprothese (Befund 5.x) – zahntechnische Leistungen bitte ergänzen.`);
-			else hinweise.push(`${kieferName}: Interimsversorgung angekreuzt, aber kein fehlender Zahn im Befund.`);
+			if (n > 0) {
+				positionen.push(pos("BEL", "0010", kiefer, 2), pos("BEL", "0213", kiefer), pos("BEL", "0220", kiefer), pos("BEL", "0120", kiefer), pos("BEL", "3010", kiefer), pos("BEL", "3020", kiefer, n), pos("BEL", "3610", kiefer), pos("BEL", "3620", kiefer, n));
+				const klammern = interimsKlammern(a, new Set(luecken), (z) => istImplantat$1(b(z)));
+				if (klammern.length) {
+					positionen.push(pos("BEL", "3800", klammern.join(","), klammern.length));
+					hinweise.push(`${kieferName}: Interimsprothese mit ${klammern.length === 1 ? "einer gebogenen Klammer" : `${klammern.length} gebogenen Klammern`} an ${klammern.join(", ")} (BEL 3800, zwei je Lücke) – bitte prüfen. Doppelarmige oder mehrarmige gebogene Klammern: BEL 3810 und BEMA 98f.`);
+				} else if (a.vorhanden.length) hinweise.push(`${kieferName}: Interimsprothese ohne Klammerzahn neben der Lücke – Halteelemente bitte prüfen.`);
+			} else hinweise.push(`${kieferName}: Interimsversorgung angekreuzt, aber kein fehlender Zahn im Befund.`);
 			continue;
 		}
 		const t2w = a.sitz.filter((z) => b(z) === "t2w");
@@ -4252,13 +4326,19 @@ function therapieAnwenden(regel, zaehne, plan) {
 	}, plan.einstellungen.labor === "gewerbe" ? "fremd" : void 0);
 	const abformung = plan.abformung || (implantatAbf === "scan" && imp.positionen.length ? "scan" : "");
 	const abf = abformungAnwenden$2([...r.positionen, ...imp.positionen], mitR, abformung, plan.abformungProthese ?? "", plan.einstellungen.labor === "praxis", plan.einstellungen.protheseDigital ?? "voll");
+	const interimKiefer = ["OK", "UK"].filter((k) => k === "OK" ? plan.weitere?.interimOK : plan.weitere?.interimUK);
+	const interim = abformung === "scan" || plan.abformungProthese === "scan" ? interimScannen(abf.positionen, interimKiefer) : {
+		positionen: abf.positionen,
+		hinweise: []
+	};
 	return {
 		...r,
-		positionen: abf.positionen,
+		positionen: interim.positionen,
 		hinweise: [
 			...r.hinweise,
 			...imp.hinweise,
-			...abf.hinweise
+			...abf.hinweise,
+			...interim.hinweise
 		]
 	};
 }
@@ -124116,7 +124196,7 @@ function planMigrieren(roh, einst) {
 }
 //#endregion
 //#region sprache/index.ts
-var ENGINE_STAND = "2026-11-30 15:43";
+var ENGINE_STAND = "2026-12-01 20:45";
 var kparPreise = (fall, einst) => {
 	const kassenart = fall?.patient?.kassenart;
 	const pw = (bereich) => ermittlePunktwert$2({
