@@ -8,6 +8,7 @@ import { planrAusBilling } from "../hkp/planrBerechtigung.js";
 import { schritt as akteSchritt, werAus, istNurBestaetigung, frageNachText, frageBestaetigen } from "../clara/akteDoku.js";
 import { findSlots, bookAppointment, loadBooking, resolveCalendar, checkInviteSlot, ensureBerlinTz } from "../clara/booking.js";
 import { findDirectoryContact, hasColleagueTitle, spokenDirectoryEntry } from "../clara/directory.js";
+import { operatorZielFuer } from "../clara/operatorZiel.js";
 import { getDayAppointments, buildSpokenDayList, buildSpokenMemoryHints, buildSpokenPatientPrep, todayBerlin, relativeDayLabel, spokenOwnAbsence, getPatientAppointments, buildSpokenPatientAppointments, buildSpokenNextFreeSlot, buildSpokenTreatmentHistory, findSameTimeCompanions, buildSpokenCompanionQuestion, dayOfMs } from "../clara/daySchedule.js";
 import { searchContacts } from "../brain/entityProfile.js";
 import { getPatientAnamnese, buildSpokenAnamnese } from "../clara/anamnese.js";
@@ -4943,7 +4944,21 @@ async function nurImPvsHinweis(clientId, name, kandidaten, quelle) {
   return `${patientLabel(ganz[0])} steht nur in der Praxissoftware, nicht in Pickadoc – dort ist keine Telefonnummer für mich hinterlegt. Für SMS oder Anruf legen Sie ihn bitte einmal in Pickadoc an; Pläne und Befunde gehen schon jetzt.`;
 }
 
+// Der Sprecher selbst ist gemeint, aber seine Nummer fehlt (oder niemand ist am Geraet angemeldet).
+function operatorOhneNummer(target) {
+  return target.name
+    ? "Ihre Handynummer ist nicht hinterlegt. Tragen Sie sie im Praxis-Verzeichnis ein, dann erreiche ich Sie."
+    : "Ich weiß gerade nicht, mit wem ich spreche. Nennen Sie mir bitte den Namen des Empfängers.";
+}
+
 async function resolveDelegationTarget(clientId, body) {
+  // "Schick mir eine SMS", "ruf mich an" (Chef 01.12.2026): der Aufrufer meldet im Feld anOperator, dass
+  // der Sprecher selbst gemeint ist. Wer das ist und welche Nummer er hat, steht hier fest
+  // (clara/operatorZiel.js); ein Name oder eine Nummer aus dem Aufruf zaehlt dann nicht.
+  if (body?.anOperator === true || body?.anOperator === "true") {
+    const ich = await operatorZielFuer(clientId);
+    return { phone: ich?.phone || "", name: ich?.name || "", source: "operator", operator: true, record: null };
+  }
   const claimedPhone = phoneFromRecord({
     phone: body?.phone, phoneNumber: body?.phoneNumber, mobile: body?.mobile,
   }) || "";
@@ -5072,6 +5087,7 @@ router.post("/tools/send-sms", async (req, res) => {
         message: `Das trifft auf mehrere zu. ${disambiguationQuestion(target.candidates)}`,
       });
     }
+    if (target.operator && !target.phone) return res.json({ ok: false, message: operatorOhneNummer(target) });
     if (!target.phone) {
       let missCard = null;
       try {
@@ -5182,6 +5198,7 @@ router.post("/tools/delegate-call", async (req, res) => {
         message: `Das trifft auf mehrere zu. ${disambiguationQuestion(target.candidates)}`,
       });
     }
+    if (target.operator && !target.phone) return res.json({ ok: false, message: operatorOhneNummer(target) });
     if (!target.phone) {
       return res.json({
         ok: false,

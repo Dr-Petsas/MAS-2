@@ -20,6 +20,7 @@ import { createSession, endSession, setOperator } from "../clara/sessions.js";
 import { listDirectory, upsertDirectoryEntry, removeDirectoryEntry } from "../clara/directory.js";
 import { identifyByPin, listOperators, saveOperators, OPERATOR_ROLES, roleLabel } from "../clara/operators.js";
 import { identifyByDevice, callOperator, consumePendingCallContext } from "../clara/devices.js";
+import { operatorZielFuer } from "../clara/operatorZiel.js";
 import { getGreetingContext } from "../clara/greetingContext.js";
 import { listPatientNamesForStt } from "../clara/sttPatientNames.js";
 import { korrekturenLaden, korrekturMerken } from "../clara/sttKorrekturen.js";
@@ -508,6 +509,23 @@ router.post("/clara/identify", async (req, res) => {
     if (!op) return res.status(401).json({ ok: false, error: "pin_invalid" });
     await setOperator(clientId, op);
     res.json({ ok: true, operator: { name: op.name, role: op.role } });
+  } catch (e) {
+    res.status(400).json({ error: String(e?.message || e) });
+  }
+});
+
+
+// Wer spricht gerade mit Clara? Die Clara V8 liest das beim Gespraechsbeginn (Chef 01.12.2026: "Clara
+// muss wissen, mit wem sie redet"). Die Nummer selbst geht nicht hinaus, nur ob eine hinterlegt ist.
+// WICHTIG: Route steht VOR den /clara/:clientId-Catch-alls.
+router.get("/clara/operator", async (req, res) => {
+  try {
+    const clientId = resolveClientId(req);
+    if (!(await assertAppEnabled(clientId, "clara"))) {
+      return res.status(403).json({ error: "clara_not_entitled", clientId });
+    }
+    const ich = await operatorZielFuer(clientId);
+    res.json({ ok: true, operator: ich ? { name: ich.name, role: ich.role, hatNummer: !!ich.phone, hatEmail: !!ich.email } : null });
   } catch (e) {
     res.status(400).json({ error: String(e?.message || e) });
   }
