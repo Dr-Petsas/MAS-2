@@ -1,5 +1,5 @@
 // GENERIERT aus F:\PlanR\ZE\HKP (src/clara/index.ts) – nicht von Hand ändern.
-// Neu bauen: cd F:\PlanR\ZE\HKP && npm run build:engine   (sha256 461af1fed760)
+// Neu bauen: cd F:\PlanR\ZE\HKP && npm run build:engine   (sha256 7f42e4a28bb5)
 //#region \0rolldown/runtime.js
 var __commonJSMin = (cb, mod) => () => (mod || (cb((mod = { exports: {} }).exports, mod), cb = null), mod.exports);
 var bel2_bayern_2026_default = {
@@ -17809,7 +17809,7 @@ var fz_2026_default = {
 	]
 };
 //#endregion
-//#region node_modules/react/cjs/react.production.js
+//#region ../../../PlanR/ZE/HKP/node_modules/react/cjs/react.production.js
 /**
 * @license React
 * react.production.js
@@ -18196,7 +18196,7 @@ var require_react_production = /* @__PURE__ */ __commonJSMin(((exports) => {
 	exports.version = "19.3.0";
 }));
 //#endregion
-//#region node_modules/react/cjs/react.development.js
+//#region ../../../PlanR/ZE/HKP/node_modules/react/cjs/react.development.js
 /**
 * @license React
 * react.development.js
@@ -23025,6 +23025,13 @@ function brueckenBereiche(reihe, kuerzel, marke) {
 var pfeilerIm = (b, kuerzel) => b.zaehne.filter((z) => PFEILER.test(kuerzel(z)));
 //#endregion
 //#region src/engine/tpAmtlich.ts
+/** Brückenglied, auch implantatgetragen oder adhäsiv */
+var GLIED$1 = /^(S?B|AB)[VM]?$|^ZAB$/;
+/**
+* Festsitzende Arbeit am Zahn (Krone, Teilkrone, Veneer, Inlay, Brücke, Adhäsivflügel, Wurzelkappe): ihr Arbeitsmodell ist
+* das Sägemodell. Teleskope und Prothesenzähne gehören nicht dazu. Gilt im HKP wie im Privat-ZE-Planer.
+*/
+var FESTSITZEND = /^(S?K|PK|VE|ZA$|ZAS$|ZAB$|I\d|C\d|ONK?|S?B|AB|A$|R$)/;
 var IMPLANTAT_BEFUND = /* @__PURE__ */ new Set([
 	"i",
 	"ix",
@@ -24493,8 +24500,6 @@ var TP_ZUORDNUNG = {
 		beb: ["2351", "2612"]
 	}
 };
-/** Brückenglied, auch implantatgetragen oder adhäsiv */
-var GLIED$1 = /^(S?B|AB)[VM]?$|^ZAB$/;
 /** ersetzter Zahn einer Prothese, auch über einem Steg oder auf einem Implantat-Verbindungselement */
 var PROTHESENZAHN = /^(S?EO?|SO)$/;
 /** ersetzter Zahn über einem Steg */
@@ -24530,10 +24535,10 @@ var EINHEIT_BEL = /* @__PURE__ */ new Set([
 	"1100"
 ]);
 var ZAHNARBEIT_BEL = /^(1013|1021|1022|1023|1024|1026|1100|1200|1201)$/;
-var zaehler$3 = 0;
+var zaehler$4 = 0;
 function pos$3(ebene, nr, zahn, anzahl = 1) {
 	return {
-		id: `auto-tp-${Date.now().toString(36)}-${(zaehler$3++).toString(36)}`,
+		id: `auto-tp-${Date.now().toString(36)}-${(zaehler$4++).toString(36)}`,
 		ebene,
 		nr,
 		zahn,
@@ -24813,7 +24818,7 @@ function therapieplanAnwenden(regel, zaehne) {
 			const andersZ = anders.has(z);
 			const hatte19 = positionen.some((p) => p.ebene === "BEMA" && p.nr === "19" && p.zahn === z);
 			const regelGozBeb = TP_ZUORDNUNG[R[z] ?? ""];
-			entfernen((p) => p.zahn === z && (p.ebene === "BEMA" && (ZAHN_BEMA.test(p.nr) || andersZ && p.nr === "19") || p.ebene === "BEL" && ZAHN_BEL.test(p.nr) || !!regelGozBeb && (p.ebene === "GOZ" && (p.nr === regelGozBeb.goz || p.nr === regelGozBeb.gozAnker) || p.ebene === "BEB" && regelGozBeb.beb.includes(p.nr))));
+			entfernen((p) => p.zahn === z && (p.ebene === "BEMA" && (ZAHN_BEMA.test(p.nr) || andersZ && p.nr === "19") || p.ebene === "BEL" && ZAHN_BEL.test(p.nr) || R[z] === "SO" && p.ebene === "BEB" && p.nr === "3027" || !!regelGozBeb && (p.ebene === "GOZ" && (p.nr === regelGozBeb.goz || p.nr === regelGozBeb.gozAnker) || p.ebene === "BEB" && regelGozBeb.beb.includes(p.nr))));
 			if (andersZ) {
 				const stifte = positionen.filter((p) => p.zahn === z && p.ebene === "BEMA" && /^18[ab]$/.test(p.nr));
 				entfernen((p) => p.zahn === z && (p.ebene === "BEMA" && /^18[ab]$/.test(p.nr) || p.ebene === "BEL" && /^(1033|1050)$/.test(p.nr)));
@@ -25420,10 +25425,10 @@ function supraEinzelzahnluecke(zaehne, z) {
 function supraAlsRegelversorgung(zaehne, klinisch, z) {
 	return !!klinisch?.supraRegel?.includes(z) && supraEinzelzahnluecke(zaehne, z) && nachbarn(z).every((n) => befundVon(zaehne[n]) === "");
 }
-var zaehler$2 = 0;
+var zaehler$3 = 0;
 function pos$2(ebene, nr, zahn, anzahl = 1, extra = {}) {
 	return {
-		id: `impl-${Date.now().toString(36)}-${(zaehler$2++).toString(36)}`,
+		id: `impl-${Date.now().toString(36)}-${(zaehler$3++).toString(36)}`,
 		ebene,
 		nr,
 		zahn,
@@ -25866,9 +25871,9 @@ function implantatAbformung(plan) {
 	if (plan.abformung === "abdruck") return plan.implantat.abformung === "offen" ? "offen" : "geschlossen";
 	return plan.implantat.abformung;
 }
-var zaehler$1 = 0;
+var zaehler$2 = 0;
 var pos$1 = (ebene, nr, zahn, extra = {}) => ({
-	id: `abf-${Date.now().toString(36)}-${(zaehler$1++).toString(36)}`,
+	id: `abf-${Date.now().toString(36)}-${(zaehler$2++).toString(36)}`,
 	ebene,
 	nr,
 	zahn,
@@ -26212,6 +26217,73 @@ function scanAnwenden(positionen, zaehne) {
 		positionen: [...positionen.filter((p) => !GIPSMODELL(p)), ...neu],
 		hinweise
 	};
+}
+//#endregion
+//#region src/engine/modelle.ts
+var KIEFER = ["OK", "UK"];
+var teile = (gebiet) => gebiet.split(/[,;\s-]+/);
+/** Kiefer einer Zahn- oder Gebietsangabe: „16“, „14-16“, „43,36“, „OK“, „OK,UK“, „UK links“, „OK-Front“. Leer = ohne Kieferbezug. */
+function kieferIm(gebiet) {
+	const out = /* @__PURE__ */ new Set();
+	for (const teil of teile(gebiet)) if (teil === "OK" || teil === "UK") out.add(teil);
+	else if (ALLE_ZAEHNE.includes(teil)) out.add(kieferVon(teil));
+	return [...out];
+}
+var zaehneIm = (gebiet) => teile(gebiet).filter((t) => ALLE_ZAEHNE.includes(t));
+/** Modelle der BEB-Liste, die die Planer setzen. BEB 0018 (Modell bei Implantatversorgung) kommt zum Arbeitsmodell dazu. */
+var MODELL_BEB = /* @__PURE__ */ new Set([
+	"0001",
+	"0002",
+	"0004",
+	"0009",
+	"0021"
+]);
+var ARTIKULATOR_BEB = /* @__PURE__ */ new Set([
+	"0401",
+	"0402",
+	"0403",
+	"0404",
+	"0405"
+]);
+var istModell = (p) => p.ebene === "BEL" && (p.nr === "0010" || p.nr === "0051") || p.ebene === "BEB" && MODELL_BEB.has(p.nr);
+var istArtikulator = (p) => p.ebene === "BEL" && p.nr === "0120" || p.ebene === "BEB" && ARTIKULATOR_BEB.has(p.nr);
+/** Wiederherstellungen (reparaturen.ts) brauchen kein Arbeitsmodell des Planers. */
+var istReparatur = (p) => p.id.startsWith("rep-");
+/** Private zahntechnische Arbeit: jede BEB-Leistung außer Modell, Implantatmodell und Artikulator selbst */
+var istPrivateArbeit = (p) => p.ebene === "BEB" && !istReparatur(p) && !MODELL_BEB.has(p.nr) && p.nr !== "0018" && !ARTIKULATOR_BEB.has(p.nr);
+var zaehler$1 = 0;
+var beb$1 = (nr, zahn) => ({
+	id: `modell-${Date.now().toString(36)}-${(zaehler$1++).toString(36)}`,
+	ebene: "BEB",
+	nr,
+	zahn,
+	anzahl: 1,
+	auto: true
+});
+/**
+* Konventionelle Abformung (Abdruck oder noch offen): Jede private zahntechnische Arbeit braucht ihr Arbeitsmodell, das
+* Gegenkiefermodell und den Artikulator. Die Regelversorgung bringt sie als BEL mit (0010, 0051, 0120); ersetzt die private
+* Planung die Kassenprothese, steht der Zahn ohne Befund da (Veneer) oder ist nur Implantat-Zahnersatz geplant, fehlten sie
+* bis 02.12.2026 ganz (Prüfung „Fälle ohne Laborpositionen“, H1/H2; bestätigt von Michael Petsas).
+* Regel wie im Privat-ZE-Planer (planung.ts): je Kiefer mit festsitzender Arbeit das Sägemodell BEB 0021, sonst das Modell
+* BEB 0002; dazu das Gegenkiefermodell (BEB 0002 ohne Kieferangabe, wie beim festsitzenden Zahnersatz der Regelversorgung)
+* und der Mittelwertartikulator BEB 0402. Was schon im Plan steht, kommt nicht doppelt; Honorar und Befunde bleiben unberührt.
+* Beim Intraoralscan regelt abformung.ts die gedruckten Modelle.
+*/
+function modelleErgaenzen(positionen, zaehne) {
+	const arbeit = positionen.filter(istPrivateArbeit);
+	const arbeitsKiefer = KIEFER.filter((k) => arbeit.some((p) => kieferIm(p.zahn).includes(k)));
+	if (!arbeitsKiefer.length) return positionen;
+	const kuerzel = (z) => (zaehne[z]?.TP.trim() || zaehne[z]?.R || "").toUpperCase();
+	const festsitzend = new Set(arbeit.flatMap((p) => zaehneIm(p.zahn)).filter((z) => FESTSITZEND.test(kuerzel(z)) && !GLIED$1.test(kuerzel(z))).map(kieferVon));
+	const modelle = positionen.filter(istModell);
+	const hatModell = (k) => modelle.some((p) => kieferIm(p.zahn).includes(k));
+	const neu = [];
+	for (const k of arbeitsKiefer) if (!hatModell(k)) neu.push(beb$1(festsitzend.has(k) ? "0021" : "0002", k));
+	const mitNeu = [...modelle, ...neu];
+	if (!(mitNeu.some((p) => p.zahn === "") || KIEFER.every((k) => mitNeu.some((p) => kieferIm(p.zahn).includes(k))) || mitNeu.some((p) => (p.zahn === "OK" || p.zahn === "UK") && p.anzahl >= 2))) neu.push(beb$1("0002", ""));
+	if (!positionen.some(istArtikulator)) neu.push(beb$1("0402", ""));
+	return neu.length ? [...positionen, ...neu] : positionen;
 }
 //#endregion
 //#region src/engine/adhaesiv.ts
@@ -27033,6 +27105,8 @@ function regelRechnen(zaehne, optionen = {}) {
 				if (sekundaer) positionen.push(pos("GOZ", "5100", kiefer, sekundaer));
 				positionen.push(pos("BEB", "0018", kiefer), pos("BEB", "4001", kiefer), pos("BEB", "6001", kiefer), pos("BEB", "6003", kiefer, ersetzt), pos("BEB", "6311", kiefer), pos("BEB", "6312", kiefer, ersetzt));
 			}
+			for (const z of reihe) if (kuerzel(zaehne[z]) === "sow") positionen.push(pos("BEB", "3027", z));
+			else if (kuerzel(zaehne[z]) === "stw") positionen.push(pos("BEB", "3001", z));
 			hinweise.push(`${kiefer === "OK" ? "Oberkiefer" : "Unterkiefer"}: Implantatgetragene Prothesenkonstruktion (Befund 7.5) – Leistungen nach GOZ/BEB vorgeschlagen, bitte prüfen. Natürliche Pfeiler (tw) werden gesondert geplant.`);
 		}
 		if (reihe.some((z) => IMPLANTAT_ERNEUERUNG.has(kuerzel(zaehne[z])) && !supraRegel.has(z))) hinweise.push(`${kiefer === "OK" ? "Oberkiefer" : "Unterkiefer"}: Suprakonstruktionen werden nach GOZ/BEB abgerechnet; der Festzuschuss richtet sich nach Befund 7.1/7.2. Implantologische Leistungen gehören nicht in den HKP.`);
@@ -27132,9 +27206,10 @@ function therapieAnwenden(regel, zaehne, plan) {
 		positionen: abf.positionen,
 		hinweise: []
 	};
+	const positionen = abformung === "scan" ? interim.positionen : modelleErgaenzen(interim.positionen, mitR);
 	return {
 		...r,
-		positionen: interim.positionen,
+		positionen,
 		hinweise: [
 			...r.hinweise,
 			...imp.hinweise,
@@ -30895,7 +30970,7 @@ function aufZielpreis(plan, ziel, praxis = {}) {
 }
 //#endregion
 //#region src/clara/index.ts
-var ENGINE_STAND = "2026-12-01 20:45";
+var ENGINE_STAND = "2026-12-02 05:27";
 var ausKatalog = /* @__PURE__ */ new WeakMap();
 /** Eigenlabor-Katalog und Praxis-GOZ wie im Browser nach dem PVS-Abgleich (je Katalog einmal gebildet) */
 function katalogTeile(k, eigen) {
