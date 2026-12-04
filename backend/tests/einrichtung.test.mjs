@@ -1,13 +1,13 @@
 // Praxis-Einrichtung mit Clara (04.12.2026). Start: node backend/tests/einrichtung.test.mjs
 import assert from "node:assert/strict";
-const { einrichtung, einrichtungZurueck, offenePunkte, praxisFelder, mitarbeiterEingabe, pruefeAufrufer, sprechzeitenEingabe, sprechzeitenSagen, sprechzeitenKarte, arbeitszeitenAus } = await import("../src/clara/einrichtung.js");
+const { einrichtung, einrichtungZurueck, zimmerZuordnen, offenePunkte, praxisFelder, mitarbeiterEingabe, pruefeAufrufer, sprechzeitenEingabe, sprechzeitenSagen, sprechzeitenKarte, arbeitszeitenAus } = await import("../src/clara/einrichtung.js");
 const { mitUndo, zuruecknehmen } = await import("../src/clara/rueckgaengig.js");
 
 let ok = 0;
 async function t(name, fn) { await fn(); ok += 1; console.log("  ok -", name); }
 
 function attrappe({ standort = { id: "L1", name: "Praxis Test", street: "Weg 1", postalCode: "40210", city: "Düsseldorf", phoneNumber: "0211 1" }, vergeben = [] } = {}) {
-  const daten = { standort: { ...standort }, nutzer: {}, kalender: {}, zugaenge: new Set(), log: [], liste: {}, sicherung: {}, buchbar: [] };
+  const daten = { standort: { ...standort }, nutzer: {}, kalender: {}, zugaenge: new Set(), log: [], liste: {}, sicherung: {}, buchbar: [], zimmer: {} };
   let n = 0;
   const deps = {
     standorte: async () => (standort ? [daten.standort] : []),
@@ -33,6 +33,10 @@ function attrappe({ standort = { id: "L1", name: "Praxis Test", street: "Weg 1",
     sicherungAnlegen: async (c, x) => { const id = `s${++n}`; daten.sicherung[id] = { ...x, amMs: Date.now() }; return id; },
     sicherungLesen: async (c, id) => daten.sicherung[id] || null,
     sicherungLoeschen: async (c, id) => { delete daten.sicherung[id]; },
+    zimmer: async () => Object.values(daten.zimmer),
+    zimmerAnlegen: async (c, lid, z) => { const id = `r${++n}`; daten.zimmer[id] = { id, ...z }; return id; },
+    zimmerLoeschen: async (c, lid, rid) => { delete daten.zimmer[rid]; },
+    nutzerAendern: async (c, uid, patch) => { Object.assign(daten.nutzer[uid], patch); },
     fachgruppeAuftrag: async (c, a) => { daten.log.push(["auftrag", a]); return { status: "ok", besuchsgruende: 42, dokumente: 7 }; },
   };
   return { daten, deps };
@@ -302,6 +306,61 @@ await t("Aufrufer: Sprechzeiten darf jeder fuer sich, aber nur mit bekanntem Spr
   assert.equal(pruefeAufrufer({ auth: { kind: "anon" }, herkunft: "lokal", aktion: "sprechzeiten", operator: { name: "Chef" } }).grund, "sprecher_unbekannt");
   assert.equal(pruefeAufrufer({ auth: { kind: "anon" }, herkunft: "lokal", aktion: "sprechzeiten", operator: op, nutzer: null }).grund, "sprecher_unbekannt");
   assert.equal(pruefeAufrufer({ auth: { kind: "anon" }, herkunft: "tunnel", aktion: "sprechzeiten", operator: op, nutzer: {} }).grund, "anmeldung_noetig");
+});
+
+
+await t("zimmerZuordnen: genauer Vergleich ohne Gross/Klein und Leerzeichen, keine Doppelten", () => {
+  const da = [{ id: "r1", name: "Zimmer 1" }, { id: "r2", name: "Labor" }];
+  const r = zimmerZuordnen([" zimmer  1", "Labor", "LABOR", "Röntgen", ""], da);
+  assert.deepEqual(r.treffer.map((z) => z.id), ["r1", "r2"]);
+  assert.deepEqual(r.neu, ["Röntgen"]);
+});
+
+function mitZimmern(admin = false) {
+  const x = attrappe();
+  x.daten.nutzer.u1 = { id: "u1", role: "doctor", isAdmin: admin, roomIds: ["r2"] };
+  x.daten.zimmer = { r1: { id: "r1", name: "Zimmer 1", cardinality: 1 }, r2: { id: "r2", name: "Zimmer 2", cardinality: 2 } };
+  return x;
+}
+
+await t("Zimmer: ohne Namen Liste, dann Vorschau, schreiben, zuruecknehmen", async () => {
+  const { daten, deps } = mitZimmern();
+  const l = await einrichtung("c1", { aktion: "zimmer", userId: "u1" }, { deps, mitUndo });
+  assert.equal(l.status, "auswahl");
+  assert.match(l.sagen, /Zimmer 1, Zimmer 2\. Ihnen zugeordnet: Zimmer 2\./);
+  const v = await einrichtung("c1", { aktion: "zimmer", userId: "u1", zimmer: ["zimmer 1"] }, { deps, mitUndo });
+  assert.equal(v.status, "vorschau");
+  assert.equal(v.card.kind, "zimmer");
+  assert.deepEqual(daten.nutzer.u1.roomIds, ["r2"]);
+  const r = await einrichtung("c1", { aktion: "zimmer", userId: "u1", zimmer: ["zimmer 1"], bestaetigt: true }, { deps, mitUndo });
+  assert.equal(r.status, "ok");
+  assert.deepEqual(daten.nutzer.u1.roomIds, ["r1"]);
+  const z = await zuruecknehmen("c1", r.undo, { einrichtungZurueck: (c, u) => einrichtungZurueck(c, u, deps) });
+  assert.equal(z.ok, true);
+  assert.deepEqual(daten.nutzer.u1.roomIds, ["r2"]);
+});
+
+await t("Zimmer: unbekannter Name nur als Admin neu angelegt, Rueckgaengig loescht es wieder", async () => {
+  const kein = mitZimmern(false);
+  const n = await einrichtung("c1", { aktion: "zimmer", userId: "u1", zimmer: ["Röntgen"], bestaetigt: true }, { deps: kein.deps, mitUndo });
+  assert.equal(n.status, "rueckfrage");
+  assert.match(n.sagen, /Röntgen gibt es in der Praxis nicht\. Vorhanden sind: Zimmer 1, Zimmer 2/);
+  assert.equal(Object.keys(kein.daten.zimmer).length, 2);
+  const { daten, deps } = mitZimmern(true);
+  const r = await einrichtung("c1", { aktion: "zimmer", userId: "u1", zimmer: ["Zimmer 2", "Röntgen"], bestaetigt: true }, { deps, mitUndo });
+  assert.equal(r.status, "ok");
+  const neu = Object.values(daten.zimmer).find((z) => z.name === "Röntgen");
+  assert.equal(neu.cardinality, 3);
+  assert.deepEqual(daten.nutzer.u1.roomIds, ["r2", neu.id]);
+  await zuruecknehmen("c1", r.undo, { einrichtungZurueck: (c, u) => einrichtungZurueck(c, u, deps) });
+  assert.equal(daten.zimmer[neu.id], undefined);
+  assert.deepEqual(daten.nutzer.u1.roomIds, ["r2"]);
+});
+
+await t("Zimmer: ohne Sprecher abgelehnt, Aufrufer ohne Admin erlaubt", async () => {
+  const { deps } = mitZimmern();
+  assert.equal((await einrichtung("c1", { aktion: "zimmer", zimmer: ["Zimmer 1"] }, { deps, mitUndo })).grund, "sprecher_unbekannt");
+  assert.equal(pruefeAufrufer({ auth: { kind: "anon" }, herkunft: "lokal", aktion: "zimmer", operator: { userId: "u1" }, nutzer: { isAdmin: false } }).ok, true);
 });
 
 console.log(`einrichtung: ${ok} Tests gruen`);

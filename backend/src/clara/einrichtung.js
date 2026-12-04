@@ -9,6 +9,7 @@
 //   fachgruppe         Fachgruppen-Paket einspielen: Besuchsgruende, Dokumente, ClonR-Skripte (einmal je Praxis)
 //   mitarbeiter        Mitarbeiter anlegen, auf Wunsch mit eigenem Kalender
 //   sprechzeiten       persoenlich: woechentliche Sprechzeiten im EIGENEN Kalender des Sprechers (ersetzt die bisherigen)
+//   zimmer             persoenlich: eigene Behandlungszimmer waehlen (ohne `zimmer`: Liste); neue Zimmer nur als Admin
 //
 // Schreiben ist zweistufig wie bei allen Clara-Aktionen: ohne `bestaetigt` nur Vorschau, die Clara vorliest;
 // erst mit `bestaetigt: true` wird geschrieben. Jede Schreib-Aktion liefert `undo` (clara/rueckgaengig.js).
@@ -125,6 +126,18 @@ export async function firestoreDeps() {
       return doc.exists ? doc.data() : null;
     },
     async sicherungLoeschen(cid, id) { await client(cid).collection("mas_einrichtung_zurueck").doc(id).delete(); },
+    // Behandlungszimmer: clients/{cid}/locations/{lid}/rooms (wie roomsService im Frontend), Zuordnung users.roomIds.
+    async zimmer(cid, lid) {
+      const snap = await client(cid).collection("locations").doc(lid).collection("rooms").get();
+      return snap.docs.map((x) => ({ id: x.id, name: s(x.data()?.name), cardinality: Number(x.data()?.cardinality) || 0 }));
+    },
+    async zimmerAnlegen(cid, lid, { name, cardinality }) {
+      const ref = client(cid).collection("locations").doc(lid).collection("rooms").doc();
+      await ref.set({ id: ref.id, name, cardinality });
+      return ref.id;
+    },
+    async zimmerLoeschen(cid, lid, rid) { await client(cid).collection("locations").doc(lid).collection("rooms").doc(rid).delete(); },
+    async nutzerAendern(cid, uid, patch) { await client(cid).collection("users").doc(uid).set(patch, { merge: true }); },
     async kalenderLoeschen(cid, lid, kid) {
       await client(cid).collection("locations").doc(lid).collection("calendars").doc(kid).delete();
     },
@@ -732,6 +745,94 @@ async function sprechzeiten(cid, body, d, { mitUndo }) {
   };
 }
 
+// ── Behandlungszimmer (persoenlich, 04.12.2026) ─────────────────────────────
+// Jeder Behandler waehlt seine Zimmer aus der Liste der Praxis. Was es noch nicht gibt, legt nur ein
+// Praxis-Admin an. Clara versteht die Sprache und gibt die Namen; hier wird nur genau verglichen.
+
+const zimmerSchluessel = (x) => s(x).toLowerCase().split(" ").filter(Boolean).join(" ");
+
+/** Namen -> { treffer: [zimmer], neu: [namen] }, ohne Doppelte. Rein, damit testbar. */
+export function zimmerZuordnen(namen, vorhanden) {
+  const treffer = [], neu = [], gesehen = new Set();
+  for (const roh of Array.isArray(namen) ? namen : []) {
+    const k = zimmerSchluessel(roh);
+    if (!k || gesehen.has(k)) continue;
+    gesehen.add(k);
+    const z = vorhanden.find((x) => zimmerSchluessel(x.name) === k);
+    if (z) treffer.push(z); else neu.push(kurz(roh, 60));
+  }
+  return { treffer, neu };
+}
+
+function zimmerKarte(alle, meine, { neu = [], vorschau = false } = {}) {
+  const ids = new Set(meine.map((z) => z.id));
+  const items = [
+    ...alle.map((z) => ({ level: ids.has(z.id) ? "ok" : "info", text: `${z.name}${ids.has(z.id) ? " – Ihres" : ""}` })),
+    ...neu.map((n) => ({ level: "warn", text: `${n} – wird neu angelegt` })),
+  ];
+  return {
+    kind: "zimmer", tag: vorschau ? "Einrichtung · Vorschau" : "Einrichtung",
+    title: "Behandlungszimmer", heading: "Zimmer der Praxis",
+    items: items.length ? items : [{ level: "info", text: "Noch keine Zimmer angelegt" }],
+    footer: vorschau ? "Bitte prüfen und Clara mit Ja bestätigen" : "",
+  };
+}
+
+async function zimmer(cid, body, d, { mitUndo }) {
+  const uid = s(body.userId);
+  if (!uid) return { ok: false, status: "fehler", grund: "sprecher_unbekannt", sagen: "Ich weiß nicht, wer gerade spricht. Zimmer ordne ich nur dem eigenen Zugang zu; bitte das Gerät mit Ihrem Zugang koppeln." };
+  const standort = await hauptStandort(cid, d);
+  if (!standort) return { ok: false, status: "fehler", grund: "kein_standort", sagen: "Ich finde für diese Praxis noch keinen Standort." };
+  const [mitarbeiter, alle] = await Promise.all([d.mitarbeiter(cid), d.zimmer(cid, standort.id)]);
+  const ich = mitarbeiter.find((u) => u.id === uid);
+  if (!ich) return { ok: false, status: "fehler", grund: "sprecher_unbekannt", sagen: "Ich finde Ihren Zugang in dieser Praxis nicht." };
+  alle.sort((a, b) => a.cardinality - b.cardinality || a.name.localeCompare(b.name, "de"));
+  const bisher = alle.filter((z) => Array.isArray(ich.roomIds) && ich.roomIds.includes(z.id));
+  const namenListe = alle.map((z) => z.name).join(", ");
+
+  const gewuenscht = Array.isArray(body.zimmer) ? body.zimmer : [];
+  if (!gewuenscht.length) {
+    return {
+      ok: true, status: "auswahl", zimmer: alle.map((z) => z.name), meine: bisher.map((z) => z.name),
+      card: zimmerKarte(alle, bisher),
+      sagen: alle.length
+        ? `Die Praxis hat diese Zimmer: ${namenListe}.${bisher.length ? ` Ihnen zugeordnet: ${bisher.map((z) => z.name).join(", ")}.` : ""} In welchen arbeiten Sie?`
+        : "Die Praxis hat noch keine Behandlungszimmer. Wie heißen Ihre Zimmer?",
+    };
+  }
+  const { treffer, neu } = zimmerZuordnen(gewuenscht, alle);
+  if (neu.length && ich.isAdmin !== true) {
+    return {
+      ok: false, status: "rueckfrage", unbekannt: neu, zimmer: alle.map((z) => z.name),
+      sagen: `${neu.join(" und ")} gibt es in der Praxis nicht.${alle.length ? ` Vorhanden sind: ${namenListe}.` : ""} Neue Zimmer legt ein Praxis-Admin an.`,
+    };
+  }
+  const neuText = neu.length ? ` Neu angelegt ${neu.length > 1 ? "werden" : "wird"} ${neu.join(" und ")}.` : "";
+  const alleNamen = [...treffer.map((z) => z.name), ...neu];
+  if (!istJa(body.bestaetigt)) {
+    return {
+      ok: true, status: "vorschau", bestaetigungNoetig: true, zimmer: alleNamen,
+      card: zimmerKarte(alle, treffer, { neu, vorschau: true }),
+      sagen: `Ich ordne Ihnen diese Zimmer zu: ${alleNamen.join(", ")}.${neuText}${bisher.length ? " Die bisherige Zuordnung ersetze ich." : ""} Soll ich?`,
+    };
+  }
+  let n = alle.reduce((m, z) => Math.max(m, z.cardinality), 0);
+  const angelegt = [];
+  for (const name of neu) angelegt.push({ id: await d.zimmerAnlegen(cid, standort.id, { name, cardinality: ++n }), name });
+  const sicherung = await d.sicherungAnlegen(cid, {
+    art: "zimmer", userId: uid, locationId: standort.id,
+    roomIds: Array.isArray(ich.roomIds) ? ich.roomIds : [], angelegt: angelegt.map((z) => z.id),
+  });
+  const roomIds = [...treffer.map((z) => z.id), ...angelegt.map((z) => z.id)];
+  await d.nutzerAendern(cid, uid, { roomIds });
+  return {
+    ok: true, status: "ok", zimmer: alleNamen,
+    card: zimmerKarte([...alle, ...angelegt], [...treffer, ...angelegt]),
+    sagen: `Erledigt. Ihre Zimmer: ${alleNamen.join(", ")}.`,
+    ...mitUndo("einrichtung", { id: `zimmer:${sicherung}`, label: "die Zimmer" }),
+  };
+}
+
 /** Gegenaktion fuer rueckgaengig.js: Praxisdaten zuruecksetzen oder frisch angelegten Mitarbeiter loeschen. */
 export async function einrichtungZurueck(cid, undo, deps) {
   const d = deps || (await firestoreDeps());
@@ -749,6 +850,14 @@ export async function einrichtungZurueck(cid, undo, deps) {
     const patch = { availabilitySlots: Array.isArray(sich.availabilitySlots) ? sich.availabilitySlots : [] };
     if (sich.arbeitszeitenNeu) patch.openingHours = sich.openingHours || { enabled: false };
     await d.kalenderAendern(cid, sich.locationId, sich.kalenderId, patch);
+    await d.sicherungLoeschen(cid, teile[1]).catch(() => {});
+    return { ok: true };
+  }
+  if (teile[0] === "zimmer" && teile[1]) {
+    const sich = await d.sicherungLesen(cid, teile[1]);
+    if (!sich || sich.art !== "zimmer" || !(Date.now() - Number(sich.amMs) <= ZURUECK_MS)) return { ok: false };
+    await d.nutzerAendern(cid, sich.userId, { roomIds: Array.isArray(sich.roomIds) ? sich.roomIds : [] });
+    for (const rid of Array.isArray(sich.angelegt) ? sich.angelegt : []) await d.zimmerLoeschen(cid, sich.locationId, rid);
     await d.sicherungLoeschen(cid, teile[1]).catch(() => {});
     return { ok: true };
   }
@@ -773,9 +882,9 @@ function praxisRoh(vorher) {
   return aus;
 }
 
-export const EINRICHTUNG_AKTIONEN = ["stand", "praxis", "fachgruppe", "mitarbeiter", "sprechzeiten"];
+export const EINRICHTUNG_AKTIONEN = ["stand", "praxis", "fachgruppe", "mitarbeiter", "sprechzeiten", "zimmer"];
 /** Persoenliche Ebene: jeder fuer sich selbst, ohne Admin-Recht, aber nur mit bekanntem Sprecher. */
-const PERSOENLICH = new Set(["sprechzeiten"]);
+const PERSOENLICH = new Set(["sprechzeiten", "zimmer"]);
 
 /** Einstieg fuer die Route. `deps` nur fuer Tests. */
 /**
@@ -827,6 +936,7 @@ export async function einrichtung(cid, body, { deps, mitUndo } = {}) {
   if (aktion === "stand") return stand(cid, b, d);
   if (aktion === "fachgruppe") return fachgruppe(cid, b, d);
   if (aktion === "sprechzeiten") return sprechzeiten(cid, b, d, { mitUndo: undo });
+  if (aktion === "zimmer") return zimmer(cid, b, d, { mitUndo: undo });
   if (aktion === "praxis") {
     const r = await praxis(cid, b, d, { mitUndo: undo });
     if (r.status === "ok") await praxisVonMerken(cid, b, d);
