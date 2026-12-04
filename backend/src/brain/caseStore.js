@@ -279,6 +279,22 @@ export async function setCaseDraftTo(clientId, caseId, to, { by } = {}) {
   return { ok: true };
 }
 
+/** Absender-Postfach des Vorgangs (Michael 04.12.2026: bei mehreren Postfaechern muss Clara wissen, ueber welches). */
+export async function setCaseAbsender(clientId, caseId, konto, { by } = {}) {
+  const id = (caseId || "").trim();
+  if (!id || !konto?.id) return { ok: false, reason: "missing_case_or_account" };
+  const ref = col(clientId).doc(id);
+  const snap = await ref.get();
+  if (!snap.exists) return { ok: false, reason: "not_found" };
+  if (snap.data()?.absenderKontoId === konto.id) return { ok: true };
+  await ref.update({
+    absenderKontoId: String(konto.id),
+    updates: FieldValue.arrayUnion(buildUpdate({ by: (by || "Team").trim(), kind: UPDATE_KINDS.NOTE, text: `Absender: ${konto.label || konto.email} (${konto.email}).` })),
+    updatedAt: FieldValue.serverTimestamp(),
+  });
+  return { ok: true };
+}
+
 /**
  * Save a prepared email/letter draft on the case (Nadine's work product) and log
  * it in the audit trail. A draft with content moves an open/in-progress matter to

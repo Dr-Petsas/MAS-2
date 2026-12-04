@@ -442,6 +442,12 @@
     .mail-box button { flex: 1; border: 0; border-radius: 12px; padding: 12px; font-size: 16px; font-weight: 700; cursor: pointer; }
     .mail-box .mail-ok { background: #a3195b; color: #fff; }
     .mail-box .mail-ab { background: #f1e6ec; color: #5b2140; }
+    .mail-box input.hidden, .mail-konten.hidden { display: none; }
+    .mail-konten { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+    .mail-konten .mail-konten-titel { font-size: 13px; font-weight: 700; color: #5b2140; }
+    .mail-box .mail-konto { flex: none; text-align: left; font-weight: 600; font-size: 15px; background: #f6eef2; color: #3d1530; border: 2px solid transparent; }
+    .mail-box .mail-konto small { display: block; font-weight: 400; font-size: 13px; color: #6b4a5c; }
+    .mail-box .mail-konto[aria-checked="true"] { border-color: #a3195b; background: #fbe7f0; }
     .mail-box .mail-meldung { min-height: 18px; margin-top: 8px; font-size: 14px; color: #8a1f1f; }
     @keyframes hkpRein { from { transform: translateY(24px); opacity: 0; } to { transform: none; opacity: 1; } }
 
@@ -596,9 +602,10 @@
 
   <div class="mail-sheet hidden" id="mailSheet" role="dialog" aria-label="E-Mail-Adresse eintragen">
     <form class="mail-box" id="mailForm" novalidate>
-      <h3>E-Mail-Adresse eintragen</h3>
+      <h3 id="mailTitel">E-Mail-Adresse eintragen</h3>
       <p id="mailWer">Für die E-Mail von Nadine</p>
-      <input id="mailFeld" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="name@beispiel.de" required>
+      <input id="mailFeld" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="name@beispiel.de">
+      <div class="mail-konten hidden" id="mailKonten" role="radiogroup" aria-label="Absender-Postfach"></div>
       <div class="mail-meldung" id="mailMeldung"></div>
       <div class="mail-knoepfe">
         <button type="button" class="mail-ab" id="mailAb">Abbrechen</button>
@@ -937,7 +944,7 @@
       setFlipped(true);
       if (card?.kind === "hkp" || card?.kind === "befund") hkpOeffnen(card);
       else hkpSchliessen(false);
-      if (card?.kind === "email_eingabe") mailOeffnen(card);
+      if (card?.kind === "email_eingabe" && card.offen !== false) mailOeffnen(card);
       if (card?.kind === "lisa_live" || card?.kind === "lisa_sms") lisaLive.start(card);
       if (typeof noteCrew === "function") noteCrew({ card });
     }
@@ -981,16 +988,49 @@
       el: document.getElementById("mailSheet"), form: document.getElementById("mailForm"),
       feld: document.getElementById("mailFeld"), wer: document.getElementById("mailWer"),
       meldung: document.getElementById("mailMeldung"), ok: document.getElementById("mailOk"), card: null,
+      titel: document.getElementById("mailTitel"), konten: document.getElementById("mailKonten"), kontoId: "",
     };
+    // Mehrere Postfaecher (Michael 04.12.2026): dieselbe Karte zeigt die Absender zum Antippen.
+    function mailKontenZeigen(card) {
+      const liste = Array.isArray(card?.konten) ? card.konten : [];
+      mailSheet.kontoId = String(card?.kontoId || "");
+      mailSheet.konten.innerHTML = "";
+      mailSheet.konten.classList.toggle("hidden", liste.length < 2);
+      if (liste.length < 2) return;
+      const t = document.createElement("div");
+      t.className = "mail-konten-titel";
+      t.textContent = "Senden über";
+      mailSheet.konten.appendChild(t);
+      for (const k of liste) {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "mail-konto";
+        b.setAttribute("role", "radio");
+        b.setAttribute("aria-checked", String(k.id === mailSheet.kontoId));
+        b.textContent = k.label || k.email;
+        const s = document.createElement("small");
+        s.textContent = `${k.email}${k.privat ? " · privat" : ""}`;
+        b.appendChild(s);
+        b.addEventListener("click", () => {
+          mailSheet.kontoId = k.id;
+          mailSheet.konten.querySelectorAll(".mail-konto").forEach((x) => x.setAttribute("aria-checked", String(x === b)));
+        });
+        mailSheet.konten.appendChild(b);
+      }
+    }
     function mailOeffnen(card) {
       if (!mailSheet.el || !card?.caseId) return;
       mailSheet.card = card;
+      const adresse = card.brauchtAdresse !== false;
+      mailSheet.titel.textContent = adresse ? "E-Mail-Adresse eintragen" : "Absender-Postfach wählen";
       mailSheet.wer.textContent = `Für ${card.title || "den Empfänger"}: Nadine schickt die E-Mail erst, wenn Sie „senden“ sagen.`;
       mailSheet.meldung.textContent = "";
       mailSheet.feld.value = "";
+      mailSheet.feld.classList.toggle("hidden", !adresse);
+      mailKontenZeigen(card);
       mailSheet.ok.disabled = false;
       mailSheet.el.classList.remove("hidden");
-      setTimeout(() => mailSheet.feld.focus(), 60);
+      if (adresse) setTimeout(() => mailSheet.feld.focus(), 60);
     }
     function mailSchliessen() { mailSheet.el?.classList.add("hidden"); mailSheet.card = null; }
     document.getElementById("mailAb")?.addEventListener("click", mailSchliessen);
@@ -998,11 +1038,20 @@
     mailSheet.form?.addEventListener("submit", async (ev) => {
       ev.preventDefault();
       const card = mailSheet.card;
-      const email = mailSheet.feld.value.trim();
-      if (!card || !/^[^\s@,;]+@[^\s@,;]+\.[^\s@,;]{2,}$/.test(email)) {
+      if (!card) return;
+      const adresse = card.brauchtAdresse !== false;
+      const wahl = Array.isArray(card.konten) && card.konten.length > 1;
+      const email = adresse ? mailSheet.feld.value.trim() : "";
+      if (adresse && !/^[^\s@,;]+@[^\s@,;]+\.[^\s@,;]{2,}$/.test(email)) {
         mailSheet.meldung.textContent = "Bitte eine gültige E-Mail-Adresse eintragen.";
         return;
       }
+      if (wahl && !mailSheet.kontoId) {
+        mailSheet.meldung.textContent = "Bitte das Postfach antippen, über das die E-Mail gehen soll.";
+        return;
+      }
+      const kontoId = wahl ? mailSheet.kontoId : "";
+      const konto = wahl ? card.konten.find((k) => k.id === kontoId) : null;
       if (!device?.deviceId || !device?.deviceKey) {
         mailSheet.meldung.textContent = "Dieses Handy ist nicht mit der Praxis gekoppelt.";
         return;
@@ -1012,12 +1061,19 @@
       try {
         const r = await fetch("/clara/devices/email-eintragen", {
           method: "POST", headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ clientId, deviceId: device.deviceId, deviceKey: device.deviceKey, caseId: card.caseId, email }),
+          body: JSON.stringify({ clientId, deviceId: device.deviceId, deviceKey: device.deviceKey, caseId: card.caseId, ...(email ? { email } : {}), ...(kontoId ? { accountId: kontoId } : {}) }),
         });
         const d = await r.json().catch(() => ({}));
         if (!r.ok || !d.ok) throw new Error(d.message || "Speichern hat nicht geklappt.");
+        const items = [
+          ...(email ? [{ icon: "check", level: "ok", text: email }] : []),
+          ...(konto ? [{ icon: "check", level: "ok", text: `Absender: ${konto.label || konto.email} (${konto.email})` }] : []),
+        ];
+        // Mit mehreren Postfaechern bleibt die Karte antippbar (Postfach aendern), ohne Adressfeld.
         deck = deck.map((e) => (e.card?.kind === "email_eingabe" && e.card?.caseId === card.caseId
-          ? { ...e, card: { ...e.card, kind: "email_ok", tag: "E-Mail · Adresse eingetragen", items: [{ icon: "check", level: "ok", text: email }], footer: "Sagen Sie Clara „senden“." } }
+          ? { ...e, card: wahl
+            ? { ...e.card, brauchtAdresse: false, kontoId, offen: false, tag: "E-Mail · bereit", items, footer: "Sagen Sie Clara „senden“. Antippen, um das Postfach zu ändern." }
+            : { ...e.card, kind: "email_ok", tag: "E-Mail · Adresse eingetragen", items, footer: "Sagen Sie Clara „senden“." } }
           : e));
         try { sessionStorage.setItem(CARDS_KEY, JSON.stringify(deck)); } catch {}
         renderDeck();

@@ -12,7 +12,8 @@ import { karteRecallKandidaten, karteLisaSms } from "../clara/karten.js";
 import { getLisaTaskDetail, lisaSendSms, normalizePhoneE164 } from "../lisa/outbound.js";
 import { takeoverLisaCall, TAKEOVER_REASON_DE } from "../lisa/takeover.js";
 import { log } from "../log.js";
-import { getCase, setCaseDraftTo } from "../brain/caseStore.js";
+import { getCase, setCaseAbsender, setCaseDraftTo } from "../brain/caseStore.js";
+import { absenderMerken, kontenFuerOperator } from "../mail/absender.js";
 import { getAssistantName } from "../shared/rufname.js";
 import { HANDY_BASE_URL, PUBLIC_BASE_URL, resolveClientId } from "./_shared.js";
 
@@ -269,25 +270,40 @@ router.post("/clara/devices/recall-remove", async (req, res) => {
 
 // Public (deviceKey-gated): Live-Stand eines Lisa-Anrufs fuer die Flip-Ansicht.
 // Public (deviceKey-gated): E-Mail-Adresse fuer Nadines Entwurf im Handy-Popup eintragen (Michael 04.12.2026:
-// besser als diktieren). Setzt nur draft.to des Vorgangs; gesendet wird weiter erst auf "senden".
+// besser als diktieren). Setzt nur draft.to und/oder das Absender-Postfach (accountId) des Vorgangs; gesendet wird
+// weiter erst auf "senden". Zur Wahl stehen nur Postfaecher, die der gekoppelte Chef sehen darf.
 router.post("/clara/devices/email-eintragen", async (req, res) => {
   try {
     const clientId = (req.body?.clientId || "").trim();
     const caseId = (req.body?.caseId || "").trim();
     const email = String(req.body?.email || "").trim().toLowerCase();
+    const accountId = String(req.body?.accountId || "").trim();
     if (!clientId || !caseId) return res.status(400).json({ ok: false, error: "client_case_required" });
     const who = await identifyByDevice(clientId, req.body?.deviceId, req.body?.deviceKey);
     if (!who) return res.status(401).json({ ok: false, error: "device_auth_failed" });
-    if (!/^[^\s@,;]+@[^\s@,;]+\.[^\s@,;]{2,}$/.test(email) || email.length > 200) {
+    if (!email && !accountId) return res.status(400).json({ ok: false, error: "nichts_gewaehlt", message: "Bitte Adresse eintragen oder Postfach wählen." });
+    let konto = null;
+    if (accountId) {
+      konto = (await kontenFuerOperator(clientId, who.id)).find((k) => k.id === accountId) || null;
+      if (!konto) return res.status(400).json({ ok: false, error: "postfach_unbekannt", message: "Dieses Postfach steht nicht zur Wahl." });
+    }
+    if (email && (!/^[^\s@,;]+@[^\s@,;]+\.[^\s@,;]{2,}$/.test(email) || email.length > 200)) {
       return res.status(400).json({ ok: false, error: "email_ungueltig", message: "Die Adresse sieht nicht wie eine E-Mail-Adresse aus." });
     }
     const c = await getCase(clientId, caseId);
     if (!c) return res.status(404).json({ ok: false, error: "not_found" });
     if (c.status === "resolved" || c.status === "closed") return res.status(409).json({ ok: false, error: "abgeschlossen", message: "Diese E-Mail ist schon erledigt." });
-    const out = await setCaseDraftTo(clientId, caseId, email, { by: who?.name || "Handy" });
-    if (!out.ok) return res.status(400).json(out);
-    log.info?.(`[clara] E-Mail-Adresse per Handy eingetragen (Vorgang ${caseId})`);
-    res.json({ ok: true, email });
+    if (konto) {
+      const r = await setCaseAbsender(clientId, caseId, konto, { by: who?.name || "Handy" });
+      if (!r.ok) return res.status(400).json(r);
+      await absenderMerken(clientId, who.id, konto);
+    }
+    if (email) {
+      const out = await setCaseDraftTo(clientId, caseId, email, { by: who?.name || "Handy" });
+      if (!out.ok) return res.status(400).json(out);
+    }
+    log.info?.(`[clara] Per Handy eingetragen (Vorgang ${caseId}):${email ? " Adresse" : ""}${konto ? " Postfach" : ""}`);
+    res.json({ ok: true, email, ...(konto ? { absender: { id: konto.id, email: konto.email } } : {}) });
   } catch (e) {
     res.status(500).json({ ok: false, error: String(e?.message || e) });
   }

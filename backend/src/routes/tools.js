@@ -65,8 +65,9 @@ import { liveBookingConfigured } from "../lisa/agentTools.js";
 import { appendEvent, queryRecent } from "../brain/eventStore.js";
 import { resolvePatientSubject } from "../brain/identity.js";
 import { lueckenFinden, lueckenMitAusblick, tagGesprochen as lueckenTag, lueckeZurUhrzeit, passendFuerLuecke, lueckenSatz, passendSatz, uhrzeitMinuten, NICHTS_ANGELEGT, START_GESPERRT } from "../clara/lueckeFuellen.js";
-import { createCase, getCase, listCases, listActiveCasesByPatientIds, addUpdate, setStatus, linkEventToCase, assignCase, getCaseContext, setCaseAnhaenge } from "../brain/caseStore.js";
+import { createCase, getCase, listCases, listActiveCasesByPatientIds, addUpdate, setStatus, linkEventToCase, assignCase, getCaseContext, setCaseAnhaenge, setCaseAbsender } from "../brain/caseStore.js";
 import { kvaAnhangGewuenscht, plaeneWaehlen, vorgangAnhaenge } from "../mail/kvaAnhang.js";
+import { absenderAusAuftrag, absenderFuerVorgang, absenderKonten, absenderMerken, kontenFuerKarte, kontenSprechen, kontoName, letzterAbsender } from "../mail/absender.js";
 import { buildCaseBriefing, buildSpokenCaseBriefing } from "../brain/caseBriefing.js";
 import { recordCommunication } from "../brain/record.js";
 import { upsertSharedContact } from "../brain/addressBook.js";
@@ -3943,14 +3944,32 @@ router.post("/tools/compose-email", async (req, res) => {
     // diesen Entwurf trifft (Live-Test 15.06.2026: ohne das fand der Versand
     // den frischen Entwurf nicht).
     await setActiveCase(clientId, { id: caseId, subject: { name: displayName } }).catch(() => {});
-    const adresse = await empfaengerAufloesen(clientId, await getCase(clientId, caseId).catch(() => null), { op });
+
+    // Absender-Postfach (Michael 04.12.2026): im Auftrag genannt > am Vorgang > letzte Wahl des Chefs > fragen.
+    const konten = await absenderKonten(clientId, { scope: await operatorMailAccountIds(clientId).catch(() => undefined) }).catch(() => []);
+    const vorgang = await getCase(clientId, caseId).catch(() => null);
+    let absender = await absenderAusAuftrag(instruction, konten);
+    if (absender && konten.length > 1) await absenderMerken(clientId, op?.id, absender);
+    absender ||= absenderFuerVorgang(vorgang, konten) || (konten.length > 1 ? await letzterAbsender(clientId, op?.id, konten) : null);
+    if (absender) await setCaseAbsender(clientId, caseId, absender, { by }).catch(() => {});
+    const adresse = await empfaengerAufloesen(clientId, vorgang, { op, acc: absender || konten[0] || null });
+    const absenderFehlt = !absender && konten.length > 1;
+    const karte = !adresse.to || konten.length > 1
+      ? emailEingabeKarte(caseId, displayName, { brauchtAdresse: !adresse.to, konten, kontoId: absender?.id, offen: !adresse.to || absenderFehlt })
+      : null;
+    const fragen = [];
+    if (!adresse.to) fragen.push(`Für ${displayName || "den Empfänger"} habe ich keine E-Mail-Adresse. Bitte tragen Sie sie auf dem Handy ein.`);
+    if (absenderFehlt) fragen.push(`Über welches Postfach soll sie gehen: ${aufzaehlenOder(kontenSprechen(konten))}? Bitte auf dem Handy antippen.`);
 
     return res.json({
       ok: true,
       caseId,
       ...(anhaenge.length ? { anhaenge } : {}),
-      ...(adresse.to ? {} : { needRecipient: true, card: emailEingabeKarte(caseId, displayName) }),
-      message: `Alles klar. Nadine schreibt eine E-Mail${displayName ? ` an ${displayName}` : ""}${anhangSatz ? `, als PDF im Anhang: ${anhangSatz},` : ""} und legt sie Ihnen zur Freigabe vor — gesendet wird erst nach Ihrer Bestätigung.${adresse.to ? " Soll ich sie senden?" : ` Für ${displayName || "den Empfänger"} habe ich keine E-Mail-Adresse. Bitte tragen Sie sie auf dem Handy ein, dann sende ich.`}`,
+      ...(absender ? { absender: absender.email } : {}),
+      ...(adresse.to ? {} : { needRecipient: true }),
+      ...(absenderFehlt ? { needSender: true } : {}),
+      ...(karte ? { card: karte } : {}),
+      message: `Alles klar. Nadine schreibt eine E-Mail${displayName ? ` an ${displayName}` : ""}${anhangSatz ? `, als PDF im Anhang: ${anhangSatz},` : ""} und legt sie Ihnen zur Freigabe vor — gesendet wird erst nach Ihrer Bestätigung.${absender && konten.length > 1 ? ` Sie geht über ${kontoName(absender)}.` : ""}${fragen.length ? ` ${fragen.join(" ")} Dann sende ich.` : " Soll ich sie senden?"}`,
     });
   } catch (e) {
     res.status(400).json({ error: String(e?.message || e) });
@@ -4201,13 +4220,21 @@ async function empfaengerAufloesen(clientId, c, { op, acc, explicit } = {}) {
 }
 
 /** Handy-Karte: E-Mail-Adresse eintragen statt diktieren (call.html oeffnet dazu ein Eingabefenster). */
-function emailEingabeKarte(caseId, name) {
+// Bei mehreren Postfaechern zeigt dieselbe Karte die Absender zum Antippen (offen=false: Popup nur auf Antippen).
+function emailEingabeKarte(caseId, name, { brauchtAdresse = true, konten = [], kontoId = "", offen = true } = {}) {
+  const wahl = konten.length > 1 ? kontenFuerKarte(konten) : [];
+  const gewaehlt = wahl.find((k) => k.id === kontoId);
+  const items = [];
+  if (brauchtAdresse) items.push({ icon: "mail", level: "warn", text: `Für ${name || "den Empfänger"} ist keine E-Mail-Adresse hinterlegt.` });
+  if (wahl.length) items.push(gewaehlt ? { icon: "mail", level: "ok", text: `Absender: ${gewaehlt.label} (${gewaehlt.email})` } : { icon: "mail", level: "warn", text: "Absender-Postfach wählen" });
   return {
     kind: "email_eingabe", caseId: String(caseId || ""),
-    tag: "E-Mail · Adresse fehlt", title: name || "Empfänger", subtitle: "E-Mail-Adresse eintragen",
+    tag: brauchtAdresse ? "E-Mail · Adresse fehlt" : (gewaehlt ? "E-Mail · Absender" : "E-Mail · Absender fehlt"),
+    title: name || "Empfänger", subtitle: brauchtAdresse ? "E-Mail-Adresse eintragen" : "Postfach",
     heading: "Nadine",
-    items: [{ icon: "mail", level: "warn", text: `Für ${name || "den Empfänger"} ist keine E-Mail-Adresse hinterlegt.` }],
-    footer: "Antippen und Adresse eintragen",
+    items,
+    brauchtAdresse: !!brauchtAdresse, konten: wahl, kontoId: gewaehlt ? gewaehlt.id : "", offen: !!offen,
+    footer: brauchtAdresse ? "Antippen und Adresse eintragen" : (gewaehlt ? "Antippen, um das Postfach zu ändern" : "Antippen und Postfach wählen"),
   };
 }
 
@@ -4221,6 +4248,7 @@ function weitereGefragt(clientId, wer) {
 function weitereGefragtMerken(clientId, wer) {
   _weitereGefragt.set(`${clientId}|${wer}`, Date.now());
 }
+const aufzaehlenOder = (xs) => (xs.length <= 1 ? xs.join("") : `${xs.slice(0, -1).join(", ")} oder ${xs[xs.length - 1]}`);
 const aufzaehlen = (xs) => (xs.length <= 1 ? xs.join("") : `${xs.slice(0, -1).join(", ")} und ${xs[xs.length - 1]}`);
 
 function _normName(s) {
@@ -4264,16 +4292,24 @@ router.post("/tools/send-prepared-email", async (req, res) => {
 
     // Empfaenger aufloesen — strikte Reihenfolge, nie raten (empfaengerAufloesen):
     const op = await getOperator(clientId);
-    const accounts = (await listAccounts(clientId)).filter((a) => a.active !== false);
-    const acc = accounts[0] || null;
-    const name = String(c.subject?.name || "").trim();
-    const { to, how } = await empfaengerAufloesen(clientId, c, { op, acc, explicit: req.body?.to });
-    if (!to) {
-      // Michael 04.12.2026: Adresse lieber im Handy-Popup eintragen als diktieren.
-      return res.json({ ok: false, sent: false, needRecipient: true, card: emailEingabeKarte(active.id, name), message: `Ich habe fuer ${name || "diesen Empfaenger"} keine E-Mail-Adresse hinterlegt. Bitte tragen Sie sie auf dem Handy ein, dann sende ich.` });
-    }
-    if (!acc) {
+    // Absender: nur ein Postfach, das der Chef sehen darf und das am Vorgang gewaehlt ist (bei mehreren nie raten).
+    const konten = await absenderKonten(clientId, { scope: await operatorMailAccountIds(clientId).catch(() => undefined) });
+    if (!konten.length) {
       return res.json({ ok: false, sent: false, message: "Es ist kein E-Mail-Konto eingerichtet — ich kann nichts senden." });
+    }
+    const acc = absenderFuerVorgang(c, konten);
+    const name = String(c.subject?.name || "").trim();
+    const { to, how } = await empfaengerAufloesen(clientId, c, { op, acc: acc || konten[0], explicit: req.body?.to });
+    if (!to || !acc) {
+      // Michael 04.12.2026: Adresse und Postfach lieber im Handy-Popup antippen als diktieren.
+      const fragen = [];
+      if (!to) fragen.push(`Ich habe fuer ${name || "diesen Empfaenger"} keine E-Mail-Adresse hinterlegt. Bitte tragen Sie sie auf dem Handy ein.`);
+      if (!acc) fragen.push(`Über welches Postfach soll die E-Mail gehen: ${aufzaehlenOder(kontenSprechen(konten))}? Bitte auf dem Handy antippen.`);
+      return res.json({
+        ok: false, sent: false, ...(to ? {} : { needRecipient: true }), ...(acc ? {} : { needSender: true }),
+        card: emailEingabeKarte(active.id, name, { brauchtAdresse: !to, konten, kontoId: acc?.id, offen: true }),
+        message: `${fragen.join(" ")} Dann sende ich.`,
+      });
     }
 
     const subject = draftSubject || "Ihre Nachricht aus der Praxis";
@@ -4298,10 +4334,11 @@ router.post("/tools/send-prepared-email", async (req, res) => {
       ok: true,
       sent: true,
       to,
+      absender: acc.email,
       resolvedBy: how,
       dryRun: !!sent.dryRun,
       ...(anh.namen.length ? { anhaenge: anh.namen } : {}),
-      message: `Erledigt. Ich habe die E-Mail an ${to} gesendet${anh.namen.length ? `, mit ${anh.namen.length === 1 ? "dem PDF" : `${anh.namen.length} PDFs`} im Anhang` : ""}${sent.dryRun ? " (Testmodus)" : ""}.`,
+      message: `Erledigt. Ich habe die E-Mail an ${to} gesendet${konten.length > 1 ? ` über ${kontoName(acc)}` : ""}${anh.namen.length ? `, mit ${anh.namen.length === 1 ? "dem PDF" : `${anh.namen.length} PDFs`} im Anhang` : ""}${sent.dryRun ? " (Testmodus)" : ""}.`,
       ...mitUndo("endgueltig", { label: `die E-Mail an ${name || to}` }),
     });
   } catch (e) {
