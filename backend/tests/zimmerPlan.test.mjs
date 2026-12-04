@@ -18,17 +18,17 @@ t("Zimmer finden: genau, sonst alle Woerter", () => {
 t("Wer als Naechstes in Zimmer X, mit laufendem Termin und Zimmerluecke", () => {
   const r = zimmerPlan(appts, { zimmer: "OP", jetztMs: h(10) });
   assert.match(r.sagen, /^OP 1: gerade 9 Uhr, Anna Muster, Implantat, bei Dr\. Petsas\. Als Nächstes 10 Uhr, Ben Beispiel, bei Dr\. Petsas\./);
-  assert.match(r.sagen, /Bei einem Termin heute ist kein Zimmer eingetragen\./);
+  assert.doesNotMatch(r.sagen, /kein Zimmer/);
 });
 t("Ueberblick je Zimmer, Abwesenheiten zaehlen nicht", () => {
   const r = zimmerPlan(appts, { jetztMs: h(10) });
   assert.match(r.sagen, /^Behandlung 2: als Nächstes Cora Test um 9:30 Uhr\. OP 1: gerade Anna Muster, als Nächstes Ben Beispiel um 10 Uhr\./);
   assert.doesNotMatch(r.sagen, /OP 2/);
-  assert.match(r.context, /Dora Ohne, ohne Zimmer/);
+  assert.match(r.context, /9:45 Uhr, Dora Ohne$/m);
 });
 t("Patient: in welchem Zimmer", () => {
   assert.equal(zimmerPlan(appts, { patient: "Frau Muster" }).sagen, "Anna Muster ist heute um 9 Uhr in OP 1 geplant, bei Dr. Petsas.");
-  assert.match(zimmerPlan(appts, { patient: "Dora Ohne" }).sagen, /ohne eingetragenes Zimmer/);
+  assert.equal(zimmerPlan(appts, { patient: "Dora Ohne" }).sagen, "Dora Ohne ist heute um 9:45 Uhr geplant.");
   assert.match(zimmerPlan(appts, { patient: "Zorro" }).sagen, /hat heute keinen Termin/);
 });
 t("Unbekanntes Zimmer", () => {
@@ -40,6 +40,8 @@ t("Wo muss ich hin: naechster eigener Patient mit Zimmer, laufender zaehlt bis z
   assert.match(zimmerPlan(meine, { meiner: true, jetztMs: h(10) }).sagen, /^Gerade läuft Anna Muster, Implantat, seit 9 Uhr in OP 1\./);
   assert.match(zimmerPlan(meine, { meiner: true, jetztMs: h(20) }).sagen, /^Dein nächster Patient ist Ben Beispiel um 10 Uhr in OP 1\.$/);
   assert.equal(zimmerPlan(meine, { meiner: true, jetztMs: h(200) }).sagen, "Heute steht bei dir kein Patient mehr an.");
-  assert.match(zimmerPlan([appts[3]], { meiner: true, jetztMs: h(0) }).sagen, /Ein Zimmer ist dafür nicht eingetragen\.$/);
+  const ohneZ = zimmerPlan([appts[3]], { meiner: true, jetztMs: h(0) });
+  assert.equal(ohneZ.sagen, "Dein nächster Patient ist Dora Ohne um 9:45 Uhr.");
+  assert.equal(ohneZ.ortSatz, "");
 });
 console.log(`zimmerPlan: ${n} Tests gruen`);

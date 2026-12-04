@@ -25,7 +25,7 @@ function zeile(a, { mitZimmer = false } = {}) {
   const teile = [uhr(a.startMs), a.patientName || "ohne Namen"];
   if (a.visitMotive) teile.push(a.visitMotive);
   if (a.calendarName) teile.push(`bei ${a.calendarName}`);
-  if (mitZimmer) teile.push(a.roomName ? `in ${a.roomName}` : "ohne Zimmer");
+  if (mitZimmer && a.roomName) teile.push(`in ${a.roomName}`);
   return teile.join(", ");
 }
 
@@ -37,8 +37,8 @@ function zeile(a, { mitZimmer = false } = {}) {
 export function zimmerPlan(appts, { zimmer = "", patient = "", meiner = false, jetztMs = Date.now(), heute = true, tagWort = "heute" } = {}) {
   const echte = (appts || []).filter((a) => !a.isAbsence && a.patientId).sort((a, b) => a.startMs - b.startMs);
   const mit = echte.filter((a) => s(a.roomName));
-  const ohne = echte.length - mit.length;
-  const ohneSatz = ohne ? ` Bei ${ohne === 1 ? "einem Termin" : `${ohne} Terminen`} ${tagWort} ist kein Zimmer eingetragen.` : "";
+  // Michael 04.12.2026: fehlt der Zimmereintrag, nennt Clara einfach kein Zimmer (keinen Hinweis auf die Luecke).
+  const ohneSatz = "";
   const namen = [...new Set(mit.map((a) => a.roomName))].sort((a, b) => a.localeCompare(b, "de"));
 
   // "Wo muss ich hin?": naechster eigener Termin (appts sind schon auf den Kalender des Sprechers begrenzt).
@@ -46,7 +46,7 @@ export function zimmerPlan(appts, { zimmer = "", patient = "", meiner = false, j
   if (meiner) {
     if (!heute) {
       const erster = echte[0];
-      return { ok: true, sagen: erster ? `Dein erster Patient ${tagWort} ist ${erster.patientName} um ${uhr(erster.startMs)}${erster.roomName ? ` in ${erster.roomName}` : ", ein Zimmer ist dafür nicht eingetragen"}.` : `Du hast ${tagWort} keine Termine.` };
+      return { ok: true, sagen: erster ? `Dein erster Patient ${tagWort} ist ${erster.patientName} um ${uhr(erster.startMs)}${erster.roomName ? ` in ${erster.roomName}` : ""}.` : `Du hast ${tagWort} keine Termine.` };
     }
     const n = echte.find((a) => a.startMs > jetztMs || (a.startMs <= jetztMs && (a.startMs + (a.endMs || a.startMs)) / 2 > jetztMs));
     if (!n) return { ok: true, sagen: "Heute steht bei dir kein Patient mehr an." };
@@ -54,18 +54,18 @@ export function zimmerPlan(appts, { zimmer = "", patient = "", meiner = false, j
     const danach = echte.find((a) => a.startMs > n.startMs);
     return {
       ok: true,
-      sagen: `${laeuft ? "Gerade läuft" : "Dein nächster Patient ist"} ${n.patientName}${n.visitMotive ? `, ${n.visitMotive},` : ""} ${laeuft ? "seit" : "um"} ${uhr(n.startMs)}${n.roomName ? ` in ${n.roomName}` : ". Ein Zimmer ist dafür nicht eingetragen"}.`
+      sagen: `${laeuft ? "Gerade läuft" : "Dein nächster Patient ist"} ${n.patientName}${n.visitMotive ? `, ${n.visitMotive},` : ""} ${laeuft ? "seit" : "um"} ${uhr(n.startMs)}${n.roomName ? ` in ${n.roomName}` : ""}.`
         + (danach ? ` Danach ${danach.patientName} um ${uhr(danach.startMs)}${danach.roomName ? ` in ${danach.roomName}` : ""}.` : ""),
       // Fuer das angehaengte Briefing: der Termin und ein kurzer Ortssatz, der den Namen nicht doppelt nennt.
       naechster: n,
-      ortSatz: n.roomName ? `Du musst in ${n.roomName}.` : "Für deinen nächsten Termin ist kein Zimmer eingetragen.",
+      ortSatz: n.roomName ? `Du musst in ${n.roomName}.` : "",
     };
   }
   if (s(patient)) {
     const w = norm(patient).split(" ").filter((x) => x && !["herr", "frau", "dr"].includes(x));
     const seine = echte.filter((a) => { const h = norm(a.patientName).split(" "); return w.length && w.every((x) => h.includes(x)); });
     if (!seine.length) return { ok: true, sagen: `${s(patient)} hat ${tagWort} keinen Termin.` };
-    return { ok: true, sagen: seine.map((a) => `${a.patientName} ist ${tagWort} um ${uhr(a.startMs)} ${a.roomName ? `in ${a.roomName}` : "ohne eingetragenes Zimmer"} geplant${a.calendarName ? `, bei ${a.calendarName}` : ""}.`).join(" ") };
+    return { ok: true, sagen: seine.map((a) => `${a.patientName} ist ${tagWort} um ${uhr(a.startMs)} ${a.roomName ? `in ${a.roomName} ` : ""}geplant${a.calendarName ? `, bei ${a.calendarName}` : ""}.`).join(" ") };
   }
   if (s(zimmer)) {
     const treffer = zimmerFinden(namen, zimmer);

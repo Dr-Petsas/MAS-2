@@ -819,7 +819,7 @@ router.post("/tools/room-schedule", async (req, res) => {
         if (b?.ok && b.message) {
           let text = b.message;
           try { text = (await politurSchnell(text, { kontext: "Heads-up zum naechsten Patienten" })).text; } catch { /* deterministisch weiter */ }
-          return res.json({ ok: true, date: day.date, message: `${r.ortSatz} ${text}`, ...(b.card ? { card: b.card } : {}) });
+          return res.json({ ok: true, date: day.date, message: [r.ortSatz, text].filter(Boolean).join(" "), ...(b.card ? { card: b.card } : {}) });
         }
       } catch (e) { log.warn?.("room-schedule briefing", { err: String(e?.message || e) }); }
     }
