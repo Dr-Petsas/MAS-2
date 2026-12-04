@@ -27,11 +27,11 @@ export function offenePunkte({ standort, mitarbeiter, kalender, besuchsgruende, 
   const persoenlich = [];
   if (ich) {
     const meine = kalender.filter((k) => s(k.userId) === s(ich.id) || (Array.isArray(ich.calendarIds) && ich.calendarIds.includes(k.id)));
-    if (!meine.length) persoenlich.push({ ebene: "persoenlich", punkt: "kalender", text: "Ihr Kalender: noch keiner" });
-    else if (an("calendr") && !meine.some(hatZeiten)) persoenlich.push({ ebene: "persoenlich", punkt: "sprechzeiten", text: "Ihre Sprechzeiten: noch keine eingetragen" });
+    if (!meine.length) persoenlich.push({ ebene: "persoenlich", punkt: "kalender", text: "Dein Kalender: noch keiner" });
+    else if (an("calendr") && !meine.some(hatZeiten)) persoenlich.push({ ebene: "persoenlich", punkt: "sprechzeiten", text: "Deine Sprechzeiten: noch keine eingetragen" });
     if (s(ich.role) === "doctor") {
-      if (!s(ich.avatarUrl)) persoenlich.push({ ebene: "persoenlich", punkt: "foto", text: "Ihr Foto: noch keines" });
-      if (!s(ich.signature)) persoenlich.push({ ebene: "persoenlich", punkt: "unterschrift", text: "Ihre Unterschrift: noch keine" });
+      if (!s(ich.avatarUrl)) persoenlich.push({ ebene: "persoenlich", punkt: "foto", text: "Dein Foto: noch keines" });
+      if (!s(ich.signature)) persoenlich.push({ ebene: "persoenlich", punkt: "unterschrift", text: "Deine Unterschrift: noch keine" });
     }
   } else if (!kalender.length) {
     praxis.push({ ebene: "praxis", punkt: "kalender", text: "Kalender: noch keiner angelegt" });
@@ -41,7 +41,7 @@ export function offenePunkte({ standort, mitarbeiter, kalender, besuchsgruende, 
   return [...praxis, ...persoenlich, ...modul];
 }
 
-const namen = (liste) => listeSatzDe(liste.map((o) => o.text.split(":")[0].replace(/^Ihre?\s+/, "")));
+const namen = (liste) => listeSatzDe(liste.map((o) => o.text.split(":")[0].replace(/^(Ihre?|Deine?)\s+/, "")));
 
 export function standSagen({ standort, mitarbeiter, offen, praxisVon, ich, neu = [], wunsch = "" }) {
   const teile = [];
@@ -58,18 +58,18 @@ export function standSagen({ standort, mitarbeiter, offen, praxisVon, ich, neu =
     teile.push(mitarbeiter.length === 1 ? "Es gibt einen Mitarbeiter." : `Es gibt ${mitarbeiter.length} Mitarbeiter.`);
   }
   if (!offen.length) {
-    teile.push(ich ? "Für Sie ist alles eingerichtet." : "Die Grundeinrichtung ist vollständig.");
+    teile.push(ich ? "Für dich ist alles eingerichtet." : "Die Grundeinrichtung ist vollständig.");
     // Michael 04.12.2026: "Kann ja sein, dass ich meine Einstellungen aendern moechte."
-    teile.push("Ändern können Sie jederzeit alles: sagen Sie einfach, was, oder tippen Sie den Punkt an.");
+    teile.push("Ändern kannst du jederzeit alles: sag einfach, was, oder tipp den Punkt an.");
     return teile.join(" ");
   }
   if (praxisOffen.length) teile.push(`Wir beginnen mit den Grundlagen. Für die Praxis fehlt noch: ${namen(praxisOffen)}.`);
-  if (meinOffen.length) teile.push(`${praxisOffen.length ? "Und für Sie" : "Für Sie fehlt nur noch"}: ${namen(meinOffen)}.`);
+  if (meinOffen.length) teile.push(`${praxisOffen.length ? "Und für dich" : "Für dich fehlt nur noch"}: ${namen(meinOffen)}.`);
   if (modulOffen.length) {
     const titel = modulOffen.map((o) => o.text.split(":")[0]);
     const zuerst = modulOffen.find((o) => o.app === wunsch) || modulOffen.find((o) => neu.includes(o.app)) || modulOffen[0];
-    if (praxisOffen.length || meinOffen.length) teile.push(`Danach richten wir Ihre gebuchten Module ein: ${listeSatzDe(titel)}.`);
-    else teile.push(`Die Grundlagen stehen. Jetzt kommen Ihre gebuchten Module: ${listeSatzDe(titel)}. Wollen wir mit ${zuerst.text.split(":")[0]} loslegen?`);
+    if (praxisOffen.length || meinOffen.length) teile.push(`Danach richten wir deine gebuchten Module ein: ${listeSatzDe(titel)}.`);
+    else teile.push(`Die Grundlagen stehen. Jetzt kommen deine gebuchten Module: ${listeSatzDe(titel)}. Wollen wir mit ${zuerst.text.split(":")[0]} loslegen?`);
   }
   return teile.join(" ");
 }
@@ -128,7 +128,7 @@ export function einrichtungsKarte({ standort, mitarbeiter, kalender, besuchsgrue
       punkte.push({ punkt: "foto", titel: "Foto", erledigt: !!s(ich.avatarUrl), wert: s(ich.avatarUrl) ? "hinterlegt" : "noch keines", sagen: "Nimm mein Foto auf." });
       punkte.push({ punkt: "unterschrift", titel: "Unterschrift", erledigt: !!s(ich.signature), wert: s(ich.signature) ? "hinterlegt" : "noch keine", sagen: "Ich möchte meine Unterschrift hinterlegen." });
     }
-    gruppen.push({ titel: "Für Sie", phase: 2, punkte });
+    gruppen.push({ titel: "Für dich", phase: 2, punkte });
   }
   const modul = modulSchritte({ apps, module, clonr, ich });
   if (modul.length) gruppen.push({ titel: "Gebuchte Module", phase: 3, punkte: modul.map(({ app, ...p }) => p) });
@@ -136,7 +136,7 @@ export function einrichtungsKarte({ standort, mitarbeiter, kalender, besuchsgrue
   const erledigt = alle.filter((p) => p.erledigt).length;
   const naechster = alle.find((p) => !p.erledigt);
   return {
-    kind: "einrichtung", tag: "Einrichtung", title: s(standort?.name) || "Ihre Praxis",
+    kind: "einrichtung", tag: "Einrichtung", title: s(standort?.name) || "Eure Praxis",
     gruppen, erledigt, gesamt: alle.length, naechster: naechster ? naechster.punkt : "",
     footer: "Punkt antippen oder Clara sagen, womit es weitergeht",
   };
@@ -144,7 +144,7 @@ export function einrichtungsKarte({ standort, mitarbeiter, kalender, besuchsgrue
 
 export async function stand(cid, body, d) {
   const standort = await hauptStandort(cid, d);
-  if (!standort) return { ok: false, status: "fehler", grund: "kein_standort", sagen: "Ich finde für diese Praxis noch keinen Standort. Den legt Pickadoc beim Vertragsabschluss an; bitte melden Sie sich beim Support." };
+  if (!standort) return { ok: false, status: "fehler", grund: "kein_standort", sagen: "Ich finde für diese Praxis noch keinen Standort. Den legt Pickadoc beim Vertragsabschluss an; bitte melde dich beim Support." };
   const [mitarbeiter, kalender, besuchsgruende, liste, buchbar, zimmer, module, clonrDaten, apps] = await Promise.all([
     d.mitarbeiter(cid), d.kalender(cid, standort.id), d.besuchsgruende(cid, standort.id), d.einrichtungLesen(cid),
     d.buchbareBesuchsgruende ? d.buchbareBesuchsgruende(cid, standort.id).catch(() => []) : [],

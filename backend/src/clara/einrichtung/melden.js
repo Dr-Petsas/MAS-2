@@ -67,7 +67,7 @@ export async function teamMelden(info) {
 export async function zugangFehlt(cid, uid, d) {
   const roh = d.nutzerLesen ? await d.nutzerLesen(cid, uid).catch(() => null) : null;
   if (roh && roh.isEnabled === false) {
-    return { ok: false, status: "fehler", grund: "zugang_deaktiviert", sagen: "Ihr Zugang ist in dieser Praxis deaktiviert, deshalb kann ich das gerade nicht für Sie einrichten." };
+    return { ok: false, status: "fehler", grund: "zugang_deaktiviert", sagen: "Dein Zugang ist in dieser Praxis deaktiviert, deshalb kann ich das gerade nicht für dich einrichten." };
   }
-  return { ok: false, status: "fehler", grund: "sprecher_unbekannt", sagen: "Ich finde Ihren Zugang in dieser Praxis nicht." };
+  return { ok: false, status: "fehler", grund: "sprecher_unbekannt", sagen: "Ich finde deinen Zugang in dieser Praxis nicht." };
 }

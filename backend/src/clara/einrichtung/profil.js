@@ -8,17 +8,17 @@ import { zugangFehlt } from "./melden.js";
 // Das Handy speichert selbst ueber /clara/devices/profil, immer fuer den Nutzer, mit dem es gekoppelt ist.
 
 export const PROFIL_ARTEN = {
-  foto: { kind: "profil_foto", titel: "Ihr Foto", feld: "avatarUrl",
-    sagen: "Ich öffne auf Ihrem Handy die Kamera. Am besten mit ruhigem Hintergrund und gutem Licht.",
+  foto: { kind: "profil_foto", titel: "Dein Foto", feld: "avatarUrl",
+    sagen: "Ich öffne auf deinem Handy die Kamera. Am besten mit ruhigem Hintergrund und gutem Licht.",
     tippen: "Antippen, um das Foto aufzunehmen" },
   clonr_stimme: { kind: "clonr_stimme", titel: "Stimme für ClonR", feld: "",
-    sagen: "Ich öffne auf Ihrem Handy die Aufnahme. Dort steht ein kurzer Text. Tippen Sie auf das runde Feld, lesen Sie den ganzen Text ruhig und deutlich vor, am besten in einem stillen Raum, und tippen Sie zum Beenden noch einmal. Solange höre ich nicht zu. Danach können Sie reinhören und speichern.",
+    sagen: "Ich öffne auf deinem Handy die Aufnahme. Dort steht ein kurzer Text. Tipp auf das runde Feld, lies den ganzen Text ruhig und deutlich vor, am besten in einem stillen Raum, und tipp zum Beenden noch einmal. Solange höre ich nicht zu. Danach kannst du reinhören und speichern.",
     tippen: "Antippen, um die Aufnahme zu öffnen" },
   clonr_foto: { kind: "clonr_foto", titel: "Foto für ClonR", feld: "",
-    sagen: "Ich öffne auf Ihrem Handy Kamera oder Galerie. Für ClonR am besten frontal, Schultern sichtbar, ruhiger Hintergrund. Es darf auch dasselbe Foto wie Ihr Profilfoto sein, dann laden Sie es hier einfach noch einmal hoch.",
+    sagen: "Ich öffne auf deinem Handy Kamera oder Galerie. Für ClonR am besten frontal, Schultern sichtbar, ruhiger Hintergrund. Es darf auch dasselbe Foto wie dein Profilfoto sein, dann lädst du es hier einfach noch einmal hoch.",
     tippen: "Antippen, um das Foto aufzunehmen" },
-  unterschrift: { kind: "unterschrift", titel: "Ihre Unterschrift", feld: "signature",
-    sagen: "Ich öffne auf Ihrem Handy das Unterschriftfeld. Unterschreiben Sie einfach mit dem Finger.",
+  unterschrift: { kind: "unterschrift", titel: "Deine Unterschrift", feld: "signature",
+    sagen: "Ich öffne auf deinem Handy das Unterschriftfeld. Unterschreib einfach mit dem Finger.",
     tippen: "Antippen, um zu unterschreiben" },
 };
 
@@ -36,7 +36,7 @@ export function profilKarte(art, { vorhanden = false, gespeichert = false } = {}
 
 export async function aufsHandy(cid, body, d, art) {
   const uid = s(body.userId);
-  if (!uid) return { ok: false, status: "fehler", grund: "sprecher_unbekannt", sagen: "Ich weiß nicht, wer gerade spricht. Bitte das Gerät mit Ihrem Zugang koppeln." };
+  if (!uid) return { ok: false, status: "fehler", grund: "sprecher_unbekannt", sagen: "Ich weiß nicht, wer gerade spricht. Bitte das Gerät mit deinem Zugang koppeln." };
   const ich = (await d.mitarbeiter(cid)).find((u) => u.id === uid);
   if (!ich) return zugangFehlt(cid, uid, d);
   const vorhanden = !!s(ich[PROFIL_ARTEN[art].feld]);

@@ -103,7 +103,7 @@ export async function appsLesen(cid, lid, d) {
 }
 
 export function nichtGebuchtSatz(app) {
-  return `${gross(APP_NAME[app] || app)} ist für Ihre Praxis nicht gebucht. Wenn Sie es nutzen möchten, hilft Ihnen Ihr Pickadoc-Team gern weiter.`;
+  return `${gross(APP_NAME[app] || app)} ist für eure Praxis nicht gebucht. Wenn du es nutzen möchtest, hilft dir das Pickadoc-Team gern weiter.`;
 }
 
 /** Ist die App zur Aktion nicht gebucht, die Antwort fuer Clara; sonst null. */

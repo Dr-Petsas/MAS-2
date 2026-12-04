@@ -62,7 +62,7 @@ export async function profilSpeichern(cid, uid, eingabe, deps) {
   if (!PROFIL_ARTEN[art]) return { ok: false, error: "art_unbekannt" };
   if (!s(uid)) return { ok: false, error: "kein_nutzer", message: "Dieses Handy ist keinem Pickadoc-Zugang zugeordnet." };
   const ich = (await d.mitarbeiter(cid)).find((u) => u.id === s(uid));
-  if (!ich) return { ok: false, error: "kein_nutzer", message: "Ihr Zugang ist in dieser Praxis nicht zu finden." };
+  if (!ich) return { ok: false, error: "kein_nutzer", message: "Dein Zugang ist in dieser Praxis nicht zu finden." };
   const aus = art.startsWith("clonr") ? await nichtGebucht(cid, "clonr", d) : null;
   if (aus) return { ok: false, error: "nicht_gebucht", message: aus.sagen };
   if (art === "clonr_stimme") {
@@ -86,7 +86,7 @@ export async function profilSpeichern(cid, uid, eingabe, deps) {
     if (!standort) return { ok: false, error: "kein_standort", message: "Für diese Praxis gibt es noch keinen Standort." };
     const [kalender, stand] = await Promise.all([d.kalender(cid, standort.id), d.clonrStand(cid, standort.id)]);
     const m = clonrMeinStand({ ich, kalender, stand });
-    if (!m.kalender) return { ok: false, error: "kein_kalender", message: "Für ClonR brauchen Sie einen eigenen Kalender." };
+    if (!m.kalender) return { ok: false, error: "kein_kalender", message: "Für ClonR brauchst du einen eigenen Kalender." };
     const name = [ich.title, ich.firstName, ich.lastName].map(s).filter(Boolean).join(" ") || "Behandler";
     await d.clonrAvatarSpeichern(cid, { avatarId: m.avatar?.sourceType === "photo" ? m.avatar.id : "", uid, kalender: m.kalender, name, puffer: Buffer.from(bild.slice(vorn.length), "base64") });
     return { ok: true, art, card: profilKarte(art, { gespeichert: true }) };

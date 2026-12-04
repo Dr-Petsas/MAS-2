@@ -49,10 +49,10 @@ router.post("/tools/einrichtung", async (req, res) => {
     const recht = pruefeAufrufer({ auth: a, herkunft: herkunft(req), aktion: body.aktion, operator, nutzer });
     if (!recht.ok) {
       let sagen = recht.grund === "nur_admin" ? "Die Einrichtung darf nur ein Praxis-Admin ändern."
-        : recht.grund === "sprecher_unbekannt" ? "Dieses Handy ist noch keinem Pickadoc-Zugang zugeordnet, deshalb weiß ich nicht, für wen ich das einrichte. Bitte das Handy einmal neu mit Ihrem Zugang koppeln."
+        : recht.grund === "sprecher_unbekannt" ? "Dieses Handy ist noch keinem Pickadoc-Zugang zugeordnet, deshalb weiß ich nicht, für wen ich das einrichte. Bitte das Handy einmal neu mit deinem Zugang koppeln."
           : "Das geht nur mit Anmeldung.";
       sagen += await vielleichtMelden(clientId, recht.grund, { aktion: body.aktion, sprecher: operator?.name, userId: nutzerId, geraet: operator?.deviceId });
-      return res.status(recht.grund === "anmeldung_noetig" ? 401 : 403).json({ ok: false, status: "fehler", grund: recht.grund, sagen, message: sagen });
+      return res.status(recht.grund === "anmeldung_noetig" ? 401 : 403).json({ ok: false, status: "fehler", grund: recht.grund, sagen, message: sagen, anrede: "du" });
     }
     body.userId = recht.userId;
     body.sprecherName = recht.sprecherName;
@@ -70,12 +70,12 @@ router.post("/tools/einrichtung", async (req, res) => {
     }).catch(() => {});
     log.info?.(`[einrichtung] ${clientId} ${body.aktion || "-"} -> ${out.status}`);
     // message: dieselbe Antwort fuer Clara V8 (liest message/spoken), sagen bleibt.
-    res.json({ clientId, ...out, message: out.sagen || "" });
+    res.json({ clientId, ...out, message: out.sagen || "", anrede: "du" }); // Einrichtung spricht im Du (Michael 04.12.2026)
   } catch (e) {
     log.error?.(`[einrichtung] ${clientId}: ${e?.message || e}`);
     const zusatz = await vielleichtMelden(clientId, "intern", { aktion: req.body?.aktion, detail: String(e?.message || e).slice(0, 300) }).catch(() => "");
-    const sagen = `Das hat gerade nicht geklappt. Bitte versuchen Sie es gleich noch einmal.${zusatz}`;
-    res.status(500).json({ ok: false, status: "fehler", grund: "intern", sagen, message: sagen });
+    const sagen = `Das hat gerade nicht geklappt. Bitte versuch es gleich noch einmal.${zusatz}`;
+    res.status(500).json({ ok: false, status: "fehler", grund: "intern", sagen, message: sagen, anrede: "du" });
   }
 });
 

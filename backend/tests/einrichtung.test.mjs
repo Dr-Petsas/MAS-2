@@ -87,9 +87,9 @@ await t("zweiter Behandler: Praxis schon von anderem eingerichtet, nur sein Teil
   daten.nutzer.u2 = { id: "u2", calendarIds: [], role: "doctor" };
   daten.kalender.k1 = { id: "k1", userId: "u1", availabilitySlots: [{}] };
   const r = await einrichtung("c1", { aktion: "stand", userId: "u2" }, { deps, mitUndo });
-  assert.match(r.sagen, /Die Praxis hat Dr\. Meier schon eingerichtet\. Für Sie fehlt nur noch: Kalender, Foto und Unterschrift./);
+  assert.match(r.sagen, /Die Praxis hat Dr\. Meier schon eingerichtet\. Für dich fehlt nur noch: Kalender, Foto und Unterschrift./);
   const r1 = await einrichtung("c1", { aktion: "stand", userId: "u1" }, { deps, mitUndo });
-  assert.match(r1.sagen, /Für Sie ist alles eingerichtet/);
+  assert.match(r1.sagen, /Für dich ist alles eingerichtet/);
 });
 
 await t("fachgruppe: unbekannt -> Auswahl, sonst Vorschau, dann Auftrag; merkt, wer die Praxis eingerichtet hat", async () => {
@@ -338,7 +338,7 @@ await t("Zimmer: ohne Namen Liste, dann Vorschau, schreiben, zuruecknehmen", asy
   const { daten, deps } = mitZimmern();
   const l = await einrichtung("c1", { aktion: "zimmer", userId: "u1" }, { deps, mitUndo });
   assert.equal(l.status, "auswahl");
-  assert.match(l.sagen, /Zimmer 1, Zimmer 2\. Ihnen zugeordnet: Zimmer 2\./);
+  assert.match(l.sagen, /Zimmer 1, Zimmer 2\. Dir zugeordnet: Zimmer 2\./);
   const v = await einrichtung("c1", { aktion: "zimmer", userId: "u1", zimmer: ["zimmer 1"] }, { deps, mitUndo });
   assert.equal(v.status, "vorschau");
   assert.equal(v.card.kind, "auswahl");
@@ -422,7 +422,7 @@ await t("Cockpit: Gruppen wie im Menue, Fortschritt, naechster Punkt, Satz zum A
     ich,
   });
   assert.equal(k.kind, "einrichtung");
-  assert.deepEqual(k.gruppen.map((g) => g.titel), ["Grundlagen", "Clara & CalendR", "Für Sie"]);
+  assert.deepEqual(k.gruppen.map((g) => g.titel), ["Grundlagen", "Clara & CalendR", "Für dich"]);
   assert.deepEqual(k.gruppen.map((g) => g.phase), [1, 2, 2]);
   assert.equal(k.gesamt, 11);
   assert.equal(k.erledigt, 9);
@@ -637,7 +637,7 @@ await t("ClonR: Stimme vom Handy (WAV, Mindestlaenge), dann Videos erst nach Ja,
   deps.clonrUebersetzen = async (text, lang) => `[${lang}] ${text}`;
   deps.clonrSkriptSprache = async (c, sid, lang, text) => uebersetzt.push([sid, lang, text]);
 
-  assert.match((await einrichtung("c1", { aktion: "clonr", userId: "u1" }, { deps, mitUndo })).sagen, /Ihre Stimme/);
+  assert.match((await einrichtung("c1", { aktion: "clonr", userId: "u1" }, { deps, mitUndo })).sagen, /[Dd]eine Stimme/);
   assert.equal((await einrichtung("c1", { aktion: "clonr_videos", userId: "u1" }, { deps, mitUndo })).grund, "stimme_fehlt");
   const a = await einrichtung("c1", { aktion: "clonr_stimme", userId: "u1" }, { deps, mitUndo });
   assert.equal(a.card.kind, "clonr_stimme");
@@ -692,8 +692,8 @@ await t("Modular: nicht gebuchte Apps fehlen im Cockpit, Clara richtet sie nicht
     const x = await einrichtung("c1", { aktion, userId: "u1" }, { deps, mitUndo });
     assert.equal(x.status, "nicht_gebucht", aktion);
   }
-  assert.match((await einrichtung("c1", { aktion: "clonr" }, { deps, mitUndo })).sagen, /^ClonR ist für Ihre Praxis noch nicht gebucht\. Soll ich es für Sie bestellen\? Es kostet 99 € im Monat/);
-  assert.match((await einrichtung("c1", { aktion: "sprechzeiten", userId: "u1" }, { deps, mitUndo })).sagen, /^CalendR ist für Ihre Praxis nicht gebucht\. .*Pickadoc-Team/);
+  assert.match((await einrichtung("c1", { aktion: "clonr" }, { deps, mitUndo })).sagen, /^ClonR ist für eure Praxis noch nicht gebucht\. Soll ich es für dich bestellen\? Es kostet 99 € im Monat/);
+  assert.match((await einrichtung("c1", { aktion: "sprechzeiten", userId: "u1" }, { deps, mitUndo })).sagen, /^CalendR ist für eure Praxis nicht gebucht\. .*Pickadoc-Team/);
   assert.equal((await einrichtung("c1", { aktion: "modul", modul: "dokumente" }, { deps, mitUndo })).status, "nicht_gebucht");
   assert.equal((await profilSpeichern("c1", "u1", { art: "clonr_foto", bild: "data:image/jpeg;base64,AAAA" }, deps)).error, "nicht_gebucht");
   assert.notEqual((await einrichtung("c1", { aktion: "praxis", userId: "u1" }, { deps, mitUndo })).status, "nicht_gebucht");
@@ -740,11 +740,11 @@ await t("Reihenfolge: erst Grundlagen, dann Module; Wunsch gemerkt; Nachgebuchte
   const s1 = await einrichtung("c1", { aktion: "stand", userId: "u1" }, { deps, mitUndo });
   assert.deepEqual(s1.neuGebucht, []);
   assert.deepEqual(daten.liste.moduleBekannt, ["clonr"]);
-  assert.match(s1.sagen, /Danach richten wir Ihre gebuchten Module ein: ClonR\./);
+  assert.match(s1.sagen, /Danach richten wir deine gebuchten Module ein: ClonR\./);
   // Grundlagen fertig: Clara schlaegt das Modul vor.
   grundlagenFertig(daten, deps);
   const s2 = await einrichtung("c1", { aktion: "stand", userId: "u1" }, { deps, mitUndo });
-  assert.match(s2.sagen, /Die Grundlagen stehen\. Jetzt kommen Ihre gebuchten Module: ClonR\. Wollen wir mit ClonR loslegen\?/);
+  assert.match(s2.sagen, /Die Grundlagen stehen\. Jetzt kommen deine gebuchten Module: ClonR\. Wollen wir mit ClonR loslegen\?/);
   assert.ok(s2.card.gruppen.find((g) => g.phase === 3).punkte.some((p) => p.punkt === "clonr"));
   // Telefon wird nachgebucht: erkannt, gemerkt, vorgeschlagen - auch beim naechsten Mal noch, bis es steht.
   gebucht = { ...gebucht, callr: true };
@@ -777,7 +777,7 @@ await t("Bestellen: Preis wie Homepage, erst nach Ja, nur Admin; danach frei, ge
   deps.modulBestellen = async (c, b) => { daten.bestellt = b; gebucht = { ...gebucht, [b.app]: true }; };
   const angebot = await einrichtung("c1", { aktion: "modul", modul: "clonr", userId: "u1" }, { deps, mitUndo });
   assert.equal(angebot.bestellbar, true);
-  assert.match(angebot.sagen, /123,75 € im Monat für Ihre 2 Ärzte/);
+  assert.match(angebot.sagen, /123,75 € im Monat für eure 2 Ärzte/);
   const v = await einrichtung("c1", { aktion: "modul_bestellen", modul: "clonr", userId: "u1" }, { deps, mitUndo });
   assert.equal(v.status, "vorschau");
   assert.equal(daten.bestellt, undefined);

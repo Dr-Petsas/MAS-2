@@ -11,7 +11,7 @@ import { istJa, s } from "./basis.js";
  * Nur Module, die Clara danach sofort selbst einrichtet, bestellt sie auch selbst. Alles andere bleibt beim Team.
  */
 export const BESTELLBAR = {
-  clonr: { titel: "ClonR", basisEur: 99, danach: "dann können Sie heute noch Ihre Videos erstellen" },
+  clonr: { titel: "ClonR", basisEur: 99, danach: "dann kannst du heute noch deine Videos erstellen" },
 };
 
 export function modulPreis(app, aerzte = 1) {
@@ -28,8 +28,8 @@ export function angebotSatz(app, aerzte, titel) {
   const preis = modulPreis(app, aerzte);
   if (preis == null) return null;
   const m = BESTELLBAR[app];
-  const je = aerzte > 1 ? ` für Ihre ${aerzte} Ärzte` : "";
-  return `${titel || m.titel} ist für Ihre Praxis noch nicht gebucht. Soll ich es für Sie bestellen? Es kostet ${euro(preis)} im Monat${je} `
+  const je = aerzte > 1 ? ` für eure ${aerzte} Ärzte` : "";
+  return `${titel || m.titel} ist für eure Praxis noch nicht gebucht. Soll ich es für dich bestellen? Es kostet ${euro(preis)} im Monat${je} `
     + `und ist sofort freigeschaltet; ${m.danach}.`;
 }
 
@@ -37,7 +37,7 @@ export function angebotSatz(app, aerzte, titel) {
 export async function modulBestellen(cid, body, d, { weiter } = {}) {
   const app = s(body.modul).toLowerCase() === "telefon" ? "callr" : s(body.modul).toLowerCase();
   const m = BESTELLBAR[app];
-  if (!m) return { ok: false, status: "fehler", grund: "nicht_bestellbar", sagen: "Dieses Modul kann ich nicht selbst bestellen. Ihr Pickadoc-Team richtet es gern mit Ihnen ein." };
+  if (!m) return { ok: false, status: "fehler", grund: "nicht_bestellbar", sagen: "Dieses Modul kann ich nicht selbst bestellen. Das Pickadoc-Team richtet es gern mit dir ein." };
   const gebucht = d.gebucht ? await d.gebucht(cid, "").catch(() => null) : null;
   if (gebucht?.[app]) return weiter ? weiter() : { ok: true, status: "ok", sagen: `${m.titel} ist schon gebucht.` };
   const alle = await d.mitarbeiter(cid);
@@ -46,7 +46,7 @@ export async function modulBestellen(cid, body, d, { weiter } = {}) {
   if (!istJa(body.bestaetigt)) {
     return {
       ok: true, status: "vorschau", modul: app, preisMonat: preis, aerzte,
-      sagen: `${m.titel} für Ihre Praxis: ${euro(preis)} im Monat${aerzte > 1 ? ` für ${aerzte} Ärzte` : ""}. Es ist sofort freigeschaltet. Soll ich es verbindlich bestellen?`,
+      sagen: `${m.titel} für eure Praxis: ${euro(preis)} im Monat${aerzte > 1 ? ` für ${aerzte} Ärzte` : ""}. Es ist sofort freigeschaltet. Soll ich es verbindlich bestellen?`,
     };
   }
   const ich = alle.find((u) => u.id === s(body.userId)) || null;

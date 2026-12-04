@@ -54,7 +54,7 @@ export async function erstGrundlagen(cid, body, d, app) {
   }
   await d.einrichtungMerken(cid, { modulWunsch: app }).catch(() => {});
   const titel = app === "callr" ? "das Telefon-Modul" : APP_NAME[app] || app;
-  const fehlt = vor.map((o) => o.text.split(":")[0].replace(/^Ihre?\s+/, ""));
+  const fehlt = vor.map((o) => o.text.split(":")[0].replace(/^(Ihre?|Deine?)\s+/, ""));
   return {
     ok: true, status: "erst_grundlagen", modul: app, offen: st.offen, card: st.card,
     sagen: `Gern richten wir ${titel} ein. Vorher machen wir die Grundlagen fertig, damit alles darauf aufbaut. Es fehlt noch: ${listeSatzDe(fehlt)}. Als Erstes: ${fehlt[0]}. Einverstanden?`,
@@ -64,7 +64,7 @@ export async function erstGrundlagen(cid, body, d, app) {
 /** "Richte Modul XY ein" oder "Wie steht es um XY?": gebucht? Grundlagen fertig? Dann einrichten bzw. Stand und Weg. */
 export async function modul(cid, body, d) {
   const key = ALIAS[s(body.modul).toLowerCase().replace(/^modul_/, "").replace(/[^a-z]/g, "")];
-  if (!key) return { ok: false, status: "rueckfrage", grund: "modul_unbekannt", module: Object.keys(MODULE), sagen: `Welches Modul meinen Sie: ${Object.values(MODULE).map((x) => x.titel).join(", ")}?` };
+  if (!key) return { ok: false, status: "rueckfrage", grund: "modul_unbekannt", module: Object.keys(MODULE), sagen: `Welches Modul meinst du: ${Object.values(MODULE).map((x) => x.titel).join(", ")}?` };
   const standort = await hauptStandort(cid, d);
   if (!standort) return { ok: false, status: "fehler", grund: "kein_standort", sagen: "Ich finde für diese Praxis noch keinen Standort." };
   const app = key === "calendr" ? "calendr" : MODUL_APP[key];
@@ -82,7 +82,7 @@ export async function modul(cid, body, d) {
   if (typeof n !== "number") return { ok: true, status: "ok", modul: key, sagen: `${m.titel} kann ich gerade nicht nachsehen. Eingerichtet wird es am PC ${m.ort}.` };
   return {
     ok: true, status: "ok", modul: key, anzahl: n,
-    sagen: n ? `${m.titel}: ${n} ${n === 1 ? m.eins : m.viele}. Ändern können Sie das am PC ${m.ort}.`
-      : `${m.titel} ist noch nicht eingerichtet. Das geht am PC ${m.ort}; Ihr Pickadoc-Team hilft gern dabei.`,
+    sagen: n ? `${m.titel}: ${n} ${n === 1 ? m.eins : m.viele}. Ändern kannst du das am PC ${m.ort}.`
+      : `${m.titel} ist noch nicht eingerichtet. Das geht am PC ${m.ort}; das Pickadoc-Team hilft gern dabei.`,
   };
 }

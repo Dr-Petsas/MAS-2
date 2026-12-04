@@ -48,7 +48,7 @@ export async function fachgruppe(cid, body, d) {
       ok: false, status: "rueckfrage", grund: "fachgruppe_unbekannt", fachgruppen: Object.entries(FACHGRUPPEN).map(([k, n]) => ({ key: k, name: n })),
       card: auswahlKarte({ title: "Fachgruppe", heading: "Welche Fachrichtung hat die Praxis?", satz: "Unsere Fachgruppe ist {wahl}.",
         optionen: Object.values(FACHGRUPPEN).sort((x, y) => x.localeCompare(y, "de")).map((n) => ({ text: n })) }),
-      sagen: "Welche Fachrichtung hat die Praxis? Ich zeige Ihnen die Auswahl auf dem Bildschirm.",
+      sagen: "Welche Fachrichtung hat die Praxis? Ich zeige dir die Auswahl auf dem Bildschirm.",
     };
   }
   const standort = await hauptStandort(cid, d);
@@ -59,8 +59,8 @@ export async function fachgruppe(cid, body, d) {
   if (!istJa(body.bestaetigt)) {
     return {
       ok: true, status: "vorschau", bestaetigungNoetig: true, fachgruppe: { key, name },
-      card: { kind: "fachgruppe", tag: "Einrichtung · Vorschau", title: name, heading: "Das kommt in Ihre Praxis",
-        items: [{ level: "info", text: "Besuchsgründe mit Dauer, online buchbar" }, { level: "info", text: "Dokumente für SignR (Anamnese, Aufklärung)" }, { level: "info", text: "ClonR-Skripte für Ihre Videos" }],
+      card: { kind: "fachgruppe", tag: "Einrichtung · Vorschau", title: name, heading: "Das kommt in eure Praxis",
+        items: [{ level: "info", text: "Besuchsgründe mit Dauer, online buchbar" }, { level: "info", text: "Dokumente für SignR (Anamnese, Aufklärung)" }, { level: "info", text: "ClonR-Skripte für deine Videos" }],
         footer: "Clara mit Ja bestätigen" },
       sagen: `Ich richte die Praxis für ${name} ein: die passenden Besuchsgründe, Dokumente und ClonR-Skripte aus unserem Katalog. Soll ich?`,
     };
@@ -68,10 +68,10 @@ export async function fachgruppe(cid, body, d) {
   const r = await d.fachgruppeAuftrag(cid, { art: "fachgruppe", catalogKey: key, locationId: standort.id, doctorName: kurz(body.sprecherName, 80) });
   if (r.status === "laeuft") {
     await d.einrichtungMerken(cid, { fachgruppe: key }).catch(() => {});
-    return { ok: true, status: "laeuft", fachgruppe: { key, name }, sagen: "Ich spiele das Paket gerade ein, das dauert einen Moment. Fragen Sie mich gleich nach dem Stand." };
+    return { ok: true, status: "laeuft", fachgruppe: { key, name }, sagen: "Ich spiele das Paket gerade ein, das dauert einen Moment. Frag mich gleich nach dem Stand." };
   }
   if (r.status !== "ok") {
-    const text = r.grund === "schon_eingerichtet" ? "Die Praxis hatte inzwischen schon Besuchsgründe, ich habe nichts doppelt eingespielt." : "Das Einspielen hat nicht geklappt. Bitte versuchen Sie es gleich noch einmal.";
+    const text = r.grund === "schon_eingerichtet" ? "Die Praxis hatte inzwischen schon Besuchsgründe, ich habe nichts doppelt eingespielt." : "Das Einspielen hat nicht geklappt. Bitte versuch es gleich noch einmal.";
     return { ok: false, status: "fehler", grund: r.grund || "intern", sagen: text };
   }
   await d.einrichtungMerken(cid, { fachgruppe: key }).catch(() => {});
@@ -79,7 +79,7 @@ export async function fachgruppe(cid, body, d) {
   const dok = Number(r.dokumente) || 0;
   return {
     ok: true, status: "ok", fachgruppe: { key, name }, besuchsgruende: Number(r.besuchsgruende) || 0, dokumente: dok,
-    sagen: `Erledigt. Die Praxis hat jetzt ${Number(r.besuchsgruende) || 0} Besuchsgründe für ${name}${dok ? ` und ${dok} Dokumente` : ""}. Texte und Titel der Landingpages sind schon dabei. Schauen Sie nur grob drüber, ob Ihnen die Zeiten passen; Feinheiten richten Sie am bequemsten am Praxis-PC ein.`,
+    sagen: `Erledigt. Die Praxis hat jetzt ${Number(r.besuchsgruende) || 0} Besuchsgründe für ${name}${dok ? ` und ${dok} Dokumente` : ""}. Texte und Titel der Landingpages sind schon dabei. Schau nur grob drüber, ob dir die Zeiten passen; Feinheiten richtest du am bequemsten am Praxis-PC ein.`,
   };
 }
 
@@ -110,7 +110,7 @@ export function praxisKarte(standort, felder = {}, { vorschau = false } = {}) {
   const fehlt = liste.filter((x) => x.status === "fehlt").length;
   return {
     kind: "formular", tag: vorschau ? "Einrichtung · Vorschau" : "Einrichtung", title: "Praxisdaten",
-    heading: liste.find((x) => x.key === "name")?.wert || "Ihre Praxis",
+    heading: liste.find((x) => x.key === "name")?.wert || "Eure Praxis",
     felder: liste, satz: "Praxisdaten: {label} ist {wert}.", bearbeitbar: true,
     footer: vorschau ? "Prüfen und Clara mit Ja bestätigen · Feld antippen zum Tippen"
       : fehlt ? `${fehlt} ${fehlt === 1 ? "Angabe fehlt" : "Angaben fehlen"} · Feld antippen oder Clara sagen` : "Feld antippen oder Clara sagen, was sich ändern soll",
@@ -127,7 +127,7 @@ export async function praxis(cid, body, d, { mitUndo }) {
     const fehlen = karte.felder.filter((x) => x.status === "fehlt").map((x) => x.label);
     return {
       ok: true, status: "auswahl", card: karte,
-      sagen: fehlen.length ? `Für die Praxisdaten fehlt noch: ${fehlen.join(", ")}. Sagen Sie es mir einfach, oder tippen Sie es auf der Karte ein.`
+      sagen: fehlen.length ? `Für die Praxisdaten fehlt noch: ${fehlen.join(", ")}. Sag es mir einfach, oder tipp es auf der Karte ein.`
         : "Die Praxisdaten sind vollständig. Was soll ich ändern?",
     };
   }
@@ -181,7 +181,7 @@ export function teamKarte(mitarbeiter, { neu = null, fehlt = [], vorschau = fals
     kind: "team", tag: vorschau ? "Einrichtung · Vorschau" : "Einrichtung", title: "Team",
     heading: `${leute.length} ${leute.length === 1 ? "Person" : "Personen"}`, leute,
     neuSatz: "Ich möchte einen Mitarbeiter anlegen.",
-    footer: vorschau ? "Clara mit Ja bestätigen" : fehlt.length ? "Sagen Sie Clara, was fehlt" : "Plus antippen oder Clara sagen, wen sie anlegen soll",
+    footer: vorschau ? "Clara mit Ja bestätigen" : fehlt.length ? "Sag Clara, was fehlt" : "Plus antippen oder Clara sagen, wen sie anlegen soll",
   };
   if (neu) {
     karte.neu = {

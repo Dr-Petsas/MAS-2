@@ -59,13 +59,13 @@ export async function besuchsgruende(cid, body, d, { mitUndo }) {
       card: besuchsgruendeKarte(liste),
       // Michael 04.12.2026: Besuchsgruende kommen fertig aus dem Fachgruppen-Paket; hier nur grob drueberschauen.
       // Das eigentliche Einrichten (Recalls, Folgetermine, Texte) ist am Praxis-PC bequemer.
-      sagen: `Die Praxis hat ${liste.length} Besuchsgründe, ${an.length} davon online buchbar. Schauen Sie nur grob, ob die Zeiten passen. Alles Weitere, auch Recalls und Folgetermine, richten Sie am besten am Praxis-PC ein, das ist bequemer.`,
+      sagen: `Die Praxis hat ${liste.length} Besuchsgründe, ${an.length} davon online buchbar. Schau nur grob, ob die Zeiten passen. Alles Weitere, auch Recalls und Folgetermine, richtest du am besten am Praxis-PC ein, das ist bequemer.`,
     };
   }
   if (unbekannt.length || fehler.length) {
     return {
       ok: false, status: "rueckfrage", unbekannt, fehler, besuchsgruende: liste.map((v) => v.name), card: besuchsgruendeKarte(liste, aenderungen, { vorschau: true }),
-      sagen: [unbekannt.length ? `${unbekannt.join(" und ")} finde ich nicht unter den Besuchsgründen.` : "", fehler.join(". ")].filter(Boolean).join(" ") + " Welchen meinen Sie?",
+      sagen: [unbekannt.length ? `${unbekannt.join(" und ")} finde ich nicht unter den Besuchsgründen.` : "", fehler.join(". ")].filter(Boolean).join(" ") + " Welchen meinst du?",
     };
   }
   const text = aenderungen.map((a) => [a.name, a.online === undefined ? "" : a.online ? "online buchbar" : "nicht mehr online", a.dauer ? `${a.dauer} Minuten` : ""].filter(Boolean).join(" ")).join(", ");

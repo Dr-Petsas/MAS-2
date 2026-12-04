@@ -196,7 +196,7 @@ export function sprechzeitenKarte(bloecke, { kalenderName = "", vorschau = false
   return {
     kind: "sprechzeiten",
     tag: vorschau ? "Einrichtung · Vorschau" : "Einrichtung · eingetragen",
-    title: kalenderName ? `Sprechzeiten ${kalenderName}` : "Ihre Sprechzeiten",
+    title: kalenderName ? `Sprechzeiten ${kalenderName}` : "Deine Sprechzeiten",
     subtitle: vorschau ? `Bitte prüfen und Clara mit Ja bestätigen${ersetzt ? " (ersetzt die bisherigen)" : ""}` : "Im Kalender eingetragen, online buchbar",
     heading: "Woche",
     // Vorschau: Kanten der Tagesleiste lassen sich ziehen; der neue Stand geht als Satz an Clara zurueck.
@@ -242,18 +242,18 @@ export function vorschauMerken(schluessel, bloecke) {
 
 export async function sprechzeiten(cid, body, d, { mitUndo }) {
   const uid = s(body.userId);
-  if (!uid) return { ok: false, status: "fehler", grund: "sprecher_unbekannt", sagen: "Ich weiß nicht, wer gerade spricht. Sprechzeiten trage ich nur im eigenen Kalender ein; bitte das Gerät mit Ihrem Zugang koppeln." };
+  if (!uid) return { ok: false, status: "fehler", grund: "sprecher_unbekannt", sagen: "Ich weiß nicht, wer gerade spricht. Sprechzeiten trage ich nur im eigenen Kalender ein; bitte das Gerät mit deinem Zugang koppeln." };
   const { bloecke, fehlt, konflikte, pauseDaneben } = sprechzeitenEingabe(body.zeiten, body.pausen);
   if (fehlt.length) return { ok: false, status: "rueckfrage", fehlt, sagen: `Dafür brauche ich noch ${fehlt.join(" und ")}.` };
-  if (pauseDaneben.length) return { ok: false, status: "rueckfrage", pauseDaneben, sagen: `Am ${pauseDaneben.join(" und am ")} liegt die Pause außerhalb der Sprechzeit. Welche Pause meinen Sie dort?` };
+  if (pauseDaneben.length) return { ok: false, status: "rueckfrage", pauseDaneben, sagen: `Am ${pauseDaneben.join(" und am ")} liegt die Pause außerhalb der Sprechzeit. Welche Pause meinst du dort?` };
   if (!bloecke.length) return { ok: false, status: "rueckfrage", sagen: "Nach den Pausen bleibt keine Sprechzeit übrig. Welche Zeiten soll ich eintragen?" };
-  if (konflikte.length) return { ok: false, status: "rueckfrage", konflikte, sagen: `Am ${konflikte.join(" und am ")} überschneiden sich zwei Zeiten. Bitte sagen Sie mir die Zeiten für ${konflikte.length > 1 ? "diese Tage" : "diesen Tag"} noch einmal.` };
+  if (konflikte.length) return { ok: false, status: "rueckfrage", konflikte, sagen: `Am ${konflikte.join(" und am ")} überschneiden sich zwei Zeiten. Bitte sag mir die Zeiten für ${konflikte.length > 1 ? "diese Tage" : "diesen Tag"} noch einmal.` };
   const standort = await hauptStandort(cid, d);
   if (!standort) return { ok: false, status: "fehler", grund: "kein_standort", sagen: "Ich finde für diese Praxis noch keinen Standort." };
   const [mitarbeiter, kalender] = await Promise.all([d.mitarbeiter(cid), d.kalender(cid, standort.id)]);
   const ich = mitarbeiter.find((u) => u.id === uid);
   const meine = ich ? meineKalender(kalender, ich) : [];
-  if (!meine.length) return { ok: false, status: "fehler", grund: "kein_eigener_kalender", sagen: "Sie haben noch keinen eigenen Kalender. Den legt ein Praxis-Admin an, dann trage ich Ihre Sprechzeiten ein." };
+  if (!meine.length) return { ok: false, status: "fehler", grund: "kein_eigener_kalender", sagen: "Du hast noch keinen eigenen Kalender. Den legt ein Praxis-Admin an, dann trage ich deine Sprechzeiten ein." };
   const k = meine[0];
   const buchbar = await d.buchbareBesuchsgruende(cid, standort.id);
   if (!buchbar.length) return { ok: false, status: "fehler", grund: "keine_besuchsgruende", sagen: "Die Praxis hat noch keine online buchbaren Besuchsgründe. Zuerst die Fachgruppe einspielen, dann trage ich die Sprechzeiten ein." };
@@ -271,7 +271,7 @@ export async function sprechzeiten(cid, body, d, { mitUndo }) {
     return {
       ok: true, status: "vorschau", bestaetigungNoetig: true, zeiten: bloecke, kalender: kalenderName,
       card,
-      sagen: `Ich trage in Ihrem Kalender${kalenderName ? ` ${kalenderName}` : ""} diese Sprechzeiten ein: ${text}.${ersetzt ? " Die bisherigen Sprechzeiten ersetze ich." : ""} Patienten können dann online alle ${buchbar.length} Besuchsgründe buchen. Soll ich?`,
+      sagen: `Ich trage in deinem Kalender${kalenderName ? ` ${kalenderName}` : ""} diese Sprechzeiten ein: ${text}.${ersetzt ? " Die bisherigen Sprechzeiten ersetze ich." : ""} Patienten können dann online alle ${buchbar.length} Besuchsgründe buchen. Soll ich?`,
     };
   }
   const sicherung = await d.sicherungAnlegen(cid, {
@@ -287,7 +287,7 @@ export async function sprechzeiten(cid, body, d, { mitUndo }) {
     ok: true, status: "ok", zeiten: bloecke, kalender: kalenderName,
     // schliessId: die Karte auf dem Handy schliesst eine offene Tagesansicht genau einmal.
     card: { ...sprechzeitenKarte(bloecke, { kalenderName, farbe }), schliessId: Date.now().toString(36) },
-    sagen: `Erledigt. Ihre Sprechzeiten sind ${text}.`,
+    sagen: `Erledigt. Deine Sprechzeiten sind ${text}.`,
     ...mitUndo("einrichtung", { id: `sprechzeiten:${sicherung}`, label: "die Sprechzeiten" }),
   };
 }
