@@ -481,7 +481,7 @@ async function fachgruppe(cid, body, d) {
   const dok = Number(r.dokumente) || 0;
   return {
     ok: true, status: "ok", fachgruppe: { key, name }, besuchsgruende: Number(r.besuchsgruende) || 0, dokumente: dok,
-    sagen: `Erledigt. Die Praxis hat jetzt ${Number(r.besuchsgruende) || 0} Besuchsgründe für ${name}${dok ? ` und ${dok} Dokumente` : ""}. Einzelne Besuchsgründe können wir jederzeit anpassen.`,
+    sagen: `Erledigt. Die Praxis hat jetzt ${Number(r.besuchsgruende) || 0} Besuchsgründe für ${name}${dok ? ` und ${dok} Dokumente` : ""}. Texte und Titel der Landingpages sind schon dabei. Schauen Sie nur grob drüber, ob Ihnen die Zeiten passen; Feinheiten richten Sie am bequemsten am Praxis-PC ein.`,
   };
 }
 
@@ -1121,7 +1121,7 @@ function besuchsgruendeKarte(liste, aenderungen = [], { vorschau = false } = {})
     kind: "besuchsgruende", tag: vorschau ? "Einrichtung · Vorschau" : "Einrichtung", title: "Besuchsgründe",
     heading: `${an} von ${gruende.length} online buchbar`, gruende,
     satzOnline: "Besuchsgrund {name}: online buchbar {wert}.", satzDauer: "Besuchsgrund {name} dauert {wert} Minuten.",
-    footer: vorschau ? "Clara mit Ja bestätigen · Schalter und Minuten antippen" : "Schalter oder Minuten antippen, oder Clara sagen",
+    footer: vorschau ? "Clara mit Ja bestätigen · Schalter und Minuten antippen" : "Nur grob prüfen · Recalls, Folgetermine und Texte am Praxis-PC",
   };
 }
 
@@ -1136,7 +1136,9 @@ async function besuchsgruende(cid, body, d, { mitUndo }) {
     return {
       ok: true, status: "auswahl", besuchsgruende: liste.map((v) => ({ name: v.name, online: v.allowOnlineBooking, dauer: v.duration })),
       card: besuchsgruendeKarte(liste),
-      sagen: `Die Praxis hat ${liste.length} Besuchsgründe, ${an.length} davon online buchbar. Was soll ich ändern?`,
+      // Michael 04.12.2026: Besuchsgruende kommen fertig aus dem Fachgruppen-Paket; hier nur grob drueberschauen.
+      // Das eigentliche Einrichten (Recalls, Folgetermine, Texte) ist am Praxis-PC bequemer.
+      sagen: `Die Praxis hat ${liste.length} Besuchsgründe, ${an.length} davon online buchbar. Schauen Sie nur grob, ob die Zeiten passen. Alles Weitere, auch Recalls und Folgetermine, richten Sie am besten am Praxis-PC ein, das ist bequemer.`,
     };
   }
   if (unbekannt.length || fehler.length) {
