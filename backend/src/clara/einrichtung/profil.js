@@ -1,6 +1,7 @@
 // Praxis-Einrichtung mit Clara: Teil "profil" (Aufteilung in Module 04.12.2026, Michael: "Einrichtung modular halten").
 // Einstieg und Ueberblick: ../einrichtung.js
 import { s } from "./basis.js";
+import { zugangFehlt } from "./melden.js";
 
 // ── Foto und Unterschrift (persoenlich, 04.12.2026) ──────────────────────────
 // Clara oeffnet auf dem Handy die Kamera bzw. ein Unterschriftfeld (Karte mit offen=true, call.html).
@@ -37,7 +38,7 @@ export async function aufsHandy(cid, body, d, art) {
   const uid = s(body.userId);
   if (!uid) return { ok: false, status: "fehler", grund: "sprecher_unbekannt", sagen: "Ich weiß nicht, wer gerade spricht. Bitte das Gerät mit Ihrem Zugang koppeln." };
   const ich = (await d.mitarbeiter(cid)).find((u) => u.id === uid);
-  if (!ich) return { ok: false, status: "fehler", grund: "sprecher_unbekannt", sagen: "Ich finde Ihren Zugang in dieser Praxis nicht." };
+  if (!ich) return zugangFehlt(cid, uid, d);
   const vorhanden = !!s(ich[PROFIL_ARTEN[art].feld]);
   return {
     ok: true, status: "ok", art, vorhanden,

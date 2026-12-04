@@ -45,6 +45,7 @@ export * from "./einrichtung/clonr.js";
 export * from "./einrichtung/cockpit.js";
 export * from "./einrichtung/deps.js";
 export * from "./einrichtung/freischaltung.js";
+export * from "./einrichtung/melden.js";
 export * from "./einrichtung/module.js";
 export * from "./einrichtung/praxis.js";
 export * from "./einrichtung/profil.js";

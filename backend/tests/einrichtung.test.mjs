@@ -19,7 +19,7 @@ function attrappe({ standort = { id: "L1", name: "Praxis Test", street: "Weg 1",
   const deps = {
     standorte: async () => (standort ? [daten.standort] : []),
     standortSetzen: async (c, lid, f) => { Object.assign(daten.standort, f); daten.log.push(["standort", f]); },
-    mitarbeiter: async () => Object.values(daten.nutzer),
+    mitarbeiter: async () => Object.values(daten.nutzer).filter((u) => u.isEnabled !== false),
     kalender: async () => Object.values(daten.kalender),
     besuchsgruende: async () => 0,
     emailVergeben: async (e) => vergeben.includes(e),
@@ -804,6 +804,22 @@ await t("Alte Kopplung ohne Nutzer: Zuordnung ueber den Namen nur bei genau eine
   assert.equal(nutzerZuNamen(n, "Weg Da"), null); // deaktiviert
   assert.equal(nutzerZuNamen(n, "Michael"), null);
   assert.equal(nutzerZuNamen(n, ""), null);
+});
+
+await t("Melden ans Team: deaktivierter Zugang erkannt, Sperre gegen Mail-Flut, Text", async () => {
+  const { zugangFehlt, sollMelden, meldeText } = await import("../src/clara/einrichtung.js");
+  const { daten, deps } = attrappe();
+  daten.nutzer.u1 = { id: "u1", role: "doctor", isEnabled: false };
+  deps.clonrStand = async () => ({ avatare: [], stimmen: [], besuchsgruende: [] });
+  assert.equal((await zugangFehlt("c1", "u1", deps)).grund, "zugang_deaktiviert");
+  assert.equal((await zugangFehlt("c1", "u9", deps)).grund, "sprecher_unbekannt");
+  const r = await einrichtung("c1", { aktion: "clonr_stimme", userId: "u1" }, { deps, mitUndo });
+  assert.equal(r.grund, "zugang_deaktiviert");
+  assert.equal(sollMelden("cX", "zugang_deaktiviert", 1000), true);
+  assert.equal(sollMelden("cX", "zugang_deaktiviert", 2000), false);
+  assert.equal(sollMelden("cX", "zugang_deaktiviert", 1000 + 3600001), true);
+  assert.equal(sollMelden("cX", "nur_admin", 1000), false);
+  assert.match(meldeText({ cid: "c1", praxis: "P", grund: "zugang_deaktiviert", aktion: "clonr_stimme", sprecher: "Dr. A", wann: "jetzt" }), /deaktiviert[\s\S]*Dr\. A[\s\S]*clonr_stimme/);
 });
 
 console.log(`einrichtung: ${ok} Tests gruen`);

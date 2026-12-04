@@ -7,7 +7,7 @@
 // am gekoppelten Geraet (pruefeAufrufer). Den Stand darf jeder Angemeldete abfragen.
 // Neue Route, keine bestehende veraendert.
 import express from "express";
-import { einrichtung, pruefeAufrufer } from "../clara/einrichtung.js";
+import { einrichtung, pruefeAufrufer, MELDEN_GRUENDE, GEMELDET_SATZ, sollMelden, teamMelden } from "../clara/einrichtung.js";
 import { emitCommand, getOperator } from "../clara/sessions.js";
 import { herkunft } from "../zugang.js";
 import { plattformNutzer } from "../clara/devices.js";
@@ -15,6 +15,20 @@ import { log } from "../log.js";
 import { resolveClientId } from "./_shared.js";
 
 const router = express.Router();
+
+// Michael 04.12.2026: was Clara nicht selbst loesen kann, geht per Mail ans Pickadoc-Team (clara/einrichtung/melden.js).
+async function vielleichtMelden(clientId, grund, info) {
+  if (!MELDEN_GRUENDE[grund]) return "";
+  if (!sollMelden(clientId, grund)) return ` ${GEMELDET_SATZ}`; // in der letzten Stunde schon gemeldet
+  let praxis = "";
+  try {
+    const { firestoreDeps } = await import("../clara/einrichtung.js");
+    const d = await firestoreDeps();
+    const st = await d.standorte(clientId);
+    praxis = st[0]?.name || "";
+  } catch { /* nur fuer den Betreff */ }
+  return (await teamMelden({ cid: clientId, praxis, grund, ...info })) ? ` ${GEMELDET_SATZ}` : "";
+}
 
 router.post("/tools/einrichtung", async (req, res) => {
   const a = req.auth || {};
@@ -34,14 +48,18 @@ router.post("/tools/einrichtung", async (req, res) => {
     const nutzer = nutzerId ? await plattformNutzer(clientId, nutzerId).catch(() => null) : null;
     const recht = pruefeAufrufer({ auth: a, herkunft: herkunft(req), aktion: body.aktion, operator, nutzer });
     if (!recht.ok) {
-      const sagen = recht.grund === "nur_admin" ? "Die Einrichtung darf nur ein Praxis-Admin ändern."
+      let sagen = recht.grund === "nur_admin" ? "Die Einrichtung darf nur ein Praxis-Admin ändern."
         : recht.grund === "sprecher_unbekannt" ? "Dieses Handy ist noch keinem Pickadoc-Zugang zugeordnet, deshalb weiß ich nicht, für wen ich das einrichte. Bitte das Handy einmal neu mit Ihrem Zugang koppeln."
           : "Das geht nur mit Anmeldung.";
+      sagen += await vielleichtMelden(clientId, recht.grund, { aktion: body.aktion, sprecher: operator?.name, userId: nutzerId, geraet: operator?.deviceId });
       return res.status(recht.grund === "anmeldung_noetig" ? 401 : 403).json({ ok: false, status: "fehler", grund: recht.grund, sagen, message: sagen });
     }
     body.userId = recht.userId;
     body.sprecherName = recht.sprecherName;
     const out = await einrichtung(clientId, body);
+    if (out && out.status === "fehler" && MELDEN_GRUENDE[out.grund]) {
+      out.sagen = `${out.sagen || ""}${await vielleichtMelden(clientId, out.grund, { aktion: body.aktion, sprecher: body.sprecherName, userId: body.userId, geraet: operator?.deviceId })}`;
+    }
     // PC und Flipscreen zeigen mit (claraPage/calendarPage folgen der Live-Sitzung).
     await emitCommand(clientId, {
       type: "einrichtung",
@@ -55,7 +73,9 @@ router.post("/tools/einrichtung", async (req, res) => {
     res.json({ clientId, ...out, message: out.sagen || "" });
   } catch (e) {
     log.error?.(`[einrichtung] ${clientId}: ${e?.message || e}`);
-    res.status(500).json({ ok: false, status: "fehler", grund: "intern", sagen: "Das hat gerade nicht geklappt. Bitte versuchen Sie es gleich noch einmal.", message: "Das hat gerade nicht geklappt. Bitte versuchen Sie es gleich noch einmal." });
+    const zusatz = await vielleichtMelden(clientId, "intern", { aktion: req.body?.aktion, detail: String(e?.message || e).slice(0, 300) }).catch(() => "");
+    const sagen = `Das hat gerade nicht geklappt. Bitte versuchen Sie es gleich noch einmal.${zusatz}`;
+    res.status(500).json({ ok: false, status: "fehler", grund: "intern", sagen, message: sagen });
   }
 });
 

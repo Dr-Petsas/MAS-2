@@ -1,6 +1,7 @@
 // Praxis-Einrichtung mit Clara: Teil "clonr" (Aufteilung in Module 04.12.2026, Michael: "Einrichtung modular halten").
 // Einstieg und Ueberblick: ../einrichtung.js
 import { auswahlKarte, hauptStandort, istJa, kurz, listeSatzDe, meineKalender, s, zeitMs, zimmerSchluessel } from "./basis.js";
+import { zugangFehlt } from "./melden.js";
 import { PROFIL_ARTEN, profilKarte } from "./profil.js";
 
 // ── ClonR je Behandler (04.12.2026, Michael: "Der ClonR muss eingerichtet werden") ──────────────
@@ -152,7 +153,7 @@ export async function clonrMein(cid, body, d) {
   if (!standort) return { ok: false, status: "fehler", grund: "kein_standort", sagen: "Ich finde für diese Praxis noch keinen Standort." };
   const [mitarbeiter, kalender, stand] = await Promise.all([d.mitarbeiter(cid), d.kalender(cid, standort.id), d.clonrStand(cid, standort.id)]);
   const ich = mitarbeiter.find((u) => u.id === uid);
-  if (!ich) return { ok: false, status: "fehler", grund: "sprecher_unbekannt", sagen: "Ich finde Ihren Zugang in dieser Praxis nicht." };
+  if (!ich) return zugangFehlt(cid, uid, d);
   const m = clonrMeinStand({ ich, kalender, stand });
   if (body.aktion === "clonr_videos") return clonrVideos(cid, body, d, { ich, standort, m });
   if (body.aktion === "clonr_stimme") {
