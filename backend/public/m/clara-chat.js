@@ -345,6 +345,8 @@ function ecStil() {
     .ec-gruppe h4 { display: flex; align-items: center; gap: 8px; margin: 0 0 7px; font: 800 10px system-ui, sans-serif; letter-spacing: .16em; text-transform: uppercase; color: #cfa3ff; }
     .ec-gruppe h4::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, rgba(207,163,255,.45), transparent); }
     .ec-gruppe h4 i { font-style: normal; color: rgba(231,237,246,.45); letter-spacing: .06em; }
+    .ec-gruppe.ist-optional h4 { color: rgba(231,237,246,.55); }
+    .ec-gruppe.ist-optional .ec-kachel:not(.ist-ok) .ec-punkt { border-style: dashed; }
     .ec-kacheln { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
     .ec-kachel { position: relative; display: flex; gap: 9px; align-items: flex-start; text-align: left; padding: 10px 10px; border-radius: 14px; cursor: pointer;
       background: rgba(255,255,255,.045); border: 1px solid rgba(255,255,255,.09); color: #fff; font: inherit; min-width: 0; }
@@ -370,9 +372,10 @@ function ecStil() {
 function mountEinrichtung(host, card) {
   ecStil();
   const gruppen = (Array.isArray(card?.gruppen) ? card.gruppen : []).map((g) => ({
-    titel: String(g?.titel || ""), punkte: (Array.isArray(g?.punkte) ? g.punkte : []).slice(0, 12),
+    titel: String(g?.titel || ""), optional: g?.optional === true, punkte: (Array.isArray(g?.punkte) ? g.punkte : []).slice(0, 12),
   }));
-  const alle = gruppen.flatMap((g) => g.punkte);
+  // Zusatzmodule (optional) zeigen nur ihren Stand und zaehlen nicht zum Ring.
+  const alle = gruppen.filter((g) => !g.optional).flatMap((g) => g.punkte);
   const gesamt = alle.length || 1;
   const erledigt = alle.filter((p) => p?.erledigt === true).length;
   const anteil = erledigt / gesamt;
@@ -404,8 +407,8 @@ function mountEinrichtung(host, card) {
         <div class="ec-naechst">${naechster ? `Als Nächstes: <span>${escapeHtml(String(alle.find((p) => String(p?.punkt) === naechster)?.titel || ""))}</span>` : "<span>Alles eingerichtet</span>"}</div>
       </div>
     </div>
-    ${gruppen.map((g) => `<div class="ec-gruppe">
-      <h4>${escapeHtml(g.titel)} <i>${g.punkte.filter((p) => p?.erledigt === true).length}/${g.punkte.length}</i></h4>
+    ${gruppen.map((g) => `<div class="ec-gruppe${g.optional ? " ist-optional" : ""}">
+      <h4>${escapeHtml(g.titel)} <i>${g.optional ? "optional" : `${g.punkte.filter((p) => p?.erledigt === true).length}/${g.punkte.length}`}</i></h4>
       <div class="ec-kacheln">${g.punkte.map(kachel).join("")}</div>
     </div>`).join("")}
   </div>`;

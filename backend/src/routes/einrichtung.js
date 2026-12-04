@@ -1,6 +1,6 @@
 // Praxis-Einrichtung mit Clara (04.12.2026): ein Werkzeug fuer Sprache und Chat, Logik in clara/einrichtung.js.
 //
-//   POST /tools/einrichtung  { aktion: "stand" | "praxis" | "fachgruppe" | "mitarbeiter" | "sprechzeiten" | "zimmer" | "foto" | "unterschrift" | "besuchsgruende" | "benachrichtigungen", felder?, fachgruppe?, person?, zeiten?, pausen?, zimmer?, aenderungen?, einstellungen?, bestaetigt?, userId?, sprecherName? }
+//   POST /tools/einrichtung  { aktion: "stand" | "praxis" | "fachgruppe" | "mitarbeiter" | "sprechzeiten" | "zimmer" | "foto" | "unterschrift" | "besuchsgruende" | "benachrichtigungen" | "modul", modul?, felder?, fachgruppe?, person?, zeiten?, pausen?, zimmer?, aenderungen?, einstellungen?, bestaetigt?, userId?, sprecherName? }
 //   -> { ok, status, sagen, ... }   status: ok | vorschau | rueckfrage | fehler
 //
 // Wer darf: angemeldeter Praxis-Admin, der Dienstschluessel, oder Clara V8 auf diesem Rechner mit dem Sprecher

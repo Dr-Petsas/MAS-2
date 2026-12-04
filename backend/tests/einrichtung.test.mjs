@@ -534,4 +534,25 @@ await t("Benachrichtigungen: Karte als Patientenweg, Vorschau, schreiben, zuruec
   assert.equal(daten.standort.notificationsSettings.reminderSmsEnabled, true);
 });
 
+await t("Zusatzmodule: eigene Gruppe, zaehlen nicht zum Fortschritt; modul liest nur", async () => {
+  const standort = { name: "P", street: "W", postalCode: "1", city: "D", phoneNumber: "1" };
+  const ohne = einrichtungsKarte({ standort, mitarbeiter: [], kalender: [], besuchsgruende: 0 });
+  const mit = einrichtungsKarte({ standort, mitarbeiter: [], kalender: [], besuchsgruende: 0, module: { dokumente: 3, avatare: 0, terminals: null, agenten: 1 } });
+  assert.equal(mit.gesamt, ohne.gesamt);
+  const g = mit.gruppen.find((x) => x.titel === "Zusatzmodule");
+  assert.equal(g.optional, true);
+  assert.deepEqual(g.punkte.map((p) => [p.punkt, p.erledigt, p.wert]), [
+    ["modul_dokumente", true, "3 Dokumente"], ["modul_clonr", false, "nicht eingerichtet"], ["modul_telefon", true, "1 Agent aktiv"],
+  ]);
+  const { deps } = attrappe();
+  deps.module = async () => ({ dokumente: 0, avatare: 2, terminals: 1, agenten: 0 });
+  const r = await einrichtung("c1", { aktion: "modul", modul: "modul_clonr" }, { deps, mitUndo });
+  assert.equal(r.anzahl, 2);
+  assert.match(r.sagen, /ClonR: 2 Avatare/);
+  const leer = await einrichtung("c1", { aktion: "modul", modul: "dokumente" }, { deps, mitUndo });
+  assert.match(leer.sagen, /noch nicht eingerichtet/);
+  assert.equal((await einrichtung("c1", { aktion: "modul", modul: "xyz" }, { deps, mitUndo })).status, "rueckfrage");
+  assert.equal(pruefeAufrufer({ auth: { kind: "user", userId: "u" }, aktion: "modul" }).ok, true);
+});
+
 console.log(`einrichtung: ${ok} Tests gruen`);

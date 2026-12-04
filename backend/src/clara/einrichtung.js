@@ -151,6 +151,19 @@ export async function firestoreDeps() {
     async besuchsgrundAendern(cid, lid, id, patch) {
       await client(cid).collection("locations").doc(lid).collection("visitMotives").doc(id).set(patch, { merge: true });
     },
+    // Zusatzmodule nur lesen (Pfade wie im Frontend): SignR-Dokumente, ClonR-Avatare, Telefon-Agenten, Self-Check-in.
+    async module(cid, lid) {
+      const zaehle = (q) => q.get().then((x) => x.size).catch(() => null);
+      const loc = client(cid).collection("locations").doc(lid);
+      const [dokumente, avatare, terminals, agenten] = await Promise.all([
+        zaehle(loc.collection("pdocuments")),
+        zaehle(client(cid).collection("clonRAvatars").where("isDeleted", "==", false)),
+        zaehle(loc.collection("selfCheckInTerminals")),
+        db.collection("agents").where("clientId", "==", cid).get()
+          .then((x) => x.docs.filter((a) => a.data()?.enabled !== false).length).catch(() => null),
+      ]);
+      return { dokumente, avatare, terminals, agenten };
+    },
     async nutzerAendern(cid, uid, patch) { await client(cid).collection("users").doc(uid).set(patch, { merge: true }); },
     // Profilfoto wie das Frontend (usersService.updateUserAvatar): Storage clients/{cid}/users/{uid}.jpg,
     // Download-URL mit Token, dazu avatarUrl am Nutzer und an seinen Kalendern.
@@ -296,7 +309,7 @@ function wochenMinuten(slots) {
  * per Sprache und Flipscreen"). Gruppen in der Reihenfolge des Pickadoc-Menues; jeder Punkt hat `sagen`: den Satz,
  * den das Handy beim Antippen an Clara schickt. Rein, damit testbar.
  */
-export function einrichtungsKarte({ standort, mitarbeiter, kalender, besuchsgruende, buchbar = 0, zimmer = [], fachgruppe = "", ich = null }) {
+export function einrichtungsKarte({ standort, mitarbeiter, kalender, besuchsgruende, buchbar = 0, zimmer = [], fachgruppe = "", ich = null, module = null }) {
   const fehlt = ["name", "street", "postalCode", "city", "phoneNumber"].filter((f) => !s(standort?.[f]));
   const zahl = (n, eins, viele) => `${n} ${n === 1 ? eins : viele}`;
   const gruppen = [
@@ -344,7 +357,9 @@ export function einrichtungsKarte({ standort, mitarbeiter, kalender, besuchsgrue
     }
     gruppen.push({ titel: "Für Sie", punkte });
   }
-  const alle = gruppen.flatMap((g) => g.punkte);
+  const zusatz = modulPunkte(module);
+  if (zusatz.length) gruppen.push({ titel: "Zusatzmodule", optional: true, punkte: zusatz });
+  const alle = gruppen.filter((g) => !g.optional).flatMap((g) => g.punkte);
   const erledigt = alle.filter((p) => p.erledigt).length;
   const naechster = alle.find((p) => !p.erledigt);
   return {
@@ -354,13 +369,48 @@ export function einrichtungsKarte({ standort, mitarbeiter, kalender, besuchsgrue
   };
 }
 
+// Zusatzmodule (nur Stand, eingerichtet wird am PC): zaehlen nicht in den Fortschritt, weil nicht jede Praxis sie hat.
+export const MODULE = {
+  dokumente: { titel: "SignR-Dokumente", feld: "dokumente", eins: "Dokument", viele: "Dokumente", ort: "in den Einstellungen unter Dokumente" },
+  clonr: { titel: "ClonR", feld: "avatare", eins: "Avatar", viele: "Avatare", ort: "im Menü unter ClonR" },
+  telefon: { titel: "Telefon-Agenten", feld: "agenten", eins: "Agent aktiv", viele: "Agenten aktiv", ort: "in den Einstellungen unter Telefon-Agenten" },
+  selfcheckin: { titel: "Self-Check-in", feld: "terminals", eins: "Terminal", viele: "Terminals", ort: "in den Einstellungen unter Self-Check-in" },
+};
+
+export function modulPunkte(module) {
+  if (!module) return [];
+  return Object.entries(MODULE).filter(([, m]) => typeof module[m.feld] === "number").map(([punkt, m]) => {
+    const n = module[m.feld];
+    return { punkt: `modul_${punkt}`, titel: m.titel, erledigt: n > 0, wert: n ? `${n} ${n === 1 ? m.eins : m.viele}` : "nicht eingerichtet",
+      sagen: `Wie steht es um ${m.titel}?` };
+  });
+}
+
+/** Lesend: Stand eines Zusatzmoduls und wo es am PC eingerichtet wird. */
+async function modul(cid, body, d) {
+  const key = s(body.modul).toLowerCase().replace(/^modul_/, "").replace(/[^a-z]/g, "");
+  const m = MODULE[key];
+  if (!m) return { ok: false, status: "rueckfrage", grund: "modul_unbekannt", module: Object.keys(MODULE), sagen: `Welches Modul meinen Sie: ${Object.values(MODULE).map((x) => x.titel).join(", ")}?` };
+  const standort = await hauptStandort(cid, d);
+  if (!standort) return { ok: false, status: "fehler", grund: "kein_standort", sagen: "Ich finde für diese Praxis noch keinen Standort." };
+  const stand = d.module ? await d.module(cid, standort.id).catch(() => null) : null;
+  const n = stand?.[m.feld];
+  if (typeof n !== "number") return { ok: true, status: "ok", modul: key, sagen: `${m.titel} kann ich gerade nicht nachsehen. Eingerichtet wird es am PC ${m.ort}.` };
+  return {
+    ok: true, status: "ok", modul: key, anzahl: n,
+    sagen: n ? `${m.titel}: ${n} ${n === 1 ? m.eins : m.viele}. Ändern können Sie das am PC ${m.ort}.`
+      : `${m.titel} ist noch nicht eingerichtet. Das geht am PC ${m.ort}; Ihr Pickadoc-Team hilft gern dabei.`,
+  };
+}
+
 async function stand(cid, body, d) {
   const standort = await hauptStandort(cid, d);
   if (!standort) return { ok: false, status: "fehler", grund: "kein_standort", sagen: "Ich finde für diese Praxis noch keinen Standort. Den legt Pickadoc beim Vertragsabschluss an; bitte melden Sie sich beim Support." };
-  const [mitarbeiter, kalender, besuchsgruende, liste, buchbar, zimmer] = await Promise.all([
+  const [mitarbeiter, kalender, besuchsgruende, liste, buchbar, zimmer, module] = await Promise.all([
     d.mitarbeiter(cid), d.kalender(cid, standort.id), d.besuchsgruende(cid, standort.id), d.einrichtungLesen(cid),
     d.buchbareBesuchsgruende ? d.buchbareBesuchsgruende(cid, standort.id).catch(() => []) : [],
     d.zimmer ? d.zimmer(cid, standort.id).catch(() => []) : [],
+    d.module ? d.module(cid, standort.id).catch(() => null) : null,
   ]);
   const ich = s(body.userId) ? mitarbeiter.find((u) => u.id === s(body.userId)) || null : null;
   const offen = offenePunkte({ standort, mitarbeiter, kalender, besuchsgruende, ich });
@@ -378,7 +428,7 @@ async function stand(cid, body, d) {
     })),
     kalender: kalender.map((k) => ({ name: s(k.name), sprechzeiten: hatZeiten(k) })),
     offen,
-    card: einrichtungsKarte({ standort, mitarbeiter, kalender, besuchsgruende, buchbar: buchbar.length, zimmer, fachgruppe: liste?.fachgruppe, ich }),
+    card: einrichtungsKarte({ standort, mitarbeiter, kalender, besuchsgruende, buchbar: buchbar.length, zimmer, fachgruppe: liste?.fachgruppe, ich, module }),
     sagen: standSagen({ standort, mitarbeiter, offen, praxisVon: liste?.praxisVon, ich }),
   };
 }
@@ -1382,7 +1432,7 @@ function praxisRoh(vorher) {
   return aus;
 }
 
-export const EINRICHTUNG_AKTIONEN = ["stand", "praxis", "fachgruppe", "mitarbeiter", "sprechzeiten", "zimmer", "foto", "unterschrift", "besuchsgruende", "benachrichtigungen"];
+export const EINRICHTUNG_AKTIONEN = ["stand", "praxis", "fachgruppe", "mitarbeiter", "sprechzeiten", "zimmer", "foto", "unterschrift", "besuchsgruende", "benachrichtigungen", "modul"];
 /** Persoenliche Ebene: jeder fuer sich selbst, ohne Admin-Recht, aber nur mit bekanntem Sprecher. */
 const PERSOENLICH = new Set(["sprechzeiten", "zimmer", "foto", "unterschrift"]);
 
@@ -1402,7 +1452,7 @@ const PERSOENLICH = new Set(["sprechzeiten", "zimmer", "foto", "unterschrift"]);
  */
 export function pruefeAufrufer({ auth, herkunft, aktion, operator = null, nutzer = null }) {
   const a = auth || {};
-  const liest = s(aktion) === "stand";
+  const liest = s(aktion) === "stand" || s(aktion) === "modul";
   const fuerMich = PERSOENLICH.has(s(aktion));
   const nameVon = (n) => (n ? [n.title, n.firstName, n.lastName].map(s).filter(Boolean).join(" ") : "");
   if (a.kind === "user") {
@@ -1434,6 +1484,7 @@ export async function einrichtung(cid, body, { deps, mitUndo } = {}) {
   const d = deps || (await firestoreDeps());
   const undo = mitUndo || (await import("./rueckgaengig.js")).mitUndo;
   if (aktion === "stand") return stand(cid, b, d);
+  if (aktion === "modul") return modul(cid, b, d);
   if (aktion === "fachgruppe") return fachgruppe(cid, b, d);
   if (aktion === "sprechzeiten") return sprechzeiten(cid, b, d, { mitUndo: undo });
   if (aktion === "zimmer") return zimmer(cid, b, d, { mitUndo: undo });
