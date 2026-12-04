@@ -8,6 +8,7 @@
 //   praxis             Praxisdaten (Name, Adresse, Telefon, E-Mail) aendern
 //   fachgruppe         Fachgruppen-Paket einspielen: Besuchsgruende, Dokumente, ClonR-Skripte (einmal je Praxis)
 //   mitarbeiter        Mitarbeiter anlegen, auf Wunsch mit eigenem Kalender
+//   sprechzeiten       persoenlich: woechentliche Sprechzeiten im EIGENEN Kalender des Sprechers (ersetzt die bisherigen)
 //
 // Schreiben ist zweistufig wie bei allen Clara-Aktionen: ohne `bestaetigt` nur Vorschau, die Clara vorliest;
 // erst mit `bestaetigt: true` wird geschrieben. Jede Schreib-Aktion liefert `undo` (clara/rueckgaengig.js).
@@ -106,6 +107,24 @@ export async function firestoreDeps() {
     async kalenderSchreiben(cid, lid, kid, daten) {
       await client(cid).collection("locations").doc(lid).collection("calendars").doc(kid).set(daten);
     },
+    async kalenderAendern(cid, lid, kid, patch) {
+      await client(cid).collection("locations").doc(lid).collection("calendars").doc(kid).set(patch, { merge: true });
+    },
+    async buchbareBesuchsgruende(cid, lid) {
+      const snap = await client(cid).collection("locations").doc(lid).collection("visitMotives").get();
+      return snap.docs.filter((x) => x.data()?.allowOnlineBooking === true && x.data()?.isDeleted !== true).map((x) => x.id);
+    },
+    // Sicherung fuer "doch nicht": der alte Stand bleibt bei uns, Clara haelt nur die zufaellige Kennung.
+    async sicherungAnlegen(cid, daten) {
+      const ref = client(cid).collection("mas_einrichtung_zurueck").doc();
+      await ref.set({ ...daten, amMs: Date.now() });
+      return ref.id;
+    },
+    async sicherungLesen(cid, id) {
+      const doc = await client(cid).collection("mas_einrichtung_zurueck").doc(id).get();
+      return doc.exists ? doc.data() : null;
+    },
+    async sicherungLoeschen(cid, id) { await client(cid).collection("mas_einrichtung_zurueck").doc(id).delete(); },
     async kalenderLoeschen(cid, lid, kid) {
       await client(cid).collection("locations").doc(lid).collection("calendars").doc(kid).delete();
     },
@@ -419,6 +438,184 @@ async function mitarbeiter(cid, body, d, { mitUndo }) {
   };
 }
 
+// ── Sprechzeiten (persoenliche Ebene) ────────────────────────────────────────
+// Format wie docgendaweb shared/src/models/availabilitySlot.ts und functions/src/services/availabilitySlotsSetup.ts:
+// woechentlich wiederkehrend, Startdatum = erster passender Wochentag im Januar 2026.
+
+const WOCHENTAGE = [
+  { key: "montag", label: "Montag", js: 1, start: "2026-01-05", oh: "monday" },
+  { key: "dienstag", label: "Dienstag", js: 2, start: "2026-01-06", oh: "tuesday" },
+  { key: "mittwoch", label: "Mittwoch", js: 3, start: "2026-01-07", oh: "wednesday" },
+  { key: "donnerstag", label: "Donnerstag", js: 4, start: "2026-01-08", oh: "thursday" },
+  { key: "freitag", label: "Freitag", js: 5, start: "2026-01-09", oh: "friday" },
+  { key: "samstag", label: "Samstag", js: 6, start: "2026-01-10", oh: "saturday" },
+  { key: "sonntag", label: "Sonntag", js: 0, start: "2026-01-11", oh: "sunday" },
+];
+export const SPRECHZEIT_TAGE = WOCHENTAGE.map((w) => w.key);
+
+/** "08:30" -> { hour: 8, minute: 30 }; nur das feste Format, das das Sprachmodell liefert. */
+function uhrzeit(x) {
+  const m = /^(\d{1,2}):(\d{2})$/.exec(s(x));
+  if (!m) return null;
+  const hour = Number(m[1]), minute = Number(m[2]);
+  if (hour > 24 || minute > 59 || (hour === 24 && minute > 0)) return null;
+  return { hour, minute };
+}
+const minuten = (t) => t.hour * 60 + t.minute;
+function uhrSagen(t) { return t.minute ? `${t.hour}:${String(t.minute).padStart(2, "0")}` : `${t.hour}`; }
+
+/**
+ * Eingabe: zeiten = [{ tage: ["montag", ...] oder tag: "montag", von: "08:00", bis: "12:00" }, ...].
+ * Liefert { bloecke: [{ tag, von, bis }] nach Wochentag und Uhrzeit sortiert, fehlt: [...], konflikte: [Wochentage] }. Rein, damit testbar.
+ */
+export function sprechzeitenEingabe(zeiten) {
+  const liste = Array.isArray(zeiten) ? zeiten.slice(0, 40) : [];
+  const fehlt = [];
+  const konflikte = [];
+  const bloecke = [];
+  for (const z of liste) {
+    if (!z || typeof z !== "object") continue;
+    const tage = [...new Set((Array.isArray(z.tage) ? z.tage : [z.tag]).map((x) => s(x).toLowerCase()).filter(Boolean))];
+    const von = uhrzeit(z.von), bis = uhrzeit(z.bis);
+    const unbekannt = tage.filter((x) => !SPRECHZEIT_TAGE.includes(x));
+    if (!tage.length || unbekannt.length) { fehlt.push("die Wochentage"); continue; }
+    if (!von || !bis) { fehlt.push("die Uhrzeiten von und bis"); continue; }
+    if (minuten(bis) <= minuten(von)) { fehlt.push(`eine Endzeit nach ${uhrSagen(von)} Uhr`); continue; }
+    for (const tag of tage) bloecke.push({ tag, von, bis });
+  }
+  if (!liste.length) fehlt.push("die Sprechzeiten (Wochentage mit Uhrzeit von und bis)");
+  const rang = (tag) => SPRECHZEIT_TAGE.indexOf(tag);
+  bloecke.sort((a, b) => rang(a.tag) - rang(b.tag) || minuten(a.von) - minuten(b.von));
+  for (let i = 1; i < bloecke.length; i++) {
+    const a = bloecke[i - 1], b = bloecke[i];
+    if (a.tag === b.tag && minuten(b.von) < minuten(a.bis)) {
+      konflikte.push(WOCHENTAGE[rang(a.tag)].label);
+    }
+  }
+  return { bloecke, fehlt: [...new Set(fehlt)], konflikte: [...new Set(konflikte)] };
+}
+
+/** "Montag bis Freitag 8 bis 12 und 14 bis 18 Uhr, Samstag 9 bis 12 Uhr". Rein, damit testbar. */
+export function sprechzeitenSagen(bloecke) {
+  const proTag = new Map();
+  for (const b of bloecke) {
+    const teil = `${uhrSagen(b.von)} bis ${uhrSagen(b.bis)}`;
+    proTag.set(b.tag, [...(proTag.get(b.tag) || []), teil]);
+  }
+  const gruppen = [];
+  for (const w of WOCHENTAGE) {
+    if (!proTag.has(w.key)) continue;
+    const text = `${proTag.get(w.key).join(" und ")} Uhr`;
+    const letzte = gruppen[gruppen.length - 1];
+    const folgt = letzte && letzte.text === text && WOCHENTAGE.indexOf(letzte.bis) === WOCHENTAGE.indexOf(w) - 1;
+    if (folgt) letzte.bis = w;
+    else gruppen.push({ von: w, bis: w, text });
+  }
+  return gruppen.map((g) => {
+    const tage = g.von === g.bis ? g.von.label : WOCHENTAGE.indexOf(g.bis) - WOCHENTAGE.indexOf(g.von) === 1 ? `${g.von.label} und ${g.bis.label}` : `${g.von.label} bis ${g.bis.label}`;
+    return `${tage} ${g.text}`;
+  }).join(", ");
+}
+
+/** Bloecke -> availabilitySlots (toJSON-Form). Rein, damit testbar. */
+export function sprechzeitenSlots(bloecke, { cid, kid, userId, buchbar, jetzt = new Date() }) {
+  const zaehler = {};
+  const stempel = jetzt.getTime().toString(36);
+  return bloecke.map((b) => {
+    const w = WOCHENTAGE.find((x) => x.key === b.tag);
+    const i = (zaehler[b.tag] = (zaehler[b.tag] ?? -1) + 1);
+    return {
+      id: `clara-${w.js}-${i}-${stempel}`,
+      calendarId: kid,
+      clientId: cid,
+      title: "Sprechzeit",
+      color: "",
+      startDate: w.start,
+      startTime: { hour: b.von.hour, minute: b.von.minute },
+      endTime: { hour: b.bis.hour, minute: b.bis.minute },
+      isRepeating: true,
+      recurrenceIntervalWeeks: 1,
+      representationId: "",
+      maxPrivateSelfPayerSlots: -1,
+      maxPublicInsuranceSlots: -1,
+      allowedVisitMotives: buchbar.map((id) => ({ visitMotiveId: id, patientTypes: ["all"] })),
+      createdAt: jetzt.toJSON(),
+      createdByUserId: s(userId),
+      updatedAt: jetzt.toJSON(),
+      updatedByUserId: s(userId),
+    };
+  });
+}
+
+/**
+ * Arbeitszeiten (openingHours) aus den Sprechzeiten, damit der Kalender nicht ausgegraut ist: je Tag vom ersten
+ * Beginn bis zum letzten Ende, bei genau zwei Bloecken die Luecke als Pause. Rein, damit testbar.
+ */
+export function arbeitszeitenAus(bloecke) {
+  const t = (x) => ({ hour: x.hour, minute: x.minute });
+  const oh = { enabled: true };
+  for (const w of WOCHENTAGE) {
+    const tag = bloecke.filter((b) => b.tag === w.key);
+    if (!tag.length) {
+      oh[w.oh] = { hasOpen: false, hasPause: false, open: { start: { hour: 8, minute: 0 }, end: { hour: 18, minute: 0 } }, pause: { start: { hour: 12, minute: 0 }, end: { hour: 13, minute: 0 } } };
+      continue;
+    }
+    const zwei = tag.length === 2;
+    oh[w.oh] = {
+      hasOpen: true,
+      hasPause: zwei,
+      open: { start: t(tag[0].von), end: t(tag[tag.length - 1].bis) },
+      pause: zwei ? { start: t(tag[0].bis), end: t(tag[1].von) } : { start: { hour: 12, minute: 0 }, end: { hour: 13, minute: 0 } },
+    };
+  }
+  return oh;
+}
+
+function meineKalender(kalender, ich) {
+  return kalender.filter((k) => s(k.userId) === s(ich.id) || (Array.isArray(ich.calendarIds) && ich.calendarIds.includes(k.id)));
+}
+
+async function sprechzeiten(cid, body, d, { mitUndo }) {
+  const uid = s(body.userId);
+  if (!uid) return { ok: false, status: "fehler", grund: "sprecher_unbekannt", sagen: "Ich weiß nicht, wer gerade spricht. Sprechzeiten trage ich nur im eigenen Kalender ein; bitte das Gerät mit Ihrem Zugang koppeln." };
+  const { bloecke, fehlt, konflikte } = sprechzeitenEingabe(body.zeiten);
+  if (fehlt.length) return { ok: false, status: "rueckfrage", fehlt, sagen: `Dafür brauche ich noch ${fehlt.join(" und ")}.` };
+  if (konflikte.length) return { ok: false, status: "rueckfrage", konflikte, sagen: `Am ${konflikte.join(" und am ")} überschneiden sich zwei Zeiten. Bitte sagen Sie mir die Zeiten für ${konflikte.length > 1 ? "diese Tage" : "diesen Tag"} noch einmal.` };
+  const standort = await hauptStandort(cid, d);
+  if (!standort) return { ok: false, status: "fehler", grund: "kein_standort", sagen: "Ich finde für diese Praxis noch keinen Standort." };
+  const [mitarbeiter, kalender] = await Promise.all([d.mitarbeiter(cid), d.kalender(cid, standort.id)]);
+  const ich = mitarbeiter.find((u) => u.id === uid);
+  const meine = ich ? meineKalender(kalender, ich) : [];
+  if (!meine.length) return { ok: false, status: "fehler", grund: "kein_eigener_kalender", sagen: "Sie haben noch keinen eigenen Kalender. Den legt ein Praxis-Admin an, dann trage ich Ihre Sprechzeiten ein." };
+  const k = meine[0];
+  const buchbar = await d.buchbareBesuchsgruende(cid, standort.id);
+  if (!buchbar.length) return { ok: false, status: "fehler", grund: "keine_besuchsgruende", sagen: "Die Praxis hat noch keine online buchbaren Besuchsgründe. Zuerst die Fachgruppe einspielen, dann trage ich die Sprechzeiten ein." };
+
+  const text = sprechzeitenSagen(bloecke);
+  const ersetzt = hatZeiten(k);
+  const arbeitszeitenNeu = !(k.openingHours && k.openingHours.enabled === true);
+  const kalenderName = s(k.name);
+  if (!istJa(body.bestaetigt)) {
+    return {
+      ok: true, status: "vorschau", bestaetigungNoetig: true, zeiten: bloecke, kalender: kalenderName,
+      sagen: `Ich trage in Ihrem Kalender${kalenderName ? ` ${kalenderName}` : ""} diese Sprechzeiten ein: ${text}.${ersetzt ? " Die bisherigen Sprechzeiten ersetze ich." : ""} Patienten können dann online alle ${buchbar.length} Besuchsgründe buchen. Soll ich?`,
+    };
+  }
+  const sicherung = await d.sicherungAnlegen(cid, {
+    art: "sprechzeiten", userId: uid, locationId: standort.id, kalenderId: k.id,
+    availabilitySlots: Array.isArray(k.availabilitySlots) ? k.availabilitySlots : [],
+    openingHours: arbeitszeitenNeu ? (k.openingHours || null) : null, arbeitszeitenNeu,
+  });
+  const patch = { availabilitySlots: sprechzeitenSlots(bloecke, { cid, kid: k.id, userId: uid, buchbar }) };
+  if (arbeitszeitenNeu) patch.openingHours = arbeitszeitenAus(bloecke);
+  await d.kalenderAendern(cid, standort.id, k.id, patch);
+  return {
+    ok: true, status: "ok", zeiten: bloecke, kalender: kalenderName,
+    sagen: `Erledigt. Ihre Sprechzeiten sind ${text}.`,
+    ...mitUndo("einrichtung", { id: `sprechzeiten:${sicherung}`, label: "die Sprechzeiten" }),
+  };
+}
+
 /** Gegenaktion fuer rueckgaengig.js: Praxisdaten zuruecksetzen oder frisch angelegten Mitarbeiter loeschen. */
 export async function einrichtungZurueck(cid, undo, deps) {
   const d = deps || (await firestoreDeps());
@@ -427,6 +624,16 @@ export async function einrichtungZurueck(cid, undo, deps) {
     let vorher = {};
     try { vorher = JSON.parse(s(undo.vorher) || "{}"); } catch { vorher = {}; }
     await d.standortSetzen(cid, teile[1], praxisRoh(vorher));
+    return { ok: true };
+  }
+  if (teile[0] === "sprechzeiten" && teile[1]) {
+    // Die Kennung kommt vom Aufrufer zurueck; der alte Stand liegt bei uns und trifft nur diesen Kalender.
+    const sich = await d.sicherungLesen(cid, teile[1]);
+    if (!sich || sich.art !== "sprechzeiten" || !(Date.now() - Number(sich.amMs) <= ZURUECK_MS)) return { ok: false };
+    const patch = { availabilitySlots: Array.isArray(sich.availabilitySlots) ? sich.availabilitySlots : [] };
+    if (sich.arbeitszeitenNeu) patch.openingHours = sich.openingHours || { enabled: false };
+    await d.kalenderAendern(cid, sich.locationId, sich.kalenderId, patch);
+    await d.sicherungLoeschen(cid, teile[1]).catch(() => {});
     return { ok: true };
   }
   if (teile[0] === "mitarbeiter" && teile[1] && teile[2]) {
@@ -450,7 +657,9 @@ function praxisRoh(vorher) {
   return aus;
 }
 
-export const EINRICHTUNG_AKTIONEN = ["stand", "praxis", "fachgruppe", "mitarbeiter"];
+export const EINRICHTUNG_AKTIONEN = ["stand", "praxis", "fachgruppe", "mitarbeiter", "sprechzeiten"];
+/** Persoenliche Ebene: jeder fuer sich selbst, ohne Admin-Recht, aber nur mit bekanntem Sprecher. */
+const PERSOENLICH = new Set(["sprechzeiten"]);
 
 /** Einstieg fuer die Route. `deps` nur fuer Tests. */
 /**
@@ -469,9 +678,11 @@ export const EINRICHTUNG_AKTIONEN = ["stand", "praxis", "fachgruppe", "mitarbeit
 export function pruefeAufrufer({ auth, herkunft, aktion, operator = null, nutzer = null }) {
   const a = auth || {};
   const liest = s(aktion) === "stand";
+  const fuerMich = PERSOENLICH.has(s(aktion));
   const nameVon = (n) => (n ? [n.title, n.firstName, n.lastName].map(s).filter(Boolean).join(" ") : "");
   if (a.kind === "user") {
-    if (!liest && !a.isAdmin && !a.superUser) return { ok: false, grund: "nur_admin" };
+    if (fuerMich && !s(a.userId)) return { ok: false, grund: "sprecher_unbekannt" };
+    if (!liest && !fuerMich && !a.isAdmin && !a.superUser) return { ok: false, grund: "nur_admin" };
     return { ok: true, userId: s(a.userId), sprecherName: nameVon(nutzer) };
   }
   let ichLokal = false;
@@ -479,6 +690,11 @@ export function pruefeAufrufer({ auth, herkunft, aktion, operator = null, nutzer
   else if ((a.kind === "anon" || a.kind === "public") && herkunft === "lokal") ichLokal = true;
   if (!ichLokal) return { ok: false, grund: "anmeldung_noetig" };
   const uid = s(operator?.userId);
+  if (fuerMich) {
+    // Nur mit bekanntem Sprecher, der wirklich Nutzer dieser Praxis ist; Admin braucht es nicht.
+    if (!uid || !nutzer) return { ok: false, grund: "sprecher_unbekannt" };
+    return { ok: true, userId: uid, sprecherName: nameVon(nutzer) || kurz(operator?.name, 80) };
+  }
   if (uid && !liest && nutzer && nutzer.isAdmin !== true) return { ok: false, grund: "nur_admin" };
   if (uid && !liest && !nutzer) return { ok: false, grund: "nur_admin" };
   return { ok: true, userId: uid, sprecherName: nameVon(nutzer) || kurz(operator?.name, 80) };
@@ -494,6 +710,7 @@ export async function einrichtung(cid, body, { deps, mitUndo } = {}) {
   const undo = mitUndo || (await import("./rueckgaengig.js")).mitUndo;
   if (aktion === "stand") return stand(cid, b, d);
   if (aktion === "fachgruppe") return fachgruppe(cid, b, d);
+  if (aktion === "sprechzeiten") return sprechzeiten(cid, b, d, { mitUndo: undo });
   if (aktion === "praxis") {
     const r = await praxis(cid, b, d, { mitUndo: undo });
     if (r.status === "ok") await praxisVonMerken(cid, b, d);

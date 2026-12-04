@@ -1,13 +1,13 @@
 // Praxis-Einrichtung mit Clara (04.12.2026). Start: node backend/tests/einrichtung.test.mjs
 import assert from "node:assert/strict";
-const { einrichtung, einrichtungZurueck, offenePunkte, praxisFelder, mitarbeiterEingabe, pruefeAufrufer } = await import("../src/clara/einrichtung.js");
+const { einrichtung, einrichtungZurueck, offenePunkte, praxisFelder, mitarbeiterEingabe, pruefeAufrufer, sprechzeitenEingabe, sprechzeitenSagen, arbeitszeitenAus } = await import("../src/clara/einrichtung.js");
 const { mitUndo, zuruecknehmen } = await import("../src/clara/rueckgaengig.js");
 
 let ok = 0;
 async function t(name, fn) { await fn(); ok += 1; console.log("  ok -", name); }
 
 function attrappe({ standort = { id: "L1", name: "Praxis Test", street: "Weg 1", postalCode: "40210", city: "Düsseldorf", phoneNumber: "0211 1" }, vergeben = [] } = {}) {
-  const daten = { standort: { ...standort }, nutzer: {}, kalender: {}, zugaenge: new Set(), log: [], liste: {} };
+  const daten = { standort: { ...standort }, nutzer: {}, kalender: {}, zugaenge: new Set(), log: [], liste: {}, sicherung: {}, buchbar: [] };
   let n = 0;
   const deps = {
     standorte: async () => (standort ? [daten.standort] : []),
@@ -28,6 +28,11 @@ function attrappe({ standort = { id: "L1", name: "Praxis Test", street: "Weg 1",
     kalenderLoeschen: async (c, lid, kid) => { delete daten.kalender[kid]; },
     einrichtungLesen: async () => ({ ...daten.liste }),
     einrichtungMerken: async (c, patch) => { Object.assign(daten.liste, patch); },
+    kalenderAendern: async (c, lid, kid, patch) => { Object.assign(daten.kalender[kid], patch); },
+    buchbareBesuchsgruende: async () => daten.buchbar || [],
+    sicherungAnlegen: async (c, x) => { const id = `s${++n}`; daten.sicherung[id] = { ...x, amMs: Date.now() }; return id; },
+    sicherungLesen: async (c, id) => daten.sicherung[id] || null,
+    sicherungLoeschen: async (c, id) => { delete daten.sicherung[id]; },
     fachgruppeAuftrag: async (c, a) => { daten.log.push(["auftrag", a]); return { status: "ok", besuchsgruende: 42, dokumente: 7 }; },
   };
   return { daten, deps };
@@ -188,6 +193,75 @@ await t("Aufrufer: Clara V8 nur von diesem Rechner, Sprecher vom Geraet", async 
   assert.deepEqual([r.ok, r.userId, r.sprecherName], [true, "u2", "Dr. C"]);
   // Aelteres Geraet ohne verknuepften Nutzer: wie bisher
   assert.equal(pruefeAufrufer({ auth: { kind: "anon" }, herkunft: "lokal", aktion: "praxis", operator: { name: "Chef" } }).ok, true);
+});
+
+await t("Sprechzeiten: Eingabe pruefen, sortieren, Ueberschneidung melden", () => {
+  const e = sprechzeitenEingabe([{ tage: ["dienstag", "montag"], von: "14:00", bis: "18:00" }, { tag: "montag", von: "8:00", bis: "12:30" }]);
+  assert.deepEqual(e.fehlt, []);
+  assert.deepEqual(e.bloecke.map((b) => [b.tag, b.von.hour]), [["montag", 8], ["montag", 14], ["dienstag", 14]]);
+  assert.match(sprechzeitenSagen(e.bloecke), /Montag 8 bis 12:30 und 14 bis 18 Uhr, Dienstag 14 bis 18 Uhr/);
+  assert.ok(sprechzeitenEingabe([{ tag: "montag", von: "12:00", bis: "08:00" }]).fehlt.length);
+  assert.ok(sprechzeitenEingabe([{ tag: "mondtag", von: "08:00", bis: "12:00" }]).fehlt.length);
+  assert.ok(sprechzeitenEingabe([]).fehlt.length);
+  assert.deepEqual(sprechzeitenEingabe([{ tag: "montag", von: "08:00", bis: "12:00" }, { tag: "montag", von: "11:00", bis: "13:00" }]).konflikte, ["Montag"]);
+});
+
+await t("Sprechzeiten: gleiche Folgetage werden zusammengefasst", () => {
+  const { bloecke } = sprechzeitenEingabe([{ tage: ["montag", "dienstag", "mittwoch", "donnerstag", "freitag"], von: "08:00", bis: "12:00" }, { tag: "samstag", von: "09:00", bis: "11:00" }]);
+  assert.equal(sprechzeitenSagen(bloecke), "Montag bis Freitag 8 bis 12 Uhr, Samstag 9 bis 11 Uhr");
+  const oh = arbeitszeitenAus(sprechzeitenEingabe([{ tag: "montag", von: "08:00", bis: "12:00" }, { tag: "montag", von: "14:00", bis: "18:00" }]).bloecke);
+  assert.deepEqual([oh.enabled, oh.monday.hasOpen, oh.monday.hasPause, oh.monday.pause.start.hour, oh.monday.open.end.hour, oh.tuesday.hasOpen], [true, true, true, 12, 18, false]);
+});
+
+function mitKalender() {
+  const a = attrappe();
+  a.daten.nutzer.u1 = { id: "u1", calendarIds: ["k1"], role: "doctor" };
+  a.daten.kalender.k1 = { id: "k1", userId: "u1", name: "Dr. Muster", availabilitySlots: [{ id: "alt" }] };
+  a.daten.kalender.k2 = { id: "k2", userId: "u9", name: "Fremd", availabilitySlots: [] };
+  a.daten.buchbar = ["vm1", "vm2"];
+  return a;
+}
+const MOFR = [{ tage: ["montag", "freitag"], von: "08:00", bis: "12:00" }];
+
+await t("Sprechzeiten: Vorschau, dann nur im eigenen Kalender schreiben, zuruecknehmen", async () => {
+  const { daten, deps } = mitKalender();
+  const v = await einrichtung("c1", { aktion: "sprechzeiten", userId: "u1", zeiten: MOFR }, { deps, mitUndo });
+  assert.equal(v.status, "vorschau");
+  assert.match(v.sagen, /bisherigen Sprechzeiten ersetze ich/);
+  assert.deepEqual(daten.kalender.k1.availabilitySlots, [{ id: "alt" }]);
+  const r = await einrichtung("c1", { aktion: "sprechzeiten", userId: "u1", zeiten: MOFR, bestaetigt: true }, { deps, mitUndo });
+  assert.equal(r.status, "ok");
+  const slots = daten.kalender.k1.availabilitySlots;
+  assert.equal(slots.length, 2);
+  assert.deepEqual([slots[0].startDate, slots[0].startTime, slots[0].isRepeating, slots[0].calendarId], ["2026-01-05", { hour: 8, minute: 0 }, true, "k1"]);
+  assert.deepEqual(slots[0].allowedVisitMotives.map((a) => a.visitMotiveId), ["vm1", "vm2"]);
+  assert.equal(daten.kalender.k1.openingHours.enabled, true);
+  assert.deepEqual(daten.kalender.k2.availabilitySlots, []);
+  assert.match(r.undo.id, /^sprechzeiten:/);
+  const z = await einrichtungZurueck("c1", r.undo, deps);
+  assert.equal(z.ok, true);
+  assert.deepEqual(daten.kalender.k1.availabilitySlots, [{ id: "alt" }]);
+  assert.equal(daten.kalender.k1.openingHours.enabled, false);
+  assert.equal((await einrichtungZurueck("c1", r.undo, deps)).ok, false);
+});
+
+await t("Sprechzeiten: ohne Sprecher, ohne eigenen Kalender, ohne Besuchsgruende abgelehnt", async () => {
+  const { daten, deps } = mitKalender();
+  assert.equal((await einrichtung("c1", { aktion: "sprechzeiten", zeiten: MOFR, bestaetigt: true }, { deps, mitUndo })).grund, "sprecher_unbekannt");
+  daten.nutzer.u3 = { id: "u3", calendarIds: [] };
+  assert.equal((await einrichtung("c1", { aktion: "sprechzeiten", userId: "u3", zeiten: MOFR, bestaetigt: true }, { deps, mitUndo })).grund, "kein_eigener_kalender");
+  daten.buchbar = [];
+  assert.equal((await einrichtung("c1", { aktion: "sprechzeiten", userId: "u1", zeiten: MOFR, bestaetigt: true }, { deps, mitUndo })).grund, "keine_besuchsgruende");
+  assert.deepEqual(daten.kalender.k1.availabilitySlots, [{ id: "alt" }]);
+});
+
+await t("Aufrufer: Sprechzeiten darf jeder fuer sich, aber nur mit bekanntem Sprecher", () => {
+  assert.equal(pruefeAufrufer({ auth: { kind: "user", userId: "u1" }, aktion: "sprechzeiten" }).ok, true);
+  const op = { userId: "u2", name: "Dr. C" };
+  assert.equal(pruefeAufrufer({ auth: { kind: "anon" }, herkunft: "lokal", aktion: "sprechzeiten", operator: op, nutzer: { isAdmin: false } }).ok, true);
+  assert.equal(pruefeAufrufer({ auth: { kind: "anon" }, herkunft: "lokal", aktion: "sprechzeiten", operator: { name: "Chef" } }).grund, "sprecher_unbekannt");
+  assert.equal(pruefeAufrufer({ auth: { kind: "anon" }, herkunft: "lokal", aktion: "sprechzeiten", operator: op, nutzer: null }).grund, "sprecher_unbekannt");
+  assert.equal(pruefeAufrufer({ auth: { kind: "anon" }, herkunft: "tunnel", aktion: "sprechzeiten", operator: op, nutzer: {} }).grund, "anmeldung_noetig");
 });
 
 console.log(`einrichtung: ${ok} Tests gruen`);

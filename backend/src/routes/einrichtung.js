@@ -1,6 +1,6 @@
 // Praxis-Einrichtung mit Clara (04.12.2026): ein Werkzeug fuer Sprache und Chat, Logik in clara/einrichtung.js.
 //
-//   POST /tools/einrichtung  { aktion: "stand" | "praxis" | "fachgruppe" | "mitarbeiter", felder?, fachgruppe?, person?, bestaetigt?, userId?, sprecherName? }
+//   POST /tools/einrichtung  { aktion: "stand" | "praxis" | "fachgruppe" | "mitarbeiter" | "sprechzeiten", felder?, fachgruppe?, person?, zeiten?, bestaetigt?, userId?, sprecherName? }
 //   -> { ok, status, sagen, ... }   status: ok | vorschau | rueckfrage | fehler
 //
 // Wer darf: angemeldeter Praxis-Admin, der Dienstschluessel, oder Clara V8 auf diesem Rechner mit dem Sprecher
@@ -34,8 +34,10 @@ router.post("/tools/einrichtung", async (req, res) => {
     const nutzer = nutzerId ? await plattformNutzer(clientId, nutzerId).catch(() => null) : null;
     const recht = pruefeAufrufer({ auth: a, herkunft: herkunft(req), aktion: body.aktion, operator, nutzer });
     if (!recht.ok) {
-      const sagen = recht.grund === "nur_admin" ? "Die Einrichtung darf nur ein Praxis-Admin ändern." : "Das geht nur mit Anmeldung.";
-      return res.status(recht.grund === "nur_admin" ? 403 : 401).json({ ok: false, status: "fehler", grund: recht.grund, sagen, message: sagen });
+      const sagen = recht.grund === "nur_admin" ? "Die Einrichtung darf nur ein Praxis-Admin ändern."
+        : recht.grund === "sprecher_unbekannt" ? "Ich weiß nicht, wer gerade spricht. Sprechzeiten trage ich nur im eigenen Kalender ein; bitte das Gerät mit Ihrem Zugang koppeln."
+          : "Das geht nur mit Anmeldung.";
+      return res.status(recht.grund === "anmeldung_noetig" ? 401 : 403).json({ ok: false, status: "fehler", grund: recht.grund, sagen, message: sagen });
     }
     body.userId = recht.userId;
     body.sprecherName = recht.sprecherName;
