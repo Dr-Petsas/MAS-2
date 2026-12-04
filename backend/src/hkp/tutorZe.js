@@ -91,7 +91,7 @@ export function tutorZe({ versorgung, art = "beide", befund = null } = {}) {
   if (!text) return { ok: false, status: "rueckfrage", sagen: "Um welchen Zahnersatz geht es, an welchen Zähnen?" };
   const bef = befund && Object.keys(befund).length ? befund : musterBefundZe(text);
   const teile = [], items = [], ctx = [`Abrechnungs-Tutor Zahnersatz für: ${text}. Musterbefund: ${JSON.stringify(bef)}. Nichts gespeichert.`];
-  const varianten = [], gozGenannt = [];
+  const varianten = [], gozGenannt = [], extras = [];
   for (const welche of art === "beide" ? ["kasse", "privat"] : [art === "privat" ? "privat" : "kasse"]) {
     const t = welche === "kasse" ? tutorKasse(text, bef) : tutorPrivat(text, bef);
     if (t.status === "rueckfrage") return { ok: false, status: "rueckfrage", sagen: t.frage || "Sag mir bitte die Versorgung mit Zähnen und Material." };
@@ -110,6 +110,9 @@ export function tutorZe({ versorgung, art = "beide", befund = null } = {}) {
       ...(t.labor || []).map((l) => `${welche} Laborstufe ${l.titel}: plus ${euro(l.mehr)} (${l.text})`),
       ...t.nicht.map((n) => `${welche} nicht angesetzt: ${n}`));
     varianten.push({ welche, maxStufe: t.maxStufe });
+    // Waehlbar fuer "Mach daraus einen Plan": jede Stufe (kumulativ, die hoechste gewaehlte gilt) und die Laborstufen.
+    extras.push(...t.gang.map((g) => ({ id: `${welche}-stufe-${g.stufe}`, nr: `GOZ ${g.nrn.join(", ")}`, titel: g.titel, art: "stufe", planart: welche })),
+      ...(t.labor || []).map((l) => ({ id: `labor-${l.stufe}`, nr: "", titel: `Labor ${l.titel}`, art: "labor", planart: welche })));
   }
   items.push(...amtlichItems([...new Set(gozGenannt)]));
   teile.push(REGEL_FAKTOR, "Die Voraussetzungen im Wortlaut stehen auf der Karte.");
@@ -117,8 +120,16 @@ export function tutorZe({ versorgung, art = "beide", befund = null } = {}) {
   return {
     ok: true, status: "ok", sagen: teile.join(" "), context: ctx.join("\n"), merken: `Abrechnungs-Tutor gerechnet: ${text}`,
     card: { kind: "abrechnung_optimierung", tag: "Abrechnungs-Tutor", title: text, subtitle: "Musterrechnung mit Musterbefund, nichts gespeichert", heading: "Varianten, Zusatzleistungen und Regeln", items, footer: FUSS },
-    optionen: { planart: art === "privat" || art === "kasse" ? art : "", varianten: {}, extras: [] },
+    optionen: { planart: art === "privat" || art === "kasse" ? art : "", varianten: zeVarianten(varianten), extras },
   };
+}
+
+/** grund/alle/hoch fuer beide Planer zugleich; MAS nimmt je Planart den passenden Regler (Kasse: Zusatzstufe, privat: GOZ-Stufe). */
+function zeVarianten(v) {
+  const max = (w) => v.find((x) => x.welche === w)?.maxStufe;
+  const stufen = (welche) => ({ ...(max("kasse") != null ? { zusatzStufe: welche === "grund" ? 0 : max("kasse") } : {}),
+    ...(max("privat") != null ? { gozStufe: welche === "grund" ? 0 : max("privat") } : {}) });
+  return { grund: stufen("grund"), alle: stufen("alle"), hoch: { ...stufen("alle"), faktor: 3.5 } };
 }
 
 // Schienen: Vorlagen des Privat-KB-Planers, die zur Schiene dazukommen koennen (Funktionsdiagnostik, Kontrollen,
@@ -151,6 +162,7 @@ export function tutorSchiene({ schienen = "", abformung = "" } = {}) {
       items: [{ text: `Faktor 2,3: ${euro(basis.zusammenfassung.summe)} (Labor ${euro(basis.zusammenfassung.labor)})`, level: "info" },
         { text: `Faktor 3,5: ${euro(hoch.zusammenfassung.summe)} (Begründung je Position)`, level: "ok" },
         ...dazu.map((x) => ({ text: `Dazu je nach Befund: ${x.titel}, plus ${euro(x.mehr)}`, level: "warn" }))], footer: FUSS },
-    optionen: { planart: "schiene", varianten: {}, extras: [] },
+    optionen: { planart: "schiene", varianten: { grund: { faktor: 2.3 }, alle: { faktor: 2.3, extras: dazu.map((x) => `vorlage-${x.id}`) }, hoch: { faktor: 3.5 } },
+      extras: dazu.map((x) => ({ id: `vorlage-${x.id}`, nr: "", titel: x.titel, art: "vorlage", planart: "schiene" })) },
   };
 }

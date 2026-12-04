@@ -15,7 +15,7 @@
 // /planr/*  : PlanR (Praxis-Schluessel X-PlanR-Key, in auth.js oeffentlich gefuehrt)
 // /tools/hkp-* : Clara-Tools (Profil-Gruppe "hkp"); Notaus MAS_HKP_TOOLS=0.
 import express from "express";
-import { entwurfMitWahl } from "../hkp/planWahl.js";
+import { entwurfMitWahl, kasseMitWahl, privatMitWahl, schieneMitWahl } from "../hkp/planWahl.js";
 import { createHmac, randomUUID, timingSafeEqual } from "node:crypto";
 import * as E from "../vendor/hkp-engine.mjs";
 import * as P from "../vendor/privat-ze-engine.mjs";
@@ -2070,7 +2070,7 @@ const SPRACH_PLAENE = {
     struktur: true,
     aus: () => engineAus("MAS_SCHIENE"),
     ausSatz: "Einen Kostenvoranschlag für eine Schiene kann ich gerade nicht per Sprache anlegen. Bitte im Privat-KB-Planer in PlanR erstellen.",
-    entwurf: (text, befund, patient, praxis, auftrag) => KB.kbEntwurf(auftrag || {}, { patient: patientFuerEngine(patient) }),
+    entwurf: (text, befund, patient, praxis, auftrag) => KB.kbEntwurf(auftrag || {}, { patient: patientFuerEngine(patient), ...(praxis?.einstellungen?.faktor ? { einstellungen: { faktor: praxis.einstellungen.faktor, faFaktor: praxis.einstellungen.faFaktor } } : {}) }),
     versorgung: (z) => KB.kbVersorgungSatz(z),
     summen: (z) => ({ summe: zahl(z.summe), honorar: zahl(z.honorar), labor: zahl(z.labor) }),
     summenSatz: schieneSummenSatz, betrag: (s) => s.summe, hinweise: () => [],
@@ -2266,7 +2266,7 @@ async function fachRechnen(clientId, patient, b, st, p, { privat, sagen, nurVors
   const ausAkte = !gesagt && akte.versicherung && alsPrivat !== privat
     ? (alsPrivat ? "Laut Akte privat versichert. " : "Laut Akte gesetzlich versichert. ")
     : "";
-  const r = alsPrivat
+  let r = alsPrivat
     ? P.privatZeEntwurf(st.plan, befundMap, { patient: patientDaten, implantatSystem: system })
     : E.hkpEntwurf(st.plan, befundMap, {
       patient: patientDaten, einstellungen: praxis.einstellungen, implantatSystem: system, bonus, haertefall: bonus === "100", lueckenFragen: nurVorschau,
@@ -2278,6 +2278,12 @@ async function fachRechnen(clientId, patient, b, st, p, { privat, sagen, nurVors
   const ohneRegel = alsPrivat ? "" : ohneRegelversorgung(r);
   if (ohneRegel) return { rueck: `Die Engine kann "${st.plan}" mit diesem Befund nicht rechnen: ${ohneRegel}`, frage: ohneRegel, grund: "regelversorgung" };
   const frage = alsPrivat ? null : ausfuehrungRueckfrage(clientId, patient, st.plan, auftrag, r, system);
+  // Wahl aus dem Abrechnungs-Tutor (05.12.2026): Regler des Planers auf den Entwurf, der Plan traegt sie
+  const mitWahl = b.optimierung ? (alsPrivat ? privatMitWahl(r, b.optimierung) : kasseMitWahl(r, b.optimierung, praxisListen(praxis))) : null;
+  if (mitWahl) {
+    log.info?.(`[hkp] plan-rechnen ${alsPrivat ? "privat" : "kasse"} mit Tutor-Wahl: ${JSON.stringify(b.optimierung)}`);
+    r = mitWahl;
+  }
   if (frage) return { rueck: `Vor dem Rechnen fehlt die Ausführung. Stelle nur diese Frage und rechne nach der Antwort neu; danach kommt gegebenenfalls der nächste Schritt, was offen bleibt, gilt als Praxis-Standard: ${frage.message}`, frage: frage.message, auswahl: frage.auswahl, grund: "ausfuehrung" };
   const jetzt = new Date().toISOString();
   const name = p.name || "";
@@ -2296,7 +2302,8 @@ async function fachRechnen(clientId, patient, b, st, p, { privat, sagen, nurVors
   const alteWeg = wahr(b.alte_verwerfen);
   const doppelt = alsPrivat ? [] : doppelungen(await hkpsVonPatient(clientId, patient), auftrag.kiefer);
   const daten = { patient, auftrag, auftragText: st.plan, befund, befundDiktat: "", r, summen, versorgungText, zusaetzlich: wahr(b.zusaetzlich) || alteWeg, doppelt, alteVerwerfen: alteWeg, privat: alsPrivat };
-  const vorweg = `${bonusZeile ? `${bonusZeile} ` : ""}${ausAkte}${sagen && !sagen.includes("?") ? `${sagen} ` : ""}`;
+  const nichtSatz = mitWahl?.nichtAngesetzt?.length ? ` Nicht angesetzt: ${mitWahl.nichtAngesetzt.slice(0, 2).map((n) => n.replace(/[.s]*$/, ".")).join(" ")}` : "";
+  const vorweg = `${mitWahl?.wahlSatz ? `${mitWahl.wahlSatz}${nichtSatz} ` : ""}${bonusZeile ? `${bonusZeile} ` : ""}${ausAkte}${sagen && !sagen.includes("?") ? `${sagen} ` : ""}`;
   if (vorlesenAus() && !nurVorschau) {
     const e = await (privat ? privatAnlegen : entwurfAnlegen)(clientId, daten);
     return { fertig: e.message ? { ...e, message: `${vorweg}${e.message}` } : e };
@@ -3350,13 +3357,18 @@ router.post("/tools/plan-rechnen", async (req, res) => {
     const patient = p.patient;
     vorschauVon = patient.id;
     if (schiene) {
+      // Wahl aus dem Abrechnungs-Tutor: Vorlagen dazu, Faktor in die Engine (05.12.2026)
+      const sw = b.optimierung ? schieneMitWahl(schiene, b.optimierung, (id) => SCHIENEN_IDS.has(id)) : null;
+      if (sw) Object.assign(schiene, sw.auftrag);
       for (const v of vorschauen(clientId).filter((v) => v.patient?.id === patient.id)) vorschauWeg(clientId, v);
       log.info?.(`[hkp] plan-rechnen schiene: Patient ${patient.id}: ${schiene.vorlagen.join(", ") || "ohne Vorlage"}${schiene.abformung ? ` (${schiene.abformung})` : ""}`);
       const x = sprachPlanRechnen(clientId, {
-        sprachPlan: "schiene", patient, auftragText: versorgung, auftrag: schiene, befundZaehne: {}, praxis: { einstellungen: {} },
+        sprachPlan: "schiene", patient, auftragText: versorgung, auftrag: schiene, befundZaehne: {}, praxis: { einstellungen: sw?.einstellungen || {} },
         namenGesagt: [String(b.name || "").trim()], pvsNr: "", befundQuelle: null,
       });
-      return res.json(x.rueckfrage === "vorlesen" ? { ...x, rueckfrage: "freigabe" } : x);
+      const faktorSatz = sw?.faktor && x.message ? `Gerechnet mit Faktor ${String(sw.faktor).replace(".", ",")}. ` : "";
+      const y = faktorSatz ? { ...x, message: faktorSatz + x.message } : x;
+      return res.json(y.rueckfrage === "vorlesen" ? { ...y, rueckfrage: "freigabe" } : y);
     }
     const [pb, kalender] = await Promise.all([
       Promise.race([pvsBefund(clientId, patient).catch(() => null), new Promise((r) => setTimeout(r, 12000, null))]),

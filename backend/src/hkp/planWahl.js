@@ -8,6 +8,8 @@
 // genauso oeffnet. Ohne `optimierung` bleibt alles wie bisher (vendor/kons-engine.mjs, vendor/impl-engine.mjs).
 import * as KB from "../vendor/kons-engine-beratung.mjs";
 import * as IB from "../vendor/impl-engine-beratung.mjs";
+import * as HB from "../vendor/hkp-engine-beratung.mjs";
+import * as PB from "../vendor/privat-ze-engine-beratung.mjs";
 import { TIPPS } from "./optimierenImpl.js";
 
 const zahl = (x) => { const s = String(x ?? "").trim(); const n = Number(s.replace(",", ".")); return s && Number.isFinite(n) ? n : null; };
@@ -28,6 +30,18 @@ export function wahlNorm(roh) {
   const liste = (x) => (Array.isArray(x) ? x : String(x || "").split(",")).map((s) => String(s).trim()).filter(Boolean);
   if (liste(roh.zusatz).length) w.zusatz = [...new Set(liste(roh.zusatz))];
   if (liste(roh.tipps).length) w.tipps = [...new Set(liste(roh.tipps))].filter((id) => TIPPS.some((t) => t.id === id));
+  // Zahnersatz und Schiene (05.12.2026): Stufen direkt aus der Variante oder als Extra-Kennung aus dem Tutor
+  // (kasse-stufe-N, privat-stufe-N, labor-N, vorlage-ID). Stufen sind kumulativ: die hoechste gilt.
+  const stufe = (x, max) => { const n = zahl(x); return n != null && n >= 0 && n <= max ? Math.round(n) : null; };
+  const hoechste = (vorsilbe, max) => Math.max(-1, ...liste(roh.extras).map((e) => (e.startsWith(vorsilbe) ? stufe(e.slice(vorsilbe.length), max) ?? -1 : -1)));
+  const zs = Math.max(stufe(roh.zusatzStufe, HB.ZUSATZ_STUFEN.length - 1) ?? -1, hoechste("kasse-stufe-", HB.ZUSATZ_STUFEN.length - 1));
+  if (zs >= 0) w.zusatzStufe = zs;
+  const gs = Math.max(stufe(roh.gozStufe, PB.ZE_GOZ_STUFEN.length - 1) ?? -1, hoechste("privat-stufe-", PB.ZE_GOZ_STUFEN.length - 1));
+  if (gs >= 0) w.gozStufe = gs;
+  const ls = Math.max(stufe(roh.laborStufe, PB.ZE_LABOR_STUFEN.length - 1) ?? -1, hoechste("labor-", PB.ZE_LABOR_STUFEN.length - 1));
+  if (ls >= 0) w.laborStufe = ls;
+  const vorlagen = liste(roh.extras).filter((e) => e.startsWith("vorlage-")).map((e) => e.slice(8));
+  if (vorlagen.length) w.vorlagen = [...new Set(vorlagen)];
   return Object.keys(w).length ? w : null;
 }
 
@@ -92,6 +106,58 @@ function implMitWahl(text, befund, optionen, w) {
       honorar: Math.round((rechnung.summeGoz + rechnung.summeGoae) * 100) / 100,
       materialLabor: Math.round((rechnung.summeMaterialNetto + rechnung.summeLaborNetto + rechnung.mwst) * 100) / 100,
     },
+  };
+}
+
+/** Satz fuer Zahnersatz und Schiene: was aus dem Tutor uebernommen ist. */
+function zeSatz(w, kasse) {
+  const teile = [];
+  const st = kasse ? w.zusatzStufe : w.gozStufe;
+  const stufen = kasse ? HB.ZUSATZ_STUFEN : PB.ZE_GOZ_STUFEN;
+  if (st > 0) teile.push(`Zusatzleistungen bis Stufe ${stufen[st].titel}`);
+  if (st === 0) teile.push("ohne Zusatzleistungen");
+  if (w.faktor) teile.push(`Faktor ${kom(w.faktor)}`);
+  if (!kasse && w.laborStufe > 0) teile.push(`Labor ${PB.ZE_LABOR_STUFEN[w.laborStufe].titel}`);
+  return teile.length ? `Gerechnet wie besprochen: ${teile.join(", ")}.` : "";
+}
+
+/**
+ * Zahnersatz Kasse: die Regler des HKP-Planers (Stufe der GOZ-Zusatzleistungen, Honorarfaktor) auf den gerechneten
+ * Entwurf; der Plan traegt sie in seinen Einstellungen, PlanR oeffnet ihn so. r: Ergebnis von hkpEntwurf.
+ * -> neues r oder null (keine passende Wahl).
+ */
+export function kasseMitWahl(r, wahl, listen) {
+  const w = wahlNorm(wahl);
+  if (!w || (w.zusatzStufe == null && !w.faktor)) return null;
+  const x = HB.hkpVariante(r.plan, { ...(w.zusatzStufe != null ? { gozZusatzStufe: w.zusatzStufe } : {}), ...(w.faktor ? { honorarFaktor: w.faktor } : {}) }, listen);
+  const nicht = [...new Set(x.ergebnis.zusatzNichtAngesetzt || [])];
+  return {
+    ...r, plan: x.plan, ergebnis: x.ergebnis, zusammenfassung: HB.zusammenfassen(x.plan, x.ergebnis),
+    hinweise: [...(r.hinweise || []), ...x.hinweise], wahlSatz: zeSatz(w, true), nichtAngesetzt: nicht,
+  };
+}
+
+/** Zahnersatz privat: GOZ-Stufe, Faktor und Laborstufe in plan.regler; gerechnet mit der Engine des Planers. */
+export function privatMitWahl(r, wahl) {
+  const w = wahlNorm(wahl);
+  if (!w || (w.gozStufe == null && !w.faktor && w.laborStufe == null)) return null;
+  const plan = { ...r.plan, regler: { ...r.plan.regler, ...(w.gozStufe != null ? { gozStufe: w.gozStufe } : {}),
+    ...(w.faktor ? { gozFaktor: w.faktor } : {}), ...(w.laborStufe != null ? { laborStufe: w.laborStufe } : {}) } };
+  const kalkulation = PB.zeVariante(plan, {});
+  const nicht = [...new Set(kalkulation.nichtAngesetzt || [])].filter((t) => !/^Regler folgt/.test(t));
+  return { ...r, plan, kalkulation, zusammenfassung: PB.zusammenfassen(plan, kalkulation), hinweise: [...(r.hinweise || [])], wahlSatz: zeSatz(w, false), nichtAngesetzt: nicht };
+}
+
+/** Schiene: Faktor in die Einstellungen der Engine, Vorlagen aus dem Tutor zum Auftrag. -> { auftrag, einstellungen, satz } */
+export function schieneMitWahl(auftrag, wahl, bekannt = () => true) {
+  const w = wahlNorm(wahl);
+  if (!w) return null;
+  const dazu = (w.vorlagen || []).filter((id) => bekannt(id) && !(auftrag.vorlagen || []).includes(id));
+  if (!dazu.length && !w.faktor) return null;
+  return {
+    auftrag: { ...auftrag, vorlagen: [...(auftrag.vorlagen || []), ...dazu] },
+    einstellungen: w.faktor ? { faktor: w.faktor, faFaktor: w.faktor } : {},
+    dazu, faktor: w.faktor || null,
   };
 }
 

@@ -45,3 +45,45 @@ test("Ohne brauchbare Wahl: alter Weg (null)", () => {
   assert.equal(entwurfMitWahl("kons", "x", {}, pat, null), null);
   assert.equal(entwurfMitWahl("mkv", "Füllung 36 mod", {}, pat, { faktor: 3.5 }), null);
 });
+
+// Zahnersatz und Schiene (05.12.2026): die Wahl aus dem Tutor geht in die Regler des Planers.
+import * as E from "../src/vendor/hkp-engine.mjs";
+import * as P from "../src/vendor/privat-ze-engine.mjs";
+import { kasseMitWahl, privatMitWahl, schieneMitWahl } from "../src/hkp/planWahl.js";
+import { musterBefundZe } from "../src/hkp/tutorZe.js";
+
+test("Tutor Zahnersatz liefert Varianten und Stufen als Extras", () => {
+  const o = optimieren({ versorgung: "Krone 36 vollverblendet", bereich: "zahnersatz", art: "beide" });
+  assert.ok(o.optionen.varianten.alle.zusatzStufe > 0 && o.optionen.varianten.alle.gozStufe > 0);
+  assert.equal(o.optionen.varianten.hoch.faktor, 3.5);
+  assert.ok(o.optionen.extras.some((x) => x.id.startsWith("kasse-stufe-")));
+});
+
+test("Kasse: Zusatzstufe und Faktor stehen im Plan, Eigenanteil steigt", () => {
+  const v = "Krone 36 vollverblendet";
+  const r = E.hkpEntwurf(v, musterBefundZe(v), {});
+  const m = kasseMitWahl(r, { zusatzStufe: 7, faktor: 3.5 }, {});
+  assert.ok(m.ergebnis.summen.eigenanteil > r.ergebnis.summen.eigenanteil);
+  assert.equal(m.plan.einstellungen.gozZusatzStufe, 7);
+  assert.match(m.wahlSatz, /Faktor 3,5/);
+  assert.equal(kasseMitWahl(r, { zusatz: ["x"] }, {}), null);
+  // Extra-Kennung: die hoechste Stufe gilt
+  assert.equal(kasseMitWahl(r, { extras: ["kasse-stufe-2", "kasse-stufe-4"] }, {}).plan.einstellungen.gozZusatzStufe, 4);
+});
+
+test("Privat: GOZ-Stufe, Faktor und Labor im Regler", () => {
+  const v = "Krone 36 vollverblendet";
+  const r = P.privatZeEntwurf(v, musterBefundZe(v), {});
+  const m = privatMitWahl(r, { gozStufe: 5, faktor: 3.5, extras: ["labor-2"] });
+  assert.equal(m.plan.regler.gozStufe, 5);
+  assert.equal(m.plan.regler.laborStufe, 2);
+  assert.ok(m.kalkulation.gesamt > r.kalkulation.gesamt);
+});
+
+test("Schiene: Vorlagen aus dem Tutor kommen dazu, Faktor in die Engine", () => {
+  const o = optimieren({ bereich: "schiene", schienen: "michigan" });
+  assert.ok(o.optionen.extras.some((x) => x.id === "vorlage-fal"));
+  const s = schieneMitWahl({ vorlagen: ["michigan"], abformung: "" }, { faktor: 3.5, extras: ["vorlage-fal", "vorlage-gibtsnicht"] }, (id) => id !== "gibtsnicht");
+  assert.deepEqual(s.auftrag.vorlagen, ["michigan", "fal"]);
+  assert.equal(s.einstellungen.faktor, 3.5);
+});
