@@ -34,4 +34,12 @@ t("Patient: in welchem Zimmer", () => {
 t("Unbekanntes Zimmer", () => {
   assert.match(zimmerPlan(appts, { zimmer: "Labor", jetztMs: h(10) }).sagen, /^Für Labor ist heute kein Termin mit Zimmer eingetragen\. Belegt sind heute: Behandlung 2, OP 1\./);
 });
+t("Wo muss ich hin: naechster eigener Patient mit Zimmer, laufender zaehlt bis zur Haelfte", () => {
+  const meine = appts.filter((a) => a.calendarName === "Dr. Petsas");
+  assert.equal(zimmerPlan(meine, { meiner: true, jetztMs: h(-5) }).sagen, "Dein nächster Patient ist Anna Muster, Implantat, um 9 Uhr in OP 1. Danach Ben Beispiel um 10 Uhr in OP 1.");
+  assert.match(zimmerPlan(meine, { meiner: true, jetztMs: h(10) }).sagen, /^Gerade läuft Anna Muster, Implantat, seit 9 Uhr in OP 1\./);
+  assert.match(zimmerPlan(meine, { meiner: true, jetztMs: h(20) }).sagen, /^Dein nächster Patient ist Ben Beispiel um 10 Uhr in OP 1\.$/);
+  assert.equal(zimmerPlan(meine, { meiner: true, jetztMs: h(200) }).sagen, "Heute steht bei dir kein Patient mehr an.");
+  assert.match(zimmerPlan([appts[3]], { meiner: true, jetztMs: h(0) }).sagen, /Ein Zimmer ist dafür nicht eingetragen\.$/);
+});
 console.log(`zimmerPlan: ${n} Tests gruen`);

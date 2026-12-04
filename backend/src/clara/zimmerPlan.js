@@ -34,13 +34,30 @@ function zeile(a, { mitZimmer = false } = {}) {
  * appts: normalisierte Termine (daySchedule), zimmer: optional gesuchter Zimmername,
  * jetztMs: fuer "laeuft gerade" und "als Naechstes" (nur wenn heute).
  */
-export function zimmerPlan(appts, { zimmer = "", patient = "", jetztMs = Date.now(), heute = true, tagWort = "heute" } = {}) {
+export function zimmerPlan(appts, { zimmer = "", patient = "", meiner = false, jetztMs = Date.now(), heute = true, tagWort = "heute" } = {}) {
   const echte = (appts || []).filter((a) => !a.isAbsence && a.patientId).sort((a, b) => a.startMs - b.startMs);
   const mit = echte.filter((a) => s(a.roomName));
   const ohne = echte.length - mit.length;
   const ohneSatz = ohne ? ` Bei ${ohne === 1 ? "einem Termin" : `${ohne} Terminen`} ${tagWort} ist kein Zimmer eingetragen.` : "";
   const namen = [...new Set(mit.map((a) => a.roomName))].sort((a, b) => a.localeCompare(b, "de"));
 
+  // "Wo muss ich hin?": naechster eigener Termin (appts sind schon auf den Kalender des Sprechers begrenzt).
+  // Ein Termin, der gerade laeuft, zaehlt mit, solange er noch nicht halb vorbei ist.
+  if (meiner) {
+    if (!heute) {
+      const erster = echte[0];
+      return { ok: true, sagen: erster ? `Dein erster Patient ${tagWort} ist ${erster.patientName} um ${uhr(erster.startMs)}${erster.roomName ? ` in ${erster.roomName}` : ", ein Zimmer ist dafür nicht eingetragen"}.` : `Du hast ${tagWort} keine Termine.` };
+    }
+    const n = echte.find((a) => a.startMs > jetztMs || (a.startMs <= jetztMs && (a.startMs + (a.endMs || a.startMs)) / 2 > jetztMs));
+    if (!n) return { ok: true, sagen: "Heute steht bei dir kein Patient mehr an." };
+    const laeuft = n.startMs <= jetztMs;
+    const danach = echte.find((a) => a.startMs > n.startMs);
+    return {
+      ok: true,
+      sagen: `${laeuft ? "Gerade läuft" : "Dein nächster Patient ist"} ${n.patientName}${n.visitMotive ? `, ${n.visitMotive},` : ""} ${laeuft ? "seit" : "um"} ${uhr(n.startMs)}${n.roomName ? ` in ${n.roomName}` : ". Ein Zimmer ist dafür nicht eingetragen"}.`
+        + (danach ? ` Danach ${danach.patientName} um ${uhr(danach.startMs)}${danach.roomName ? ` in ${danach.roomName}` : ""}.` : ""),
+    };
+  }
   if (s(patient)) {
     const w = norm(patient).split(" ").filter((x) => x && !["herr", "frau", "dr"].includes(x));
     const seine = echte.filter((a) => { const h = norm(a.patientName).split(" "); return w.length && w.every((x) => h.includes(x)); });

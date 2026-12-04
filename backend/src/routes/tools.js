@@ -799,10 +799,18 @@ router.post("/tools/room-schedule", async (req, res) => {
     const clientId = resolveClientId(req);
     if (!(await assertAppEnabled(clientId, "clara"))) return res.status(403).json({ error: "clara_not_entitled", clientId });
     const date = String(req.body?.date || "").trim() || todayBerlin();
-    const day = await getDayAppointments(clientId, { date });
+    // mine=true ("Wo muss ich hin?"): nur der Kalender des Sprechers bzw. des genannten Behandlers.
+    const meiner = req.body?.mine === true || String(req.body?.mine || "").toLowerCase() === "true";
+    let calendarId = null;
+    if (meiner) {
+      const scope = await resolveDayCalendarScope(clientId, req.body);
+      if (!scope.calendarId) return res.json({ ok: true, message: "Ich weiß gerade nicht, welcher Kalender deiner ist. Sag mir bitte deinen Namen." });
+      calendarId = scope.calendarId;
+    }
+    const day = await getDayAppointments(clientId, { date, calendarId });
     if (!day.ok) return res.json({ ok: false, message: day.reason === "no_location" ? "Es ist keine Praxis-Buchungskonfiguration hinterlegt." : `Terminliste nicht verfügbar (${day.reason}).` });
     const heute = day.date === todayBerlin();
-    const r = zimmerPlan(day.appointments, { zimmer: req.body?.room, patient: req.body?.patient, heute, tagWort: heute ? "heute" : relativeDayLabel(day.date) });
+    const r = zimmerPlan(day.appointments, { zimmer: req.body?.room, patient: req.body?.patient, meiner, heute, tagWort: heute ? "heute" : relativeDayLabel(day.date) });
     res.json({ ok: true, date: day.date, message: r.sagen, ...(r.context ? { context: r.context } : {}) });
   } catch (e) {
     log.error?.("room-schedule", { err: String(e?.message || e) });
