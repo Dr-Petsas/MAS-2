@@ -117,11 +117,14 @@ export async function firestoreDeps() {
       return wert;
     },
     // Modul bestellen (bestellen.js), erst nach Ja des Admins: sofort frei, gemerkt, Mail an Pickadoc und Besteller.
+    // Probe (Standard, bis Michael es scharf schaltet): nichts freischalten, Mails nur mit [TEST] an Pickadoc.
+    // Scharf: MAS_BESTELLEN_PROBE=0.
     async modulBestellen(cid, b) {
-      await client(cid).collection("settings").doc("billing").set({ appOverrides: { [b.app]: true } }, { merge: true });
+      const probe = process.env.MAS_BESTELLEN_PROBE !== "0";
+      if (!probe) await client(cid).collection("settings").doc("billing").set({ appOverrides: { [b.app]: true } }, { merge: true });
       for (const k of gebuchtGemerkt.keys()) if (k.startsWith(`${cid}|`)) gebuchtGemerkt.delete(k);
       const amMs = Date.now();
-      await client(cid).collection("modulBestellungen").add({ ...b, quelle: "clara", amMs });
+      await client(cid).collection("modulBestellungen").add({ ...b, quelle: "clara", amMs, probe });
       try {
         const { bestellMailTexte } = await import("./bestellen.js");
         const { listAccounts } = await import("../../mail/accounts.js");
@@ -133,8 +136,14 @@ export async function firestoreDeps() {
         const praxis = s(standort?.name) || cid;
         const wann = new Date(amMs).toLocaleString("de-DE", { timeZone: "Europe/Berlin" });
         const { intern, kunde } = bestellMailTexte({ praxis, wann, ...b });
-        await sendMail(DEMO_MANDANT, konto.id, { to: [(process.env.DEMO_LEAD_MAIL || "info@pickadoc.de").trim()], subject: `Bestellung per Clara: ${b.titel} für ${praxis}`, text: intern });
-        if (b.email) await sendMail(DEMO_MANDANT, konto.id, { to: [b.email], subject: `Ihre Bestellung: ${b.titel} ist freigeschaltet`, text: kunde });
+        const pickadoc = (process.env.DEMO_LEAD_MAIL || "info@pickadoc.de").trim();
+        const vor = probe ? "[TEST] " : "";
+        await sendMail(DEMO_MANDANT, konto.id, { to: [pickadoc], subject: `${vor}Bestellung per Clara: ${b.titel} für ${praxis}`, text: (probe ? "PROBE: nichts freigeschaltet, nichts abrechnen.
+
+" : "") + intern });
+        if (b.email) await sendMail(DEMO_MANDANT, konto.id, { to: [probe ? pickadoc : b.email], subject: `${vor}Ihre Bestellung: ${b.titel} ist freigeschaltet`, text: (probe ? `PROBE, ginge an ${b.email}:
+
+` : "") + kunde });
       } catch (e) {
         console.warn("[einrichtung] Bestellmail fehlgeschlagen:", e?.message || e);
       }
