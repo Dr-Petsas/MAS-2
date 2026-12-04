@@ -181,12 +181,30 @@ t("Ausfuehrung: eine Frage mit allen offenen Punkten, Implantat-Standard medenti
   assert.equal(f, "Noch zur Ausführung: Welches Material – Nichtedelmetall, Zirkon, Presskeramik oder Gold? Teilverblendung, vestibuläre Verblendung oder Vollverblendung? Intraoralscan oder konventioneller Abdruck? Eigenlabor oder Fremdlabor? Implantatsystem wie üblich medentis ICX oder ein anderes?");
   assert.match(ausfuehrungFrage(["werkstoff"], { nurTeleskope: true }), /Teleskope in Nichtedelmetall oder Gold\?/);
 });
-t("Ausfuehrung: je Patient nur EINMAL gefragt, 'wie immer' fragt nicht", () => {
+t("Ausfuehrung: Schritt fuer Schritt, jeder Schritt je Patient einmal, 'wie immer' fragt nicht (Michael 04.12.2026)", () => {
   const p = { id: "ausf-1", label: "Test" };
   const b = entwurf(BRUECKE);
   const a = E.auftragVerstehen(BRUECKE);
-  assert.equal(ausfuehrungRueckfrage("c1", p, BRUECKE, a, b, "medentis-icx")?.rueckfrage, "ausfuehrung");
-  assert.equal(ausfuehrungRueckfrage("c1", p, `${BRUECKE}. Zirkon`, a, b, "medentis-icx"), null);
+  const f1 = ausfuehrungRueckfrage("c1", p, BRUECKE, a, b, "medentis-icx");
+  assert.equal(f1?.rueckfrage, "ausfuehrung");
+  assert.equal(f1.schritt, "material");
+  assert.deepEqual(f1.auswahl.map((x) => x.feld), ["werkstoff", "verblendung"]);
+  assert.doesNotMatch(f1.message, /labor|Abdruck/i);
+  const mitZirkon = `${BRUECKE}. Zirkon, Vollverblendung`;
+  const f2 = ausfuehrungRueckfrage("c1", p, mitZirkon, E.auftragVerstehen(mitZirkon), entwurf(mitZirkon), "medentis-icx");
+  assert.equal(f2.schritt, "herstellung");
+  assert.equal(f2.message, "Und noch: Intraoralscan oder konventioneller Abdruck? Eigenlabor oder Fremdlabor?");
+  // Nicht beantwortet: wird nicht noch einmal gefragt, es gilt der Standard
+  assert.equal(ausfuehrungRueckfrage("c1", p, mitZirkon, E.auftragVerstehen(mitZirkon), entwurf(mitZirkon), "medentis-icx"), null);
+  // Schon im ersten Satz gesagt: wird nicht gefragt
+  const teil = `${BRUECKE}, Zirkon, Eigenlabor`;
+  const f3 = ausfuehrungRueckfrage("c1", { id: "ausf-4" }, teil, E.auftragVerstehen(teil), entwurf(teil), "medentis-icx");
+  assert.deepEqual(f3.fehlt, ["abformung"]);
+  assert.equal(f3.message, "Noch zur Ausführung: Intraoralscan oder konventioneller Abdruck?");
+  const impl = "Implantatkronen auf 14 und 15, Zirkon, Scan, Eigenlabor";
+  const f4 = ausfuehrungRueckfrage("c1", { id: "ausf-5" }, impl, E.auftragVerstehen(impl), entwurf(impl, { 14: "f", 15: "f" }), "medentis-icx");
+  assert.equal(f4.schritt, "implantat");
+  assert.match(f4.message, /Implantatsystem wie üblich medentis ICX/);
   assert.equal(ausfuehrungRueckfrage("c1", { id: "ausf-2" }, `${BRUECKE}, wie immer`, a, b, "medentis-icx"), null);
   process.env.MAS_HKP_AUSFUEHRUNG_FRAGE = "0";
   assert.equal(ausfuehrungRueckfrage("c1", { id: "ausf-3" }, BRUECKE, a, b, "medentis-icx"), null);

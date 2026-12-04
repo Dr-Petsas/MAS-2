@@ -142,10 +142,10 @@ export function ausfuehrungWorte(b) {
 }
 
 /** Welche Fragen zur Ausführung gestellt werden, in der Reihenfolge des Satzes. Das Implantatsystem ist eine offene Frage. */
-export function ausfuehrungFragen(fehlt, { nurTeleskope = false } = {}) {
+export function ausfuehrungFragen(fehlt, { nurTeleskope = false, verblendungGesagt = false } = {}) {
   const f = Array.isArray(fehlt) ? fehlt : [];
   return [
-    ...(f.includes("werkstoff") ? [nurTeleskope ? "werkstoffTeleskop" : "werkstoff", "verblendung"] : []),
+    ...(f.includes("werkstoff") ? [nurTeleskope ? "werkstoffTeleskop" : "werkstoff", ...(verblendungGesagt ? [] : ["verblendung"])] : []),
     ...(f.includes("abformung") ? ["abformung"] : []),
     ...(f.includes("labor") ? ["labor"] : []),
   ];

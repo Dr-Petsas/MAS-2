@@ -287,10 +287,27 @@ export function teilplanungSatz(plan) {
 }
 
 // Ausfuehrung klaeren wie eine Helferin, die PlanR bedient (Chef 06.10.2026: "sie sagte NEM, ich wollte
-// Zirkonkeramik", kein Scan/Abdruck, kein Eigen-/Fremdlabor, bei Implantaten das System). Gefragt wird
-// EINMAL je Patient; was danach noch fehlt, gilt als Standard und steht in der Vorschau.
+// Zirkonkeramik", kein Scan/Abdruck, kein Eigen-/Fremdlabor, bei Implantaten das System).
+// Schritt fuer Schritt (Michael 04.12.2026: nicht alles in einem Satz, "in 2er Schritten die zusammen passen"):
+// je Rueckfrage EIN Schritt – erst Material und Verblendung, dann Abformung und Labor, zuletzt das Implantatsystem.
+// Jeder Schritt wird je Patient einmal gefragt; was danach noch fehlt, gilt als Standard und steht in der Vorschau.
 // Notaus MAS_HKP_AUSFUEHRUNG_FRAGE=0.
 const AUSFUEHRUNG_MS = 15 * 60 * 1000;
+export const AUSFUEHRUNG_SCHRITTE = [
+  { schritt: "material", fehlt: ["werkstoff"] },
+  { schritt: "herstellung", fehlt: ["abformung", "labor"] },
+  { schritt: "implantat", fehlt: ["implantatSystem"] },
+];
+
+/** Der naechste noch nicht gefragte Schritt mit seinen offenen Angaben – oder null. */
+export function ausfuehrungSchritt(fehlt, gefragt = []) {
+  for (const s of AUSFUEHRUNG_SCHRITTE) {
+    if (gefragt.includes(s.schritt)) continue;
+    const teil = s.fehlt.filter((k) => fehlt.includes(k));
+    if (teil.length) return { schritt: s.schritt, fehlt: teil };
+  }
+  return null;
+}
 const ausfuehrungGefragt = new Map();
 const ausfuehrungFrageAus = () => process.env.MAS_HKP_AUSFUEHRUNG_FRAGE === "0";
 const STANDARD_RE = /\b(?:standard|wie (?:immer|(?:ü|ue)blich|sonst)|egal)\b/i;
@@ -312,33 +329,46 @@ export function ausfuehrungFehlt(auftrag, z) {
   return fehlt;
 }
 
-export function ausfuehrungFrage(fehlt, { nurTeleskope = false, system = "medentis-icx" } = {}) {
-  const teile = ausfuehrungFragen(fehlt, { nurTeleskope }).map((k) => AUSFUEHRUNG_FRAGEN[k].frage);
+export function ausfuehrungFrage(fehlt, { nurTeleskope = false, verblendungGesagt = false, system = "medentis-icx", weiter = false } = {}) {
+  const teile = ausfuehrungFragen(fehlt, { nurTeleskope, verblendungGesagt }).map((k) => AUSFUEHRUNG_FRAGEN[k].frage);
   if (fehlt.includes("implantatSystem")) teile.push(`Implantatsystem wie üblich ${E.systemSprech(system)} oder ein anderes?`);
-  return `Noch zur Ausführung: ${teile.join(" ")}`;
+  return `${weiter ? "Und noch" : "Noch zur Ausführung"}: ${teile.join(" ")}`;
 }
 
 const ausfuehrungSchluessel = (clientId, patient) => `${clientId}|${patient?.id || patient?.label || ""}`;
 
+/** Schritte, die bei diesem Patienten in den letzten 15 Minuten schon gefragt wurden. */
+function ausfuehrungGefragteSchritte(clientId, patient, jetzt = Date.now()) {
+  const e = ausfuehrungGefragt.get(ausfuehrungSchluessel(clientId, patient));
+  return e && jetzt - e.at <= AUSFUEHRUNG_MS ? e.schritte : [];
+}
+
 export function ausfuehrungSchonGefragt(clientId, patient, jetzt = Date.now()) {
-  const at = ausfuehrungGefragt.get(ausfuehrungSchluessel(clientId, patient));
-  return at !== undefined && jetzt - at <= AUSFUEHRUNG_MS;
+  return ausfuehrungGefragteSchritte(clientId, patient, jetzt).length > 0;
 }
 
-function ausfuehrungMerken(clientId, patient, jetzt = Date.now()) {
-  for (const [k, at] of ausfuehrungGefragt) if (jetzt - at > AUSFUEHRUNG_MS) ausfuehrungGefragt.delete(k);
-  ausfuehrungGefragt.set(ausfuehrungSchluessel(clientId, patient), jetzt);
+function ausfuehrungMerken(clientId, patient, schritt, jetzt = Date.now()) {
+  for (const [k, e] of ausfuehrungGefragt) if (jetzt - e.at > AUSFUEHRUNG_MS) ausfuehrungGefragt.delete(k);
+  const schritte = ausfuehrungGefragteSchritte(clientId, patient, jetzt);
+  ausfuehrungGefragt.set(ausfuehrungSchluessel(clientId, patient), { at: jetzt, schritte: [...schritte, schritt] });
 }
 
-/** Rueckfrage zur Ausfuehrung vor der Vorschau – oder null (alles gesagt, schon gefragt, "wie immer") */
+/** Rueckfrage zum naechsten Schritt der Ausfuehrung vor der Vorschau – oder null (alles gesagt oder gefragt, "wie immer") */
 export function ausfuehrungRueckfrage(clientId, patient, auftragText, auftrag, entwurf, system) {
   if (ausfuehrungFrageAus() || STANDARD_RE.test(String(auftragText || ""))) return null;
-  const fehlt = ausfuehrungFehlt(auftrag, entwurf.zusammenfassung);
-  if (!fehlt.length || ausfuehrungSchonGefragt(clientId, patient)) return null;
-  ausfuehrungMerken(clientId, patient);
+  const gefragt = ausfuehrungGefragteSchritte(clientId, patient);
+  const s = ausfuehrungSchritt(ausfuehrungFehlt(auftrag, entwurf.zusammenfassung), gefragt);
+  if (!s) return null;
+  ausfuehrungMerken(clientId, patient, s.schritt);
   const z = entwurf.zusammenfassung;
   const nurTeleskope = z.teleskope.length > 0 && !z.kronen.length && !z.implantatkronen.length;
-  return { ok: true, rueckfrage: "ausfuehrung", fehlt, auswahl: ausfuehrungAuswahl(fehlt, { nurTeleskope }), message: ausfuehrungFrage(fehlt, { nurTeleskope, system }) };
+  const teile = auftrag?.teile?.length ? auftrag.teile : [];
+  const verblendungGesagt = [auftrag, ...teile].some((x) => x?.verblendung);
+  const o = { nurTeleskope, verblendungGesagt };
+  return {
+    ok: true, rueckfrage: "ausfuehrung", schritt: s.schritt, fehlt: s.fehlt, auswahl: ausfuehrungAuswahl(s.fehlt, o),
+    message: ausfuehrungFrage(s.fehlt, { ...o, system, weiter: gefragt.length > 0 }),
+  };
 }
 
 /**
@@ -2244,7 +2274,7 @@ async function fachRechnen(clientId, patient, b, st, p, { privat, sagen, nurVors
   const ohneRegel = alsPrivat ? "" : ohneRegelversorgung(r);
   if (ohneRegel) return { rueck: `Die Engine kann "${st.plan}" mit diesem Befund nicht rechnen: ${ohneRegel}`, frage: ohneRegel, grund: "regelversorgung" };
   const frage = alsPrivat ? null : ausfuehrungRueckfrage(clientId, patient, st.plan, auftrag, r, system);
-  if (frage) return { rueck: `Vor dem Rechnen fehlt die Ausführung (einmal fragen, sonst gilt der Praxis-Standard): ${frage.message}`, frage: frage.message, auswahl: frage.auswahl, grund: "ausfuehrung" };
+  if (frage) return { rueck: `Vor dem Rechnen fehlt die Ausführung. Stelle nur diese Frage und rechne nach der Antwort neu; danach kommt gegebenenfalls der nächste Schritt, was offen bleibt, gilt als Praxis-Standard: ${frage.message}`, frage: frage.message, auswahl: frage.auswahl, grund: "ausfuehrung" };
   const jetzt = new Date().toISOString();
   const name = p.name || "";
   const befund = {

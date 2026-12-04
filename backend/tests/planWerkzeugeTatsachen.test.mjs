@@ -236,11 +236,12 @@ test("Ausführung: jede Frage nennt feld und werte; die Antwort in den Feldern r
     const frage = await rufe("/tools/plan-rechnen", { planart: "hkp", versorgung: satz });
     assert.equal(frage.rueckfrage, "engine", frage.message);
     assert.deepEqual(frage.offen, { grund: "ausfuehrung", zaehne: [] });
-    assert.ok(frage.auswahl.length >= 3, JSON.stringify(frage.auswahl));
-    for (const a of frage.auswahl) {
-      assert.ok(["werkstoff", "verblendung", "abformung", "labor"].includes(a.feld), a.frage);
-      assert.equal(a.punkte.length, a.werte.length, a.frage);
-    }
+    // Schritt für Schritt (Michael 04.12.2026): erst Material und Verblendung, nach der Antwort Abformung und Labor.
+    assert.deepEqual(frage.auswahl.map((a) => a.feld), ["werkstoff", "verblendung"], JSON.stringify(frage.auswahl));
+    const zweite = await rufe("/tools/plan-rechnen", { planart: "hkp", versorgung: satz, werkstoff: "zirkon", verblendung: "voll" });
+    assert.equal(zweite.rueckfrage, "engine", zweite.message);
+    assert.deepEqual(zweite.auswahl.map((a) => a.feld), ["abformung", "labor"], JSON.stringify(zweite.auswahl));
+    for (const a of [...frage.auswahl, ...zweite.auswahl]) assert.equal(a.punkte.length, a.werte.length, a.frage);
     // Die Antworten kommen als Werte der Auswahl zurück.
     const felder = await rufe("/tools/plan-rechnen", { planart: "hkp", versorgung: satz, werkstoff: "zirkon", verblendung: "voll", abformung: "scan", labor: "gewerbe" });
     assert.equal(felder.rueckfrage, "freigabe", felder.message);
