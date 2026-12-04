@@ -2,6 +2,7 @@
 // Mechanischer W1.2-Split aus server.js (04.07.2026): Pfade und Handler
 // byte-identisch uebernommen, nur app. -> router. Kein Verhalten geaendert.
 import { zimmerPlan } from "../clara/zimmerPlan.js";
+import { konter } from "../clara/replyr/konter.js";
 import express from "express";
 import { completeTask } from "../tools/createTask.js";
 import { assertAppEnabled, getBilling } from "../entitlements.js";
@@ -827,6 +828,21 @@ router.post("/tools/room-schedule", async (req, res) => {
   } catch (e) {
     log.error?.("room-schedule", { err: String(e?.message || e) });
     res.status(500).json({ ok: false, message: "Die Zimmerbelegung konnte ich gerade nicht lesen." });
+  }
+});
+
+// Kuerzung von PKV, Beihilfe oder Zahnzusatz kontern, aus dem ReplyR-Wissen (Michael 04.12.2026). Nur lesen, kein Sprachmodell.
+router.post("/tools/replyr-konter", async (req, res) => {
+  try {
+    const clientId = resolveClientId(req);
+    if (!(await assertAppEnabled(clientId, "clara"))) return res.status(403).json({ error: "clara_not_entitled", clientId });
+    const b = req.body || {};
+    const r = konter({ kostentraeger: b.kostentraeger, land: b.land, einwand: b.einwand, gebuehr: b.gebuehr });
+    res.json({ ok: true, status: r.status, ...(r.grund ? { rueckfrage: r.grund } : {}), message: r.sagen,
+      ...(r.context ? { context: r.context } : {}), ...(r.card ? { card: r.card } : {}), anrede: "du" });
+  } catch (e) {
+    log.error?.("replyr-konter", { err: String(e?.message || e) });
+    res.status(500).json({ ok: false, message: "Das ReplyR-Wissen konnte ich gerade nicht lesen." });
   }
 });
 
