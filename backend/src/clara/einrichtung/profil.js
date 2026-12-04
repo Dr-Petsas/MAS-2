@@ -12,7 +12,7 @@ export const PROFIL_ARTEN = {
     sagen: "Ich öffne auf Ihrem Handy die Kamera. Am besten mit ruhigem Hintergrund und gutem Licht.",
     tippen: "Antippen, um das Foto aufzunehmen" },
   clonr_stimme: { kind: "clonr_stimme", titel: "Stimme für ClonR", feld: "",
-    sagen: "Ich öffne auf Ihrem Handy die Aufnahme. Lesen Sie den Text ruhig und deutlich vor, etwa 30 Sekunden, am besten in einem stillen Raum.",
+    sagen: "Ich öffne auf Ihrem Handy die Aufnahme. Dort steht ein kurzer Text. Tippen Sie auf das runde Feld, lesen Sie den ganzen Text ruhig und deutlich vor, am besten in einem stillen Raum, und tippen Sie zum Beenden noch einmal. Solange höre ich nicht zu. Danach können Sie reinhören und speichern.",
     tippen: "Antippen, um die Aufnahme zu öffnen" },
   clonr_foto: { kind: "clonr_foto", titel: "Foto für ClonR", feld: "",
     sagen: "Ich öffne auf Ihrem Handy Kamera oder Galerie. Für ClonR am besten frontal, Schultern sichtbar, ruhiger Hintergrund. Es darf auch dasselbe Foto wie Ihr Profilfoto sein, dann laden Sie es hier einfach noch einmal hoch.",

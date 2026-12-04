@@ -589,6 +589,9 @@ await t("ClonR je Behandler: Stand aus Avatar, Stimme, Videos; Foto vom Handy wi
   assert.match(r.sagen, /beliebiger Reihenfolge/);
   const st = await einrichtung("c1", { aktion: "clonr_stimme", userId: "u1" }, { deps, mitUndo });
   assert.equal(st.card.kind, "clonr_stimme"); // Stimme geht auch ohne Foto
+  assert.match(st.sagen, /runde Feld/);
+  assert.match(st.context, /Ich bin damit einverstanden/); // Clara kennt den Vorlesetext
+  assert.match(r.context, /ClonR: Videos/);
   const f = await einrichtung("c1", { aktion: "clonr_foto", userId: "u1" }, { deps, mitUndo });
   assert.equal(f.card.kind, "clonr_foto");
   assert.equal(f.card.offen, true);
@@ -806,6 +809,15 @@ await t("Alte Kopplung ohne Nutzer: Zuordnung ueber den Namen nur bei genau eine
   assert.equal(nutzerZuNamen(n, "Weg Da"), null); // deaktiviert
   assert.equal(nutzerZuNamen(n, "Michael"), null);
   assert.equal(nutzerZuNamen(n, ""), null);
+});
+
+await t("Wissen: jede Aktion hat ein Wofuer, der Stand bringt alles mit", async () => {
+  const { WISSEN, mitWissen, EINRICHTUNG_AKTIONEN } = await import("../src/clara/einrichtung.js");
+  for (const a of EINRICHTUNG_AKTIONEN.filter((x) => x !== "stand")) assert.ok(WISSEN[a], `Wissen fehlt: ${a}`);
+  const r = mitWissen("stand", { ok: true, sagen: "x", context: "alt" });
+  assert.match(r.context, /^alt\n/);
+  for (const w of ["Zimmer:", "Unterschrift:", "Profilfoto:", "Stimmklon"]) assert.ok(r.context.includes(w), w);
+  assert.equal(mitWissen("gibtsnicht", { ok: true }).context, undefined);
 });
 
 await t("Melden ans Team: deaktivierter Zugang erkannt, Sperre gegen Mail-Flut, Text", async () => {

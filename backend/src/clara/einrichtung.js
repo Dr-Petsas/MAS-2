@@ -24,6 +24,7 @@
 // Die Datenform folgt docgendaweb (functions/src/controllers/users.ts createNewUser,
 // services/installationsService.ts createCalendar, models/calendar.ts toJSON).
 
+import { mitWissen } from "./einrichtung/wissen.js";
 import { EINRICHTUNG_KENNUNG, ZURUECK_MS, hauptStandort, kurz, s } from "./einrichtung/basis.js";
 import { BN_VORGABE, benachrichtigungen } from "./einrichtung/benachrichtigungen.js";
 import { besuchsgruende } from "./einrichtung/besuchsgruende.js";
@@ -47,6 +48,7 @@ export * from "./einrichtung/deps.js";
 export * from "./einrichtung/freischaltung.js";
 export * from "./einrichtung/melden.js";
 export * from "./einrichtung/module.js";
+export * from "./einrichtung/wissen.js";
 export * from "./einrichtung/praxis.js";
 export * from "./einrichtung/profil.js";
 export * from "./einrichtung/sprechzeiten.js";
@@ -216,7 +218,12 @@ export function pruefeAufrufer({ auth, herkunft, aktion, operator = null, nutzer
   return { ok: true, userId: uid, sprecherName: nameVon(nutzer) || kurz(operator?.name, 80) };
 }
 
-export async function einrichtung(cid, body, { deps, mitUndo } = {}) {
+/** Einstieg: jede Antwort traegt das Wissen zur Aktion (wofuer, wie) als context fuer Clara (wissen.js). */
+export async function einrichtung(cid, body, opts = {}) {
+  return mitWissen(s(body?.aktion), await einrichtungAusfuehren(cid, body, opts));
+}
+
+async function einrichtungAusfuehren(cid, body, { deps, mitUndo } = {}) {
   const b = body && typeof body === "object" ? body : {};
   const aktion = s(b.aktion);
   if (!EINRICHTUNG_AKTIONEN.includes(aktion)) {
