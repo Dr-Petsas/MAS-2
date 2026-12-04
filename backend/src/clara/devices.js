@@ -488,14 +488,9 @@ export async function identifyByDevice(clientId, deviceId, deviceKey) {
   const d = snap.data();
   if (!safeEq(hashSecret(clientId, s(deviceKey)), d.secretHash || "")) return null;
   snap.ref.update({ lastSeenAtMs: Date.now() }).catch(() => {});
-  // Aeltere Kopplungen ohne Nutzer: einmal ueber den Namen zuordnen und am Geraet merken (nur bei eindeutigem Treffer).
-  if (!s(d.userId) && s(d.operatorName)) {
-    const uid = await nutzerIdFuerName(clientId, d.operatorName).catch(() => null);
-    if (uid) {
-      d.userId = uid;
-      snap.ref.update({ userId: uid, userIdGesetzt: { amMs: Date.now(), von: "Name beim Anruf" } }).catch(() => {});
-    }
-  }
+  // Bewusst KEINE stille Zuordnung ueber den Namen (04.12.2026): frueher konnte jeder Angemeldete QR-Codes fuer
+  // beliebige Personen erzeugen; ein altes Geraet auf einen Arztnamen muss nicht dem Arzt gehoeren. Solche Geraete
+  // werden einzeln mit Michaels Ja zugeordnet oder neu gekoppelt (Admin, Zwei-Geraete-Regel).
   return {
     id: d.operatorId,
     name: d.operatorName,
