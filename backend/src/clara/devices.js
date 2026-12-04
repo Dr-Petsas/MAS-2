@@ -7,6 +7,7 @@ import admin from "../firebase.js";
 import { masCollection } from "../tenant.js";
 import { log } from "../log.js";
 import { getAssistantName, DEFAULT_ASSISTANT_NAME } from "../shared/rufname.js";
+import { hatClara, claraGeraeteVon, CLARA_GERAETE_JE_ACCOUNT } from "./kopplungRegeln.js";
 
 // ============================================================================
 // Device registry — "Clara ruft aufs Handy".
@@ -126,6 +127,17 @@ function normalizeDeviceType(v) {
 }
 
 /** Erlaubte Apps saeubern; leere/ungueltige Eingabe -> sinnvoller Default je Typ. */
+export function normalizeWorkplaceApps(apps, deviceType = "phone") {
+  return normalizeApps(apps, normalizeDeviceType(deviceType));
+}
+
+/** Plattform-Nutzer (clients/{id}/users/{uid}) fuer die Kopplungs-Regeln; null, wenn es ihn nicht gibt. */
+export async function plattformNutzer(clientId, userId) {
+  if (!s(clientId) || !s(userId)) return null;
+  const doc = await admin.firestore().collection("clients").doc(s(clientId)).collection("users").doc(s(userId)).get();
+  return doc.exists ? doc.data() : null;
+}
+
 function normalizeApps(apps, deviceType = "phone") {
   if (Array.isArray(apps)) {
     const clean = Array.from(new Set(
@@ -200,7 +212,7 @@ async function reserveCode() {
  * the TTL becomes that operator's phone. Additionally carries a short, typeable
  * ``code`` for the iOS-safe manual pairing path.
  */
-export async function createPairingToken(clientId, operator, { createdBy = "", deviceType = "", apps = null, userId = "" } = {}) {
+export async function createPairingToken(clientId, operator, { createdBy = "", deviceType = "", apps = null, userId = "", ersetzeGeraetId = "" } = {}) {
   if (!s(clientId)) throw new Error("client_id_required");
   const opId = s(operator?.id);
   const opName = s(operator?.name);
@@ -223,6 +235,8 @@ export async function createPairingToken(clientId, operator, { createdBy = "", d
     apps: normalizeApps(apps, dtype),
     userId: s(userId) || s(operator?.userId) || null,
     createdBy: s(createdBy) || null,
+    // Drittes Clara-Geraet: dieses alte Geraet wird beim Einloesen getrennt (kopplungRegeln.js).
+    ersetzeGeraetId: s(ersetzeGeraetId) || null,
     createdAtMs: now,
     expiresAtMs,
     usedAtMs: null,
@@ -284,6 +298,16 @@ export async function redeemPairingToken(clientId, token, { subscription, userAg
 
   const deviceRef = devicesCol(clientId).doc(deviceId);
 
+  // Zwei-Geraete-Regel auch beim Einloesen: zwischen Code und Scan kann ein anderes Geraet gekoppelt worden sein.
+  try {
+    const pre = await tokenRef.get();
+    const t = pre.exists ? pre.data() : null;
+    if (t && hatClara(normalizeApps(t.apps, normalizeDeviceType(t.deviceType))) && s(t.userId)) {
+      const eigene = claraGeraeteVon(await listDevices(clientId), t.userId).filter((g) => g.id !== s(t.ersetzeGeraetId));
+      if (eigene.length >= CLARA_GERAETE_JE_ACCOUNT) return { ok: false, reason: "geraete_limit" };
+    }
+  } catch { /* die Transaktion unten prueft den Code selbst */ }
+
   try {
     const operator = await db.runTransaction(async (tx) => {
       const snap = await tx.get(tokenRef);
@@ -316,7 +340,7 @@ export async function redeemPairingToken(clientId, token, { subscription, userAg
         lastPushOk: null,
         createdAt: FieldValue.serverTimestamp(),
       });
-      return { id: t.operatorId, name: t.operatorName, role: t.role, doctorName: t.doctorName || null, apps: normalizeApps(t.apps, dtype), deviceType: dtype, userId: t.userId || null };
+      return { id: t.operatorId, name: t.operatorName, role: t.role, doctorName: t.doctorName || null, apps: normalizeApps(t.apps, dtype), deviceType: dtype, userId: t.userId || null, ...(t.ersetzeGeraetId ? { ersetzeGeraetId: t.ersetzeGeraetId } : {}) };
     });
     // Same phone, fresh pairing: now that the NEW registration is committed,
     // drop any earlier docs that used this exact push endpoint. Each redeem
@@ -326,10 +350,13 @@ export async function redeemPairingToken(clientId, token, { subscription, userAg
     // failed re-redeem (token_used/expired) never deletes the good device.
     // Only relevant for push devices (an endpoint identifies one physical phone).
     if (sub?.endpoint) await deleteDevicesByEndpoint(clientId, sub.endpoint, { exceptId: deviceId }).catch(() => {});
+    // Drittes Clara-Geraet: das beim Code-Erzeugen gewaehlte alte Geraet erst jetzt trennen.
+    const { ersetzeGeraetId: altGeraet, ...operatorOut } = operator;
+    if (altGeraet) await removeDevice(clientId, altGeraet).catch(() => {});
     // Ruf-Name mitliefern (Phase W-NAME): das gekoppelte Geraet zeigt die
     // Assistentin ohne Login mit dem Praxis-Namen an (Companion/iPad).
     const assistantName = await getAssistantName(clientId);
-    return { ok: true, deviceId, deviceKey, operator, apps: operator.apps, deviceType: operator.deviceType, assistantName };
+    return { ok: true, deviceId, deviceKey, operator: operatorOut, apps: operatorOut.apps, deviceType: operatorOut.deviceType, assistantName };
   } catch (e) {
     return { ok: false, reason: e?.code || String(e?.message || e) };
   }

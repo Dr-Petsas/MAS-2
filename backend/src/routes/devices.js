@@ -12,6 +12,8 @@ import { karteRecallKandidaten, karteLisaSms } from "../clara/karten.js";
 import { getLisaTaskDetail, lisaSendSms, normalizePhoneE164 } from "../lisa/outbound.js";
 import { takeoverLisaCall, TAKEOVER_REASON_DE } from "../lisa/takeover.js";
 import { log } from "../log.js";
+import { darfKoppeln, pruefeKopplung, KOPPLUNG_KLARTEXT } from "../clara/kopplungRegeln.js";
+import { plattformNutzer, normalizeWorkplaceApps } from "../clara/devices.js";
 import { getCase, setCaseAbsender, setCaseDraftTo } from "../brain/caseStore.js";
 import { absenderMerken, kontenFuerOperator } from "../mail/absender.js";
 import { getAssistantName } from "../shared/rufname.js";
@@ -60,13 +62,30 @@ router.post("/clara/devices/pairing-token", async (req, res) => {
       };
     }
     if (!op) return res.status(400).json({ ok: false, error: "operator_unknown" });
+    // Absicherung (04.12.2026): nur Admin, Clara nur fuer Behandler, hoechstens zwei Clara-Geraete je Account.
+    if (!darfKoppeln(req.auth)) {
+      return res.status(403).json({ ok: false, error: "nur_admin", klartext: KOPPLUNG_KLARTEXT.nur_admin });
+    }
+    const kopplungUserId = (req.body?.userId || "").trim() || String(op.userId || "").trim();
+    const kopplungApps = normalizeWorkplaceApps(req.body?.apps, deviceTypeReq);
+    const regel = pruefeKopplung({
+      apps: kopplungApps,
+      userId: kopplungUserId,
+      nutzer: kopplungUserId ? await plattformNutzer(clientId, kopplungUserId) : null,
+      geraete: await listDevices(clientId),
+      ersetze: (req.body?.ersetzeGeraetId || "").trim(),
+    });
+    if (!regel.ok) {
+      return res.status(regel.grund === "zwei_geraete" ? 409 : 403).json({ ok: false, error: regel.grund, klartext: KOPPLUNG_KLARTEXT[regel.grund], geraete: regel.geraete || [] });
+    }
     // Arbeitsplatz: Gerätetyp (Handy/iPad) + erlaubte Apps kommen aus der
     // Einrichtungsstelle. Fehlen sie, greifen sinnvolle Defaults (phone/["clara"]).
     const t = await createPairingToken(clientId, op, {
       createdBy: req.auth?.userId || "",
       deviceType: req.body?.deviceType || "",
       apps: Array.isArray(req.body?.apps) ? req.body.apps : null,
-      userId: (req.body?.userId || "").trim(),
+      userId: kopplungUserId,
+      ersetzeGeraetId: regel.ersetze,
     });
     // Wie beim Handy wird die Kopplungsseite vom Backend ueber den oeffentlichen
     // Tunnel ausgeliefert — dadurch ist der QR von ueberall erreichbar (kein
