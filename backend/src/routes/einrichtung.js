@@ -35,7 +35,7 @@ router.post("/tools/einrichtung", async (req, res) => {
     const recht = pruefeAufrufer({ auth: a, herkunft: herkunft(req), aktion: body.aktion, operator, nutzer });
     if (!recht.ok) {
       const sagen = recht.grund === "nur_admin" ? "Die Einrichtung darf nur ein Praxis-Admin ändern."
-        : recht.grund === "sprecher_unbekannt" ? "Ich weiß nicht, wer gerade spricht. Sprechzeiten trage ich nur im eigenen Kalender ein; bitte das Gerät mit Ihrem Zugang koppeln."
+        : recht.grund === "sprecher_unbekannt" ? "Dieses Handy ist noch keinem Pickadoc-Zugang zugeordnet, deshalb weiß ich nicht, für wen ich das einrichte. Bitte das Handy einmal neu mit Ihrem Zugang koppeln."
           : "Das geht nur mit Anmeldung.";
       return res.status(recht.grund === "anmeldung_noetig" ? 401 : 403).json({ ok: false, status: "fehler", grund: recht.grund, sagen, message: sagen });
     }
