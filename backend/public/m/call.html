@@ -451,7 +451,7 @@
     .mail-box .mail-meldung { min-height: 18px; margin-top: 8px; font-size: 14px; color: #8a1f1f; }
     @keyframes hkpRein { from { transform: translateY(24px); opacity: 0; } to { transform: none; opacity: 1; } }
     /* Einrichtung: Foto und Unterschrift am Handy (Michael 04.12.2026), dunkel wie die Sprechzeiten-Karte */
-    .card[data-kind="profil_foto"], .card[data-kind="clonr_foto"], .card[data-kind="unterschrift"] { cursor: pointer; }
+    .card[data-kind="profil_foto"], .card[data-kind="clonr_foto"], .card[data-kind="clonr_stimme"], .card[data-kind="unterschrift"] { cursor: pointer; }
     .pf-sheet { position: fixed; inset: 0; z-index: 62; display: flex; align-items: flex-end; justify-content: center; background: rgba(4,6,14,.6); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
     .pf-sheet.hidden { display: none; }
     .pf-box { width: 100%; max-width: 520px; box-sizing: border-box; color: #fff; font-family: Inter, system-ui, sans-serif;
@@ -465,6 +465,18 @@
       background: rgba(255,255,255,.04); border: 2px dashed rgba(255,79,154,.5); box-shadow: 0 0 40px -10px rgba(233,30,99,.6); }
     .pf-foto img { width: 100%; height: 100%; object-fit: cover; }
     .pf-foto.ist-hoch { width: 200px; height: 260px; border-radius: 22px; }
+    .pf-stimme { width: 100%; display: grid; justify-items: center; gap: 12px; }
+    .pf-stimme blockquote { margin: 0; padding: 14px 16px; border-radius: 16px; background: rgba(255,255,255,.05); border: 1px solid rgba(207,163,255,.3);
+      font: 500 16px/1.55 Inter, system-ui, sans-serif; color: #f3eefa; }
+    .pf-rec { width: 92px; height: 92px; border-radius: 50%; border: none; cursor: pointer; display: grid; place-items: center;
+      background: linear-gradient(145deg,#ff4f9a,#e91e63); box-shadow: 0 10px 30px -8px rgba(233,30,99,.9); }
+    .pf-rec i { width: 30px; height: 30px; border-radius: 50%; background: #fff; transition: border-radius .2s ease, transform .2s ease; }
+    .pf-rec.laeuft { animation: pfRing 1.5s ease-out infinite; }
+    .pf-rec.laeuft i { border-radius: 6px; transform: scale(.8); }
+    @keyframes pfRing { 0% { box-shadow: 0 0 0 0 rgba(255,79,154,.55); } 70% { box-shadow: 0 0 0 22px rgba(255,79,154,0); } 100% { box-shadow: 0 0 0 0 rgba(255,79,154,0); } }
+    .pf-zeit { font: 800 22px system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+    .pf-zeit small { display: block; text-align: center; font: 600 12px system-ui, sans-serif; color: rgba(231,237,246,.6); }
+    .pf-stimme audio { width: 100%; }
     .pf-foto.ist-hoch img { object-fit: contain; background: #fff; }
     .pf-foto span { font-size: 13px; color: rgba(231,237,246,.55); text-align: center; padding: 20px; }
     .pf-pad { position: relative; width: 100%; height: 200px; border-radius: 16px; background: #fbf7fa; box-shadow: inset 0 0 0 1px rgba(255,79,154,.35), 0 0 30px -10px rgba(233,30,99,.6); touch-action: none; }
@@ -634,6 +646,12 @@
       <p id="pfText"></p>
       <div class="pf-buehne">
         <div class="pf-foto" id="pfFoto"><span>Noch kein Foto.<br>Kamera oder Galerie antippen.</span></div>
+        <div class="pf-stimme pf-hidden" id="pfStimme">
+          <blockquote>Ich bin damit einverstanden, dass meine Stimme von Pickadoc geklont wird. Ich habe die volle Kontrolle über die Inhalte, die mit meiner Stimme generiert werden. Das Ziel besteht darin, mit ein paar Sekunden Audio eine synthetische Stimme zu erzeugen, die genau wie ich klingt.</blockquote>
+          <button type="button" class="pf-rec" id="pfRec" aria-label="Aufnahme starten oder stoppen"><i></i></button>
+          <div class="pf-zeit" id="pfZeit">0:00<small>Antippen und vorlesen</small></div>
+          <audio id="pfHoeren" controls class="pf-hidden"></audio>
+        </div>
         <div class="pf-pad pf-hidden" id="pfPad"><canvas id="pfCanvas"></canvas><b>×</b><i></i></div>
       </div>
       <input type="file" id="pfDatei" accept="image/*" capture="user" class="pf-hidden">
@@ -688,7 +706,7 @@
   <script type="module">
     import { Room, RoomEvent, Track } from "https://cdn.jsdelivr.net/npm/livekit-client@2.7.5/dist/livekit-client.esm.mjs";
     // ?v= bustet den HTTP-Cache installierter PWAs beim Modul-Update.
-    import { mountClaraChat, renderOverviewCard } from "/m/clara-chat.js?v=karten-21";
+    import { mountClaraChat, renderOverviewCard } from "/m/clara-chat.js?v=karten-22";
     import { mountLisaLive } from "/m/lisa-live.js?v=9";
     import { bindCrewChips } from "/m/crew.js?v=1";
 
@@ -993,7 +1011,7 @@
       if (card?.kind === "hkp" || card?.kind === "befund") hkpOeffnen(card);
       else hkpSchliessen(false);
       if (card?.kind === "email_eingabe" && card.offen !== false) mailOeffnen(card);
-      if ((card?.kind === "profil_foto" || card?.kind === "clonr_foto" || card?.kind === "unterschrift") && card.offen !== false) pfOeffnen(card);
+      if (["profil_foto", "clonr_foto", "clonr_stimme", "unterschrift"].includes(card?.kind) && card.offen !== false) pfOeffnen(card);
       if (card?.kind === "lisa_live" || card?.kind === "lisa_sms") lisaLive.start(card);
       if (typeof noteCrew === "function") noteCrew({ card });
     }
@@ -1138,6 +1156,7 @@
       el: document.getElementById("pfSheet"), titel: document.getElementById("pfTitel"), text: document.getElementById("pfText"),
       foto: document.getElementById("pfFoto"), pad: document.getElementById("pfPad"), canvas: document.getElementById("pfCanvas"),
       datei: document.getElementById("pfDatei"), meldung: document.getElementById("pfMeldung"),
+      stimme: document.getElementById("pfStimme"), rec: document.getElementById("pfRec"), zeit: document.getElementById("pfZeit"), hoeren: document.getElementById("pfHoeren"),
       galerie: document.getElementById("pfGalerie"), galerieDatei: document.getElementById("pfGalerieDatei"),
       ab: document.getElementById("pfAb"), neu: document.getElementById("pfNeu"), ok: document.getElementById("pfOk"),
       card: null, bild: "", striche: 0,
@@ -1153,21 +1172,96 @@
     function pfOeffnen(card) {
       if (!pf.el) return;
       const clonr = card?.kind === "clonr_foto";
+      const stimme = card?.kind === "clonr_stimme";
       const foto = card?.kind === "profil_foto" || clonr;
+      pfAufnahmeStopp(true);
       pf.card = card; pf.bild = ""; pf.meldung.textContent = ""; pf.ok.disabled = true;
-      pf.titel.textContent = clonr ? "Foto für ClonR" : foto ? "Ihr Foto" : "Ihre Unterschrift";
-      pf.text.textContent = clonr ? "Daraus entsteht Ihr sprechender Avatar. Frontal, Schultern sichtbar, ruhiger Hintergrund, gutes Licht."
+      pf.titel.textContent = stimme ? "Stimme für ClonR" : clonr ? "Foto für ClonR" : foto ? "Ihr Foto" : "Ihre Unterschrift";
+      pf.text.textContent = stimme ? "Lesen Sie diesen Text ruhig und deutlich vor, etwa 30 Sekunden, in einem stillen Raum. Clara hört solange nicht zu."
+        : clonr ? "Daraus entsteht Ihr sprechender Avatar. Frontal, Schultern sichtbar, ruhiger Hintergrund, gutes Licht."
         : foto ? "Für Ihren Kalender und die Online-Buchung. Ruhiger Hintergrund, gutes Licht." : "Mit dem Finger auf das Feld schreiben. Sie erscheint auf Ihren Dokumenten.";
       pf.foto.classList.toggle("ist-hoch", clonr);
       pf.foto.classList.toggle("pf-hidden", !foto);
-      pf.pad.classList.toggle("pf-hidden", foto);
+      pf.pad.classList.toggle("pf-hidden", foto || stimme);
+      pf.stimme.classList.toggle("pf-hidden", !stimme);
+      pf.neu.classList.toggle("pf-hidden", stimme);
+      if (stimme) { pf.hoeren.classList.add("pf-hidden"); pf.hoeren.removeAttribute("src"); pf.zeit.innerHTML = "0:00<small>Antippen und vorlesen</small>"; }
       pf.neu.textContent = foto ? "Kamera" : "Löschen";
       pf.galerie?.classList.toggle("pf-hidden", !foto);
       if (foto) pf.foto.innerHTML = "<span>Noch kein Foto.<br>Kamera oder Galerie antippen.</span>";
       pf.el.classList.remove("hidden");
-      if (!foto) requestAnimationFrame(pfPadBereit);
+      if (!foto && !stimme) requestAnimationFrame(pfPadBereit);
     }
-    function pfSchliessen() { pf.el?.classList.add("hidden"); pf.card = null; }
+    function pfSchliessen() { pfAufnahmeStopp(true); pf.el?.classList.add("hidden"); pf.card = null; }
+
+    // Stimmprobe fuer ClonR: aufnehmen, auf dem Handy in WAV (mono, 24 kHz) wandeln wie der Mixer im ClonR-Studio.
+    // Waehrend der Aufnahme ist Claras Mikrofon aus, sonst antwortet sie auf den vorgelesenen Text.
+    let pfRec = null;
+    async function pfAufnahmeStart() {
+      try {
+        const strom = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } });
+        const claraMikroWar = !!room?.localParticipant?.isMicrophoneEnabled;
+        try { await room?.localParticipant?.setMicrophoneEnabled(false); } catch {}
+        const typ = ["audio/webm;codecs=opus", "audio/mp4", "audio/webm"].find((x) => window.MediaRecorder?.isTypeSupported?.(x)) || "";
+        const mr = new MediaRecorder(strom, typ ? { mimeType: typ } : undefined);
+        const teile = [];
+        mr.ondataavailable = (e) => { if (e.data?.size) teile.push(e.data); };
+        pfRec = { mr, strom, teile, start: Date.now(), claraMikroWar, uhr: setInterval(() => {
+          const s = Math.floor((Date.now() - pfRec.start) / 1000);
+          pf.zeit.innerHTML = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}<small>${s < 20 ? "Weiterlesen …" : "Gut, zum Beenden antippen"}</small>`;
+          if (s >= 60) pfAufnahmeStopp(false);
+        }, 250) };
+        mr.onstop = () => pfAufnahmeFertig(teile, mr.mimeType || typ);
+        mr.start(250);
+        pf.rec.classList.add("laeuft");
+        pf.ok.disabled = true; pf.bild = ""; pf.meldung.textContent = "";
+        pf.hoeren.classList.add("pf-hidden");
+      } catch {
+        pf.meldung.textContent = "Das Mikrofon ist gesperrt. Bitte in den Einstellungen des Handys erlauben.";
+      }
+    }
+    function pfAufnahmeStopp(verwerfen) {
+      if (!pfRec) return;
+      const r = pfRec; pfRec = null;
+      clearInterval(r.uhr);
+      r.verwerfen = verwerfen;
+      if (verwerfen) r.mr.onstop = null;
+      try { if (r.mr.state !== "inactive") r.mr.stop(); } catch {}
+      r.strom.getTracks().forEach((x) => x.stop());
+      pf.rec.classList.remove("laeuft");
+      if (r.claraMikroWar) { try { room?.localParticipant?.setMicrophoneEnabled(true); } catch {} }
+    }
+    async function pfAufnahmeFertig(teile, typ) {
+      try {
+        const blob = new Blob(teile, { type: typ || "audio/webm" });
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const roh = await ctx.decodeAudioData(await blob.arrayBuffer());
+        ctx.close?.();
+        const sek = roh.duration;
+        if (sek < 8) { pf.zeit.innerHTML = `${Math.round(sek)} s<small>Zu kurz · bitte den ganzen Text lesen</small>`; return; }
+        const rate = 24000;
+        const off = new OfflineAudioContext(1, Math.ceil(sek * rate), rate);
+        const q = off.createBufferSource(); q.buffer = roh; q.connect(off.destination); q.start();
+        const mono = (await off.startRendering()).getChannelData(0);
+        let spitze = 0; for (let i = 0; i < mono.length; i++) spitze = Math.max(spitze, Math.abs(mono[i]));
+        const faktor = spitze > 0.01 ? Math.min(4, 0.89 / spitze) : 1; // auf etwa -1 dB anheben, wie der Studio-Mixer
+        const b = new DataView(new ArrayBuffer(44 + mono.length * 2));
+        const txt = (o, s) => { for (let i = 0; i < s.length; i++) b.setUint8(o + i, s.charCodeAt(i)); };
+        txt(0, "RIFF"); b.setUint32(4, 36 + mono.length * 2, true); txt(8, "WAVE"); txt(12, "fmt ");
+        b.setUint32(16, 16, true); b.setUint16(20, 1, true); b.setUint16(22, 1, true); b.setUint32(24, rate, true);
+        b.setUint32(28, rate * 2, true); b.setUint16(32, 2, true); b.setUint16(34, 16, true); txt(36, "data"); b.setUint32(40, mono.length * 2, true);
+        for (let i = 0; i < mono.length; i++) b.setInt16(44 + i * 2, Math.max(-1, Math.min(1, mono[i] * faktor)) * 0x7fff, true);
+        const wav = new Blob([b.buffer], { type: "audio/wav" });
+        pf.bild = await new Promise((ok) => { const fr = new FileReader(); fr.onload = () => ok(String(fr.result)); fr.readAsDataURL(wav); });
+        pf.hoeren.src = URL.createObjectURL(wav);
+        pf.hoeren.classList.remove("pf-hidden");
+        pf.zeit.innerHTML = `${Math.round(sek)} s<small>Anhören, dann Speichern · oder neu aufnehmen</small>`;
+        pf.ok.disabled = false;
+      } catch {
+        pf.meldung.textContent = "Die Aufnahme konnte nicht verarbeitet werden. Bitte noch einmal.";
+      }
+    }
+    pf.rec?.addEventListener("click", () => { if (pfRec) pfAufnahmeStopp(false); else pfAufnahmeStart(); });
     pf.ab?.addEventListener("click", pfSchliessen);
     pf.neu?.addEventListener("click", () => {
       if (pf.card?.kind === "profil_foto" || pf.card?.kind === "clonr_foto") { pf.datei.value = ""; pf.datei.click(); return; }
@@ -1232,7 +1326,7 @@
     pf.ok?.addEventListener("click", async () => {
       const card = pf.card;
       if (!card) return;
-      const bild = card.kind === "profil_foto" || card.kind === "clonr_foto" ? pf.bild : pf.canvas.toDataURL("image/png");
+      const bild = card.kind === "profil_foto" || card.kind === "clonr_foto" || card.kind === "clonr_stimme" ? pf.bild : pf.canvas.toDataURL("image/png");
       if (!bild) return;
       if (!device?.deviceId || !device?.deviceKey) { pf.meldung.textContent = "Dieses Handy ist nicht mit der Praxis gekoppelt."; return; }
       pf.ok.disabled = true;
@@ -1240,7 +1334,7 @@
       try {
         const r = await fetch("/clara/devices/profil", {
           method: "POST", headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ clientId, deviceId: device.deviceId, deviceKey: device.deviceKey, art: card.kind === "profil_foto" ? "foto" : card.kind === "clonr_foto" ? "clonr_foto" : "unterschrift", bild }),
+          body: JSON.stringify({ clientId, deviceId: device.deviceId, deviceKey: device.deviceKey, art: card.kind === "profil_foto" ? "foto" : card.kind === "clonr_foto" || card.kind === "clonr_stimme" ? card.kind : "unterschrift", bild }),
         });
         const d = await r.json().catch(() => ({}));
         if (!r.ok || !d.ok) throw new Error(d.message || "Speichern hat nicht geklappt.");

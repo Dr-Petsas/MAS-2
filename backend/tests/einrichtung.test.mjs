@@ -1,6 +1,6 @@
 // Praxis-Einrichtung mit Clara (04.12.2026). Start: node backend/tests/einrichtung.test.mjs
 import assert from "node:assert/strict";
-const { einrichtung, einrichtungZurueck, clonrMeinStand, clonrKarte, zimmerZuordnen, profilSpeichern, einrichtungsKarte, praxisKarte, teamKarte, besuchsgrundAenderungen, benachrichtigungenPatch, benachrichtigungenStand, offenePunkte, praxisFelder, mitarbeiterEingabe, pruefeAufrufer, sprechzeitenEingabe, sprechzeitenSagen, sprechzeitenKarte, arbeitszeitenAus } = await import("../src/clara/einrichtung.js");
+const { einrichtung, einrichtungZurueck, clonrMeinStand, clonrKarte, wavSekunden, zimmerZuordnen, profilSpeichern, einrichtungsKarte, praxisKarte, teamKarte, besuchsgrundAenderungen, benachrichtigungenPatch, benachrichtigungenStand, offenePunkte, praxisFelder, mitarbeiterEingabe, pruefeAufrufer, sprechzeitenEingabe, sprechzeitenSagen, sprechzeitenKarte, arbeitszeitenAus } = await import("../src/clara/einrichtung.js");
 const { mitUndo, zuruecknehmen } = await import("../src/clara/rueckgaengig.js");
 
 let ok = 0;
@@ -576,7 +576,7 @@ await t("ClonR je Behandler: Stand aus Avatar, Stimme, Videos; Foto vom Handy wi
   deps.clonrStand = async () => stand;
   deps.clonrAvatarSpeichern = async (c, x) => { daten.avatar = { ...x, bytes: x.puffer.length }; return { id: "neu", url: "u" }; };
   const r = await einrichtung("c1", { aktion: "clonr", userId: "u1" }, { deps, mitUndo });
-  assert.match(r.sagen, /zuerst ein Foto/);
+  assert.match(r.sagen, /Zuerst das Foto/);
   const f = await einrichtung("c1", { aktion: "clonr_foto", userId: "u1" }, { deps, mitUndo });
   assert.equal(f.card.kind, "clonr_foto");
   assert.equal(f.card.offen, true);
@@ -588,6 +588,55 @@ await t("ClonR je Behandler: Stand aus Avatar, Stimme, Videos; Foto vom Handy wi
   assert.equal(pruefeAufrufer({ auth: { kind: "user", userId: "u1" }, aktion: "clonr_foto" }).ok, true);
   const c = einrichtungsKarte({ standort: {}, mitarbeiter: [ich], kalender, besuchsgruende: 1, ich, clonr: m });
   assert.equal(c.gruppen.find((g) => g.titel === "Für Sie").punkte.find((p) => p.punkt === "clonr").wert, "Foto fehlt · Stimme fehlt · 1 Video");
+});
+
+function wav(sek, rate = 24000) {
+  const n = Math.round(sek * rate) * 2, b = Buffer.alloc(44 + n);
+  b.write("RIFF", 0); b.writeUInt32LE(36 + n, 4); b.write("WAVE", 8); b.write("fmt ", 12); b.writeUInt32LE(16, 16);
+  b.writeUInt16LE(1, 20); b.writeUInt16LE(1, 22); b.writeUInt32LE(rate, 24); b.writeUInt32LE(rate * 2, 28); b.writeUInt16LE(2, 32); b.writeUInt16LE(16, 34);
+  b.write("data", 36); b.writeUInt32LE(n, 40);
+  return b;
+}
+
+await t("ClonR: Stimme vom Handy (WAV, Mindestlaenge), dann Videos erst nach Ja, ohne doppeltes Starten", async () => {
+  assert.equal(Math.round(wavSekunden(wav(12))), 12);
+  assert.equal(wavSekunden(Buffer.from("kein wav")), 0);
+  const ich = { id: "u1", calendarIds: ["k1"], role: "doctor", lastName: "Muster" };
+  const stand = {
+    avatare: [{ id: "a1", calendarId: "k1", originalPhotoUrl: "x", status: "completed", sourceType: "photo" }],
+    stimmen: [],
+    besuchsgruende: [{ id: "g1", name: "Kontrolle", online: true, videoGroups: [] }, { id: "g2", name: "PZR", online: true, videoGroups: [] }, { id: "g3", name: "Schmerz", online: false, videoGroups: [] }],
+  };
+  const { daten, deps } = attrappe();
+  daten.nutzer.u1 = ich;
+  daten.kalender.k1 = { id: "k1", userId: "u1" };
+  deps.clonrStand = async () => stand;
+  deps.clonrStimmeSpeichern = async (c, x) => { stand.stimmen.push({ id: "v1", userId: x.uid, status: "completed" }); daten.stimme = x; return { id: "v1" }; };
+  deps.clonrSkripte = async () => [{ id: "s1", motiv: "g1", text: "Hallo" }, { id: "s3", motiv: "g3", text: "x" }];
+  const gestartet = [];
+  deps.clonrVideoStarten = async (x) => { gestartet.push(x); await new Promise((r) => setTimeout(r, 30)); };
+
+  assert.match((await einrichtung("c1", { aktion: "clonr", userId: "u1" }, { deps, mitUndo })).sagen, /Ihre Stimme/);
+  assert.equal((await einrichtung("c1", { aktion: "clonr_videos", userId: "u1" }, { deps, mitUndo })).grund, "stimme_fehlt");
+  const a = await einrichtung("c1", { aktion: "clonr_stimme", userId: "u1" }, { deps, mitUndo });
+  assert.equal(a.card.kind, "clonr_stimme");
+  const kurzB = "data:audio/wav;base64," + wav(3).toString("base64");
+  assert.equal((await profilSpeichern("c1", "u1", { art: "clonr_stimme", bild: kurzB }, deps)).error, "zu_kurz");
+  const gut = await profilSpeichern("c1", "u1", { art: "clonr_stimme", bild: "data:audio/wav;base64," + wav(20).toString("base64") }, deps);
+  assert.equal(gut.ok, true);
+  assert.equal(daten.stimme.voiceId, "");
+
+  const v = await einrichtung("c1", { aktion: "clonr_videos", userId: "u1" }, { deps, mitUndo });
+  assert.equal(v.status, "vorschau");
+  assert.match(v.sagen, /ein Video .*Kontrolle.*Credits.*1 weitere fehlt noch das Sprechskript/);
+  assert.equal(gestartet.length, 0);
+  const ja = await einrichtung("c1", { aktion: "clonr_videos", userId: "u1", bestaetigt: true }, { deps, mitUndo });
+  assert.equal(ja.gestartet, 1);
+  const doppelt = await einrichtung("c1", { aktion: "clonr_videos", userId: "u1", bestaetigt: true }, { deps, mitUndo });
+  assert.equal(doppelt.laeuft, true);
+  await new Promise((r) => setTimeout(r, 60));
+  assert.deepEqual(gestartet.map((x) => [x.avatarId, x.voiceId, x.scriptId, x.visitMotiveId, x.calendarId, x.locationId]), [["a1", "v1", "s1", "g1", "k1", "L1"]]);
+  assert.equal((await einrichtung("c1", { aktion: "clonr_videos", userId: "u1", gruende: ["Bleaching"] }, { deps, mitUndo })).status, "rueckfrage");
 });
 
 console.log(`einrichtung: ${ok} Tests gruen`);

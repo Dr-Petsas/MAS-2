@@ -198,6 +198,44 @@ export async function firestoreDeps() {
       }, { merge: true });
       return { id, url };
     },
+    // Stimmklon wie clonRVoiceCreateCtrl: Probe nach clients/{cid}/clonRVoices/{id}.wav, Stimme "completed" mit
+    // customVoiceId "qwen:<id>". Qwen klont erst beim Erzeugen eines Videos aus dieser Probe (textToSpeechService).
+    async clonrStimmeSpeichern(cid, { voiceId, uid, name, puffer }) {
+      const { randomUUID } = await import("node:crypto");
+      const id = voiceId || randomUUID();
+      const bucket = admin.storage().bucket();
+      const pfad = `clients/${cid}/clonRVoices/${id}.wav`;
+      const token = randomUUID();
+      await bucket.file(pfad).save(puffer, { contentType: "audio/wav", resumable: false, metadata: { metadata: { firebaseStorageDownloadTokens: token } } });
+      const url = `https://firebasestorage.googleapis.com/v0/b/${bucket.name}/o/${encodeURIComponent(pfad)}?alt=media&token=${token}`;
+      const ref = client(cid).collection("clonRVoices").doc(id);
+      const da = (await ref.get()).exists;
+      await ref.set({
+        id, customVoiceId: `qwen:${id}`, userId: uid, name, audioUrl: url, audioFileExtension: "wav", status: "completed", errorReason: "",
+        ...(da ? {} : { createdAt: new Date(), createdBy: uid, isDeleted: false, deletedAt: null, deletedBy: "", isSystem: false, audioFx: null, previewAudioUrl: "" }),
+      }, { merge: true });
+      return { id, url };
+    },
+    // Sprechskripte aus dem Fachgruppen-Paket (seedClonRScriptsFromCatalog): je Besuchsgrund eins.
+    async clonrSkripte(cid) {
+      const snap = await client(cid).collection("clonRScripts").get();
+      return snap.docs.map((x) => {
+        const v = x.data() || {};
+        const de = (v.translations || []).find((tr) => tr?.language === "de");
+        return { id: x.id, motiv: s(v.linkedVisitMotiveBlueprintId), text: s(de?.text) };
+      }).filter((x) => x.motiv && x.text && x.text.length > 0);
+    },
+    // Video wie das ClonR-Studio ueber die Cloud Function generateBehandlerVideo (Callable-Protokoll).
+    async clonrVideoStarten(daten) {
+      const basis = (process.env.PICKADOC_REAL_CF_BASE_URL || "https://europe-west3-docgenda.cloudfunctions.net").replace(/\/+$/, "");
+      const r = await fetch(`${basis}/generateBehandlerVideo`, {
+        method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ data: daten }),
+        signal: AbortSignal.timeout(560000),
+      });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok || j?.error) throw new Error(s(j?.error?.message) || `HTTP ${r.status}`);
+      return j?.result ?? null;
+    },
     async nutzerAendern(cid, uid, patch) { await client(cid).collection("users").doc(uid).set(patch, { merge: true }); },
     // Profilfoto wie das Frontend (usersService.updateUserAvatar): Storage clients/{cid}/users/{uid}.jpg,
     // Download-URL mit Token, dazu avatarUrl am Nutzer und an seinen Kalendern.
@@ -1350,6 +1388,9 @@ const PROFIL_ARTEN = {
   foto: { kind: "profil_foto", titel: "Ihr Foto", feld: "avatarUrl",
     sagen: "Ich öffne auf Ihrem Handy die Kamera. Am besten mit ruhigem Hintergrund und gutem Licht.",
     tippen: "Antippen, um das Foto aufzunehmen" },
+  clonr_stimme: { kind: "clonr_stimme", titel: "Stimme für ClonR", feld: "",
+    sagen: "Ich öffne auf Ihrem Handy die Aufnahme. Lesen Sie den Text ruhig und deutlich vor, etwa 30 Sekunden, am besten in einem stillen Raum.",
+    tippen: "Antippen, um die Aufnahme zu öffnen" },
   clonr_foto: { kind: "clonr_foto", titel: "Foto für ClonR", feld: "",
     sagen: "Ich öffne auf Ihrem Handy Kamera oder Galerie. Für ClonR am besten frontal, Schultern sichtbar, ruhiger Hintergrund.",
     tippen: "Antippen, um das Foto aufzunehmen" },
@@ -1390,9 +1431,10 @@ async function aufsHandy(cid, body, d, art) {
 /** Mein ClonR-Stand. Rein, damit testbar. */
 export function clonrMeinStand({ ich, kalender, stand }) {
   const kalIds = meineKalender(kalender, ich).map((k) => k.id);
-  const avatar = (stand?.avatare || []).find((a) => (kalIds.includes(s(a.calendarId)) || s(a.userId) === s(ich.id))
+  const neu = (a, b) => zeitMs(b.createdAt) - zeitMs(a.createdAt);
+  const avatar = [...(stand?.avatare || [])].sort(neu).find((a) => (kalIds.includes(s(a.calendarId)) || s(a.userId) === s(ich.id))
     && (s(a.originalPhotoUrl) || s(a.videoUrl)) && a.status !== "error") || null;
-  const stimmen = (stand?.stimmen || []).filter((v) => s(v.userId) === s(ich.id) || s(v.createdBy) === s(ich.id));
+  const stimmen = [...(stand?.stimmen || [])].sort(neu).filter((v) => s(v.userId) === s(ich.id) || s(v.createdBy) === s(ich.id));
   const stimme = stimmen.find((v) => v.status === "completed") || stimmen[0] || null;
   const gruende = stand?.besuchsgruende || [];
   const mitVideo = gruende.filter((g) => (Array.isArray(g.videoGroups) ? g.videoGroups : [])
@@ -1400,17 +1442,20 @@ export function clonrMeinStand({ ich, kalender, stand }) {
   return {
     kalender: kalIds[0] || "", avatar, stimme, stimmeFertig: stimme?.status === "completed",
     videos: mitVideo.length, online: gruende.filter((g) => g.online).length,
+    ohneVideo: gruende.filter((g) => g.online && !mitVideo.includes(g)),
   };
 }
+
+const zeitMs = (x) => (x && typeof x.toMillis === "function" ? x.toMillis() : x instanceof Date ? x.getTime() : Number(new Date(x || 0)) || 0);
 
 export function clonrKarte(m, { name = "" } = {}) {
   const punkte = [
     { punkt: "clonr_foto", titel: "Foto für den Avatar", erledigt: !!m.avatar, wert: m.avatar ? "hinterlegt" : "noch keines",
       sagen: "Nimm mein Foto für ClonR auf." },
     { punkt: "clonr_stimme", titel: "Ihre Stimme", erledigt: m.stimmeFertig,
-      wert: m.stimmeFertig ? "geklont" : m.stimme ? "in Arbeit" : "noch nicht aufgenommen", sagen: "Wie nehme ich meine Stimme für ClonR auf?" },
+      wert: m.stimmeFertig ? "geklont" : m.stimme ? "in Arbeit" : "noch nicht aufgenommen", sagen: "Nimm meine Stimme für ClonR auf." },
     { punkt: "clonr_videos", titel: "Videos", erledigt: m.videos > 0,
-      wert: m.videos ? `${m.videos} von ${m.online} Besuchsgründen` : "noch keine", sagen: "Welche ClonR-Videos fehlen noch?" },
+      wert: m.videos ? `${m.videos} von ${m.online} Besuchsgründen` : "noch keine", sagen: "Erzeuge meine ClonR-Videos." },
   ];
   const naechster = punkte.find((p) => !p.erledigt);
   return {
@@ -1422,14 +1467,62 @@ export function clonrKarte(m, { name = "" } = {}) {
 }
 
 function clonrSagen(m) {
-  if (!m.avatar) return "Für Ihren ClonR brauche ich zuerst ein Foto von Ihnen. Soll ich auf Ihrem Handy die Kamera öffnen?";
-  if (!m.stimmeFertig) {
-    return m.stimme
-      ? "Ihr Foto ist da, Ihre Stimme ist noch in Arbeit. Fertig geklont wird sie am PC im ClonR-Studio."
-      : "Ihr Foto ist da. Als Nächstes Ihre Stimme: Die Stimmprobe nehmen Sie am PC im ClonR-Studio auf, dort zeigt Pickadoc einen QR-Code fürs Handy.";
-  }
-  if (!m.videos) return `Foto und Stimme sind fertig. Jetzt fehlen die Videos zu Ihren Besuchsgründen; die erzeugen Sie im ClonR-Studio am PC.`;
+  if (!m.avatar) return "Ihr ClonR braucht drei Dinge: ein Foto, Ihre Stimme und dann die Videos. Zuerst das Foto. Soll ich auf Ihrem Handy die Kamera öffnen?";
+  if (!m.stimmeFertig) return "Ihr Foto ist da. Als Nächstes Ihre Stimme: Sie lesen auf dem Handy etwa 30 Sekunden einen kurzen Text vor. Soll ich die Aufnahme öffnen?";
+  if (m.ohneVideo.length) return `Foto und Stimme sind fertig. ${m.ohneVideo.length} online buchbare Besuchsgründe haben noch kein Video von Ihnen. Soll ich sie erzeugen?`;
   return `Ihr ClonR ist eingerichtet: ${m.videos} von ${m.online} online buchbaren Besuchsgründen haben ein Video von Ihnen.`;
+}
+
+const laufendeVideos = new Set(); // cid|uid, damit ein zweites Ja nicht doppelt erzeugt
+
+async function clonrVideos(cid, body, d, { ich, standort, m }) {
+  if (!m.avatar) return { ok: false, status: "rueckfrage", grund: "foto_fehlt", sagen: "Für die Videos brauche ich zuerst Ihr Foto. Soll ich die Kamera öffnen?" };
+  if (!m.stimmeFertig) return { ok: false, status: "rueckfrage", grund: "stimme_fehlt", sagen: "Für die Videos brauche ich zuerst Ihre Stimme. Soll ich die Aufnahme öffnen?" };
+  const schluessel = `${cid}|${ich.id}`;
+  if (laufendeVideos.has(schluessel)) return { ok: true, status: "ok", laeuft: true, sagen: "Ihre Videos werden gerade erzeugt. Sie erscheinen nach und nach auf den Landingpages." };
+  const skripte = await d.clonrSkripte(cid);
+  let kandidaten = m.ohneVideo.map((g) => ({ ...g, skript: skripte.find((x) => x.motiv === g.id) })).filter((g) => g.skript);
+  const ohneSkript = m.ohneVideo.length - kandidaten.length;
+  const gewuenscht = Array.isArray(body.gruende) ? body.gruende : [];
+  if (gewuenscht.length) {
+    const unbekannt = [];
+    const wahl = [];
+    for (const n of gewuenscht) {
+      const g = kandidaten.find((x) => zimmerSchluessel(x.name) === zimmerSchluessel(n));
+      if (g) { if (!wahl.includes(g)) wahl.push(g); } else unbekannt.push(kurz(n, 80));
+    }
+    if (unbekannt.length) return { ok: false, status: "rueckfrage", unbekannt, gruende: kandidaten.map((g) => g.name), sagen: `Für ${unbekannt.join(" und ")} kann ich kein Video erzeugen: entweder gibt es schon eines, der Besuchsgrund ist nicht online buchbar oder es fehlt das Sprechskript.` };
+    kandidaten = wahl;
+  }
+  if (!kandidaten.length) return { ok: true, status: "ok", sagen: ohneSkript ? `Für die fehlenden Besuchsgründe gibt es noch kein Sprechskript. Das legen Sie im ClonR-Studio am PC an.` : clonrSagen(m) };
+  const namen = kandidaten.map((g) => g.name);
+  const karte = auswahlKarte({
+    tag: istJa(body.bestaetigt) ? "ClonR" : "ClonR · Vorschau", title: "Videos erzeugen", heading: `${kandidaten.length} Besuchsgründe ohne Video`,
+    mehrfach: true, satz: "Erzeuge ClonR-Videos für: {liste}.",
+    optionen: kandidaten.map((g) => ({ text: g.name, gewaehlt: true })),
+    footer: istJa(body.bestaetigt) ? "" : "Jedes Video kostet Credits · Clara mit Ja bestätigen",
+  });
+  if (!istJa(body.bestaetigt)) {
+    return {
+      ok: true, status: "vorschau", bestaetigungNoetig: true, gruende: namen, card: karte,
+      sagen: `Ich erzeuge ${kandidaten.length === 1 ? "ein Video" : `${kandidaten.length} Videos`} mit Ihrem Gesicht und Ihrer Stimme${kandidaten.length <= 4 ? `: ${namen.join(", ")}` : ""}. Jedes Video kostet Credits.${ohneSkript ? ` Für ${ohneSkript} weitere fehlt noch das Sprechskript.` : ""} Soll ich?`,
+    };
+  }
+  laufendeVideos.add(schluessel);
+  (async () => {
+    for (const g of kandidaten) {
+      try {
+        await d.clonrVideoStarten({
+          clientId: cid, avatarId: m.avatar.id, voiceId: m.stimme.id, scriptId: g.skript.id, targetLanguage: "de", userId: ich.id,
+          visitMotiveId: g.id, locationId: standort.id, calendarId: m.kalender,
+        });
+      } catch (e) { console.warn(`[einrichtung] ClonR-Video ${g.id} fehlgeschlagen: ${e?.message || e}`); }
+    }
+  })().finally(() => laufendeVideos.delete(schluessel));
+  return {
+    ok: true, status: "ok", gestartet: kandidaten.length, gruende: namen, card: karte,
+    sagen: `Gestartet. ${kandidaten.length === 1 ? "Das Video erscheint" : `Die ${kandidaten.length} Videos erscheinen`} nach und nach auf den Landingpages; das dauert einige Minuten.`,
+  };
 }
 
 async function clonrMein(cid, body, d) {
@@ -1441,6 +1534,14 @@ async function clonrMein(cid, body, d) {
   const ich = mitarbeiter.find((u) => u.id === uid);
   if (!ich) return { ok: false, status: "fehler", grund: "sprecher_unbekannt", sagen: "Ich finde Ihren Zugang in dieser Praxis nicht." };
   const m = clonrMeinStand({ ich, kalender, stand });
+  if (body.aktion === "clonr_videos") return clonrVideos(cid, body, d, { ich, standort, m });
+  if (body.aktion === "clonr_stimme") {
+    if (!m.avatar) return { ok: false, status: "rueckfrage", grund: "foto_fehlt", sagen: "Zuerst brauche ich Ihr Foto für ClonR. Soll ich die Kamera öffnen?" };
+    return {
+      ok: true, status: "ok", art: "clonr_stimme", vorhanden: m.stimmeFertig, card: profilKarte("clonr_stimme", { vorhanden: m.stimmeFertig }),
+      sagen: `${PROFIL_ARTEN.clonr_stimme.sagen}${m.stimmeFertig ? " Die bisherige Stimme ersetze ich beim Speichern." : ""}`,
+    };
+  }
   if (body.aktion === "clonr_foto") {
     if (!m.kalender) return { ok: false, status: "fehler", grund: "kein_eigener_kalender", sagen: "Für ClonR brauchen Sie einen eigenen Kalender. Den legt ein Praxis-Admin an." };
     return {
@@ -1452,6 +1553,20 @@ async function clonrMein(cid, body, d) {
 }
 
 const FOTO_MAX = 3 * 1024 * 1024; // Zeichen der data-URL; das Handy verkleinert vorher auf 512 Pixel
+const STIMME_MAX = 8 * 1024 * 1024;   // WAV mono 24 kHz: gut 60 Sekunden
+const STIMME_MIN_S = 8;
+/** Laenge einer PCM-WAV in Sekunden aus dem Kopf (data-Block / Byterate). Rein, damit testbar. */
+export function wavSekunden(b) {
+  if (!Buffer.isBuffer(b) || b.length < 44 || b.toString("ascii", 0, 4) !== "RIFF" || b.toString("ascii", 8, 12) !== "WAVE") return 0;
+  let i = 12, rate = 0;
+  while (i + 8 <= b.length) {
+    const id = b.toString("ascii", i, i + 4), n = b.readUInt32LE(i + 4);
+    if (id === "fmt ") rate = b.readUInt32LE(i + 16);
+    if (id === "data") return rate ? Math.min(n, b.length - i - 8) / rate : 0;
+    i += 8 + n + (n % 2);
+  }
+  return 0;
+}
 const CLONR_FOTO_MAX = 6 * 1024 * 1024; // Hochformat bis 1600 Pixel, nicht quadratisch
 const UNTERSCHRIFT_MIN = 7800;    // wie userPage.tsx: kuerzer ist kaum mehr als ein Strich
 const UNTERSCHRIFT_MAX = 600 * 1024;
@@ -1465,6 +1580,20 @@ export async function profilSpeichern(cid, uid, eingabe, deps) {
   if (!s(uid)) return { ok: false, error: "kein_nutzer", message: "Dieses Handy ist keinem Pickadoc-Zugang zugeordnet." };
   const ich = (await d.mitarbeiter(cid)).find((u) => u.id === s(uid));
   if (!ich) return { ok: false, error: "kein_nutzer", message: "Ihr Zugang ist in dieser Praxis nicht zu finden." };
+  if (art === "clonr_stimme") {
+    const vorn = "data:audio/wav;base64,";
+    if (!bild.startsWith(vorn) || bild.length > STIMME_MAX) return { ok: false, error: "audio_ungueltig", message: "Die Aufnahme konnte nicht gelesen werden. Bitte noch einmal." };
+    const puffer = Buffer.from(bild.slice(vorn.length), "base64");
+    const sekunden = wavSekunden(puffer);
+    if (sekunden < STIMME_MIN_S) return { ok: false, error: "zu_kurz", message: `Die Aufnahme ist zu kurz. Bitte mindestens ${STIMME_MIN_S} Sekunden sprechen.` };
+    const standort = await hauptStandort(cid, d);
+    if (!standort) return { ok: false, error: "kein_standort", message: "Für diese Praxis gibt es noch keinen Standort." };
+    const [kalender, stand] = await Promise.all([d.kalender(cid, standort.id), d.clonrStand(cid, standort.id)]);
+    const m = clonrMeinStand({ ich, kalender, stand });
+    const name = [ich.title, ich.firstName, ich.lastName].map(s).filter(Boolean).join(" ") || "Behandler";
+    await d.clonrStimmeSpeichern(cid, { voiceId: m.stimme?.id || "", uid, name, puffer });
+    return { ok: true, art, sekunden: Math.round(sekunden), card: profilKarte(art, { gespeichert: true }) };
+  }
   if (art === "clonr_foto") {
     const vorn = "data:image/jpeg;base64,";
     if (!bild.startsWith(vorn) || bild.length > CLONR_FOTO_MAX) return { ok: false, error: "bild_ungueltig", message: "Das Foto konnte nicht gelesen werden. Bitte noch einmal." };
@@ -1557,9 +1686,9 @@ function praxisRoh(vorher) {
   return aus;
 }
 
-export const EINRICHTUNG_AKTIONEN = ["stand", "praxis", "fachgruppe", "mitarbeiter", "sprechzeiten", "zimmer", "foto", "unterschrift", "besuchsgruende", "benachrichtigungen", "modul", "clonr", "clonr_foto"];
+export const EINRICHTUNG_AKTIONEN = ["stand", "praxis", "fachgruppe", "mitarbeiter", "sprechzeiten", "zimmer", "foto", "unterschrift", "besuchsgruende", "benachrichtigungen", "modul", "clonr", "clonr_foto", "clonr_stimme", "clonr_videos"];
 /** Persoenliche Ebene: jeder fuer sich selbst, ohne Admin-Recht, aber nur mit bekanntem Sprecher. */
-const PERSOENLICH = new Set(["sprechzeiten", "zimmer", "foto", "unterschrift", "clonr", "clonr_foto"]);
+const PERSOENLICH = new Set(["sprechzeiten", "zimmer", "foto", "unterschrift", "clonr", "clonr_foto", "clonr_stimme", "clonr_videos"]);
 
 /** Einstieg fuer die Route. `deps` nur fuer Tests. */
 /**
@@ -1610,7 +1739,7 @@ export async function einrichtung(cid, body, { deps, mitUndo } = {}) {
   const undo = mitUndo || (await import("./rueckgaengig.js")).mitUndo;
   if (aktion === "stand") return stand(cid, b, d);
   if (aktion === "modul") return modul(cid, b, d);
-  if (aktion === "clonr" || aktion === "clonr_foto") return clonrMein(cid, b, d);
+  if (aktion.startsWith("clonr")) return clonrMein(cid, b, d);
   if (aktion === "fachgruppe") return fachgruppe(cid, b, d);
   if (aktion === "sprechzeiten") return sprechzeiten(cid, b, d, { mitUndo: undo });
   if (aktion === "zimmer") return zimmer(cid, b, d, { mitUndo: undo });
