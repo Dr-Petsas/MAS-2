@@ -17,7 +17,9 @@ const router = express.Router();
 router.post("/tools/einrichtung", async (req, res) => {
   if (!nurAngemeldet(req, res)) return;
   const a = req.auth || {};
-  if (a.kind === "user" && !a.isAdmin && !a.superUser) {
+  // Den Stand darf jeder Angemeldete der Praxis abfragen (zweiter Behandler sieht seinen Teil);
+  // Praxis-Ebene schreiben nur Admins.
+  if (a.kind === "user" && !a.isAdmin && !a.superUser && String(req.body?.aktion || "") !== "stand") {
     return res.status(403).json({ ok: false, status: "fehler", grund: "nur_admin", sagen: "Die Einrichtung darf nur ein Praxis-Admin ändern." });
   }
   const clientId = resolveClientId(req);
