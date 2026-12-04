@@ -67,7 +67,14 @@ self.addEventListener("notificationclick", (event) => {
   const isNote = event.notification.tag === "clara-note";
   const dataUrl = (event.notification.data && event.notification.data.url) || "";
   if (isNote && !dataUrl) return;
-  const url = dataUrl || "/m/call.html";
+  let url = dataUrl || "/m/call.html";
+  // Eigene Adresse app.pickadoc.ai (04.12.2026): Die Kopplung (localStorage)
+  // gilt nur auf der Adresse, auf der das Handy gekoppelt wurde. Zeigt der
+  // Link auf eine andere Adresse des MAS, bleibt das Handy auf seiner eigenen.
+  try {
+    const u = new URL(url, self.location.origin);
+    if (u.origin !== self.location.origin && u.pathname.startsWith("/m/")) url = u.pathname + u.search + u.hash;
+  } catch { /* ungueltige URL: so lassen */ }
   event.waitUntil((async () => {
     // Reuse an open Clara window if there is one (avoids stacking tabs).
     const wins = await self.clients.matchAll({ type: "window", includeUncontrolled: true });

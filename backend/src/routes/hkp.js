@@ -33,7 +33,7 @@ import { createPairingToken } from "../clara/devices.js";
 import { normalizeRole } from "../clara/operators.js";
 import { DEFAULT_ASSISTANT_NAME, getAssistantName, invalidateAssistantName } from "../shared/rufname.js";
 import { log } from "../log.js";
-import { DEFAULT_CLIENT_ID, PUBLIC_BASE_URL, logOutboundMail, resolveClientId } from "./_shared.js";
+import { DEFAULT_CLIENT_ID, HANDY_BASE_URL, PUBLIC_BASE_URL, logOutboundMail, resolveClientId } from "./_shared.js";
 import { sendMail } from "../mail/mailbox.js";
 import { ocrImage, visionAntwort } from "../mail/ocr.js";
 import { chat, strongLlm } from "../mail/llm.js";
@@ -1204,7 +1204,7 @@ router.post("/planr/clara/kopplung", planrGuard, async (req, res) => {
     const t = await createPairingToken(praxis, { id: `planr_${nutzer}`, name, role: normalizeRole(req.body?.role) }, { createdBy: "planr", deviceType: "phone", apps: ["clara"] });
     if (c.verbund) log.info("planr.clara.kopplung.verbund", { konto: req.planrClientId, claraVon: praxis });
     const enc = encodeURIComponent;
-    const url = `${PUBLIC_BASE_URL}/m/pair.html?c=${enc(praxis)}&t=${enc(t.token)}`;
+    const url = `${HANDY_BASE_URL}/m/pair.html?c=${enc(praxis)}&t=${enc(t.token)}`;
     let qrDataUrl = "";
     try { qrDataUrl = await QRCode.toDataURL(url, { width: 280, margin: 1 }); } catch { qrDataUrl = ""; }
     res.json({ ok: true, url, qrDataUrl, code: t.code, expiresAtMs: t.expiresAtMs });

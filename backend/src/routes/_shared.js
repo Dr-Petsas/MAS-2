@@ -23,6 +23,10 @@ import { AUTH_ENFORCED } from "../auth.js";
 export const DEFAULT_CLIENT_ID = (process.env.DEFAULT_CLIENT_ID || "MEe4ZQHEzOPzLcexyhdT").trim();
 export const CLARA_PROFILE_ID = (process.env.CLARA_PROFILE_ID || "clara_meddent").trim();
 export const PUBLIC_BASE_URL = (process.env.PUBLIC_BASE_URL || "http://127.0.0.1:4000").trim();
+// Adresse fuer den Kopplungs-Link (QR-Code) der Handy-Clara (04.12.2026, Michael: "keine kack url").
+// Eine gemeinsame Adresse fuer alle Praxen; leitet ueber Caddy auf asterisk-live an dieses MAS.
+// Push-Links bleiben auf PUBLIC_BASE_URL; sw.js biegt sie auf die Adresse des Handys um.
+export const HANDY_BASE_URL = (process.env.HANDY_BASE_URL || "https://app.pickadoc.ai").trim().replace(/\/+$/, "");
 
 // Tenant context. A logged-in platform user is BOUND to the tenant in their
 // verified token (claims.clientId) and cannot read another practice by changing

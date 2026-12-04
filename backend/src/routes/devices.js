@@ -13,7 +13,7 @@ import { getLisaTaskDetail, lisaSendSms, normalizePhoneE164 } from "../lisa/outb
 import { takeoverLisaCall, TAKEOVER_REASON_DE } from "../lisa/takeover.js";
 import { log } from "../log.js";
 import { getAssistantName } from "../shared/rufname.js";
-import { PUBLIC_BASE_URL, resolveClientId } from "./_shared.js";
+import { HANDY_BASE_URL, PUBLIC_BASE_URL, resolveClientId } from "./_shared.js";
 
 const router = express.Router();
 
@@ -73,7 +73,7 @@ router.post("/clara/devices/pairing-token", async (req, res) => {
     const enc = encodeURIComponent;
     const url = t.deviceType === "ipad"
       ? `${PUBLIC_BASE_URL}/m/ipad.html?c=${enc(clientId)}&t=${enc(t.token)}&code=${enc(t.code)}`
-      : `${PUBLIC_BASE_URL}/m/pair.html?c=${enc(clientId)}&t=${enc(t.token)}`;
+      : `${HANDY_BASE_URL}/m/pair.html?c=${enc(clientId)}&t=${enc(t.token)}`;
     let qrDataUrl = "";
     try { qrDataUrl = await QRCode.toDataURL(url, { width: 280, margin: 1 }); } catch { qrDataUrl = ""; }
     res.json({ ok: true, token: t.token, code: t.code, url, qrDataUrl, expiresAtMs: t.expiresAtMs, deviceType: t.deviceType, apps: t.apps, operator: { id: op.id, name: op.name, role: op.role } });
