@@ -4,8 +4,9 @@
 // Sprachmodell; hier wird nichts aus Saetzen herausgelesen. Jede Antwort hat `sagen` (sprechfertig) und
 // fuer den PC/Flipscreen die nackten Daten.
 //
-//   stand              Was ist eingerichtet, was fehlt noch? (liest nur)
+//   stand              Was ist eingerichtet, was fehlt noch? (liest nur; mit userId auch die persoenliche Ebene)
 //   praxis             Praxisdaten (Name, Adresse, Telefon, E-Mail) aendern
+//   fachgruppe         Fachgruppen-Paket einspielen: Besuchsgruende, Dokumente, ClonR-Skripte (einmal je Praxis)
 //   mitarbeiter        Mitarbeiter anlegen, auf Wunsch mit eigenem Kalender
 //
 // Schreiben ist zweistufig wie bei allen Clara-Aktionen: ohne `bestaetigt` nur Vorschau, die Clara vorliest;
@@ -108,8 +109,58 @@ export async function firestoreDeps() {
     async kalenderLoeschen(cid, lid, kid) {
       await client(cid).collection("locations").doc(lid).collection("calendars").doc(kid).delete();
     },
+    // Gemeinsame Einrichtungsliste der Praxis: wer hat die Praxis-Ebene erledigt?
+    async einrichtungLesen(cid) {
+      const doc = await client(cid).collection("mas_config").doc("einrichtung").get();
+      return doc.exists ? doc.data() : {};
+    },
+    async einrichtungMerken(cid, patch) {
+      await client(cid).collection("mas_config").doc("einrichtung").set(patch, { merge: true });
+    },
+    // Fachgruppen-Paket: Auftrag an die Cloud Function onClaraEinrichtungAuftrag (docgendaweb), Ergebnis abwarten.
+    async fachgruppeAuftrag(cid, auftrag, { warteMs = 25000 } = {}) {
+      const ref = client(cid).collection("mas_einrichtung").doc();
+      await ref.set({ ...auftrag, angelegtAmMs: Date.now() });
+      const ende = Date.now() + warteMs;
+      while (Date.now() < ende) {
+        await new Promise((r) => setTimeout(r, 1500));
+        const snap = await ref.get();
+        const st = snap.exists ? snap.data()?.status : "";
+        if (st === "ok" || st === "fehler") return { id: ref.id, ...snap.data() };
+      }
+      return { id: ref.id, status: "laeuft" };
+    },
   };
 }
+
+/** Fachgruppen-Kataloge (docgendaweb/functions/src/data/landingpages-catalog, Stand 04.12.2026). */
+export const FACHGRUPPEN = {
+  "anaesthesiologie": "Anästhesiologie",
+  "augenheilkunde": "Augenheilkunde",
+  "chirurgie": "Allgemein- und Viszeralchirurgie",
+  "dermatologie": "Dermatologie",
+  "diabetologie-endokrinologie": "Diabetologie / Endokrinologie",
+  "gastroenterologie": "Gastroenterologie",
+  "gefaessmedizin": "Gefäßmedizin",
+  "gynaekologie": "Gynäkologie",
+  "hausarzt": "Allgemeinmedizin / Hausarzt",
+  "hno": "HNO-Heilkunde",
+  "innere-medizin": "Innere Medizin",
+  "kardiologie": "Kardiologie",
+  "kieferorthopaedie": "Kieferorthopädie",
+  "kinder-jugendmedizin": "Kinder- und Jugendmedizin",
+  "neurologie": "Neurologie",
+  "onkologie": "Onkologie",
+  "oralchirurgie-mkg": "Oralchirurgie / MKG-Chirurgie",
+  "orthopaedie": "Orthopädie",
+  "plastische-chirurgie": "Plastische und Ästhetische Chirurgie",
+  "pneumologie": "Pneumologie",
+  "psychiatrie-psychotherapie": "Psychiatrie und Psychotherapie",
+  "radiologie": "Radiologie",
+  "rheumatologie": "Rheumatologie",
+  "urologie": "Urologie",
+  "zahnmedizin": "Zahnmedizin",
+};
 
 async function hauptStandort(cid, d) {
   const alle = await d.standorte(cid);
@@ -117,48 +168,115 @@ async function hauptStandort(cid, d) {
   return [...alle].sort((a, b) => s(a.name).localeCompare(s(b.name), "de"))[0];
 }
 
-/** Welche Einrichtungs-Punkte sind offen? Rein, damit testbar. */
-export function offenePunkte({ standort, mitarbeiter, kalender, besuchsgruende }) {
-  const offen = [];
+const hatZeiten = (k) => Array.isArray(k?.availabilitySlots) && k.availabilitySlots.length > 0;
+
+/**
+ * Zwei Ebenen (Michael 04.12.2026): die Praxis-Ebene macht EINER fuer alle, die persoenliche Ebene jeder
+ * Behandler fuer sich. Rein, damit testbar.
+ *   praxis:      Praxisdaten, Fachgruppe (Besuchsgruende, Dokumente, ClonR-Skripte), Mitarbeiter
+ *   persoenlich: eigener Kalender, eigene Sprechzeiten (nur mit bekanntem Sprecher)
+ */
+export function offenePunkte({ standort, mitarbeiter, kalender, besuchsgruende, ich = null }) {
+  const praxis = [];
   const fehlt = ["name", "street", "postalCode", "city", "phoneNumber"].filter((f) => !s(standort?.[f]));
-  if (fehlt.length) offen.push({ punkt: "praxis", text: `Praxisdaten: es fehlt ${fehlt.map((f) => PRAXIS_FELDER[f]).join(", ")}` });
-  if (!mitarbeiter.length) offen.push({ punkt: "mitarbeiter", text: "Mitarbeiter: noch niemand angelegt" });
-  if (!kalender.length) offen.push({ punkt: "kalender", text: "Kalender: noch keiner angelegt" });
-  if (!besuchsgruende) offen.push({ punkt: "besuchsgruende", text: "Besuchsgründe: noch keine" });
-  const mitZeiten = kalender.filter((k) => Array.isArray(k.availabilitySlots) && k.availabilitySlots.length);
-  if (kalender.length && !mitZeiten.length) offen.push({ punkt: "sprechzeiten", text: "Sprechzeiten: noch keine eingetragen" });
-  return offen;
+  if (fehlt.length) praxis.push({ ebene: "praxis", punkt: "praxis", text: `Praxisdaten: es fehlt ${fehlt.map((f) => PRAXIS_FELDER[f]).join(", ")}` });
+  if (!besuchsgruende) praxis.push({ ebene: "praxis", punkt: "fachgruppe", text: "Fachgruppe: noch nicht gewählt (Besuchsgründe, Dokumente, ClonR-Skripte)" });
+  if (!mitarbeiter.length) praxis.push({ ebene: "praxis", punkt: "mitarbeiter", text: "Mitarbeiter: noch niemand angelegt" });
+
+  const persoenlich = [];
+  if (ich) {
+    const meine = kalender.filter((k) => s(k.userId) === s(ich.id) || (Array.isArray(ich.calendarIds) && ich.calendarIds.includes(k.id)));
+    if (!meine.length) persoenlich.push({ ebene: "persoenlich", punkt: "kalender", text: "Ihr Kalender: noch keiner" });
+    else if (!meine.some(hatZeiten)) persoenlich.push({ ebene: "persoenlich", punkt: "sprechzeiten", text: "Ihre Sprechzeiten: noch keine eingetragen" });
+  } else if (!kalender.length) {
+    praxis.push({ ebene: "praxis", punkt: "kalender", text: "Kalender: noch keiner angelegt" });
+  }
+  return [...praxis, ...persoenlich];
 }
 
-function standSagen(standort, mitarbeiter, kalender, offen) {
+function standSagen({ standort, mitarbeiter, offen, praxisVon, ich }) {
   const teile = [];
-  teile.push(standort?.name ? `Die Praxis heißt ${standort.name}.` : "Die Praxis hat noch keinen Namen.");
-  teile.push(mitarbeiter.length === 1 ? "Es gibt einen Mitarbeiter" : `Es gibt ${mitarbeiter.length} Mitarbeiter`);
-  teile[teile.length - 1] += kalender.length === 1 ? " und einen Kalender." : ` und ${kalender.length} Kalender.`;
-  if (!offen.length) teile.push("Die Grundeinrichtung ist vollständig.");
-  else teile.push(`Offen ist noch: ${offen.map((o) => o.text.split(":")[0]).join(", ")}.`);
+  const praxisOffen = offen.filter((o) => o.ebene === "praxis");
+  const meinOffen = offen.filter((o) => o.ebene === "persoenlich");
+  const vonAnderem = praxisVon?.name && (!ich || s(praxisVon.userId) !== s(ich.id));
+  if (!praxisOffen.length && vonAnderem) {
+    teile.push(`Die Praxis hat ${praxisVon.name} schon eingerichtet.`);
+  } else {
+    teile.push(standort?.name ? `Die Praxis heißt ${standort.name}.` : "Die Praxis hat noch keinen Namen.");
+    teile.push(mitarbeiter.length === 1 ? "Es gibt einen Mitarbeiter." : `Es gibt ${mitarbeiter.length} Mitarbeiter.`);
+  }
+  if (!offen.length) teile.push(ich ? "Für Sie ist alles eingerichtet." : "Die Grundeinrichtung ist vollständig.");
+  else {
+    if (praxisOffen.length) teile.push(`Für die Praxis fehlt noch: ${praxisOffen.map((o) => o.text.split(":")[0]).join(", ")}.`);
+    if (meinOffen.length) teile.push(`${praxisOffen.length ? "Und für Sie" : "Für Sie fehlt nur noch"}: ${meinOffen.map((o) => o.text.split(":")[0].replace(/^Ihre?\s+/, "")).join(", ")}.`);
+  }
   return teile.join(" ");
 }
 
-async function stand(cid, d) {
+async function stand(cid, body, d) {
   const standort = await hauptStandort(cid, d);
   if (!standort) return { ok: false, status: "fehler", grund: "kein_standort", sagen: "Ich finde für diese Praxis noch keinen Standort. Den legt Pickadoc beim Vertragsabschluss an; bitte melden Sie sich beim Support." };
-  const [mitarbeiter, kalender, besuchsgruende] = await Promise.all([
-    d.mitarbeiter(cid), d.kalender(cid, standort.id), d.besuchsgruende(cid, standort.id),
+  const [mitarbeiter, kalender, besuchsgruende, liste] = await Promise.all([
+    d.mitarbeiter(cid), d.kalender(cid, standort.id), d.besuchsgruende(cid, standort.id), d.einrichtungLesen(cid),
   ]);
-  const offen = offenePunkte({ standort, mitarbeiter, kalender, besuchsgruende });
+  const ich = s(body.userId) ? mitarbeiter.find((u) => u.id === s(body.userId)) || null : null;
+  const offen = offenePunkte({ standort, mitarbeiter, kalender, besuchsgruende, ich });
   return {
     ok: true,
     status: "ok",
     praxis: Object.fromEntries(Object.keys(PRAXIS_FELDER).map((f) => [f, s(standort[f])])),
+    praxisVon: liste?.praxisVon?.name ? { name: s(liste.praxisVon.name) } : null,
+    fachgruppe: s(liste?.fachgruppe) ? { key: s(liste.fachgruppe), name: FACHGRUPPEN[s(liste.fachgruppe)] || s(liste.fachgruppe) } : null,
+    fachgruppen: besuchsgruende ? null : Object.entries(FACHGRUPPEN).map(([key, name]) => ({ key, name })),
     mitarbeiter: mitarbeiter.map((u) => ({
       name: personName({ titel: u.title, vorname: u.firstName, nachname: u.lastName }) || s(u.email),
       rolle: ROLLEN[u.role] || s(u.role),
       kalender: Array.isArray(u.calendarIds) && u.calendarIds.length > 0,
     })),
-    kalender: kalender.map((k) => ({ name: s(k.name), sprechzeiten: Array.isArray(k.availabilitySlots) && k.availabilitySlots.length > 0 })),
+    kalender: kalender.map((k) => ({ name: s(k.name), sprechzeiten: hatZeiten(k) })),
     offen,
-    sagen: standSagen(standort, mitarbeiter, kalender, offen),
+    sagen: standSagen({ standort, mitarbeiter, offen, praxisVon: liste?.praxisVon, ich }),
+  };
+}
+
+/** Wer hat die Praxis-Ebene erledigt? Nur der Erste wird gemerkt. */
+async function praxisVonMerken(cid, body, d) {
+  const liste = await d.einrichtungLesen(cid).catch(() => ({}));
+  if (liste?.praxisVon?.name) return;
+  const name = kurz(body.sprecherName, 80);
+  if (!name) return;
+  await d.einrichtungMerken(cid, { praxisVon: { name, userId: s(body.userId) || null, amMs: Date.now() } }).catch(() => {});
+}
+
+async function fachgruppe(cid, body, d) {
+  const key = s(body.fachgruppe).toLowerCase();
+  const name = FACHGRUPPEN[key];
+  if (!name) {
+    return { ok: false, status: "rueckfrage", grund: "fachgruppe_unbekannt", fachgruppen: Object.entries(FACHGRUPPEN).map(([k, n]) => ({ key: k, name: n })), sagen: "Welche Fachrichtung hat die Praxis? Ich zeige Ihnen die Auswahl auf dem Bildschirm." };
+  }
+  const standort = await hauptStandort(cid, d);
+  if (!standort) return { ok: false, status: "fehler", grund: "kein_standort", sagen: "Ich finde für diese Praxis noch keinen Standort." };
+  if (await d.besuchsgruende(cid, standort.id)) {
+    return { ok: false, status: "fehler", grund: "schon_eingerichtet", sagen: "Die Praxis hat schon Besuchsgründe. Die Fachgruppe spiele ich nicht doppelt ein; einzelne Besuchsgründe ändern wir gezielt." };
+  }
+  if (!istJa(body.bestaetigt)) {
+    return { ok: true, status: "vorschau", bestaetigungNoetig: true, fachgruppe: { key, name }, sagen: `Ich richte die Praxis für ${name} ein: die passenden Besuchsgründe, Dokumente und ClonR-Skripte aus unserem Katalog. Soll ich?` };
+  }
+  const r = await d.fachgruppeAuftrag(cid, { art: "fachgruppe", catalogKey: key, locationId: standort.id, doctorName: kurz(body.sprecherName, 80) });
+  if (r.status === "laeuft") {
+    await d.einrichtungMerken(cid, { fachgruppe: key }).catch(() => {});
+    return { ok: true, status: "laeuft", fachgruppe: { key, name }, sagen: "Ich spiele das Paket gerade ein, das dauert einen Moment. Fragen Sie mich gleich nach dem Stand." };
+  }
+  if (r.status !== "ok") {
+    const text = r.grund === "schon_eingerichtet" ? "Die Praxis hatte inzwischen schon Besuchsgründe, ich habe nichts doppelt eingespielt." : "Das Einspielen hat nicht geklappt. Bitte versuchen Sie es gleich noch einmal.";
+    return { ok: false, status: "fehler", grund: r.grund || "intern", sagen: text };
+  }
+  await d.einrichtungMerken(cid, { fachgruppe: key }).catch(() => {});
+  await praxisVonMerken(cid, body, d);
+  const dok = Number(r.dokumente) || 0;
+  return {
+    ok: true, status: "ok", fachgruppe: { key, name }, besuchsgruende: Number(r.besuchsgruende) || 0, dokumente: dok,
+    sagen: `Erledigt. Die Praxis hat jetzt ${Number(r.besuchsgruende) || 0} Besuchsgründe für ${name}${dok ? ` und ${dok} Dokumente` : ""}. Einzelne Besuchsgründe können wir jederzeit anpassen.`,
   };
 }
 
@@ -332,7 +450,7 @@ function praxisRoh(vorher) {
   return aus;
 }
 
-export const EINRICHTUNG_AKTIONEN = ["stand", "praxis", "mitarbeiter"];
+export const EINRICHTUNG_AKTIONEN = ["stand", "praxis", "fachgruppe", "mitarbeiter"];
 
 /** Einstieg fuer die Route. `deps` nur fuer Tests. */
 export async function einrichtung(cid, body, { deps, mitUndo } = {}) {
@@ -343,7 +461,12 @@ export async function einrichtung(cid, body, { deps, mitUndo } = {}) {
   }
   const d = deps || (await firestoreDeps());
   const undo = mitUndo || (await import("./rueckgaengig.js")).mitUndo;
-  if (aktion === "stand") return stand(cid, d);
-  if (aktion === "praxis") return praxis(cid, b, d, { mitUndo: undo });
+  if (aktion === "stand") return stand(cid, b, d);
+  if (aktion === "fachgruppe") return fachgruppe(cid, b, d);
+  if (aktion === "praxis") {
+    const r = await praxis(cid, b, d, { mitUndo: undo });
+    if (r.status === "ok") await praxisVonMerken(cid, b, d);
+    return r;
+  }
   return mitarbeiter(cid, b, d, { mitUndo: undo });
 }

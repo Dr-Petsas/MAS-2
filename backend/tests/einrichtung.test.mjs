@@ -7,7 +7,7 @@ let ok = 0;
 async function t(name, fn) { await fn(); ok += 1; console.log("  ok -", name); }
 
 function attrappe({ standort = { id: "L1", name: "Praxis Test", street: "Weg 1", postalCode: "40210", city: "Düsseldorf", phoneNumber: "0211 1" }, vergeben = [] } = {}) {
-  const daten = { standort: { ...standort }, nutzer: {}, kalender: {}, zugaenge: new Set(), log: [] };
+  const daten = { standort: { ...standort }, nutzer: {}, kalender: {}, zugaenge: new Set(), log: [], liste: {} };
   let n = 0;
   const deps = {
     standorte: async () => (standort ? [daten.standort] : []),
@@ -26,6 +26,9 @@ function attrappe({ standort = { id: "L1", name: "Praxis Test", street: "Weg 1",
     nutzerLoeschen: async (c, uid) => { delete daten.nutzer[uid]; },
     kalenderSchreiben: async (c, lid, kid, d) => { daten.kalender[kid] = d; },
     kalenderLoeschen: async (c, lid, kid) => { delete daten.kalender[kid]; },
+    einrichtungLesen: async () => ({ ...daten.liste }),
+    einrichtungMerken: async (c, patch) => { Object.assign(daten.liste, patch); },
+    fachgruppeAuftrag: async (c, a) => { daten.log.push(["auftrag", a]); return { status: "ok", besuchsgruende: 42, dokumente: 7 }; },
   };
   return { daten, deps };
 }
@@ -41,14 +44,56 @@ await t("stand nennt offene Punkte", async () => {
   const { deps } = attrappe();
   const r = await einrichtung("c1", { aktion: "stand" }, { deps, mitUndo });
   assert.equal(r.status, "ok");
-  assert.deepEqual(r.offen.map((o) => o.punkt), ["mitarbeiter", "kalender", "besuchsgruende"]);
+  assert.deepEqual(r.offen.map((o) => o.punkt), ["fachgruppe", "mitarbeiter", "kalender"]);
+  assert.equal(r.fachgruppen.length, 25);
   assert.match(r.sagen, /Praxis Test/);
 });
 
-await t("offenePunkte: fehlende Praxisdaten und Sprechzeiten", () => {
-  const offen = offenePunkte({ standort: { name: "X" }, mitarbeiter: [{}], kalender: [{ availabilitySlots: [] }], besuchsgruende: 3 });
-  assert.deepEqual(offen.map((o) => o.punkt), ["praxis", "sprechzeiten"]);
+await t("offenePunkte: Praxis-Ebene und persoenliche Ebene getrennt", () => {
+  const ich = { id: "u1", calendarIds: ["k1"] };
+  const offen = offenePunkte({ standort: { name: "X" }, mitarbeiter: [ich], kalender: [{ id: "k1", userId: "u1", availabilitySlots: [] }], besuchsgruende: 3, ich });
+  assert.deepEqual(offen.map((o) => [o.ebene, o.punkt]), [["praxis", "praxis"], ["persoenlich", "sprechzeiten"]]);
   assert.match(offen[0].text, /Straße/);
+  const ohneKalender = offenePunkte({ standort: { name: "X" }, mitarbeiter: [{ id: "u2" }], kalender: [{ id: "k1", userId: "u1" }], besuchsgruende: 3, ich: { id: "u2" } });
+  assert.deepEqual(ohneKalender.map((o) => o.punkt), ["praxis", "kalender"]);
+});
+
+await t("zweiter Behandler: Praxis schon von anderem eingerichtet, nur sein Teil fehlt", async () => {
+  const voll = { id: "L1", name: "Praxis Test", street: "Weg 1", postalCode: "40210", city: "Düsseldorf", phoneNumber: "0211 1" };
+  const { daten, deps } = attrappe({ standort: voll });
+  deps.besuchsgruende = async () => 5;
+  daten.liste.praxisVon = { name: "Dr. Meier", userId: "u1" };
+  daten.nutzer.u1 = { id: "u1", calendarIds: ["k1"], role: "doctor" };
+  daten.nutzer.u2 = { id: "u2", calendarIds: [], role: "doctor" };
+  daten.kalender.k1 = { id: "k1", userId: "u1", availabilitySlots: [{}] };
+  const r = await einrichtung("c1", { aktion: "stand", userId: "u2" }, { deps, mitUndo });
+  assert.match(r.sagen, /Die Praxis hat Dr\. Meier schon eingerichtet\. Für Sie fehlt nur noch: Kalender\./);
+  const r1 = await einrichtung("c1", { aktion: "stand", userId: "u1" }, { deps, mitUndo });
+  assert.match(r1.sagen, /Für Sie ist alles eingerichtet/);
+});
+
+await t("fachgruppe: unbekannt -> Auswahl, sonst Vorschau, dann Auftrag; merkt, wer die Praxis eingerichtet hat", async () => {
+  const { daten, deps } = attrappe();
+  const u = await einrichtung("c1", { aktion: "fachgruppe", fachgruppe: "zahnheilkunde" }, { deps, mitUndo });
+  assert.equal(u.status, "rueckfrage");
+  assert.equal(u.fachgruppen.length, 25);
+  const v = await einrichtung("c1", { aktion: "fachgruppe", fachgruppe: "zahnmedizin" }, { deps, mitUndo });
+  assert.equal(v.status, "vorschau");
+  assert.equal(daten.log.length, 0);
+  const r = await einrichtung("c1", { aktion: "fachgruppe", fachgruppe: "zahnmedizin", bestaetigt: true, sprecherName: "Dr. Meier", userId: "u1" }, { deps, mitUndo });
+  assert.equal(r.status, "ok");
+  assert.match(r.sagen, /42 Besuchsgründe für Zahnmedizin und 7 Dokumente/);
+  assert.deepEqual(daten.log[0][1], { art: "fachgruppe", catalogKey: "zahnmedizin", locationId: "L1", doctorName: "Dr. Meier" });
+  assert.equal(daten.liste.praxisVon.name, "Dr. Meier");
+  assert.equal(daten.liste.fachgruppe, "zahnmedizin");
+});
+
+await t("fachgruppe nie doppelt", async () => {
+  const { daten, deps } = attrappe();
+  deps.besuchsgruende = async () => 1;
+  const r = await einrichtung("c1", { aktion: "fachgruppe", fachgruppe: "zahnmedizin", bestaetigt: true }, { deps, mitUndo });
+  assert.equal(r.grund, "schon_eingerichtet");
+  assert.equal(daten.log.length, 0);
 });
 
 await t("praxisFelder: nur bekannte Felder, PLZ und E-Mail geprueft", () => {
