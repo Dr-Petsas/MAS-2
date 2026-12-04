@@ -30,6 +30,7 @@ export const WISSEN = {
   // call.html pfStimme: Text, Aufnahmeknopf, ab 20 s "zum Beenden antippen", min 8 s, max 60 s, anhoeren, Speichern
   clonr_stimme: `Stimmklon, so geht es: Auf dem Handy erscheint ein kurzer Text. Rundes Feld antippen, den ganzen Text ruhig und deutlich in normalem Tempo vorlesen, am besten in einem stillen Raum, und zum Beenden noch einmal antippen. Etwa 20 bis 30 Sekunden reichen; unter 8 Sekunden ist es zu kurz. Solange hört Clara nicht zu. Danach kann man sich die Aufnahme anhören und speichern oder neu aufnehmen. Mit dieser Probe spricht dein Avatar später die Videos. Der Text lautet: "${STIMM_TEXT}"`,
   clonr_videos: "ClonR-Videos: je Besuchsgrund ein Video mit deinem Avatar und deiner Stimme, auf Wunsch auch in weiteren Sprachen. Videos kosten Credits; Clara nennt vorher die Schätzung und startet erst nach Ja. Feinschliff am PC im ClonR-Studio.",
+  team: "Team lesen: zu jeder Person aus den Einstellungen Rolle, Zimmer, Kalender, Sprechzeiten und ob Foto und Unterschrift hinterlegt sind. Ändern geht für die eigenen Sachen per Clara, für andere am PC unter Einstellungen.",
   modul: "Module: Zusatzbausteine wie ClonR, Telefon oder Self-Check-in. Eingerichtet wird nur, was gebucht ist; nicht Gebuchtes kann Clara mit Preis zur Bestellung anbieten.",
   modul_bestellen: "Modul bestellen: nur Praxis-Admins; Clara nennt den Preis und bestellt erst nach einem klaren Ja. Das Pickadoc-Team bekommt eine Mail.",
 };

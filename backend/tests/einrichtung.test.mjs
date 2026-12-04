@@ -820,6 +820,35 @@ await t("Wissen: jede Aktion hat ein Wofuer, der Stand bringt alles mit", async 
   assert.equal(mitWissen("gibtsnicht", { ok: true }).context, undefined);
 });
 
+await t("Team lesen: Zimmer, Sprechzeiten, Foto und Unterschrift je Person; Name nur abgeglichen", async () => {
+  const { personFinden, steckbrief, steckbriefSatz } = await import("../src/clara/einrichtung.js");
+  const leute = [
+    { id: "u1", title: "Dr.", firstName: "Michael", lastName: "Petsas", role: "doctor", roomIds: ["r1"], avatarUrl: "x" },
+    { id: "u2", firstName: "Theodosios", lastName: "Patrikis", role: "doctor", roomIds: ["r2", "r3"], signature: "data:" },
+    { id: "u3", firstName: "Anna", lastName: "Patrikis", role: "assistant" },
+  ];
+  assert.deepEqual(personFinden(leute, "Herr Dr. Petsas").map((u) => u.id), ["u1"]);
+  assert.equal(personFinden(leute, "Patrikis").length, 2);
+  assert.deepEqual(personFinden(leute, "Theodosios Patrikis").map((u) => u.id), ["u2"]);
+  const kalender = [{ id: "k2", userId: "u2", name: "Patrikis", availabilitySlots: [{ isRepeating: true, startDate: "2026-01-05", startTime: { hour: 8, minute: 0 }, endTime: { hour: 12, minute: 30 } }] }];
+  const zimmer = [{ id: "r1", name: "Behandlung 1" }, { id: "r2", name: "Behandlung 2" }, { id: "r3", name: "Scan Zimmer" }];
+  const p = steckbrief(leute[1], { kalender, zimmer });
+  assert.deepEqual([p.rolle, p.zimmer, p.kalender, p.foto, p.unterschrift], ["Ärztin/Arzt", ["Behandlung 2", "Scan Zimmer"], ["Patrikis"], false, true]);
+  assert.match(steckbriefSatz(p), /Zimmer: Behandlung 2, Scan Zimmer\. Sprechzeiten: Montag 8 bis 12:30 Uhr\. Unterschrift ist hinterlegt\. Foto fehlt noch\./);
+
+  const { daten, deps } = attrappe();
+  daten.nutzer.u2 = leute[1]; daten.nutzer.u3 = leute[2];
+  deps.zimmer = async () => zimmer;
+  deps.kalender = async () => kalender;
+  const r = await einrichtung("c1", { aktion: "team", person: "Theodosios Patrikis" }, { deps, mitUndo });
+  assert.match(r.sagen, /^Theodosios Patrikis, Ärztin\/Arzt\. Zimmer: Behandlung 2, Scan Zimmer/);
+  const m = await einrichtung("c1", { aktion: "team", person: "Patrikis" }, { deps, mitUndo });
+  assert.equal(m.grund, "mehrdeutig");
+  const alle = await einrichtung("c1", { aktion: "team" }, { deps, mitUndo });
+  assert.match(alle.sagen, /Theodosios Patrikis: Behandlung 2, Scan Zimmer/);
+  assert.equal(pruefeAufrufer({ auth: { kind: "user", userId: "u3" }, aktion: "team" }).ok, true); // lesen darf jeder
+});
+
 await t("Melden ans Team: deaktivierter Zugang erkannt, Sperre gegen Mail-Flut, Text", async () => {
   const { zugangFehlt, sollMelden, meldeText } = await import("../src/clara/einrichtung.js");
   const { daten, deps } = attrappe();

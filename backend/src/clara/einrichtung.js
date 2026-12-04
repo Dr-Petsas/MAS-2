@@ -24,6 +24,7 @@
 // Die Datenform folgt docgendaweb (functions/src/controllers/users.ts createNewUser,
 // services/installationsService.ts createCalendar, models/calendar.ts toJSON).
 
+import { team } from "./einrichtung/team.js";
 import { mitWissen } from "./einrichtung/wissen.js";
 import { EINRICHTUNG_KENNUNG, ZURUECK_MS, hauptStandort, kurz, s } from "./einrichtung/basis.js";
 import { BN_VORGABE, benachrichtigungen } from "./einrichtung/benachrichtigungen.js";
@@ -49,6 +50,7 @@ export * from "./einrichtung/freischaltung.js";
 export * from "./einrichtung/melden.js";
 export * from "./einrichtung/module.js";
 export * from "./einrichtung/wissen.js";
+export * from "./einrichtung/team.js";
 export * from "./einrichtung/praxis.js";
 export * from "./einrichtung/profil.js";
 export * from "./einrichtung/sprechzeiten.js";
@@ -165,7 +167,7 @@ export async function einrichtungZurueck(cid, undo, deps) {
   return { ok: false };
 }
 
-export const EINRICHTUNG_AKTIONEN = ["stand", "praxis", "fachgruppe", "mitarbeiter", "sprechzeiten", "zimmer", "foto", "unterschrift", "besuchsgruende", "benachrichtigungen", "modul", "modul_bestellen", "clonr", "clonr_foto", "clonr_stimme", "clonr_videos"];
+export const EINRICHTUNG_AKTIONEN = ["stand", "praxis", "fachgruppe", "mitarbeiter", "sprechzeiten", "zimmer", "foto", "unterschrift", "besuchsgruende", "benachrichtigungen", "modul", "modul_bestellen", "clonr", "clonr_foto", "clonr_stimme", "clonr_videos", "team"];
 /** Persoenliche Ebene: jeder fuer sich selbst, ohne Admin-Recht, aber nur mit bekanntem Sprecher. */
 export const PERSOENLICH = new Set(["sprechzeiten", "zimmer", "foto", "unterschrift", "clonr", "clonr_foto", "clonr_stimme", "clonr_videos"]);
 
@@ -185,7 +187,7 @@ export const PERSOENLICH = new Set(["sprechzeiten", "zimmer", "foto", "unterschr
  */
 export function pruefeAufrufer({ auth, herkunft, aktion, operator = null, nutzer = null }) {
   const a = auth || {};
-  const liest = s(aktion) === "stand" || s(aktion) === "modul";
+  const liest = s(aktion) === "stand" || s(aktion) === "modul" || s(aktion) === "team";
   const fuerMich = PERSOENLICH.has(s(aktion));
   const nameVon = (n) => (n ? [n.title, n.firstName, n.lastName].map(s).filter(Boolean).join(" ") : "");
   // Bestellen kostet Geld: nur ein bekannter Sprecher mit Admin-Recht.
@@ -233,6 +235,7 @@ async function einrichtungAusfuehren(cid, body, { deps, mitUndo } = {}) {
   const undo = mitUndo || (await import("./rueckgaengig.js")).mitUndo;
   if (aktion === "stand") return stand(cid, b, d);
   if (aktion === "modul") return modul(cid, b, d);
+  if (aktion === "team") return team(cid, b, d);
   if (aktion === "modul_bestellen") {
     return modulBestellen(cid, b, d, { weiter: s(b.modul) === "clonr" ? async () => (await erstGrundlagen(cid, b, d, "clonr")) || clonrMein(cid, { ...b, aktion: "clonr" }, d) : null });
   }
