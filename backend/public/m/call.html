@@ -432,6 +432,38 @@
     .hkp-sheet iframe { flex: 1; width: 100%; border: 0; background: #fdf4f8; }
     .card[data-kind="hkp"] { cursor: pointer; }
     @keyframes hkpRein { from { transform: translateY(24px); opacity: 0; } to { transform: none; opacity: 1; } }
+
+    /* Eigener Hinweis VOR der Mikrofon-Abfrage des Handys (04.12.2026):
+       Die System-Abfrage zeigt immer die Adresse der Seite. Damit der Nutzer
+       vorher weiß, wer fragt, stellt sich hier die KI mit ihrem Namen vor. */
+    .mic-hint {
+      position: fixed; inset: 0; z-index: 60; display: flex; align-items: flex-end; justify-content: center;
+      background: rgba(4,8,16,.62); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+      padding: 16px 16px calc(16px + env(safe-area-inset-bottom));
+    }
+    .mic-hint.hidden { display: none; }
+    .mic-hint-box {
+      width: 100%; max-width: 420px; border-radius: 26px; padding: 26px 22px 18px; text-align: center;
+      background: linear-gradient(180deg, #1b2a48 0%, #0f1a2e 100%); border: 1px solid rgba(255,255,255,.1);
+      box-shadow: 0 24px 60px rgba(0,0,0,.5); animation: hkpRein .28s ease-out;
+    }
+    .mic-hint-orb {
+      width: 74px; height: 74px; margin: 0 auto 14px; border-radius: 50%; display: grid; place-items: center;
+      background: radial-gradient(circle at 35% 30%, #ff8ae9, var(--pink) 45%, #7a1d8f 100%);
+      box-shadow: 0 0 34px rgba(255,77,219,.45);
+    }
+    .mic-hint-orb svg { width: 32px; height: 32px; fill: #fff; }
+    .mic-hint h2 { margin: 0 0 8px; font-size: 21px; font-weight: 700; color: var(--ink); }
+    .mic-hint p { margin: 0 0 8px; font-size: 15px; line-height: 1.45; color: var(--ink-soft); }
+    .mic-hint p b { color: var(--ink); }
+    .mic-hint-go {
+      display: block; width: 100%; margin-top: 16px; border: 0; border-radius: 16px; padding: 15px;
+      background: var(--turq); color: #08121f; font-size: 17px; font-weight: 700; cursor: pointer;
+    }
+    .mic-hint-later {
+      display: block; width: 100%; margin-top: 6px; border: 0; background: transparent;
+      color: var(--ink-soft); font-size: 15px; padding: 10px; cursor: pointer;
+    }
   </style>
 </head>
 <body class="st-idle clara-mode-audio" data-clara-root>
@@ -535,6 +567,20 @@
   </section>
 
   <audio id="agentAudio" autoplay playsinline></audio>
+
+  <div class="mic-hint hidden" id="micHint" role="dialog" aria-modal="true" aria-labelledby="micHintTitel">
+    <div class="mic-hint-box">
+      <div class="mic-hint-orb" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11h-2z"/></svg>
+      </div>
+      <h2 id="micHintTitel">Clara möchte dich hören</h2>
+      <p id="micHintText">Damit du mit Clara sprechen kannst, fragt dein Handy gleich nach dem Mikrofon. Tippe dort bitte auf <b>Erlauben</b>.</p>
+      <p>Das Mikrofon ist nur an, solange ihr miteinander sprecht.</p>
+      <p id="micHintOrb">Später tippst du einfach auf den pulsierenden Orb, um mit Clara zu sprechen.</p>
+      <button type="button" class="mic-hint-go" id="micHintGo">Weiter</button>
+      <button type="button" class="mic-hint-later" id="micHintLater">Lieber tippen</button>
+    </div>
+  </div>
 
   <div class="hkp-sheet hidden" id="hkpSheet" role="dialog" aria-label="Heil- und Kostenplan">
     <div class="hkp-sheet-bar">
@@ -946,7 +992,7 @@
     const ALL_ST = ["st-idle","st-ringing","st-connecting","st-listening","st-user","st-thinking","st-clara","st-standby","st-ended"];
 
     const labels = () => ({
-      idle:       ["", "Tippen zum Sprechen"],
+      idle:       ["", `Tippe auf den pulsierenden Orb, um mit ${aName} zu sprechen`],
       ringing:    [`${aName} ruft an`, "Tippen zum Annehmen"],
       connecting: ["Verbinde …", ""],
       listening:  ["Ich höre zu", "Tippen zum Auflegen"],
@@ -1168,6 +1214,8 @@
 
     async function syncMicForMode(mode) {
       if (!room?.localParticipant || !connected) return;
+      // Aus dem Chat ins Sprechen gewechselt: auch hier erst der eigene Hinweis.
+      if (mode === "audio" && !(await mikroVorbereiten())) return;
       try {
         await room.localParticipant.setMicrophoneEnabled(mode === "audio");
         if (mode === "audio") watchMicLevel();
@@ -1206,8 +1254,66 @@
       if (!chatPipeline) tryPlayAudio();
     });
 
+    // ── Eigener Hinweis vor der Mikrofon-Abfrage (04.12.2026) ────────────────
+    // Den Text der System-Abfrage schreibt das Handy (dort steht die Adresse
+    // der Seite). Davor stellt sich die KI mit dem Namen vor, den die Praxis
+    // ihr gegeben hat. Gezeigt nur, wenn das Handy wirklich gleich fragt:
+    // Ist das Mikrofon schon freigegeben, geht es ohne Hinweis direkt los.
+    const MIC_HINT_KEY = "clara.micHinweis.v1";
+    async function mikroSchonFrei() {
+      try {
+        const s = await navigator.permissions.query({ name: "microphone" });
+        if (s && s.state) return s.state === "granted";
+      } catch { /* Browser kennt die Abfrage nicht */ }
+      // Ohne Permissions-API: Hinweis einmal je Gerät, danach nicht mehr.
+      try { return localStorage.getItem(MIC_HINT_KEY) === "1"; } catch { return false; }
+    }
+    let micHintOffen = null;
+    function mikroHinweis() {
+      if (micHintOffen) return micHintOffen;
+      const box = document.getElementById("micHint");
+      if (!box) return Promise.resolve(true);
+      document.getElementById("micHintTitel").textContent = `${aName} möchte dich hören`;
+      const txt = document.getElementById("micHintText");
+      txt.textContent = `Damit du mit ${aName} sprechen kannst, fragt dein Handy gleich nach dem Mikrofon. Tippe dort bitte auf `;
+      const b = document.createElement("b"); b.textContent = "Erlauben"; txt.append(b, ".");
+      const orbTxt = document.getElementById("micHintOrb");
+      if (orbTxt) orbTxt.textContent = `Später tippst du einfach auf den pulsierenden Orb, um mit ${aName} zu sprechen.`;
+      box.classList.remove("hidden");
+      micHintOffen = new Promise((resolve) => {
+        const fertig = (ja) => {
+          box.classList.add("hidden");
+          go.removeEventListener("click", jaKlick);
+          later.removeEventListener("click", neinKlick);
+          micHintOffen = null;
+          if (ja) { try { localStorage.setItem(MIC_HINT_KEY, "1"); } catch {} }
+          resolve(ja);
+        };
+        const go = document.getElementById("micHintGo");
+        const later = document.getElementById("micHintLater");
+        const jaKlick = () => fertig(true);
+        const neinKlick = () => fertig(false);
+        go.addEventListener("click", jaKlick);
+        later.addEventListener("click", neinKlick);
+        go.focus?.();
+      });
+      return micHintOffen;
+    }
+    // true = weiter mit Mikrofon; false = Nutzer will lieber tippen (Chat).
+    async function mikroVorbereiten() {
+      if (await mikroSchonFrei()) return true;
+      const ja = await mikroHinweis();
+      if (!ja) chatUi.setMode("chat");
+      return ja;
+    }
+
     async function connect({ textOnly = false } = {}) {
       if (connecting || connected) return;
+      if (!textOnly && chatUi.getMode() !== "chat" && clientId) {
+        stopRing();
+        if (!(await mikroVorbereiten())) return;
+        if (connecting || connected) return;
+      }
       if (!clientId) {
         setStatus("Handy ist nicht gekoppelt – bitte QR-Code scannen.");
         location.replace("/m/pair.html?manage=1");
