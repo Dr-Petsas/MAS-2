@@ -11,7 +11,7 @@
 
 export const RUECKGAENGIG_MS = 15 * 60 * 1000;
 
-const ARTEN = new Set(["termin", "termin_verschoben", "hkp", "hkp_aenderung", "planr_entwurf", "plan_ki", "plan_weg", "vorgang", "aufgabe", "endgueltig"]);
+const ARTEN = new Set(["termin", "termin_verschoben", "hkp", "hkp_aenderung", "planr_entwurf", "plan_ki", "plan_weg", "vorgang", "aufgabe", "endgueltig", "einrichtung"]);
 
 export function rueckgaengigAn() {
   return !/^(0|false|no|off)$/i.test(String(process.env.MAS_RUECKGAENGIG ?? "1").trim());
@@ -150,6 +150,14 @@ export async function zuruecknehmen(clientId, undo, deps) {
     const r = await d.planWiederholen(clientId, u.id);
     if (r.ok) return { ok: true, undoErledigt: true, message: `Gut, ich habe ${label} zurückgeholt.` };
     return { ok: false, undoErledigt: false, message: `Zurückholen konnte ich ${label} gerade nicht. Bitte in PlanR im Papierkorb nachsehen.` };
+  }
+
+  if (u.art === "einrichtung") {
+    // Praxis-Einrichtung (clara/einrichtung.js): Praxisdaten zuruecksetzen oder frisch angelegten Mitarbeiter loeschen.
+    const zurueck = d.einrichtungZurueck || (await import("./einrichtung.js")).einrichtungZurueck;
+    const r = await zurueck(clientId, u).catch(() => null);
+    if (!r?.ok) return { ok: false, undoErledigt: false, message: `Zurücknehmen konnte ich ${label} gerade nicht. Bitte in den Einstellungen prüfen.` };
+    return { ok: true, undoErledigt: true, message: `Gut, ich habe ${label} zurückgenommen.` };
   }
 
   if (u.art === "vorgang" || u.art === "aufgabe") {

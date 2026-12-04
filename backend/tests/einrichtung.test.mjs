@@ -1,0 +1,129 @@
+// Praxis-Einrichtung mit Clara (04.12.2026). Start: node backend/tests/einrichtung.test.mjs
+import assert from "node:assert/strict";
+const { einrichtung, einrichtungZurueck, offenePunkte, praxisFelder, mitarbeiterEingabe } = await import("../src/clara/einrichtung.js");
+const { mitUndo, zuruecknehmen } = await import("../src/clara/rueckgaengig.js");
+
+let ok = 0;
+async function t(name, fn) { await fn(); ok += 1; console.log("  ok -", name); }
+
+function attrappe({ standort = { id: "L1", name: "Praxis Test", street: "Weg 1", postalCode: "40210", city: "Düsseldorf", phoneNumber: "0211 1" }, vergeben = [] } = {}) {
+  const daten = { standort: { ...standort }, nutzer: {}, kalender: {}, zugaenge: new Set(), log: [] };
+  let n = 0;
+  const deps = {
+    standorte: async () => (standort ? [daten.standort] : []),
+    standortSetzen: async (c, lid, f) => { Object.assign(daten.standort, f); daten.log.push(["standort", f]); },
+    mitarbeiter: async () => Object.values(daten.nutzer),
+    kalender: async () => Object.values(daten.kalender),
+    besuchsgruende: async () => 0,
+    emailVergeben: async (e) => vergeben.includes(e),
+    zugangAnlegen: async (e) => { const id = `auth${++n}`; daten.zugaenge.add(id); return id; },
+    zugangRechte: async (uid, claims) => daten.log.push(["claims", uid, claims]),
+    zugangLoeschen: async (uid) => { daten.zugaenge.delete(uid); },
+    neueId: () => `u${++n}`,
+    neueKalenderId: () => `k${++n}`,
+    nutzerSchreiben: async (c, uid, d) => { daten.nutzer[uid] = d; },
+    nutzerLesen: async (c, uid) => daten.nutzer[uid] || null,
+    nutzerLoeschen: async (c, uid) => { delete daten.nutzer[uid]; },
+    kalenderSchreiben: async (c, lid, kid, d) => { daten.kalender[kid] = d; },
+    kalenderLoeschen: async (c, lid, kid) => { delete daten.kalender[kid]; },
+  };
+  return { daten, deps };
+}
+
+await t("unbekannte Aktion wird abgelehnt", async () => {
+  const { deps } = attrappe();
+  const r = await einrichtung("c1", { aktion: "alles" }, { deps, mitUndo });
+  assert.equal(r.ok, false);
+  assert.equal(r.grund, "aktion_unbekannt");
+});
+
+await t("stand nennt offene Punkte", async () => {
+  const { deps } = attrappe();
+  const r = await einrichtung("c1", { aktion: "stand" }, { deps, mitUndo });
+  assert.equal(r.status, "ok");
+  assert.deepEqual(r.offen.map((o) => o.punkt), ["mitarbeiter", "kalender", "besuchsgruende"]);
+  assert.match(r.sagen, /Praxis Test/);
+});
+
+await t("offenePunkte: fehlende Praxisdaten und Sprechzeiten", () => {
+  const offen = offenePunkte({ standort: { name: "X" }, mitarbeiter: [{}], kalender: [{ availabilitySlots: [] }], besuchsgruende: 3 });
+  assert.deepEqual(offen.map((o) => o.punkt), ["praxis", "sprechzeiten"]);
+  assert.match(offen[0].text, /Straße/);
+});
+
+await t("praxisFelder: nur bekannte Felder, PLZ und E-Mail geprueft", () => {
+  assert.deepEqual(praxisFelder({ name: " Praxis  Neu ", postalCode: "123", email: "kaputt", hack: "x", city: "Köln" }), { name: "Praxis Neu", city: "Köln" });
+});
+
+await t("praxis: erst Vorschau, dann schreiben, dann zuruecknehmen", async () => {
+  const { daten, deps } = attrappe();
+  const v = await einrichtung("c1", { aktion: "praxis", felder: { phoneNumber: "0211 999" } }, { deps, mitUndo });
+  assert.equal(v.status, "vorschau");
+  assert.equal(daten.standort.phoneNumber, "0211 1");
+  const r = await einrichtung("c1", { aktion: "praxis", felder: { phoneNumber: "0211 999" }, bestaetigt: true }, { deps, mitUndo });
+  assert.equal(r.status, "ok");
+  assert.equal(daten.standort.phoneNumber, "0211 999");
+  assert.equal(r.undo.art, "einrichtung");
+  const z = await zuruecknehmen("c1", r.undo, { einrichtungZurueck: (c, u) => einrichtungZurueck(c, u, deps) });
+  assert.equal(z.ok, true);
+  assert.equal(daten.standort.phoneNumber, "0211 1");
+});
+
+await t("mitarbeiterEingabe: Rueckfrage ohne Nachname und Rolle", () => {
+  const { fehlt } = mitarbeiterEingabe({ vorname: "Anna" });
+  assert.equal(fehlt.length, 2);
+  assert.equal(mitarbeiterEingabe({ nachname: "Meier", rolle: "Assistenz" }).person.rolle, "assistant");
+  assert.equal(mitarbeiterEingabe({ nachname: "Meier", rolle: "doctor" }).person.kalender, true);
+  assert.equal(mitarbeiterEingabe({ nachname: "Meier", rolle: "assistant" }).person.kalender, false);
+});
+
+await t("mitarbeiter: Behandler mit Zugang und Kalender, dann zuruecknehmen", async () => {
+  const { daten, deps } = attrappe();
+  const person = { titel: "Dr.", vorname: "Anna", nachname: "Meier", rolle: "doctor", email: "Anna@Praxis.de" };
+  const v = await einrichtung("c1", { aktion: "mitarbeiter", person }, { deps, mitUndo });
+  assert.equal(v.status, "vorschau");
+  assert.match(v.sagen, /Dr\. Anna Meier als Behandler, mit eigenem Kalender, mit Zugang für anna@praxis\.de/);
+  assert.equal(Object.keys(daten.nutzer).length, 0);
+
+  const r = await einrichtung("c1", { aktion: "mitarbeiter", person, bestaetigt: true }, { deps, mitUndo });
+  assert.equal(r.status, "ok");
+  const uid = r.person.id;
+  const kid = r.person.kalenderId;
+  assert.deepEqual(daten.nutzer[uid].calendarIds, [kid]);
+  assert.equal(daten.kalender[kid].userId, uid);
+  assert.equal(daten.kalender[kid].name, "Dr. Meier");
+  assert.ok(daten.zugaenge.has(uid));
+  assert.match(r.sagen, /Passwort vergessen/);
+
+  const z = await einrichtungZurueck("c1", r.undo, deps);
+  assert.equal(z.ok, true);
+  assert.equal(daten.nutzer[uid], undefined);
+  assert.equal(daten.kalender[kid], undefined);
+  assert.ok(!daten.zugaenge.has(uid));
+});
+
+await t("mitarbeiter ohne E-Mail: kein Zugang, Assistenz ohne Kalender", async () => {
+  const { daten, deps } = attrappe();
+  const r = await einrichtung("c1", { aktion: "mitarbeiter", person: { vorname: "Lea", nachname: "Kurz", rolle: "Assistenz" }, bestaetigt: true }, { deps, mitUndo });
+  assert.equal(r.status, "ok");
+  assert.equal(daten.zugaenge.size, 0);
+  assert.equal(Object.keys(daten.kalender).length, 0);
+  assert.equal(r.person.kalenderId, null);
+});
+
+await t("vergebene E-Mail wird nicht angelegt", async () => {
+  const { daten, deps } = attrappe({ vergeben: ["a@b.de"] });
+  const r = await einrichtung("c1", { aktion: "mitarbeiter", person: { nachname: "X", rolle: "doctor", email: "a@b.de" }, bestaetigt: true }, { deps, mitUndo });
+  assert.equal(r.grund, "email_vergeben");
+  assert.equal(Object.keys(daten.nutzer).length, 0);
+});
+
+await t("zuruecknehmen trifft nie fremde Nutzer", async () => {
+  const { daten, deps } = attrappe();
+  daten.nutzer.fremd = { id: "fremd", calendarIds: [] };
+  const z = await einrichtungZurueck("c1", { id: "mitarbeiter:L1:fremd::1" }, deps);
+  assert.equal(z.ok, false);
+  assert.ok(daten.nutzer.fremd);
+});
+
+console.log(`einrichtung: ${ok} Tests gruen`);
