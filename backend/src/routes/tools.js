@@ -811,6 +811,18 @@ router.post("/tools/room-schedule", async (req, res) => {
     if (!day.ok) return res.json({ ok: false, message: day.reason === "no_location" ? "Es ist keine Praxis-Buchungskonfiguration hinterlegt." : `Terminliste nicht verfügbar (${day.reason}).` });
     const heute = day.date === todayBerlin();
     const r = zimmerPlan(day.appointments, { zimmer: req.body?.room, patient: req.body?.patient, meiner, heute, tagWort: heute ? "heute" : relativeDayLabel(day.date) });
+    // "Und dann alles zum naechsten Patienten" (Michael 04.12.2026): Ortssatz + das bekannte Next-Patient-Briefing.
+    if (r.naechster) {
+      try {
+        const zeit = new Date(r.naechster.startMs).toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Berlin" });
+        const b = await buildNextPatientsBriefing(clientId, { date: day.date, calendarId, count: 1, patientName: r.naechster.patientName, time: zeit });
+        if (b?.ok && b.message) {
+          let text = b.message;
+          try { text = (await politurSchnell(text, { kontext: "Heads-up zum naechsten Patienten" })).text; } catch { /* deterministisch weiter */ }
+          return res.json({ ok: true, date: day.date, message: `${r.ortSatz} ${text}`, ...(b.card ? { card: b.card } : {}) });
+        }
+      } catch (e) { log.warn?.("room-schedule briefing", { err: String(e?.message || e) }); }
+    }
     res.json({ ok: true, date: day.date, message: r.sagen, ...(r.context ? { context: r.context } : {}) });
   } catch (e) {
     log.error?.("room-schedule", { err: String(e?.message || e) });

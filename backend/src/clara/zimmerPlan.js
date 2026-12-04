@@ -56,6 +56,9 @@ export function zimmerPlan(appts, { zimmer = "", patient = "", meiner = false, j
       ok: true,
       sagen: `${laeuft ? "Gerade läuft" : "Dein nächster Patient ist"} ${n.patientName}${n.visitMotive ? `, ${n.visitMotive},` : ""} ${laeuft ? "seit" : "um"} ${uhr(n.startMs)}${n.roomName ? ` in ${n.roomName}` : ". Ein Zimmer ist dafür nicht eingetragen"}.`
         + (danach ? ` Danach ${danach.patientName} um ${uhr(danach.startMs)}${danach.roomName ? ` in ${danach.roomName}` : ""}.` : ""),
+      // Fuer das angehaengte Briefing: der Termin und ein kurzer Ortssatz, der den Namen nicht doppelt nennt.
+      naechster: n,
+      ortSatz: n.roomName ? `Du musst in ${n.roomName}.` : "Für deinen nächsten Termin ist kein Zimmer eingetragen.",
     };
   }
   if (s(patient)) {
