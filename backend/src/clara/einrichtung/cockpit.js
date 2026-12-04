@@ -59,6 +59,8 @@ export function standSagen({ standort, mitarbeiter, offen, praxisVon, ich, neu =
   }
   if (!offen.length) {
     teile.push(ich ? "Für Sie ist alles eingerichtet." : "Die Grundeinrichtung ist vollständig.");
+    // Michael 04.12.2026: "Kann ja sein, dass ich meine Einstellungen aendern moechte."
+    teile.push("Ändern können Sie jederzeit alles: sagen Sie einfach, was, oder tippen Sie den Punkt an.");
     return teile.join(" ");
   }
   if (praxisOffen.length) teile.push(`Wir beginnen mit den Grundlagen. Für die Praxis fehlt noch: ${namen(praxisOffen)}.`);
