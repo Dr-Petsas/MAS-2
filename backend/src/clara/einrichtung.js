@@ -571,6 +571,27 @@ export function arbeitszeitenAus(bloecke) {
   return oh;
 }
 
+const hhmm = (x) => `${String(x.hour).padStart(2, "0")}:${String(x.minute).padStart(2, "0")}`;
+
+/**
+ * Karte fuer die Kartenseite der Clara-App (Flipscreen): die Woche Montag bis Sonntag wie in den Einstellungen,
+ * je Tag die Zeitbloecke als Balken (clara-chat.js zeichnet kind "sprechzeiten"). Rein, damit testbar.
+ */
+export function sprechzeitenKarte(bloecke, { kalenderName = "", vorschau = false, ersetzt = false } = {}) {
+  return {
+    kind: "sprechzeiten",
+    tag: vorschau ? "Einrichtung · Vorschau" : "Einrichtung · eingetragen",
+    title: kalenderName ? `Sprechzeiten ${kalenderName}` : "Ihre Sprechzeiten",
+    subtitle: vorschau ? `Bitte prüfen und Clara mit Ja bestätigen${ersetzt ? " (ersetzt die bisherigen)" : ""}` : "Im Kalender eingetragen, online buchbar",
+    heading: "Woche",
+    woche: WOCHENTAGE.map((w) => ({
+      tag: w.label,
+      bloecke: bloecke.filter((b) => b.tag === w.key).map((b) => ({ von: hhmm(b.von), bis: hhmm(b.bis) })),
+    })),
+    footer: vorschau ? "Noch nichts gespeichert" : "Rückgängig: „doch nicht“ zu Clara sagen",
+  };
+}
+
 function meineKalender(kalender, ich) {
   return kalender.filter((k) => s(k.userId) === s(ich.id) || (Array.isArray(ich.calendarIds) && ich.calendarIds.includes(k.id)));
 }
@@ -598,6 +619,7 @@ async function sprechzeiten(cid, body, d, { mitUndo }) {
   if (!istJa(body.bestaetigt)) {
     return {
       ok: true, status: "vorschau", bestaetigungNoetig: true, zeiten: bloecke, kalender: kalenderName,
+      card: sprechzeitenKarte(bloecke, { kalenderName, vorschau: true, ersetzt }),
       sagen: `Ich trage in Ihrem Kalender${kalenderName ? ` ${kalenderName}` : ""} diese Sprechzeiten ein: ${text}.${ersetzt ? " Die bisherigen Sprechzeiten ersetze ich." : ""} Patienten können dann online alle ${buchbar.length} Besuchsgründe buchen. Soll ich?`,
     };
   }
@@ -611,6 +633,7 @@ async function sprechzeiten(cid, body, d, { mitUndo }) {
   await d.kalenderAendern(cid, standort.id, k.id, patch);
   return {
     ok: true, status: "ok", zeiten: bloecke, kalender: kalenderName,
+    card: sprechzeitenKarte(bloecke, { kalenderName }),
     sagen: `Erledigt. Ihre Sprechzeiten sind ${text}.`,
     ...mitUndo("einrichtung", { id: `sprechzeiten:${sicherung}`, label: "die Sprechzeiten" }),
   };

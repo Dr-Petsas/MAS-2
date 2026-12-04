@@ -46,6 +46,49 @@ const LEVEL_FALLBACK_ICON = { alert: "alert", warn: "question", info: "note", ok
 // Karten-Ansicht am Telefon hatte KEINE Bedienelemente — "keine muelltonnen").
 const TRASH_ICON = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 3h6l1 2h4v2H4V5h4l1-2zm-3 6h12l-1 12H7L6 9zm4 2v8h1.6v-8H10zm3.4 0v8H15v-8h-1.6z"/></svg>';
 
+// Sprechzeiten-Woche (Einrichtung per Clara, Michael 04.12.2026: "auf dem Flipscreen grafisch, wie in den
+// Einstellungen"): Montag bis Sonntag untereinander, je Tag die Zeitbloecke als Balken auf einer Tagesleiste.
+function minutenVon(hhmm) {
+  const m = /^(\d{1,2}):(\d{2})$/.exec(String(hhmm || ""));
+  return m ? Number(m[1]) * 60 + Number(m[2]) : null;
+}
+function kurzeUhr(hhmm) {
+  const m = /^(\d{1,2}):(\d{2})$/.exec(String(hhmm || ""));
+  if (!m) return "";
+  return m[2] === "00" ? String(Number(m[1])) : `${Number(m[1])}:${m[2]}`;
+}
+function sprechzeitenWocheHtml(woche) {
+  const tage = Array.isArray(woche) ? woche.slice(0, 7) : [];
+  const alle = tage.flatMap((t) => (Array.isArray(t?.bloecke) ? t.bloecke : []))
+    .map((b) => [minutenVon(b?.von), minutenVon(b?.bis)]).filter(([a, z]) => a != null && z != null && z > a);
+  let start = 7 * 60, ende = 19 * 60;
+  for (const [a, z] of alle) { start = Math.min(start, Math.floor(a / 60) * 60); ende = Math.max(ende, Math.ceil(z / 60) * 60); }
+  const spanne = Math.max(60, ende - start);
+  const pos = (m) => `${(((m - start) / spanne) * 100).toFixed(2)}%`;
+  const mitte = start + Math.round(spanne / 120) * 60;
+  const skala = [start, mitte, ende].map((m, i) =>
+    `<span style="position:absolute;left:${pos(m)};transform:translateX(${i === 0 ? "0" : i === 2 ? "-100%" : "-50%"})">${m / 60}</span>`).join("");
+  const zeilen = tage.map((t) => {
+    const bloecke = (Array.isArray(t?.bloecke) ? t.bloecke : [])
+      .map((b) => ({ a: minutenVon(b?.von), z: minutenVon(b?.bis), text: `${kurzeUhr(b?.von)}–${kurzeUhr(b?.bis)}` }))
+      .filter((b) => b.a != null && b.z != null && b.z > b.a);
+    const balken = bloecke.map((b) =>
+      `<span style="position:absolute;top:0;bottom:0;left:${pos(b.a)};width:calc(${pos(b.z)} - ${pos(b.a)});border-radius:5px;background:linear-gradient(90deg,#2ee6c8,#25c7ad);box-shadow:0 0 10px rgba(46,230,200,.35)"></span>`).join("");
+    const text = bloecke.length ? bloecke.map((b) => b.text).join(" · ") : "frei";
+    const offen = bloecke.length > 0;
+    return `<div style="display:grid;grid-template-columns:30px 1fr 92px;align-items:center;gap:8px;min-height:24px">
+      <b style="font-size:12px;color:${offen ? "#e7edf6" : "rgba(231,237,246,.45)"}">${escapeHtml(String(t?.tag || "").slice(0, 2))}</b>
+      <span style="position:relative;height:14px;border-radius:5px;background:rgba(255,255,255,.07)">${balken}</span>
+      <span style="font-size:11.5px;text-align:right;white-space:nowrap;color:${offen ? "#e7edf6" : "rgba(231,237,246,.45)"}">${escapeHtml(text)} ${offen ? "Uhr" : ""}</span>
+    </div>`;
+  }).join("");
+  return `<div class="card-woche" style="display:flex;flex-direction:column;gap:5px">
+    <div style="display:grid;grid-template-columns:30px 1fr 92px;gap:8px"><span></span>
+      <span style="position:relative;height:13px;font-size:10px;color:rgba(231,237,246,.5)">${skala}</span><span></span></div>
+    ${zeilen}
+  </div>`;
+}
+
 /**
  * Übersichts-Karte im Website-Hero-Design ("Nächster Patient" /
  * "Das Wichtigste") als DOM-Element. Reine Anzeige — AUSSER: Kandidaten-
@@ -96,6 +139,11 @@ export function renderOverviewCard(card, { when = "", onRemoveKandidat = null } 
     <div class="card-key">
       <div class="card-key-h">${escapeHtml(card?.heading || "Das Wichtigste")}</div>
       <ul>${lis}</ul>
+    </div>` : ""}
+    ${String(card?.kind) === "sprechzeiten" && Array.isArray(card?.woche) ? `
+    <div class="card-key">
+      <div class="card-key-h">${escapeHtml(card?.heading || "Woche")}</div>
+      ${sprechzeitenWocheHtml(card.woche)}
     </div>` : ""}
     ${(card?.footer || when) ? `
     <div class="card-foot">

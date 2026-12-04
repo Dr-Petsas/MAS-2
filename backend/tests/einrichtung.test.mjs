@@ -228,6 +228,10 @@ await t("Sprechzeiten: Vorschau, dann nur im eigenen Kalender schreiben, zurueck
   const v = await einrichtung("c1", { aktion: "sprechzeiten", userId: "u1", zeiten: MOFR }, { deps, mitUndo });
   assert.equal(v.status, "vorschau");
   assert.match(v.sagen, /bisherigen Sprechzeiten ersetze ich/);
+  assert.equal(v.card.kind, "sprechzeiten");
+  assert.equal(v.card.woche.length, 7);
+  assert.deepEqual(v.card.woche[0], { tag: "Montag", bloecke: [{ von: "08:00", bis: "12:00" }] });
+  assert.deepEqual(v.card.woche[1].bloecke, []);
   assert.deepEqual(daten.kalender.k1.availabilitySlots, [{ id: "alt" }]);
   const r = await einrichtung("c1", { aktion: "sprechzeiten", userId: "u1", zeiten: MOFR, bestaetigt: true }, { deps, mitUndo });
   assert.equal(r.status, "ok");
