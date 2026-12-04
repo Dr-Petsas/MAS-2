@@ -1,6 +1,6 @@
 // Praxis-Einrichtung mit Clara (04.12.2026). Start: node backend/tests/einrichtung.test.mjs
 import assert from "node:assert/strict";
-const { einrichtung, einrichtungZurueck, gruendeZuordnen, slotsMitGruenden, zimmerZuordnen, profilSpeichern, einrichtungsKarte, praxisKarte, teamKarte, besuchsgrundAenderungen, benachrichtigungenPatch, benachrichtigungenStand, offenePunkte, praxisFelder, mitarbeiterEingabe, pruefeAufrufer, sprechzeitenEingabe, sprechzeitenSagen, sprechzeitenKarte, arbeitszeitenAus } = await import("../src/clara/einrichtung.js");
+const { einrichtung, einrichtungZurueck, zimmerZuordnen, profilSpeichern, einrichtungsKarte, praxisKarte, teamKarte, besuchsgrundAenderungen, benachrichtigungenPatch, benachrichtigungenStand, offenePunkte, praxisFelder, mitarbeiterEingabe, pruefeAufrufer, sprechzeitenEingabe, sprechzeitenSagen, sprechzeitenKarte, arbeitszeitenAus } = await import("../src/clara/einrichtung.js");
 const { mitUndo, zuruecknehmen } = await import("../src/clara/rueckgaengig.js");
 
 let ok = 0;
@@ -416,7 +416,7 @@ await t("Cockpit: Gruppen wie im Menue, Fortschritt, naechster Punkt, Satz zum A
   });
   assert.equal(k.kind, "einrichtung");
   assert.deepEqual(k.gruppen.map((g) => g.titel), ["Meine Praxis", "CalendR", "Benachrichtigungen", "Für Sie"]);
-  assert.equal(k.gesamt, 12);
+  assert.equal(k.gesamt, 11);
   assert.equal(k.erledigt, 9);
   assert.equal(k.naechster, "benachrichtigungen");
   assert.equal(k.gruppen[3].punkte[1].wert, "4,5 h pro Woche");
@@ -553,55 +553,6 @@ await t("Zusatzmodule: eigene Gruppe, zaehlen nicht zum Fortschritt; modul liest
   assert.match(leer.sagen, /noch nicht eingerichtet/);
   assert.equal((await einrichtung("c1", { aktion: "modul", modul: "xyz" }, { deps, mitUndo })).status, "rueckfrage");
   assert.equal(pruefeAufrufer({ auth: { kind: "user", userId: "u" }, aktion: "modul" }).ok, true);
-});
-
-await t("Meine Behandlungsgruende: je Behandler in seinen Sprechzeiten, gemerkt fuer spaeter, zuruecknehmbar", async () => {
-  assert.deepEqual(gruendeZuordnen(["kontrolle", "Kontrolle", "Gibtsnicht"], [{ id: "g1", name: "Kontrolle" }]), { treffer: [{ id: "g1", name: "Kontrolle" }], unbekannt: ["Gibtsnicht"] });
-  assert.deepEqual(slotsMitGruenden([{ id: "s", allowedVisitMotives: [{ visitMotiveId: "g1", patientTypes: ["private"] }] }], ["g1", "g2"])[0].allowedVisitMotives,
-    [{ visitMotiveId: "g1", patientTypes: ["private"] }, { visitMotiveId: "g2", patientTypes: ["all"] }]);
-  const { daten, deps } = attrappe();
-  daten.nutzer.u1 = { id: "u1", calendarIds: ["k1"], role: "doctor" };
-  daten.nutzer.u2 = { id: "u2", calendarIds: ["k2"], role: "doctor" };
-  const slot = (id) => ({ id, allowedVisitMotives: [{ visitMotiveId: "g1", patientTypes: ["all"] }, { visitMotiveId: "g2", patientTypes: ["all"] }] });
-  daten.kalender.k1 = { id: "k1", userId: "u1", availabilitySlots: [slot("clara-1-0-a")] };
-  daten.kalender.k2 = { id: "k2", userId: "u2", availabilitySlots: [slot("clara-1-0-b")] };
-  daten.gruende = { g1: { id: "g1", name: "Kontrolle", duration: 15, allowOnlineBooking: true, cardinality: 1 },
-    g2: { id: "g2", name: "Implantat Beratung", duration: 30, allowOnlineBooking: true, cardinality: 2 },
-    g3: { id: "g3", name: "Schmerz", duration: 15, allowOnlineBooking: false, cardinality: 3 } };
-  const l = await einrichtung("c1", { aktion: "meine_gruende", userId: "u1" }, { deps, mitUndo });
-  assert.equal(l.status, "auswahl");
-  assert.equal(l.card.kind, "auswahl");
-  assert.deepEqual(l.card.optionen.map((o) => [o.text, !!o.gewaehlt]), [["Kontrolle", true], ["Implantat Beratung", true], ["Schmerz", false]]);
-  assert.equal((await einrichtung("c1", { aktion: "meine_gruende", userId: "u1", gruende: ["Bleaching"] }, { deps, mitUndo })).status, "rueckfrage");
-  const v = await einrichtung("c1", { aktion: "meine_gruende", userId: "u1", gruende: ["Kontrolle", "Schmerz"] }, { deps, mitUndo });
-  assert.equal(v.status, "vorschau");
-  assert.equal(daten.kalender.k1.availabilitySlots[0].allowedVisitMotives.length, 2);
-  const r = await einrichtung("c1", { aktion: "meine_gruende", userId: "u1", gruende: ["Kontrolle", "Schmerz"], bestaetigt: true }, { deps, mitUndo });
-  assert.equal(r.status, "ok");
-  assert.deepEqual(daten.kalender.k1.availabilitySlots[0].allowedVisitMotives.map((m) => m.visitMotiveId), ["g1", "g3"]);
-  assert.equal(daten.kalender.k2.availabilitySlots[0].allowedVisitMotives.length, 2); // Kollege bleibt
-  assert.deepEqual(daten.liste.gruendeJeBehandler, { u1: ["g1", "g3"] });
-  // Praxis schaltet einen Grund online: der Behandler mit eigener Wahl bekommt ihn nicht ungefragt
-  daten.gruende.g4 = { id: "g4", name: "PZR", duration: 60, allowOnlineBooking: false, cardinality: 4 };
-  await einrichtung("c1", { aktion: "besuchsgruende", aenderungen: [{ name: "PZR", online: true }], bestaetigt: true }, { deps, mitUndo });
-  assert.ok(!daten.kalender.k1.availabilitySlots[0].allowedVisitMotives.some((m) => m.visitMotiveId === "g4"));
-  assert.ok(daten.kalender.k2.availabilitySlots[0].allowedVisitMotives.some((m) => m.visitMotiveId === "g4"));
-  await zuruecknehmen("c1", r.undo, { einrichtungZurueck: (c, u) => einrichtungZurueck(c, u, deps) });
-  assert.equal(daten.kalender.k1.availabilitySlots[0].allowedVisitMotives.length, 2);
-  assert.equal(daten.liste.gruendeJeBehandler.u1, undefined);
-  assert.equal(pruefeAufrufer({ auth: { kind: "user", userId: "u1" }, aktion: "meine_gruende" }).ok, true);
-});
-
-await t("Sprechzeiten uebernehmen die gemerkten Behandlungsgruende", async () => {
-  const { daten, deps } = attrappe();
-  daten.nutzer.u1 = { id: "u1", calendarIds: ["k1"], role: "doctor" };
-  daten.kalender.k1 = { id: "k1", userId: "u1", availabilitySlots: [] };
-  daten.buchbar = ["g1", "g2"];
-  daten.liste.gruendeJeBehandler = { u1: ["g2", "g9"] };
-  const v = await einrichtung("c1", { aktion: "sprechzeiten", userId: "u1", zeiten: MOFR }, { deps, mitUndo });
-  assert.match(v.sagen, /online 1 Besuchsgründe/);
-  await einrichtung("c1", { aktion: "sprechzeiten", userId: "u1", zeiten: MOFR, bestaetigt: true }, { deps, mitUndo });
-  assert.deepEqual(daten.kalender.k1.availabilitySlots[0].allowedVisitMotives.map((m) => m.visitMotiveId), ["g2"]);
 });
 
 console.log(`einrichtung: ${ok} Tests gruen`);

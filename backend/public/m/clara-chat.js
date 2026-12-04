@@ -530,7 +530,6 @@ function awStil() {
     .aw-kachel small { display: block; margin-top: 2px; font-weight: 600; font-size: 11px; color: #ff9db8; }
     .aw-fertig { width: 100%; height: 48px; margin-top: 10px; border: none; border-radius: 14px; color: #fff; font: 800 15px system-ui, sans-serif; cursor: pointer;
       background: linear-gradient(135deg,#ff4f9a,#e91e63); box-shadow: 0 10px 24px -8px rgba(233,30,99,.8); }
-    .aw-alle { margin: -2px 0 9px; padding: 7px 14px; border-radius: 999px; border: 1px solid rgba(207,163,255,.45); background: rgba(207,163,255,.08); color: #cfa3ff; font: 800 12px system-ui, sans-serif; letter-spacing: .04em; cursor: pointer; }
     .aw-fertig:disabled { opacity: .45; box-shadow: none; }
   `;
   document.head.appendChild(st);
@@ -543,7 +542,7 @@ function listeSatz(teile) {
 
 function mountAuswahl(host, card) {
   awStil();
-  const optionen = (Array.isArray(card?.optionen) ? card.optionen : []).slice(0, 80).map((o) => ({
+  const optionen = (Array.isArray(card?.optionen) ? card.optionen : []).slice(0, 40).map((o) => ({
     text: String(o?.text || ""), unter: String(o?.unter || ""), an: o?.gewaehlt === true,
   })).filter((o) => o.text);
   const mehrfach = card?.mehrfach === true;
@@ -553,7 +552,6 @@ function mountAuswahl(host, card) {
     const geaendert = optionen.map((o) => o.an).join(",") !== vorher;
     host.innerHTML = `<div class="aw">
       ${card?.heading ? `<div class="aw-frage">${escapeHtml(String(card.heading))}</div>` : ""}
-      ${mehrfach && card?.alleKnopf === true && optionen.length > 3 ? `<button type="button" class="aw-alle" data-aw-alle>${optionen.every((o) => o.an) ? "Keine" : "Alle"} wählen</button>` : ""}
       <div class="aw-kacheln">${optionen.map((o, i) => `<button type="button" class="aw-kachel${o.an ? " an" : ""}" data-aw="${i}">${escapeHtml(o.text)}${o.unter ? `<small>${escapeHtml(o.unter)}</small>` : ""}</button>`).join("")}</div>
       ${mehrfach && satz && optionen.length ? `<button type="button" class="aw-fertig" data-aw-fertig ${geaendert ? "" : "disabled"}>Fertig · ${optionen.filter((o) => o.an).length} gewählt</button>` : ""}
     </div>`;
@@ -561,18 +559,11 @@ function mountAuswahl(host, card) {
   zeichnen();
   if (!satz) return;
   for (const art of ["touchstart", "touchend"]) {
-    host.addEventListener(art, (e) => { if (e.target.closest?.("[data-aw], [data-aw-fertig], [data-aw-alle]")) e.stopPropagation(); }, { passive: true });
+    host.addEventListener(art, (e) => { if (e.target.closest?.("[data-aw], [data-aw-fertig]")) e.stopPropagation(); }, { passive: true });
   }
   host.addEventListener("click", (e) => {
     const fertig = e.target.closest?.("[data-aw-fertig]");
     const k = e.target.closest?.("[data-aw]");
-    if (e.target.closest?.("[data-aw-alle]")) {
-      e.stopPropagation();
-      const an = !optionen.every((o) => o.an);
-      optionen.forEach((o) => { o.an = an; });
-      zeichnen();
-      return;
-    }
     if (!fertig && !k) return;
     e.stopPropagation();
     if (fertig) {
