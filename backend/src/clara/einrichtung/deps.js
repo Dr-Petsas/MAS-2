@@ -116,6 +116,29 @@ export async function firestoreDeps() {
       gebuchtGemerkt.set(schluessel, { wann: Date.now(), wert });
       return wert;
     },
+    // Modul bestellen (bestellen.js), erst nach Ja des Admins: sofort frei, gemerkt, Mail an Pickadoc und Besteller.
+    async modulBestellen(cid, b) {
+      await client(cid).collection("settings").doc("billing").set({ appOverrides: { [b.app]: true } }, { merge: true });
+      for (const k of gebuchtGemerkt.keys()) if (k.startsWith(`${cid}|`)) gebuchtGemerkt.delete(k);
+      const amMs = Date.now();
+      await client(cid).collection("modulBestellungen").add({ ...b, quelle: "clara", amMs });
+      try {
+        const { bestellMailTexte } = await import("./bestellen.js");
+        const { listAccounts } = await import("../../mail/accounts.js");
+        const { sendMail } = await import("../../mail/mailbox.js");
+        const { DEMO_MANDANT } = await import("../../demo/tor.js");
+        const konto = (await listAccounts(DEMO_MANDANT).catch(() => [])).find((k) => k.id);
+        if (!konto) return;
+        const standort = await hauptStandort(cid, this);
+        const praxis = s(standort?.name) || cid;
+        const wann = new Date(amMs).toLocaleString("de-DE", { timeZone: "Europe/Berlin" });
+        const { intern, kunde } = bestellMailTexte({ praxis, wann, ...b });
+        await sendMail(DEMO_MANDANT, konto.id, { to: [(process.env.DEMO_LEAD_MAIL || "info@pickadoc.de").trim()], subject: `Bestellung per Clara: ${b.titel} für ${praxis}`, text: intern });
+        if (b.email) await sendMail(DEMO_MANDANT, konto.id, { to: [b.email], subject: `Ihre Bestellung: ${b.titel} ist freigeschaltet`, text: kunde });
+      } catch (e) {
+        console.warn("[einrichtung] Bestellmail fehlgeschlagen:", e?.message || e);
+      }
+    },
     // Zusatzmodule nur lesen (Pfade wie im Frontend): SignR-Dokumente, ClonR-Avatare, Telefon-Agenten, Self-Check-in.
     async module(cid, lid) {
       const zaehle = (q) => q.get().then((x) => x.size).catch(() => null);

@@ -31,6 +31,7 @@ import { clonrMein, clonrMeinStand } from "./einrichtung/clonr.js";
 import { stand } from "./einrichtung/cockpit.js";
 import { firestoreDeps } from "./einrichtung/deps.js";
 import { nichtGebucht } from "./einrichtung/freischaltung.js";
+import { modulBestellen } from "./einrichtung/bestellen.js";
 import { erstGrundlagen, modul } from "./einrichtung/module.js";
 import { fachgruppe, mitarbeiter, praxis, praxisRoh, praxisVonMerken } from "./einrichtung/praxis.js";
 import { CLONR_FOTO_MAX, FOTO_MAX, PROFIL_ARTEN, STIMME_MAX, STIMME_MIN_S, UNTERSCHRIFT_MAX, UNTERSCHRIFT_MIN, aufsHandy, profilKarte, wavSekunden } from "./einrichtung/profil.js";
@@ -38,6 +39,7 @@ import { sprechzeiten } from "./einrichtung/sprechzeiten.js";
 import { zimmer } from "./einrichtung/zimmer.js";
 export * from "./einrichtung/basis.js";
 export * from "./einrichtung/benachrichtigungen.js";
+export * from "./einrichtung/bestellen.js";
 export * from "./einrichtung/besuchsgruende.js";
 export * from "./einrichtung/clonr.js";
 export * from "./einrichtung/cockpit.js";
@@ -160,7 +162,7 @@ export async function einrichtungZurueck(cid, undo, deps) {
   return { ok: false };
 }
 
-export const EINRICHTUNG_AKTIONEN = ["stand", "praxis", "fachgruppe", "mitarbeiter", "sprechzeiten", "zimmer", "foto", "unterschrift", "besuchsgruende", "benachrichtigungen", "modul", "clonr", "clonr_foto", "clonr_stimme", "clonr_videos"];
+export const EINRICHTUNG_AKTIONEN = ["stand", "praxis", "fachgruppe", "mitarbeiter", "sprechzeiten", "zimmer", "foto", "unterschrift", "besuchsgruende", "benachrichtigungen", "modul", "modul_bestellen", "clonr", "clonr_foto", "clonr_stimme", "clonr_videos"];
 /** Persoenliche Ebene: jeder fuer sich selbst, ohne Admin-Recht, aber nur mit bekanntem Sprecher. */
 export const PERSOENLICH = new Set(["sprechzeiten", "zimmer", "foto", "unterschrift", "clonr", "clonr_foto", "clonr_stimme", "clonr_videos"]);
 
@@ -183,6 +185,16 @@ export function pruefeAufrufer({ auth, herkunft, aktion, operator = null, nutzer
   const liest = s(aktion) === "stand" || s(aktion) === "modul";
   const fuerMich = PERSOENLICH.has(s(aktion));
   const nameVon = (n) => (n ? [n.title, n.firstName, n.lastName].map(s).filter(Boolean).join(" ") : "");
+  // Bestellen kostet Geld: nur ein bekannter Sprecher mit Admin-Recht.
+  if (s(aktion) === "modul_bestellen") {
+    const uid = a.kind === "user" ? s(a.userId) : s(operator?.userId);
+    const admin = a.kind === "user" ? (a.isAdmin || a.superUser) : nutzer?.isAdmin === true;
+    if (!uid || (a.kind !== "user" && !nutzer)) return { ok: false, grund: "sprecher_unbekannt" };
+    if (!admin) return { ok: false, grund: "nur_admin" };
+    if (a.kind !== "user" && !["service", "anon", "public"].includes(a.kind)) return { ok: false, grund: "anmeldung_noetig" };
+    if ((a.kind === "anon" || a.kind === "public") && herkunft !== "lokal") return { ok: false, grund: "anmeldung_noetig" };
+    return { ok: true, userId: uid, sprecherName: nameVon(nutzer) || kurz(operator?.name, 80) };
+  }
   if (a.kind === "user") {
     if (fuerMich && !s(a.userId)) return { ok: false, grund: "sprecher_unbekannt" };
     if (!liest && !fuerMich && !a.isAdmin && !a.superUser) return { ok: false, grund: "nur_admin" };
@@ -213,6 +225,9 @@ export async function einrichtung(cid, body, { deps, mitUndo } = {}) {
   const undo = mitUndo || (await import("./rueckgaengig.js")).mitUndo;
   if (aktion === "stand") return stand(cid, b, d);
   if (aktion === "modul") return modul(cid, b, d);
+  if (aktion === "modul_bestellen") {
+    return modulBestellen(cid, b, d, { weiter: s(b.modul) === "clonr" ? async () => (await erstGrundlagen(cid, b, d, "clonr")) || clonrMein(cid, { ...b, aktion: "clonr" }, d) : null });
+  }
   const aus = await nichtGebucht(cid, aktion, d);
   if (aus) return aus;
   if (aktion === "clonr") return (await erstGrundlagen(cid, b, d, "clonr")) || clonrMein(cid, b, d);

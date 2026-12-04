@@ -4,6 +4,7 @@
 import { hauptStandort, listeSatzDe, s } from "./basis.js";
 import { clonrMein } from "./clonr.js";
 import { stand } from "./cockpit.js";
+import { angebotSatz } from "./bestellen.js";
 import { APP_NAME, MODUL_APP, appsLesen, nichtGebuchtSatz } from "./freischaltung.js";
 
 // Module mit ihrem Stand. Eingerichtet wird SignR, Telefon und Self-Check-in heute am PC; ClonR macht Clara selbst.
@@ -68,7 +69,11 @@ export async function modul(cid, body, d) {
   if (!standort) return { ok: false, status: "fehler", grund: "kein_standort", sagen: "Ich finde für diese Praxis noch keinen Standort." };
   const app = key === "calendr" ? "calendr" : MODUL_APP[key];
   const apps = await appsLesen(cid, standort.id, d);
-  if (!apps[app]) return { ok: true, status: "nicht_gebucht", modul: key, app, sagen: nichtGebuchtSatz(app) };
+  if (!apps[app]) {
+    const aerzte = (await d.mitarbeiter(cid).catch(() => [])).filter((u) => s(u.role) === "doctor").length || 1;
+    const angebot = angebotSatz(app, aerzte);
+    return { ok: true, status: "nicht_gebucht", modul: key, app, bestellbar: !!angebot, sagen: angebot || nichtGebuchtSatz(app) };
+  }
   if (key === "calendr") return stand(cid, body, d);
   if (key === "clonr") return (await erstGrundlagen(cid, body, d, "clonr")) || clonrMein(cid, { ...body, aktion: "clonr" }, d);
   const m = MODULE[key];

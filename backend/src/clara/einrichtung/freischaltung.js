@@ -112,5 +112,9 @@ export async function nichtGebucht(cid, aktion, d, lid = "") {
   if (!app || !d?.gebucht) return null;
   const apps = await appsLesen(cid, lid, d);
   if (apps[app]) return null;
-  return { ok: false, status: "nicht_gebucht", grund: "app_aus", app, sagen: nichtGebuchtSatz(app) };
+  // Bestellbar (bestellen.js): Clara bietet es mit Preis an, statt aufs Team zu verweisen.
+  const { angebotSatz } = await import("./bestellen.js");
+  const aerzte = d.mitarbeiter ? (await d.mitarbeiter(cid).catch(() => [])).filter((u) => u.role === "doctor").length || 1 : 1;
+  const angebot = angebotSatz(app, aerzte);
+  return { ok: false, status: "nicht_gebucht", grund: "app_aus", app, bestellbar: !!angebot, sagen: angebot || nichtGebuchtSatz(app) };
 }
