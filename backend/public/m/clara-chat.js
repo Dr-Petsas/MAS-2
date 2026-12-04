@@ -198,9 +198,12 @@ function mountSprechzeitenWoche(host, card) {
     }
     const knopf = (attr, text, haupt) => `<button type="button" ${attr} style="flex:${haupt ? 1.5 : 1};height:50px;border-radius:14px;border:${haupt ? "none" : "1px solid rgba(255,255,255,.16)"};background:${haupt ? `linear-gradient(135deg,${SZ_ROSA},${SZ_MAGENTA})` : "rgba(255,255,255,.06)"};color:#fff;font:800 15px system-ui,sans-serif;${haupt ? "box-shadow:0 10px 24px -8px rgba(233,30,99,.8)" : ""}">${text}</button>`;
     const pfeil = (r, z) => `<button type="button" data-tag-schritt="${r}" aria-label="${r < 0 ? "Vortag" : "Folgetag"}" style="width:42px;height:42px;border-radius:12px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:#fff;font-size:20px">${z}</button>`;
-    ebene.innerHTML = `<div data-sz-zu style="position:absolute;inset:0;background:rgba(4,6,14,.6);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);animation:sz-hinter .2s ease"></div>
+    // Einblenden nur beim Oeffnen, nicht bei jedem Neuzeichnen (Ziehen, Werkzeuge, Tageswechsel).
+    const erst = !ebene.dataset.gezeigt;
+    ebene.dataset.gezeigt = "1";
+    ebene.innerHTML = `<div data-sz-zu style="position:absolute;inset:0;background:rgba(4,6,14,.6);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);${erst ? "animation:sz-hinter .2s ease" : ""}"></div>
       <div style="position:absolute;left:12px;right:12px;top:max(14px,env(safe-area-inset-top));bottom:max(14px,env(safe-area-inset-bottom));border-radius:24px;display:flex;flex-direction:column;overflow:hidden;color:#fff;font-family:Inter,system-ui,sans-serif;
-        background:radial-gradient(120% 70% at 50% 0%, #2a1030 0%, #0b1020 50%, #060a14 100%);border:1px solid rgba(255,255,255,.1);box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 60px -20px rgba(233,30,99,.5);animation:sz-rein .28s cubic-bezier(.2,.9,.3,1.2)">
+        background:radial-gradient(120% 70% at 50% 0%, #2a1030 0%, #0b1020 50%, #060a14 100%);border:1px solid rgba(255,255,255,.1);box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 60px -20px rgba(233,30,99,.5);${erst ? "animation:sz-rein .28s cubic-bezier(.2,.9,.3,1.2)" : ""}">
         <div style="display:flex;align-items:center;gap:10px;padding:16px 16px 12px">
           ${pfeil(-1, "‹")}
           <div style="flex:1;text-align:center">
@@ -215,9 +218,39 @@ function mountSprechzeitenWoche(host, card) {
           <div style="position:relative">${achse}</div>
           <div data-tagspalte style="position:relative;border-radius:14px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.07)">${linien(.06)}${inhalt}${p.length ? "" : `<div style="position:absolute;inset:0;display:grid;place-items:center;color:rgba(231,237,246,.5);font-size:14px;text-align:center;padding:20px">Keine Sprechzeit.<br>Sagen Sie Clara zum Beispiel:<br>„${escapeHtml(t.tag)} 8 bis 12 Uhr“</div>`}</div>
         </div>
+        <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:0 16px 8px">${werkzeuge(p).map(([w, text]) => `<button type="button" data-sz-werk="${w}" style="height:34px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,79,154,.45);background:rgba(255,79,154,.1);color:#ffd1e4;font:700 12.5px system-ui,sans-serif">${text}</button>`).join("")}</div>
         <div style="padding:0 16px 6px;font-size:12px;color:rgba(231,237,246,.55);text-align:center">Kanten ziehen oder Clara sagen, was sich ändern soll.</div>
         <div style="display:flex;gap:10px;padding:8px 16px 16px">${knopf("data-sz-zu", "Abbrechen", false)}${knopf("data-sz-fertig", "Fertig", true)}</div>
       </div>`;
+  }
+
+  // Finger-Werkzeuge im Tag (Michael: bequem einstellen): Tag frei, Sprechzeit anlegen, Pause rein/raus.
+  function werkzeuge(p) {
+    if (!p.length) return [["neu", "+ Sprechzeit"]];
+    const w = [];
+    if (p.length > 2) w.push(["ohnepause", "Pause weg"]);
+    else if (p[1] - p[0] >= 90) w.push(["pause", "+ Pause"]);
+    w.push(["frei", "Tag frei"]);
+    return w;
+  }
+  function werkzeug(w) {
+    const t = tage[tagNr];
+    const p = t.punkte;
+    if (w === "frei") t.punkte = [];
+    else if (w === "ohnepause") t.punkte = [p[0], p[p.length - 1]];
+    else if (w === "neu") {
+      // Wie der naechste Tag davor mit Sprechzeit, sonst ein Vormittag zum Zurechtziehen.
+      let vor = null;
+      for (let i = 1; i < tage.length && !vor; i++) { const x = tage[(tagNr - i + tage.length) % tage.length]; if (x.punkte.length) vor = x.punkte; }
+      t.punkte = vor ? [...vor] : [Math.max(start, 8 * 60), Math.min(ende, 12 * 60)];
+    } else if (w === "pause" && p.length === 2) {
+      const dauer = p[1] - p[0] >= 180 ? 60 : 30;
+      const mitte = Math.round((p[0] + p[1]) / 2 / 15) * 15;
+      const a = Math.max(p[0] + 15, mitte - dauer / 2), z = Math.min(p[1] - 15, a + dauer);
+      t.punkte = [p[0], a, z, p[1]];
+    } else return;
+    t.geaendert = true;
+    zeichnenTag();
   }
 
   function vordergrund(nr) {
@@ -242,6 +275,8 @@ function mountSprechzeitenWoche(host, card) {
     ebene.addEventListener("click", (e) => {
       if (e.target.closest("[data-sz-fertig]")) return schliessen(true);
       if (e.target.closest("[data-sz-zu]")) return schliessen(false);
+      const werk = e.target.closest("[data-sz-werk]");
+      if (werk) { werkzeug(werk.dataset.szWerk); return; }
       const schritt = e.target.closest("[data-tag-schritt]");
       if (schritt) { tagNr = (tagNr + Number(schritt.dataset.tagSchritt) + tage.length) % tage.length; zeichnenTag(); return; }
       const wahl = e.target.closest("[data-tag-wahl]");
