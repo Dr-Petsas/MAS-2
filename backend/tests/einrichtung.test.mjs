@@ -230,7 +230,8 @@ await t("Sprechzeiten: Vorschau, dann nur im eigenen Kalender schreiben, zurueck
   assert.match(v.sagen, /bisherigen Sprechzeiten ersetze ich/);
   assert.equal(v.card.kind, "sprechzeiten");
   assert.equal(v.card.woche.length, 7);
-  assert.deepEqual(v.card.woche[0], { tag: "Montag", bloecke: [{ von: "08:00", bis: "12:00" }] });
+  assert.deepEqual(v.card.woche[0], { tag: "Montag", bloecke: [{ von: "08:00", bis: "12:00" }], geaendert: true });
+  assert.equal(v.card.woche[1].geaendert, false);
   assert.deepEqual(v.card.woche[1].bloecke, []);
   assert.deepEqual(daten.kalender.k1.availabilitySlots, [{ id: "alt" }]);
   const r = await einrichtung("c1", { aktion: "sprechzeiten", userId: "u1", zeiten: MOFR, bestaetigt: true }, { deps, mitUndo });
@@ -247,6 +248,13 @@ await t("Sprechzeiten: Vorschau, dann nur im eigenen Kalender schreiben, zurueck
   assert.deepEqual(daten.kalender.k1.availabilitySlots, [{ id: "alt" }]);
   assert.equal(daten.kalender.k1.openingHours.enabled, false);
   assert.equal((await einrichtungZurueck("c1", r.undo, deps)).ok, false);
+});
+
+await t("Sprechzeiten: Karte markiert nur geaenderte Tage", async () => {
+  const { daten, deps } = mitKalender();
+  daten.kalender.k1.availabilitySlots = [{ isRepeating: true, startDate: "2026-01-05", startTime: { hour: 8, minute: 0 }, endTime: { hour: 12, minute: 0 } }];
+  const v = await einrichtung("c1", { aktion: "sprechzeiten", userId: "u1", zeiten: MOFR }, { deps, mitUndo });
+  assert.deepEqual(v.card.woche.map((x) => x.geaendert), [false, false, false, false, true, false, false]);
 });
 
 await t("Sprechzeiten: ohne Sprecher, ohne eigenen Kalender, ohne Besuchsgruende abgelehnt", async () => {

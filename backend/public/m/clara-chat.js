@@ -76,16 +76,20 @@ function sprechzeitenWocheHtml(woche) {
       `<span style="position:absolute;top:0;bottom:0;left:${pos(b.a)};width:calc(${pos(b.z)} - ${pos(b.a)});border-radius:5px;background:linear-gradient(90deg,#2ee6c8,#25c7ad);box-shadow:0 0 10px rgba(46,230,200,.35)"></span>`).join("");
     const text = bloecke.length ? bloecke.map((b) => b.text).join(" · ") : "frei";
     const offen = bloecke.length > 0;
-    return `<div style="display:grid;grid-template-columns:30px 1fr 92px;align-items:center;gap:8px;min-height:24px">
-      <b style="font-size:12px;color:${offen ? "#e7edf6" : "rgba(231,237,246,.45)"}">${escapeHtml(String(t?.tag || "").slice(0, 2))}</b>
+    // Beim Sprechen geaenderte Tage leuchten (Vorschau gegen den gespeicherten Kalender).
+    const neu = t?.geaendert === true;
+    const farbe = neu ? "#cfa3ff" : offen ? "#e7edf6" : "rgba(231,237,246,.45)";
+    return `<div style="display:grid;grid-template-columns:30px 1fr 92px;align-items:center;gap:8px;min-height:24px;margin:0 -6px;padding:0 6px;border-radius:8px;${neu ? "background:rgba(207,163,255,.10);box-shadow:inset 2px 0 0 #cfa3ff" : ""}">
+      <b style="font-size:12px;color:${farbe}">${escapeHtml(String(t?.tag || "").slice(0, 2))}</b>
       <span style="position:relative;height:14px;border-radius:5px;background:rgba(255,255,255,.07)">${balken}</span>
-      <span style="font-size:11.5px;text-align:right;white-space:nowrap;color:${offen ? "#e7edf6" : "rgba(231,237,246,.45)"}">${escapeHtml(text)} ${offen ? "Uhr" : ""}</span>
+      <span style="font-size:11.5px;text-align:right;white-space:nowrap;color:${farbe}">${escapeHtml(text)} ${offen ? "Uhr" : ""}</span>
     </div>`;
   }).join("");
   return `<div class="card-woche" style="display:flex;flex-direction:column;gap:5px">
     <div style="display:grid;grid-template-columns:30px 1fr 92px;gap:8px"><span></span>
       <span style="position:relative;height:13px;font-size:10px;color:rgba(231,237,246,.5)">${skala}</span><span></span></div>
     ${zeilen}
+    ${tage.some((t) => t?.geaendert === true) ? '<div style="margin-top:4px;font-size:10.5px;color:#cfa3ff">▍ geändert gegenüber Ihrem Kalender</div>' : ""}
   </div>`;
 }
 

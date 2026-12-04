@@ -577,17 +577,34 @@ const hhmm = (x) => `${String(x.hour).padStart(2, "0")}:${String(x.minute).padSt
  * Karte fuer die Kartenseite der Clara-App (Flipscreen): die Woche Montag bis Sonntag wie in den Einstellungen,
  * je Tag die Zeitbloecke als Balken (clara-chat.js zeichnet kind "sprechzeiten"). Rein, damit testbar.
  */
-export function sprechzeitenKarte(bloecke, { kalenderName = "", vorschau = false, ersetzt = false } = {}) {
+/** Bisherige woechentliche Sprechzeiten eines Kalenders als Text je Wochentag ("08:00-12:00 14:00-18:00"). */
+export function bisherigeJeTag(slots) {
+  const je = {};
+  for (const sl of Array.isArray(slots) ? slots : []) {
+    if (!sl?.isRepeating || !sl.startTime || !sl.endTime) continue;
+    const d = new Date(`${s(sl.startDate)}T12:00:00Z`);
+    if (Number.isNaN(d.getTime())) continue;
+    const w = WOCHENTAGE.find((x) => x.js === d.getUTCDay());
+    if (!w) continue;
+    (je[w.key] = je[w.key] || []).push(`${hhmm(sl.startTime)}-${hhmm(sl.endTime)}`);
+  }
+  return Object.fromEntries(Object.entries(je).map(([k, v]) => [k, v.sort().join(" ")]));
+}
+
+export function sprechzeitenKarte(bloecke, { kalenderName = "", vorschau = false, ersetzt = false, bisher = null } = {}) {
   return {
     kind: "sprechzeiten",
     tag: vorschau ? "Einrichtung · Vorschau" : "Einrichtung · eingetragen",
     title: kalenderName ? `Sprechzeiten ${kalenderName}` : "Ihre Sprechzeiten",
     subtitle: vorschau ? `Bitte prüfen und Clara mit Ja bestätigen${ersetzt ? " (ersetzt die bisherigen)" : ""}` : "Im Kalender eingetragen, online buchbar",
     heading: "Woche",
-    woche: WOCHENTAGE.map((w) => ({
-      tag: w.label,
-      bloecke: bloecke.filter((b) => b.tag === w.key).map((b) => ({ von: hhmm(b.von), bis: hhmm(b.bis) })),
-    })),
+    // Vorschau: Tage, die sich gegenueber dem Kalender aendern, markiert (die Karte laeuft beim Sprechen mit).
+    woche: WOCHENTAGE.map((w) => {
+      const eigene = bloecke.filter((b) => b.tag === w.key).map((b) => ({ von: hhmm(b.von), bis: hhmm(b.bis) }));
+      const tag = { tag: w.label, bloecke: eigene };
+      if (vorschau && bisher) tag.geaendert = eigene.map((b) => `${b.von}-${b.bis}`).sort().join(" ") !== (bisher[w.key] || "");
+      return tag;
+    }),
     footer: vorschau ? "Noch nichts gespeichert" : "Rückgängig: „doch nicht“ zu Clara sagen",
   };
 }
@@ -619,7 +636,7 @@ async function sprechzeiten(cid, body, d, { mitUndo }) {
   if (!istJa(body.bestaetigt)) {
     return {
       ok: true, status: "vorschau", bestaetigungNoetig: true, zeiten: bloecke, kalender: kalenderName,
-      card: sprechzeitenKarte(bloecke, { kalenderName, vorschau: true, ersetzt }),
+      card: sprechzeitenKarte(bloecke, { kalenderName, vorschau: true, ersetzt, bisher: bisherigeJeTag(k.availabilitySlots) }),
       sagen: `Ich trage in Ihrem Kalender${kalenderName ? ` ${kalenderName}` : ""} diese Sprechzeiten ein: ${text}.${ersetzt ? " Die bisherigen Sprechzeiten ersetze ich." : ""} Patienten können dann online alle ${buchbar.length} Besuchsgründe buchen. Soll ich?`,
     };
   }
