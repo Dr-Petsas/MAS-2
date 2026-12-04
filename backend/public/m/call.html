@@ -451,7 +451,7 @@
     .mail-box .mail-meldung { min-height: 18px; margin-top: 8px; font-size: 14px; color: #8a1f1f; }
     @keyframes hkpRein { from { transform: translateY(24px); opacity: 0; } to { transform: none; opacity: 1; } }
     /* Einrichtung: Foto und Unterschrift am Handy (Michael 04.12.2026), dunkel wie die Sprechzeiten-Karte */
-    .card[data-kind="profil_foto"], .card[data-kind="unterschrift"] { cursor: pointer; }
+    .card[data-kind="profil_foto"], .card[data-kind="clonr_foto"], .card[data-kind="unterschrift"] { cursor: pointer; }
     .pf-sheet { position: fixed; inset: 0; z-index: 62; display: flex; align-items: flex-end; justify-content: center; background: rgba(4,6,14,.6); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
     .pf-sheet.hidden { display: none; }
     .pf-box { width: 100%; max-width: 520px; box-sizing: border-box; color: #fff; font-family: Inter, system-ui, sans-serif;
@@ -464,6 +464,8 @@
     .pf-foto { width: 220px; height: 220px; border-radius: 50%; overflow: hidden; display: grid; place-items: center;
       background: rgba(255,255,255,.04); border: 2px dashed rgba(255,79,154,.5); box-shadow: 0 0 40px -10px rgba(233,30,99,.6); }
     .pf-foto img { width: 100%; height: 100%; object-fit: cover; }
+    .pf-foto.ist-hoch { width: 200px; height: 260px; border-radius: 22px; }
+    .pf-foto.ist-hoch img { object-fit: contain; background: #fff; }
     .pf-foto span { font-size: 13px; color: rgba(231,237,246,.55); text-align: center; padding: 20px; }
     .pf-pad { position: relative; width: 100%; height: 200px; border-radius: 16px; background: #fbf7fa; box-shadow: inset 0 0 0 1px rgba(255,79,154,.35), 0 0 30px -10px rgba(233,30,99,.6); touch-action: none; }
     .pf-pad canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; }
@@ -686,7 +688,7 @@
   <script type="module">
     import { Room, RoomEvent, Track } from "https://cdn.jsdelivr.net/npm/livekit-client@2.7.5/dist/livekit-client.esm.mjs";
     // ?v= bustet den HTTP-Cache installierter PWAs beim Modul-Update.
-    import { mountClaraChat, renderOverviewCard } from "/m/clara-chat.js?v=karten-19";
+    import { mountClaraChat, renderOverviewCard } from "/m/clara-chat.js?v=karten-21";
     import { mountLisaLive } from "/m/lisa-live.js?v=9";
     import { bindCrewChips } from "/m/crew.js?v=1";
 
@@ -991,7 +993,7 @@
       if (card?.kind === "hkp" || card?.kind === "befund") hkpOeffnen(card);
       else hkpSchliessen(false);
       if (card?.kind === "email_eingabe" && card.offen !== false) mailOeffnen(card);
-      if ((card?.kind === "profil_foto" || card?.kind === "unterschrift") && card.offen !== false) pfOeffnen(card);
+      if ((card?.kind === "profil_foto" || card?.kind === "clonr_foto" || card?.kind === "unterschrift") && card.offen !== false) pfOeffnen(card);
       if (card?.kind === "lisa_live" || card?.kind === "lisa_sms") lisaLive.start(card);
       if (typeof noteCrew === "function") noteCrew({ card });
     }
@@ -1150,10 +1152,13 @@
     }
     function pfOeffnen(card) {
       if (!pf.el) return;
-      const foto = card?.kind === "profil_foto";
+      const clonr = card?.kind === "clonr_foto";
+      const foto = card?.kind === "profil_foto" || clonr;
       pf.card = card; pf.bild = ""; pf.meldung.textContent = ""; pf.ok.disabled = true;
-      pf.titel.textContent = foto ? "Ihr Foto" : "Ihre Unterschrift";
-      pf.text.textContent = foto ? "Für Ihren Kalender und die Online-Buchung. Ruhiger Hintergrund, gutes Licht." : "Mit dem Finger auf das Feld schreiben. Sie erscheint auf Ihren Dokumenten.";
+      pf.titel.textContent = clonr ? "Foto für ClonR" : foto ? "Ihr Foto" : "Ihre Unterschrift";
+      pf.text.textContent = clonr ? "Daraus entsteht Ihr sprechender Avatar. Frontal, Schultern sichtbar, ruhiger Hintergrund, gutes Licht."
+        : foto ? "Für Ihren Kalender und die Online-Buchung. Ruhiger Hintergrund, gutes Licht." : "Mit dem Finger auf das Feld schreiben. Sie erscheint auf Ihren Dokumenten.";
+      pf.foto.classList.toggle("ist-hoch", clonr);
       pf.foto.classList.toggle("pf-hidden", !foto);
       pf.pad.classList.toggle("pf-hidden", foto);
       pf.neu.textContent = foto ? "Kamera" : "Löschen";
@@ -1165,7 +1170,7 @@
     function pfSchliessen() { pf.el?.classList.add("hidden"); pf.card = null; }
     pf.ab?.addEventListener("click", pfSchliessen);
     pf.neu?.addEventListener("click", () => {
-      if (pf.card?.kind === "profil_foto") { pf.datei.value = ""; pf.datei.click(); return; }
+      if (pf.card?.kind === "profil_foto" || pf.card?.kind === "clonr_foto") { pf.datei.value = ""; pf.datei.click(); return; }
       pfPadBereit(); pf.ok.disabled = true; pf.meldung.textContent = "";
     });
     // Michael 04.12.2026: Foto auch aus der Galerie (zweites Feld ohne capture).
@@ -1178,14 +1183,22 @@
       const url = URL.createObjectURL(f);
       const img = new Image();
       img.onload = () => {
-        const k = Math.min(img.naturalWidth, img.naturalHeight);
         const c = document.createElement("canvas");
-        c.width = 512; c.height = 512;
         const g2 = c.getContext("2d");
-        g2.fillStyle = "#fff"; g2.fillRect(0, 0, 512, 512); // durchsichtige PNGs aus der Galerie nicht schwarz
-        g2.drawImage(img, (img.naturalWidth - k) / 2, (img.naturalHeight - k) / 2, k, k, 0, 0, 512, 512);
+        if (pf.card?.kind === "clonr_foto") {
+          // ClonR: ganzes Bild im Hochformat behalten, lange Seite hoechstens 1600 Pixel.
+          const f = Math.min(1, 1600 / Math.max(img.naturalWidth, img.naturalHeight));
+          c.width = Math.round(img.naturalWidth * f); c.height = Math.round(img.naturalHeight * f);
+          g2.fillStyle = "#fff"; g2.fillRect(0, 0, c.width, c.height);
+          g2.drawImage(img, 0, 0, c.width, c.height);
+        } else {
+          const k = Math.min(img.naturalWidth, img.naturalHeight);
+          c.width = 512; c.height = 512;
+          g2.fillStyle = "#fff"; g2.fillRect(0, 0, 512, 512); // durchsichtige PNGs aus der Galerie nicht schwarz
+          g2.drawImage(img, (img.naturalWidth - k) / 2, (img.naturalHeight - k) / 2, k, k, 0, 0, 512, 512);
+        }
         URL.revokeObjectURL(url);
-        pf.bild = c.toDataURL("image/jpeg", 0.86);
+        pf.bild = c.toDataURL("image/jpeg", pf.card?.kind === "clonr_foto" ? 0.9 : 0.86);
         pf.foto.innerHTML = "";
         const vorschau = new Image();
         vorschau.src = pf.bild;
@@ -1219,7 +1232,7 @@
     pf.ok?.addEventListener("click", async () => {
       const card = pf.card;
       if (!card) return;
-      const bild = card.kind === "profil_foto" ? pf.bild : pf.canvas.toDataURL("image/png");
+      const bild = card.kind === "profil_foto" || card.kind === "clonr_foto" ? pf.bild : pf.canvas.toDataURL("image/png");
       if (!bild) return;
       if (!device?.deviceId || !device?.deviceKey) { pf.meldung.textContent = "Dieses Handy ist nicht mit der Praxis gekoppelt."; return; }
       pf.ok.disabled = true;
@@ -1227,7 +1240,7 @@
       try {
         const r = await fetch("/clara/devices/profil", {
           method: "POST", headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ clientId, deviceId: device.deviceId, deviceKey: device.deviceKey, art: card.kind === "profil_foto" ? "foto" : "unterschrift", bild }),
+          body: JSON.stringify({ clientId, deviceId: device.deviceId, deviceKey: device.deviceKey, art: card.kind === "profil_foto" ? "foto" : card.kind === "clonr_foto" ? "clonr_foto" : "unterschrift", bild }),
         });
         const d = await r.json().catch(() => ({}));
         if (!r.ok || !d.ok) throw new Error(d.message || "Speichern hat nicht geklappt.");

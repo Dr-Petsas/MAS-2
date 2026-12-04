@@ -1,6 +1,6 @@
 // Praxis-Einrichtung mit Clara (04.12.2026). Start: node backend/tests/einrichtung.test.mjs
 import assert from "node:assert/strict";
-const { einrichtung, einrichtungZurueck, zimmerZuordnen, profilSpeichern, einrichtungsKarte, praxisKarte, teamKarte, besuchsgrundAenderungen, benachrichtigungenPatch, benachrichtigungenStand, offenePunkte, praxisFelder, mitarbeiterEingabe, pruefeAufrufer, sprechzeitenEingabe, sprechzeitenSagen, sprechzeitenKarte, arbeitszeitenAus } = await import("../src/clara/einrichtung.js");
+const { einrichtung, einrichtungZurueck, clonrMeinStand, clonrKarte, zimmerZuordnen, profilSpeichern, einrichtungsKarte, praxisKarte, teamKarte, besuchsgrundAenderungen, benachrichtigungenPatch, benachrichtigungenStand, offenePunkte, praxisFelder, mitarbeiterEingabe, pruefeAufrufer, sprechzeitenEingabe, sprechzeitenSagen, sprechzeitenKarte, arbeitszeitenAus } = await import("../src/clara/einrichtung.js");
 const { mitUndo, zuruecknehmen } = await import("../src/clara/rueckgaengig.js");
 
 let ok = 0;
@@ -553,6 +553,41 @@ await t("Zusatzmodule: eigene Gruppe, zaehlen nicht zum Fortschritt; modul liest
   assert.match(leer.sagen, /noch nicht eingerichtet/);
   assert.equal((await einrichtung("c1", { aktion: "modul", modul: "xyz" }, { deps, mitUndo })).status, "rueckfrage");
   assert.equal(pruefeAufrufer({ auth: { kind: "user", userId: "u" }, aktion: "modul" }).ok, true);
+});
+
+await t("ClonR je Behandler: Stand aus Avatar, Stimme, Videos; Foto vom Handy wird Avatar", async () => {
+  const ich = { id: "u1", calendarIds: ["k1"], role: "doctor", lastName: "Muster", firstName: "Anna", title: "Dr." };
+  const kalender = [{ id: "k1", userId: "u1" }, { id: "k2", userId: "u2" }];
+  const stand = {
+    avatare: [{ id: "a2", calendarId: "k2", originalPhotoUrl: "x", status: "completed" }],
+    stimmen: [{ id: "v1", userId: "u1", status: "inProgress" }],
+    besuchsgruende: [{ id: "g1", online: true, videoGroups: [{ calendarId: "k1", videoGroupId: "vg" }] }, { id: "g2", online: true, videoGroups: [{ calendarId: "k2", videoGroupId: "vg2" }] }, { id: "g3", online: false, videoGroups: [{ calendarId: "k1", videoGroupId: "external" }] }],
+  };
+  const m = clonrMeinStand({ ich, kalender, stand });
+  assert.deepEqual([m.kalender, !!m.avatar, !!m.stimme, m.stimmeFertig, m.videos, m.online], ["k1", false, true, false, 1, 2]);
+  const k = clonrKarte(m);
+  assert.equal(k.kind, "einrichtung");
+  assert.equal(k.naechster, "clonr_foto");
+  assert.equal(k.gruppen[0].punkte[2].wert, "1 von 2 Besuchsgründen");
+
+  const { daten, deps } = attrappe();
+  daten.nutzer.u1 = ich;
+  daten.kalender.k1 = kalender[0];
+  deps.clonrStand = async () => stand;
+  deps.clonrAvatarSpeichern = async (c, x) => { daten.avatar = { ...x, bytes: x.puffer.length }; return { id: "neu", url: "u" }; };
+  const r = await einrichtung("c1", { aktion: "clonr", userId: "u1" }, { deps, mitUndo });
+  assert.match(r.sagen, /zuerst ein Foto/);
+  const f = await einrichtung("c1", { aktion: "clonr_foto", userId: "u1" }, { deps, mitUndo });
+  assert.equal(f.card.kind, "clonr_foto");
+  assert.equal(f.card.offen, true);
+  const bild = "data:image/jpeg;base64," + Buffer.from("jpegdaten").toString("base64");
+  const s = await profilSpeichern("c1", "u1", { art: "clonr_foto", bild }, deps);
+  assert.equal(s.ok, true);
+  assert.deepEqual([daten.avatar.kalender, daten.avatar.name, daten.avatar.avatarId, daten.avatar.bytes], ["k1", "Dr. Anna Muster", "", 9]);
+  assert.equal((await profilSpeichern("c1", "u1", { art: "clonr_foto", bild: "data:image/png;base64,xx" }, deps)).ok, false);
+  assert.equal(pruefeAufrufer({ auth: { kind: "user", userId: "u1" }, aktion: "clonr_foto" }).ok, true);
+  const c = einrichtungsKarte({ standort: {}, mitarbeiter: [ich], kalender, besuchsgruende: 1, ich, clonr: m });
+  assert.equal(c.gruppen.find((g) => g.titel === "Für Sie").punkte.find((p) => p.punkt === "clonr").wert, "Foto fehlt · Stimme fehlt · 1 Video");
 });
 
 console.log(`einrichtung: ${ok} Tests gruen`);
