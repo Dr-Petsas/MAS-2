@@ -653,4 +653,38 @@ await t("ClonR: Stimme vom Handy (WAV, Mindestlaenge), dann Videos erst nach Ja,
   assert.deepEqual(gestartet.map((x) => [x.scriptId, x.targetLanguage]), [["s1", "en"]]);
 });
 
+await t("Modular: nicht gebuchte Apps fehlen im Cockpit, Clara richtet sie nicht ein; ohne Billing alles an", async () => {
+  const { daten, deps } = attrappe();
+  daten.nutzer.u1 = { id: "u1", role: "doctor", calendarIds: ["k1"] };
+  daten.kalender.k1 = { userId: "u1", name: "Dr. A" };
+  deps.module = async () => ({ dokumente: 1, avatare: 0, terminals: 0, agenten: 0 });
+  deps.clonrStand = async () => ({ avatare: [], stimmen: [], besuchsgruende: [] });
+  const offen = await einrichtung("c1", { aktion: "stand", userId: "u1" }, { deps, mitUndo });
+  assert.deepEqual(offen.nichtGebucht, []);
+  assert.ok(offen.card.gruppen.some((g) => g.titel === "CalendR"));
+  assert.ok(offen.card.gruppen.flatMap((g) => g.punkte).some((p) => p.punkt === "clonr"));
+  const aus = new Set(["clonr", "calendr", "signr"]);
+  deps.freigeschaltet = async (c, app) => !aus.has(app);
+  const r = await einrichtung("c1", { aktion: "stand", userId: "u1" }, { deps, mitUndo });
+  assert.deepEqual(r.nichtGebucht.sort(), ["calendr", "clonr", "signr"]);
+  const titel = r.card.gruppen.map((g) => g.titel);
+  assert.ok(!titel.includes("CalendR") && !titel.includes("Benachrichtigungen"), titel.join());
+  const punkte = r.card.gruppen.flatMap((g) => g.punkte).map((p) => p.punkt);
+  for (const p of ["clonr", "sprechzeiten", "modul_dokumente", "modul_clonr", "fachgruppe"]) assert.ok(!punkte.includes(p), p);
+  assert.ok(punkte.includes("praxis") && punkte.includes("foto") && punkte.includes("modul_telefon"));
+  assert.ok(!/Fachgruppe|Sprechzeiten/.test(r.sagen), r.sagen);
+  for (const aktion of ["clonr", "clonr_videos", "sprechzeiten", "besuchsgruende"]) {
+    const x = await einrichtung("c1", { aktion, userId: "u1", sprecherBekannt: true }, { deps, mitUndo });
+    assert.equal(x.status, "nicht_gebucht", aktion);
+  }
+  assert.match((await einrichtung("c1", { aktion: "clonr" }, { deps, mitUndo })).sagen, /^ClonR ist für Ihre Praxis nicht gebucht/);
+  assert.equal((await einrichtung("c1", { aktion: "modul", modul: "dokumente" }, { deps, mitUndo })).status, "nicht_gebucht");
+  assert.equal((await profilSpeichern("c1", "u1", { art: "clonr_foto", bild: "data:image/jpeg;base64,AAAA" }, deps)).error, "nicht_gebucht");
+  // Kern bleibt: Praxisdaten und Foto gehen weiter.
+  assert.notEqual((await einrichtung("c1", { aktion: "praxis", userId: "u1" }, { deps, mitUndo })).status, "nicht_gebucht");
+  // Lesefehler beim Billing sperrt niemanden aus.
+  deps.freigeschaltet = async () => { throw new Error("weg"); };
+  assert.notEqual((await einrichtung("c1", { aktion: "clonr", userId: "u1" }, { deps, mitUndo })).status, "nicht_gebucht");
+});
+
 console.log(`einrichtung: ${ok} Tests gruen`);

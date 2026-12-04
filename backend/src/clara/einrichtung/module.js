@@ -1,6 +1,7 @@
 // Praxis-Einrichtung mit Clara: Teil "module" (Aufteilung in Module 04.12.2026, Michael: "Einrichtung modular halten").
 // Einstieg und Ueberblick: ../einrichtung.js
 import { hauptStandort, s } from "./basis.js";
+import { APP_NAME, MODUL_APP } from "./freischaltung.js";
 
 // Zusatzmodule (nur Stand, eingerichtet wird am PC): zaehlen nicht in den Fortschritt, weil nicht jede Praxis sie hat.
 export const MODULE = {
@@ -10,9 +11,9 @@ export const MODULE = {
   selfcheckin: { titel: "Self-Check-in", feld: "terminals", eins: "Terminal", viele: "Terminals", ort: "in den Einstellungen unter Self-Check-in" },
 };
 
-export function modulPunkte(module) {
+export function modulPunkte(module, apps = null) {
   if (!module) return [];
-  return Object.entries(MODULE).filter(([, m]) => typeof module[m.feld] === "number").map(([punkt, m]) => {
+  return Object.entries(MODULE).filter(([k, m]) => typeof module[m.feld] === "number" && apps?.[MODUL_APP[k]] !== false).map(([punkt, m]) => {
     const n = module[m.feld];
     return { punkt: `modul_${punkt}`, titel: m.titel, erledigt: n > 0, wert: n ? `${n} ${n === 1 ? m.eins : m.viele}` : "nicht eingerichtet",
       sagen: `Wie steht es um ${m.titel}?` };
@@ -26,6 +27,9 @@ export async function modul(cid, body, d) {
   if (!m) return { ok: false, status: "rueckfrage", grund: "modul_unbekannt", module: Object.keys(MODULE), sagen: `Welches Modul meinen Sie: ${Object.values(MODULE).map((x) => x.titel).join(", ")}?` };
   const standort = await hauptStandort(cid, d);
   if (!standort) return { ok: false, status: "fehler", grund: "kein_standort", sagen: "Ich finde für diese Praxis noch keinen Standort." };
+  if (d.freigeschaltet && (await d.freigeschaltet(cid, MODUL_APP[key], standort.id).catch(() => true)) === false) {
+    return { ok: true, status: "nicht_gebucht", modul: key, sagen: `${m.titel} ist für Ihre Praxis nicht gebucht. Wenn Sie es nutzen möchten, hilft Ihnen Ihr Pickadoc-Team gern weiter.` };
+  }
   const stand = d.module ? await d.module(cid, standort.id).catch(() => null) : null;
   const n = stand?.[m.feld];
   if (typeof n !== "number") return { ok: true, status: "ok", modul: key, sagen: `${m.titel} kann ich gerade nicht nachsehen. Eingerichtet wird es am PC ${m.ort}.` };

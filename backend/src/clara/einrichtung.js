@@ -30,6 +30,7 @@ import { besuchsgruende } from "./einrichtung/besuchsgruende.js";
 import { clonrMein, clonrMeinStand } from "./einrichtung/clonr.js";
 import { stand } from "./einrichtung/cockpit.js";
 import { firestoreDeps } from "./einrichtung/deps.js";
+import { nichtGebucht } from "./einrichtung/freischaltung.js";
 import { modul } from "./einrichtung/module.js";
 import { fachgruppe, mitarbeiter, praxis, praxisRoh, praxisVonMerken } from "./einrichtung/praxis.js";
 import { CLONR_FOTO_MAX, FOTO_MAX, PROFIL_ARTEN, STIMME_MAX, STIMME_MIN_S, UNTERSCHRIFT_MAX, UNTERSCHRIFT_MIN, aufsHandy, profilKarte, wavSekunden } from "./einrichtung/profil.js";
@@ -41,6 +42,7 @@ export * from "./einrichtung/besuchsgruende.js";
 export * from "./einrichtung/clonr.js";
 export * from "./einrichtung/cockpit.js";
 export * from "./einrichtung/deps.js";
+export * from "./einrichtung/freischaltung.js";
 export * from "./einrichtung/module.js";
 export * from "./einrichtung/praxis.js";
 export * from "./einrichtung/profil.js";
@@ -56,6 +58,8 @@ export async function profilSpeichern(cid, uid, eingabe, deps) {
   if (!s(uid)) return { ok: false, error: "kein_nutzer", message: "Dieses Handy ist keinem Pickadoc-Zugang zugeordnet." };
   const ich = (await d.mitarbeiter(cid)).find((u) => u.id === s(uid));
   if (!ich) return { ok: false, error: "kein_nutzer", message: "Ihr Zugang ist in dieser Praxis nicht zu finden." };
+  const aus = art.startsWith("clonr") ? await nichtGebucht(cid, "clonr", d) : null;
+  if (aus) return { ok: false, error: "nicht_gebucht", message: aus.sagen };
   if (art === "clonr_stimme") {
     const vorn = "data:audio/wav;base64,";
     if (!bild.startsWith(vorn) || bild.length > STIMME_MAX) return { ok: false, error: "audio_ungueltig", message: "Die Aufnahme konnte nicht gelesen werden. Bitte noch einmal." };
@@ -209,6 +213,8 @@ export async function einrichtung(cid, body, { deps, mitUndo } = {}) {
   const undo = mitUndo || (await import("./rueckgaengig.js")).mitUndo;
   if (aktion === "stand") return stand(cid, b, d);
   if (aktion === "modul") return modul(cid, b, d);
+  const aus = await nichtGebucht(cid, aktion, d);
+  if (aus) return aus;
   if (aktion.startsWith("clonr")) return clonrMein(cid, b, d);
   if (aktion === "fachgruppe") return fachgruppe(cid, b, d);
   if (aktion === "sprechzeiten") return sprechzeiten(cid, b, d, { mitUndo: undo });
