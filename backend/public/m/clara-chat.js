@@ -652,6 +652,81 @@ function mountTeam(host, card) {
   });
 }
 
+// ── Besuchsgruende (Einrichtung): Schalter online buchbar und Minuten zum Antippen ──
+function bgStil() {
+  if (document.getElementById("bg-stil")) return;
+  const st = document.createElement("style");
+  st.id = "bg-stil";
+  st.textContent = `
+    .bg { font-family: Inter, system-ui, sans-serif; color: #fff; }
+    .bg-kopf { display: flex; align-items: baseline; gap: 8px; margin-bottom: 6px; }
+    .bg-kopf b { font: 800 30px Sora, Inter, system-ui, sans-serif; letter-spacing: -.03em; background: linear-gradient(90deg,#ff4f9a,#cfa3ff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .bg-kopf span { font-size: 13px; color: rgba(231,237,246,.65); }
+    .bg-balken { height: 6px; border-radius: 6px; background: rgba(255,255,255,.08); overflow: hidden; margin-bottom: 10px; }
+    .bg-balken i { display: block; height: 100%; border-radius: 6px; background: linear-gradient(90deg,#ff4f9a,#cfa3ff); box-shadow: 0 0 12px rgba(255,79,154,.8); transition: width .5s ease; }
+    .bg-zeile { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px 10px; margin-top: 5px; border-radius: 12px; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.07); }
+    .bg-zeile.neu { border-color: rgba(255,79,154,.6); box-shadow: 0 0 16px -6px rgba(233,30,99,.8); }
+    .bg-name { flex: 1; min-width: 0; font: 700 13px Inter, system-ui, sans-serif; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .bg-aus .bg-name { color: rgba(231,237,246,.5); }
+    .bg-min { flex: none; padding: 4px 9px; border-radius: 999px; border: 1px solid rgba(255,255,255,.14); background: rgba(255,255,255,.05); color: #fff; font: 700 11.5px 'JetBrains Mono', ui-monospace, monospace; cursor: pointer; }
+    .bg-min.neu { border-color: #ff4f9a; color: #ffd1e4; }
+    .bg-min s { color: rgba(231,237,246,.4); margin-right: 4px; }
+    .bg-schalter { flex: none; position: relative; width: 42px; height: 24px; border-radius: 999px; border: none; cursor: pointer; background: rgba(255,255,255,.14); transition: background .2s ease; }
+    .bg-schalter::after { content: ""; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: #fff; transition: transform .2s ease; }
+    .bg-schalter.an { background: linear-gradient(135deg,#ff4f9a,#e91e63); box-shadow: 0 0 12px rgba(255,79,154,.7); }
+    .bg-schalter.an::after { transform: translateX(18px); }
+    .bg-minuten { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 5px; padding: 4px 0 2px; }
+    .bg-minuten button { padding: 6px 10px; border-radius: 999px; border: 1px solid rgba(255,79,154,.45); background: rgba(255,79,154,.08); color: #ffd1e4; font: 700 12px 'JetBrains Mono', ui-monospace, monospace; }
+  `;
+  document.head.appendChild(st);
+}
+
+function mountBesuchsgruende(host, card) {
+  bgStil();
+  const gruende = (Array.isArray(card?.gruende) ? card.gruende : []).slice(0, 80);
+  const an = gruende.filter((g) => g?.online === true).length;
+  const sOnline = String(card?.satzOnline || ""), sDauer = String(card?.satzDauer || "");
+  const sende = (vorlage, name, wert) => host.dispatchEvent(new CustomEvent("clara-sagen", { bubbles: true, detail: { text: vorlage.split("{name}").join(name).split("{wert}").join(wert) } }));
+  host.innerHTML = `<div class="bg">
+    <div class="bg-kopf"><b>${an}/${gruende.length}</b><span>online buchbar</span></div>
+    <div class="bg-balken"><i style="width:${gruende.length ? Math.round((an / gruende.length) * 100) : 0}%"></i></div>
+    ${gruende.map((g, i) => `<div class="bg-zeile${g?.onlineNeu || g?.dauerNeu ? " neu" : ""}${g?.online ? "" : " bg-aus"}" data-bg="${i}">
+      <span class="bg-name">${escapeHtml(String(g?.name || ""))}</span>
+      <button type="button" class="bg-min${g?.dauerNeu ? " neu" : ""}" data-bg-min>${g?.dauerNeu ? `<s>${Number(g.dauerVorher) || ""}</s>` : ""}${Number(g?.dauer) || 0} min</button>
+      <button type="button" class="bg-schalter${g?.online ? " an" : ""}" data-bg-an aria-label="online buchbar"></button>
+    </div>`).join("")}
+  </div>`;
+  if (!sOnline) return;
+  for (const art of ["touchstart", "touchend"]) {
+    host.addEventListener(art, (e) => { if (e.target.closest?.("[data-bg]")) e.stopPropagation(); }, { passive: true });
+  }
+  host.addEventListener("click", (e) => {
+    const zeile = e.target.closest?.("[data-bg]");
+    if (!zeile) return;
+    e.stopPropagation();
+    const g = gruende[Number(zeile.dataset.bg)];
+    if (!g) return;
+    const wahl = e.target.closest?.("[data-bg-wahl]");
+    if (wahl) { wahl.parentElement.remove(); sende(sDauer, g.name, wahl.dataset.bgWahl); zeile.querySelector("[data-bg-min]").textContent = `${wahl.dataset.bgWahl} min`; zeile.classList.add("neu"); return; }
+    if (e.target.closest?.("[data-bg-an]")) {
+      const schalter = e.target.closest("[data-bg-an]");
+      const neu = !schalter.classList.contains("an");
+      schalter.classList.toggle("an", neu);
+      zeile.classList.toggle("bg-aus", !neu);
+      zeile.classList.add("neu");
+      sende(sOnline, g.name, neu ? "ja" : "nein");
+      return;
+    }
+    if (e.target.closest?.("[data-bg-min]")) {
+      host.querySelectorAll(".bg-minuten").forEach((x) => x.remove());
+      const leiste = document.createElement("div");
+      leiste.className = "bg-minuten";
+      leiste.innerHTML = [10, 15, 20, 30, 45, 60, 90].map((m) => `<button type="button" data-bg-wahl="${m}">${m}</button>`).join("");
+      zeile.appendChild(leiste);
+    }
+  });
+}
+
 /**
  * Übersichts-Karte im Website-Hero-Design ("Nächster Patient" /
  * "Das Wichtigste") als DOM-Element. Reine Anzeige — AUSSER: Kandidaten-
@@ -703,6 +778,8 @@ export function renderOverviewCard(card, { when = "", onRemoveKandidat = null } 
       <div class="card-key-h">${escapeHtml(card?.heading || "Das Wichtigste")}</div>
       <ul>${lis}</ul>
     </div>` : ""}
+    ${String(card?.kind) === "besuchsgruende" && Array.isArray(card?.gruende) ? `
+    <div class="card-key"><div data-besuchsgruende></div></div>` : ""}
     ${String(card?.kind) === "team" && Array.isArray(card?.leute) ? `
     <div class="card-key"><div data-team></div></div>` : ""}
     ${String(card?.kind) === "auswahl" && Array.isArray(card?.optionen) ? `
@@ -723,6 +800,8 @@ export function renderOverviewCard(card, { when = "", onRemoveKandidat = null } 
     </div>` : ""}
   `;
 
+  const bgHost = el.querySelector("[data-besuchsgruende]");
+  if (bgHost) mountBesuchsgruende(bgHost, card);
   const tmHost = el.querySelector("[data-team]");
   if (tmHost) mountTeam(tmHost, card);
   const awHost = el.querySelector("[data-auswahl]");
