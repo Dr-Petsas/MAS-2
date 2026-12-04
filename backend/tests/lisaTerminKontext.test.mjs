@@ -18,6 +18,7 @@ const BOOKING = {
 test("Besuchsgrund: gleicher Name, sonst genau ein enthaltener Name, sonst keiner", () => {
   assert.equal(besuchsgrundZu(BOOKING, "ze besprechung")?.id, "m2");
   assert.equal(besuchsgrundZu(BOOKING, "PZR")?.id, "m3");
+  assert.equal(besuchsgrundZu(BOOKING, "ZE-Besprechung")?.id, "m2");
   assert.equal(besuchsgrundZu(BOOKING, "Kontrolluntersuchung")?.id, "m1");
   assert.equal(besuchsgrundZu(BOOKING, "Implantat"), null);
   assert.equal(besuchsgrundZu(BOOKING, ""), null);

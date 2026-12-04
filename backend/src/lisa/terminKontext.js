@@ -5,7 +5,8 @@
 // Praxis nachgeschlagen (gleicher Name, sonst genau ein Name, der den anderen enthaelt). Passt keiner, bekommt
 // Clara die Liste und fragt nach: geraten wird nicht. Mit dem Kontext sucht Lisa V8 selbst freie Zeiten und bucht.
 
-const klein = (s) => String(s || "").trim().replace(/\s+/g, " ").toLowerCase();
+// Schreibweise angleichen ("ZE-Besprechung" = "ZE Besprechung"), sonst nichts.
+const klein = (s) => String(s || "").replace(/[-_/]+/g, " ").trim().replace(/\s+/g, " ").toLowerCase();
 
 /** Besuchsgrund der Praxis zum genannten Namen, oder null. Pure. */
 export function besuchsgrundZu(booking, name) {
