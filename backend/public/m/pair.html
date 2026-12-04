@@ -180,13 +180,17 @@
     // Ruf-Name der Praxis (in PlanR frei wählbar). Kommt beim Koppeln mit;
     // das Manifest der Praxis liefert ihn auch vorher schon.
     const esc = (s) => String(s).replace(/[&<>"]/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[ch]);
-    let aName = "Clara";
+    // Startwert = der Name, den der Server schon ins HTML gebacken hat (?c=).
+    // Ein leerer Aufruf faellt darauf zurueck statt auf "Clara", sonst schluege
+    // iOS beim "Zum Home-Bildschirm" wieder "Clara" vor (04.12.2026).
+    const gebackenerName = (document.querySelector('meta[name="apple-mobile-web-app-title"]')?.getAttribute("content") || "").trim() || "Clara";
+    let aName = gebackenerName;
     function nameZeigen(n) {
       const vorher = aName;
-      aName = String(n || "").trim() || "Clara";
+      aName = String(n || "").trim() || gebackenerName;
       if (els.title.textContent === vorher) els.title.textContent = aName;
       document.querySelectorAll(".aname").forEach((el) => { el.textContent = aName; });
-      document.title = `${aName} – Handy verbinden`;
+      document.title = aName;
       document.querySelector('meta[name="apple-mobile-web-app-title"]')?.setAttribute("content", aName);
       document.querySelector("img.ava")?.setAttribute("alt", aName);
     }

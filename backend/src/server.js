@@ -165,6 +165,37 @@ app.get("/m/manifest.webmanifest", async (req, res) => {
   res.json(manifest);
 });
 
+// Home-Bildschirm-Name (04.12.2026, Michael: App hiess nach dem Hinzufuegen
+// "Clara" statt des Namens der Praxis). iOS schlaegt beim "Zum Home-Bildschirm"
+// den Wert aus apple-mobile-web-app-title bzw. <title> vor, so wie er im
+// ausgelieferten HTML steht; das spaetere Umschreiben per JS greift nicht
+// verlaesslich. Deshalb backt der Server den Ruf-Namen der Praxis schon ins
+// HTML, sobald die Seite mit ?c= (QR-Link) aufgerufen wird. Ohne c bleibt die
+// statische Datei unveraendert (express.static weiter unten).
+const _pairHtmlPfad = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "public", "m", "pair.html");
+app.get("/m/pair.html", async (req, res, next) => {
+  const c = String(req.query.c || "").trim();
+  if (!c) return next();
+  try {
+    const { readFile } = await import("node:fs/promises");
+    const aName = await getAssistantName(c);
+    const html = await readFile(_pairHtmlPfad, "utf8");
+    const attr = (s) => String(s).replace(/[&<>"]/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[ch]);
+    const t = String(req.query.t || "").trim();
+    const mHref = `/m/manifest.webmanifest?c=${encodeURIComponent(c)}${t ? `&t=${encodeURIComponent(t)}` : ""}`;
+    const out = html
+      .replace(/<title>[^<]*<\/title>/, `<title>${attr(aName)}</title>`)
+      .replace(/<meta name="apple-mobile-web-app-title" content="[^"]*"\s*\/?>/, `<meta name="apple-mobile-web-app-title" content="${attr(aName)}" />`)
+      .replace(/<link rel="manifest" href="[^"]*"\s*\/?>/, `<link rel="manifest" href="${attr(mHref)}" />`);
+    res.set("Content-Type", "text/html; charset=utf-8");
+    res.set("Cache-Control", "no-store, no-cache, must-revalidate");
+    res.send(out);
+  } catch (e) {
+    log.warn?.("pair.name_backen_fehler", { error: String(e?.message || e) });
+    next();
+  }
+});
+
 // iPad-Arbeitsplatz-Manifest — gleiche iOS-Falle wie beim Handy: die installierte
 // App hat einen eigenen Speicher, der in Safari getippte Code ist darin unsichtbar.
 // Loesung analog: fordert ipad.html das Manifest mit ?code= an, backen wir den
