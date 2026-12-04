@@ -81,7 +81,7 @@ export function optimieren({ versorgung, art = "beide", bereich = "zahnerhaltung
   teile.push("Die Begründungen und Quellen stehen auf der Karte. Soll ich daraus einen Plan für einen Patienten machen?");
 
   const context = [
-    `Optimierung für: ${text} (${titel}). Nichts gespeichert.`,
+    `Abrechnungs-Tutor für: ${text} (${titel}). Nichts gespeichert.`,
     `Privat: Stufe 1 ${euro(st1.summe)}, Stufe 2 ${euro(st2.summe)}, Stufe 3 ${euro(st3.summe)} (je Faktor 2,3), Faktor 3,5 Stufe 3 ${euro(hoch.summe)}.`,
     kasse ? `Kasse mit Mehrkosten: Mehrkosten ${euro(kasse.mehrkosten)}, Kassenanteil ${euro(kasse.kassenanteil)}, privat gesamt ${euro(kasse.privat)}.` : "",
     dazu.length ? `Ab Stufe 2/3 kommen dazu: ${dazu.map((z) => `${z.titel} (${nrText(z)}): ${z.quelle}`).join(" | ")}` : "",
@@ -104,8 +104,8 @@ export function optimieren({ versorgung, art = "beide", bereich = "zahnerhaltung
 
   return {
     ok: true, status: "ok", sagen: teile.join(" "), context,
-    card: { kind: "abrechnung_optimierung", tag: "Abrechnung optimieren", title: titel, subtitle: "Musterrechnung, nichts gespeichert", heading: "Varianten, Exoten und Regeln", items, footer: "Nur erbrachte und dokumentierte Leistungen berechnen. Rechenhilfe, keine Rechtsberatung." },
-    merken: `Optimierung gerechnet: ${text}`,
+    card: { kind: "abrechnung_optimierung", tag: "Abrechnungs-Tutor", title: titel, subtitle: "Musterrechnung, nichts gespeichert", heading: "Varianten, Exoten und Regeln", items, footer: "Nur erbrachte und dokumentierte Leistungen berechnen. Rechenhilfe, keine Rechtsberatung." },
+    merken: `Abrechnungs-Tutor gerechnet: ${text}`,
     // Fuer "mach daraus einen Plan fuer Patient X": was gewaehlt werden kann (planWahl.js rechnet damit).
     optionen: {
       planart: art === "kasse" ? "mkv" : "kons",

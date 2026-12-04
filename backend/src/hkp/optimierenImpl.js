@@ -72,13 +72,13 @@ export function optimierenImpl({ versorgung } = {}) {
     ...exoten.map((x) => ({ text: `Exot analog: ${x.titel} (${euro(x.betrag)}), Risiko ${x.risiko}. PKV: ${x.pkv} Beleg: ${x.quelle}`, level: "warn" })),
   ];
   const context = [
-    `Implantat-Optimierung für: ${versorgung}. Nichts gespeichert.`,
+    `Abrechnungs-Tutor Implantologie für: ${versorgung}. Nichts gespeichert.`,
     ...items.map((i) => i.text),
     ...basis.hinweise.map((h) => `Engine: ${h}`),
     "Voraussetzungen nur aus diesem Wortlaut nennen; nichts dazuerfinden. Berechnet wird nur, was erbracht und dokumentiert ist.",
   ].join("\n");
   return {
-    ok: true, status: "ok", sagen: teile.join(" "), context, merken: `Optimierung gerechnet: ${versorgung}`,
+    ok: true, status: "ok", sagen: teile.join(" "), context, merken: `Abrechnungs-Tutor gerechnet: ${versorgung}`,
     // Fuer "mach daraus einen Plan fuer Patient X": was gewaehlt werden kann (planWahl.js rechnet damit).
     optionen: {
       planart: "impl",
@@ -86,6 +86,6 @@ export function optimierenImpl({ versorgung } = {}) {
       extras: [...tipps.map((t) => ({ id: t.id, nr: `GOZ ${t.nr}`, titel: t.titel, art: "tipp" })),
         ...(exoten.length ? [{ id: "analog", nr: "analog", titel: "Analogpositionen", art: "analog" }] : [])],
     },
-    card: { kind: "abrechnung_optimierung", tag: "Abrechnung optimieren", title: titel, subtitle: "Musterrechnung, nichts gespeichert", heading: "Varianten, Tipps und Exoten", items, footer: "Nur erbrachte und dokumentierte Leistungen berechnen. Rechenhilfe, keine Rechtsberatung." },
+    card: { kind: "abrechnung_optimierung", tag: "Abrechnungs-Tutor", title: titel, subtitle: "Musterrechnung, nichts gespeichert", heading: "Varianten, Tipps und Exoten", items, footer: "Nur erbrachte und dokumentierte Leistungen berechnen. Rechenhilfe, keine Rechtsberatung." },
   };
 }
