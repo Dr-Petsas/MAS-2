@@ -402,6 +402,13 @@ export function renderOverviewCard(card, { when = "", onRemoveKandidat = null } 
     });
   }
 
+  // Foto/Unterschrift der Einrichtung: Antippen oeffnet das Popup wieder (call.html hoert auf "clara-profil").
+  if ((String(card?.kind) === "profil_foto" || String(card?.kind) === "unterschrift") && card?.offen !== false) {
+    el.addEventListener("click", () => {
+      el.dispatchEvent(new CustomEvent("clara-profil", { bubbles: true, detail: card }));
+    });
+  }
+
   // Tonnen-Klick: Zeile sofort ausblenden (optimistisch), Handler entscheidet.
   // Meldet der Server einen Fehler, holt der Handler die Zeile zurueck.
   if (mitTonnen) {

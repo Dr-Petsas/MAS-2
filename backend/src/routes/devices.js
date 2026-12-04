@@ -17,6 +17,7 @@ import { plattformNutzer, normalizeWorkplaceApps } from "../clara/devices.js";
 import { getCase, setCaseAbsender, setCaseDraftTo } from "../brain/caseStore.js";
 import { absenderMerken, kontenFuerOperator } from "../mail/absender.js";
 import { getAssistantName } from "../shared/rufname.js";
+import { profilSpeichern } from "../clara/einrichtung.js";
 import { HANDY_BASE_URL, PUBLIC_BASE_URL, resolveClientId } from "./_shared.js";
 
 const router = express.Router();
@@ -323,6 +324,22 @@ router.post("/clara/devices/email-eintragen", async (req, res) => {
     }
     log.info?.(`[clara] Per Handy eingetragen (Vorgang ${caseId}):${email ? " Adresse" : ""}${konto ? " Postfach" : ""}`);
     res.json({ ok: true, email, ...(konto ? { absender: { id: konto.id, email: konto.email } } : {}) });
+  } catch (e) {
+    res.status(500).json({ ok: false, error: String(e?.message || e) });
+  }
+});
+
+// Public (deviceKey-gated): Foto oder Unterschrift aus dem Handy-Popup der Einrichtung (Michael 04.12.2026).
+// Gespeichert wird immer beim Nutzer, mit dem dieses Handy gekoppelt ist, nie bei jemand anderem.
+router.post("/clara/devices/profil", async (req, res) => {
+  try {
+    const clientId = (req.body?.clientId || "").trim();
+    if (!clientId) return res.status(400).json({ ok: false, error: "client_id_required" });
+    const who = await identifyByDevice(clientId, req.body?.deviceId, req.body?.deviceKey);
+    if (!who) return res.status(401).json({ ok: false, error: "device_auth_failed" });
+    const r = await profilSpeichern(clientId, who.userId || "", { art: req.body?.art, bild: req.body?.bild });
+    if (r.ok) log.info?.(`[clara] Einrichtung: ${r.art} per Handy gespeichert`);
+    res.status(r.ok ? 200 : 400).json(r);
   } catch (e) {
     res.status(500).json({ ok: false, error: String(e?.message || e) });
   }

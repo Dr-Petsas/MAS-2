@@ -1,6 +1,6 @@
 // Praxis-Einrichtung mit Clara (04.12.2026). Start: node backend/tests/einrichtung.test.mjs
 import assert from "node:assert/strict";
-const { einrichtung, einrichtungZurueck, zimmerZuordnen, offenePunkte, praxisFelder, mitarbeiterEingabe, pruefeAufrufer, sprechzeitenEingabe, sprechzeitenSagen, sprechzeitenKarte, arbeitszeitenAus } = await import("../src/clara/einrichtung.js");
+const { einrichtung, einrichtungZurueck, zimmerZuordnen, profilSpeichern, offenePunkte, praxisFelder, mitarbeiterEingabe, pruefeAufrufer, sprechzeitenEingabe, sprechzeitenSagen, sprechzeitenKarte, arbeitszeitenAus } = await import("../src/clara/einrichtung.js");
 const { mitUndo, zuruecknehmen } = await import("../src/clara/rueckgaengig.js");
 
 let ok = 0;
@@ -37,6 +37,8 @@ function attrappe({ standort = { id: "L1", name: "Praxis Test", street: "Weg 1",
     zimmerAnlegen: async (c, lid, z) => { const id = `r${++n}`; daten.zimmer[id] = { id, ...z }; return id; },
     zimmerLoeschen: async (c, lid, rid) => { delete daten.zimmer[rid]; },
     nutzerAendern: async (c, uid, patch) => { Object.assign(daten.nutzer[uid], patch); },
+    fotoHochladen: async (c, uid, buf) => { daten.foto = { uid, bytes: buf.length }; return `https://bild/${uid}`; },
+    kalenderBildSetzen: async (c, uid, url) => { for (const k of Object.values(daten.kalender)) if (k.userId === uid) k.avatarUrl = url; },
     fachgruppeAuftrag: async (c, a) => { daten.log.push(["auftrag", a]); return { status: "ok", besuchsgruende: 42, dokumente: 7 }; },
   };
   return { daten, deps };
@@ -72,11 +74,11 @@ await t("zweiter Behandler: Praxis schon von anderem eingerichtet, nur sein Teil
   const { daten, deps } = attrappe({ standort: voll });
   deps.besuchsgruende = async () => 5;
   daten.liste.praxisVon = { name: "Dr. Meier", userId: "u1" };
-  daten.nutzer.u1 = { id: "u1", calendarIds: ["k1"], role: "doctor" };
+  daten.nutzer.u1 = { id: "u1", calendarIds: ["k1"], role: "doctor", avatarUrl: "x", signature: "y" };
   daten.nutzer.u2 = { id: "u2", calendarIds: [], role: "doctor" };
   daten.kalender.k1 = { id: "k1", userId: "u1", availabilitySlots: [{}] };
   const r = await einrichtung("c1", { aktion: "stand", userId: "u2" }, { deps, mitUndo });
-  assert.match(r.sagen, /Die Praxis hat Dr\. Meier schon eingerichtet\. Für Sie fehlt nur noch: Kalender\./);
+  assert.match(r.sagen, /Die Praxis hat Dr\. Meier schon eingerichtet\. Für Sie fehlt nur noch: Kalender, Foto, Unterschrift./);
   const r1 = await einrichtung("c1", { aktion: "stand", userId: "u1" }, { deps, mitUndo });
   assert.match(r1.sagen, /Für Sie ist alles eingerichtet/);
 });
@@ -361,6 +363,42 @@ await t("Zimmer: ohne Sprecher abgelehnt, Aufrufer ohne Admin erlaubt", async ()
   const { deps } = mitZimmern();
   assert.equal((await einrichtung("c1", { aktion: "zimmer", zimmer: ["Zimmer 1"] }, { deps, mitUndo })).grund, "sprecher_unbekannt");
   assert.equal(pruefeAufrufer({ auth: { kind: "anon" }, herkunft: "lokal", aktion: "zimmer", operator: { userId: "u1" }, nutzer: { isAdmin: false } }).ok, true);
+});
+
+
+await t("Foto/Unterschrift: Clara oeffnet das Popup, offene Punkte fuer Behandler", async () => {
+  const { daten, deps } = attrappe();
+  daten.nutzer.u1 = { id: "u1", role: "doctor", calendarIds: [] };
+  const f = await einrichtung("c1", { aktion: "foto", userId: "u1" }, { deps, mitUndo });
+  assert.equal(f.status, "ok");
+  assert.equal(f.card.kind, "profil_foto");
+  assert.equal(f.card.offen, true);
+  const u = await einrichtung("c1", { aktion: "unterschrift", userId: "u1" }, { deps, mitUndo });
+  assert.equal(u.card.kind, "unterschrift");
+  assert.equal((await einrichtung("c1", { aktion: "foto" }, { deps, mitUndo })).grund, "sprecher_unbekannt");
+  const offen = offenePunkte({ standort: { name: "X" }, mitarbeiter: [daten.nutzer.u1], kalender: [], besuchsgruende: 1, ich: daten.nutzer.u1 });
+  assert.deepEqual(offen.filter((o) => o.ebene === "persoenlich").map((o) => o.punkt), ["kalender", "foto", "unterschrift"]);
+});
+
+await t("profilSpeichern: nur gueltige Bilder, nur beim gekoppelten Nutzer, Foto auch an den Kalender", async () => {
+  const { daten, deps } = attrappe();
+  daten.nutzer.u1 = { id: "u1", role: "doctor" };
+  daten.kalender.k1 = { id: "k1", userId: "u1" };
+  daten.kalender.k2 = { id: "k2", userId: "u2" };
+  assert.equal((await profilSpeichern("c1", "", { art: "foto", bild: "data:image/jpeg;base64,AAAA" }, deps)).error, "kein_nutzer");
+  assert.equal((await profilSpeichern("c1", "u9", { art: "foto", bild: "data:image/jpeg;base64,AAAA" }, deps)).error, "kein_nutzer");
+  assert.equal((await profilSpeichern("c1", "u1", { art: "foto", bild: "data:image/png;base64,AAAA" }, deps)).error, "bild_ungueltig");
+  assert.equal((await profilSpeichern("c1", "u1", { art: "passwort", bild: "x" }, deps)).error, "art_unbekannt");
+  const f = await profilSpeichern("c1", "u1", { art: "foto", bild: "data:image/jpeg;base64,AAAA" }, deps);
+  assert.equal(f.ok, true);
+  assert.equal(daten.nutzer.u1.avatarUrl, "https://bild/u1");
+  assert.equal(daten.kalender.k1.avatarUrl, "https://bild/u1");
+  assert.equal(daten.kalender.k2.avatarUrl, undefined);
+  assert.equal(f.card.offen, false);
+  assert.equal((await profilSpeichern("c1", "u1", { art: "unterschrift", bild: "data:image/png;base64,AAAA" }, deps)).error, "zu_kurz");
+  const lang = "data:image/png;base64," + "A".repeat(9000);
+  assert.equal((await profilSpeichern("c1", "u1", { art: "unterschrift", bild: lang }, deps)).ok, true);
+  assert.equal(daten.nutzer.u1.signature, lang);
 });
 
 console.log(`einrichtung: ${ok} Tests gruen`);

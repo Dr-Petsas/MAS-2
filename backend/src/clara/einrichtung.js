@@ -10,6 +10,8 @@
 //   mitarbeiter        Mitarbeiter anlegen, auf Wunsch mit eigenem Kalender
 //   sprechzeiten       persoenlich: woechentliche Sprechzeiten im EIGENEN Kalender des Sprechers (ersetzt die bisherigen)
 //   zimmer             persoenlich: eigene Behandlungszimmer waehlen (ohne `zimmer`: Liste); neue Zimmer nur als Admin
+//   foto, unterschrift persoenlich: oeffnet auf dem Handy Kamera bzw. Unterschriftfeld; gespeichert wird ueber
+//                      /clara/devices/profil (routes/devices.js) fuer den Nutzer, mit dem das Handy gekoppelt ist
 //
 // Schreiben ist zweistufig wie bei allen Clara-Aktionen: ohne `bestaetigt` nur Vorschau, die Clara vorliest;
 // erst mit `bestaetigt: true` wird geschrieben. Jede Schreib-Aktion liefert `undo` (clara/rueckgaengig.js).
@@ -138,6 +140,23 @@ export async function firestoreDeps() {
     },
     async zimmerLoeschen(cid, lid, rid) { await client(cid).collection("locations").doc(lid).collection("rooms").doc(rid).delete(); },
     async nutzerAendern(cid, uid, patch) { await client(cid).collection("users").doc(uid).set(patch, { merge: true }); },
+    // Profilfoto wie das Frontend (usersService.updateUserAvatar): Storage clients/{cid}/users/{uid}.jpg,
+    // Download-URL mit Token, dazu avatarUrl am Nutzer und an seinen Kalendern.
+    async fotoHochladen(cid, uid, puffer) {
+      const { randomUUID } = await import("node:crypto");
+      const bucket = admin.storage().bucket();
+      const pfad = `clients/${cid}/users/${uid}.jpg`;
+      const token = randomUUID();
+      await bucket.file(pfad).save(puffer, { contentType: "image/jpeg", resumable: false, metadata: { metadata: { firebaseStorageDownloadTokens: token } } });
+      return `https://firebasestorage.googleapis.com/v0/b/${bucket.name}/o/${encodeURIComponent(pfad)}?alt=media&token=${token}`;
+    },
+    async kalenderBildSetzen(cid, uid, url) {
+      const orte = await client(cid).collection("locations").get();
+      for (const ort of orte.docs) {
+        const snap = await ort.ref.collection("calendars").where("userId", "==", uid).get();
+        for (const k of snap.docs) await k.ref.set({ avatarUrl: url }, { merge: true });
+      }
+    },
     async kalenderLoeschen(cid, lid, kid) {
       await client(cid).collection("locations").doc(lid).collection("calendars").doc(kid).delete();
     },
@@ -206,7 +225,7 @@ const hatZeiten = (k) => Array.isArray(k?.availabilitySlots) && k.availabilitySl
  * Zwei Ebenen (Michael 04.12.2026): die Praxis-Ebene macht EINER fuer alle, die persoenliche Ebene jeder
  * Behandler fuer sich. Rein, damit testbar.
  *   praxis:      Praxisdaten, Fachgruppe (Besuchsgruende, Dokumente, ClonR-Skripte), Mitarbeiter
- *   persoenlich: eigener Kalender, eigene Sprechzeiten (nur mit bekanntem Sprecher)
+ *   persoenlich: eigener Kalender, eigene Sprechzeiten, bei Behandlern Foto und Unterschrift (nur mit bekanntem Sprecher)
  */
 export function offenePunkte({ standort, mitarbeiter, kalender, besuchsgruende, ich = null }) {
   const praxis = [];
@@ -220,6 +239,10 @@ export function offenePunkte({ standort, mitarbeiter, kalender, besuchsgruende, 
     const meine = kalender.filter((k) => s(k.userId) === s(ich.id) || (Array.isArray(ich.calendarIds) && ich.calendarIds.includes(k.id)));
     if (!meine.length) persoenlich.push({ ebene: "persoenlich", punkt: "kalender", text: "Ihr Kalender: noch keiner" });
     else if (!meine.some(hatZeiten)) persoenlich.push({ ebene: "persoenlich", punkt: "sprechzeiten", text: "Ihre Sprechzeiten: noch keine eingetragen" });
+    if (s(ich.role) === "doctor") {
+      if (!s(ich.avatarUrl)) persoenlich.push({ ebene: "persoenlich", punkt: "foto", text: "Ihr Foto: noch keines" });
+      if (!s(ich.signature)) persoenlich.push({ ebene: "persoenlich", punkt: "unterschrift", text: "Ihre Unterschrift: noch keine" });
+    }
   } else if (!kalender.length) {
     praxis.push({ ebene: "praxis", punkt: "kalender", text: "Kalender: noch keiner angelegt" });
   }
@@ -833,6 +856,71 @@ async function zimmer(cid, body, d, { mitUndo }) {
   };
 }
 
+// ── Foto und Unterschrift (persoenlich, 04.12.2026) ──────────────────────────
+// Clara oeffnet auf dem Handy die Kamera bzw. ein Unterschriftfeld (Karte mit offen=true, call.html).
+// Das Handy speichert selbst ueber /clara/devices/profil, immer fuer den Nutzer, mit dem es gekoppelt ist.
+
+const PROFIL_ARTEN = {
+  foto: { kind: "profil_foto", titel: "Ihr Foto", feld: "avatarUrl",
+    sagen: "Ich öffne auf Ihrem Handy die Kamera. Am besten mit ruhigem Hintergrund und gutem Licht.",
+    tippen: "Antippen, um das Foto aufzunehmen" },
+  unterschrift: { kind: "unterschrift", titel: "Ihre Unterschrift", feld: "signature",
+    sagen: "Ich öffne auf Ihrem Handy das Unterschriftfeld. Unterschreiben Sie einfach mit dem Finger.",
+    tippen: "Antippen, um zu unterschreiben" },
+};
+
+export function profilKarte(art, { vorhanden = false, gespeichert = false } = {}) {
+  const a = PROFIL_ARTEN[art];
+  return {
+    kind: a.kind, tag: "Einrichtung", title: a.titel, heading: "Persönlich",
+    offen: !gespeichert,
+    items: [gespeichert
+      ? { level: "ok", text: "Gespeichert" }
+      : { level: vorhanden ? "info" : "warn", text: vorhanden ? "Vorhanden, wird beim Speichern ersetzt" : "Noch nicht hinterlegt" }],
+    footer: gespeichert ? "" : a.tippen,
+  };
+}
+
+async function aufsHandy(cid, body, d, art) {
+  const uid = s(body.userId);
+  if (!uid) return { ok: false, status: "fehler", grund: "sprecher_unbekannt", sagen: "Ich weiß nicht, wer gerade spricht. Bitte das Gerät mit Ihrem Zugang koppeln." };
+  const ich = (await d.mitarbeiter(cid)).find((u) => u.id === uid);
+  if (!ich) return { ok: false, status: "fehler", grund: "sprecher_unbekannt", sagen: "Ich finde Ihren Zugang in dieser Praxis nicht." };
+  const vorhanden = !!s(ich[PROFIL_ARTEN[art].feld]);
+  return {
+    ok: true, status: "ok", art, vorhanden,
+    card: profilKarte(art, { vorhanden }),
+    sagen: `${PROFIL_ARTEN[art].sagen}${vorhanden ? " Das bisherige ersetze ich beim Speichern." : ""}`,
+  };
+}
+
+const FOTO_MAX = 3 * 1024 * 1024; // Zeichen der data-URL; das Handy verkleinert vorher auf 512 Pixel
+const UNTERSCHRIFT_MIN = 7800;    // wie userPage.tsx: kuerzer ist kaum mehr als ein Strich
+const UNTERSCHRIFT_MAX = 600 * 1024;
+
+/** Speichern vom gekoppelten Handy. Prueft Art und Bild; schreibt nur beim Nutzer `uid`. */
+export async function profilSpeichern(cid, uid, eingabe, deps) {
+  const d = deps || (await firestoreDeps());
+  const art = s(eingabe?.art);
+  const bild = String(eingabe?.bild || "");
+  if (!PROFIL_ARTEN[art]) return { ok: false, error: "art_unbekannt" };
+  if (!s(uid)) return { ok: false, error: "kein_nutzer", message: "Dieses Handy ist keinem Pickadoc-Zugang zugeordnet." };
+  const ich = (await d.mitarbeiter(cid)).find((u) => u.id === s(uid));
+  if (!ich) return { ok: false, error: "kein_nutzer", message: "Ihr Zugang ist in dieser Praxis nicht zu finden." };
+  if (art === "foto") {
+    const vorn = "data:image/jpeg;base64,";
+    if (!bild.startsWith(vorn) || bild.length > FOTO_MAX) return { ok: false, error: "bild_ungueltig", message: "Das Foto konnte nicht gelesen werden. Bitte noch einmal." };
+    const url = await d.fotoHochladen(cid, uid, Buffer.from(bild.slice(vorn.length), "base64"));
+    await d.nutzerAendern(cid, uid, { avatarUrl: url });
+    await d.kalenderBildSetzen(cid, uid, url);
+    return { ok: true, art, card: profilKarte(art, { gespeichert: true }) };
+  }
+  if (!bild.startsWith("data:image/png;base64,") || bild.length > UNTERSCHRIFT_MAX) return { ok: false, error: "bild_ungueltig", message: "Die Unterschrift konnte nicht gelesen werden. Bitte noch einmal." };
+  if (bild.length <= UNTERSCHRIFT_MIN) return { ok: false, error: "zu_kurz", message: "Die Unterschrift ist zu kurz. Bitte etwas größer unterschreiben." };
+  await d.nutzerAendern(cid, uid, { signature: bild });
+  return { ok: true, art, card: profilKarte(art, { gespeichert: true }) };
+}
+
 /** Gegenaktion fuer rueckgaengig.js: Praxisdaten zuruecksetzen oder frisch angelegten Mitarbeiter loeschen. */
 export async function einrichtungZurueck(cid, undo, deps) {
   const d = deps || (await firestoreDeps());
@@ -882,9 +970,9 @@ function praxisRoh(vorher) {
   return aus;
 }
 
-export const EINRICHTUNG_AKTIONEN = ["stand", "praxis", "fachgruppe", "mitarbeiter", "sprechzeiten", "zimmer"];
+export const EINRICHTUNG_AKTIONEN = ["stand", "praxis", "fachgruppe", "mitarbeiter", "sprechzeiten", "zimmer", "foto", "unterschrift"];
 /** Persoenliche Ebene: jeder fuer sich selbst, ohne Admin-Recht, aber nur mit bekanntem Sprecher. */
-const PERSOENLICH = new Set(["sprechzeiten", "zimmer"]);
+const PERSOENLICH = new Set(["sprechzeiten", "zimmer", "foto", "unterschrift"]);
 
 /** Einstieg fuer die Route. `deps` nur fuer Tests. */
 /**
@@ -937,6 +1025,7 @@ export async function einrichtung(cid, body, { deps, mitUndo } = {}) {
   if (aktion === "fachgruppe") return fachgruppe(cid, b, d);
   if (aktion === "sprechzeiten") return sprechzeiten(cid, b, d, { mitUndo: undo });
   if (aktion === "zimmer") return zimmer(cid, b, d, { mitUndo: undo });
+  if (aktion === "foto" || aktion === "unterschrift") return aufsHandy(cid, b, d, aktion);
   if (aktion === "praxis") {
     const r = await praxis(cid, b, d, { mitUndo: undo });
     if (r.status === "ok") await praxisVonMerken(cid, b, d);
