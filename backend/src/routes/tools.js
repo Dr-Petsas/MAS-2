@@ -63,6 +63,7 @@ import { listPatientNamesForStt } from "../clara/sttPatientNames.js";
 import { koelnerPhonetikToken } from "../clara/phonetics.js";
 import { notifyOperator } from "../clara/devices.js";
 import { buildAppointmentProof, publishProof } from "../clara/proofCard.js";
+import { terminKontext, anrufVorschauText } from "../lisa/terminKontext.js";
 import { lisaSendSms, lisaStartCall, findLisaCallResult, ensureDialogSummary, phoneFromRecord, displayNameOf, decideDelegationDial, canConfirmLisaCall, nameTokensOverlap, anrufRueckfrage, imAnrufFenster, anrufFensterStartText } from "../lisa/outbound.js";
 import { liveBookingConfigured } from "../lisa/agentTools.js";
 import { appendEvent, queryRecent } from "../brain/eventStore.js";
@@ -5228,19 +5229,23 @@ async function resolveDelegationTarget(clientId, body) {
   };
 }
 
-function lisaCallConfirmPayload({ name, phone, instruction }) {
+function lisaCallConfirmPayload({ name, phone, instruction, bookingContext }) {
   const wer = name || "diese Person";
   // 14.08.2026 (Live 20:11): Der Chef bestaetigte um 20:11 Uhr — erst NACH dem
   // Ja kam heraus, dass ausserhalb der Anrufzeiten nur eingeplant wird, und
   // genau diese Ansage schnitt der Lisa-Flip ab. Die Vorschau sagt das jetzt
   // VOR der Bestaetigung. Wortlaut muss "soll Lisa ... anruf..." enthalten,
   // damit der Worker-Waechter das folgende Ja als confirm=true erkennt.
+  // Anruf Waldenmeyer 03.12.2026: Clara fragte nur "Ist das ...? Soll Lisa jetzt anrufen?" und der Arzt hoerte nie,
+  // was Lisa sagen wuerde (der Text war in seiner Ich-Form und mit einer erfundenen Uhrzeit). Jetzt steht vor der
+  // Frage, was Lisa ausrichtet und ob sie einen Termin eintraegt.
+  const vorschau = anrufVorschauText({ instruction, bookingContext });
   const frage = anrufRueckfrage(wer);
   return {
     ok: true,
     needsConfirm: true,
     prepared: true,
-    message: frage,
+    message: vorschau ? `${vorschau} ${frage}` : frage,
     directive: "Lies die Rueckfrage woertlich vor und WARTE. NUR auf ausdrueckliches 'Ja' rufst du delegate_call ERNEUT auf mit confirm=true, derselben instruction und OHNE phone. Will der Chef ausserhalb der Anrufzeiten trotzdem JETZT anrufen lassen ('jetzt', 'sofort', 'trotzdem'), zusaetzlich sofort=true. Auf 'Nein' oder eine Korrektur ('nicht die, sondern Frau Y') rufst du delegate_call ERNEUT mit dem korrigierten contactName auf - OHNE confirm; die Karte wird ersetzt. Nennt der Chef keinen neuen Namen, frage: Wen genau soll Lisa anrufen? Erfinde KEINE Telefonnummer.",
     card: karteLisaLive({
       taskId: "",
@@ -5339,6 +5344,7 @@ router.post("/tools/delegate-call", async (req, res) => {
       const dialPhone = pending.phone;
       const dialName = pending.name || "";
       const dialInstr = String(pending.instruction || instrText).trim();
+      const dialTermin = pending.bookingContext && typeof pending.bookingContext === "object" ? pending.bookingContext : null;
       // Ausdruecklicher Wunsch des Chefs, ausserhalb der Anrufzeiten trotzdem jetzt zu waehlen.
       const sofort = req.body?.sofort === true || req.body?.sofort === "true";
       if (dryRun) {
@@ -5356,6 +5362,7 @@ router.post("/tools/delegate-call", async (req, res) => {
         by: op?.name || "Team",
         sofort,
         quelle: "clara",
+        ...(dialTermin ? { bookingContext: dialTermin } : {}),
       });
       await clearPendingLisaCall(clientId).catch(() => {});
       if (out?.taskId) {
@@ -5400,6 +5407,21 @@ router.post("/tools/delegate-call", async (req, res) => {
       });
     }
 
+    // Termin-Auftrag (Clara: termin=true mit Besuchsgrund): Lisa V8 sucht selbst freie Zeiten und traegt ein.
+    let bookingContext = null;
+    if (req.body?.termin === true || req.body?.termin === "true") {
+      const booking = await loadBooking(clientId).catch(() => null);
+      const behandler = String(req.body?.behandler || req.body?.calendarName || "").trim();
+      const kt = terminKontext(booking, {
+        patientId: target.record?.id || "",
+        patientName: target.name,
+        besuchsgrund: req.body?.besuchsgrund || req.body?.visitMotiveName,
+        kalender: behandler && booking ? resolveCalendar(booking, behandler) : null,
+      });
+      if (!kt.ok) return res.json({ ok: false, needsTermin: kt.grund, message: kt.message });
+      bookingContext = kt.bookingContext;
+    }
+
     // Ein Testlauf ueberschreibt keine frische echte Vorschau (der Chef wartet evtl. darauf).
     if (!dryRun || !canConfirmLisaCall(pending)) {
       await setPendingLisaCall(clientId, {
@@ -5407,18 +5429,19 @@ router.post("/tools/delegate-call", async (req, res) => {
         name: target.name,
         instruction: instrText,
         patientId: target.record?.id || null,
+        bookingContext,
         at: Date.now(),
         dryRun,
       });
     }
     if (dryRun) {
       return res.json({
-        ...lisaCallConfirmPayload({ name: target.name, phone: target.phone, instruction: instrText }),
+        ...lisaCallConfirmPayload({ name: target.name, phone: target.phone, instruction: instrText, bookingContext }),
         dryRun: true,
       });
     }
     return res.json(lisaCallConfirmPayload({
-      name: target.name, phone: target.phone, instruction: instrText,
+      name: target.name, phone: target.phone, instruction: instrText, bookingContext,
     }));
   } catch (e) {
     res.status(400).json({ error: String(e?.message || e) });

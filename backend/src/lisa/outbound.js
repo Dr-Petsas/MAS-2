@@ -587,6 +587,18 @@ export function telefonkiBundle({ clientId, locationId, taskId, to, fromDid, auf
       mobilePhoneNumber: to,
     },
     calendarId: bookingContext?.calendarId || vorab?.calendarId || "",
+    // Lisa V8 liest daraus Besuchsgrund und Kalender: mit Besuchsgrund ist es ein Terminanruf, sie sucht und bucht
+    // selbst (Lisa-V8 lisa/auftrag.aus_buendel). Ohne Kontext bleibt das Buendel, wie es war.
+    ...(bookingContext && typeof bookingContext === "object" ? {
+      bookingContext: {
+        patientId: bookingContext.patientId || "",
+        visitMotiveId: bookingContext.visitMotiveId || "",
+        visitMotiveName: bookingContext.visitMotiveName || "",
+        calendarId: bookingContext.calendarId || "",
+        calendarName: bookingContext.calendarName || "",
+        ...(bookingContext.slotIso ? { slotIso: bookingContext.slotIso } : {}),
+      },
+    } : {}),
     currentTime: new Intl.DateTimeFormat("sv-SE", {
       timeZone: TZ_BERLIN, year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit",
     }).format(new Date()).replace(" ", "T"),
