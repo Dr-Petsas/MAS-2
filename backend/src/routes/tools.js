@@ -839,7 +839,7 @@ router.post("/tools/abrechnung-optimieren", async (req, res) => {
   try {
     const clientId = resolveClientId(req);
     if (!(await assertAppEnabled(clientId, "clara"))) return res.status(403).json({ error: "clara_not_entitled", clientId });
-    const r = optimieren({ versorgung: req.body?.versorgung, art: req.body?.art, bereich: req.body?.bereich });
+    const r = optimieren({ versorgung: req.body?.versorgung, art: req.body?.art, bereich: req.body?.bereich, schienen: req.body?.schienen });
     res.json({ ok: true, status: r.status, message: r.sagen, ...(r.context ? { context: r.context } : {}),
       ...(r.card ? { card: r.card } : {}), ...(r.merken ? { merken: r.merken } : {}), ...(r.optionen ? { optionen: r.optionen } : {}), anrede: "du" });
   } catch (e) {

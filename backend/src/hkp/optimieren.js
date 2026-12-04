@@ -11,6 +11,7 @@
 import * as K from "../vendor/kons-engine-beratung.mjs";
 import * as M from "../vendor/mkv-engine.mjs";
 import { optimierenImpl } from "./optimierenImpl.js";
+import { tutorSchiene, tutorZe } from "./tutorZe.js";
 
 const euro = (n) => `${Number(n || 0).toFixed(2).replace(".", ",")} €`;
 const s = (x) => (x == null ? "" : String(x).trim());
@@ -41,7 +42,10 @@ const zusatzIds = (r) => new Set([...r.zaehne.flatMap((z) => z.zeilen), ...r.beg
  * versorgung: gesprochener Auftrag ("Kompositfüllung 36 mod"); art: privat | kasse | beide.
  * Rueckgabe: { ok, status, sagen, context, card, merken } oder eine Rueckfrage der Engine.
  */
-export function optimieren({ versorgung, art = "beide", bereich = "zahnerhaltung" } = {}) {
+export function optimieren({ versorgung, art = "beide", bereich = "zahnerhaltung", schienen = "" } = {}) {
+  // Zahnersatz und Schienen (Michael 05.12.2026: "der muss alle Fragen beantworten und analysieren koennen"): tutorZe.js.
+  if (bereich === "schiene") return tutorSchiene({ schienen: schienen || versorgung });
+  if (bereich === "zahnersatz") return tutorZe({ versorgung, art: art === "kasse" || art === "privat" ? art : "beide" });
   const text = s(versorgung);
   if (!text) return { ok: false, status: "rueckfrage", sagen: "Um welche Behandlung geht es, an welchem Zahn?" };
   // Implantologie (Implantat, Sinuslift, Knochenaufbau): eigene Engine mit Regelwerk und Nebenleistungs-Tipps.
