@@ -1,6 +1,6 @@
 // Wer bekommt Clara per QR-Code? (04.12.2026, Michael: "Das muss safe sein")
 //
-//   * Einen Kopplungscode erzeugt nur ein Praxis-Admin (oder der Dienstschluessel).
+//   * Einen Kopplungscode erzeugt ein Praxis-Admin (oder der Dienstschluessel); ein Behandler nur fuer sich selbst.
 //   * Clara gibt es nur fuer Behandler (Plattform-Nutzer mit Rolle "doctor").
 //     Geraete ohne Clara (z. B. ein iPad nur fuer Lena) sind davon nicht betroffen.
 //   * Hoechstens ZWEI Clara-Geraete je Account (iPhone + iPad, zwei iPads, zwei Handys).
@@ -17,11 +17,16 @@ export function hatClara(apps) {
   return Array.isArray(apps) && apps.map((a) => s(a).toLowerCase()).includes("clara");
 }
 
-/** Darf dieser Aufrufer Codes erzeugen? */
-export function darfKoppeln(auth) {
+/**
+ * Darf dieser Aufrufer Codes erzeugen? Admins fuer alle Behandler der Praxis; jeder Behandler fuer sich
+ * selbst (erster Login: "nach dem Login kommt dein QR-Code", Michael 04.12.2026).
+ */
+export function darfKoppeln(auth, fuerUserId = "") {
   const a = auth || {};
   if (a.kind === "service") return true;
-  return a.kind === "user" && (a.isAdmin === true || a.superUser === true);
+  if (a.kind !== "user") return false;
+  if (a.isAdmin === true || a.superUser === true) return true;
+  return !!s(a.userId) && s(a.userId) === s(fuerUserId);
 }
 
 /** Die Clara-Geraete eines Accounts (fuer Auswahl und Zaehlen). */
@@ -52,7 +57,7 @@ export function pruefeKopplung({ apps, userId, nutzer, geraete, ersetze = "" }) 
 }
 
 export const KOPPLUNG_KLARTEXT = {
-  nur_admin: "QR-Codes für Clara kann nur ein Praxis-Admin erzeugen.",
+  nur_admin: "QR-Codes für Clara erzeugt ein Praxis-Admin; jeder Behandler kann sich nur selbst koppeln.",
   nur_behandler: "Clara gibt es nur für Behandler. Für diese Person kann ich keinen Clara-Code erzeugen.",
   zwei_geraete: "Dieser Behandler hat Clara schon auf zwei Geräten. Bitte wählen, welches Gerät getrennt werden soll.",
   geraete_limit: "Dieser Behandler hat Clara inzwischen schon auf zwei Geräten. Bitte einen neuen Code erzeugen und ein altes Gerät auswählen.",

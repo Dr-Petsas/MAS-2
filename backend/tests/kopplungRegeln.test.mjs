@@ -16,6 +16,10 @@ t("nur Admin, Superuser oder Dienstschluessel duerfen Codes erzeugen", () => {
   assert.equal(darfKoppeln({ kind: "anon", isAdmin: true }), false);
   assert.equal(darfKoppeln({ kind: "public", isAdmin: true }), false);
   assert.equal(darfKoppeln(undefined), false);
+  // Behandler ohne Admin: nur fuer sich selbst
+  assert.equal(darfKoppeln({ kind: "user", isAdmin: false, userId: "u1" }, "u1"), true);
+  assert.equal(darfKoppeln({ kind: "user", isAdmin: false, userId: "u1" }, "u2"), false);
+  assert.equal(darfKoppeln({ kind: "user", isAdmin: false, userId: "" }, ""), false);
 });
 
 t("Clara nur fuer Behandler", () => {

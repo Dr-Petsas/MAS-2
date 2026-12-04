@@ -63,10 +63,10 @@ router.post("/clara/devices/pairing-token", async (req, res) => {
     }
     if (!op) return res.status(400).json({ ok: false, error: "operator_unknown" });
     // Absicherung (04.12.2026): nur Admin, Clara nur fuer Behandler, hoechstens zwei Clara-Geraete je Account.
-    if (!darfKoppeln(req.auth)) {
+    const kopplungUserId = (req.body?.userId || "").trim() || String(op.userId || "").trim();
+    if (!darfKoppeln(req.auth, kopplungUserId)) {
       return res.status(403).json({ ok: false, error: "nur_admin", klartext: KOPPLUNG_KLARTEXT.nur_admin });
     }
-    const kopplungUserId = (req.body?.userId || "").trim() || String(op.userId || "").trim();
     const kopplungApps = normalizeWorkplaceApps(req.body?.apps, deviceTypeReq);
     const regel = pruefeKopplung({
       apps: kopplungApps,
