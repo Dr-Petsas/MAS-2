@@ -1,6 +1,7 @@
 // Clara-Sprach-Tools (/tools/*): Briefings, Doku, Kontakte, Buchung, Delegation.
 // Mechanischer W1.2-Split aus server.js (04.07.2026): Pfade und Handler
 // byte-identisch uebernommen, nur app. -> router. Kein Verhalten geaendert.
+import { zimmerPlan } from "../clara/zimmerPlan.js";
 import express from "express";
 import { completeTask } from "../tools/createTask.js";
 import { assertAppEnabled, getBilling } from "../entitlements.js";
@@ -792,6 +793,23 @@ router.post("/tools/read-ratings", async (req, res) => {
 // Clara: "Wer kommt morgen?" / "Welche Patienten hat Dr. Petsas?" — the
 // CONCRETE appointment list with patient names + times (day_briefing only
 // summarises counts and gaps). Internal team tool; never exposed to patients.
+// Zimmerbelegung (04.12.2026): wer ist in welchem Zimmer, wer kommt als Naechstes in Zimmer X. Nur lesen.
+router.post("/tools/room-schedule", async (req, res) => {
+  try {
+    const clientId = resolveClientId(req);
+    if (!(await assertAppEnabled(clientId, "clara"))) return res.status(403).json({ error: "clara_not_entitled", clientId });
+    const date = String(req.body?.date || "").trim() || todayBerlin();
+    const day = await getDayAppointments(clientId, { date });
+    if (!day.ok) return res.json({ ok: false, message: day.reason === "no_location" ? "Es ist keine Praxis-Buchungskonfiguration hinterlegt." : `Terminliste nicht verfügbar (${day.reason}).` });
+    const heute = day.date === todayBerlin();
+    const r = zimmerPlan(day.appointments, { zimmer: req.body?.room, patient: req.body?.patient, heute, tagWort: heute ? "heute" : relativeDayLabel(day.date) });
+    res.json({ ok: true, date: day.date, message: r.sagen, ...(r.context ? { context: r.context } : {}) });
+  } catch (e) {
+    log.error?.("room-schedule", { err: String(e?.message || e) });
+    res.status(500).json({ ok: false, message: "Die Zimmerbelegung konnte ich gerade nicht lesen." });
+  }
+});
+
 router.post("/tools/day-appointments", async (req, res) => {
   try {
     const clientId = resolveClientId(req);

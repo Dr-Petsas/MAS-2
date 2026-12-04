@@ -89,6 +89,9 @@ function normalizeAppointment(id, o) {
     status: o.status || "",
     // PatientStatus-Enum der Plattform: 2 = "treated" (Behandlung erfolgt).
     patientStatus: typeof o.patientStatus === "number" ? o.patientStatus : null,
+    // Zimmer am Termin (appointment.ts roomId/roomName), fuer die Zimmerbelegung (04.12.2026).
+    roomId: String(o.roomId || "").trim(),
+    roomName: String(o.roomName || "").trim(),
   };
 }
 
