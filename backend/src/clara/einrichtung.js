@@ -626,10 +626,15 @@ export function sprechzeitenKarte(bloecke, { kalenderName = "", vorschau = false
     title: kalenderName ? `Sprechzeiten ${kalenderName}` : "Ihre Sprechzeiten",
     subtitle: vorschau ? `Bitte prüfen und Clara mit Ja bestätigen${ersetzt ? " (ersetzt die bisherigen)" : ""}` : "Im Kalender eingetragen, online buchbar",
     heading: "Woche",
+    // Vorschau: Kanten der Tagesleiste lassen sich ziehen; der neue Stand geht als Satz an Clara zurueck.
+    bearbeitbar: !!vorschau,
     // Vorschau: Tage, die sich gegenueber dem Kalender aendern, markiert (die Karte laeuft beim Sprechen mit).
     woche: WOCHENTAGE.map((w) => {
       const eigene = bloecke.filter((b) => b.tag === w.key).map((b) => ({ von: hhmm(b.von), bis: hhmm(b.bis) }));
-      const tag = { tag: w.label, bloecke: eigene };
+      // Wie in den Pickadoc-Einstellungen (Arbeitszeiten): je Tag "Geöffnet von-bis" und "Pause von/bis".
+      const offen = eigene.length ? { von: eigene[0].von, bis: eigene[eigene.length - 1].bis } : null;
+      const pausen = eigene.slice(1).map((b, i) => ({ von: eigene[i].bis, bis: b.von }));
+      const tag = { tag: w.label, bloecke: eigene, offen, pausen };
       if (vorschau && bisher) tag.geaendert = eigene.map((b) => `${b.von}-${b.bis}`).sort().join(" ") !== (bisher[w.key] || "");
       return tag;
     }),

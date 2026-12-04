@@ -1,6 +1,6 @@
 // Praxis-Einrichtung mit Clara (04.12.2026). Start: node backend/tests/einrichtung.test.mjs
 import assert from "node:assert/strict";
-const { einrichtung, einrichtungZurueck, offenePunkte, praxisFelder, mitarbeiterEingabe, pruefeAufrufer, sprechzeitenEingabe, sprechzeitenSagen, arbeitszeitenAus } = await import("../src/clara/einrichtung.js");
+const { einrichtung, einrichtungZurueck, offenePunkte, praxisFelder, mitarbeiterEingabe, pruefeAufrufer, sprechzeitenEingabe, sprechzeitenSagen, sprechzeitenKarte, arbeitszeitenAus } = await import("../src/clara/einrichtung.js");
 const { mitUndo, zuruecknehmen } = await import("../src/clara/rueckgaengig.js");
 
 let ok = 0;
@@ -210,6 +210,9 @@ await t("Sprechzeiten: Pausen werden herausgeschnitten, taeglich und je Tag", ()
   const mofr = ["montag", "dienstag", "mittwoch", "donnerstag", "freitag"];
   const e = sprechzeitenEingabe([{ tage: mofr, von: "08:00", bis: "18:00" }], [{ tage: mofr, von: "12:00", bis: "13:00" }, { tag: "montag", von: "15:30", bis: "16:00" }]);
   assert.deepEqual(e.fehlt, []);
+  const karte = sprechzeitenKarte(e.bloecke, {});
+  assert.deepEqual([karte.woche[0].offen, karte.woche[0].pausen], [{ von: "08:00", bis: "18:00" }, [{ von: "12:00", bis: "13:00" }, { von: "15:30", bis: "16:00" }]]);
+  assert.equal(karte.woche[6].offen, null);
   assert.equal(sprechzeitenSagen(e.bloecke), "Montag 8 bis 12 und 13 bis 15:30 und 16 bis 18 Uhr, Dienstag bis Freitag 8 bis 12 und 13 bis 18 Uhr");
   assert.deepEqual(sprechzeitenEingabe([{ tag: "montag", von: "08:00", bis: "12:00" }], [{ tag: "dienstag", von: "12:00", bis: "13:00" }]).pauseDaneben, ["Dienstag"]);
   assert.deepEqual(sprechzeitenEingabe([{ tag: "montag", von: "08:00", bis: "12:00" }], [{ tag: "montag", von: "07:00", bis: "13:00" }]).bloecke, []);
@@ -240,7 +243,7 @@ await t("Sprechzeiten: Vorschau, dann nur im eigenen Kalender schreiben, zurueck
   assert.match(v.sagen, /bisherigen Sprechzeiten ersetze ich/);
   assert.equal(v.card.kind, "sprechzeiten");
   assert.equal(v.card.woche.length, 7);
-  assert.deepEqual(v.card.woche[0], { tag: "Montag", bloecke: [{ von: "08:00", bis: "12:00" }], geaendert: true });
+  assert.deepEqual(v.card.woche[0], { tag: "Montag", bloecke: [{ von: "08:00", bis: "12:00" }], offen: { von: "08:00", bis: "12:00" }, pausen: [], geaendert: true });
   assert.equal(v.card.woche[1].geaendert, false);
   assert.deepEqual(v.card.woche[1].bloecke, []);
   assert.deepEqual(daten.kalender.k1.availabilitySlots, [{ id: "alt" }]);

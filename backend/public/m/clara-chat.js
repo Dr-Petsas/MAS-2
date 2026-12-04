@@ -46,51 +46,118 @@ const LEVEL_FALLBACK_ICON = { alert: "alert", warn: "question", info: "note", ok
 // Karten-Ansicht am Telefon hatte KEINE Bedienelemente — "keine muelltonnen").
 const TRASH_ICON = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 3h6l1 2h4v2H4V5h4l1-2zm-3 6h12l-1 12H7L6 9zm4 2v8h1.6v-8H10zm3.4 0v8H15v-8h-1.6z"/></svg>';
 
-// Sprechzeiten-Woche (Einrichtung per Clara, Michael 04.12.2026: "auf dem Flipscreen grafisch, wie in den
-// Einstellungen"): Montag bis Sonntag untereinander, je Tag die Zeitbloecke als Balken auf einer Tagesleiste.
+// Sprechzeiten-Woche (Einrichtung per Clara, Michael 04.12.2026): aufgebaut wie die Arbeitszeiten in den
+// Pickadoc-Einstellungen, von oben nach unten je Tag "Geöffnet von-bis" und "Pause von/bis". Darunter eine
+// Tagesleiste; in der Vorschau lassen sich ihre Kanten anfassen und ziehen (15-Minuten-Schritte). Nach dem
+// Loslassen geht der neue Stand als Satz an Clara, die daraus eine neue Vorschau macht.
 function minutenVon(hhmm) {
-  const m = /^(\d{1,2}):(\d{2})$/.exec(String(hhmm || ""));
-  return m ? Number(m[1]) * 60 + Number(m[2]) : null;
+  const teile = String(hhmm || "").split(":");
+  if (teile.length !== 2) return null;
+  const h = Number(teile[0]), m = Number(teile[1]);
+  return Number.isInteger(h) && Number.isInteger(m) ? h * 60 + m : null;
 }
-function kurzeUhr(hhmm) {
-  const m = /^(\d{1,2}):(\d{2})$/.exec(String(hhmm || ""));
-  if (!m) return "";
-  return m[2] === "00" ? String(Number(m[1])) : `${Number(m[1])}:${m[2]}`;
-}
-function sprechzeitenWocheHtml(woche) {
-  const tage = Array.isArray(woche) ? woche.slice(0, 7) : [];
-  const alle = tage.flatMap((t) => (Array.isArray(t?.bloecke) ? t.bloecke : []))
+const zweistellig = (n) => String(n).padStart(2, "0");
+const alsUhr = (m) => `${zweistellig(Math.floor(m / 60))}:${zweistellig(m % 60)}`;
+const alsSprache = (m) => (m % 60 ? `${Math.floor(m / 60)}:${zweistellig(m % 60)}` : String(m / 60));
+
+/** Tag -> Punkte [Beginn, Pause-Beginn, Pause-Ende, ..., Ende] in Minuten (aus offen/pausen, sonst aus bloecke). */
+function punkteVon(tag) {
+  const bl = (Array.isArray(tag?.bloecke) ? tag.bloecke : [])
     .map((b) => [minutenVon(b?.von), minutenVon(b?.bis)]).filter(([a, z]) => a != null && z != null && z > a);
+  return bl.flat();
+}
+function wocheSatz(tage) {
+  const teile = tage.map((t) => {
+    const p = t.punkte;
+    if (!p.length) return `${t.tag} frei`;
+    const pausen = [];
+    for (let i = 1; i < p.length - 1; i += 2) pausen.push(`${alsSprache(p[i])} bis ${alsSprache(p[i + 1])}`);
+    return `${t.tag} ${alsSprache(p[0])} bis ${alsSprache(p[p.length - 1])} Uhr${pausen.length ? `, Pause ${pausen.join(" und ")} Uhr` : ""}`;
+  });
+  return `Ich habe meine Sprechzeiten auf der Karte geändert. Neuer Stand: ${teile.join("; ")}. Bitte als neue Vorschau übernehmen.`;
+}
+
+function mountSprechzeitenWoche(host, card) {
+  const tage = (Array.isArray(card?.woche) ? card.woche.slice(0, 7) : []).map((t) => ({
+    tag: String(t?.tag || ""), geaendert: t?.geaendert === true, punkte: punkteVon(t),
+  }));
+  const ziehbar = card?.bearbeitbar === true;
+  const alle = tage.flatMap((t) => t.punkte);
   let start = 7 * 60, ende = 19 * 60;
-  for (const [a, z] of alle) { start = Math.min(start, Math.floor(a / 60) * 60); ende = Math.max(ende, Math.ceil(z / 60) * 60); }
+  for (const m of alle) { start = Math.min(start, Math.floor(m / 60) * 60); ende = Math.max(ende, Math.ceil(m / 60) * 60); }
   const spanne = Math.max(60, ende - start);
   const pos = (m) => `${(((m - start) / spanne) * 100).toFixed(2)}%`;
-  const mitte = start + Math.round(spanne / 120) * 60;
-  const skala = [start, mitte, ende].map((m, i) =>
-    `<span style="position:absolute;left:${pos(m)};transform:translateX(${i === 0 ? "0" : i === 2 ? "-100%" : "-50%"})">${m / 60}</span>`).join("");
-  const zeilen = tage.map((t) => {
-    const bloecke = (Array.isArray(t?.bloecke) ? t.bloecke : [])
-      .map((b) => ({ a: minutenVon(b?.von), z: minutenVon(b?.bis), text: `${kurzeUhr(b?.von)}–${kurzeUhr(b?.bis)}` }))
-      .filter((b) => b.a != null && b.z != null && b.z > b.a);
-    const balken = bloecke.map((b) =>
-      `<span style="position:absolute;top:0;bottom:0;left:${pos(b.a)};width:calc(${pos(b.z)} - ${pos(b.a)});border-radius:5px;background:linear-gradient(90deg,#2ee6c8,#25c7ad);box-shadow:0 0 10px rgba(46,230,200,.35)"></span>`).join("");
-    const text = bloecke.length ? bloecke.map((b) => b.text).join(" · ") : "frei";
-    const offen = bloecke.length > 0;
-    // Beim Sprechen geaenderte Tage leuchten (Vorschau gegen den gespeicherten Kalender).
-    const neu = t?.geaendert === true;
-    const farbe = neu ? "#cfa3ff" : offen ? "#e7edf6" : "rgba(231,237,246,.45)";
-    return `<div style="display:grid;grid-template-columns:30px 1fr 92px;align-items:center;gap:8px;min-height:24px;margin:0 -6px;padding:0 6px;border-radius:8px;${neu ? "background:rgba(207,163,255,.10);box-shadow:inset 2px 0 0 #cfa3ff" : ""}">
-      <b style="font-size:12px;color:${farbe}">${escapeHtml(String(t?.tag || "").slice(0, 2))}</b>
-      <span style="position:relative;height:14px;border-radius:5px;background:rgba(255,255,255,.07)">${balken}</span>
-      <span style="font-size:11.5px;text-align:right;white-space:nowrap;color:${farbe}">${escapeHtml(text)} ${offen ? "Uhr" : ""}</span>
+  const LILA = "#cfa3ff", TUERKIS = "#2ee6c8";
+
+  function zeile(t, i) {
+    const p = t.punkte;
+    const offen = p.length > 0;
+    const farbe = t.geaendert ? LILA : offen ? "#e7edf6" : "rgba(231,237,246,.45)";
+    const haken = (an) => `<span style="display:inline-grid;place-items:center;width:15px;height:15px;border-radius:4px;flex:none;${an ? `background:${TUERKIS};color:#08121f` : "border:1.5px solid rgba(231,237,246,.35)"};font-size:11px;font-weight:900">${an ? "✓" : ""}</span>`;
+    const feld = (text) => `<span style="font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px;padding:3px 8px;border-radius:6px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);color:${farbe}">${text}</span>`;
+    const pausen = [];
+    for (let k = 1; k < p.length - 1; k += 2) pausen.push([p[k], p[k + 1]]);
+    let leiste = "";
+    if (offen) {
+      leiste += `<span style="position:absolute;top:0;bottom:0;left:${pos(p[0])};width:calc(${pos(p[p.length - 1])} - ${pos(p[0])});border-radius:5px;background:linear-gradient(90deg,${TUERKIS},#25c7ad);box-shadow:0 0 10px rgba(46,230,200,.35)"></span>`;
+      leiste += pausen.map(([a, z]) => `<span style="position:absolute;top:0;bottom:0;left:${pos(a)};width:calc(${pos(z)} - ${pos(a)});background:repeating-linear-gradient(135deg,#1a2233 0 4px,#232c40 4px 8px)"></span>`).join("");
+      if (ziehbar) leiste += p.map((m, k) => `<span data-griff="${k}" style="position:absolute;top:-7px;bottom:-7px;left:${pos(m)};width:26px;margin-left:-13px;display:grid;place-items:center;cursor:ew-resize;touch-action:none"><i style="display:block;width:6px;height:22px;border-radius:3px;background:#fff;box-shadow:0 0 0 2px rgba(8,18,31,.8)"></i></span>`).join("");
+    }
+    return `<div data-tag="${i}" style="border:1px solid ${t.geaendert ? "rgba(207,163,255,.55)" : "rgba(255,255,255,.1)"};border-radius:10px;padding:8px 10px 10px;background:${t.geaendert ? "rgba(207,163,255,.08)" : "rgba(255,255,255,.03)"}">
+      <div style="display:flex;justify-content:space-between;align-items:baseline"><b style="font-size:13px;color:${farbe}">${escapeHtml(t.tag)}</b>${t.geaendert ? `<span style="font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:${LILA}">geändert</span>` : ""}</div>
+      <div style="display:flex;align-items:center;gap:8px;margin-top:6px;font-size:12px;color:${farbe}">${haken(offen)}<span style="min-width:62px">Geöffnet</span>${offen ? feld(`${alsUhr(p[0])}-${alsUhr(p[p.length - 1])}`) : ""}</div>
+      ${offen ? `<div style="display:flex;align-items:center;gap:8px;margin-top:5px;font-size:12px;color:${farbe};flex-wrap:wrap">${haken(pausen.length > 0)}<span style="min-width:62px">Pause von/bis</span>${pausen.map(([a, z]) => feld(`${alsUhr(a)}-${alsUhr(z)}`)).join("")}</div>` : ""}
+      ${offen ? `<div data-leiste style="position:relative;height:12px;margin:12px 6px 2px;border-radius:5px;background:rgba(255,255,255,.07)">${leiste}</div>` : ""}
     </div>`;
-  }).join("");
-  return `<div class="card-woche" style="display:flex;flex-direction:column;gap:5px">
-    <div style="display:grid;grid-template-columns:30px 1fr 92px;gap:8px"><span></span>
-      <span style="position:relative;height:13px;font-size:10px;color:rgba(231,237,246,.5)">${skala}</span><span></span></div>
-    ${zeilen}
-    ${tage.some((t) => t?.geaendert === true) ? '<div style="margin-top:4px;font-size:10.5px;color:#cfa3ff">▍ geändert gegenüber Ihrem Kalender</div>' : ""}
-  </div>`;
+  }
+
+  function zeichnen() {
+    host.innerHTML = `<div style="display:flex;flex-direction:column;gap:7px">
+      ${tage.map(zeile).join("")}
+      ${ziehbar ? `<div style="font-size:10.5px;color:rgba(231,237,246,.55)">Weiße Kanten anfassen und ziehen, um Zeiten zu ändern. Skala ${start / 60} bis ${ende / 60} Uhr.</div>` : ""}
+    </div>`;
+  }
+  zeichnen();
+  if (!ziehbar) return;
+
+  let zug = null;
+  // Kein Umblaettern der Karte, solange an einer Kante gezogen wird.
+  for (const art of ["touchstart", "touchend", "click"]) {
+    host.addEventListener(art, (e) => { if (e.target.closest?.("[data-leiste]")) e.stopPropagation(); }, { passive: true });
+  }
+  host.addEventListener("pointerdown", (e) => {
+    const griff = e.target.closest?.("[data-griff]");
+    if (!griff) return;
+    const tagEl = griff.closest("[data-tag]");
+    zug = { tag: Number(tagEl.dataset.tag), k: Number(griff.dataset.griff), leiste: tagEl.querySelector("[data-leiste]"), vorher: tage.map((t) => t.punkte.join(",")).join("|") };
+    e.preventDefault();
+    e.stopPropagation();
+    host.setPointerCapture?.(e.pointerId);
+  });
+  host.addEventListener("pointermove", (e) => {
+    if (!zug) return;
+    const r = zug.leiste.getBoundingClientRect();
+    if (!r.width) return;
+    const roh = start + ((e.clientX - r.left) / r.width) * spanne;
+    const p = tage[zug.tag].punkte;
+    const unten = zug.k > 0 ? p[zug.k - 1] + 15 : start;
+    const oben = zug.k < p.length - 1 ? p[zug.k + 1] - 15 : ende;
+    const m = Math.min(oben, Math.max(unten, Math.round(roh / 15) * 15));
+    if (m === p[zug.k]) return;
+    p[zug.k] = m;
+    tage[zug.tag].geaendert = true;
+    zeichnen();
+    zug.leiste = host.querySelector(`[data-tag="${zug.tag}"] [data-leiste]`);
+  });
+  const loslassen = () => {
+    if (!zug) return;
+    const neu = tage.map((t) => t.punkte.join(",")).join("|");
+    const anders = neu !== zug.vorher;
+    zug = null;
+    if (anders) host.dispatchEvent(new CustomEvent("clara-sprechzeiten", { bubbles: true, detail: { text: wocheSatz(tage) } }));
+  };
+  host.addEventListener("pointerup", loslassen);
+  host.addEventListener("pointercancel", loslassen);
 }
 
 /**
@@ -147,7 +214,7 @@ export function renderOverviewCard(card, { when = "", onRemoveKandidat = null } 
     ${String(card?.kind) === "sprechzeiten" && Array.isArray(card?.woche) ? `
     <div class="card-key">
       <div class="card-key-h">${escapeHtml(card?.heading || "Woche")}</div>
-      ${sprechzeitenWocheHtml(card.woche)}
+      <div data-sprechzeiten-woche></div>
     </div>` : ""}
     ${(card?.footer || when) ? `
     <div class="card-foot">
@@ -155,6 +222,9 @@ export function renderOverviewCard(card, { when = "", onRemoveKandidat = null } 
       <span class="fwhen">${escapeHtml(when)}</span>
     </div>` : ""}
   `;
+
+  const wocheHost = el.querySelector("[data-sprechzeiten-woche]");
+  if (wocheHost) mountSprechzeitenWoche(wocheHost, card);
 
   // HKP-Karte: Antippen oeffnet die Regler-Ansicht, Befund-Karte das Zahnschema (call.html hoert auf "clara-hkp").
   if ((String(card?.kind) === "hkp" || String(card?.kind) === "befund") && card?.url) {
