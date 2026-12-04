@@ -322,6 +322,107 @@ function mountSprechzeitenWoche(host, card) {
   }
 }
 
+// ── Einrichtungs-Cockpit (Michael 04.12.2026: "Einstellungen Punkt fuer Punkt, 10 mal cooler") ──
+// Fortschrittsring, Gruppen wie im Pickadoc-Menue, jeder Punkt eine leuchtende Kachel. Antippen schickt den
+// Satz des Punktes an Clara ("clara-sagen"), sie macht genau dort weiter.
+function ecStil() {
+  if (document.getElementById("ec-stil")) return;
+  const st = document.createElement("style");
+  st.id = "ec-stil";
+  st.textContent = `
+    @keyframes ec-puls { 0%,100% { box-shadow: 0 0 0 0 rgba(255,79,154,.6); } 60% { box-shadow: 0 0 0 7px rgba(255,79,154,0); } }
+    @keyframes ec-glanz { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+    @keyframes ec-tipp { 0% { transform: scale(1); } 40% { transform: scale(.96); } 100% { transform: scale(1); } }
+    .ec { font-family: Inter, system-ui, sans-serif; color: #fff; }
+    .ec-kopf { display: flex; align-items: center; gap: 14px; margin: 2px 0 12px; }
+    .ec-ring { position: relative; width: 84px; height: 84px; flex: none; }
+    .ec-ring b { position: absolute; inset: 0; display: grid; place-items: center; font: 800 22px Sora, Inter, system-ui, sans-serif; letter-spacing: -.03em; }
+    .ec-ring b small { display: block; font: 700 9px system-ui, sans-serif; letter-spacing: .14em; color: rgba(231,237,246,.55); text-align: center; margin-top: -2px; }
+    .ec-zahl { font: 700 12px 'JetBrains Mono', ui-monospace, monospace; color: rgba(231,237,246,.6); }
+    .ec-naechst { margin-top: 4px; font: 800 16px Sora, Inter, system-ui, sans-serif; letter-spacing: -.01em; }
+    .ec-naechst span { background: linear-gradient(90deg,#ff4f9a,#cfa3ff,#ff4f9a); background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: ec-glanz 4s linear infinite; }
+    .ec-gruppe { margin-top: 12px; }
+    .ec-gruppe h4 { display: flex; align-items: center; gap: 8px; margin: 0 0 7px; font: 800 10px system-ui, sans-serif; letter-spacing: .16em; text-transform: uppercase; color: #cfa3ff; }
+    .ec-gruppe h4::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, rgba(207,163,255,.45), transparent); }
+    .ec-gruppe h4 i { font-style: normal; color: rgba(231,237,246,.45); letter-spacing: .06em; }
+    .ec-kacheln { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+    .ec-kachel { position: relative; display: flex; gap: 9px; align-items: flex-start; text-align: left; padding: 10px 10px; border-radius: 14px; cursor: pointer;
+      background: rgba(255,255,255,.045); border: 1px solid rgba(255,255,255,.09); color: #fff; font: inherit; min-width: 0; }
+    .ec-kachel:active, .ec-kachel.tipp { animation: ec-tipp .3s ease; }
+    .ec-kachel.ist-ok { background: linear-gradient(160deg, rgba(46,230,200,.09), rgba(255,255,255,.03)); border-color: rgba(46,230,200,.22); }
+    .ec-kachel.ist-naechst { border: 1px solid transparent; background:
+      linear-gradient(#141226,#141226) padding-box, linear-gradient(135deg,#ff4f9a,#cfa3ff) border-box; box-shadow: 0 0 24px -6px rgba(233,30,99,.7); grid-column: 1 / -1; }
+    .ec-punkt { flex: none; width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; margin-top: 1px; font: 900 11px system-ui, sans-serif; }
+    .ist-ok .ec-punkt { background: #2ee6c8; color: #062a24; box-shadow: 0 0 12px rgba(46,230,200,.7); }
+    .ec-kachel:not(.ist-ok) .ec-punkt { border: 2px solid #ff4f9a; }
+    .ec-kachel:not(.ist-ok) .ec-punkt::after { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #ff4f9a; }
+    .ist-naechst .ec-punkt { animation: ec-puls 1.8s ease-out infinite; }
+    .ec-text { min-width: 0; }
+    .ec-text b { display: block; font: 800 13.5px Inter, system-ui, sans-serif; letter-spacing: -.01em; }
+    .ec-text small { display: block; margin-top: 2px; font-size: 11.5px; line-height: 1.3; color: rgba(231,237,246,.6); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .ist-naechst .ec-text small { white-space: normal; }
+    .ec-los { margin-left: auto; align-self: center; flex: none; padding: 6px 12px; border-radius: 999px; font: 800 12px system-ui, sans-serif;
+      background: linear-gradient(135deg,#ff4f9a,#e91e63); box-shadow: 0 6px 16px -6px rgba(233,30,99,.9); }
+  `;
+  document.head.appendChild(st);
+}
+
+function mountEinrichtung(host, card) {
+  ecStil();
+  const gruppen = (Array.isArray(card?.gruppen) ? card.gruppen : []).map((g) => ({
+    titel: String(g?.titel || ""), punkte: (Array.isArray(g?.punkte) ? g.punkte : []).slice(0, 12),
+  }));
+  const alle = gruppen.flatMap((g) => g.punkte);
+  const gesamt = alle.length || 1;
+  const erledigt = alle.filter((p) => p?.erledigt === true).length;
+  const anteil = erledigt / gesamt;
+  const naechster = String(card?.naechster || "");
+  const umfang = 2 * Math.PI * 36;
+  const ringId = `ec-v-${Math.random().toString(36).slice(2, 7)}`;
+  const kachel = (p) => {
+    const ok = p?.erledigt === true, vorn = !ok && String(p?.punkt) === naechster;
+    return `<button type="button" class="ec-kachel${ok ? " ist-ok" : ""}${vorn ? " ist-naechst" : ""}" data-ec-sagen="${escapeHtml(String(p?.sagen || ""))}">
+      <span class="ec-punkt">${ok ? "✓" : ""}</span>
+      <span class="ec-text"><b>${escapeHtml(String(p?.titel || ""))}</b><small>${escapeHtml(String(p?.wert || ""))}</small></span>
+      ${vorn ? `<span class="ec-los">Los</span>` : ""}
+    </button>`;
+  };
+  host.innerHTML = `<div class="ec">
+    <div class="ec-kopf">
+      <div class="ec-ring">
+        <svg viewBox="0 0 84 84" width="84" height="84" aria-hidden="true">
+          <defs><linearGradient id="${ringId}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff4f9a"/><stop offset="1" stop-color="#cfa3ff"/></linearGradient></defs>
+          <circle cx="42" cy="42" r="36" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="8"/>
+          <circle cx="42" cy="42" r="36" fill="none" stroke="url(#${ringId})" stroke-width="8" stroke-linecap="round"
+            stroke-dasharray="${(umfang * anteil).toFixed(1)} ${umfang.toFixed(1)}" transform="rotate(-90 42 42)"
+            style="filter:drop-shadow(0 0 6px rgba(255,79,154,.8));transition:stroke-dasharray .8s cubic-bezier(.2,.9,.3,1)"/>
+        </svg>
+        <b><span>${Math.round(anteil * 100)}%<small>FERTIG</small></span></b>
+      </div>
+      <div>
+        <div class="ec-zahl">${erledigt} von ${alle.length} Punkten</div>
+        <div class="ec-naechst">${naechster ? `Als Nächstes: <span>${escapeHtml(String(alle.find((p) => String(p?.punkt) === naechster)?.titel || ""))}</span>` : "<span>Alles eingerichtet</span>"}</div>
+      </div>
+    </div>
+    ${gruppen.map((g) => `<div class="ec-gruppe">
+      <h4>${escapeHtml(g.titel)} <i>${g.punkte.filter((p) => p?.erledigt === true).length}/${g.punkte.length}</i></h4>
+      <div class="ec-kacheln">${g.punkte.map(kachel).join("")}</div>
+    </div>`).join("")}
+  </div>`;
+  for (const art of ["touchstart", "touchend"]) {
+    host.addEventListener(art, (e) => { if (e.target.closest?.("[data-ec-sagen]")) e.stopPropagation(); }, { passive: true });
+  }
+  host.addEventListener("click", (e) => {
+    const k = e.target.closest?.("[data-ec-sagen]");
+    if (!k) return;
+    e.stopPropagation();
+    const text = k.dataset.ecSagen;
+    if (!text) return;
+    k.classList.remove("tipp"); void k.offsetWidth; k.classList.add("tipp");
+    host.dispatchEvent(new CustomEvent("clara-sagen", { bubbles: true, detail: { text } }));
+  });
+}
+
 /**
  * Übersichts-Karte im Website-Hero-Design ("Nächster Patient" /
  * "Das Wichtigste") als DOM-Element. Reine Anzeige — AUSSER: Kandidaten-
@@ -373,6 +474,8 @@ export function renderOverviewCard(card, { when = "", onRemoveKandidat = null } 
       <div class="card-key-h">${escapeHtml(card?.heading || "Das Wichtigste")}</div>
       <ul>${lis}</ul>
     </div>` : ""}
+    ${String(card?.kind) === "einrichtung" && Array.isArray(card?.gruppen) ? `
+    <div class="card-key"><div data-einrichtung></div></div>` : ""}
     ${String(card?.kind) === "sprechzeiten" && Array.isArray(card?.woche) ? `
     <div class="card-key">
       <div class="card-key-h">${escapeHtml(card?.heading || "Woche")}</div>
@@ -385,6 +488,8 @@ export function renderOverviewCard(card, { when = "", onRemoveKandidat = null } 
     </div>` : ""}
   `;
 
+  const ecHost = el.querySelector("[data-einrichtung]");
+  if (ecHost) mountEinrichtung(ecHost, card);
   const wocheHost = el.querySelector("[data-sprechzeiten-woche]");
   if (wocheHost) mountSprechzeitenWoche(wocheHost, card);
 

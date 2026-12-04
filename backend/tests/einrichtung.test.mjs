@@ -1,6 +1,6 @@
 // Praxis-Einrichtung mit Clara (04.12.2026). Start: node backend/tests/einrichtung.test.mjs
 import assert from "node:assert/strict";
-const { einrichtung, einrichtungZurueck, zimmerZuordnen, profilSpeichern, offenePunkte, praxisFelder, mitarbeiterEingabe, pruefeAufrufer, sprechzeitenEingabe, sprechzeitenSagen, sprechzeitenKarte, arbeitszeitenAus } = await import("../src/clara/einrichtung.js");
+const { einrichtung, einrichtungZurueck, zimmerZuordnen, profilSpeichern, einrichtungsKarte, offenePunkte, praxisFelder, mitarbeiterEingabe, pruefeAufrufer, sprechzeitenEingabe, sprechzeitenSagen, sprechzeitenKarte, arbeitszeitenAus } = await import("../src/clara/einrichtung.js");
 const { mitUndo, zuruecknehmen } = await import("../src/clara/rueckgaengig.js");
 
 let ok = 0;
@@ -399,6 +399,30 @@ await t("profilSpeichern: nur gueltige Bilder, nur beim gekoppelten Nutzer, Foto
   const lang = "data:image/png;base64," + "A".repeat(9000);
   assert.equal((await profilSpeichern("c1", "u1", { art: "unterschrift", bild: lang }, deps)).ok, true);
   assert.equal(daten.nutzer.u1.signature, lang);
+});
+
+
+await t("Cockpit: Gruppen wie im Menue, Fortschritt, naechster Punkt, Satz zum Antippen", async () => {
+  const ich = { id: "u1", role: "doctor", calendarIds: ["k1"], roomIds: ["r1"], avatarUrl: "x" };
+  const k = einrichtungsKarte({
+    standort: { name: "Praxis Test", street: "Weg 1", postalCode: "40210", city: "D", phoneNumber: "1" },
+    mitarbeiter: [ich, { id: "u2" }], besuchsgruende: 5, buchbar: 3, fachgruppe: "zahnmedizin",
+    zimmer: [{ id: "r1", name: "Zimmer 1" }],
+    kalender: [{ id: "k1", name: "Dr. A", availabilitySlots: [{ startTime: { hour: 8, minute: 0 }, endTime: { hour: 12, minute: 30 } }] }],
+    ich,
+  });
+  assert.equal(k.kind, "einrichtung");
+  assert.deepEqual(k.gruppen.map((g) => g.titel), ["Meine Praxis", "CalendR", "Für Sie"]);
+  assert.equal(k.gesamt, 10);
+  assert.equal(k.erledigt, 9);
+  assert.equal(k.naechster, "unterschrift");
+  assert.equal(k.gruppen[2].punkte[1].wert, "4,5 h pro Woche");
+  assert.equal(k.gruppen[1].punkte[0].wert, "Zahnmedizin");
+  assert.ok(k.gruppen.every((g) => g.punkte.every((p) => p.sagen)));
+  const { deps } = attrappe();
+  const r = await einrichtung("c1", { aktion: "stand" }, { deps, mitUndo });
+  assert.equal(r.card.kind, "einrichtung");
+  assert.equal(r.card.gruppen.length, 2);
 });
 
 console.log(`einrichtung: ${ok} Tests gruen`);

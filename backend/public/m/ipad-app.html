@@ -1937,7 +1937,7 @@
 
   <script type="module">
     import { Room, RoomEvent, Track } from "https://cdn.jsdelivr.net/npm/livekit-client@2.7.5/dist/livekit-client.esm.mjs";
-    import { mountClaraChat, renderOverviewCard } from "/m/clara-chat.js?v=karten-15";
+    import { mountClaraChat, renderOverviewCard } from "/m/clara-chat.js?v=karten-16";
     import { mountLisaLive } from "/m/lisa-live.js?v=9";
     import { bindCrewChips } from "/m/crew.js?v=1";
 
@@ -1967,6 +1967,13 @@
 
     let room = null;
     // Sprechzeiten auf der Karte gezogen (Einrichtung): der neue Stand geht als Satz an Clara, sie macht die Vorschau neu.
+    // Einrichtungs-Cockpit: ein angetippter Punkt geht als Satz an Clara (wie gesprochen).
+    document.addEventListener("clara-sagen", (ev) => {
+      const text = String(ev.detail?.text || "").trim();
+      if (!text || !room?.localParticipant) return;
+      const data = new TextEncoder().encode(JSON.stringify({ type: "chat", text }));
+      room.localParticipant.publishData(data, { topic: "pickadoc.cmd", reliable: true }).catch(() => {});
+    });
     document.addEventListener("clara-sprechzeiten", (ev) => {
       const text = String(ev.detail?.text || "").trim();
       if (!text || !room?.localParticipant) return;

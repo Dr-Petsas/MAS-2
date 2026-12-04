@@ -268,11 +268,79 @@ function standSagen({ standort, mitarbeiter, offen, praxisVon, ich }) {
   return teile.join(" ");
 }
 
+/** Wochenstunden aus den Sprechzeit-Slots eines Kalenders (fuer das Cockpit). */
+function wochenMinuten(slots) {
+  let m = 0;
+  for (const x of Array.isArray(slots) ? slots : []) {
+    const a = (Number(x?.startTime?.hour) || 0) * 60 + (Number(x?.startTime?.minute) || 0);
+    const z = (Number(x?.endTime?.hour) || 0) * 60 + (Number(x?.endTime?.minute) || 0);
+    if (z > a) m += z - a;
+  }
+  return m;
+}
+
+/**
+ * Einrichtungs-Cockpit fuer den Flipscreen (Michael 04.12.2026: "die Einstellungen Punkt fuer Punkt, 10 mal cooler
+ * per Sprache und Flipscreen"). Gruppen in der Reihenfolge des Pickadoc-Menues; jeder Punkt hat `sagen`: den Satz,
+ * den das Handy beim Antippen an Clara schickt. Rein, damit testbar.
+ */
+export function einrichtungsKarte({ standort, mitarbeiter, kalender, besuchsgruende, buchbar = 0, zimmer = [], fachgruppe = "", ich = null }) {
+  const fehlt = ["name", "street", "postalCode", "city", "phoneNumber"].filter((f) => !s(standort?.[f]));
+  const zahl = (n, eins, viele) => `${n} ${n === 1 ? eins : viele}`;
+  const gruppen = [
+    { titel: "Meine Praxis", punkte: [
+      { punkt: "praxis", titel: "Praxisdaten", erledigt: !fehlt.length,
+        wert: fehlt.length ? `fehlt: ${fehlt.map((f) => PRAXIS_FELDER[f]).join(", ")}` : s(standort?.name),
+        sagen: "Ich möchte die Praxisdaten einrichten." },
+      { punkt: "mitarbeiter", titel: "Team", erledigt: mitarbeiter.length > 1,
+        wert: zahl(mitarbeiter.length, "Person", "Personen"), sagen: "Ich möchte Mitarbeiter anlegen." },
+      { punkt: "zimmer_praxis", titel: "Zimmer", erledigt: zimmer.length > 0,
+        wert: zimmer.length ? zahl(zimmer.length, "Zimmer", "Zimmer") : "noch keine", sagen: "Welche Zimmer hat die Praxis?" },
+    ] },
+    { titel: "CalendR", punkte: [
+      { punkt: "fachgruppe", titel: "Fachgruppe", erledigt: besuchsgruende > 0,
+        wert: FACHGRUPPEN[s(fachgruppe)] || (besuchsgruende > 0 ? "Besuchsgründe vorhanden" : "noch nicht gewählt"),
+        sagen: "Ich möchte die Fachgruppe einspielen." },
+      { punkt: "buchung", titel: "Online-Buchung", erledigt: buchbar > 0,
+        wert: buchbar ? `${zahl(buchbar, "Besuchsgrund", "Besuchsgründe")} online` : "nichts online buchbar",
+        sagen: "Welche Besuchsgründe sind online buchbar?" },
+    ] },
+  ];
+  if (ich) {
+    const meine = kalender.filter((k) => s(k.userId) === s(ich.id) || (Array.isArray(ich.calendarIds) && ich.calendarIds.includes(k.id)));
+    const min = meine.reduce((m, k) => m + wochenMinuten(k.availabilitySlots), 0);
+    const meineZimmer = zimmer.filter((z) => Array.isArray(ich.roomIds) && ich.roomIds.includes(z.id));
+    const punkte = [
+      { punkt: "kalender", titel: "Kalender", erledigt: meine.length > 0, wert: meine.length ? s(meine[0].name) || "vorhanden" : "noch keiner",
+        sagen: "Ich brauche einen eigenen Kalender." },
+      { punkt: "sprechzeiten", titel: "Sprechzeiten", erledigt: min > 0,
+        wert: min ? `${Math.round(min / 6) / 10} h pro Woche`.replace(".", ",") : "noch keine", sagen: "Ich möchte meine Sprechzeiten einstellen." },
+      { punkt: "zimmer", titel: "Meine Zimmer", erledigt: meineZimmer.length > 0,
+        wert: meineZimmer.length ? meineZimmer.map((z) => z.name).join(", ") : "keine zugeordnet", sagen: "Ich möchte meine Zimmer festlegen." },
+    ];
+    if (s(ich.role) === "doctor") {
+      punkte.push({ punkt: "foto", titel: "Foto", erledigt: !!s(ich.avatarUrl), wert: s(ich.avatarUrl) ? "hinterlegt" : "noch keines", sagen: "Nimm mein Foto auf." });
+      punkte.push({ punkt: "unterschrift", titel: "Unterschrift", erledigt: !!s(ich.signature), wert: s(ich.signature) ? "hinterlegt" : "noch keine", sagen: "Ich möchte meine Unterschrift hinterlegen." });
+    }
+    gruppen.push({ titel: "Für Sie", punkte });
+  }
+  const alle = gruppen.flatMap((g) => g.punkte);
+  const erledigt = alle.filter((p) => p.erledigt).length;
+  const naechster = alle.find((p) => !p.erledigt);
+  return {
+    kind: "einrichtung", tag: "Einrichtung", title: s(standort?.name) || "Ihre Praxis",
+    gruppen, erledigt, gesamt: alle.length, naechster: naechster ? naechster.punkt : "",
+    footer: "Punkt antippen oder Clara sagen, womit es weitergeht",
+  };
+}
+
 async function stand(cid, body, d) {
   const standort = await hauptStandort(cid, d);
   if (!standort) return { ok: false, status: "fehler", grund: "kein_standort", sagen: "Ich finde für diese Praxis noch keinen Standort. Den legt Pickadoc beim Vertragsabschluss an; bitte melden Sie sich beim Support." };
-  const [mitarbeiter, kalender, besuchsgruende, liste] = await Promise.all([
+  const [mitarbeiter, kalender, besuchsgruende, liste, buchbar, zimmer] = await Promise.all([
     d.mitarbeiter(cid), d.kalender(cid, standort.id), d.besuchsgruende(cid, standort.id), d.einrichtungLesen(cid),
+    d.buchbareBesuchsgruende ? d.buchbareBesuchsgruende(cid, standort.id).catch(() => []) : [],
+    d.zimmer ? d.zimmer(cid, standort.id).catch(() => []) : [],
   ]);
   const ich = s(body.userId) ? mitarbeiter.find((u) => u.id === s(body.userId)) || null : null;
   const offen = offenePunkte({ standort, mitarbeiter, kalender, besuchsgruende, ich });
@@ -290,6 +358,7 @@ async function stand(cid, body, d) {
     })),
     kalender: kalender.map((k) => ({ name: s(k.name), sprechzeiten: hatZeiten(k) })),
     offen,
+    card: einrichtungsKarte({ standort, mitarbeiter, kalender, besuchsgruende, buchbar: buchbar.length, zimmer, fachgruppe: liste?.fachgruppe, ich }),
     sagen: standSagen({ standort, mitarbeiter, offen, praxisVon: liste?.praxisVon, ich }),
   };
 }
