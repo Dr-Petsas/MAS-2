@@ -1,10 +1,17 @@
 // Praxis-Einrichtung mit Clara (04.12.2026). Start: node backend/tests/einrichtung.test.mjs
 import assert from "node:assert/strict";
-const { einrichtung, einrichtungZurueck, clonrMeinStand, clonrKarte, wavSekunden, zimmerZuordnen, profilSpeichern, einrichtungsKarte, praxisKarte, teamKarte, besuchsgrundAenderungen, benachrichtigungenPatch, benachrichtigungenStand, offenePunkte, praxisFelder, mitarbeiterEingabe, pruefeAufrufer, sprechzeitenEingabe, sprechzeitenSagen, sprechzeitenKarte, arbeitszeitenAus } = await import("../src/clara/einrichtung.js");
+const { gebuchtAus, einrichtung, einrichtungZurueck, clonrMeinStand, clonrKarte, wavSekunden, zimmerZuordnen, profilSpeichern, einrichtungsKarte, praxisKarte, teamKarte, besuchsgrundAenderungen, benachrichtigungenPatch, benachrichtigungenStand, offenePunkte, praxisFelder, mitarbeiterEingabe, pruefeAufrufer, sprechzeitenEingabe, sprechzeitenSagen, sprechzeitenKarte, arbeitszeitenAus } = await import("../src/clara/einrichtung.js");
 const { mitUndo, zuruecknehmen } = await import("../src/clara/rueckgaengig.js");
 
 let ok = 0;
 async function t(name, fn) { await fn(); ok += 1; console.log("  ok -", name); }
+
+/** Grundlagen und Clara-Kern erledigt, damit ein Modul an der Reihe ist. */
+function grundlagenFertig(daten, deps) {
+  deps.besuchsgruende = async () => 5;
+  for (const u of Object.values(daten.nutzer)) Object.assign(u, { avatarUrl: u.avatarUrl || "a", signature: u.signature || "b" });
+  for (const k of Object.values(daten.kalender)) k.availabilitySlots = [{ startTime: { hour: 8, minute: 0 }, endTime: { hour: 9, minute: 0 } }];
+}
 
 function attrappe({ standort = { id: "L1", name: "Praxis Test", street: "Weg 1", postalCode: "40210", city: "Düsseldorf", phoneNumber: "0211 1" }, vergeben = [] } = {}) {
   const daten = { standort: { ...standort }, nutzer: {}, kalender: {}, zugaenge: new Set(), log: [], liste: {}, sicherung: {}, buchbar: [], zimmer: {} };
@@ -57,7 +64,7 @@ await t("stand nennt offene Punkte", async () => {
   const { deps } = attrappe();
   const r = await einrichtung("c1", { aktion: "stand" }, { deps, mitUndo });
   assert.equal(r.status, "ok");
-  assert.deepEqual(r.offen.map((o) => o.punkt), ["fachgruppe", "mitarbeiter", "kalender"]);
+  assert.deepEqual(r.offen.map((o) => o.punkt), ["mitarbeiter", "fachgruppe", "kalender"]);
   assert.equal(r.fachgruppen.length, 25);
   assert.match(r.sagen, /Praxis Test/);
 });
@@ -80,7 +87,7 @@ await t("zweiter Behandler: Praxis schon von anderem eingerichtet, nur sein Teil
   daten.nutzer.u2 = { id: "u2", calendarIds: [], role: "doctor" };
   daten.kalender.k1 = { id: "k1", userId: "u1", availabilitySlots: [{}] };
   const r = await einrichtung("c1", { aktion: "stand", userId: "u2" }, { deps, mitUndo });
-  assert.match(r.sagen, /Die Praxis hat Dr\. Meier schon eingerichtet\. Für Sie fehlt nur noch: Kalender, Foto, Unterschrift./);
+  assert.match(r.sagen, /Die Praxis hat Dr\. Meier schon eingerichtet\. Für Sie fehlt nur noch: Kalender, Foto und Unterschrift./);
   const r1 = await einrichtung("c1", { aktion: "stand", userId: "u1" }, { deps, mitUndo });
   assert.match(r1.sagen, /Für Sie ist alles eingerichtet/);
 });
@@ -415,17 +422,19 @@ await t("Cockpit: Gruppen wie im Menue, Fortschritt, naechster Punkt, Satz zum A
     ich,
   });
   assert.equal(k.kind, "einrichtung");
-  assert.deepEqual(k.gruppen.map((g) => g.titel), ["Meine Praxis", "CalendR", "Benachrichtigungen", "Für Sie"]);
+  assert.deepEqual(k.gruppen.map((g) => g.titel), ["Grundlagen", "Clara & CalendR", "Für Sie"]);
+  assert.deepEqual(k.gruppen.map((g) => g.phase), [1, 2, 2]);
   assert.equal(k.gesamt, 11);
   assert.equal(k.erledigt, 9);
   assert.equal(k.naechster, "benachrichtigungen");
-  assert.equal(k.gruppen[3].punkte[1].wert, "4,5 h pro Woche");
-  assert.equal(k.gruppen[1].punkte[0].wert, "Zahnmedizin");
+  assert.equal(k.gruppen[2].punkte[1].wert, "4,5 h pro Woche");
+  assert.equal(k.gruppen[0].punkte[3].wert, "Zahnmedizin");
+  assert.equal(k.gruppen[0].punkte[1].titel, "Team & Zugänge");
   assert.ok(k.gruppen.every((g) => g.punkte.every((p) => p.sagen)));
   const { deps } = attrappe();
   const r = await einrichtung("c1", { aktion: "stand" }, { deps, mitUndo });
   assert.equal(r.card.kind, "einrichtung");
-  assert.equal(r.card.gruppen.length, 3);
+  assert.equal(r.card.gruppen.length, 2);
 });
 
 
@@ -534,23 +543,23 @@ await t("Benachrichtigungen: Karte als Patientenweg, Vorschau, schreiben, zuruec
   assert.equal(daten.standort.notificationsSettings.reminderSmsEnabled, true);
 });
 
-await t("Zusatzmodule: eigene Gruppe, zaehlen nicht zum Fortschritt; modul liest nur", async () => {
+await t("Phasen: SignR bei den Grundlagen, gebuchte Module zuletzt und sie zaehlen; modul liest Stand", async () => {
   const standort = { name: "P", street: "W", postalCode: "1", city: "D", phoneNumber: "1" };
-  const ohne = einrichtungsKarte({ standort, mitarbeiter: [], kalender: [], besuchsgruende: 0 });
   const mit = einrichtungsKarte({ standort, mitarbeiter: [], kalender: [], besuchsgruende: 0, module: { dokumente: 3, avatare: 0, terminals: null, agenten: 1 } });
-  assert.equal(mit.gesamt, ohne.gesamt);
-  const g = mit.gruppen.find((x) => x.titel === "Zusatzmodule");
-  assert.equal(g.optional, true);
-  assert.deepEqual(g.punkte.map((p) => [p.punkt, p.erledigt, p.wert]), [
-    ["modul_dokumente", true, "3 Dokumente"], ["modul_clonr", false, "nicht eingerichtet"], ["modul_telefon", true, "1 Agent aktiv"],
+  assert.deepEqual(mit.gruppen.map((g) => [g.titel, g.phase]), [["Grundlagen", 1], ["Clara & CalendR", 2], ["Gebuchte Module", 3]]);
+  assert.deepEqual(mit.gruppen[0].punkte.at(-1), { punkt: "modul_dokumente", titel: "SignR-Dokumente", erledigt: true, wert: "3 Dokumente", sagen: "Richte SignR ein." });
+  assert.deepEqual(mit.gruppen[2].punkte.map((p) => [p.punkt, p.erledigt, p.wert]), [
+    ["modul_clonr", false, "noch nicht eingerichtet"], ["modul_telefon", true, "1 Agent aktiv"], ["modul_selfcheckin", false, "Stand unbekannt"],
   ]);
-  const { deps } = attrappe();
+  assert.equal(mit.gesamt, 4 + 1 + 2 + 3);
+  assert.equal(mit.naechster, "mitarbeiter"); // Grundlagen zuerst, Module zuletzt
+  const { deps } = attrappe({ standort: { id: "L1", ...standort } });
+  deps.besuchsgruende = async () => 5;
   deps.module = async () => ({ dokumente: 0, avatare: 2, terminals: 1, agenten: 0 });
-  const r = await einrichtung("c1", { aktion: "modul", modul: "modul_clonr" }, { deps, mitUndo });
-  assert.equal(r.anzahl, 2);
-  assert.match(r.sagen, /ClonR: 2 Avatare/);
-  const leer = await einrichtung("c1", { aktion: "modul", modul: "dokumente" }, { deps, mitUndo });
-  assert.match(leer.sagen, /noch nicht eingerichtet/);
+  const r = await einrichtung("c1", { aktion: "modul", modul: "telefon" }, { deps, mitUndo });
+  assert.equal(r.anzahl, 0);
+  assert.match(r.sagen, /Telefon-Agenten ist noch nicht eingerichtet/);
+  assert.match((await einrichtung("c1", { aktion: "modul", modul: "signr" }, { deps, mitUndo })).sagen, /SignR-Dokumente ist noch nicht/);
   assert.equal((await einrichtung("c1", { aktion: "modul", modul: "xyz" }, { deps, mitUndo })).status, "rueckfrage");
   assert.equal(pruefeAufrufer({ auth: { kind: "user", userId: "u" }, aktion: "modul" }).ok, true);
 });
@@ -574,6 +583,7 @@ await t("ClonR je Behandler: Stand aus Avatar, Stimme, Videos; Foto vom Handy wi
   daten.nutzer.u1 = ich;
   daten.kalender.k1 = kalender[0];
   deps.clonrStand = async () => stand;
+  grundlagenFertig(daten, deps);
   deps.clonrAvatarSpeichern = async (c, x) => { daten.avatar = { ...x, bytes: x.puffer.length }; return { id: "neu", url: "u" }; };
   const r = await einrichtung("c1", { aktion: "clonr", userId: "u1" }, { deps, mitUndo });
   assert.match(r.sagen, /Zuerst das Foto/);
@@ -587,7 +597,7 @@ await t("ClonR je Behandler: Stand aus Avatar, Stimme, Videos; Foto vom Handy wi
   assert.equal((await profilSpeichern("c1", "u1", { art: "clonr_foto", bild: "data:image/png;base64,xx" }, deps)).ok, false);
   assert.equal(pruefeAufrufer({ auth: { kind: "user", userId: "u1" }, aktion: "clonr_foto" }).ok, true);
   const c = einrichtungsKarte({ standort: {}, mitarbeiter: [ich], kalender, besuchsgruende: 1, ich, clonr: m });
-  assert.equal(c.gruppen.find((g) => g.titel === "Für Sie").punkte.find((p) => p.punkt === "clonr").wert, "Foto fehlt · Stimme fehlt · 1 Video");
+  assert.equal(c.gruppen.find((g) => g.titel === "Gebuchte Module").punkte.find((p) => p.punkt === "clonr").wert, "Foto fehlt · Stimme fehlt · 1 Video");
 });
 
 function wav(sek, rate = 24000) {
@@ -611,6 +621,7 @@ await t("ClonR: Stimme vom Handy (WAV, Mindestlaenge), dann Videos erst nach Ja,
   daten.nutzer.u1 = ich;
   daten.kalender.k1 = { id: "k1", userId: "u1" };
   deps.clonrStand = async () => stand;
+  grundlagenFertig(daten, deps);
   deps.clonrStimmeSpeichern = async (c, x) => { stand.stimmen.push({ id: "v1", userId: x.uid, status: "completed" }); daten.stimme = x; return { id: "v1" }; };
   deps.clonrSkripte = async () => [{ id: "s1", motiv: "g1", text: "Hallo" }, { id: "s3", motiv: "g3", text: "x" }];
   const gestartet = [];
@@ -661,30 +672,88 @@ await t("Modular: nicht gebuchte Apps fehlen im Cockpit, Clara richtet sie nicht
   deps.clonrStand = async () => ({ avatare: [], stimmen: [], besuchsgruende: [] });
   const offen = await einrichtung("c1", { aktion: "stand", userId: "u1" }, { deps, mitUndo });
   assert.deepEqual(offen.nichtGebucht, []);
-  assert.ok(offen.card.gruppen.some((g) => g.titel === "CalendR"));
+  assert.ok(offen.card.gruppen.some((g) => g.titel === "Clara & CalendR"));
   assert.ok(offen.card.gruppen.flatMap((g) => g.punkte).some((p) => p.punkt === "clonr"));
-  const aus = new Set(["clonr", "calendr", "signr"]);
-  deps.freigeschaltet = async (c, app) => !aus.has(app);
+  deps.gebucht = async () => ({ calendr: false, signr: false, clonr: false, callr: true, campaignr: true, selfcheckin: true });
   const r = await einrichtung("c1", { aktion: "stand", userId: "u1" }, { deps, mitUndo });
   assert.deepEqual(r.nichtGebucht.sort(), ["calendr", "clonr", "signr"]);
   const titel = r.card.gruppen.map((g) => g.titel);
-  assert.ok(!titel.includes("CalendR") && !titel.includes("Benachrichtigungen"), titel.join());
+  assert.ok(!titel.includes("Clara & CalendR"), titel.join());
   const punkte = r.card.gruppen.flatMap((g) => g.punkte).map((p) => p.punkt);
-  for (const p of ["clonr", "sprechzeiten", "modul_dokumente", "modul_clonr", "fachgruppe"]) assert.ok(!punkte.includes(p), p);
+  for (const p of ["clonr", "sprechzeiten", "modul_dokumente", "modul_clonr", "buchung"]) assert.ok(!punkte.includes(p), p);
   assert.ok(punkte.includes("praxis") && punkte.includes("foto") && punkte.includes("modul_telefon"));
-  assert.ok(!/Fachgruppe|Sprechzeiten/.test(r.sagen), r.sagen);
+  assert.ok(!/Sprechzeiten/.test(r.sagen), r.sagen);
   for (const aktion of ["clonr", "clonr_videos", "sprechzeiten", "besuchsgruende"]) {
-    const x = await einrichtung("c1", { aktion, userId: "u1", sprecherBekannt: true }, { deps, mitUndo });
+    const x = await einrichtung("c1", { aktion, userId: "u1" }, { deps, mitUndo });
     assert.equal(x.status, "nicht_gebucht", aktion);
   }
   assert.match((await einrichtung("c1", { aktion: "clonr" }, { deps, mitUndo })).sagen, /^ClonR ist für Ihre Praxis nicht gebucht/);
   assert.equal((await einrichtung("c1", { aktion: "modul", modul: "dokumente" }, { deps, mitUndo })).status, "nicht_gebucht");
   assert.equal((await profilSpeichern("c1", "u1", { art: "clonr_foto", bild: "data:image/jpeg;base64,AAAA" }, deps)).error, "nicht_gebucht");
-  // Kern bleibt: Praxisdaten und Foto gehen weiter.
   assert.notEqual((await einrichtung("c1", { aktion: "praxis", userId: "u1" }, { deps, mitUndo })).status, "nicht_gebucht");
   // Lesefehler beim Billing sperrt niemanden aus.
-  deps.freigeschaltet = async () => { throw new Error("weg"); };
+  deps.gebucht = async () => { throw new Error("weg"); };
   assert.notEqual((await einrichtung("c1", { aktion: "clonr", userId: "u1" }, { deps, mitUndo })).status, "nicht_gebucht");
+});
+
+await t("Gebucht wie auf der Plattform: Lizenzen, Pakete, Superuser-Schalter, Testabo", () => {
+  const kal = [{ id: "k1", license: "premium" }, { id: "k2", license: "free" }];
+  // Ohne Billing (Altbestand): Lizenz am Kalender zaehlt.
+  assert.deepEqual(gebuchtAus({ kalender: kal, standort: {} }),
+    { calendr: true, signr: true, clonr: true, callr: false, campaignr: false, selfcheckin: false });
+  assert.equal(gebuchtAus({ kalender: [{ id: "k1", license: "free" }], standort: {} }).clonr, false);
+  const billing = { useEntitlements: true, subscriptions: { core: { enabled: true, licenseCount: 1, assignedCalendarIds: ["k2"] }, crew: { tier: "none" } },
+    locationPackages: { L1: { frontdesk: { enabled: true } } }, appOverrides: {}, practiceApps: { selfcheckin: false } };
+  const g = gebuchtAus({ billing, kalender: kal, locationId: "L1" });
+  assert.deepEqual(g, { calendr: true, signr: true, clonr: true, callr: true, campaignr: true, selfcheckin: false });
+  assert.equal(gebuchtAus({ billing: { ...billing, calendarAppOverrides: { k2: { clonr: false } } }, kalender: kal, locationId: "L1" }).clonr, false);
+  assert.equal(gebuchtAus({ billing: { ...billing, appOverrides: { clonr: false } }, kalender: kal, locationId: "L1" }).clonr, false);
+  assert.equal(gebuchtAus({ billing, kalender: kal, locationId: "L2" }).callr, false);
+  // Testabo: alles frei, abgelaufen: normal.
+  const jetzt = Date.parse("2026-12-04T12:00:00Z");
+  assert.equal(gebuchtAus({ billing, kalender: kal, locationId: "L2", client: { trialEndsAt: "2026-12-10" }, jetzt }).callr, true);
+  assert.equal(gebuchtAus({ billing, kalender: kal, locationId: "L2", client: { trialEndsAt: "2026-12-01" }, jetzt }).callr, false);
+  // Neue Praxis ohne Kalender: CalendR gehoert dazu.
+  assert.equal(gebuchtAus({ billing, kalender: [], locationId: "L1" }).calendr, true);
+});
+
+await t("Reihenfolge: erst Grundlagen, dann Module; Wunsch gemerkt; Nachgebuchtes erkannt und vorgeschlagen", async () => {
+  const { daten, deps } = attrappe();
+  daten.nutzer.u1 = { id: "u1", role: "doctor", calendarIds: ["k1"] };
+  daten.kalender.k1 = { id: "k1", userId: "u1" };
+  deps.clonrStand = async () => ({ avatare: [], stimmen: [], besuchsgruende: [] });
+  deps.module = async () => ({ dokumente: 2, avatare: 0, terminals: 0, agenten: 0 });
+  let gebucht = { calendr: true, signr: true, clonr: true, callr: false, campaignr: false, selfcheckin: false };
+  deps.gebucht = async () => gebucht;
+  // "Richte ClonR ein" bei offenen Grundlagen: erst die Grundlagen, Wunsch gemerkt.
+  const w = await einrichtung("c1", { aktion: "modul", modul: "clonr", userId: "u1" }, { deps, mitUndo });
+  assert.equal(w.status, "erst_grundlagen");
+  assert.match(w.sagen, /^Gern richten wir ClonR ein\. Vorher .* Als Erstes: Fachgruppe\./);
+  assert.equal(daten.liste.modulWunsch, "clonr");
+  // Erstes Mal: nichts ist "neu", das Gebuchte wird gemerkt.
+  const s1 = await einrichtung("c1", { aktion: "stand", userId: "u1" }, { deps, mitUndo });
+  assert.deepEqual(s1.neuGebucht, []);
+  assert.deepEqual(daten.liste.moduleBekannt, ["clonr"]);
+  assert.match(s1.sagen, /Danach richten wir Ihre gebuchten Module ein: ClonR\./);
+  // Grundlagen fertig: Clara schlaegt das Modul vor.
+  grundlagenFertig(daten, deps);
+  const s2 = await einrichtung("c1", { aktion: "stand", userId: "u1" }, { deps, mitUndo });
+  assert.match(s2.sagen, /Die Grundlagen stehen\. Jetzt kommen Ihre gebuchten Module: ClonR\. Wollen wir mit ClonR loslegen\?/);
+  assert.ok(s2.card.gruppen.find((g) => g.phase === 3).punkte.some((p) => p.punkt === "clonr"));
+  // Telefon wird nachgebucht: erkannt, gemerkt, vorgeschlagen - auch beim naechsten Mal noch, bis es steht.
+  gebucht = { ...gebucht, callr: true };
+  const s3 = await einrichtung("c1", { aktion: "stand", userId: "u1" }, { deps, mitUndo });
+  assert.deepEqual(s3.neuGebucht, ["callr"]);
+  assert.match(s3.sagen, /^Neu freigeschaltet: das Telefon-Modul\./);
+  assert.match(s3.sagen, /Wollen wir mit ClonR loslegen?/); // der eigene Wunsch geht vor
+  assert.deepEqual((await einrichtung("c1", { aktion: "stand", userId: "u1" }, { deps, mitUndo })).neuGebucht, ["callr"]);
+  deps.module = async () => ({ dokumente: 2, avatare: 0, terminals: 0, agenten: 1 });
+  assert.deepEqual((await einrichtung("c1", { aktion: "stand", userId: "u1" }, { deps, mitUndo })).neuGebucht, []);
+  // Grundlagen fertig: "Richte ClonR ein" geht direkt in den ClonR.
+  const c = await einrichtung("c1", { aktion: "modul", modul: "clonr", userId: "u1" }, { deps, mitUndo });
+  assert.equal(c.card.kind, "einrichtung");
+  assert.match(c.sagen, /Foto/);
+  assert.equal(daten.liste.modulWunsch, "");
 });
 
 console.log(`einrichtung: ${ok} Tests gruen`);

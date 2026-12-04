@@ -31,7 +31,7 @@ import { clonrMein, clonrMeinStand } from "./einrichtung/clonr.js";
 import { stand } from "./einrichtung/cockpit.js";
 import { firestoreDeps } from "./einrichtung/deps.js";
 import { nichtGebucht } from "./einrichtung/freischaltung.js";
-import { modul } from "./einrichtung/module.js";
+import { erstGrundlagen, modul } from "./einrichtung/module.js";
 import { fachgruppe, mitarbeiter, praxis, praxisRoh, praxisVonMerken } from "./einrichtung/praxis.js";
 import { CLONR_FOTO_MAX, FOTO_MAX, PROFIL_ARTEN, STIMME_MAX, STIMME_MIN_S, UNTERSCHRIFT_MAX, UNTERSCHRIFT_MIN, aufsHandy, profilKarte, wavSekunden } from "./einrichtung/profil.js";
 import { sprechzeiten } from "./einrichtung/sprechzeiten.js";
@@ -215,6 +215,7 @@ export async function einrichtung(cid, body, { deps, mitUndo } = {}) {
   if (aktion === "modul") return modul(cid, b, d);
   const aus = await nichtGebucht(cid, aktion, d);
   if (aus) return aus;
+  if (aktion === "clonr") return (await erstGrundlagen(cid, b, d, "clonr")) || clonrMein(cid, b, d);
   if (aktion.startsWith("clonr")) return clonrMein(cid, b, d);
   if (aktion === "fachgruppe") return fachgruppe(cid, b, d);
   if (aktion === "sprechzeiten") return sprechzeiten(cid, b, d, { mitUndo: undo });

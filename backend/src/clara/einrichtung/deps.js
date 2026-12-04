@@ -1,6 +1,8 @@
 // Praxis-Einrichtung mit Clara: Teil "deps" (Aufteilung in Module 04.12.2026, Michael: "Einrichtung modular halten").
 // Einstieg und Ueberblick: ../einrichtung.js
-import { s } from "./basis.js";
+import { hauptStandort, s } from "./basis.js";
+
+const gebuchtGemerkt = new Map();
 
 /** Firestore-Zugriffe. In Tests durch eine Attrappe ersetzt. */
 export async function firestoreDeps() {
@@ -97,10 +99,22 @@ export async function firestoreDeps() {
     async besuchsgrundAendern(cid, lid, id, patch) {
       await client(cid).collection("locations").doc(lid).collection("visitMotives").doc(id).set(patch, { merge: true });
     },
-    // Freischaltung aus dem Billing (kurz gemerkt, ohne ausdrueckliches "aus" an), siehe freischaltung.js.
-    async freigeschaltet(cid, appId, lid) {
-      const { assertAppEnabled } = await import("../../entitlements.js");
-      return assertAppEnabled(cid, appId, lid ? { locationId: lid } : {});
+    // Was die Praxis gebucht hat, gerechnet wie auf der Plattform (freischaltung.js). Kurz gemerkt,
+    // weil Cockpit und Aktion es im selben Gespraech mehrfach brauchen; ein umgelegter Schalter wirkt nach 30 s.
+    async gebucht(cid, lid) {
+      const schluessel = `${cid}|${lid || ""}`;
+      const alt = gebuchtGemerkt.get(schluessel);
+      if (alt && Date.now() - alt.wann < 30000) return alt.wert;
+      const { gebuchtAus } = await import("./freischaltung.js");
+      const standort = (lid && (await this.standorte(cid)).find((x) => x.id === lid)) || (await hauptStandort(cid, this));
+      const [billing, clientDoc, kalender] = await Promise.all([
+        client(cid).collection("settings").doc("billing").get().then((x) => (x.exists ? x.data() : null)),
+        client(cid).get().then((x) => (x.exists ? x.data() : null)),
+        standort ? this.kalender(cid, standort.id) : [],
+      ]);
+      const wert = gebuchtAus({ billing, kalender, client: clientDoc, standort, locationId: standort?.id || "" });
+      gebuchtGemerkt.set(schluessel, { wann: Date.now(), wert });
+      return wert;
     },
     // Zusatzmodule nur lesen (Pfade wie im Frontend): SignR-Dokumente, ClonR-Avatare, Telefon-Agenten, Self-Check-in.
     async module(cid, lid) {

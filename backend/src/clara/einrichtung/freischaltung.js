@@ -1,37 +1,116 @@
-// Praxis-Einrichtung mit Clara: Teil "freischaltung" (Michael 04.12.2026: "Einrichtung modular halten").
-// Jede Aktion gehoert zu einer App aus dem Billing (src/entitlements.js). Ist die App fuer die Praxis
-// ausdruecklich aus, zeigt das Cockpit den Bereich nicht und Clara richtet ihn nicht ein.
-// Wie ueberall bei Pickadoc: ohne ausdrueckliches "aus" ist eine App AN (keine zahlende Praxis wird ausgesperrt).
+// Praxis-Einrichtung mit Clara: Teil "freischaltung" (Michael 04.12.2026: "Einrichtung modular halten",
+// "Clara muss wissen, was gebucht wird. Nachbuchende muessen erkannt werden ab Freistellung des Moduls").
+// Was gebucht ist, rechnet Clara genau wie die Plattform (docgendaweb/shared/src/models/billing/entitlementsResolver.ts,
+// resolvePickadocAccess, plus Testabo aus trialService.ts): Billing-Pakete, Behandler-Lizenzen, Superuser-Schalter.
+// Laesst sich nichts lesen, gilt alles als gebucht: niemand wird durch einen Lesefehler ausgesperrt.
 // Einstieg und Ueberblick: ../einrichtung.js
 
-/** Aktion -> App-Id im Billing. Fehlt eine Aktion hier, gehoert sie zum Kern (Praxis, Team, Zimmer, Foto, Unterschrift). */
+/** Aktion -> App. Fehlt eine Aktion hier, gehoert sie zu den Grundlagen (Praxis, Team, Zimmer, Foto, Unterschrift). */
 export const AKTION_APP = {
-  fachgruppe: "calendr", sprechzeiten: "calendr", besuchsgruende: "calendr", benachrichtigungen: "calendr",
+  sprechzeiten: "calendr", besuchsgruende: "calendr", benachrichtigungen: "calendr",
   clonr: "clonr", clonr_foto: "clonr", clonr_stimme: "clonr", clonr_videos: "clonr",
 };
 
-/** Zusatzmodul (module.js) -> App-Id. */
+/** Zusatzmodul (module.js) -> App. */
 export const MODUL_APP = { dokumente: "signr", clonr: "clonr", telefon: "callr", selfcheckin: "selfcheckin" };
 
+export const APPS = ["calendr", "signr", "clonr", "callr", "campaignr", "selfcheckin"];
+export const APP_NAME = { calendr: "CalendR", signr: "SignR", clonr: "ClonR", callr: "das Telefon-Modul", campaignr: "CampaignR", selfcheckin: "Self-Check-in" };
 const gross = (x) => x.charAt(0).toUpperCase() + x.slice(1);
-export const APP_NAME = { calendr: "CalendR", clonr: "ClonR", signr: "SignR", callr: "das Telefon-Modul", selfcheckin: "Self-Check-in" };
+const alleAn = () => Object.fromEntries(APPS.map((a) => [a, true]));
 
-/** Freischaltung aller Apps, die die Einrichtung kennt. Ohne Lese-Moeglichkeit (Tests, Fehler): alles an. */
-export async function appsLesen(cid, lid, d) {
-  const ids = [...new Set([...Object.values(AKTION_APP), ...Object.values(MODUL_APP)])];
-  if (!d?.freigeschaltet) return Object.fromEntries(ids.map((id) => [id, true]));
-  const werte = await Promise.all(ids.map((id) => d.freigeschaltet(cid, id, lid).then((x) => x !== false).catch(() => true)));
-  return Object.fromEntries(ids.map((id, i) => [id, werte[i]]));
+function zeitMs(x) {
+  if (!x) return NaN;
+  if (typeof x.toDate === "function") return x.toDate().getTime();
+  if (typeof x._seconds === "number") return x._seconds * 1000;
+  if (typeof x.seconds === "number") return x.seconds * 1000;
+  return new Date(x).getTime();
 }
 
-/** Ist die App zur Aktion aus, die Antwort fuer Clara; sonst null. */
+/**
+ * Gebuchte Apps einer Praxis am Standort, wie die Plattform sie freischaltet. Rein, damit testbar.
+ * billing = clients/{id}/settings/billing, kalender = Kalender des Standorts, client = clients/{id}.
+ */
+export function gebuchtAus({ billing = null, kalender = [], client = null, standort = null, locationId = "", jetzt = Date.now() }) {
+  // Testabo (trialService.getTrialInfo): laeuft es, ist alles frei.
+  if (client && client.trialReleased !== true) {
+    const ende = zeitMs(client.trialEndsAt);
+    if (Number.isFinite(ende) && jetzt <= ende) return alleAn();
+  }
+  const useBilling = !!(billing && billing.useEntitlements && billing.source !== "legacy");
+  const aktiv = (kalender || []).filter((c) => !c.isDeleted && c.license !== "disabled");
+  const lizenzLegacy = () => aktiv.filter((c) => !c.internal && ["premium", "custom", "basic"].includes(c.license)).map((c) => c.id).filter(Boolean);
+
+  // Behandler-Lizenzen (resolveCoreAssignments)
+  let zugeordnet = lizenzLegacy();
+  const core = billing?.subscriptions?.core;
+  if (useBilling && core) {
+    const gepflegt = core.enabled || (core.licenseCount ?? 0) > 0 || (core.assignedCalendarIds ?? []).filter(Boolean).length > 0;
+    if (gepflegt) {
+      const gekauft = core.enabled ? Math.max(0, Number(core.licenseCount) || 0) : 0;
+      zugeordnet = (core.assignedCalendarIds ?? []).filter(Boolean);
+      if (!zugeordnet.length && gekauft > 0) zugeordnet = lizenzLegacy().slice(0, gekauft);
+    }
+  }
+  const zuSet = new Set(zugeordnet);
+  const coreKal = aktiv.filter((c) => !c.internal && c.id && zuSet.has(c.id));
+
+  // Standort-Pakete (resolveLocationPackages)
+  const loc = billing?.locationPackages?.[locationId] || {};
+  const crew = billing?.subscriptions?.crew?.tier ?? "none";
+  const sci = billing?.subscriptions?.selfcheckin;
+  const frontdesk = loc.frontdesk?.enabled === true || crew === "telefon" || crew === "premium" || client?.features?.hasRecaller === true;
+  const mas = loc.mas?.enabled === true || crew === "premium";
+  const selfcheckin = loc.selfcheckin?.enabled === true || (sci?.enabled === true && (sci.stationCount ?? 0) > 0);
+
+  const ueber = billing?.appOverrides || {};
+  const kalUeber = billing?.calendarAppOverrides || {};
+  const pa = billing?.practiceApps || {};
+  const praxisAus = { callr: pa.bianca === false && pa.lisa === false, campaignr: pa.campaignr === false, selfcheckin: pa.selfcheckin === false };
+  const apps = {};
+  for (const app of APPS) {
+    const brauchtCore = app === "signr" || app === "clonr";
+    const mitApp = brauchtCore ? coreKal.filter((c) => kalUeber[c.id]?.[app] !== false) : coreKal;
+    let an = app === "calendr" ? aktiv.length > 0
+      : brauchtCore ? mitApp.length > 0
+      : app === "selfcheckin" ? selfcheckin || frontdesk
+      : frontdesk || mas;
+    if (ueber[app] === true) an = true;
+    else if (ueber[app] === false) an = false;
+    else {
+      if (brauchtCore && coreKal.length > 0 && mitApp.length === 0) an = false;
+      if (an && praxisAus[app]) an = false;
+    }
+    apps[app] = an;
+  }
+  if (!useBilling && standort?.features?.hasDocuments !== false && !apps.signr && ueber.signr === undefined) {
+    if (coreKal.length || aktiv.some((c) => !c.internal && c.license !== "free")) apps.signr = true;
+  }
+  // Eine neue Praxis hat beim ersten Gespraech oft noch keinen Kalender: CalendR gehoert zum Grundpaket.
+  if (!aktiv.length && ueber.calendr !== false) apps.calendr = true;
+  return apps;
+}
+
+/** Gebuchte Apps aus den Daten (deps.gebucht). Ohne Lese-Moeglichkeit oder bei Fehler: alles gebucht. */
+export async function appsLesen(cid, lid, d) {
+  if (!d?.gebucht) return alleAn();
+  try {
+    const x = await d.gebucht(cid, lid);
+    return { ...alleAn(), ...Object.fromEntries(Object.entries(x || {}).map(([k, v]) => [k, v !== false])) };
+  } catch {
+    return alleAn();
+  }
+}
+
+export function nichtGebuchtSatz(app) {
+  return `${gross(APP_NAME[app] || app)} ist für Ihre Praxis nicht gebucht. Wenn Sie es nutzen möchten, hilft Ihnen Ihr Pickadoc-Team gern weiter.`;
+}
+
+/** Ist die App zur Aktion nicht gebucht, die Antwort fuer Clara; sonst null. */
 export async function nichtGebucht(cid, aktion, d, lid = "") {
-  const app = AKTION_APP[aktion];
-  if (!app || !d?.freigeschaltet) return null;
-  const an = await d.freigeschaltet(cid, app, lid).then((x) => x !== false).catch(() => true);
-  if (an) return null;
-  return {
-    ok: false, status: "nicht_gebucht", grund: "app_aus", app,
-    sagen: `${gross(APP_NAME[app])} ist für Ihre Praxis nicht gebucht. Wenn Sie es nutzen möchten, hilft Ihnen Ihr Pickadoc-Team gern weiter.`,
-  };
+  const app = AKTION_APP[aktion] || (APPS.includes(aktion) ? aktion : "");
+  if (!app || !d?.gebucht) return null;
+  const apps = await appsLesen(cid, lid, d);
+  if (apps[app]) return null;
+  return { ok: false, status: "nicht_gebucht", grund: "app_aus", app, sagen: nichtGebuchtSatz(app) };
 }
