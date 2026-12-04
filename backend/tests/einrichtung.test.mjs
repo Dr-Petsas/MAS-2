@@ -586,7 +586,9 @@ await t("ClonR je Behandler: Stand aus Avatar, Stimme, Videos; Foto vom Handy wi
   grundlagenFertig(daten, deps);
   deps.clonrAvatarSpeichern = async (c, x) => { daten.avatar = { ...x, bytes: x.puffer.length }; return { id: "neu", url: "u" }; };
   const r = await einrichtung("c1", { aktion: "clonr", userId: "u1" }, { deps, mitUndo });
-  assert.match(r.sagen, /Zuerst das Foto/);
+  assert.match(r.sagen, /beliebiger Reihenfolge/);
+  const st = await einrichtung("c1", { aktion: "clonr_stimme", userId: "u1" }, { deps, mitUndo });
+  assert.equal(st.card.kind, "clonr_stimme"); // Stimme geht auch ohne Foto
   const f = await einrichtung("c1", { aktion: "clonr_foto", userId: "u1" }, { deps, mitUndo });
   assert.equal(f.card.kind, "clonr_foto");
   assert.equal(f.card.offen, true);

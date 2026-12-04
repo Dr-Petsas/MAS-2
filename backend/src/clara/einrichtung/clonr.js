@@ -46,7 +46,9 @@ export function clonrKarte(m, { name = "" } = {}) {
 }
 
 export function clonrSagen(m) {
-  if (!m.avatar) return "Ihr ClonR braucht drei Dinge: ein Foto, Ihre Stimme und dann die Videos. Zuerst das Foto. Soll ich auf Ihrem Handy die Kamera öffnen?";
+  // Foto und Stimme sind unabhaengig (Michael 04.12.2026: Stimmklon auch ohne Foto); erst die Videos brauchen beides.
+  if (!m.avatar && !m.stimmeFertig) return "Ihr ClonR braucht drei Dinge: ein Foto, Ihre Stimme und dann die Videos. Foto und Stimme gehen in beliebiger Reihenfolge. Womit wollen wir anfangen, mit dem Foto oder mit Ihrer Stimme?";
+  if (!m.avatar) return "Ihre Stimme ist da. Für die Videos fehlt noch ein Foto. Soll ich auf Ihrem Handy Kamera oder Galerie öffnen?";
   if (!m.stimmeFertig) return "Ihr Foto ist da. Als Nächstes Ihre Stimme: Sie lesen auf dem Handy etwa 30 Sekunden einen kurzen Text vor. Soll ich die Aufnahme öffnen?";
   if (m.ohneVideo.length) return `Foto und Stimme sind fertig. ${m.ohneVideo.length} online buchbare Besuchsgründe haben noch kein Video von Ihnen. Soll ich sie erzeugen?`;
   return `Ihr ClonR ist eingerichtet: ${m.videos} von ${m.online} online buchbaren Besuchsgründen haben ein Video von Ihnen. Vervollständigen, etwa Skripte anpassen oder Videos prüfen, geht am besten am PC im ClonR-Studio.`;
@@ -157,7 +159,6 @@ export async function clonrMein(cid, body, d) {
   const m = clonrMeinStand({ ich, kalender, stand });
   if (body.aktion === "clonr_videos") return clonrVideos(cid, body, d, { ich, standort, m });
   if (body.aktion === "clonr_stimme") {
-    if (!m.avatar) return { ok: false, status: "rueckfrage", grund: "foto_fehlt", sagen: "Zuerst brauche ich Ihr Foto für ClonR. Soll ich die Kamera öffnen?" };
     return {
       ok: true, status: "ok", art: "clonr_stimme", vorhanden: m.stimmeFertig, card: profilKarte("clonr_stimme", { vorhanden: m.stimmeFertig }),
       sagen: `${PROFIL_ARTEN.clonr_stimme.sagen}${m.stimmeFertig ? " Die bisherige Stimme ersetze ich beim Speichern." : ""}`,
