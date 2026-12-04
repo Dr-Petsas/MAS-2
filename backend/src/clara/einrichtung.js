@@ -376,7 +376,12 @@ async function fachgruppe(cid, body, d) {
   const key = s(body.fachgruppe).toLowerCase();
   const name = FACHGRUPPEN[key];
   if (!name) {
-    return { ok: false, status: "rueckfrage", grund: "fachgruppe_unbekannt", fachgruppen: Object.entries(FACHGRUPPEN).map(([k, n]) => ({ key: k, name: n })), sagen: "Welche Fachrichtung hat die Praxis? Ich zeige Ihnen die Auswahl auf dem Bildschirm." };
+    return {
+      ok: false, status: "rueckfrage", grund: "fachgruppe_unbekannt", fachgruppen: Object.entries(FACHGRUPPEN).map(([k, n]) => ({ key: k, name: n })),
+      card: auswahlKarte({ title: "Fachgruppe", heading: "Welche Fachrichtung hat die Praxis?", satz: "Unsere Fachgruppe ist {wahl}.",
+        optionen: Object.values(FACHGRUPPEN).sort((x, y) => x.localeCompare(y, "de")).map((n) => ({ text: n })) }),
+      sagen: "Welche Fachrichtung hat die Praxis? Ich zeige Ihnen die Auswahl auf dem Bildschirm.",
+    };
   }
   const standort = await hauptStandort(cid, d);
   if (!standort) return { ok: false, status: "fehler", grund: "kein_standort", sagen: "Ich finde für diese Praxis noch keinen Standort." };
@@ -384,7 +389,13 @@ async function fachgruppe(cid, body, d) {
     return { ok: false, status: "fehler", grund: "schon_eingerichtet", sagen: "Die Praxis hat schon Besuchsgründe. Die Fachgruppe spiele ich nicht doppelt ein; einzelne Besuchsgründe ändern wir gezielt." };
   }
   if (!istJa(body.bestaetigt)) {
-    return { ok: true, status: "vorschau", bestaetigungNoetig: true, fachgruppe: { key, name }, sagen: `Ich richte die Praxis für ${name} ein: die passenden Besuchsgründe, Dokumente und ClonR-Skripte aus unserem Katalog. Soll ich?` };
+    return {
+      ok: true, status: "vorschau", bestaetigungNoetig: true, fachgruppe: { key, name },
+      card: { kind: "fachgruppe", tag: "Einrichtung · Vorschau", title: name, heading: "Das kommt in Ihre Praxis",
+        items: [{ level: "info", text: "Besuchsgründe mit Dauer, online buchbar" }, { level: "info", text: "Dokumente für SignR (Anamnese, Aufklärung)" }, { level: "info", text: "ClonR-Skripte für Ihre Videos" }],
+        footer: "Clara mit Ja bestätigen" },
+      sagen: `Ich richte die Praxis für ${name} ein: die passenden Besuchsgründe, Dokumente und ClonR-Skripte aus unserem Katalog. Soll ich?`,
+    };
   }
   const r = await d.fachgruppeAuftrag(cid, { art: "fachgruppe", catalogKey: key, locationId: standort.id, doctorName: kurz(body.sprecherName, 80) });
   if (r.status === "laeuft") {
@@ -435,6 +446,18 @@ export function praxisKarte(standort, felder = {}, { vorschau = false } = {}) {
     felder: liste, satz: "Praxisdaten: {label} ist {wert}.", bearbeitbar: true,
     footer: vorschau ? "Prüfen und Clara mit Ja bestätigen · Feld antippen zum Tippen"
       : fehlt ? `${fehlt} ${fehlt === 1 ? "Angabe fehlt" : "Angaben fehlen"} · Feld antippen oder Clara sagen` : "Feld antippen oder Clara sagen, was sich ändern soll",
+  };
+}
+
+/**
+ * Auswahl-Karte zum Antippen. Einfach: ein Tipp schickt `satz` mit {wahl}. Mehrfach: Kacheln umschalten,
+ * "Fertig" schickt `satz` mit {liste}. Rein, damit testbar.
+ */
+export function auswahlKarte({ title, heading = "", optionen, satz, mehrfach = false, tag = "Einrichtung", footer = "" }) {
+  return {
+    kind: "auswahl", tag, title, heading, mehrfach: !!mehrfach, satz,
+    optionen: optionen.map((o) => ({ text: s(o.text), ...(o.unter ? { unter: s(o.unter) } : {}), ...(o.gewaehlt ? { gewaehlt: true } : {}), ...(o.neu ? { neu: true } : {}) })),
+    footer: footer || (mehrfach ? "Antippen zum Wählen, dann Fertig · oder Clara sagen" : "Antippen oder Clara sagen"),
   };
 }
 
@@ -886,16 +909,13 @@ export function zimmerZuordnen(namen, vorhanden) {
 
 function zimmerKarte(alle, meine, { neu = [], vorschau = false } = {}) {
   const ids = new Set(meine.map((z) => z.id));
-  const items = [
-    ...alle.map((z) => ({ level: ids.has(z.id) ? "ok" : "info", text: `${z.name}${ids.has(z.id) ? " – Ihres" : ""}` })),
-    ...neu.map((n) => ({ level: "warn", text: `${n} – wird neu angelegt` })),
-  ];
-  return {
-    kind: "zimmer", tag: vorschau ? "Einrichtung · Vorschau" : "Einrichtung",
-    title: "Behandlungszimmer", heading: "Zimmer der Praxis",
-    items: items.length ? items : [{ level: "info", text: "Noch keine Zimmer angelegt" }],
-    footer: vorschau ? "Bitte prüfen und Clara mit Ja bestätigen" : "",
-  };
+  return auswahlKarte({
+    tag: vorschau ? "Einrichtung · Vorschau" : "Einrichtung", title: "Behandlungszimmer",
+    heading: alle.length || neu.length ? "In welchen Zimmern arbeiten Sie?" : "Noch keine Zimmer angelegt. Sagen Sie Clara die Namen.",
+    mehrfach: true, satz: "Ich arbeite in diesen Zimmern: {liste}.",
+    optionen: [...alle.map((z) => ({ text: z.name, gewaehlt: ids.has(z.id) })), ...neu.map((n) => ({ text: n, gewaehlt: true, neu: true, unter: "wird neu angelegt" }))],
+    footer: vorschau ? "Prüfen und Clara mit Ja bestätigen · oder antippen und Fertig" : "",
+  });
 }
 
 async function zimmer(cid, body, d, { mitUndo }) {

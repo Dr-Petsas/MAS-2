@@ -332,7 +332,8 @@ await t("Zimmer: ohne Namen Liste, dann Vorschau, schreiben, zuruecknehmen", asy
   assert.match(l.sagen, /Zimmer 1, Zimmer 2\. Ihnen zugeordnet: Zimmer 2\./);
   const v = await einrichtung("c1", { aktion: "zimmer", userId: "u1", zimmer: ["zimmer 1"] }, { deps, mitUndo });
   assert.equal(v.status, "vorschau");
-  assert.equal(v.card.kind, "zimmer");
+  assert.equal(v.card.kind, "auswahl");
+  assert.deepEqual(v.card.optionen.map((o) => [o.text, !!o.gewaehlt]), [["Zimmer 1", true], ["Zimmer 2", false]]);
   assert.deepEqual(daten.nutzer.u1.roomIds, ["r2"]);
   const r = await einrichtung("c1", { aktion: "zimmer", userId: "u1", zimmer: ["zimmer 1"], bestaetigt: true }, { deps, mitUndo });
   assert.equal(r.status, "ok");
@@ -439,6 +440,18 @@ await t("Praxisdaten-Karte: ohne Felder Stand mit Luecken, Vorschau markiert Neu
   assert.equal(v.card.felder.find((f) => f.key === "phoneNumber").vorher, undefined);
   assert.equal(daten.standort.city, "Düsseldorf");
   assert.equal(praxisKarte({ name: "X" }).satz, "Praxisdaten: {label} ist {wert}.");
+});
+
+
+await t("Fachgruppe: Auswahl zum Antippen, Vorschau zeigt das Paket", async () => {
+  const { deps } = attrappe();
+  const u = await einrichtung("c1", { aktion: "fachgruppe" }, { deps, mitUndo });
+  assert.equal(u.card.kind, "auswahl");
+  assert.equal(u.card.optionen.length, 25);
+  assert.equal(u.card.optionen[0].text, "Allgemein- und Viszeralchirurgie");
+  assert.equal(u.card.satz, "Unsere Fachgruppe ist {wahl}.");
+  const v = await einrichtung("c1", { aktion: "fachgruppe", fachgruppe: "zahnmedizin" }, { deps, mitUndo });
+  assert.equal(v.card.kind, "fachgruppe");
 });
 
 console.log(`einrichtung: ${ok} Tests gruen`);

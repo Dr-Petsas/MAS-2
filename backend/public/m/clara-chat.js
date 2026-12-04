@@ -509,6 +509,77 @@ function mountFormular(host, card) {
   });
 }
 
+// ── Auswahl-Karte (Einrichtung): Kacheln antippen; einfach = sofort an Clara, mehrfach = waehlen und Fertig ──
+function awStil() {
+  if (document.getElementById("aw-stil")) return;
+  const st = document.createElement("style");
+  st.id = "aw-stil";
+  st.textContent = `
+    .aw { font-family: Inter, system-ui, sans-serif; color: #fff; }
+    .aw-frage { margin: 2px 0 10px; font: 800 16px Sora, Inter, system-ui, sans-serif; letter-spacing: -.01em; }
+    .aw-kacheln { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 7px; }
+    .aw-kachel { position: relative; min-height: 50px; padding: 10px 12px 10px 34px; text-align: left; border-radius: 13px; cursor: pointer; font: 700 13px Inter, system-ui, sans-serif; color: #fff;
+      background: rgba(255,255,255,.045); border: 1px solid rgba(255,255,255,.1); transition: transform .12s ease, background .15s ease, border-color .15s ease, box-shadow .15s ease; }
+    .aw-kachel:active { transform: scale(.97); }
+    .aw-kachel::before { content: ""; position: absolute; left: 11px; top: 50%; width: 14px; height: 14px; margin-top: -7px; border-radius: 50%; border: 2px solid rgba(255,79,154,.7); box-sizing: border-box; }
+    .aw-kachel.an { border-color: transparent; background: linear-gradient(#1b1430,#1b1430) padding-box, linear-gradient(135deg,#ff4f9a,#cfa3ff) border-box; box-shadow: 0 0 20px -6px rgba(233,30,99,.8); }
+    .aw-kachel.an::before { border: none; background: #ff4f9a; box-shadow: 0 0 10px #ff4f9a; }
+    .aw-kachel small { display: block; margin-top: 2px; font-weight: 600; font-size: 11px; color: #ff9db8; }
+    .aw-fertig { width: 100%; height: 48px; margin-top: 10px; border: none; border-radius: 14px; color: #fff; font: 800 15px system-ui, sans-serif; cursor: pointer;
+      background: linear-gradient(135deg,#ff4f9a,#e91e63); box-shadow: 0 10px 24px -8px rgba(233,30,99,.8); }
+    .aw-fertig:disabled { opacity: .45; box-shadow: none; }
+  `;
+  document.head.appendChild(st);
+}
+
+function listeSatz(teile) {
+  if (teile.length < 2) return teile.join("");
+  return `${teile.slice(0, -1).join(", ")} und ${teile[teile.length - 1]}`;
+}
+
+function mountAuswahl(host, card) {
+  awStil();
+  const optionen = (Array.isArray(card?.optionen) ? card.optionen : []).slice(0, 40).map((o) => ({
+    text: String(o?.text || ""), unter: String(o?.unter || ""), an: o?.gewaehlt === true,
+  })).filter((o) => o.text);
+  const mehrfach = card?.mehrfach === true;
+  const satz = String(card?.satz || "");
+  const vorher = optionen.map((o) => o.an).join(",");
+  const zeichnen = () => {
+    const geaendert = optionen.map((o) => o.an).join(",") !== vorher;
+    host.innerHTML = `<div class="aw">
+      ${card?.heading ? `<div class="aw-frage">${escapeHtml(String(card.heading))}</div>` : ""}
+      <div class="aw-kacheln">${optionen.map((o, i) => `<button type="button" class="aw-kachel${o.an ? " an" : ""}" data-aw="${i}">${escapeHtml(o.text)}${o.unter ? `<small>${escapeHtml(o.unter)}</small>` : ""}</button>`).join("")}</div>
+      ${mehrfach && satz && optionen.length ? `<button type="button" class="aw-fertig" data-aw-fertig ${geaendert ? "" : "disabled"}>Fertig · ${optionen.filter((o) => o.an).length} gewählt</button>` : ""}
+    </div>`;
+  };
+  zeichnen();
+  if (!satz) return;
+  for (const art of ["touchstart", "touchend"]) {
+    host.addEventListener(art, (e) => { if (e.target.closest?.("[data-aw], [data-aw-fertig]")) e.stopPropagation(); }, { passive: true });
+  }
+  host.addEventListener("click", (e) => {
+    const fertig = e.target.closest?.("[data-aw-fertig]");
+    const k = e.target.closest?.("[data-aw]");
+    if (!fertig && !k) return;
+    e.stopPropagation();
+    if (fertig) {
+      const liste = optionen.filter((o) => o.an).map((o) => o.text);
+      const text = liste.length ? satz.split("{liste}").join(listeSatz(liste)) : satz.split("{liste}").join("keine");
+      host.dispatchEvent(new CustomEvent("clara-sagen", { bubbles: true, detail: { text } }));
+      fertig.disabled = true;
+      fertig.textContent = "An Clara geschickt";
+      return;
+    }
+    const o = optionen[Number(k.dataset.aw)];
+    if (!o) return;
+    if (mehrfach) { o.an = !o.an; zeichnen(); return; }
+    optionen.forEach((x) => { x.an = x === o; });
+    zeichnen();
+    host.dispatchEvent(new CustomEvent("clara-sagen", { bubbles: true, detail: { text: satz.split("{wahl}").join(o.text) } }));
+  });
+}
+
 /**
  * Übersichts-Karte im Website-Hero-Design ("Nächster Patient" /
  * "Das Wichtigste") als DOM-Element. Reine Anzeige — AUSSER: Kandidaten-
@@ -560,6 +631,8 @@ export function renderOverviewCard(card, { when = "", onRemoveKandidat = null } 
       <div class="card-key-h">${escapeHtml(card?.heading || "Das Wichtigste")}</div>
       <ul>${lis}</ul>
     </div>` : ""}
+    ${String(card?.kind) === "auswahl" && Array.isArray(card?.optionen) ? `
+    <div class="card-key"><div data-auswahl></div></div>` : ""}
     ${String(card?.kind) === "formular" && Array.isArray(card?.felder) ? `
     <div class="card-key"><div data-formular></div></div>` : ""}
     ${String(card?.kind) === "einrichtung" && Array.isArray(card?.gruppen) ? `
@@ -576,6 +649,8 @@ export function renderOverviewCard(card, { when = "", onRemoveKandidat = null } 
     </div>` : ""}
   `;
 
+  const awHost = el.querySelector("[data-auswahl]");
+  if (awHost) mountAuswahl(awHost, card);
   const fmHost = el.querySelector("[data-formular]");
   if (fmHost) mountFormular(fmHost, card);
   const ecHost = el.querySelector("[data-einrichtung]");
