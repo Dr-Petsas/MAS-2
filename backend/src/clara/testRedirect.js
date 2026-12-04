@@ -39,7 +39,7 @@ export const TEST_MARKER = "[TESTLAUF]";
 const READ_PATHS = new Set([
   "/tools/open-tasks", "/tools/absence-status", "/tools/anamnesis-flags",
   "/tools/briefing", "/tools/call-log", "/tools/comms-digest", "/tools/contact-check",
-  "/tools/day-appointments", "/tools/day-briefing", "/tools/room-schedule", "/tools/replyr-konter",
+  "/tools/day-appointments", "/tools/day-briefing", "/tools/room-schedule", "/tools/replyr-konter", "/tools/abrechnung-optimieren",
   "/tools/doku-anforderungen", "/tools/doku-luecken", "/tools/doku-offen",
   "/tools/evening-briefing", "/tools/find-case", "/tools/find-contact",
   "/tools/find-slots", "/tools/lookup-caller", "/tools/morning-briefing",

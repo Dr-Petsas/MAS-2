@@ -3,6 +3,7 @@
 // byte-identisch uebernommen, nur app. -> router. Kein Verhalten geaendert.
 import { zimmerPlan } from "../clara/zimmerPlan.js";
 import { konter } from "../clara/replyr/konter.js";
+import { optimieren } from "../hkp/optimieren.js";
 import express from "express";
 import { completeTask } from "../tools/createTask.js";
 import { assertAppEnabled, getBilling } from "../entitlements.js";
@@ -828,6 +829,20 @@ router.post("/tools/room-schedule", async (req, res) => {
   } catch (e) {
     log.error?.("room-schedule", { err: String(e?.message || e) });
     res.status(500).json({ ok: false, message: "Die Zimmerbelegung konnte ich gerade nicht lesen." });
+  }
+});
+
+// Optimierungsberatung (Michael 04.12.2026): Varianten, Exoten mit Quelle, Mehrkosten. Nur rechnen, nichts anlegen.
+router.post("/tools/abrechnung-optimieren", async (req, res) => {
+  try {
+    const clientId = resolveClientId(req);
+    if (!(await assertAppEnabled(clientId, "clara"))) return res.status(403).json({ error: "clara_not_entitled", clientId });
+    const r = optimieren({ versorgung: req.body?.versorgung, art: req.body?.art });
+    res.json({ ok: true, status: r.status, message: r.sagen, ...(r.context ? { context: r.context } : {}),
+      ...(r.card ? { card: r.card } : {}), ...(r.merken ? { merken: r.merken } : {}), anrede: "du" });
+  } catch (e) {
+    log.error?.("abrechnung-optimieren", { err: String(e?.message || e) });
+    res.status(500).json({ ok: false, message: "Die Optimierung konnte ich gerade nicht rechnen." });
   }
 });
 
