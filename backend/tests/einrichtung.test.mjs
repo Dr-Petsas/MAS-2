@@ -274,6 +274,17 @@ await t("Sprechzeiten: Karte markiert nur geaenderte Tage", async () => {
   assert.deepEqual(v.card.woche.map((x) => x.geaendert), [false, false, false, false, true, false, false]);
 });
 
+await t("Sprechzeiten: per Stimme geaenderter Tag kommt nach vorne", async () => {
+  const { deps } = mitKalender();
+  const erst = await einrichtung("c1", { aktion: "sprechzeiten", userId: "u1", zeiten: MOFR }, { deps, mitUndo });
+  assert.equal(erst.card.fokus, undefined);
+  const zwei = await einrichtung("c1", { aktion: "sprechzeiten", userId: "u1", zeiten: MOFR, pausen: [{ tag: "freitag", von: "10:00", bis: "10:30" }] }, { deps, mitUndo });
+  assert.equal(zwei.card.fokus, 4);
+  assert.ok(zwei.card.fokusId);
+  const alle = await einrichtung("c1", { aktion: "sprechzeiten", userId: "u1", zeiten: [{ tage: ["montag", "dienstag", "mittwoch", "donnerstag", "freitag"], von: "09:00", bis: "12:00" }] }, { deps, mitUndo });
+  assert.equal(alle.card.fokus, undefined);
+});
+
 await t("Sprechzeiten: ohne Sprecher, ohne eigenen Kalender, ohne Besuchsgruende abgelehnt", async () => {
   const { daten, deps } = mitKalender();
   assert.equal((await einrichtung("c1", { aktion: "sprechzeiten", zeiten: MOFR, bestaetigt: true }, { deps, mitUndo })).grund, "sprecher_unbekannt");

@@ -77,17 +77,40 @@ function wocheSatz(tage) {
   return `Ich habe meine Sprechzeiten auf der Karte geändert. Neuer Stand: ${teile.join("; ")}. Bitte als neue Vorschau übernehmen.`;
 }
 
+// Einmal je Karte: welche Fokus-/Schliess-Kennungen schon ausgefuehrt sind (renderDeck zeichnet alle Karten neu).
+const _szErledigt = new Set();
+const SZ_ROSA = "#ff4f9a", SZ_MAGENTA = "#e91e63";
+function szStil() {
+  if (document.getElementById("sz-stil")) return;
+  const st = document.createElement("style");
+  st.id = "sz-stil";
+  st.textContent = `
+    @keyframes sz-rein { from { opacity: 0; transform: translateY(18px) scale(.96); } to { opacity: 1; transform: none; } }
+    @keyframes sz-hinter { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes sz-puls { 0%,100% { box-shadow: 0 0 0 0 rgba(255,79,154,.55); } 50% { box-shadow: 0 0 0 6px rgba(255,79,154,0); } }
+    .sz-block { position:absolute; border-radius:9px; box-sizing:border-box; overflow:hidden; color:#fff;
+      background: linear-gradient(180deg, ${SZ_ROSA} 0%, ${SZ_MAGENTA} 100%);
+      box-shadow: 0 0 16px rgba(233,30,99,.45), inset 0 1px 0 rgba(255,255,255,.35); }
+    .sz-griff { position:absolute; left:0; right:0; display:grid; place-items:center; cursor:ns-resize; touch-action:none; z-index:3; }
+    .sz-griff i { display:block; width:58px; height:8px; border-radius:6px; background:#fff;
+      box-shadow: 0 0 0 3px rgba(233,30,99,.55), 0 0 18px rgba(255,79,154,.9); }
+    .sz-griff.zieht i { width:72px; animation:none; }
+    .sz-blase { position:absolute; right:10px; transform:translateY(-50%); padding:4px 10px; border-radius:999px;
+      background:#fff; color:#0b1020; font:800 13px 'JetBrains Mono',ui-monospace,monospace; box-shadow:0 6px 18px rgba(0,0,0,.4); z-index:4; }
+  `;
+  document.head.appendChild(st);
+}
+
 function mountSprechzeitenWoche(host, card) {
-  // Michael 04.12.2026: wie die rosa Sprechzeiten im Pickadoc-Kalender, senkrecht. Alle Tage auf einmal; einen
-  // Tag antippen holt ihn gross in den Vordergrund, dort lassen sich die Kanten bequem ziehen (15 Minuten).
+  // Michael 04.12.2026: die Sprechzeiten senkrecht und rosa (Wiedererkennung), aber eigenstaendig und cooler als
+  // der Kalender. Alle Tage auf einmal; einen Tag antippen holt ihn gross nach vorne, dort lassen sich die Kanten
+  // ziehen (15 Minuten). Aendert Clara per Stimme einen Tag, kommt genau der nach vorne (card.fokus).
   // "Fertig" schickt den neuen Stand als Satz an Clara, sie macht daraus die neue Vorschau.
+  szStil();
   const tage = (Array.isArray(card?.woche) ? card.woche.slice(0, 7) : []).map((t) => ({
     tag: String(t?.tag || ""), geaendert: t?.geaendert === true, punkte: punkteVon(t),
   }));
   const ziehbar = card?.bearbeitbar === true;
-  const farbe = /^#[0-9a-fA-F]{6}$/.test(String(card?.farbe || "")) ? card.farbe : "#fcdde8";
-  const RAND = "#e91e63";
-  const SCHRAFFUR = "repeating-linear-gradient(45deg,#f7f7f7 0 5px,#f1f1f1 5px 10px)";
   const alle = tage.flatMap((t) => t.punkte);
   let start = 7 * 60, ende = 19 * 60;
   for (const m of alle) { start = Math.min(start, Math.floor(m / 60) * 60); ende = Math.max(ende, Math.ceil(m / 60) * 60); }
@@ -95,44 +118,49 @@ function mountSprechzeitenWoche(host, card) {
   const y = (m) => `${(((m - start) / spanne) * 100).toFixed(3)}%`;
   const stunden = [];
   for (let m = start; m <= ende; m += 60) stunden.push(m);
-
-  /** Bloecke einer Spalte; gross = Vordergrund mit Griffen und lesbarer Schrift. */
-  function bloecke(p, gross) {
-    let html = "";
-    for (let k = 0; k + 1 < p.length; k += 2) {
-      const a = p[k], z = p[k + 1];
-      const text = gross || z - a >= 90 ? `${alsSprache(a)}${gross ? " – " : "<br>–"}${alsSprache(z)}${gross ? " Uhr" : ""}` : "";
-      html += `<div style="position:absolute;left:${gross ? 10 : 2}px;right:${gross ? 10 : 2}px;top:${y(a)};height:calc(${y(z)} - ${y(a)});background:${farbe};border-left:${gross ? 5 : 3}px solid ${RAND};border-radius:${gross ? 8 : 5}px;box-sizing:border-box;padding:${gross ? "8px 12px" : "2px 3px"};overflow:hidden;color:#333;font-size:${gross ? 15 : 9.5}px;line-height:1.15;font-weight:${gross ? 700 : 600}">${text}</div>`;
-      if (gross) {
-        for (const [kk, m] of [[k, a], [k + 1, z]]) {
-          html += `<span data-griff="${kk}" style="position:absolute;left:0;right:0;top:${y(m)};height:36px;margin-top:-18px;display:grid;place-items:center;cursor:ns-resize;touch-action:none;z-index:2"><i style="display:block;width:64px;height:8px;border-radius:4px;background:${RAND};box-shadow:0 0 0 3px #fff,0 2px 8px rgba(0,0,0,.25)"></i></span>`;
-        }
-      }
-    }
-    return html;
-  }
-  const linien = (dicke) => stunden.map((m) => `<div style="position:absolute;left:0;right:0;top:${y(m)};border-top:1px solid rgba(43,53,64,${dicke})"></div>`).join("");
+  const linien = (alpha) => stunden.map((m) => `<div style="position:absolute;left:0;right:0;top:${y(m)};border-top:1px ${m % 120 ? "dashed" : "solid"} rgba(255,255,255,${alpha})"></div>`).join("");
+  const summe = (p) => { let s = 0; for (let k = 0; k + 1 < p.length; k += 2) s += p[k + 1] - p[k]; return s; };
+  const stundenText = (min) => (min % 60 ? `${Math.floor(min / 60)}:${zweistellig(min % 60)} h` : `${min / 60} h`);
 
   function zeichnenWoche() {
-    const HOEHE = (spanne / 60) * 24;
-    const achse = stunden.map((m) => `<span style="position:absolute;right:4px;top:${y(m)};transform:translateY(-50%);font-size:9.5px;color:#7a8794">${m / 60}</span>`).join("");
-    const spalten = tage.map((t, i) => `<div data-oeffnen="${i}" style="display:flex;flex-direction:column;min-width:0;${ziehbar ? "cursor:pointer" : ""}">
-        <div style="height:22px;display:grid;place-items:center;font-size:11px;font-weight:800;color:${t.geaendert ? RAND : "#2b3540"};border-bottom:${t.geaendert ? `2px solid ${RAND}` : "1px solid #dde3ea"}">${escapeHtml(t.tag.slice(0, 2))}</div>
-        <div style="position:relative;height:${HOEHE}px;border-left:1px solid #e3e8ee;background:${SCHRAFFUR}">${linien(0.08)}${bloecke(t.punkte, false)}</div>
-      </div>`).join("");
+    const HOEHE = (spanne / 60) * 22;
+    const achse = stunden.filter((m) => !(m % 120) || m === start || m === ende).map((m) => `<span style="position:absolute;right:5px;top:${y(m)};transform:translateY(-50%);font:600 9.5px 'JetBrains Mono',ui-monospace,monospace;color:rgba(231,237,246,.4)">${m / 60}</span>`).join("");
+    const spalten = tage.map((t, i) => {
+      const p = t.punkte;
+      let bl = "";
+      for (let k = 0; k + 1 < p.length; k += 2) bl += `<div class="sz-block" style="left:3px;right:3px;top:${y(p[k])};height:calc(${y(p[k + 1])} - ${y(p[k])})"></div>`;
+      return `<div data-oeffnen="${i}" style="display:flex;flex-direction:column;align-items:stretch;min-width:0;${ziehbar ? "cursor:pointer" : ""}">
+        <div style="height:26px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px">
+          <span style="font:800 10.5px system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:${t.geaendert ? SZ_ROSA : p.length ? "#e7edf6" : "rgba(231,237,246,.35)"}">${escapeHtml(t.tag.slice(0, 2))}</span>
+          <i style="width:5px;height:5px;border-radius:50%;background:${t.geaendert ? SZ_ROSA : "transparent"};${t.geaendert ? "box-shadow:0 0 8px #ff4f9a" : ""}"></i>
+        </div>
+        <div style="position:relative;height:${HOEHE}px;border-radius:8px;background:rgba(255,255,255,${p.length ? .035 : .015})">${bl}</div>
+        <div style="height:16px;text-align:center;font:700 9.5px 'JetBrains Mono',ui-monospace,monospace;color:rgba(231,237,246,.5);margin-top:4px">${p.length ? stundenText(summe(p)) : "–"}</div>
+      </div>`;
+    }).join("");
     const geaendert = tage.some((t) => t.geaendert);
-    host.innerHTML = `<div style="background:#fff;border-radius:10px;padding:6px 6px 8px;color:#2b3540">
-      <div style="display:grid;grid-template-columns:24px repeat(${tage.length || 7},1fr)">
-        <div><div style="height:22px"></div><div style="position:relative;height:${HOEHE}px">${achse}</div></div>
+    const woche = tage.reduce((s, t) => s + summe(t.punkte), 0);
+    host.innerHTML = `<div style="position:relative">
+      <div style="display:grid;grid-template-columns:22px repeat(${tage.length || 7},1fr);gap:0 3px">
+        <div><div style="height:26px"></div><div style="position:relative;height:${HOEHE}px">${achse}</div></div>
         ${spalten}
       </div>
-      ${ziehbar || geaendert ? `<div style="margin-top:6px;font-size:10.5px;color:#5b6773">${geaendert ? `<b style="color:${RAND}">Rot unterstrichen:</b> geändert gegenüber Ihrem Kalender. ` : ""}${ziehbar ? "Tag antippen, um ihn groß einzustellen." : ""}</div>` : ""}
+      <div style="position:absolute;left:25px;right:0;top:26px;height:${HOEHE}px;pointer-events:none">${linien(.05)}</div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px;font-size:10.5px;color:rgba(231,237,246,.6)">
+        <span>${geaendert ? `<b style="color:${SZ_ROSA}">●</b> geändert` : ""}${ziehbar ? `${geaendert ? " · " : ""}Tag antippen zum Einstellen` : ""}</span>
+        <span style="font:700 11px 'JetBrains Mono',ui-monospace,monospace;color:#fff">${stundenText(woche)}/Woche</span>
+      </div>
     </div>`;
   }
   zeichnenWoche();
-  if (!ziehbar) return;
 
-  // Kein Umblaettern der Karte beim Antippen eines Tages.
+  // Gespeichert (keine Vorschau mehr): eine offene Tagesansicht schliesst sich, einmal je Karte.
+  if (!ziehbar) {
+    const id = String(card?.schliessId || "");
+    if (id && !_szErledigt.has(id)) { _szErledigt.add(id); document.getElementById("sz-vordergrund")?.remove(); }
+    return;
+  }
+
   for (const art of ["touchstart", "touchend"]) {
     host.addEventListener(art, (e) => { if (e.target.closest?.("[data-oeffnen]")) e.stopPropagation(); }, { passive: true });
   }
@@ -144,42 +172,60 @@ function mountSprechzeitenWoche(host, card) {
   });
 
   // ── Ein Tag gross im Vordergrund ──
-  let vorher = "";
-  let ebene = null;
-  let tagNr = 0;
-  let zug = null;
+  let ebene = null, tagNr = 0, zug = null;
   const stand = () => tage.map((t) => t.punkte.join(",")).join("|");
 
   function zeichnenTag() {
     const t = tage[tagNr];
+    ebene.dataset.tag = String(tagNr);
     const p = t.punkte;
-    const knopf = (attr, text, haupt) => `<button type="button" ${attr} style="flex:${haupt ? 1.4 : 1};height:46px;border-radius:12px;border:${haupt ? "none" : "1px solid #d5dbe2"};background:${haupt ? RAND : "#fff"};color:${haupt ? "#fff" : "#2b3540"};font:700 15px system-ui,sans-serif">${text}</button>`;
-    const achse = stunden.map((m) => `<span style="position:absolute;right:8px;top:${y(m)};transform:translateY(-50%);font-size:12px;color:#7a8794">${m / 60}:00</span>`).join("");
-    const pausen = [];
-    for (let k = 1; k + 1 < p.length; k += 2) pausen.push(`${alsSprache(p[k])}–${alsSprache(p[k + 1])}`);
-    ebene.innerHTML = `<div style="position:absolute;inset:0;background:rgba(6,10,20,.72)" data-zu></div>
-      <div style="position:absolute;left:12px;right:12px;top:max(14px,env(safe-area-inset-top));bottom:max(14px,env(safe-area-inset-bottom));background:#fff;border-radius:18px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.5);color:#2b3540;font-family:system-ui,sans-serif">
-        <div style="display:flex;align-items:center;gap:8px;padding:14px 16px 10px;border-bottom:1px solid #eef1f4">
-          <button type="button" data-tag-schritt="-1" aria-label="Vortag" style="width:38px;height:38px;border-radius:10px;border:1px solid #d5dbe2;background:#fff;font-size:18px">‹</button>
+    const achse = stunden.map((m) => `<span style="position:absolute;right:10px;top:${y(m)};transform:translateY(-50%);font:600 11px 'JetBrains Mono',ui-monospace,monospace;color:rgba(231,237,246,${m % 120 ? .3 : .55})">${zweistellig(m / 60)}:00</span>`).join("");
+    let inhalt = "";
+    for (let k = 0; k + 1 < p.length; k += 2) {
+      const a = p[k], z = p[k + 1];
+      inhalt += `<div class="sz-block" style="left:12px;right:12px;top:${y(a)};height:calc(${y(z)} - ${y(a)});padding:10px 14px">
+        <div style="font:800 17px 'JetBrains Mono',ui-monospace,monospace;letter-spacing:-.02em">${alsUhr(a)} – ${alsUhr(z)}</div>
+        <div style="font-size:12px;opacity:.85;margin-top:2px">${stundenText(z - a)} Sprechzeit</div></div>`;
+      if (k + 2 < p.length) {
+        const pa = z, pz = p[k + 2];
+        inhalt += `<div style="position:absolute;left:12px;right:12px;top:${y(pa)};height:calc(${y(pz)} - ${y(pa)});display:grid;place-items:center;pointer-events:none"><span style="padding:2px 10px;border-radius:999px;border:1px dashed rgba(255,79,154,.6);color:${SZ_ROSA};font:700 11px system-ui,sans-serif;background:rgba(6,10,20,.6)">Pause ${alsSprache(pa)}–${alsSprache(pz)}</span></div>`;
+      }
+      for (const [kk, m] of [[k, a], [k + 1, z]]) {
+        const ziehtHier = zug && zug.k === kk;
+        inhalt += `<span data-griff="${kk}" class="sz-griff${ziehtHier ? " zieht" : ""}" style="top:${y(m)};height:40px;margin-top:-20px"><i></i></span>`;
+        if (ziehtHier) inhalt += `<span class="sz-blase" style="top:${y(m)}">${alsUhr(m)}</span>`;
+      }
+    }
+    const knopf = (attr, text, haupt) => `<button type="button" ${attr} style="flex:${haupt ? 1.5 : 1};height:50px;border-radius:14px;border:${haupt ? "none" : "1px solid rgba(255,255,255,.16)"};background:${haupt ? `linear-gradient(135deg,${SZ_ROSA},${SZ_MAGENTA})` : "rgba(255,255,255,.06)"};color:#fff;font:800 15px system-ui,sans-serif;${haupt ? "box-shadow:0 10px 24px -8px rgba(233,30,99,.8)" : ""}">${text}</button>`;
+    const pfeil = (r, z) => `<button type="button" data-tag-schritt="${r}" aria-label="${r < 0 ? "Vortag" : "Folgetag"}" style="width:42px;height:42px;border-radius:12px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:#fff;font-size:20px">${z}</button>`;
+    ebene.innerHTML = `<div data-sz-zu style="position:absolute;inset:0;background:rgba(4,6,14,.6);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);animation:sz-hinter .2s ease"></div>
+      <div style="position:absolute;left:12px;right:12px;top:max(14px,env(safe-area-inset-top));bottom:max(14px,env(safe-area-inset-bottom));border-radius:24px;display:flex;flex-direction:column;overflow:hidden;color:#fff;font-family:Inter,system-ui,sans-serif;
+        background:radial-gradient(120% 70% at 50% 0%, #2a1030 0%, #0b1020 50%, #060a14 100%);border:1px solid rgba(255,255,255,.1);box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 60px -20px rgba(233,30,99,.5);animation:sz-rein .28s cubic-bezier(.2,.9,.3,1.2)">
+        <div style="display:flex;align-items:center;gap:10px;padding:16px 16px 12px">
+          ${pfeil(-1, "‹")}
           <div style="flex:1;text-align:center">
-            <div style="font-size:19px;font-weight:800;color:${t.geaendert ? RAND : "#2b3540"}">${escapeHtml(t.tag)}</div>
-            <div style="font-size:12.5px;color:#5b6773">${p.length ? `${alsSprache(p[0])} bis ${alsSprache(p[p.length - 1])} Uhr${pausen.length ? ` · Pause ${pausen.join(", ")}` : ""}` : "frei"}</div>
+            <div style="font:800 10px system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#cfa3ff">Sprechzeiten${card?.title ? ` · ${escapeHtml(String(card.title).replace(/^Sprechzeiten\s*/, ""))}` : ""}</div>
+            <div style="font:800 26px Sora,Inter,system-ui,sans-serif;letter-spacing:-.02em;margin-top:2px">${escapeHtml(t.tag)}${t.geaendert ? ` <span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${SZ_ROSA};box-shadow:0 0 10px ${SZ_ROSA};vertical-align:middle"></span>` : ""}</div>
+            <div style="font:700 12px 'JetBrains Mono',ui-monospace,monospace;color:rgba(231,237,246,.65);margin-top:2px">${p.length ? `${stundenText(summe(p))} · ${alsUhr(p[0])}–${alsUhr(p[p.length - 1])}` : "frei"}</div>
           </div>
-          <button type="button" data-tag-schritt="1" aria-label="Folgetag" style="width:38px;height:38px;border-radius:10px;border:1px solid #d5dbe2;background:#fff;font-size:18px">›</button>
+          ${pfeil(1, "›")}
         </div>
-        <div style="flex:1;min-height:0;display:grid;grid-template-columns:52px 1fr;padding:16px 16px 16px 0">
+        <div style="display:flex;gap:5px;justify-content:center;padding-bottom:10px">${tage.map((x, i) => `<button type="button" data-tag-wahl="${i}" style="width:36px;height:28px;border-radius:9px;border:none;font:800 10.5px system-ui,sans-serif;color:${i === tagNr ? "#0b1020" : x.geaendert ? SZ_ROSA : "rgba(231,237,246,.7)"};background:${i === tagNr ? "#fff" : "rgba(255,255,255,.06)"}">${escapeHtml(x.tag.slice(0, 2))}</button>`).join("")}</div>
+        <div style="flex:1;min-height:0;display:grid;grid-template-columns:56px 1fr;padding:12px 16px 12px 0">
           <div style="position:relative">${achse}</div>
-          <div data-tagspalte style="position:relative;border-radius:8px;background:${SCHRAFFUR};border:1px solid #e3e8ee">${linien(0.1)}${bloecke(p, true)}${p.length ? "" : `<div style="position:absolute;inset:0;display:grid;place-items:center;color:#7a8794;font-size:14px">An diesem Tag keine Sprechzeit</div>`}</div>
+          <div data-tagspalte style="position:relative;border-radius:14px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.07)">${linien(.06)}${inhalt}${p.length ? "" : `<div style="position:absolute;inset:0;display:grid;place-items:center;color:rgba(231,237,246,.5);font-size:14px;text-align:center;padding:20px">Keine Sprechzeit.<br>Sagen Sie Clara zum Beispiel:<br>„${escapeHtml(t.tag)} 8 bis 12 Uhr“</div>`}</div>
         </div>
-        <div style="padding:0 16px 8px;font-size:12px;color:#5b6773">Rosa Kanten anfassen und nach oben oder unten ziehen.</div>
-        <div style="display:flex;gap:10px;padding:8px 16px 16px">${knopf("data-zu", "Abbrechen", false)}${knopf("data-fertig", "Fertig", true)}</div>
+        <div style="padding:0 16px 6px;font-size:12px;color:rgba(231,237,246,.55);text-align:center">Kanten ziehen oder Clara sagen, was sich ändern soll.</div>
+        <div style="display:flex;gap:10px;padding:8px 16px 16px">${knopf("data-sz-zu", "Abbrechen", false)}${knopf("data-sz-fertig", "Fertig", true)}</div>
       </div>`;
   }
 
   function vordergrund(nr) {
-    vorher = stand();
+    document.getElementById("sz-vordergrund")?.remove();
+    const vorher = stand();
     tagNr = nr;
     ebene = document.createElement("div");
+    ebene.id = "sz-vordergrund";
     ebene.setAttribute("role", "dialog");
     ebene.style.cssText = "position:fixed;inset:0;z-index:9999;touch-action:none";
     document.body.appendChild(ebene);
@@ -194,10 +240,12 @@ function mountSprechzeitenWoche(host, card) {
       if (uebernehmen && stand() !== vorher) host.dispatchEvent(new CustomEvent("clara-sprechzeiten", { bubbles: true, detail: { text: wocheSatz(tage) } }));
     };
     ebene.addEventListener("click", (e) => {
-      if (e.target.closest("[data-fertig]")) return schliessen(true);
-      if (e.target.closest("[data-zu]")) return schliessen(false);
+      if (e.target.closest("[data-sz-fertig]")) return schliessen(true);
+      if (e.target.closest("[data-sz-zu]")) return schliessen(false);
       const schritt = e.target.closest("[data-tag-schritt]");
-      if (schritt) { tagNr = (tagNr + Number(schritt.dataset.tagSchritt) + tage.length) % tage.length; zeichnenTag(); }
+      if (schritt) { tagNr = (tagNr + Number(schritt.dataset.tagSchritt) + tage.length) % tage.length; zeichnenTag(); return; }
+      const wahl = e.target.closest("[data-tag-wahl]");
+      if (wahl) { tagNr = Number(wahl.dataset.tagWahl); zeichnenTag(); }
     });
     ebene.addEventListener("pointerdown", (e) => {
       const griff = e.target.closest?.("[data-griff]");
@@ -205,6 +253,7 @@ function mountSprechzeitenWoche(host, card) {
       zug = { k: Number(griff.dataset.griff) };
       e.preventDefault();
       ebene.setPointerCapture?.(e.pointerId);
+      zeichnenTag();
     });
     ebene.addEventListener("pointermove", (e) => {
       if (!zug) return;
@@ -220,9 +269,21 @@ function mountSprechzeitenWoche(host, card) {
       tage[tagNr].geaendert = true;
       zeichnenTag();
     });
-    const los = () => { zug = null; };
+    const los = () => { if (zug) { zug = null; zeichnenTag(); } };
     ebene.addEventListener("pointerup", los);
     ebene.addEventListener("pointercancel", los);
+  }
+
+  // Clara hat per Stimme einen Tag geaendert: genau der kommt nach vorne (einmal je Vorschau).
+  const fokusId = String(card?.fokusId || "");
+  if (Number.isInteger(card?.fokus) && card.fokus >= 0 && card.fokus < tage.length && fokusId && !_szErledigt.has(fokusId)) {
+    _szErledigt.add(fokusId);
+    vordergrund(card.fokus);
+  } else if (document.getElementById("sz-vordergrund") && fokusId === "" && !_szErledigt.has(`neu:${card?.title}:${stand()}`)) {
+    // Neue Vorschau ohne Fokus (mehrere Tage geaendert) bei offener Tagesansicht: Ansicht mit neuem Stand neu oeffnen.
+    _szErledigt.add(`neu:${card?.title}:${stand()}`);
+    const offen = Number(document.getElementById("sz-vordergrund")?.dataset?.tag || 0);
+    vordergrund(offen);
   }
 }
 

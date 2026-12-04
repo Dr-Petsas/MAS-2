@@ -652,6 +652,30 @@ export function sprechzeitenKarte(bloecke, { kalenderName = "", vorschau = false
   };
 }
 
+// Letzte Vorschau je Sprecher (nur im Speicher, 15 Minuten): welcher Tag hat sich per Stimme gerade geaendert?
+// Den holt die Karte auf dem Handy nach vorne (Michael 04.12.2026: "nach Diktat kommt der Tag nach vorne").
+const letzteVorschau = new Map();
+const VORSCHAU_MS = 15 * 60 * 1000;
+
+/** Tage (0 = Montag), deren Bloecke sich gegenueber der letzten Vorschau geaendert haben. Rein, damit testbar. */
+export function geaenderteTage(vorher, bloecke) {
+  if (!vorher) return [];
+  const jetzt = jeTagText(bloecke);
+  return WOCHENTAGE.map((w, i) => ((vorher[w.key] || "") !== (jetzt[w.key] || "") ? i : -1)).filter((i) => i >= 0);
+}
+function jeTagText(bloecke) {
+  const je = {};
+  for (const b of bloecke) (je[b.tag] = je[b.tag] || []).push(`${hhmm(b.von)}-${hhmm(b.bis)}`);
+  return Object.fromEntries(Object.entries(je).map(([k, v]) => [k, v.join(" ")]));
+}
+function vorschauMerken(schluessel, bloecke) {
+  const jetzt = Date.now();
+  for (const [k, v] of letzteVorschau) if (jetzt - v.amMs > VORSCHAU_MS) letzteVorschau.delete(k);
+  const alt = letzteVorschau.get(schluessel);
+  letzteVorschau.set(schluessel, { tage: jeTagText(bloecke), amMs: jetzt });
+  return alt ? alt.tage : null;
+}
+
 function meineKalender(kalender, ich) {
   return kalender.filter((k) => s(k.userId) === s(ich.id) || (Array.isArray(ich.calendarIds) && ich.calendarIds.includes(k.id)));
 }
@@ -680,9 +704,13 @@ async function sprechzeiten(cid, body, d, { mitUndo }) {
   const kalenderName = s(k.name);
   const farbe = sprechzeitFarbe(k.availabilitySlots);
   if (!istJa(body.bestaetigt)) {
+    // Ein oder zwei Tage per Stimme geaendert: den ersten holt die Karte gross nach vorne.
+    const neu = geaenderteTage(vorschauMerken(`${cid}|${uid}`, bloecke), bloecke);
+    const card = sprechzeitenKarte(bloecke, { kalenderName, vorschau: true, ersetzt, bisher: bisherigeJeTag(k.availabilitySlots), farbe });
+    if (neu.length >= 1 && neu.length <= 2) { card.fokus = neu[0]; card.fokusId = `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`; }
     return {
       ok: true, status: "vorschau", bestaetigungNoetig: true, zeiten: bloecke, kalender: kalenderName,
-      card: sprechzeitenKarte(bloecke, { kalenderName, vorschau: true, ersetzt, bisher: bisherigeJeTag(k.availabilitySlots), farbe }),
+      card,
       sagen: `Ich trage in Ihrem Kalender${kalenderName ? ` ${kalenderName}` : ""} diese Sprechzeiten ein: ${text}.${ersetzt ? " Die bisherigen Sprechzeiten ersetze ich." : ""} Patienten können dann online alle ${buchbar.length} Besuchsgründe buchen. Soll ich?`,
     };
   }
@@ -694,9 +722,11 @@ async function sprechzeiten(cid, body, d, { mitUndo }) {
   const patch = { availabilitySlots: sprechzeitenSlots(bloecke, { cid, kid: k.id, userId: uid, buchbar, farbe }) };
   if (arbeitszeitenNeu) patch.openingHours = arbeitszeitenAus(bloecke);
   await d.kalenderAendern(cid, standort.id, k.id, patch);
+  letzteVorschau.delete(`${cid}|${uid}`);
   return {
     ok: true, status: "ok", zeiten: bloecke, kalender: kalenderName,
-    card: sprechzeitenKarte(bloecke, { kalenderName, farbe }),
+    // schliessId: die Karte auf dem Handy schliesst eine offene Tagesansicht genau einmal.
+    card: { ...sprechzeitenKarte(bloecke, { kalenderName, farbe }), schliessId: Date.now().toString(36) },
     sagen: `Erledigt. Ihre Sprechzeiten sind ${text}.`,
     ...mitUndo("einrichtung", { id: `sprechzeiten:${sicherung}`, label: "die Sprechzeiten" }),
   };
