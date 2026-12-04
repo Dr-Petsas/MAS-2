@@ -1,6 +1,6 @@
 // Praxis-Einrichtung mit Clara (04.12.2026). Start: node backend/tests/einrichtung.test.mjs
 import assert from "node:assert/strict";
-const { einrichtung, einrichtungZurueck, offenePunkte, praxisFelder, mitarbeiterEingabe } = await import("../src/clara/einrichtung.js");
+const { einrichtung, einrichtungZurueck, offenePunkte, praxisFelder, mitarbeiterEingabe, pruefeAufrufer } = await import("../src/clara/einrichtung.js");
 const { mitUndo, zuruecknehmen } = await import("../src/clara/rueckgaengig.js");
 
 let ok = 0;
@@ -169,6 +169,25 @@ await t("zuruecknehmen trifft nie fremde Nutzer", async () => {
   const z = await einrichtungZurueck("c1", { id: "mitarbeiter:L1:fremd::1" }, deps);
   assert.equal(z.ok, false);
   assert.ok(daten.nutzer.fremd);
+});
+
+await t("Aufrufer: PC-Nutzer ohne Admin liest nur, Admin schreibt", async () => {
+  assert.equal(pruefeAufrufer({ auth: { kind: "user", userId: "u1" }, aktion: "praxis" }).grund, "nur_admin");
+  assert.equal(pruefeAufrufer({ auth: { kind: "user", userId: "u1" }, aktion: "stand" }).ok, true);
+  const r = pruefeAufrufer({ auth: { kind: "user", userId: "u1", isAdmin: true }, aktion: "praxis", nutzer: { title: "Dr.", firstName: "A", lastName: "B" } });
+  assert.deepEqual([r.ok, r.userId, r.sprecherName], [true, "u1", "Dr. A B"]);
+});
+
+await t("Aufrufer: Clara V8 nur von diesem Rechner, Sprecher vom Geraet", async () => {
+  const op = { userId: "u2", name: "Dr. C" };
+  assert.equal(pruefeAufrufer({ auth: { kind: "anon" }, herkunft: "tunnel", aktion: "stand", operator: op }).grund, "anmeldung_noetig");
+  assert.equal(pruefeAufrufer({ auth: { kind: "public" }, herkunft: "netz", aktion: "stand" }).grund, "anmeldung_noetig");
+  assert.equal(pruefeAufrufer({ auth: { kind: "anon" }, herkunft: "lokal", aktion: "praxis", operator: op, nutzer: { isAdmin: false } }).grund, "nur_admin");
+  assert.equal(pruefeAufrufer({ auth: { kind: "anon" }, herkunft: "lokal", aktion: "stand", operator: op, nutzer: { isAdmin: false } }).ok, true);
+  const r = pruefeAufrufer({ auth: { kind: "anon" }, herkunft: "lokal", aktion: "mitarbeiter", operator: op, nutzer: { isAdmin: true } });
+  assert.deepEqual([r.ok, r.userId, r.sprecherName], [true, "u2", "Dr. C"]);
+  // Aelteres Geraet ohne verknuepften Nutzer: wie bisher
+  assert.equal(pruefeAufrufer({ auth: { kind: "anon" }, herkunft: "lokal", aktion: "praxis", operator: { name: "Chef" } }).ok, true);
 });
 
 console.log(`einrichtung: ${ok} Tests gruen`);

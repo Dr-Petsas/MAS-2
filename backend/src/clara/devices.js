@@ -473,6 +473,8 @@ export async function identifyByDevice(clientId, deviceId, deviceKey) {
     doctorName: d.doctorName || null,
     deviceId: d.id,
     takeoverPhone: d.takeoverPhone || null,
+    // Verknuepfter Plattform-Nutzer (Einrichtung per Sprache: wer spricht, ist er Admin?).
+    userId: d.userId || null,
   };
 }
 

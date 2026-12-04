@@ -453,6 +453,37 @@ function praxisRoh(vorher) {
 export const EINRICHTUNG_AKTIONEN = ["stand", "praxis", "fachgruppe", "mitarbeiter"];
 
 /** Einstieg fuer die Route. `deps` nur fuer Tests. */
+/**
+ * Wer darf die Einrichtung aufrufen, und wer spricht? Rein, damit testbar.
+ *   auth      req.auth ({ kind, isAdmin, superUser, userId })
+ *   herkunft  "lokal" | "netz" | "tunnel" (zugang.js)
+ *   aktion    die gewuenschte Aktion
+ *   operator  Sprecher am gekoppelten Geraet ({ name, userId }) oder null (nur ohne Anmeldung gebraucht)
+ *   nutzer    Plattform-Nutzer zu auth.userId bzw. operator.userId ({ isAdmin, title, firstName, lastName }) oder null
+ * Liefert { ok, grund?, userId, sprecherName }.
+ *
+ * Clara V8 (Sprache) laeuft auf diesem Rechner ohne Anmeldung: sie darf nur lokal herein, und dann gilt der
+ * Sprecher am gekoppelten Geraet. Schreiben darf, wer Praxis-Admin ist; den Stand darf jeder abfragen.
+ * Ein aelteres Geraet ohne verknuepften Nutzer hat ein Admin gekoppelt und darf weiter wie bisher.
+ */
+export function pruefeAufrufer({ auth, herkunft, aktion, operator = null, nutzer = null }) {
+  const a = auth || {};
+  const liest = s(aktion) === "stand";
+  const nameVon = (n) => (n ? [n.title, n.firstName, n.lastName].map(s).filter(Boolean).join(" ") : "");
+  if (a.kind === "user") {
+    if (!liest && !a.isAdmin && !a.superUser) return { ok: false, grund: "nur_admin" };
+    return { ok: true, userId: s(a.userId), sprecherName: nameVon(nutzer) };
+  }
+  let ichLokal = false;
+  if (a.kind === "service") ichLokal = true;
+  else if ((a.kind === "anon" || a.kind === "public") && herkunft === "lokal") ichLokal = true;
+  if (!ichLokal) return { ok: false, grund: "anmeldung_noetig" };
+  const uid = s(operator?.userId);
+  if (uid && !liest && nutzer && nutzer.isAdmin !== true) return { ok: false, grund: "nur_admin" };
+  if (uid && !liest && !nutzer) return { ok: false, grund: "nur_admin" };
+  return { ok: true, userId: uid, sprecherName: nameVon(nutzer) || kurz(operator?.name, 80) };
+}
+
 export async function einrichtung(cid, body, { deps, mitUndo } = {}) {
   const b = body && typeof body === "object" ? body : {};
   const aktion = s(b.aktion);
