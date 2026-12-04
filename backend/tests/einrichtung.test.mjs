@@ -615,6 +615,11 @@ await t("ClonR: Stimme vom Handy (WAV, Mindestlaenge), dann Videos erst nach Ja,
   deps.clonrSkripte = async () => [{ id: "s1", motiv: "g1", text: "Hallo" }, { id: "s3", motiv: "g3", text: "x" }];
   const gestartet = [];
   deps.clonrVideoStarten = async (x) => { gestartet.push(x); await new Promise((r) => setTimeout(r, 30)); };
+  deps.clonrVideosVon = async () => [];
+  deps.creditsStand = async () => ({ freiUebrig: 10, euroJeCredit: 0.1, jeVierSek: 5 });
+  const uebersetzt = [];
+  deps.clonrUebersetzen = async (text, lang) => `[${lang}] ${text}`;
+  deps.clonrSkriptSprache = async (c, sid, lang, text) => uebersetzt.push([sid, lang, text]);
 
   assert.match((await einrichtung("c1", { aktion: "clonr", userId: "u1" }, { deps, mitUndo })).sagen, /Ihre Stimme/);
   assert.equal((await einrichtung("c1", { aktion: "clonr_videos", userId: "u1" }, { deps, mitUndo })).grund, "stimme_fehlt");
@@ -628,7 +633,7 @@ await t("ClonR: Stimme vom Handy (WAV, Mindestlaenge), dann Videos erst nach Ja,
 
   const v = await einrichtung("c1", { aktion: "clonr_videos", userId: "u1" }, { deps, mitUndo });
   assert.equal(v.status, "vorschau");
-  assert.match(v.sagen, /ein Video .*Kontrolle.*Credits.*1 weitere fehlt noch das Sprechskript/);
+  assert.match(v.sagen, /ein Video .*für Kontrolle auf Deutsch\. Das kostet etwa 5 Credits\. Diesen Monat sind noch 10 Frei-Credits übrig\..*1 weitere fehlt noch das Sprechskript.*komfortabler/);
   assert.equal(gestartet.length, 0);
   const ja = await einrichtung("c1", { aktion: "clonr_videos", userId: "u1", bestaetigt: true }, { deps, mitUndo });
   assert.equal(ja.gestartet, 1);
@@ -637,6 +642,15 @@ await t("ClonR: Stimme vom Handy (WAV, Mindestlaenge), dann Videos erst nach Ja,
   await new Promise((r) => setTimeout(r, 60));
   assert.deepEqual(gestartet.map((x) => [x.avatarId, x.voiceId, x.scriptId, x.visitMotiveId, x.calendarId, x.locationId]), [["a1", "v1", "s1", "g1", "k1", "L1"]]);
   assert.equal((await einrichtung("c1", { aktion: "clonr_videos", userId: "u1", gruende: ["Bleaching"] }, { deps, mitUndo })).status, "rueckfrage");
+  assert.equal((await einrichtung("c1", { aktion: "clonr_videos", userId: "u1", sprachen: ["tr"] }, { deps, mitUndo })).grund, "sprache");
+  // Weitere Sprache: erst uebersetzen, dann Video in dieser Sprache; Deutsch gibt es (laut Videoliste) schon.
+  deps.clonrVideosVon = async () => [{ scriptId: "s1", language: "de", status: "finished" }];
+  gestartet.length = 0;
+  const en = await einrichtung("c1", { aktion: "clonr_videos", userId: "u1", sprachen: ["de", "en"], bestaetigt: true }, { deps, mitUndo });
+  assert.equal(en.gestartet, 1);
+  await new Promise((r) => setTimeout(r, 60));
+  assert.deepEqual(uebersetzt, [["s1", "en", "[en] Hallo"]]);
+  assert.deepEqual(gestartet.map((x) => [x.scriptId, x.targetLanguage]), [["s1", "en"]]);
 });
 
 console.log(`einrichtung: ${ok} Tests gruen`);

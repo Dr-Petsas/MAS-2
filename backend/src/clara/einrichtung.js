@@ -69,6 +69,14 @@ export async function firestoreDeps() {
   const { default: admin } = await import("../firebase.js");
   const db = admin.firestore();
   const client = (cid) => db.collection("clients").doc(cid);
+  // Cloud Functions im Callable-Protokoll aufrufen (wie das Frontend mit httpsCallable).
+  const callable = async (name, daten, ms) => {
+    const basis = (process.env.PICKADOC_REAL_CF_BASE_URL || "https://europe-west3-docgenda.cloudfunctions.net").replace(/\/+$/, "");
+    const r = await fetch(`${basis}/${name}`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ data: daten }), signal: AbortSignal.timeout(ms) });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok || j?.error) throw new Error(s(j?.error?.message) || `HTTP ${r.status}`);
+    return j?.result ?? null;
+  };
   return {
     async standorte(cid) {
       const snap = await client(cid).collection("locations").get();
@@ -221,20 +229,46 @@ export async function firestoreDeps() {
       const snap = await client(cid).collection("clonRScripts").get();
       return snap.docs.map((x) => {
         const v = x.data() || {};
-        const de = (v.translations || []).find((tr) => tr?.language === "de");
-        return { id: x.id, motiv: s(v.linkedVisitMotiveBlueprintId), text: s(de?.text) };
+        const tr = Array.isArray(v.translations) ? v.translations : [];
+        const de = tr.find((x2) => x2?.language === "de");
+        return { id: x.id, motiv: s(v.linkedVisitMotiveBlueprintId), text: s(de?.text), sekunden: Number(de?.audioLength) || 0,
+          sprachen: tr.filter((x2) => s(x2?.text)).map((x2) => s(x2.language)) };
       }).filter((x) => x.motiv && x.text && x.text.length > 0);
     },
     // Video wie das ClonR-Studio ueber die Cloud Function generateBehandlerVideo (Callable-Protokoll).
-    async clonrVideoStarten(daten) {
-      const basis = (process.env.PICKADOC_REAL_CF_BASE_URL || "https://europe-west3-docgenda.cloudfunctions.net").replace(/\/+$/, "");
-      const r = await fetch(`${basis}/generateBehandlerVideo`, {
-        method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ data: daten }),
-        signal: AbortSignal.timeout(560000),
+    async clonrVideoStarten(daten) { return callable("generateBehandlerVideo", daten, 560000); },
+    // Uebersetzung wie das Studio: Callable "translate" mit DeepL.
+    async clonrUebersetzen(text, lang) { return s(await callable("translate", { text, targetLanguage: lang, engine: "deepl" }, 60000)); },
+    async clonrSkriptSprache(cid, sid, lang, text) {
+      const ref = client(cid).collection("clonRScripts").doc(sid);
+      await db.runTransaction(async (tx) => {
+        const doc = await tx.get(ref);
+        const tr = Array.isArray(doc.data()?.translations) ? doc.data().translations.filter((x) => x?.language !== lang) : [];
+        tr.push({ language: lang, text, audioId: "", audioUrl: "", audioLength: 0, audioTextHash: 0, status: "" });
+        tx.set(ref, { translations: tr }, { merge: true });
       });
-      const j = await r.json().catch(() => ({}));
-      if (!r.ok || j?.error) throw new Error(s(j?.error?.message) || `HTTP ${r.status}`);
-      return j?.result ?? null;
+    },
+    async clonrVideosVon(cid, avatarId) {
+      const snap = await client(cid).collection("clonRVideos").where("avatarId", "==", avatarId).get();
+      return snap.docs.map((x) => ({ id: x.id, scriptId: s(x.data()?.scriptId), language: s(x.data()?.language), status: s(x.data()?.status) }));
+    },
+    // Credits wie creditsService/creditPolicy: 500 Frei-Credits je Monat (settings/global), Verbrauch = fertige Videos
+    // des Monats, Superuser-Gutschriften (creditGrants) nur fuer diesen Monat.
+    async creditsStand(cid) {
+      const jetzt = new Date();
+      const t = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Berlin", year: "numeric", month: "2-digit" }).format(jetzt).slice(0, 7);
+      const [jahr, monat] = t.split("-").map(Number);
+      const start = new Date(Date.UTC(jahr, monat - 1, 1) - 2 * 3600000), ende = new Date(Date.UTC(jahr, monat, 1));
+      const [gs, vids, grants] = await Promise.all([
+        db.collection("settings").doc("global").get(),
+        client(cid).collection("clonRVideos").where("createdAt", ">=", start).where("createdAt", "<", ende).get(),
+        client(cid).collection("creditGrants").where("month", "==", t).get(),
+      ]);
+      const g = gs.data() || {};
+      const frei = (Number(g.monthlyFreeCredits) > 0 ? Number(g.monthlyFreeCredits) : 500) + grants.docs.reduce((n, x) => n + (Number(x.data()?.credits) || 0), 0);
+      const verbraucht = vids.docs.filter((x) => x.data()?.status === "finished").reduce((n, x) => n + Math.max(0, Number(x.data()?.credits) || 0), 0);
+      return { freiUebrig: Math.max(0, frei - verbraucht), verbraucht, euroJeCredit: Number(g.creditToEuroFactor) > 0 ? Number(g.creditToEuroFactor) : 0.1,
+        jeVierSek: Number(g.clonRVideoCreditsPerFourSeconds) > 0 ? Number(g.clonRVideoCreditsPerFourSeconds) : 5 };
     },
     async nutzerAendern(cid, uid, patch) { await client(cid).collection("users").doc(uid).set(patch, { merge: true }); },
     // Profilfoto wie das Frontend (usersService.updateUserAvatar): Storage clients/{cid}/users/{uid}.jpg,
@@ -1392,7 +1426,7 @@ const PROFIL_ARTEN = {
     sagen: "Ich öffne auf Ihrem Handy die Aufnahme. Lesen Sie den Text ruhig und deutlich vor, etwa 30 Sekunden, am besten in einem stillen Raum.",
     tippen: "Antippen, um die Aufnahme zu öffnen" },
   clonr_foto: { kind: "clonr_foto", titel: "Foto für ClonR", feld: "",
-    sagen: "Ich öffne auf Ihrem Handy Kamera oder Galerie. Für ClonR am besten frontal, Schultern sichtbar, ruhiger Hintergrund.",
+    sagen: "Ich öffne auf Ihrem Handy Kamera oder Galerie. Für ClonR am besten frontal, Schultern sichtbar, ruhiger Hintergrund. Es darf auch dasselbe Foto wie Ihr Profilfoto sein, dann laden Sie es hier einfach noch einmal hoch.",
     tippen: "Antippen, um das Foto aufzunehmen" },
   unterschrift: { kind: "unterschrift", titel: "Ihre Unterschrift", feld: "signature",
     sagen: "Ich öffne auf Ihrem Handy das Unterschriftfeld. Unterschreiben Sie einfach mit dem Finger.",
@@ -1443,6 +1477,7 @@ export function clonrMeinStand({ ich, kalender, stand }) {
     kalender: kalIds[0] || "", avatar, stimme, stimmeFertig: stimme?.status === "completed",
     videos: mitVideo.length, online: gruende.filter((g) => g.online).length,
     ohneVideo: gruende.filter((g) => g.online && !mitVideo.includes(g)),
+    gruendeOnline: gruende.filter((g) => g.online),
   };
 }
 
@@ -1473,6 +1508,31 @@ function clonrSagen(m) {
   return `Ihr ClonR ist eingerichtet: ${m.videos} von ${m.online} online buchbaren Besuchsgründen haben ein Video von Ihnen. Vervollständigen, etwa Skripte anpassen oder Videos prüfen, geht am besten am PC im ClonR-Studio.`;
 }
 
+// Sprachen, die Qwen-TTS spricht (docgendaweb textToSpeechService.qwenLanguage); andere fielen still auf Deutsch zurueck.
+export const CLONR_SPRACHEN = { de: "Deutsch", en: "Englisch", fr: "Französisch", es: "Spanisch", it: "Italienisch", pt: "Portugiesisch", ru: "Russisch", ja: "Japanisch", ko: "Koreanisch", zh: "Chinesisch" };
+
+/** Grobe Credit-Schaetzung wie creditPolicy.getVideoCreditsPrice: je angefangene 4 Sekunden; Laenge aus dem Text (~140 Woerter/Minute). */
+export function clonrCreditsSchaetzen(text, { sekunden = 0, jeVierSek = 5 } = {}) {
+  const sek = sekunden > 0 ? sekunden : (s(text).split(/\s+/).filter(Boolean).length / 140) * 60;
+  return sek > 0 ? Math.ceil(sek / 4) * jeVierSek : 0;
+}
+
+/** Auftraege je Besuchsgrund und Sprache, ohne die schon vorhandenen. Rein, damit testbar. */
+export function clonrAuftraege({ m, skripte, videos, sprachen }) {
+  const auftraege = [];
+  let ohneSkript = 0;
+  for (const g of m.gruendeOnline || []) {
+    const sk = skripte.find((x) => x.motiv === g.id);
+    if (!sk) { ohneSkript += 1; continue; }
+    for (const lang of sprachen) {
+      const da = videos.some((v) => v.scriptId === sk.id && s(v.language || "de") === lang && v.status !== "error")
+        || (lang === "de" && !m.ohneVideo.some((x) => x.id === g.id));
+      if (!da) auftraege.push({ grund: g, skript: sk, lang });
+    }
+  }
+  return { auftraege, ohneSkript };
+}
+
 const laufendeVideos = new Set(); // cid|uid, damit ein zweites Ja nicht doppelt erzeugt
 
 async function clonrVideos(cid, body, d, { ich, standort, m }) {
@@ -1480,49 +1540,70 @@ async function clonrVideos(cid, body, d, { ich, standort, m }) {
   if (!m.stimmeFertig) return { ok: false, status: "rueckfrage", grund: "stimme_fehlt", sagen: "Für die Videos brauche ich zuerst Ihre Stimme. Soll ich die Aufnahme öffnen?" };
   const schluessel = `${cid}|${ich.id}`;
   if (laufendeVideos.has(schluessel)) return { ok: true, status: "ok", laeuft: true, sagen: "Ihre Videos werden gerade erzeugt. Sie erscheinen nach und nach auf den Landingpages." };
-  const skripte = await d.clonrSkripte(cid);
-  let kandidaten = m.ohneVideo.map((g) => ({ ...g, skript: skripte.find((x) => x.motiv === g.id) })).filter((g) => g.skript);
-  const ohneSkript = m.ohneVideo.length - kandidaten.length;
+  const roh = Array.isArray(body.sprachen) && body.sprachen.length ? body.sprachen : ["de"];
+  const sprachen = [...new Set(roh.map((x) => s(x).toLowerCase()))];
+  const falsch = sprachen.filter((x) => !CLONR_SPRACHEN[x]);
+  if (falsch.length) return { ok: false, status: "rueckfrage", grund: "sprache", sprachen: Object.values(CLONR_SPRACHEN), sagen: `Videos kann ich in diesen Sprachen erzeugen: ${Object.values(CLONR_SPRACHEN).join(", ")}.` };
+  const [skripte, videos, credits] = await Promise.all([
+    d.clonrSkripte(cid), d.clonrVideosVon(cid, m.avatar.id), d.creditsStand ? d.creditsStand(cid).catch(() => null) : null,
+  ]);
+  let { auftraege, ohneSkript } = clonrAuftraege({ m, skripte, videos, sprachen });
   const gewuenscht = Array.isArray(body.gruende) ? body.gruende : [];
   if (gewuenscht.length) {
-    const unbekannt = [];
-    const wahl = [];
-    for (const n of gewuenscht) {
-      const g = kandidaten.find((x) => zimmerSchluessel(x.name) === zimmerSchluessel(n));
-      if (g) { if (!wahl.includes(g)) wahl.push(g); } else unbekannt.push(kurz(n, 80));
-    }
-    if (unbekannt.length) return { ok: false, status: "rueckfrage", unbekannt, gruende: kandidaten.map((g) => g.name), sagen: `Für ${unbekannt.join(" und ")} kann ich kein Video erzeugen: entweder gibt es schon eines, der Besuchsgrund ist nicht online buchbar oder es fehlt das Sprechskript.` };
-    kandidaten = wahl;
+    const namen = gewuenscht.map((n) => zimmerSchluessel(n));
+    const unbekannt = gewuenscht.filter((n) => !auftraege.some((a) => zimmerSchluessel(a.grund.name) === zimmerSchluessel(n))).map((n) => kurz(n, 80));
+    if (unbekannt.length) return { ok: false, status: "rueckfrage", unbekannt, gruende: [...new Set(auftraege.map((a) => a.grund.name))], sagen: `Für ${unbekannt.join(" und ")} kann ich kein neues Video erzeugen: entweder gibt es schon eines, der Besuchsgrund ist nicht online buchbar oder es fehlt das Sprechskript.` };
+    auftraege = auftraege.filter((a) => namen.includes(zimmerSchluessel(a.grund.name)));
   }
-  if (!kandidaten.length) return { ok: true, status: "ok", sagen: ohneSkript ? `Für die fehlenden Besuchsgründe gibt es noch kein Sprechskript. Das legen Sie im ClonR-Studio am PC an.` : clonrSagen(m) };
-  const namen = kandidaten.map((g) => g.name);
+  if (!auftraege.length) return { ok: true, status: "ok", sagen: ohneSkript ? "Für die fehlenden Besuchsgründe gibt es noch kein Sprechskript. Das legen Sie im ClonR-Studio am PC an." : clonrSagen(m) };
+  const jeVier = credits?.jeVierSek || 5;
+  const summe = auftraege.reduce((n, a) => n + clonrCreditsSchaetzen(a.skript.text, { sekunden: a.lang === "de" ? a.skript.sekunden : 0, jeVierSek: jeVier }), 0);
+  const gruende = [...new Map(auftraege.map((a) => [a.grund.id, a.grund])).values()];
+  const sprachText = listeSatzDe(sprachen.map((x) => CLONR_SPRACHEN[x]));
+  let creditText = `Das kostet etwa ${summe} Credits.`;
+  if (credits) {
+    const ueber = Math.max(0, summe - credits.freiUebrig);
+    creditText += ` Diesen Monat sind noch ${credits.freiUebrig} Frei-Credits übrig${ueber ? `; etwa ${ueber} Credits, also rund ${String((ueber * credits.euroJeCredit).toFixed(2)).replace(".", ",")} Euro, kämen auf die Monatsrechnung` : ""}.`;
+  }
+  const ja = istJa(body.bestaetigt);
   const karte = auswahlKarte({
-    tag: istJa(body.bestaetigt) ? "ClonR" : "ClonR · Vorschau", title: "Videos erzeugen", heading: `${kandidaten.length} Besuchsgründe ohne Video`,
+    tag: ja ? "ClonR" : "ClonR · Vorschau", title: "Videos erzeugen",
+    heading: `${auftraege.length} ${auftraege.length === 1 ? "Video" : "Videos"} · ${sprachText} · etwa ${summe} Credits`,
     mehrfach: true, satz: "Erzeuge ClonR-Videos für: {liste}.",
-    optionen: kandidaten.map((g) => ({ text: g.name, gewaehlt: true })),
-    footer: istJa(body.bestaetigt) ? "" : "Jedes Video kostet Credits · Clara mit Ja bestätigen",
+    optionen: gruende.map((g) => ({ text: g.name, gewaehlt: true })),
+    footer: ja ? "Feinschliff am PC im ClonR-Studio" : "Clara mit Ja bestätigen · am PC im ClonR-Studio komfortabler",
   });
-  if (!istJa(body.bestaetigt)) {
+  if (!ja) {
     return {
-      ok: true, status: "vorschau", bestaetigungNoetig: true, gruende: namen, card: karte,
-      sagen: `Ich erzeuge ${kandidaten.length === 1 ? "ein Video" : `${kandidaten.length} Videos`} mit Ihrem Gesicht und Ihrer Stimme${kandidaten.length <= 4 ? `: ${namen.join(", ")}` : ""}. Jedes Video kostet Credits.${ohneSkript ? ` Für ${ohneSkript} weitere fehlt noch das Sprechskript.` : ""} Soll ich?`,
+      ok: true, status: "vorschau", bestaetigungNoetig: true, gruende: gruende.map((g) => g.name), sprachen, videos: auftraege.length, credits: summe, card: karte,
+      sagen: `Ich erzeuge ${auftraege.length === 1 ? "ein Video" : `${auftraege.length} Videos`} mit Ihrem Gesicht und Ihrer Stimme, ${gruende.length === 1 ? `für ${gruende[0].name}` : `für ${gruende.length} Besuchsgründe`} auf ${sprachText}. ${creditText}${ohneSkript ? ` Für ${ohneSkript} weitere fehlt noch das Sprechskript.` : ""} Am PC im ClonR-Studio geht das komfortabler, hier geht es aber auch. Soll ich?`,
     };
   }
   laufendeVideos.add(schluessel);
   (async () => {
-    for (const g of kandidaten) {
+    for (const a of auftraege) {
       try {
+        if (a.lang !== "de" && !a.skript.sprachen?.includes(a.lang)) {
+          const text = await d.clonrUebersetzen(a.skript.text, a.lang);
+          if (!s(text)) throw new Error(`Übersetzung nach ${a.lang} leer`);
+          await d.clonrSkriptSprache(cid, a.skript.id, a.lang, s(text));
+          a.skript.sprachen = [...(a.skript.sprachen || []), a.lang];
+        }
         await d.clonrVideoStarten({
-          clientId: cid, avatarId: m.avatar.id, voiceId: m.stimme.id, scriptId: g.skript.id, targetLanguage: "de", userId: ich.id,
-          visitMotiveId: g.id, locationId: standort.id, calendarId: m.kalender,
+          clientId: cid, avatarId: m.avatar.id, voiceId: m.stimme.id, scriptId: a.skript.id, targetLanguage: a.lang, userId: ich.id,
+          visitMotiveId: a.grund.id, locationId: standort.id, calendarId: m.kalender,
         });
-      } catch (e) { console.warn(`[einrichtung] ClonR-Video ${g.id} fehlgeschlagen: ${e?.message || e}`); }
+      } catch (e) { console.warn(`[einrichtung] ClonR-Video ${a.grund.id}/${a.lang} fehlgeschlagen: ${e?.message || e}`); }
     }
   })().finally(() => laufendeVideos.delete(schluessel));
   return {
-    ok: true, status: "ok", gestartet: kandidaten.length, gruende: namen, card: karte,
-    sagen: `Gestartet. ${kandidaten.length === 1 ? "Das Video erscheint" : `Die ${kandidaten.length} Videos erscheinen`} nach und nach auf den Landingpages; das dauert einige Minuten. Vervollständigen, etwa Skripte anpassen oder Videos prüfen, geht am besten am PC im ClonR-Studio.`,
+    ok: true, status: "ok", gestartet: auftraege.length, gruende: gruende.map((g) => g.name), sprachen, card: karte,
+    sagen: `Gestartet. ${auftraege.length === 1 ? "Das Video erscheint" : `Die ${auftraege.length} Videos erscheinen`} nach und nach auf den Landingpages; das dauert einige Minuten. Vervollständigen, etwa Skripte anpassen oder Videos prüfen, geht am besten am PC im ClonR-Studio.`,
   };
+}
+
+function listeSatzDe(teile) {
+  return teile.length < 2 ? teile.join("") : `${teile.slice(0, -1).join(", ")} und ${teile[teile.length - 1]}`;
 }
 
 async function clonrMein(cid, body, d) {
