@@ -546,7 +546,16 @@ export function sprechzeitenSagen(bloecke) {
 }
 
 /** Bloecke -> availabilitySlots (toJSON-Form). Rein, damit testbar. */
-export function sprechzeitenSlots(bloecke, { cid, kid, userId, buchbar, jetzt = new Date() }) {
+/** Rosa wie die erste Vorschlagsfarbe im Sprechzeiten-Dialog der Plattform (#e91e63, zu 85 % aufgehellt). */
+export const SPRECHZEIT_ROSA = "#fcdde8";
+
+/** Farbe der neuen Sprechzeiten: die bisherige des Kalenders, sonst Rosa (Wiedererkennung Kalender = Karte). */
+export function sprechzeitFarbe(slots) {
+  const alt = (Array.isArray(slots) ? slots : []).map((x) => s(x?.color)).find((c) => /^#[0-9a-fA-F]{6}$/.test(c) && c.toLowerCase() !== "#ffffff");
+  return alt || SPRECHZEIT_ROSA;
+}
+
+export function sprechzeitenSlots(bloecke, { cid, kid, userId, buchbar, farbe = SPRECHZEIT_ROSA, jetzt = new Date() }) {
   const zaehler = {};
   const stempel = jetzt.getTime().toString(36);
   return bloecke.map((b) => {
@@ -557,7 +566,7 @@ export function sprechzeitenSlots(bloecke, { cid, kid, userId, buchbar, jetzt = 
       calendarId: kid,
       clientId: cid,
       title: "Sprechzeit",
-      color: "",
+      color: farbe,
       startDate: w.start,
       startTime: { hour: b.von.hour, minute: b.von.minute },
       endTime: { hour: b.bis.hour, minute: b.bis.minute },
@@ -619,7 +628,7 @@ export function bisherigeJeTag(slots) {
   return Object.fromEntries(Object.entries(je).map(([k, v]) => [k, v.sort().join(" ")]));
 }
 
-export function sprechzeitenKarte(bloecke, { kalenderName = "", vorschau = false, ersetzt = false, bisher = null } = {}) {
+export function sprechzeitenKarte(bloecke, { kalenderName = "", vorschau = false, ersetzt = false, bisher = null, farbe = SPRECHZEIT_ROSA } = {}) {
   return {
     kind: "sprechzeiten",
     tag: vorschau ? "Einrichtung · Vorschau" : "Einrichtung · eingetragen",
@@ -628,6 +637,7 @@ export function sprechzeitenKarte(bloecke, { kalenderName = "", vorschau = false
     heading: "Woche",
     // Vorschau: Kanten der Tagesleiste lassen sich ziehen; der neue Stand geht als Satz an Clara zurueck.
     bearbeitbar: !!vorschau,
+    farbe,
     // Vorschau: Tage, die sich gegenueber dem Kalender aendern, markiert (die Karte laeuft beim Sprechen mit).
     woche: WOCHENTAGE.map((w) => {
       const eigene = bloecke.filter((b) => b.tag === w.key).map((b) => ({ von: hhmm(b.von), bis: hhmm(b.bis) }));
@@ -668,10 +678,11 @@ async function sprechzeiten(cid, body, d, { mitUndo }) {
   const ersetzt = hatZeiten(k);
   const arbeitszeitenNeu = !(k.openingHours && k.openingHours.enabled === true);
   const kalenderName = s(k.name);
+  const farbe = sprechzeitFarbe(k.availabilitySlots);
   if (!istJa(body.bestaetigt)) {
     return {
       ok: true, status: "vorschau", bestaetigungNoetig: true, zeiten: bloecke, kalender: kalenderName,
-      card: sprechzeitenKarte(bloecke, { kalenderName, vorschau: true, ersetzt, bisher: bisherigeJeTag(k.availabilitySlots) }),
+      card: sprechzeitenKarte(bloecke, { kalenderName, vorschau: true, ersetzt, bisher: bisherigeJeTag(k.availabilitySlots), farbe }),
       sagen: `Ich trage in Ihrem Kalender${kalenderName ? ` ${kalenderName}` : ""} diese Sprechzeiten ein: ${text}.${ersetzt ? " Die bisherigen Sprechzeiten ersetze ich." : ""} Patienten können dann online alle ${buchbar.length} Besuchsgründe buchen. Soll ich?`,
     };
   }
@@ -680,12 +691,12 @@ async function sprechzeiten(cid, body, d, { mitUndo }) {
     availabilitySlots: Array.isArray(k.availabilitySlots) ? k.availabilitySlots : [],
     openingHours: arbeitszeitenNeu ? (k.openingHours || null) : null, arbeitszeitenNeu,
   });
-  const patch = { availabilitySlots: sprechzeitenSlots(bloecke, { cid, kid: k.id, userId: uid, buchbar }) };
+  const patch = { availabilitySlots: sprechzeitenSlots(bloecke, { cid, kid: k.id, userId: uid, buchbar, farbe }) };
   if (arbeitszeitenNeu) patch.openingHours = arbeitszeitenAus(bloecke);
   await d.kalenderAendern(cid, standort.id, k.id, patch);
   return {
     ok: true, status: "ok", zeiten: bloecke, kalender: kalenderName,
-    card: sprechzeitenKarte(bloecke, { kalenderName }),
+    card: sprechzeitenKarte(bloecke, { kalenderName, farbe }),
     sagen: `Erledigt. Ihre Sprechzeiten sind ${text}.`,
     ...mitUndo("einrichtung", { id: `sprechzeiten:${sicherung}`, label: "die Sprechzeiten" }),
   };

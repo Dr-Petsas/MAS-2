@@ -78,43 +78,56 @@ function wocheSatz(tage) {
 }
 
 function mountSprechzeitenWoche(host, card) {
+  // Michael 04.12.2026: wie die rosa Sprechzeiten im Pickadoc-Kalender, senkrecht. Spalten Mo-So, die Zeit
+  // laeuft von oben nach unten; jede Sprechzeit ist ein Block in der Farbe des Kalenders. In der Vorschau
+  // lassen sich obere und untere Kanten ziehen (15 Minuten), Pausen sind die Luecken dazwischen.
   const tage = (Array.isArray(card?.woche) ? card.woche.slice(0, 7) : []).map((t) => ({
     tag: String(t?.tag || ""), geaendert: t?.geaendert === true, punkte: punkteVon(t),
   }));
   const ziehbar = card?.bearbeitbar === true;
+  const farbe = /^#[0-9a-fA-F]{6}$/.test(String(card?.farbe || "")) ? card.farbe : "#fcdde8";
+  const RAND = "#e91e63";
   const alle = tage.flatMap((t) => t.punkte);
   let start = 7 * 60, ende = 19 * 60;
   for (const m of alle) { start = Math.min(start, Math.floor(m / 60) * 60); ende = Math.max(ende, Math.ceil(m / 60) * 60); }
   const spanne = Math.max(60, ende - start);
-  const pos = (m) => `${(((m - start) / spanne) * 100).toFixed(2)}%`;
-  const LILA = "#cfa3ff", TUERKIS = "#2ee6c8";
+  const PRO_STUNDE = 24;
+  const hoehe = (spanne / 60) * PRO_STUNDE;
+  const y = (m) => `${(((m - start) / spanne) * 100).toFixed(3)}%`;
 
-  function zeile(t, i) {
+  function spalte(t, i) {
     const p = t.punkte;
-    const offen = p.length > 0;
-    const farbe = t.geaendert ? LILA : offen ? "#e7edf6" : "rgba(231,237,246,.45)";
-    const haken = (an) => `<span style="display:inline-grid;place-items:center;width:15px;height:15px;border-radius:4px;flex:none;${an ? `background:${TUERKIS};color:#08121f` : "border:1.5px solid rgba(231,237,246,.35)"};font-size:11px;font-weight:900">${an ? "✓" : ""}</span>`;
-    const feld = (text) => `<span style="font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px;padding:3px 8px;border-radius:6px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);color:${farbe}">${text}</span>`;
-    const pausen = [];
-    for (let k = 1; k < p.length - 1; k += 2) pausen.push([p[k], p[k + 1]]);
-    let leiste = "";
-    if (offen) {
-      leiste += `<span style="position:absolute;top:0;bottom:0;left:${pos(p[0])};width:calc(${pos(p[p.length - 1])} - ${pos(p[0])});border-radius:5px;background:linear-gradient(90deg,${TUERKIS},#25c7ad);box-shadow:0 0 10px rgba(46,230,200,.35)"></span>`;
-      leiste += pausen.map(([a, z]) => `<span style="position:absolute;top:0;bottom:0;left:${pos(a)};width:calc(${pos(z)} - ${pos(a)});background:repeating-linear-gradient(135deg,#1a2233 0 4px,#232c40 4px 8px)"></span>`).join("");
-      if (ziehbar) leiste += p.map((m, k) => `<span data-griff="${k}" style="position:absolute;top:-7px;bottom:-7px;left:${pos(m)};width:26px;margin-left:-13px;display:grid;place-items:center;cursor:ew-resize;touch-action:none"><i style="display:block;width:6px;height:22px;border-radius:3px;background:#fff;box-shadow:0 0 0 2px rgba(8,18,31,.8)"></i></span>`).join("");
+    let inhalt = "";
+    for (let k = 0; k + 1 < p.length; k += 2) {
+      const a = p[k], z = p[k + 1];
+      const lang = z - a >= 90;
+      inhalt += `<div style="position:absolute;left:2px;right:2px;top:${y(a)};height:calc(${y(z)} - ${y(a)});background:${farbe};border-left:3px solid ${RAND};border-radius:5px;box-sizing:border-box;padding:2px 3px;overflow:hidden;color:#333;font-size:9.5px;line-height:1.15;font-weight:600">${lang ? `${alsSprache(a)}<br>–${alsSprache(z)}` : ""}</div>`;
+      if (ziehbar) {
+        for (const [kk, m] of [[k, a], [k + 1, z]]) {
+          inhalt += `<span data-griff="${kk}" style="position:absolute;left:-2px;right:-2px;top:${y(m)};height:22px;margin-top:-11px;display:grid;place-items:center;cursor:ns-resize;touch-action:none;z-index:2"><i style="display:block;width:22px;height:5px;border-radius:3px;background:${RAND};box-shadow:0 0 0 2px #fff"></i></span>`;
+        }
+      }
     }
-    return `<div data-tag="${i}" style="border:1px solid ${t.geaendert ? "rgba(207,163,255,.55)" : "rgba(255,255,255,.1)"};border-radius:10px;padding:8px 10px 10px;background:${t.geaendert ? "rgba(207,163,255,.08)" : "rgba(255,255,255,.03)"}">
-      <div style="display:flex;justify-content:space-between;align-items:baseline"><b style="font-size:13px;color:${farbe}">${escapeHtml(t.tag)}</b>${t.geaendert ? `<span style="font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:${LILA}">geändert</span>` : ""}</div>
-      <div style="display:flex;align-items:center;gap:8px;margin-top:6px;font-size:12px;color:${farbe}">${haken(offen)}<span style="min-width:62px">Geöffnet</span>${offen ? feld(`${alsUhr(p[0])}-${alsUhr(p[p.length - 1])}`) : ""}</div>
-      ${offen ? `<div style="display:flex;align-items:center;gap:8px;margin-top:5px;font-size:12px;color:${farbe};flex-wrap:wrap">${haken(pausen.length > 0)}<span style="min-width:62px">Pause von/bis</span>${pausen.map(([a, z]) => feld(`${alsUhr(a)}-${alsUhr(z)}`)).join("")}</div>` : ""}
-      ${offen ? `<div data-leiste style="position:relative;height:12px;margin:12px 6px 2px;border-radius:5px;background:rgba(255,255,255,.07)">${leiste}</div>` : ""}
+    const kopfFarbe = t.geaendert ? RAND : "#2b3540";
+    return `<div style="display:flex;flex-direction:column;min-width:0">
+      <div style="height:22px;display:grid;place-items:center;font-size:11px;font-weight:800;color:${kopfFarbe};${t.geaendert ? `border-bottom:2px solid ${RAND}` : "border-bottom:1px solid #dde3ea"}">${escapeHtml(t.tag.slice(0, 2))}</div>
+      <div data-spalte="${i}" style="position:relative;height:${hoehe}px;border-left:1px solid #e3e8ee;background:repeating-linear-gradient(45deg,#f7f7f7 0 5px,#f1f1f1 5px 10px)">${inhalt}</div>
     </div>`;
   }
 
   function zeichnen() {
-    host.innerHTML = `<div style="display:flex;flex-direction:column;gap:7px">
-      ${tage.map(zeile).join("")}
-      ${ziehbar ? `<div style="font-size:10.5px;color:rgba(231,237,246,.55)">Weiße Kanten anfassen und ziehen, um Zeiten zu ändern. Skala ${start / 60} bis ${ende / 60} Uhr.</div>` : ""}
+    const stunden = [];
+    for (let m = start; m <= ende; m += 60) stunden.push(m);
+    const linien = stunden.map((m) => `<div style="position:absolute;left:0;right:0;top:${y(m)};border-top:1px solid rgba(43,53,64,.08)"></div>`).join("");
+    const achse = stunden.map((m) => `<span style="position:absolute;right:4px;top:${y(m)};transform:translateY(-50%);font-size:9.5px;color:#7a8794">${m / 60}</span>`).join("");
+    const geaendert = tage.some((t) => t.geaendert);
+    host.innerHTML = `<div style="background:#fff;border-radius:10px;padding:6px 6px 8px;color:#2b3540">
+      <div style="display:grid;grid-template-columns:24px repeat(${tage.length || 7},1fr)">
+        <div style="position:relative"><div style="height:22px"></div><div style="position:relative;height:${hoehe}px">${achse}</div></div>
+        ${tage.map(spalte).join("")}
+      </div>
+      <div style="position:relative;margin:-${hoehe}px 0 0 24px;height:${hoehe}px;pointer-events:none">${linien}</div>
+      ${ziehbar || geaendert ? `<div style="margin-top:6px;font-size:10.5px;color:#5b6773">${geaendert ? `<b style="color:${RAND}">Rot unterstrichen:</b> geändert gegenüber Ihrem Kalender. ` : ""}${ziehbar ? "Rosa Kanten anfassen und nach oben oder unten ziehen." : ""}</div>` : ""}
     </div>`;
   }
   zeichnen();
@@ -123,22 +136,23 @@ function mountSprechzeitenWoche(host, card) {
   let zug = null;
   // Kein Umblaettern der Karte, solange an einer Kante gezogen wird.
   for (const art of ["touchstart", "touchend", "click"]) {
-    host.addEventListener(art, (e) => { if (e.target.closest?.("[data-leiste]")) e.stopPropagation(); }, { passive: true });
+    host.addEventListener(art, (e) => { if (e.target.closest?.("[data-spalte]")) e.stopPropagation(); }, { passive: true });
   }
   host.addEventListener("pointerdown", (e) => {
     const griff = e.target.closest?.("[data-griff]");
     if (!griff) return;
-    const tagEl = griff.closest("[data-tag]");
-    zug = { tag: Number(tagEl.dataset.tag), k: Number(griff.dataset.griff), leiste: tagEl.querySelector("[data-leiste]"), vorher: tage.map((t) => t.punkte.join(",")).join("|") };
+    const sp = griff.closest("[data-spalte]");
+    zug = { tag: Number(sp.dataset.spalte), k: Number(griff.dataset.griff), vorher: tage.map((t) => t.punkte.join(",")).join("|") };
     e.preventDefault();
     e.stopPropagation();
     host.setPointerCapture?.(e.pointerId);
   });
   host.addEventListener("pointermove", (e) => {
     if (!zug) return;
-    const r = zug.leiste.getBoundingClientRect();
-    if (!r.width) return;
-    const roh = start + ((e.clientX - r.left) / r.width) * spanne;
+    const sp = host.querySelector(`[data-spalte="${zug.tag}"]`);
+    const r = sp?.getBoundingClientRect();
+    if (!r?.height) return;
+    const roh = start + ((e.clientY - r.top) / r.height) * spanne;
     const p = tage[zug.tag].punkte;
     const unten = zug.k > 0 ? p[zug.k - 1] + 15 : start;
     const oben = zug.k < p.length - 1 ? p[zug.k + 1] - 15 : ende;
@@ -147,12 +161,10 @@ function mountSprechzeitenWoche(host, card) {
     p[zug.k] = m;
     tage[zug.tag].geaendert = true;
     zeichnen();
-    zug.leiste = host.querySelector(`[data-tag="${zug.tag}"] [data-leiste]`);
   });
   const loslassen = () => {
     if (!zug) return;
-    const neu = tage.map((t) => t.punkte.join(",")).join("|");
-    const anders = neu !== zug.vorher;
+    const anders = tage.map((t) => t.punkte.join(",")).join("|") !== zug.vorher;
     zug = null;
     if (anders) host.dispatchEvent(new CustomEvent("clara-sprechzeiten", { bubbles: true, detail: { text: wocheSatz(tage) } }));
   };

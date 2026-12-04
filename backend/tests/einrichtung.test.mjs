@@ -254,6 +254,8 @@ await t("Sprechzeiten: Vorschau, dann nur im eigenen Kalender schreiben, zurueck
   const slots = daten.kalender.k1.availabilitySlots;
   assert.equal(slots.length, 2);
   assert.deepEqual([slots[0].startDate, slots[0].startTime, slots[0].isRepeating, slots[0].calendarId], ["2026-01-05", { hour: 8, minute: 0 }, true, "k1"]);
+  assert.equal(slots[0].color, "#fcdde8");
+  assert.equal(r.card.farbe, "#fcdde8");
   assert.deepEqual(slots[0].allowedVisitMotives.map((a) => a.visitMotiveId), ["vm1", "vm2"]);
   assert.equal(daten.kalender.k1.openingHours.enabled, true);
   assert.deepEqual(daten.kalender.k2.availabilitySlots, []);
