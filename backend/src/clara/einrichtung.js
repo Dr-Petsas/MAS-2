@@ -1462,7 +1462,7 @@ export function clonrKarte(m, { name = "" } = {}) {
     kind: "einrichtung", tag: "ClonR", title: name ? `ClonR · ${name}` : "Ihr ClonR",
     gruppen: [{ titel: "In drei Schritten", punkte }],
     erledigt: punkte.filter((p) => p.erledigt).length, gesamt: punkte.length, naechster: naechster ? naechster.punkt : "",
-    footer: "Punkt antippen oder Clara fragen",
+    footer: "Punkt antippen oder Clara fragen · Feinschliff am PC im ClonR-Studio",
   };
 }
 
@@ -1470,7 +1470,7 @@ function clonrSagen(m) {
   if (!m.avatar) return "Ihr ClonR braucht drei Dinge: ein Foto, Ihre Stimme und dann die Videos. Zuerst das Foto. Soll ich auf Ihrem Handy die Kamera öffnen?";
   if (!m.stimmeFertig) return "Ihr Foto ist da. Als Nächstes Ihre Stimme: Sie lesen auf dem Handy etwa 30 Sekunden einen kurzen Text vor. Soll ich die Aufnahme öffnen?";
   if (m.ohneVideo.length) return `Foto und Stimme sind fertig. ${m.ohneVideo.length} online buchbare Besuchsgründe haben noch kein Video von Ihnen. Soll ich sie erzeugen?`;
-  return `Ihr ClonR ist eingerichtet: ${m.videos} von ${m.online} online buchbaren Besuchsgründen haben ein Video von Ihnen.`;
+  return `Ihr ClonR ist eingerichtet: ${m.videos} von ${m.online} online buchbaren Besuchsgründen haben ein Video von Ihnen. Vervollständigen, etwa Skripte anpassen oder Videos prüfen, geht am besten am PC im ClonR-Studio.`;
 }
 
 const laufendeVideos = new Set(); // cid|uid, damit ein zweites Ja nicht doppelt erzeugt
@@ -1521,7 +1521,7 @@ async function clonrVideos(cid, body, d, { ich, standort, m }) {
   })().finally(() => laufendeVideos.delete(schluessel));
   return {
     ok: true, status: "ok", gestartet: kandidaten.length, gruende: namen, card: karte,
-    sagen: `Gestartet. ${kandidaten.length === 1 ? "Das Video erscheint" : `Die ${kandidaten.length} Videos erscheinen`} nach und nach auf den Landingpages; das dauert einige Minuten.`,
+    sagen: `Gestartet. ${kandidaten.length === 1 ? "Das Video erscheint" : `Die ${kandidaten.length} Videos erscheinen`} nach und nach auf den Landingpages; das dauert einige Minuten. Vervollständigen, etwa Skripte anpassen oder Videos prüfen, geht am besten am PC im ClonR-Studio.`,
   };
 }
 
