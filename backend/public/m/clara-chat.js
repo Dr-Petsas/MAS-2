@@ -423,6 +423,92 @@ function mountEinrichtung(host, card) {
   });
 }
 
+// ── Formular-Karte (Einrichtung, z. B. Praxisdaten): Felder mit Stand, antippen und eintippen ──
+// Eingetipptes geht als Satz an Clara (card.satz mit {label}/{wert}); sie macht daraus die neue Vorschau.
+function fmStil() {
+  if (document.getElementById("fm-stil")) return;
+  const st = document.createElement("style");
+  st.id = "fm-stil";
+  st.textContent = `
+    @keyframes fm-rein { from { opacity: 0; transform: translateX(-6px); } to { opacity: 1; transform: none; } }
+    .fm { font-family: Inter, system-ui, sans-serif; color: #fff; }
+    .fm-kopf { position: relative; padding: 14px 14px 12px; margin-bottom: 8px; border-radius: 16px; overflow: hidden;
+      background: radial-gradient(120% 140% at 0% 0%, rgba(255,79,154,.28), transparent 55%), radial-gradient(120% 140% at 100% 100%, rgba(207,163,255,.22), transparent 55%), rgba(255,255,255,.04);
+      border: 1px solid rgba(255,255,255,.1); }
+    .fm-kopf b { display: block; font: 800 20px Sora, Inter, system-ui, sans-serif; letter-spacing: -.02em; }
+    .fm-kopf small { display: block; margin-top: 3px; font: 600 12px 'JetBrains Mono', ui-monospace, monospace; color: rgba(231,237,246,.6); }
+    .fm-zeile { display: block; width: 100%; box-sizing: border-box; text-align: left; margin-top: 6px; padding: 9px 12px; border-radius: 12px; cursor: pointer; font: inherit; color: #fff;
+      background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.08); }
+    .fm-zeile.ist-neu { border-color: rgba(255,79,154,.6); background: linear-gradient(90deg, rgba(255,79,154,.16), rgba(255,255,255,.03)); box-shadow: 0 0 18px -6px rgba(233,30,99,.8); animation: fm-rein .35s ease; }
+    .fm-zeile.ist-fehlt { border-style: dashed; border-color: rgba(255,79,154,.45); background: transparent; }
+    .fm-label { display: flex; align-items: center; gap: 6px; font: 800 9.5px system-ui, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: rgba(207,163,255,.85); }
+    .fm-chip { padding: 1px 6px; border-radius: 999px; font-size: 8.5px; letter-spacing: .1em; background: #ff4f9a; color: #fff; }
+    .fm-wert { display: block; margin-top: 2px; font: 700 15px Inter, system-ui, sans-serif; overflow-wrap: anywhere; }
+    .ist-fehlt .fm-wert { color: rgba(255,157,184,.85); font-weight: 600; font-size: 13px; }
+    .fm-alt { display: block; font-size: 11.5px; color: rgba(231,237,246,.45); text-decoration: line-through; }
+    .fm-ein { display: flex; gap: 6px; margin-top: 6px; }
+    .fm-ein input { flex: 1; min-width: 0; height: 40px; box-sizing: border-box; padding: 0 12px; border-radius: 10px; border: 1px solid rgba(255,79,154,.6);
+      background: rgba(6,10,20,.85); color: #fff; font: 600 16px Inter, system-ui, sans-serif; outline: none; box-shadow: 0 0 0 3px rgba(255,79,154,.18); }
+    .fm-ein button { flex: none; width: 44px; height: 40px; border: none; border-radius: 10px; color: #fff; font: 800 16px system-ui, sans-serif;
+      background: linear-gradient(135deg,#ff4f9a,#e91e63); }
+  `;
+  document.head.appendChild(st);
+}
+
+const FM_TASTATUR = { phoneNumber: ["tel", "tel"], email: ["email", "email"], postalCode: ["text", "numeric"] };
+
+function mountFormular(host, card) {
+  fmStil();
+  const felder = (Array.isArray(card?.felder) ? card.felder : []).slice(0, 16);
+  const satz = String(card?.satz || "");
+  const bearbeitbar = card?.bearbeitbar === true && !!satz;
+  const ort = felder.filter((f) => ["street", "postalCode", "city"].includes(f?.key) && f?.wert).map((f) => f.wert);
+  const zeile = (f, i) => {
+    const st = ["neu", "fehlt"].includes(f?.status) ? f.status : "ok";
+    return `<button type="button" class="fm-zeile ist-${st}" data-fm="${i}">
+      <span class="fm-label">${escapeHtml(String(f?.label || ""))}${st === "neu" ? '<span class="fm-chip">NEU</span>' : ""}</span>
+      ${f?.vorher ? `<span class="fm-alt">${escapeHtml(String(f.vorher))}</span>` : ""}
+      <span class="fm-wert">${st === "fehlt" ? (bearbeitbar ? "fehlt · antippen oder Clara sagen" : "fehlt") : escapeHtml(String(f?.wert || ""))}</span>
+    </button>`;
+  };
+  host.innerHTML = `<div class="fm">
+    <div class="fm-kopf"><b>${escapeHtml(String(card?.heading || card?.title || ""))}</b>${ort.length ? `<small>${escapeHtml(ort.join(" · "))}</small>` : ""}</div>
+    ${felder.map(zeile).join("")}
+  </div>`;
+  if (!bearbeitbar) return;
+  for (const art of ["touchstart", "touchend"]) {
+    host.addEventListener(art, (e) => { if (e.target.closest?.("[data-fm], .fm-ein")) e.stopPropagation(); }, { passive: true });
+  }
+  host.addEventListener("click", (e) => {
+    if (e.target.closest?.(".fm-ein")) { e.stopPropagation(); return; }
+    const z = e.target.closest?.("[data-fm]");
+    if (!z) return;
+    e.stopPropagation();
+    host.querySelector(".fm-ein")?.remove();
+    const f = felder[Number(z.dataset.fm)];
+    if (!f) return;
+    const [typ, modus] = FM_TASTATUR[f.key] || ["text", "text"];
+    const form = document.createElement("form");
+    form.className = "fm-ein";
+    form.innerHTML = `<input type="${typ}" inputmode="${modus}" autocomplete="off" aria-label="${escapeHtml(String(f.label || ""))}"><button type="submit" aria-label="Übernehmen">✓</button>`;
+    z.after(form);
+    const feld = form.querySelector("input");
+    feld.value = String(f.wert || "");
+    feld.focus();
+    feld.select?.();
+    form.addEventListener("submit", (ev) => {
+      ev.preventDefault();
+      const wert = feld.value.trim();
+      form.remove();
+      if (!wert || wert === String(f.wert || "")) return;
+      const text = satz.split("{label}").join(String(f.label || "")).split("{wert}").join(wert);
+      host.dispatchEvent(new CustomEvent("clara-sagen", { bubbles: true, detail: { text } }));
+      z.classList.add("ist-neu");
+      z.querySelector(".fm-wert").textContent = `${wert} · an Clara`;
+    });
+  });
+}
+
 /**
  * Übersichts-Karte im Website-Hero-Design ("Nächster Patient" /
  * "Das Wichtigste") als DOM-Element. Reine Anzeige — AUSSER: Kandidaten-
@@ -474,6 +560,8 @@ export function renderOverviewCard(card, { when = "", onRemoveKandidat = null } 
       <div class="card-key-h">${escapeHtml(card?.heading || "Das Wichtigste")}</div>
       <ul>${lis}</ul>
     </div>` : ""}
+    ${String(card?.kind) === "formular" && Array.isArray(card?.felder) ? `
+    <div class="card-key"><div data-formular></div></div>` : ""}
     ${String(card?.kind) === "einrichtung" && Array.isArray(card?.gruppen) ? `
     <div class="card-key"><div data-einrichtung></div></div>` : ""}
     ${String(card?.kind) === "sprechzeiten" && Array.isArray(card?.woche) ? `
@@ -488,6 +576,8 @@ export function renderOverviewCard(card, { when = "", onRemoveKandidat = null } 
     </div>` : ""}
   `;
 
+  const fmHost = el.querySelector("[data-formular]");
+  if (fmHost) mountFormular(fmHost, card);
   const ecHost = el.querySelector("[data-einrichtung]");
   if (ecHost) mountEinrichtung(ecHost, card);
   const wocheHost = el.querySelector("[data-sprechzeiten-woche]");

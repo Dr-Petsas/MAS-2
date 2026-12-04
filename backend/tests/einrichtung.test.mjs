@@ -1,6 +1,6 @@
 // Praxis-Einrichtung mit Clara (04.12.2026). Start: node backend/tests/einrichtung.test.mjs
 import assert from "node:assert/strict";
-const { einrichtung, einrichtungZurueck, zimmerZuordnen, profilSpeichern, einrichtungsKarte, offenePunkte, praxisFelder, mitarbeiterEingabe, pruefeAufrufer, sprechzeitenEingabe, sprechzeitenSagen, sprechzeitenKarte, arbeitszeitenAus } = await import("../src/clara/einrichtung.js");
+const { einrichtung, einrichtungZurueck, zimmerZuordnen, profilSpeichern, einrichtungsKarte, praxisKarte, offenePunkte, praxisFelder, mitarbeiterEingabe, pruefeAufrufer, sprechzeitenEingabe, sprechzeitenSagen, sprechzeitenKarte, arbeitszeitenAus } = await import("../src/clara/einrichtung.js");
 const { mitUndo, zuruecknehmen } = await import("../src/clara/rueckgaengig.js");
 
 let ok = 0;
@@ -423,6 +423,22 @@ await t("Cockpit: Gruppen wie im Menue, Fortschritt, naechster Punkt, Satz zum A
   const r = await einrichtung("c1", { aktion: "stand" }, { deps, mitUndo });
   assert.equal(r.card.kind, "einrichtung");
   assert.equal(r.card.gruppen.length, 2);
+});
+
+
+await t("Praxisdaten-Karte: ohne Felder Stand mit Luecken, Vorschau markiert Neues mit altem Wert", async () => {
+  const { daten, deps } = attrappe({ standort: { id: "L1", name: "Praxis Test", street: "Weg 1", postalCode: "40210", city: "Düsseldorf" } });
+  const a = await einrichtung("c1", { aktion: "praxis" }, { deps, mitUndo });
+  assert.equal(a.status, "auswahl");
+  assert.match(a.sagen, /fehlt noch: Telefon, E-Mail/);
+  assert.equal(a.card.kind, "formular");
+  assert.deepEqual(a.card.felder.map((f) => f.status), ["ok", "ok", "ok", "ok", "fehlt", "fehlt"]);
+  const v = await einrichtung("c1", { aktion: "praxis", felder: { phoneNumber: "0211 5", city: "Köln" } }, { deps, mitUndo });
+  const stadt = v.card.felder.find((f) => f.key === "city");
+  assert.deepEqual([stadt.status, stadt.wert, stadt.vorher], ["neu", "Köln", "Düsseldorf"]);
+  assert.equal(v.card.felder.find((f) => f.key === "phoneNumber").vorher, undefined);
+  assert.equal(daten.standort.city, "Düsseldorf");
+  assert.equal(praxisKarte({ name: "X" }).satz, "Praxisdaten: {label} ist {wert}.");
 });
 
 console.log(`einrichtung: ${ok} Tests gruen`);

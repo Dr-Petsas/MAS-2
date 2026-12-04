@@ -417,21 +417,49 @@ export function praxisFelder(eingabe) {
   return aus;
 }
 
+/**
+ * Formular-Karte fuer den Flipscreen: jedes Feld mit Stand (ok, neu, fehlt). Ein angetipptes Feld laesst sich
+ * eintippen; das Handy schickt dann `satz` mit Feld und Wert an Clara, sie macht daraus die neue Vorschau.
+ */
+export function praxisKarte(standort, felder = {}, { vorschau = false } = {}) {
+  const liste = Object.entries(PRAXIS_FELDER).map(([f, label]) => {
+    const alt = s(standort?.[f]);
+    const neu = f in felder && s(felder[f]) !== alt;
+    const wert = neu ? s(felder[f]) : alt;
+    return { key: f, label, wert, status: neu ? "neu" : wert ? "ok" : "fehlt", ...(neu && alt ? { vorher: alt } : {}) };
+  });
+  const fehlt = liste.filter((x) => x.status === "fehlt").length;
+  return {
+    kind: "formular", tag: vorschau ? "Einrichtung · Vorschau" : "Einrichtung", title: "Praxisdaten",
+    heading: liste.find((x) => x.key === "name")?.wert || "Ihre Praxis",
+    felder: liste, satz: "Praxisdaten: {label} ist {wert}.", bearbeitbar: true,
+    footer: vorschau ? "Prüfen und Clara mit Ja bestätigen · Feld antippen zum Tippen"
+      : fehlt ? `${fehlt} ${fehlt === 1 ? "Angabe fehlt" : "Angaben fehlen"} · Feld antippen oder Clara sagen` : "Feld antippen oder Clara sagen, was sich ändern soll",
+  };
+}
+
 async function praxis(cid, body, d, { mitUndo }) {
   const felder = praxisFelder(body.felder);
-  if (!Object.keys(felder).length) {
-    return { ok: false, status: "fehler", grund: "keine_felder", sagen: "Welche Praxisdaten soll ich eintragen? Zum Beispiel Name, Adresse oder Telefonnummer." };
-  }
   const standort = await hauptStandort(cid, d);
   if (!standort) return { ok: false, status: "fehler", grund: "kein_standort", sagen: "Ich finde für diese Praxis noch keinen Standort." };
+  if (!Object.keys(felder).length) {
+    // Ohne Felder: aktuellen Stand zeigen und fragen (Cockpit "Praxisdaten" angetippt).
+    const karte = praxisKarte(standort);
+    const fehlen = karte.felder.filter((x) => x.status === "fehlt").map((x) => x.label);
+    return {
+      ok: true, status: "auswahl", card: karte,
+      sagen: fehlen.length ? `Für die Praxisdaten fehlt noch: ${fehlen.join(", ")}. Sagen Sie es mir einfach, oder tippen Sie es auf der Karte ein.`
+        : "Die Praxisdaten sind vollständig. Was soll ich ändern?",
+    };
+  }
   const liste = Object.entries(felder).map(([f, v]) => `${PRAXIS_FELDER[f]} ${v}`).join(", ");
   if (!istJa(body.bestaetigt)) {
-    return { ok: true, status: "vorschau", bestaetigungNoetig: true, felder, sagen: `Ich trage ein: ${liste}. Stimmt das so?` };
+    return { ok: true, status: "vorschau", bestaetigungNoetig: true, felder, card: praxisKarte(standort, felder, { vorschau: true }), sagen: `Ich trage ein: ${liste}. Stimmt das so?` };
   }
   const vorher = Object.fromEntries(Object.keys(felder).map((f) => [f, s(standort[f])]));
   await d.standortSetzen(cid, standort.id, felder);
   return {
-    ok: true, status: "ok", felder, sagen: `Erledigt, ich habe ${liste} eingetragen.`,
+    ok: true, status: "ok", felder, card: praxisKarte({ ...standort, ...felder }), sagen: `Erledigt, ich habe ${liste} eingetragen.`,
     ...mitUndo("einrichtung", { id: `praxis:${standort.id}`, label: "die Praxisdaten", vorher: JSON.stringify(vorher) }),
   };
 }
