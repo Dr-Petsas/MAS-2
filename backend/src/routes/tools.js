@@ -66,7 +66,7 @@ import { appendEvent, queryRecent } from "../brain/eventStore.js";
 import { resolvePatientSubject } from "../brain/identity.js";
 import { lueckenFinden, lueckenMitAusblick, tagGesprochen as lueckenTag, lueckeZurUhrzeit, passendFuerLuecke, lueckenSatz, passendSatz, uhrzeitMinuten, NICHTS_ANGELEGT, START_GESPERRT } from "../clara/lueckeFuellen.js";
 import { createCase, getCase, listCases, listActiveCasesByPatientIds, addUpdate, setStatus, linkEventToCase, assignCase, getCaseContext, setCaseAnhaenge } from "../brain/caseStore.js";
-import { kvaAnhangGewuenscht, vorgangAnhaenge } from "../mail/kvaAnhang.js";
+import { kvaAnhangGewuenscht, plaeneWaehlen, vorgangAnhaenge } from "../mail/kvaAnhang.js";
 import { buildCaseBriefing, buildSpokenCaseBriefing } from "../brain/caseBriefing.js";
 import { recordCommunication } from "../brain/record.js";
 import { upsertSharedContact } from "../brain/addressBook.js";
@@ -3860,14 +3860,41 @@ router.post("/tools/compose-email", async (req, res) => {
     const op = await getOperator(clientId);
     const by = op?.name || "Clara";
 
-    // Kostenvoranschlag als PDF-Anhang (Michael 04.12.2026)? Das Modell liest den Auftrag. Gewuenscht, aber kein
-    // passender Plan: nichts anlegen, Clara fragt nach (kein Versand ohne den verlangten Anhang).
-    let kva = null;
+    // Plaene als PDF-Anhang (Michael 04.12.2026: jeder Plan, auch mehrere). Ob und welche, entscheidet das Modell
+    // aus dem Auftrag. Gibt es weitere Plaene des Patienten, sagt Clara sie einmal an und fragt, ob die mitsollen.
+    // Fehlt etwas, wird nichts angelegt und Clara fragt nach (kein Versand ohne die verlangten Anhaenge).
+    let anhaenge = [];
+    let anhangSatz = "";
     if (await kvaAnhangGewuenscht(instruction)) {
       const nameFuerPlan = recipientName || (await getActiveCase(clientId).catch(() => null))?.subject?.name || "";
-      const { kvaHkpFinden } = await import("./hkp.js");
-      kva = await kvaHkpFinden(clientId, { name: nameFuerPlan });
-      if (kva.frage) return res.json({ ok: false, message: `${kva.frage} Die E-Mail habe ich noch nicht angelegt.` });
+      const { kvaPlaeneFinden } = await import("./hkp.js");
+      const r = await kvaPlaeneFinden(clientId, { name: nameFuerPlan });
+      if (r.frage) return res.json({ ok: false, message: `${r.frage} Die E-Mail habe ich noch nicht angelegt.` });
+      const plaene = r.plaene;
+      const wer = plaene[0].patient;
+      const idx = await plaeneWaehlen(instruction, plaene);
+      if (!idx?.length) {
+        weitereGefragtMerken(clientId, wer);
+        return res.json({ ok: false, rueckfrage: "plaene_wahl", message: `Für ${wer} gibt es: ${aufzaehlen(plaene.map((p) => p.satz))}. Welche Pläne sollen mit? Die E-Mail habe ich noch nicht angelegt.` });
+      }
+      const gewaehlt = idx.map((i) => plaene[i]);
+      const weitere = plaene.filter((_, i) => !idx.includes(i));
+      if (weitere.length && !weitereGefragt(clientId, wer)) {
+        weitereGefragtMerken(clientId, wer);
+        return res.json({
+          ok: false, rueckfrage: "weitere_plaene",
+          message: `Als PDF hänge ich an: ${aufzaehlen(gewaehlt.map((p) => p.satz))}. Für ${wer} gibt es außerdem: ${aufzaehlen(weitere.map((p) => p.satz))}. Sollen die auch mit?`,
+        });
+      }
+      const { planPdfHolen } = await import("../hkp/planSprache.js");
+      for (const p of gewaehlt.filter((x) => x.modul !== "hkp")) {
+        const da = await planPdfHolen(clientId, p.modul, p.nummer, { nurPruefen: true });
+        if (!da.ok) return res.json({ ok: false, message: `Den ${p.satz} kann ich noch nicht als PDF anhängen. ${da.meldung} Die E-Mail habe ich noch nicht angelegt.` });
+      }
+      anhaenge = gewaehlt.map((p) => (p.modul === "hkp"
+        ? { art: "hkp", hkpId: p.nummer, titel: p.satz }
+        : { art: "planr", modul: p.modul, nummer: p.nummer, titel: p.satz }));
+      anhangSatz = aufzaehlen(gewaehlt.map((p) => p.satz));
     }
 
     // Empfaenger bestimmen: ein ausdruecklich genannter Name gewinnt immer; sonst
@@ -3905,25 +3932,25 @@ router.post("/tools/compose-email", async (req, res) => {
     // Wie bei assign_case -> Nadine: delegieren + Entwurf vorbereiten (im
     // Hintergrund, damit Clara sofort antwortet). Der Entwurf landet auf
     // "waiting_approval"; gesendet wird ausschliesslich nach menschlicher Freigabe.
-    const auftragNadine = kva
-      ? `${instruction}
-
-Im Anhang liegt der Kostenvoranschlag „${kva.titel}“ als PDF. Erwähne den Anhang kurz im Text und nenne keine Beträge, die nicht im Auftrag stehen.`
+    const auftragNadine = anhaenge.length
+      ? `${instruction}\n\nIm Anhang liegen als PDF: ${anhangSatz}. Erwähne die Anhänge kurz im Text und nenne keine Beträge, die nicht im Auftrag stehen.`
       : instruction;
     await assignCase(clientId, caseId, { assignee: "Nadine", instruction: auftragNadine, by });
-    await setCaseAnhaenge(clientId, caseId, kva ? [{ art: "hkp", hkpId: kva.hkpId, titel: kva.titel }] : [], { by }).catch(() => {});
+    await setCaseAnhaenge(clientId, caseId, anhaenge, { by }).catch(() => {});
     prepareCaseDraft(clientId, caseId, { by: "Nadine" }).catch(() => { /* best-effort */ });
     // Diesen Vorgang aktiv setzen, damit eine direkt folgende Freigabe
     // ("Sende die E-Mail" -> approve_and_send / send-prepared-email) GENAU
     // diesen Entwurf trifft (Live-Test 15.06.2026: ohne das fand der Versand
     // den frischen Entwurf nicht).
     await setActiveCase(clientId, { id: caseId, subject: { name: displayName } }).catch(() => {});
+    const adresse = await empfaengerAufloesen(clientId, await getCase(clientId, caseId).catch(() => null), { op });
 
     return res.json({
       ok: true,
       caseId,
-      ...(kva ? { anhang: { art: "hkp", hkpId: kva.hkpId, titel: kva.titel } } : {}),
-      message: `Alles klar. Nadine schreibt eine E-Mail${displayName ? ` an ${displayName}` : ""}${kva ? `, im Anhang der Kostenvoranschlag für den ${kva.sprechTitel} als PDF,` : ""} und legt sie Ihnen zur Freigabe vor — gesendet wird erst nach Ihrer Bestätigung. Soll ich sie senden?`,
+      ...(anhaenge.length ? { anhaenge } : {}),
+      ...(adresse.to ? {} : { needRecipient: true, card: emailEingabeKarte(caseId, displayName) }),
+      message: `Alles klar. Nadine schreibt eine E-Mail${displayName ? ` an ${displayName}` : ""}${anhangSatz ? `, als PDF im Anhang: ${anhangSatz},` : ""} und legt sie Ihnen zur Freigabe vor — gesendet wird erst nach Ihrer Bestätigung.${adresse.to ? " Soll ich sie senden?" : ` Für ${displayName || "den Empfänger"} habe ich keine E-Mail-Adresse. Bitte tragen Sie sie auf dem Handy ein, dann sende ich.`}`,
     });
   } catch (e) {
     res.status(400).json({ error: String(e?.message || e) });
@@ -4148,6 +4175,54 @@ router.post("/tools/dictate", async (req, res) => {
 // wird NICHT gesendet, sondern ehrlich nachgefragt. Zustellung ("eingetroffen")
 // wird NIE behauptet — nur "gesendet" bei sent:true.
 const _SEND_EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+// Empfaenger eines Vorgangs, strikte Reihenfolge, nie raten: ausdruecklich genannt > Entwurf (auch per Handy-Popup
+// eingetragen) > E-Mail aus der Kartei des Patienten > Chef selbst (eigene Praxisadresse). Liefert { to, how }.
+async function empfaengerAufloesen(clientId, c, { op, acc, explicit } = {}) {
+  if (!c) return { to: "", how: "" };
+  const konto = acc !== undefined ? acc : ((await listAccounts(clientId)).filter((a) => a.active !== false)[0] || null);
+  const accEmail = String(konto?.email || "").trim();
+  const name = String(c.subject?.name || "").trim();
+  const ausdruecklich = String(explicit || "").trim();
+  if (_SEND_EMAIL_RE.test(ausdruecklich)) return { to: ausdruecklich, how: "explizit" };
+  if (_SEND_EMAIL_RE.test(String(c.draft?.to || "").trim())) return { to: String(c.draft.to).trim(), how: "entwurf" };
+  if (c.subject?.patientId) {
+    const s = await resolvePatientSubject(clientId, { name }).catch(() => null);
+    const cand = s?.candidates?.[0] || null;
+    const pmail = String(cand?.email || cand?.mail || cand?.emailAddress || "").trim();
+    if (_SEND_EMAIL_RE.test(pmail)) return { to: pmail, how: "patient" };
+  }
+  if (accEmail) {
+    const opName = _normName(op?.name);
+    const rcpt = _normName(name);
+    const selfish = !name || (opName && rcpt && (rcpt === opName || rcpt.includes(opName) || opName.includes(rcpt)));
+    if (selfish) return { to: accEmail, how: "selbst" };
+  }
+  return { to: "", how: "" };
+}
+
+/** Handy-Karte: E-Mail-Adresse eintragen statt diktieren (call.html oeffnet dazu ein Eingabefenster). */
+function emailEingabeKarte(caseId, name) {
+  return {
+    kind: "email_eingabe", caseId: String(caseId || ""),
+    tag: "E-Mail · Adresse fehlt", title: name || "Empfänger", subtitle: "E-Mail-Adresse eintragen",
+    heading: "Nadine",
+    items: [{ icon: "mail", level: "warn", text: `Für ${name || "den Empfänger"} ist keine E-Mail-Adresse hinterlegt.` }],
+    footer: "Antippen und Adresse eintragen",
+  };
+}
+
+// Weitere Plaene einmal je Patient ansagen (10 Minuten), danach gilt die Wahl aus dem naechsten Auftrag.
+const _weitereGefragt = new Map();
+const _WEITERE_MS = 10 * 60 * 1000;
+function weitereGefragt(clientId, wer) {
+  const t = _weitereGefragt.get(`${clientId}|${wer}`);
+  return !!t && Date.now() - t < _WEITERE_MS;
+}
+function weitereGefragtMerken(clientId, wer) {
+  _weitereGefragt.set(`${clientId}|${wer}`, Date.now());
+}
+const aufzaehlen = (xs) => (xs.length <= 1 ? xs.join("") : `${xs.slice(0, -1).join(", ")} und ${xs[xs.length - 1]}`);
+
 function _normName(s) {
   return String(s || "")
     .toLowerCase()
@@ -4187,33 +4262,15 @@ router.post("/tools/send-prepared-email", async (req, res) => {
       return res.json({ ok: false, sent: false, message: "Diese E-Mail wurde fuer diesen Vorgang bereits gesendet." });
     }
 
-    // Empfaenger aufloesen — strikte Reihenfolge, nie raten:
+    // Empfaenger aufloesen — strikte Reihenfolge, nie raten (empfaengerAufloesen):
     const op = await getOperator(clientId);
     const accounts = (await listAccounts(clientId)).filter((a) => a.active !== false);
     const acc = accounts[0] || null;
-    const accEmail = String(acc?.email || "").trim();
     const name = String(c.subject?.name || "").trim();
-
-    let to = "";
-    let how = "";
-    const explicit = String(req.body?.to || "").trim();
-    if (_SEND_EMAIL_RE.test(explicit)) { to = explicit; how = "explizit"; }
-    else if (_SEND_EMAIL_RE.test(String(c.draft?.to || "").trim())) { to = String(c.draft.to).trim(); how = "entwurf"; }
-    else if (c.subject?.patientId) {
-      const s = await resolvePatientSubject(clientId, { name }).catch(() => null);
-      const cand = s?.candidates?.[0] || null;
-      const pmail = String(cand?.email || cand?.mail || cand?.emailAddress || "").trim();
-      if (_SEND_EMAIL_RE.test(pmail)) { to = pmail; how = "patient"; }
-    }
-    // Selbst/Chef: Empfaengername == Operator -> eigene Praxisadresse.
-    if (!to && accEmail) {
-      const opName = _normName(op?.name);
-      const rcpt = _normName(name);
-      const selfish = !name || (opName && rcpt && (rcpt === opName || rcpt.includes(opName) || opName.includes(rcpt)));
-      if (selfish) { to = accEmail; how = "selbst"; }
-    }
+    const { to, how } = await empfaengerAufloesen(clientId, c, { op, acc, explicit: req.body?.to });
     if (!to) {
-      return res.json({ ok: false, sent: false, needRecipient: true, message: `Ich habe fuer ${name || "diesen Empfaenger"} keine E-Mail-Adresse hinterlegt. Sag mir die Adresse, dann sende ich.` });
+      // Michael 04.12.2026: Adresse lieber im Handy-Popup eintragen als diktieren.
+      return res.json({ ok: false, sent: false, needRecipient: true, card: emailEingabeKarte(active.id, name), message: `Ich habe fuer ${name || "diesen Empfaenger"} keine E-Mail-Adresse hinterlegt. Bitte tragen Sie sie auf dem Handy ein, dann sende ich.` });
     }
     if (!acc) {
       return res.json({ ok: false, sent: false, message: "Es ist kein E-Mail-Konto eingerichtet — ich kann nichts senden." });
@@ -4244,7 +4301,7 @@ router.post("/tools/send-prepared-email", async (req, res) => {
       resolvedBy: how,
       dryRun: !!sent.dryRun,
       ...(anh.namen.length ? { anhaenge: anh.namen } : {}),
-      message: `Erledigt. Ich habe die E-Mail an ${to} gesendet${anh.namen.length ? ", mit dem Kostenvoranschlag als PDF im Anhang" : ""}${sent.dryRun ? " (Testmodus)" : ""}.`,
+      message: `Erledigt. Ich habe die E-Mail an ${to} gesendet${anh.namen.length ? `, mit ${anh.namen.length === 1 ? "dem PDF" : `${anh.namen.length} PDFs`} im Anhang` : ""}${sent.dryRun ? " (Testmodus)" : ""}.`,
       ...mitUndo("endgueltig", { label: `die E-Mail an ${name || to}` }),
     });
   } catch (e) {

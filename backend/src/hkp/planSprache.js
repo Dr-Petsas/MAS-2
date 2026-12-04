@@ -151,6 +151,51 @@ export function planSaetze(kand, namen) {
   return saetze;
 }
 
+/**
+ * Alle Pläne eines Patienten für den E-Mail-Anhang (Kassen-HKP im MAS und alle Planer in PlanR), neueste zuerst.
+ * Ohne Namen: der Patient des zuletzt besprochenen Plans (letzteKennung, sonst das Gedächtnis dieses Moduls).
+ * Liefert { plaene: [{ kennung, modul, nummer, patient, satz, versorgung }], planrOk } oder { frage }.
+ */
+export async function plaeneFuerAnhang(clientId, { name = "", letzteKennung = "", letzteAt = 0 } = {}, d = {}) {
+  const s = await S();
+  const namen = s.MODULE_NAMEN;
+  const { liste: alle, planrOk, meldung } = await ziele(clientId, d);
+  let kand;
+  if (String(name).trim()) {
+    kand = alle.filter((z) => d.namePasst(name, alsPatient(z.patient)) > 0);
+  } else {
+    const l = letzter.get(clientId);
+    const eigen = l && Date.now() - l.at < MERK_MS ? l : null;
+    const k = eigen && (!letzteKennung || eigen.at >= letzteAt) ? eigen.kennung : letzteKennung;
+    const ziel = k ? alle.find((z) => kennung(z) === k) : null;
+    kand = ziel ? alle.filter((z) => z.patient === ziel.patient) : [];
+    if (!ziel) return { frage: "Für welchen Patienten sind die Pläne?" };
+  }
+  kand = kand.filter((z) => z.status !== "verworfen" && z.status !== "abgelehnt");
+  if (!kand.length) {
+    return { frage: `${planrOk ? "" : `${meldung || "PlanR ist gerade nicht erreichbar."} `}Für ${name || "diesen Patienten"} finde ich keinen Plan.` };
+  }
+  const personen = [...new Set(kand.map((z) => z.patient))];
+  if (personen.length > 1) return { frage: `Dazu finde ich Pläne für ${liste(personen.slice(0, 4))}. Wen meinen Sie?` };
+  const saetze = planSaetze(kand, namen);
+  return {
+    planrOk,
+    plaene: kand.slice(0, 8).map((z, i) => ({
+      kennung: kennung(z), modul: z.modul, nummer: z.nummer, patient: z.patient, satz: saetze[i],
+      versorgung: String(z.hkp?.versorgungText || ""), status: z.status,
+    })),
+  };
+}
+
+/** PDF eines Plans aus PlanR (dasselbe Blatt wie beim Versenden aus dem Planer). nurPruefen: ohne Datei, nur ob es eins gibt. */
+export async function planPdfHolen(clientId, modul, nummer, { nurPruefen = false } = {}) {
+  const r = await planr(clientId, "/api/intern/plan/pdf", { query: { modul, nummer, ...(nurPruefen ? { nur: "stand" } : {}) }, ms: 20000 });
+  if (r.status === 404 && !r.meldung) return { ok: false, meldung: "PlanR kann noch keine PDFs an Clara geben." };
+  if (!r.ok) return { ok: false, meldung: r.meldung || "PlanR ist gerade nicht erreichbar." };
+  if (r.aktuell === false) return { ok: false, meldung: "Das PDF in PlanR ist älter als der Plan. Bitte den Plan einmal in PlanR öffnen." };
+  return { ok: true, dateiname: String(r.dateiname || `${modul}-${nummer}.pdf`), base64: nurPruefen ? "" : String(r.base64 || "") };
+}
+
 /** Welcher Plan ist gemeint? Name, Planart und Nummer grenzen ein; sonst der zuletzt besprochene. */
 async function waehlen(clientId, b, d, namen) {
   const { liste: alle, planrOk, meldung } = await ziele(clientId, d);

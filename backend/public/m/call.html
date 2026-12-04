@@ -430,7 +430,19 @@
       font-size: 15px; font-weight: 700; padding: 9px 16px; cursor: pointer;
     }
     .hkp-sheet iframe { flex: 1; width: 100%; border: 0; background: #fdf4f8; }
-    .card[data-kind="hkp"] { cursor: pointer; }
+    .card[data-kind="hkp"], .card[data-kind="email_eingabe"] { cursor: pointer; }
+    /* E-Mail-Adresse eintragen (Michael 04.12.2026: lieber tippen als diktieren) */
+    .mail-sheet { position: fixed; inset: 0; z-index: 61; display: flex; align-items: flex-end; justify-content: center; background: rgba(40,10,25,.35); }
+    .mail-sheet.hidden { display: none; }
+    .mail-box { width: 100%; max-width: 520px; background: #fff; border-radius: 18px 18px 0 0; padding: 18px 16px calc(18px + env(safe-area-inset-bottom)); animation: hkpRein .22s ease-out; }
+    .mail-box h3 { margin: 0 0 4px; font-size: 17px; color: #a3195b; }
+    .mail-box p { margin: 0 0 12px; font-size: 14px; color: #555; }
+    .mail-box input { width: 100%; box-sizing: border-box; font-size: 17px; padding: 12px; border: 1px solid #d8c3cf; border-radius: 10px; }
+    .mail-box .mail-knoepfe { display: flex; gap: 10px; margin-top: 12px; }
+    .mail-box button { flex: 1; border: 0; border-radius: 12px; padding: 12px; font-size: 16px; font-weight: 700; cursor: pointer; }
+    .mail-box .mail-ok { background: #a3195b; color: #fff; }
+    .mail-box .mail-ab { background: #f1e6ec; color: #5b2140; }
+    .mail-box .mail-meldung { min-height: 18px; margin-top: 8px; font-size: 14px; color: #8a1f1f; }
     @keyframes hkpRein { from { transform: translateY(24px); opacity: 0; } to { transform: none; opacity: 1; } }
 
     /* Eigener Hinweis VOR der Mikrofon-Abfrage des Handys (04.12.2026):
@@ -580,6 +592,19 @@
       <button type="button" class="mic-hint-go" id="micHintGo">Weiter</button>
       <button type="button" class="mic-hint-later" id="micHintLater">Lieber tippen</button>
     </div>
+  </div>
+
+  <div class="mail-sheet hidden" id="mailSheet" role="dialog" aria-label="E-Mail-Adresse eintragen">
+    <form class="mail-box" id="mailForm" novalidate>
+      <h3>E-Mail-Adresse eintragen</h3>
+      <p id="mailWer">Für die E-Mail von Nadine</p>
+      <input id="mailFeld" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="name@beispiel.de" required>
+      <div class="mail-meldung" id="mailMeldung"></div>
+      <div class="mail-knoepfe">
+        <button type="button" class="mail-ab" id="mailAb">Abbrechen</button>
+        <button type="submit" class="mail-ok" id="mailOk">Speichern</button>
+      </div>
+    </form>
   </div>
 
   <div class="hkp-sheet hidden" id="hkpSheet" role="dialog" aria-label="Heil- und Kostenplan">
@@ -912,6 +937,7 @@
       setFlipped(true);
       if (card?.kind === "hkp" || card?.kind === "befund") hkpOeffnen(card);
       else hkpSchliessen(false);
+      if (card?.kind === "email_eingabe") mailOeffnen(card);
       if (card?.kind === "lisa_live" || card?.kind === "lisa_sms") lisaLive.start(card);
       if (typeof noteCrew === "function") noteCrew({ card });
     }
@@ -948,6 +974,59 @@
       if (zuClara) setFlipped(false);
     }
     document.getElementById("hkpSheetZu")?.addEventListener("click", () => hkpSchliessen(true));
+
+    // E-Mail-Adresse fuer Nadines Entwurf eintippen statt diktieren (Michael 04.12.2026). Gespeichert wird nur die
+    // Adresse am Vorgang; gesendet wird weiter erst, wenn der Chef zu Clara "senden" sagt.
+    const mailSheet = {
+      el: document.getElementById("mailSheet"), form: document.getElementById("mailForm"),
+      feld: document.getElementById("mailFeld"), wer: document.getElementById("mailWer"),
+      meldung: document.getElementById("mailMeldung"), ok: document.getElementById("mailOk"), card: null,
+    };
+    function mailOeffnen(card) {
+      if (!mailSheet.el || !card?.caseId) return;
+      mailSheet.card = card;
+      mailSheet.wer.textContent = `Für ${card.title || "den Empfänger"}: Nadine schickt die E-Mail erst, wenn Sie „senden“ sagen.`;
+      mailSheet.meldung.textContent = "";
+      mailSheet.feld.value = "";
+      mailSheet.ok.disabled = false;
+      mailSheet.el.classList.remove("hidden");
+      setTimeout(() => mailSheet.feld.focus(), 60);
+    }
+    function mailSchliessen() { mailSheet.el?.classList.add("hidden"); mailSheet.card = null; }
+    document.getElementById("mailAb")?.addEventListener("click", mailSchliessen);
+    document.addEventListener("clara-email", (ev) => mailOeffnen(ev.detail));
+    mailSheet.form?.addEventListener("submit", async (ev) => {
+      ev.preventDefault();
+      const card = mailSheet.card;
+      const email = mailSheet.feld.value.trim();
+      if (!card || !/^[^\s@,;]+@[^\s@,;]+\.[^\s@,;]{2,}$/.test(email)) {
+        mailSheet.meldung.textContent = "Bitte eine gültige E-Mail-Adresse eintragen.";
+        return;
+      }
+      if (!device?.deviceId || !device?.deviceKey) {
+        mailSheet.meldung.textContent = "Dieses Handy ist nicht mit der Praxis gekoppelt.";
+        return;
+      }
+      mailSheet.ok.disabled = true;
+      mailSheet.meldung.textContent = "";
+      try {
+        const r = await fetch("/clara/devices/email-eintragen", {
+          method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ clientId, deviceId: device.deviceId, deviceKey: device.deviceKey, caseId: card.caseId, email }),
+        });
+        const d = await r.json().catch(() => ({}));
+        if (!r.ok || !d.ok) throw new Error(d.message || "Speichern hat nicht geklappt.");
+        deck = deck.map((e) => (e.card?.kind === "email_eingabe" && e.card?.caseId === card.caseId
+          ? { ...e, card: { ...e.card, kind: "email_ok", tag: "E-Mail · Adresse eingetragen", items: [{ icon: "check", level: "ok", text: email }], footer: "Sagen Sie Clara „senden“." } }
+          : e));
+        try { sessionStorage.setItem(CARDS_KEY, JSON.stringify(deck)); } catch {}
+        renderDeck();
+        mailSchliessen();
+      } catch (e) {
+        mailSheet.meldung.textContent = e?.message || "Speichern hat nicht geklappt.";
+        mailSheet.ok.disabled = false;
+      }
+    });
     document.addEventListener("clara-hkp", (ev) => hkpOeffnen(ev.detail));
     window.addEventListener("message", (ev) => {
       if (ev.source !== hkpSheet.frame?.contentWindow) return;

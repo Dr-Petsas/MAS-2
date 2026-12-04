@@ -247,18 +247,36 @@ export async function setCaseAnhaenge(clientId, caseId, anhaenge = [], { by } = 
   if (!id) return { ok: false, reason: "missing_case_id" };
   const ref = col(clientId).doc(id);
   const liste = (Array.isArray(anhaenge) ? anhaenge : []).slice(0, 5).map((a) => ({
-    art: String(a?.art || ""), hkpId: String(a?.hkpId || ""), titel: String(a?.titel || "").slice(0, 160), filename: String(a?.filename || "").slice(0, 120),
+    art: String(a?.art || ""), hkpId: String(a?.hkpId || ""), modul: String(a?.modul || ""), nummer: String(a?.nummer || ""),
+    titel: String(a?.titel || "").slice(0, 160), filename: String(a?.filename || "").slice(0, 120),
   }));
   const patch = { anhaenge: liste, updatedAt: FieldValue.serverTimestamp() };
   if (liste.length) {
     patch.updates = FieldValue.arrayUnion(buildUpdate({
       by: (by || "Clara").trim(),
       kind: UPDATE_KINDS.NOTE,
-      text: `Anhang für die E-Mail: ${liste.map((a) => a.titel ? `Kostenvoranschlag ${a.titel}` : a.filename || a.art).join(", ")} (PDF).`,
+      text: `Anhang für die E-Mail: ${liste.map((a) => a.titel || a.filename || a.art).join(", ")} (PDF).`,
     }));
   }
   await ref.update(patch);
   return { ok: true, anhaenge: liste };
+}
+
+/**
+ * Empfaengeradresse des Entwurfs setzen, ohne Betreff und Text anzufassen (Eingabe im Handy-Popup, Michael 04.12.2026).
+ */
+export async function setCaseDraftTo(clientId, caseId, to, { by } = {}) {
+  const id = (caseId || "").trim();
+  if (!id) return { ok: false, reason: "missing_case_id" };
+  const ref = col(clientId).doc(id);
+  const snap = await ref.get();
+  if (!snap.exists) return { ok: false, reason: "not_found" };
+  await ref.update({
+    "draft.to": String(to || "").trim(),
+    updates: FieldValue.arrayUnion(buildUpdate({ by: (by || "Team").trim(), kind: UPDATE_KINDS.NOTE, text: `E-Mail-Adresse eingetragen: ${String(to || "").trim()}.` })),
+    updatedAt: FieldValue.serverTimestamp(),
+  });
+  return { ok: true };
 }
 
 /**
@@ -278,7 +296,8 @@ export async function saveCaseDraft(clientId, caseId, draft = {}, { by } = {}) {
   const author = t(by) || "Nadine";
   const stored = {
     channel: draft.channel === "letter" ? "letter" : "email",
-    to: t(draft.to),
+    // Eine schon eingetragene Adresse (Handy-Popup) bleibt, wenn der neue Entwurf keine mitbringt.
+    to: t(draft.to) || t(current.draft?.to),
     subject: t(draft.subject),
     body: t(draft.body),
     by: author,

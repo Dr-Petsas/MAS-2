@@ -4,7 +4,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import * as E from "../src/vendor/hkp-engine.mjs";
-import { anhangAusAntwort, kvaAnhangGewuenscht } from "../src/mail/kvaAnhang.js";
+import { anhangAusAntwort, kvaAnhangGewuenscht, plaeneWaehlen, wahlAusAntwort } from "../src/mail/kvaAnhang.js";
 import { kvaDateiname, kvaPdfBauen, kvaTabelle, kvaTitel } from "../src/hkp/kvaPdf.js";
 
 const antwort = (text) => async () => ({ ok: true, text });
@@ -59,4 +59,49 @@ test("PDF: gueltig, mit Patient, Titel und Eigenanteil; Dateiname ohne Umlaute",
   assert.match(text, /Voraussichtlicher Eigenanteil/);
   assert.equal(kvaTitel(HKP), "Brücke im Oberkiefer");
   assert.equal(kvaDateiname({ ...HKP, patient: { label: "Jörg Müller" } }), "Kostenvoranschlag-Muller-2026-12-04.pdf");
+});
+
+test("Planwahl: Nummern des Modells, ungueltige fallen weg; ein Plan ohne Modell; Fehler heisst nachfragen", async () => {
+  assert.deepEqual(wahlAusAntwort('{"plaene": [1, 3, 3, 9, "x"]}', 3), [1, 3]);
+  assert.equal(wahlAusAntwort("keine Ahnung", 3), null);
+  const plaene = [{ satz: "Heil- und Kostenplan vom 4.12." }, { satz: "PAR-Plan P-2 vom 12.11." }, { satz: "KFO-Kassenplan K-1 vom 3.10." }];
+  let gesehen = "";
+  const fn = async (msgs) => { gesehen = msgs[1].content; return { ok: true, text: '{"plaene": [1, 2]}' }; };
+  assert.deepEqual(await plaeneWaehlen("Schick den HKP und den PAR-Plan", plaene, { chatFn: fn }), [0, 1]);
+  assert.match(gesehen, /1\. Heil- und Kostenplan vom 4\.12\.\n2\. PAR-Plan/);
+  assert.deepEqual(await plaeneWaehlen("egal", plaene.slice(0, 1), { chatFn: async () => { throw new Error("nicht fragen"); } }), [0]);
+  assert.equal(await plaeneWaehlen("Schick alles", plaene, { chatFn: async () => ({ ok: false }) }), null);
+});
+
+test("Plaene eines Patienten: Kassen-HKP und PlanR-Plaene, verworfene fallen weg; PDF aus PlanR geprueft", async () => {
+  process.env.PLANR_HKP_KEY ||= "k";
+  const { _setzen, plaeneFuerAnhang, planPdfHolen } = await import("../src/hkp/planSprache.js");
+  const aufrufe = [];
+  _setzen({
+    holen: async (url) => {
+      aufrufe.push(String(url));
+      const u = new URL(String(url));
+      const body = u.pathname === "/api/intern/plaene"
+        ? { ok: true, plaene: [
+          { modul: "kassen-par", nummer: "PAR-2", patient: "Erika Probefall", betrag: 0, status: "entwurf", geaendert: "2026-11-12T10:00:00Z" },
+          { modul: "privat-kfo", nummer: "KFO-1", patient: "Erika Probefall", betrag: 900, status: "verworfen", geaendert: "2026-10-03T10:00:00Z" },
+          { modul: "privat-impl", nummer: "IMPL-7", patient: "Otto Andersfall", betrag: 3000, status: "entwurf", geaendert: "2026-12-01T10:00:00Z" },
+        ] }
+        : { ok: true, dateiname: "PAR-2.pdf", base64: "JVBERi0=", aktuell: u.searchParams.get("nummer") === "PAR-2" };
+      return { ok: true, status: 200, json: async () => body };
+    },
+  });
+  const d = {
+    hkpListe: async () => [{ id: "h1", status: "wartet_auf_freigabe", planJson: "{}", patient: { firstName: "Erika", lastName: "Probefall" }, versorgungText: "Brücke", erstellt: "2026-12-04T09:00:00Z", summen: { eigenanteil: 539 } }],
+    namePasst: (name, p) => (String(name).toLowerCase().includes(String(p.lastName).toLowerCase()) ? 1 : 0),
+  };
+  const r = await plaeneFuerAnhang("c1", { name: "Frau Probefall" }, d);
+  assert.deepEqual(r.plaene.map((p) => p.kennung), ["hkp|h1", "kassen-par|PAR-2"]);
+  assert.ok(r.plaene.every((p) => p.satz));
+  const ohne = await plaeneFuerAnhang("c1", { name: "Niemand" }, d);
+  assert.match(ohne.frage, /finde ich keinen Plan/);
+  assert.deepEqual(await planPdfHolen("c1", "kassen-par", "PAR-2"), { ok: true, dateiname: "PAR-2.pdf", base64: "JVBERi0=" });
+  assert.equal((await planPdfHolen("c1", "privat-impl", "IMPL-7")).ok, false);
+  assert.ok(aufrufe.every((u) => u.includes("clientId=c1")));
+  _setzen({});
 });

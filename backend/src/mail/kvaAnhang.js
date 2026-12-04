@@ -40,6 +40,42 @@ export async function kvaAnhangGewuenscht(auftrag, { chatFn = chat } = {}) {
   return ja === true;
 }
 
+const WAHL_SYSTEM = "Ein Zahnarzt gibt seiner Assistentin einen Auftrag für eine E-Mail an einen Patienten. Darunter stehen "
+  + "die Pläne dieses Patienten, nummeriert, neueste zuerst. Wähle die Pläne, die laut Auftrag als Datei mitgehen sollen. "
+  + "\"Alle Pläne\" heißt alle. Ein allgemeines Wort wie \"den Kostenvoranschlag\" oder \"den Plan\" ohne Art meint den neuesten Plan. "
+  + "Passt kein Plan zum Auftrag, gib eine leere Liste. Antworte nur mit JSON: {\"plaene\": [1, 3]}.";
+
+/** Antwort der Planwahl lesen: Liste gueltiger Nummern (1-basiert) oder null. */
+export function wahlAusAntwort(text, anzahl) {
+  const roh = String(text || "").replace(/<think>[\s\S]*?<\/think>/gi, "").replace(/```json|```/gi, "");
+  const a = roh.indexOf("{");
+  const e = roh.lastIndexOf("}");
+  if (a < 0 || e <= a) return null;
+  try {
+    const d = JSON.parse(roh.slice(a, e + 1));
+    if (!Array.isArray(d?.plaene)) return null;
+    return [...new Set(d.plaene.map(Number).filter((n) => Number.isInteger(n) && n >= 1 && n <= anzahl))];
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Welche Pläne verlangt der Auftrag? plaene = [{ satz, versorgung }] (neueste zuerst). Ein einziger Plan wird ohne
+ * Modell genommen. Liefert die Indizes (0-basiert); null, wenn das Modell nicht antwortet (dann fragt Clara nach).
+ */
+export async function plaeneWaehlen(auftrag, plaene, { chatFn = chat } = {}) {
+  if (plaene.length <= 1) return plaene.length ? [0] : [];
+  const liste = plaene.map((p, i) => `${i + 1}. ${p.satz}${p.versorgung && !p.satz.includes(p.versorgung) ? `, ${p.versorgung}` : ""}`).join("\n");
+  const r = await chatFn([
+    { role: "system", content: WAHL_SYSTEM },
+    { role: "user", content: `Auftrag: "${String(auftrag).slice(0, 1500)}"\n\nPläne:\n${liste}` },
+  ], { temperature: 0, maxTokens: 60, timeoutMs: 15000 }).catch(() => null);
+  const wahl = r?.ok ? wahlAusAntwort(r.text, plaene.length) : null;
+  if (wahl === null) log.warn?.(`[kva] Planwahl nicht lesbar (${r?.reason || "keine Antwort"})`);
+  return wahl === null ? null : wahl.map((n) => n - 1);
+}
+
 /**
  * Anhaenge eines Vorgangs fuer sendMail erzeugen: [{ filename, content(base64) }].
  * { ok: false, message } wenn ein Anhang am Vorgang steht, aber nicht erzeugt werden kann: dann wird NICHT gesendet.
@@ -48,15 +84,22 @@ export async function vorgangAnhaenge(clientId, c) {
   const liste = Array.isArray(c?.anhaenge) ? c.anhaenge : [];
   if (!liste.length) return { ok: true, attachments: [], namen: [] };
   const { kvaPdfErzeugen } = await import("../routes/hkp.js");
+  const { planPdfHolen } = await import("../hkp/planSprache.js");
   const attachments = [];
   for (const a of liste) {
-    if (a?.art !== "hkp" || !a.hkpId) continue;
-    const pdf = await kvaPdfErzeugen(clientId, a.hkpId).catch((e) => ({ ok: false, grund: String(e?.message || e) }));
-    if (!pdf.ok) {
-      log.warn?.(`[kva] PDF fuer HKP ${a.hkpId} nicht erzeugt: ${pdf.grund}`);
-      return { ok: false, message: `Den Kostenvoranschlag${a.titel ? ` (${a.titel})` : ""} konnte ich nicht als PDF erzeugen. Es wurde nichts gesendet.` };
+    let pdf = null;
+    if (a?.art === "hkp" && a.hkpId) {
+      const r = await kvaPdfErzeugen(clientId, a.hkpId).catch((e) => ({ ok: false, grund: String(e?.message || e) }));
+      pdf = r.ok ? { filename: r.filename, content: r.base64 } : { fehler: r.grund };
+    } else if (a?.art === "planr" && a.modul && a.nummer) {
+      const r = await planPdfHolen(clientId, a.modul, a.nummer).catch((e) => ({ ok: false, meldung: String(e?.message || e) }));
+      pdf = r.ok && r.base64 ? { filename: r.dateiname, content: r.base64 } : { fehler: r.meldung || "kein PDF" };
+    } else continue;
+    if (pdf.fehler) {
+      log.warn?.(`[kva] PDF fuer ${a.art} ${a.hkpId || `${a.modul}|${a.nummer}`} nicht erzeugt: ${pdf.fehler}`);
+      return { ok: false, message: `${a.titel ? `Den ${a.titel}` : "Einen Plan"} konnte ich nicht als PDF anhängen. Es wurde nichts gesendet.` };
     }
-    attachments.push({ filename: pdf.filename, content: pdf.base64 });
+    attachments.push({ filename: pdf.filename, content: pdf.content });
   }
   return { ok: true, attachments, namen: attachments.map((x) => x.filename) };
 }

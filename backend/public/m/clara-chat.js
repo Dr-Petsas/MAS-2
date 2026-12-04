@@ -111,6 +111,13 @@ export function renderOverviewCard(card, { when = "", onRemoveKandidat = null } 
     });
   }
 
+  // E-Mail-Adresse fehlt: Antippen oeffnet das Eingabefenster (call.html hoert auf "clara-email").
+  if (String(card?.kind) === "email_eingabe" && card?.caseId) {
+    el.addEventListener("click", () => {
+      el.dispatchEvent(new CustomEvent("clara-email", { bubbles: true, detail: card }));
+    });
+  }
+
   // Tonnen-Klick: Zeile sofort ausblenden (optimistisch), Handler entscheidet.
   // Meldet der Server einen Fehler, holt der Handler die Zeile zurueck.
   if (mitTonnen) {

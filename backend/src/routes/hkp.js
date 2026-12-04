@@ -59,7 +59,7 @@ import {
   AKTION_AUSWAHL, AUSFUEHRUNG_FRAGEN, ausfuehrungAuswahl, ausfuehrungFragen, ausfuehrungWorte, kassePrivatAuswahl, planartWort, werkzeugAntwort,
 } from "../hkp/werkzeugAntwort.js";
 import { mitUndo } from "../clara/rueckgaengig.js";
-import { planSprache, planSpracheAn } from "../hkp/planSprache.js";
+import { planSprache, planSpracheAn, plaeneFuerAnhang } from "../hkp/planSprache.js";
 import { abrechnungAntwort, antwortVerstehen, befundListe, fachEntscheiden, nackteNichtEntfernen, planIntent, befundSatz as befundAusAntwort } from "../hkp/antwortVerstehen.js";
 import { planPruefen, positionenVon } from "../hkp/ausschluss.js";
 import { akteVon, bonusAusBesuchen, bonusNorm, fallRechnen, protheseGesagt, verbundSatz } from "../hkp/coach.js";
@@ -3662,21 +3662,14 @@ router.post("/tools/plan-ablegen", async (req, res) => {
 });
 
 /**
- * Kostenvoranschlag als Anhang einer E-Mail (Michael 04.12.2026: Clara nimmt den Auftrag an, Nadine verschickt).
- * Welcher HKP: der eben besprochene bzw. angelegte, sonst der des genannten Patienten (Rueckfrage bei mehreren).
- * Liefert { hkpId, titel, patient } oder { frage } mit dem Satz fuer Clara.
+ * Pläne eines Patienten als Anhang einer E-Mail (Michael 04.12.2026: Clara nimmt den Auftrag an, Nadine verschickt):
+ * Kassen-HKPs aus dem Register und alle Pläne aus PlanR. Ohne Namen gilt der Patient des eben besprochenen Plans.
  */
-export async function kvaHkpFinden(clientId, { name = "", auswahl = "" } = {}) {
+export async function kvaPlaeneFinden(clientId, { name = "" } = {}) {
   await registerFuer(clientId);
-  const r = await hkpAufloesen(clientId, { name, auswahl }, "Für welchen Patienten ist der Kostenvoranschlag?");
-  if (r.antwort) return { frage: String(r.antwort.message || "Welchen Plan meinen Sie?") };
-  const h = r.hkp;
-  const label = r.patient?.anredeLabel || h.patient?.label || "den Patienten";
-  if (h.status === "verworfen" || h.status === "abgelehnt") {
-    return { frage: `Der ${hkpTitel(h)} für ${label} ist ${STATUS_TEXT[h.status]}. Den schicke ich nicht mit. Welchen Plan meinen Sie?` };
-  }
-  if (!planAus(h)) return { frage: `Den ${hkpTitel(h)} für ${label} kann ich nicht lesen. Bitte in PlanR prüfen.` };
-  return { hkpId: h.id, titel: kvaTitel(h), sprechTitel: hkpTitel(h), patient: label };
+  const l = letzterHkp.get(clientId);
+  const frisch = l && Date.now() - l.at < LETZTER_MS;
+  return plaeneFuerAnhang(clientId, { name, letzteKennung: frisch ? `hkp|${l.id}` : "", letzteAt: frisch ? l.at : 0 }, planSpracheZugang());
 }
 
 /** PDF des Kostenvoranschlags: gerechnet mit den Praxis-Listen wie der PVS-Export, auf dem Briefpapier der Praxis. */

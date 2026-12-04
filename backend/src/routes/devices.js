@@ -12,6 +12,7 @@ import { karteRecallKandidaten, karteLisaSms } from "../clara/karten.js";
 import { getLisaTaskDetail, lisaSendSms, normalizePhoneE164 } from "../lisa/outbound.js";
 import { takeoverLisaCall, TAKEOVER_REASON_DE } from "../lisa/takeover.js";
 import { log } from "../log.js";
+import { getCase, setCaseDraftTo } from "../brain/caseStore.js";
 import { getAssistantName } from "../shared/rufname.js";
 import { HANDY_BASE_URL, PUBLIC_BASE_URL, resolveClientId } from "./_shared.js";
 
@@ -267,6 +268,31 @@ router.post("/clara/devices/recall-remove", async (req, res) => {
 
 
 // Public (deviceKey-gated): Live-Stand eines Lisa-Anrufs fuer die Flip-Ansicht.
+// Public (deviceKey-gated): E-Mail-Adresse fuer Nadines Entwurf im Handy-Popup eintragen (Michael 04.12.2026:
+// besser als diktieren). Setzt nur draft.to des Vorgangs; gesendet wird weiter erst auf "senden".
+router.post("/clara/devices/email-eintragen", async (req, res) => {
+  try {
+    const clientId = (req.body?.clientId || "").trim();
+    const caseId = (req.body?.caseId || "").trim();
+    const email = String(req.body?.email || "").trim().toLowerCase();
+    if (!clientId || !caseId) return res.status(400).json({ ok: false, error: "client_case_required" });
+    const who = await identifyByDevice(clientId, req.body?.deviceId, req.body?.deviceKey);
+    if (!who) return res.status(401).json({ ok: false, error: "device_auth_failed" });
+    if (!/^[^\s@,;]+@[^\s@,;]+\.[^\s@,;]{2,}$/.test(email) || email.length > 200) {
+      return res.status(400).json({ ok: false, error: "email_ungueltig", message: "Die Adresse sieht nicht wie eine E-Mail-Adresse aus." });
+    }
+    const c = await getCase(clientId, caseId);
+    if (!c) return res.status(404).json({ ok: false, error: "not_found" });
+    if (c.status === "resolved" || c.status === "closed") return res.status(409).json({ ok: false, error: "abgeschlossen", message: "Diese E-Mail ist schon erledigt." });
+    const out = await setCaseDraftTo(clientId, caseId, email, { by: who?.name || "Handy" });
+    if (!out.ok) return res.status(400).json(out);
+    log.info?.(`[clara] E-Mail-Adresse per Handy eingetragen (Vorgang ${caseId})`);
+    res.json({ ok: true, email });
+  } catch (e) {
+    res.status(500).json({ ok: false, error: String(e?.message || e) });
+  }
+});
+
 router.post("/clara/devices/lisa-live", async (req, res) => {
   try {
     const clientId = (req.body?.clientId || "").trim();
