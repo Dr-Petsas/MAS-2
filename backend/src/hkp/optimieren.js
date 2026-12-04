@@ -106,5 +106,11 @@ export function optimieren({ versorgung, art = "beide", bereich = "zahnerhaltung
     ok: true, status: "ok", sagen: teile.join(" "), context,
     card: { kind: "abrechnung_optimierung", tag: "Abrechnung optimieren", title: titel, subtitle: "Musterrechnung, nichts gespeichert", heading: "Varianten, Exoten und Regeln", items, footer: "Nur erbrachte und dokumentierte Leistungen berechnen. Rechenhilfe, keine Rechtsberatung." },
     merken: `Optimierung gerechnet: ${text}`,
+    // Fuer "mach daraus einen Plan fuer Patient X": was gewaehlt werden kann (planWahl.js rechnet damit).
+    optionen: {
+      planart: art === "kasse" ? "mkv" : "kons",
+      varianten: { grund: { faktor: 2.3, stufe: 1 }, ueblich: { faktor: 2.3, stufe: 2 }, alle: { faktor: 2.3, stufe: 3 }, hoch: { faktor: 3.5, stufe: 3 } },
+      extras: exoten.map((x) => ({ id: x.z.id, nr: nrText(x.z), titel: x.z.titel, art: "exot" })),
+    },
   };
 }

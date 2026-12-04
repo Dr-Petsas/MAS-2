@@ -15,6 +15,7 @@
 // /planr/*  : PlanR (Praxis-Schluessel X-PlanR-Key, in auth.js oeffentlich gefuehrt)
 // /tools/hkp-* : Clara-Tools (Profil-Gruppe "hkp"); Notaus MAS_HKP_TOOLS=0.
 import express from "express";
+import { entwurfMitWahl } from "../hkp/planWahl.js";
 import { createHmac, randomUUID, timingSafeEqual } from "node:crypto";
 import * as E from "../vendor/hkp-engine.mjs";
 import * as P from "../vendor/privat-ze-engine.mjs";
@@ -2113,7 +2114,10 @@ function ausschlussHinweise(r, patient) {
 
 function sprachPlanRechnen(clientId, d) {
   const cfg = SPRACH_PLAENE[d.sprachPlan];
-  const r = cfg.entwurf(d.auftragText, d.befundZaehne || {}, d.patient, d.praxis, d.auftrag);
+  // Wahl aus der Optimierungsberatung (Faktor, Begleitleistungen, Exoten, Tipps): aktuelle PlanR-Engine, Wahl im Plan.
+  const r = (d.wahl && entwurfMitWahl(d.sprachPlan, d.auftragText, d.befundZaehne || {},
+    { patient: patientFuerEngine(d.patient), ...(d.sprachPlan === "impl" ? { implantatSystem: implantatStandard(d.praxis) } : {}) }, d.wahl))
+    || cfg.entwurf(d.auftragText, d.befundZaehne || {}, d.patient, d.praxis, d.auftrag);
   if (r.status !== "ok") {
     if (cfg.struktur) return { ok: true, rueckfrage: r.grund, message: r.frage };
     wahlMerken(clientId, d.patient, { planart: d.sprachPlan, teilAuftrag: d.auftragText, teilKonflikt: r.zahn || "", teilGrund: r.grund });
@@ -2193,7 +2197,7 @@ async function sprachPlanAnlegen(clientId, d) {
     modul: cfg.modul,
     patient: { id: patient.id, label: patient.anredeLabel || "", name: patient.lastName || "", vorname: patient.firstName || "", geburtsdatum: patient.birthDate || "" },
     anzeige: d.anzeige || [patient.firstName, patient.lastName].filter(Boolean).join(" "), betrag: cfg.betrag(summen), planJson: JSON.stringify(r.ablagePlan),
-    auftragText, befundQuelle: d.befundQuelle || null, hinweise: d.hinweise || r.hinweise, engineStand: cfg.stand(),
+    auftragText, befundQuelle: d.befundQuelle || null, hinweise: d.hinweise || r.hinweise, engineStand: r.engineStand || cfg.stand(),
     fallId: d.fallId || "", fallTitel: d.fallTitel || "",
   });
   log.info?.(`[hkp] ${cfg.modul}-Entwurf ${e.id} abgelegt (Patient ${patient.id})`);
@@ -3456,6 +3460,7 @@ router.post("/tools/plan-rechnen", async (req, res) => {
       const x = sprachPlanRechnen(clientId, {
         sprachPlan: art, patient, auftragText: versorgung, befundZaehne: pb?.ok ? { ...pb.befund, ...offen } : {},
         praxis: { einstellungen: praxis?.einstellungen || {} }, namenGesagt: [String(b.name || "").trim()], pvsNr,
+        ...(b.optimierung ? { wahl: b.optimierung } : {}),
         befundQuelle: pb?.ok ? (Object.keys(offen).length ? { art: "gesprochen+pvs", pvs: pb.pvs, datum: new Date().toISOString() } : { art: "pvs", pvs: pb.pvs, datum: pb.datum }) : null,
       });
       return res.json(mitMerken(mitKarte(x.rueckfrage === "vorlesen" ? { ...x, rueckfrage: "freigabe" } : x)));

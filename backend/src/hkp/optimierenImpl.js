@@ -79,6 +79,13 @@ export function optimierenImpl({ versorgung } = {}) {
   ].join("\n");
   return {
     ok: true, status: "ok", sagen: teile.join(" "), context, merken: `Optimierung gerechnet: ${versorgung}`,
+    // Fuer "mach daraus einen Plan fuer Patient X": was gewaehlt werden kann (planWahl.js rechnet damit).
+    optionen: {
+      planart: "impl",
+      varianten: { grund: {}, alle: { begleitStufe: 4 }, hoch: { faktor: 3.5, begleitStufe: 4 } },
+      extras: [...tipps.map((t) => ({ id: t.id, nr: `GOZ ${t.nr}`, titel: t.titel, art: "tipp" })),
+        ...(exoten.length ? [{ id: "analog", nr: "analog", titel: "Analogpositionen", art: "analog" }] : [])],
+    },
     card: { kind: "abrechnung_optimierung", tag: "Abrechnung optimieren", title: titel, subtitle: "Musterrechnung, nichts gespeichert", heading: "Varianten, Tipps und Exoten", items, footer: "Nur erbrachte und dokumentierte Leistungen berechnen. Rechenhilfe, keine Rechtsberatung." },
   };
 }
