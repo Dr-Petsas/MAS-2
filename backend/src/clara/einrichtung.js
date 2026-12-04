@@ -309,7 +309,7 @@ function wochenMinuten(slots) {
  * per Sprache und Flipscreen"). Gruppen in der Reihenfolge des Pickadoc-Menues; jeder Punkt hat `sagen`: den Satz,
  * den das Handy beim Antippen an Clara schickt. Rein, damit testbar.
  */
-export function einrichtungsKarte({ standort, mitarbeiter, kalender, besuchsgruende, buchbar = 0, zimmer = [], fachgruppe = "", ich = null, module = null }) {
+export function einrichtungsKarte({ standort, mitarbeiter, kalender, besuchsgruende, buchbar = 0, zimmer = [], fachgruppe = "", ich = null, module = null, meineGruende = null }) {
   const fehlt = ["name", "street", "postalCode", "city", "phoneNumber"].filter((f) => !s(standort?.[f]));
   const zahl = (n, eins, viele) => `${n} ${n === 1 ? eins : viele}`;
   const gruppen = [
@@ -348,6 +348,8 @@ export function einrichtungsKarte({ standort, mitarbeiter, kalender, besuchsgrue
         sagen: "Ich brauche einen eigenen Kalender." },
       { punkt: "sprechzeiten", titel: "Sprechzeiten", erledigt: min > 0,
         wert: min ? `${Math.round(min / 6) / 10} h pro Woche`.replace(".", ",") : "noch keine", sagen: "Ich möchte meine Sprechzeiten einstellen." },
+      { punkt: "meine_gruende", titel: "Behandlungsgründe", erledigt: Array.isArray(meineGruende) && meineGruende.length > 0,
+        wert: Array.isArray(meineGruende) && meineGruende.length ? `${meineGruende.length} gewählt` : "noch nicht gewählt", sagen: "Ich möchte meine Behandlungsgründe festlegen." },
       { punkt: "zimmer", titel: "Meine Zimmer", erledigt: meineZimmer.length > 0,
         wert: meineZimmer.length ? meineZimmer.map((z) => z.name).join(", ") : "keine zugeordnet", sagen: "Ich möchte meine Zimmer festlegen." },
     ];
@@ -428,7 +430,8 @@ async function stand(cid, body, d) {
     })),
     kalender: kalender.map((k) => ({ name: s(k.name), sprechzeiten: hatZeiten(k) })),
     offen,
-    card: einrichtungsKarte({ standort, mitarbeiter, kalender, besuchsgruende, buchbar: buchbar.length, zimmer, fachgruppe: liste?.fachgruppe, ich, module }),
+    card: einrichtungsKarte({ standort, mitarbeiter, kalender, besuchsgruende, buchbar: buchbar.length, zimmer, fachgruppe: liste?.fachgruppe, ich, module,
+      meineGruende: ich ? liste?.gruendeJeBehandler?.[ich.id] ?? null : null }),
     sagen: standSagen({ standort, mitarbeiter, offen, praxisVon: liste?.praxisVon, ich }),
   };
 }
@@ -959,7 +962,10 @@ async function sprechzeiten(cid, body, d, { mitUndo }) {
   const meine = ich ? meineKalender(kalender, ich) : [];
   if (!meine.length) return { ok: false, status: "fehler", grund: "kein_eigener_kalender", sagen: "Sie haben noch keinen eigenen Kalender. Den legt ein Praxis-Admin an, dann trage ich Ihre Sprechzeiten ein." };
   const k = meine[0];
-  const buchbar = await d.buchbareBesuchsgruende(cid, standort.id);
+  const alleBuchbar = await d.buchbareBesuchsgruende(cid, standort.id);
+  // Hat der Behandler seine Behandlungsgruende gewaehlt, gelten nur diese (soweit online buchbar).
+  const gemerkt = (await d.einrichtungLesen(cid).catch(() => ({})))?.gruendeJeBehandler?.[uid];
+  const buchbar = Array.isArray(gemerkt) && gemerkt.some((id) => alleBuchbar.includes(id)) ? gemerkt.filter((id) => alleBuchbar.includes(id)) : alleBuchbar;
   if (!buchbar.length) return { ok: false, status: "fehler", grund: "keine_besuchsgruende", sagen: "Die Praxis hat noch keine online buchbaren Besuchsgründe. Zuerst die Fachgruppe einspielen, dann trage ich die Sprechzeiten ein." };
 
   const text = sprechzeitenSagen(bloecke);
@@ -975,7 +981,7 @@ async function sprechzeiten(cid, body, d, { mitUndo }) {
     return {
       ok: true, status: "vorschau", bestaetigungNoetig: true, zeiten: bloecke, kalender: kalenderName,
       card,
-      sagen: `Ich trage in Ihrem Kalender${kalenderName ? ` ${kalenderName}` : ""} diese Sprechzeiten ein: ${text}.${ersetzt ? " Die bisherigen Sprechzeiten ersetze ich." : ""} Patienten können dann online alle ${buchbar.length} Besuchsgründe buchen. Soll ich?`,
+      sagen: `Ich trage in Ihrem Kalender${kalenderName ? ` ${kalenderName}` : ""} diese Sprechzeiten ein: ${text}.${ersetzt ? " Die bisherigen Sprechzeiten ersetze ich." : ""} Patienten können dann online ${buchbar.length === alleBuchbar.length ? "alle " : ""}${buchbar.length} Besuchsgründe buchen. Soll ich?`,
     };
   }
   const sicherung = await d.sicherungAnlegen(cid, {
@@ -1081,6 +1087,114 @@ async function zimmer(cid, body, d, { mitUndo }) {
   };
 }
 
+// ── Meine Behandlungsgruende (persoenlich, 04.12.2026) ───────────────────────
+// Michael: "von jedem seine Behandlungsgruende speichern". In Pickadoc entscheidet der Kalender, was bei einem
+// Behandler buchbar ist: allowedVisitMotives seiner Sprechzeiten (wie calendarOffersMotive in den Functions).
+// Die Wahl wird zusaetzlich in mas_config/einrichtung.gruendeJeBehandler gemerkt, damit spaeter eingetragene
+// Sprechzeiten sie uebernehmen.
+
+/** Namen -> { treffer: [grund], unbekannt: [namen] }, genau verglichen, ohne Doppelte. Rein, damit testbar. */
+export function gruendeZuordnen(namen, liste) {
+  const treffer = [], unbekannt = [], gesehen = new Set();
+  for (const roh of Array.isArray(namen) ? namen.slice(0, 120) : []) {
+    const name = kurz(roh, 80);
+    if (!name) continue;
+    const v = liste.find((x) => zimmerSchluessel(x.name) === zimmerSchluessel(name));
+    if (!v) { unbekannt.push(name); continue; }
+    if (gesehen.has(v.id)) continue;
+    gesehen.add(v.id);
+    treffer.push(v);
+  }
+  return { treffer, unbekannt };
+}
+
+/** Sprechzeiten auf die gewaehlten Gruende setzen; Patiententypen bestehender Eintraege bleiben. Rein, damit testbar. */
+export function slotsMitGruenden(slots, ids) {
+  return (Array.isArray(slots) ? slots : []).map((x) => {
+    const alt = new Map((x?.allowedVisitMotives || []).map((m) => [m.visitMotiveId, m]));
+    return { ...x, allowedVisitMotives: ids.map((id) => alt.get(id) || { visitMotiveId: id, patientTypes: ["all"] }) };
+  });
+}
+
+/** Was bietet ein Behandler heute an? Gemerkte Wahl, sonst was in seinen Sprechzeiten steht. */
+function meineGruendeIds(liste, gemerkt, meine) {
+  const da = new Set(liste.map((v) => v.id));
+  if (Array.isArray(gemerkt)) return gemerkt.filter((id) => da.has(id));
+  const ids = new Set();
+  for (const k of meine) for (const x of k.availabilitySlots || []) for (const m of x?.allowedVisitMotives || []) if (da.has(m.visitMotiveId)) ids.add(m.visitMotiveId);
+  return [...ids];
+}
+
+function meineGruendeKarte(liste, ids, { vorschau = false } = {}) {
+  const an = new Set(ids);
+  return {
+    ...auswahlKarte({
+      tag: vorschau ? "Einrichtung · Vorschau" : "Einrichtung", title: "Meine Behandlungsgründe",
+      heading: liste.length ? "Was bieten Sie an?" : "Die Praxis hat noch keine Besuchsgründe. Zuerst die Fachgruppe einspielen.",
+      mehrfach: true, satz: "Ich biete diese Behandlungsgründe an: {liste}.",
+      optionen: liste.map((v) => ({ text: v.name, unter: `${v.duration} Min${v.allowOnlineBooking ? " · online" : ""}`, gewaehlt: an.has(v.id) })),
+      footer: vorschau ? "Prüfen und Clara mit Ja bestätigen · oder antippen und Fertig" : "",
+    }),
+    alleKnopf: true,
+  };
+}
+
+async function meineGruende(cid, body, d, { mitUndo }) {
+  const uid = s(body.userId);
+  if (!uid) return { ok: false, status: "fehler", grund: "sprecher_unbekannt", sagen: "Ich weiß nicht, wer gerade spricht. Behandlungsgründe speichere ich nur beim eigenen Zugang; bitte das Gerät mit Ihrem Zugang koppeln." };
+  const standort = await hauptStandort(cid, d);
+  if (!standort) return { ok: false, status: "fehler", grund: "kein_standort", sagen: "Ich finde für diese Praxis noch keinen Standort." };
+  const [mitarbeiter, kalender, liste, einr] = await Promise.all([
+    d.mitarbeiter(cid), d.kalender(cid, standort.id), d.besuchsgruendeListe(cid, standort.id), d.einrichtungLesen(cid).catch(() => ({})),
+  ]);
+  const ich = mitarbeiter.find((u) => u.id === uid);
+  if (!ich) return { ok: false, status: "fehler", grund: "sprecher_unbekannt", sagen: "Ich finde Ihren Zugang in dieser Praxis nicht." };
+  if (!liste.length) return { ok: false, status: "fehler", grund: "keine_besuchsgruende", sagen: "Die Praxis hat noch keine Besuchsgründe. Zuerst die Fachgruppe einspielen, dann wählen Sie Ihre aus." };
+  liste.sort((a, b) => a.cardinality - b.cardinality || a.name.localeCompare(b.name, "de"));
+  const meine = meineKalender(kalender, ich);
+  const jeBehandler = einr?.gruendeJeBehandler && typeof einr.gruendeJeBehandler === "object" ? einr.gruendeJeBehandler : {};
+  const bisher = meineGruendeIds(liste, jeBehandler[uid], meine);
+  const name = (ids) => ids.map((id) => liste.find((v) => v.id === id)?.name).filter(Boolean);
+
+  const gewuenscht = Array.isArray(body.gruende) ? body.gruende : [];
+  if (!gewuenscht.length) {
+    return {
+      ok: true, status: "auswahl", gruende: liste.map((v) => v.name), meine: name(bisher),
+      card: meineGruendeKarte(liste, bisher),
+      sagen: `Die Praxis hat ${liste.length} Behandlungsgründe.${bisher.length ? ` Bei Ihnen sind ${bisher.length} gewählt.` : ""} Welche bieten Sie an? Sie können sie auch auf der Karte antippen.`,
+    };
+  }
+  const { treffer, unbekannt } = gruendeZuordnen(gewuenscht, liste);
+  if (unbekannt.length) {
+    return { ok: false, status: "rueckfrage", unbekannt, gruende: liste.map((v) => v.name), card: meineGruendeKarte(liste, bisher),
+      sagen: `${unbekannt.join(" und ")} finde ich in der Liste der Praxis nicht. Bitte auf der Karte antippen oder genau so nennen, wie sie dort stehen.` };
+  }
+  if (!treffer.length) return { ok: false, status: "rueckfrage", sagen: "Welche Behandlungsgründe bieten Sie an?" };
+  const ids = treffer.map((v) => v.id);
+  const mitZeiten = meine.filter(hatZeiten);
+  const text = treffer.length > 6 ? `${treffer.length} Behandlungsgründe` : treffer.map((v) => v.name).join(", ");
+  if (!istJa(body.bestaetigt)) {
+    return {
+      ok: true, status: "vorschau", bestaetigungNoetig: true, gruende: treffer.map((v) => v.name),
+      card: meineGruendeKarte(liste, ids, { vorschau: true }),
+      sagen: `Ich speichere für Sie: ${text}.${mitZeiten.length ? " Patienten können bei Ihnen dann nur noch diese buchen." : " Sie gelten, sobald Ihre Sprechzeiten stehen."} Soll ich?`,
+    };
+  }
+  const sicherung = await d.sicherungAnlegen(cid, {
+    art: "meine_gruende", userId: uid, locationId: standort.id,
+    gemerkt: Array.isArray(jeBehandler[uid]) ? jeBehandler[uid] : null,
+    kalender: mitZeiten.map((k) => ({ id: k.id, availabilitySlots: k.availabilitySlots })),
+  });
+  for (const k of mitZeiten) await d.kalenderAendern(cid, standort.id, k.id, { availabilitySlots: slotsMitGruenden(k.availabilitySlots, ids) });
+  await d.einrichtungMerken(cid, { gruendeJeBehandler: { ...jeBehandler, [uid]: ids } });
+  return {
+    ok: true, status: "ok", gruende: treffer.map((v) => v.name),
+    card: meineGruendeKarte(liste, ids),
+    sagen: `Erledigt. Sie bieten an: ${text}.`,
+    ...mitUndo("einrichtung", { id: `meine_gruende:${sicherung}`, label: "Ihre Behandlungsgründe" }),
+  };
+}
+
 // ── Besuchsgruende (Praxis-Ebene, 04.12.2026) ────────────────────────────────
 // Online buchbar an/aus und Dauer. Clara liefert Name und Wunsch; hier wird nur genau verglichen.
 // Wird ein Grund online geschaltet, kommt er in die Sprechzeiten, die Clara angelegt hat (Slot-ID "clara-...");
@@ -1154,9 +1268,11 @@ async function besuchsgruende(cid, body, d, { mitUndo }) {
   const neuOnline = aenderungen.filter((a) => a.online === true && !vorher[a.id].allowOnlineBooking).map((a) => a.id);
   const kalenderVorher = [];
   if (neuOnline.length) {
+    const eigeneWahl = (await d.einrichtungLesen(cid).catch(() => ({})))?.gruendeJeBehandler || {};
     for (const k of await d.kalender(cid, standort.id)) {
       const slots = Array.isArray(k.availabilitySlots) ? k.availabilitySlots : [];
       if (!slots.some((x) => s(x?.id).startsWith("clara-"))) continue;
+      if (Array.isArray(eigeneWahl[s(k.userId)])) continue; // Behandler hat seine Gruende selbst gewaehlt
       kalenderVorher.push({ id: k.id, availabilitySlots: slots });
       const neu = slots.map((x) => {
         if (!s(x?.id).startsWith("clara-")) return x;
@@ -1403,6 +1519,17 @@ export async function einrichtungZurueck(cid, undo, deps) {
     await d.sicherungLoeschen(cid, teile[1]).catch(() => {});
     return { ok: true };
   }
+  if (teile[0] === "meine_gruende" && teile[1]) {
+    const sich = await d.sicherungLesen(cid, teile[1]);
+    if (!sich || sich.art !== "meine_gruende" || !(Date.now() - Number(sich.amMs) <= ZURUECK_MS)) return { ok: false };
+    for (const k of Array.isArray(sich.kalender) ? sich.kalender : []) await d.kalenderAendern(cid, sich.locationId, k.id, { availabilitySlots: k.availabilitySlots });
+    const einr = await d.einrichtungLesen(cid).catch(() => ({}));
+    const je = { ...(einr?.gruendeJeBehandler || {}) };
+    if (Array.isArray(sich.gemerkt)) je[sich.userId] = sich.gemerkt; else delete je[sich.userId];
+    await d.einrichtungMerken(cid, { gruendeJeBehandler: je });
+    await d.sicherungLoeschen(cid, teile[1]).catch(() => {});
+    return { ok: true };
+  }
   if (teile[0] === "zimmer" && teile[1]) {
     const sich = await d.sicherungLesen(cid, teile[1]);
     if (!sich || sich.art !== "zimmer" || !(Date.now() - Number(sich.amMs) <= ZURUECK_MS)) return { ok: false };
@@ -1432,9 +1559,9 @@ function praxisRoh(vorher) {
   return aus;
 }
 
-export const EINRICHTUNG_AKTIONEN = ["stand", "praxis", "fachgruppe", "mitarbeiter", "sprechzeiten", "zimmer", "foto", "unterschrift", "besuchsgruende", "benachrichtigungen", "modul"];
+export const EINRICHTUNG_AKTIONEN = ["stand", "praxis", "fachgruppe", "mitarbeiter", "sprechzeiten", "zimmer", "foto", "unterschrift", "besuchsgruende", "benachrichtigungen", "modul", "meine_gruende"];
 /** Persoenliche Ebene: jeder fuer sich selbst, ohne Admin-Recht, aber nur mit bekanntem Sprecher. */
-const PERSOENLICH = new Set(["sprechzeiten", "zimmer", "foto", "unterschrift"]);
+const PERSOENLICH = new Set(["sprechzeiten", "zimmer", "foto", "unterschrift", "meine_gruende"]);
 
 /** Einstieg fuer die Route. `deps` nur fuer Tests. */
 /**
@@ -1488,6 +1615,7 @@ export async function einrichtung(cid, body, { deps, mitUndo } = {}) {
   if (aktion === "fachgruppe") return fachgruppe(cid, b, d);
   if (aktion === "sprechzeiten") return sprechzeiten(cid, b, d, { mitUndo: undo });
   if (aktion === "zimmer") return zimmer(cid, b, d, { mitUndo: undo });
+  if (aktion === "meine_gruende") return meineGruende(cid, b, d, { mitUndo: undo });
   if (aktion === "besuchsgruende") return besuchsgruende(cid, b, d, { mitUndo: undo });
   if (aktion === "benachrichtigungen") return benachrichtigungen(cid, b, d, { mitUndo: undo });
   if (aktion === "foto" || aktion === "unterschrift") return aufsHandy(cid, b, d, aktion);
