@@ -16,3 +16,18 @@ t("Fuellung 36 mod: Varianten steigen, Kasse mit Mehrkosten, Exoten mit Quelle",
 t("Nur privat: keine Kassenzeile", () => assert.doesNotMatch(optimieren({ versorgung: "Kompositfüllung 36 mod", art: "privat" }).sagen, /Mehrkosten/));
 t("Regeln haben Quellen", () => assert.ok(REGELN.filter((r) => r.quelle).length >= 5));
 console.log(`optimieren: ${n} Tests gruen`);
+const { optimierenImpl } = await import("../src/hkp/optimierenImpl.js");
+let m = 0; const u = (name, f) => { f(); m++; console.log("  ok -", name); };
+u("Implantat mit Sinuslift extern: 9100 drin zu einem Drittel, 9090 nicht daneben, 9140 als Tipp mit Wortlaut", () => {
+  const r = optimierenImpl({ versorgung: "Implantat 16 mit externem Sinuslift und Bio-Oss" });
+  assert.equal(r.status, "ok");
+  assert.match(r.sagen, /9100 neben 9120 nur zu einem Drittel/);
+  assert.match(r.sagen, /9090 ist neben 9100 nicht berechnungsfähig/);
+  assert.match(r.sagen, /GOZ 9140/);
+  const tipp = r.card.items.find((i) => i.text.startsWith("Tipp GOZ 9140"));
+  assert.match(tipp.text, /außerhalb des Aufbaugebietes/); assert.match(tipp.href, /gesetze-im-internet/);
+});
+u("Implantat ohne Aufbau: 9150 nur mit 9100", () => {
+  assert.match(optimierenImpl({ versorgung: "Implantat 36" }).sagen, /9150 ist nur zusammen mit 9100/);
+});
+console.log(`optimierenImpl: ${m} Tests gruen`);

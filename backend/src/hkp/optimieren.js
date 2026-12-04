@@ -10,6 +10,7 @@
 // rechnet weiter mit vendor/kons-engine.mjs, bis deren Begleitleistungs-Steuerung an den neuen Stand angepasst ist.
 import * as K from "../vendor/kons-engine-beratung.mjs";
 import * as M from "../vendor/mkv-engine.mjs";
+import { optimierenImpl } from "./optimierenImpl.js";
 
 const euro = (n) => `${Number(n || 0).toFixed(2).replace(".", ",")} €`;
 const s = (x) => (x == null ? "" : String(x).trim());
@@ -40,9 +41,11 @@ const zusatzIds = (r) => new Set([...r.zaehne.flatMap((z) => z.zeilen), ...r.beg
  * versorgung: gesprochener Auftrag ("Kompositfüllung 36 mod"); art: privat | kasse | beide.
  * Rueckgabe: { ok, status, sagen, context, card, merken } oder eine Rueckfrage der Engine.
  */
-export function optimieren({ versorgung, art = "beide" } = {}) {
+export function optimieren({ versorgung, art = "beide", bereich = "zahnerhaltung" } = {}) {
   const text = s(versorgung);
   if (!text) return { ok: false, status: "rueckfrage", sagen: "Um welche Behandlung geht es, an welchem Zahn?" };
+  // Implantologie (Implantat, Sinuslift, Knochenaufbau): eigene Engine mit Regelwerk und Nebenleistungs-Tipps.
+  if (bereich === "implantat") return optimierenImpl({ versorgung: text });
   const basis = K.konsEntwurf(text, {}, { einstellungen: { faktor: 2.3, stufe: 1 } });
   if (basis.status !== "ok") return { ok: false, status: "rueckfrage", sagen: basis.frage || "Das konnte ich nicht rechnen. Sag es bitte noch einmal mit Zahn und Behandlung." };
   const plan = basis.plan;

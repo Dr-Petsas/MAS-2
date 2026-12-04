@@ -5,7 +5,7 @@ import { copyFileSync, mkdirSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const DATEIEN = ["einwaende", "recht", "urteile", "beschluesse", "kommentare", "positionen", "beihilfe", "fristen_verfahren", "textbausteine"];
+const DATEIEN = ["einwaende", "recht", "urteile", "beschluesse", "kommentare", "positionen", "beihilfe", "fristen_verfahren", "textbausteine", "gebuehren"];
 const quelle = process.argv[2] || "F:/PlanR/checkr/wissen";
 const ziel = join(dirname(fileURLToPath(import.meta.url)), "../src/clara/replyr/wissen");
 mkdirSync(ziel, { recursive: true });

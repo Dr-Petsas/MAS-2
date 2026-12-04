@@ -10,7 +10,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ORDNER = join(dirname(fileURLToPath(import.meta.url)), "wissen");
-const DATEIEN = ["einwaende", "recht", "urteile", "beschluesse", "kommentare", "positionen", "beihilfe", "fristen_verfahren", "textbausteine"];
+const DATEIEN = ["einwaende", "recht", "urteile", "beschluesse", "kommentare", "positionen", "beihilfe", "fristen_verfahren", "textbausteine", "gebuehren"];
 export const KOSTENTRAEGER = ["PKV", "Beihilfe", "Zusatz"];
 export const LAENDER = ["Bund", "Baden-Württemberg", "Bayern", "Berlin", "Brandenburg", "Bremen", "Hamburg", "Hessen", "Mecklenburg-Vorpommern", "Niedersachsen", "NRW", "Rheinland-Pfalz", "Saarland", "Sachsen", "Sachsen-Anhalt", "Schleswig-Holstein", "Thüringen"];
 const KT_WORT = { PKV: "Private Krankenversicherung", Beihilfe: "Beihilfe", Zusatz: "Zahnzusatzversicherung" };
@@ -232,4 +232,21 @@ function positionKontext(p) {
   if (Array.isArray(p.typische_einwaende) && p.typische_einwaende.length) t.push(`Typische Einwände: ${p.typische_einwaende.join(" ")}`);
   if (Array.isArray(p.anerkannte_faktor_gruende) && p.anerkannte_faktor_gruende.length) t.push(`Anerkannte Faktorgründe: ${p.anerkannte_faktor_gruende.join(", ")}.`);
   return t.join(" ");
+}
+
+/** Amtlicher Text einer Gebuehr aus dem ReplyR-Wissen (gesetze-im-internet.de), z. B. "GOZ 9140". */
+export function gebuehrAmtlich(nr, w = wissenLaden()) {
+  const n = gebuehrNorm(nr);
+  for (const e of w.nachId.values()) {
+    if (e.art !== "gebuehr" || !zitierbar(e) || !(e.gebuehren_nr || []).includes(n)) continue;
+    const text = s(e.text);
+    const i = text.indexOf("Abrechnungsbestimmungen:");
+    return {
+      nr: n, titel: s(e.titel).split(" – ").slice(1).join(" – ") || s(e.titel),
+      leistung: (i >= 0 ? text.slice(0, i) : text).split("\n")[0].trim(),
+      bestimmungen: i >= 0 ? text.slice(i + "Abrechnungsbestimmungen:".length).trim() : "",
+      quelle: e.quelle_url || "",
+    };
+  }
+  return null;
 }
