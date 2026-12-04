@@ -16,7 +16,9 @@ $ErrorActionPreference = 'Stop'
 $LogDir = 'F:\MAS-2\logs'
 # Dauerabfragen offener Seiten und reine Leseseiten - zaehlen nicht als Betrieb.
 $Leerlauf = @('/clara/devices', '/remote/pending', '/health', '/planr/berechtigung', '/planr/hkp', '/planr/entwuerfe',
-              '/clara/qm/calendar', '/brain/tagesliste', '/clara-switch/status')
+              '/clara/qm/calendar', '/brain/tagesliste', '/clara-switch/status',
+              # Nur lesend (04.12.2026): Zaehler der Verbesserungs-Zentrale (alle 2 min) und PlanR-Konto-Abfrage.
+              '/improve/zentrale/anzahl', '/planr/konto')
 
 function Raeume {
     $py = 'F:\Clara-V8\.venv\Scripts\python.exe'
