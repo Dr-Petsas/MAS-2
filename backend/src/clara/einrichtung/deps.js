@@ -138,12 +138,8 @@ export async function firestoreDeps() {
         const { intern, kunde } = bestellMailTexte({ praxis, wann, ...b });
         const pickadoc = (process.env.DEMO_LEAD_MAIL || "info@pickadoc.de").trim();
         const vor = probe ? "[TEST] " : "";
-        await sendMail(DEMO_MANDANT, konto.id, { to: [pickadoc], subject: `${vor}Bestellung per Clara: ${b.titel} für ${praxis}`, text: (probe ? "PROBE: nichts freigeschaltet, nichts abrechnen.
-
-" : "") + intern });
-        if (b.email) await sendMail(DEMO_MANDANT, konto.id, { to: [probe ? pickadoc : b.email], subject: `${vor}Ihre Bestellung: ${b.titel} ist freigeschaltet`, text: (probe ? `PROBE, ginge an ${b.email}:
-
-` : "") + kunde });
+        await sendMail(DEMO_MANDANT, konto.id, { to: [pickadoc], subject: `${vor}Bestellung per Clara: ${b.titel} für ${praxis}`, text: (probe ? "PROBE: nichts freigeschaltet, nichts abrechnen.\n\n" : "") + intern });
+        if (b.email) await sendMail(DEMO_MANDANT, konto.id, { to: [probe ? pickadoc : b.email], subject: `${vor}Ihre Bestellung: ${b.titel} ist freigeschaltet`, text: (probe ? `PROBE, ginge an ${b.email}:\n\n` : "") + kunde });
       } catch (e) {
         console.warn("[einrichtung] Bestellmail fehlgeschlagen:", e?.message || e);
       }
