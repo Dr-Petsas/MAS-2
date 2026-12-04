@@ -793,4 +793,17 @@ await t("Bestellen: Preis wie Homepage, erst nach Ja, nur Admin; danach frei, ge
   assert.match(m.kunde, /ab sofort freigeschaltet/);
 });
 
+await t("Alte Kopplung ohne Nutzer: Zuordnung ueber den Namen nur bei genau einem Treffer", async () => {
+  const { nutzerZuNamen } = await import("../src/clara/devices.js");
+  const n = [{ id: "a", title: "Dr.", firstName: "Michael", lastName: "Petsas" }, { id: "b", title: "Dr.", firstName: "Anna", lastName: "Meier" },
+    { id: "c", firstName: "Anna", lastName: "Meier" }, { id: "p", firstName: "X", lastName: "Y", role: "patient" }, { id: "d", firstName: "Weg", lastName: "Da", isEnabled: false }];
+  assert.equal(nutzerZuNamen(n, "Dr. Michael Petsas"), "a");
+  assert.equal(nutzerZuNamen(n, "michael petsas"), "a");
+  assert.equal(nutzerZuNamen(n, "Anna Meier"), null); // zwei Treffer
+  assert.equal(nutzerZuNamen(n, "X Y"), null); // Patient
+  assert.equal(nutzerZuNamen(n, "Weg Da"), null); // deaktiviert
+  assert.equal(nutzerZuNamen(n, "Michael"), null);
+  assert.equal(nutzerZuNamen(n, ""), null);
+});
+
 console.log(`einrichtung: ${ok} Tests gruen`);

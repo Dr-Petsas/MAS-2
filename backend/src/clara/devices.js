@@ -138,6 +138,28 @@ export async function plattformNutzer(clientId, userId) {
   return doc.exists ? doc.data() : null;
 }
 
+/**
+ * Plattform-Nutzer zu einem Namen (Michael 04.12.2026: alte Kopplungen ohne Zuordnung duerfen kuenftig kein
+ * Problem sein). Nur bei GENAU einem Treffer (Titel/Vor-/Nachname, Gross/Klein egal, aktive Nutzer ohne Patienten);
+ * zwei gleiche Namen oder keiner -> null, dann bleibt es beim Neu-Koppeln. Rein, damit testbar.
+ */
+export function nutzerZuNamen(nutzer, name) {
+  const norm = (x) => s(x).toLowerCase().replace(/[.,]/g, " ").replace(/\s+/g, " ").trim();
+  const ziel = norm(name);
+  if (!ziel) return null;
+  const ohneTitel = (x) => norm(x).split(" ").filter((w) => !["dr", "prof", "med", "dent", "msc", "m", "sc", "univ", "pd"].includes(w)).join(" ");
+  const zielKern = ohneTitel(ziel);
+  if (!zielKern) return null;
+  const aktiv = (nutzer || []).filter((u) => u && u.isEnabled !== false && u.role !== "patient" && u.isDeleted !== true);
+  const treffer = aktiv.filter((u) => ohneTitel([u.firstName, u.lastName].filter(Boolean).join(" ")) === zielKern);
+  return treffer.length === 1 ? treffer[0].id : null;
+}
+
+export async function nutzerIdFuerName(clientId, name) {
+  const snap = await admin.firestore().collection("clients").doc(s(clientId)).collection("users").get();
+  return nutzerZuNamen(snap.docs.map((d) => ({ id: d.id, ...d.data() })), name);
+}
+
 function normalizeApps(apps, deviceType = "phone") {
   if (Array.isArray(apps)) {
     const clean = Array.from(new Set(
@@ -466,6 +488,14 @@ export async function identifyByDevice(clientId, deviceId, deviceKey) {
   const d = snap.data();
   if (!safeEq(hashSecret(clientId, s(deviceKey)), d.secretHash || "")) return null;
   snap.ref.update({ lastSeenAtMs: Date.now() }).catch(() => {});
+  // Aeltere Kopplungen ohne Nutzer: einmal ueber den Namen zuordnen und am Geraet merken (nur bei eindeutigem Treffer).
+  if (!s(d.userId) && s(d.operatorName)) {
+    const uid = await nutzerIdFuerName(clientId, d.operatorName).catch(() => null);
+    if (uid) {
+      d.userId = uid;
+      snap.ref.update({ userId: uid, userIdGesetzt: { amMs: Date.now(), von: "Name beim Anruf" } }).catch(() => {});
+    }
+  }
   return {
     id: d.operatorId,
     name: d.operatorName,

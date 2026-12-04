@@ -13,7 +13,7 @@ import { getLisaTaskDetail, lisaSendSms, normalizePhoneE164 } from "../lisa/outb
 import { takeoverLisaCall, TAKEOVER_REASON_DE } from "../lisa/takeover.js";
 import { log } from "../log.js";
 import { darfKoppeln, pruefeKopplung, KOPPLUNG_KLARTEXT } from "../clara/kopplungRegeln.js";
-import { plattformNutzer, normalizeWorkplaceApps } from "../clara/devices.js";
+import { plattformNutzer, normalizeWorkplaceApps, nutzerIdFuerName } from "../clara/devices.js";
 import { getCase, setCaseAbsender, setCaseDraftTo } from "../brain/caseStore.js";
 import { absenderMerken, kontenFuerOperator } from "../mail/absender.js";
 import { getAssistantName } from "../shared/rufname.js";
@@ -64,7 +64,9 @@ router.post("/clara/devices/pairing-token", async (req, res) => {
     }
     if (!op) return res.status(400).json({ ok: false, error: "operator_unknown" });
     // Absicherung (04.12.2026): nur Admin, Clara nur fuer Behandler, hoechstens zwei Clara-Geraete je Account.
-    const kopplungUserId = (req.body?.userId || "").trim() || String(op.userId || "").trim();
+    // Ohne mitgeschickten Nutzer (aeltere PC-Oberflaeche) ueber den Namen zuordnen, nur bei eindeutigem Treffer.
+    const kopplungUserId = (req.body?.userId || "").trim() || String(op.userId || "").trim()
+      || (await nutzerIdFuerName(clientId, op.name).catch(() => "")) || "";
     if (!darfKoppeln(req.auth, kopplungUserId)) {
       return res.status(403).json({ ok: false, error: "nur_admin", klartext: KOPPLUNG_KLARTEXT.nur_admin });
     }
