@@ -576,6 +576,7 @@
       <h2 id="micHintTitel">Clara möchte dich hören</h2>
       <p id="micHintText">Damit du mit Clara sprechen kannst, fragt dein Handy gleich nach dem Mikrofon. Tippe dort bitte auf <b>Erlauben</b>.</p>
       <p>Das Mikrofon ist nur an, solange ihr miteinander sprecht.</p>
+      <p id="micHintOrb">Später tippst du einfach auf den pulsierenden Orb, um mit Clara zu sprechen.</p>
       <button type="button" class="mic-hint-go" id="micHintGo">Weiter</button>
       <button type="button" class="mic-hint-later" id="micHintLater">Lieber tippen</button>
     </div>
@@ -991,7 +992,7 @@
     const ALL_ST = ["st-idle","st-ringing","st-connecting","st-listening","st-user","st-thinking","st-clara","st-standby","st-ended"];
 
     const labels = () => ({
-      idle:       ["", "Tippen zum Sprechen"],
+      idle:       ["", `Tippe auf den pulsierenden Orb, um mit ${aName} zu sprechen`],
       ringing:    [`${aName} ruft an`, "Tippen zum Annehmen"],
       connecting: ["Verbinde …", ""],
       listening:  ["Ich höre zu", "Tippen zum Auflegen"],
@@ -1276,6 +1277,8 @@
       const txt = document.getElementById("micHintText");
       txt.textContent = `Damit du mit ${aName} sprechen kannst, fragt dein Handy gleich nach dem Mikrofon. Tippe dort bitte auf `;
       const b = document.createElement("b"); b.textContent = "Erlauben"; txt.append(b, ".");
+      const orbTxt = document.getElementById("micHintOrb");
+      if (orbTxt) orbTxt.textContent = `Später tippst du einfach auf den pulsierenden Orb, um mit ${aName} zu sprechen.`;
       box.classList.remove("hidden");
       micHintOffen = new Promise((resolve) => {
         const fertig = (ja) => {
