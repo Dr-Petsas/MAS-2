@@ -455,24 +455,20 @@ export const SPRECHZEIT_TAGE = WOCHENTAGE.map((w) => w.key);
 
 /** "08:30" -> { hour: 8, minute: 30 }; nur das feste Format, das das Sprachmodell liefert. */
 function uhrzeit(x) {
-  const m = /^(\d{1,2}):(\d{2})$/.exec(s(x));
-  if (!m) return null;
-  const hour = Number(m[1]), minute = Number(m[2]);
+  // Das Sprachmodell liefert die Uhrzeit fertig als "HH:MM"; hier wird nur die Form geprueft, nichts verstanden.
+  const teile = s(x).split(":");
+  if (teile.length !== 2 || !teile[0] || teile[1].length !== 2) return null;
+  const hour = Number(teile[0]), minute = Number(teile[1]);
+  if (!Number.isInteger(hour) || !Number.isInteger(minute) || hour < 0 || minute < 0) return null;
   if (hour > 24 || minute > 59 || (hour === 24 && minute > 0)) return null;
   return { hour, minute };
 }
 const minuten = (t) => t.hour * 60 + t.minute;
 function uhrSagen(t) { return t.minute ? `${t.hour}:${String(t.minute).padStart(2, "0")}` : `${t.hour}`; }
 
-/**
- * Eingabe: zeiten = [{ tage: ["montag", ...] oder tag: "montag", von: "08:00", bis: "12:00" }, ...].
- * Liefert { bloecke: [{ tag, von, bis }] nach Wochentag und Uhrzeit sortiert, fehlt: [...], konflikte: [Wochentage] }. Rein, damit testbar.
- */
-export function sprechzeitenEingabe(zeiten) {
-  const liste = Array.isArray(zeiten) ? zeiten.slice(0, 40) : [];
-  const fehlt = [];
-  const konflikte = [];
-  const bloecke = [];
+/** Eintraege [{ tage | tag, von, bis }] auf einzelne Tage verteilen und die Form pruefen. */
+function tagesBloecke(liste, fehlt) {
+  const aus = [];
   for (const z of liste) {
     if (!z || typeof z !== "object") continue;
     const tage = [...new Set((Array.isArray(z.tage) ? z.tage : [z.tag]).map((x) => s(x).toLowerCase()).filter(Boolean))];
@@ -481,18 +477,50 @@ export function sprechzeitenEingabe(zeiten) {
     if (!tage.length || unbekannt.length) { fehlt.push("die Wochentage"); continue; }
     if (!von || !bis) { fehlt.push("die Uhrzeiten von und bis"); continue; }
     if (minuten(bis) <= minuten(von)) { fehlt.push(`eine Endzeit nach ${uhrSagen(von)} Uhr`); continue; }
-    for (const tag of tage) bloecke.push({ tag, von, bis });
+    for (const tag of tage) aus.push({ tag, von, bis });
   }
+  return aus;
+}
+const ausMinuten = (m) => ({ hour: Math.floor(m / 60), minute: m % 60 });
+
+/**
+ * Eingabe vom Sprachmodell, fertig verstanden:
+ *   zeiten = [{ tage: ["montag", ...], von: "08:00", bis: "18:00" }, ...]   Sprechzeiten
+ *   pausen = [{ tage: [...], von: "12:00", bis: "13:00" }, ...]               werden aus den Sprechzeiten herausgeschnitten
+ * Liefert { bloecke: [{ tag, von, bis }] nach Wochentag und Uhrzeit sortiert, fehlt, konflikte: [Wochentage],
+ * pauseDaneben: [Wochentage, an denen die Pause keine Sprechzeit trifft] }. Rein, damit testbar.
+ */
+export function sprechzeitenEingabe(zeiten, pausen = []) {
+  const liste = Array.isArray(zeiten) ? zeiten.slice(0, 40) : [];
+  const fehlt = [];
+  const konflikte = [];
+  const pauseDaneben = [];
+  let bloecke = tagesBloecke(liste, fehlt);
   if (!liste.length) fehlt.push("die Sprechzeiten (Wochentage mit Uhrzeit von und bis)");
   const rang = (tag) => SPRECHZEIT_TAGE.indexOf(tag);
-  bloecke.sort((a, b) => rang(a.tag) - rang(b.tag) || minuten(a.von) - minuten(b.von));
+  const sortieren = (l) => l.sort((a, b) => rang(a.tag) - rang(b.tag) || minuten(a.von) - minuten(b.von));
+  sortieren(bloecke);
   for (let i = 1; i < bloecke.length; i++) {
     const a = bloecke[i - 1], b = bloecke[i];
-    if (a.tag === b.tag && minuten(b.von) < minuten(a.bis)) {
-      konflikte.push(WOCHENTAGE[rang(a.tag)].label);
-    }
+    if (a.tag === b.tag && minuten(b.von) < minuten(a.bis)) konflikte.push(WOCHENTAGE[rang(a.tag)].label);
   }
-  return { bloecke, fehlt: [...new Set(fehlt)], konflikte: [...new Set(konflikte)] };
+  // Pausen herausschneiden: aus 8-18 mit Pause 12-13 werden 8-12 und 13-18.
+  for (const p of tagesBloecke(Array.isArray(pausen) ? pausen.slice(0, 40) : [], fehlt)) {
+    const pa = minuten(p.von), pz = minuten(p.bis);
+    let getroffen = false;
+    bloecke = bloecke.flatMap((b) => {
+      const a = minuten(b.von), z = minuten(b.bis);
+      if (b.tag !== p.tag || pz <= a || pa >= z) return [b];
+      getroffen = true;
+      const teile = [];
+      if (pa > a) teile.push({ tag: b.tag, von: b.von, bis: ausMinuten(pa) });
+      if (pz < z) teile.push({ tag: b.tag, von: ausMinuten(pz), bis: b.bis });
+      return teile;
+    });
+    if (!getroffen) pauseDaneben.push(WOCHENTAGE[rang(p.tag)].label);
+  }
+  sortieren(bloecke);
+  return { bloecke, fehlt: [...new Set(fehlt)], konflikte: [...new Set(konflikte)], pauseDaneben: [...new Set(pauseDaneben)] };
 }
 
 /** "Montag bis Freitag 8 bis 12 und 14 bis 18 Uhr, Samstag 9 bis 12 Uhr". Rein, damit testbar. */
@@ -616,8 +644,10 @@ function meineKalender(kalender, ich) {
 async function sprechzeiten(cid, body, d, { mitUndo }) {
   const uid = s(body.userId);
   if (!uid) return { ok: false, status: "fehler", grund: "sprecher_unbekannt", sagen: "Ich weiß nicht, wer gerade spricht. Sprechzeiten trage ich nur im eigenen Kalender ein; bitte das Gerät mit Ihrem Zugang koppeln." };
-  const { bloecke, fehlt, konflikte } = sprechzeitenEingabe(body.zeiten);
+  const { bloecke, fehlt, konflikte, pauseDaneben } = sprechzeitenEingabe(body.zeiten, body.pausen);
   if (fehlt.length) return { ok: false, status: "rueckfrage", fehlt, sagen: `Dafür brauche ich noch ${fehlt.join(" und ")}.` };
+  if (pauseDaneben.length) return { ok: false, status: "rueckfrage", pauseDaneben, sagen: `Am ${pauseDaneben.join(" und am ")} liegt die Pause außerhalb der Sprechzeit. Welche Pause meinen Sie dort?` };
+  if (!bloecke.length) return { ok: false, status: "rueckfrage", sagen: "Nach den Pausen bleibt keine Sprechzeit übrig. Welche Zeiten soll ich eintragen?" };
   if (konflikte.length) return { ok: false, status: "rueckfrage", konflikte, sagen: `Am ${konflikte.join(" und am ")} überschneiden sich zwei Zeiten. Bitte sagen Sie mir die Zeiten für ${konflikte.length > 1 ? "diese Tage" : "diesen Tag"} noch einmal.` };
   const standort = await hauptStandort(cid, d);
   if (!standort) return { ok: false, status: "fehler", grund: "kein_standort", sagen: "Ich finde für diese Praxis noch keinen Standort." };

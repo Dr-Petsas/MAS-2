@@ -206,6 +206,16 @@ await t("Sprechzeiten: Eingabe pruefen, sortieren, Ueberschneidung melden", () =
   assert.deepEqual(sprechzeitenEingabe([{ tag: "montag", von: "08:00", bis: "12:00" }, { tag: "montag", von: "11:00", bis: "13:00" }]).konflikte, ["Montag"]);
 });
 
+await t("Sprechzeiten: Pausen werden herausgeschnitten, taeglich und je Tag", () => {
+  const mofr = ["montag", "dienstag", "mittwoch", "donnerstag", "freitag"];
+  const e = sprechzeitenEingabe([{ tage: mofr, von: "08:00", bis: "18:00" }], [{ tage: mofr, von: "12:00", bis: "13:00" }, { tag: "montag", von: "15:30", bis: "16:00" }]);
+  assert.deepEqual(e.fehlt, []);
+  assert.equal(sprechzeitenSagen(e.bloecke), "Montag 8 bis 12 und 13 bis 15:30 und 16 bis 18 Uhr, Dienstag bis Freitag 8 bis 12 und 13 bis 18 Uhr");
+  assert.deepEqual(sprechzeitenEingabe([{ tag: "montag", von: "08:00", bis: "12:00" }], [{ tag: "dienstag", von: "12:00", bis: "13:00" }]).pauseDaneben, ["Dienstag"]);
+  assert.deepEqual(sprechzeitenEingabe([{ tag: "montag", von: "08:00", bis: "12:00" }], [{ tag: "montag", von: "07:00", bis: "13:00" }]).bloecke, []);
+  assert.equal(sprechzeitenEingabe([{ tag: "montag", von: "8 Uhr", bis: "12:00" }]).fehlt.length, 1);
+});
+
 await t("Sprechzeiten: gleiche Folgetage werden zusammengefasst", () => {
   const { bloecke } = sprechzeitenEingabe([{ tage: ["montag", "dienstag", "mittwoch", "donnerstag", "freitag"], von: "08:00", bis: "12:00" }, { tag: "samstag", von: "09:00", bis: "11:00" }]);
   assert.equal(sprechzeitenSagen(bloecke), "Montag bis Freitag 8 bis 12 Uhr, Samstag 9 bis 11 Uhr");
@@ -236,6 +246,8 @@ await t("Sprechzeiten: Vorschau, dann nur im eigenen Kalender schreiben, zurueck
   assert.deepEqual(daten.kalender.k1.availabilitySlots, [{ id: "alt" }]);
   const r = await einrichtung("c1", { aktion: "sprechzeiten", userId: "u1", zeiten: MOFR, bestaetigt: true }, { deps, mitUndo });
   assert.equal(r.status, "ok");
+  const p = await einrichtung("c1", { aktion: "sprechzeiten", userId: "u1", zeiten: MOFR, pausen: [{ tag: "samstag", von: "12:00", bis: "13:00" }] }, { deps, mitUndo });
+  assert.match(p.sagen, /Samstag liegt die Pause/);
   const slots = daten.kalender.k1.availabilitySlots;
   assert.equal(slots.length, 2);
   assert.deepEqual([slots[0].startDate, slots[0].startTime, slots[0].isRepeating, slots[0].calendarId], ["2026-01-05", { hour: 8, minute: 0 }, true, "k1"]);
