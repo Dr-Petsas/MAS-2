@@ -239,6 +239,29 @@ export async function getCaseContext(clientId, caseId) {
 }
 
 /**
+ * Anhaenge des naechsten E-Mail-Versands am Vorgang setzen (nur Verweise, z. B. { art: "hkp", hkpId, titel, filename }).
+ * Eine leere Liste nimmt alte Anhaenge weg: jeder neue E-Mail-Auftrag bestimmt seine Anhaenge selbst.
+ */
+export async function setCaseAnhaenge(clientId, caseId, anhaenge = [], { by } = {}) {
+  const id = (caseId || "").trim();
+  if (!id) return { ok: false, reason: "missing_case_id" };
+  const ref = col(clientId).doc(id);
+  const liste = (Array.isArray(anhaenge) ? anhaenge : []).slice(0, 5).map((a) => ({
+    art: String(a?.art || ""), hkpId: String(a?.hkpId || ""), titel: String(a?.titel || "").slice(0, 160), filename: String(a?.filename || "").slice(0, 120),
+  }));
+  const patch = { anhaenge: liste, updatedAt: FieldValue.serverTimestamp() };
+  if (liste.length) {
+    patch.updates = FieldValue.arrayUnion(buildUpdate({
+      by: (by || "Clara").trim(),
+      kind: UPDATE_KINDS.NOTE,
+      text: `Anhang für die E-Mail: ${liste.map((a) => a.titel ? `Kostenvoranschlag ${a.titel}` : a.filename || a.art).join(", ")} (PDF).`,
+    }));
+  }
+  await ref.update(patch);
+  return { ok: true, anhaenge: liste };
+}
+
+/**
  * Save a prepared email/letter draft on the case (Nadine's work product) and log
  * it in the audit trail. A draft with content moves an open/in-progress matter to
  * "waiting_approval" (approval-first), so a human signs off before anything is sent.

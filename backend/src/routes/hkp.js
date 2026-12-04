@@ -33,7 +33,8 @@ import { createPairingToken } from "../clara/devices.js";
 import { normalizeRole } from "../clara/operators.js";
 import { DEFAULT_ASSISTANT_NAME, getAssistantName, invalidateAssistantName } from "../shared/rufname.js";
 import { log } from "../log.js";
-import { DEFAULT_CLIENT_ID, HANDY_BASE_URL, PUBLIC_BASE_URL, logOutboundMail, resolveClientId } from "./_shared.js";
+import { DEFAULT_CLIENT_ID, HANDY_BASE_URL, PUBLIC_BASE_URL, logOutboundMail, renderArgs, resolveClientId } from "./_shared.js";
+import { kvaDateiname, kvaPdfBauen, kvaTitel } from "../hkp/kvaPdf.js";
 import { sendMail } from "../mail/mailbox.js";
 import { ocrImage, visionAntwort } from "../mail/ocr.js";
 import { chat, strongLlm } from "../mail/llm.js";
@@ -3659,5 +3660,36 @@ router.post("/tools/plan-ablegen", async (req, res) => {
     res.status(400).json({ error: String(e?.message || e) });
   }
 });
+
+/**
+ * Kostenvoranschlag als Anhang einer E-Mail (Michael 04.12.2026: Clara nimmt den Auftrag an, Nadine verschickt).
+ * Welcher HKP: der eben besprochene bzw. angelegte, sonst der des genannten Patienten (Rueckfrage bei mehreren).
+ * Liefert { hkpId, titel, patient } oder { frage } mit dem Satz fuer Clara.
+ */
+export async function kvaHkpFinden(clientId, { name = "", auswahl = "" } = {}) {
+  await registerFuer(clientId);
+  const r = await hkpAufloesen(clientId, { name, auswahl }, "Für welchen Patienten ist der Kostenvoranschlag?");
+  if (r.antwort) return { frage: String(r.antwort.message || "Welchen Plan meinen Sie?") };
+  const h = r.hkp;
+  const label = r.patient?.anredeLabel || h.patient?.label || "den Patienten";
+  if (h.status === "verworfen" || h.status === "abgelehnt") {
+    return { frage: `Der ${hkpTitel(h)} für ${label} ist ${STATUS_TEXT[h.status]}. Den schicke ich nicht mit. Welchen Plan meinen Sie?` };
+  }
+  if (!planAus(h)) return { frage: `Den ${hkpTitel(h)} für ${label} kann ich nicht lesen. Bitte in PlanR prüfen.` };
+  return { hkpId: h.id, titel: kvaTitel(h), sprechTitel: hkpTitel(h), patient: label };
+}
+
+/** PDF des Kostenvoranschlags: gerechnet mit den Praxis-Listen wie der PVS-Export, auf dem Briefpapier der Praxis. */
+export async function kvaPdfErzeugen(clientId, hkpId) {
+  const h = await hkpLesen(clientId, hkpId);
+  if (!h) return { ok: false, grund: "nicht_gefunden" };
+  const plan = planAus(h);
+  if (!plan) return { ok: false, grund: "plan_defekt" };
+  const praxis = await praxisLaden(clientId).catch(() => ({ preislisten: [], eigen: [] }));
+  const ergebnis = E.rechnen(plan, praxisListen(praxis));
+  const druck = await renderArgs(clientId).catch(() => ({}));
+  const buf = await kvaPdfBauen(h, ergebnis, druck);
+  return { ok: true, filename: kvaDateiname(h), base64: buf.toString("base64"), titel: kvaTitel(h), eigenanteil: ergebnis?.summen?.eigenanteil ?? null };
+}
 
 export default router;

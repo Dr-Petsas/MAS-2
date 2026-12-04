@@ -147,6 +147,15 @@ export function buildLetterPdf(input = {}) {
       doc.font("Helvetica").fontSize(11).fillColor("#000000");
       doc.text(input.body || "", bodyX, bodyY, { width: L.body.w * MM, align: "justify", lineGap: 2.5 });
 
+      // --- Optionale Tabelle unter dem Text (Kostenvoranschlag: Positionen und Summen) ---
+      if (input.tabelle?.zeilen?.length) {
+        tabelleZeichnen(doc, input.tabelle, { x: bodyX, w: L.body.w * MM, oben: (useAsset ? 45 : 20) * MM, unten: 270 * MM });
+        if (input.nachsatz) {
+          doc.font("Helvetica").fontSize(9).fillColor("#333333");
+          doc.text(input.nachsatz, bodyX, doc.y + 4 * MM, { width: L.body.w * MM, lineGap: 1.5 });
+        }
+      }
+
       // --- Signature + stamp zone: fixed, non-overlapping slots ---------------
       // The body (Anrede, Textbausteine, Grußformel) flows as one text column
       // above. The signature image, the typeset name/role and the stamp each get
@@ -219,6 +228,60 @@ export function buildLetterPdf(input = {}) {
       reject(e);
     }
   });
+}
+
+/**
+ * Tabelle im Brief: tabelle = { spalten: [{ titel, anteil, rechts? }], zeilen: [[...]], summen?: [{ text, wert, fett? }] }.
+ * anteil = Breitenanteil der Spalte. Reicht der Platz nicht, geht es auf einer neuen Seite mit Kopfzeile weiter.
+ */
+function tabelleZeichnen(doc, tabelle, { x, w, oben, unten }) {
+  const spalten = tabelle.spalten || [];
+  const summe = spalten.reduce((s, c) => s + (Number(c.anteil) || 1), 0) || 1;
+  const breiten = spalten.map((c) => ((Number(c.anteil) || 1) / summe) * w);
+  const abstand = 4;
+  let y = doc.y + 5 * MM;
+
+  const zeile = (werte, { fett = false, farbe = "#111111", groesse = 9 } = {}) => {
+    doc.font(fett ? "Helvetica-Bold" : "Helvetica").fontSize(groesse).fillColor(farbe);
+    const hoehe = Math.max(...werte.map((v, i) => doc.heightOfString(String(v ?? ""), { width: breiten[i] - abstand })), groesse + 2);
+    if (y + hoehe > unten) {
+      doc.addPage();
+      y = oben;
+      kopf();
+      doc.font(fett ? "Helvetica-Bold" : "Helvetica").fontSize(groesse).fillColor(farbe);
+    }
+    let cx = x;
+    werte.forEach((v, i) => {
+      doc.text(String(v ?? ""), cx, y, { width: breiten[i] - abstand, align: spalten[i]?.rechts ? "right" : "left" });
+      cx += breiten[i];
+    });
+    y += hoehe + 3;
+  };
+  const linie = () => {
+    doc.moveTo(x, y - 1).lineTo(x + w, y - 1).strokeColor("#bbbbbb").lineWidth(0.5).stroke();
+    y += 2;
+  };
+  function kopf() {
+    zeile(spalten.map((c) => c.titel), { fett: true, farbe: "#333333", groesse: 8.5 });
+    linie();
+  }
+
+  kopf();
+  for (const z of tabelle.zeilen) zeile(z);
+  if (tabelle.summen?.length) {
+    linie();
+    const links = breiten.slice(0, -1).reduce((s, b) => s + b, 0);
+    for (const s of tabelle.summen) {
+      doc.font(s.fett ? "Helvetica-Bold" : "Helvetica").fontSize(s.fett ? 10 : 9).fillColor("#111111");
+      const hoehe = doc.heightOfString(String(s.text), { width: links - abstand }) + 3;
+      if (y + hoehe > unten) { doc.addPage(); y = oben; }
+      doc.text(String(s.text), x, y, { width: links - abstand, align: "right" });
+      doc.text(String(s.wert), x + links, y, { width: breiten[breiten.length - 1] - abstand, align: "right" });
+      y += hoehe;
+    }
+  }
+  doc.x = x;
+  doc.y = y;
 }
 
 /**

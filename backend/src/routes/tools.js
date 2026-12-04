@@ -65,7 +65,8 @@ import { liveBookingConfigured } from "../lisa/agentTools.js";
 import { appendEvent, queryRecent } from "../brain/eventStore.js";
 import { resolvePatientSubject } from "../brain/identity.js";
 import { lueckenFinden, lueckenMitAusblick, tagGesprochen as lueckenTag, lueckeZurUhrzeit, passendFuerLuecke, lueckenSatz, passendSatz, uhrzeitMinuten, NICHTS_ANGELEGT, START_GESPERRT } from "../clara/lueckeFuellen.js";
-import { createCase, getCase, listCases, listActiveCasesByPatientIds, addUpdate, setStatus, linkEventToCase, assignCase, getCaseContext } from "../brain/caseStore.js";
+import { createCase, getCase, listCases, listActiveCasesByPatientIds, addUpdate, setStatus, linkEventToCase, assignCase, getCaseContext, setCaseAnhaenge } from "../brain/caseStore.js";
+import { kvaAnhangGewuenscht, vorgangAnhaenge } from "../mail/kvaAnhang.js";
 import { buildCaseBriefing, buildSpokenCaseBriefing } from "../brain/caseBriefing.js";
 import { recordCommunication } from "../brain/record.js";
 import { upsertSharedContact } from "../brain/addressBook.js";
@@ -3859,6 +3860,16 @@ router.post("/tools/compose-email", async (req, res) => {
     const op = await getOperator(clientId);
     const by = op?.name || "Clara";
 
+    // Kostenvoranschlag als PDF-Anhang (Michael 04.12.2026)? Das Modell liest den Auftrag. Gewuenscht, aber kein
+    // passender Plan: nichts anlegen, Clara fragt nach (kein Versand ohne den verlangten Anhang).
+    let kva = null;
+    if (await kvaAnhangGewuenscht(instruction)) {
+      const nameFuerPlan = recipientName || (await getActiveCase(clientId).catch(() => null))?.subject?.name || "";
+      const { kvaHkpFinden } = await import("./hkp.js");
+      kva = await kvaHkpFinden(clientId, { name: nameFuerPlan });
+      if (kva.frage) return res.json({ ok: false, message: `${kva.frage} Die E-Mail habe ich noch nicht angelegt.` });
+    }
+
     // Empfaenger bestimmen: ein ausdruecklich genannter Name gewinnt immer; sonst
     // der gerade aktive Vorgang. So funktioniert das Tool ohne vorheriges find_case,
     // schleppt aber auch keinen falschen Patienten mit (Halluzinations-Schutz).
@@ -3894,7 +3905,13 @@ router.post("/tools/compose-email", async (req, res) => {
     // Wie bei assign_case -> Nadine: delegieren + Entwurf vorbereiten (im
     // Hintergrund, damit Clara sofort antwortet). Der Entwurf landet auf
     // "waiting_approval"; gesendet wird ausschliesslich nach menschlicher Freigabe.
-    await assignCase(clientId, caseId, { assignee: "Nadine", instruction, by });
+    const auftragNadine = kva
+      ? `${instruction}
+
+Im Anhang liegt der Kostenvoranschlag „${kva.titel}“ als PDF. Erwähne den Anhang kurz im Text und nenne keine Beträge, die nicht im Auftrag stehen.`
+      : instruction;
+    await assignCase(clientId, caseId, { assignee: "Nadine", instruction: auftragNadine, by });
+    await setCaseAnhaenge(clientId, caseId, kva ? [{ art: "hkp", hkpId: kva.hkpId, titel: kva.titel }] : [], { by }).catch(() => {});
     prepareCaseDraft(clientId, caseId, { by: "Nadine" }).catch(() => { /* best-effort */ });
     // Diesen Vorgang aktiv setzen, damit eine direkt folgende Freigabe
     // ("Sende die E-Mail" -> approve_and_send / send-prepared-email) GENAU
@@ -3905,7 +3922,8 @@ router.post("/tools/compose-email", async (req, res) => {
     return res.json({
       ok: true,
       caseId,
-      message: `Alles klar. Nadine schreibt eine E-Mail${displayName ? ` an ${displayName}` : ""} und legt sie Ihnen zur Freigabe vor — gesendet wird erst nach Ihrer Bestätigung. Soll ich sie senden?`,
+      ...(kva ? { anhang: { art: "hkp", hkpId: kva.hkpId, titel: kva.titel } } : {}),
+      message: `Alles klar. Nadine schreibt eine E-Mail${displayName ? ` an ${displayName}` : ""}${kva ? `, im Anhang der Kostenvoranschlag für den ${kva.sprechTitel} als PDF,` : ""} und legt sie Ihnen zur Freigabe vor — gesendet wird erst nach Ihrer Bestätigung. Soll ich sie senden?`,
     });
   } catch (e) {
     res.status(400).json({ error: String(e?.message || e) });
@@ -4204,7 +4222,9 @@ router.post("/tools/send-prepared-email", async (req, res) => {
     const subject = draftSubject || "Ihre Nachricht aus der Praxis";
     const body = draftBody;
     const by = op?.name || actorName(req, "Clara");
-    const sent = await sendMail(clientId, acc.id, { to: [to], subject, text: body });
+    const anh = await vorgangAnhaenge(clientId, c);
+    if (!anh.ok) return res.json({ ok: false, sent: false, message: anh.message });
+    const sent = await sendMail(clientId, acc.id, { to: [to], subject, text: body, ...(anh.attachments.length ? { attachments: anh.attachments } : {}) });
     if (!sent.ok) {
       return res.json({ ok: true, sent: false, reason: sent.reason || "send_failed", message: `Das Senden hat nicht geklappt (${sent.reason || "unbekannt"}). Es wurde nichts verschickt — der Entwurf liegt weiter zur Freigabe bereit.` });
     }
@@ -4212,7 +4232,7 @@ router.post("/tools/send-prepared-email", async (req, res) => {
     await addUpdate(clientId, active.id, {
       by,
       kind: "note",
-      text: `Per Sprache freigegeben & gesendet von ${by} an ${to}${subject ? ` (Betreff: ${subject})` : ""}${sent.dryRun ? " [Testmodus]" : ""}.`,
+      text: `Per Sprache freigegeben & gesendet von ${by} an ${to}${subject ? ` (Betreff: ${subject})` : ""}${anh.namen.length ? `, Anhang: ${anh.namen.join(", ")}` : ""}${sent.dryRun ? " [Testmodus]" : ""}.`,
     }).catch(() => {});
     if (!req.body?.keepOpen) {
       await setStatus(clientId, active.id, "resolved", { by, note: "Per E-Mail beantwortet (Clara)" }).catch(() => {});
@@ -4223,7 +4243,8 @@ router.post("/tools/send-prepared-email", async (req, res) => {
       to,
       resolvedBy: how,
       dryRun: !!sent.dryRun,
-      message: `Erledigt. Ich habe die E-Mail an ${to} gesendet${sent.dryRun ? " (Testmodus)" : ""}.`,
+      ...(anh.namen.length ? { anhaenge: anh.namen } : {}),
+      message: `Erledigt. Ich habe die E-Mail an ${to} gesendet${anh.namen.length ? ", mit dem Kostenvoranschlag als PDF im Anhang" : ""}${sent.dryRun ? " (Testmodus)" : ""}.`,
       ...mitUndo("endgueltig", { label: `die E-Mail an ${name || to}` }),
     });
   } catch (e) {

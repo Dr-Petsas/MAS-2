@@ -22,6 +22,7 @@ import { buildBriefing, buildSpokenBriefing } from "../brain/briefing.js";
 import { extractFromTranscript, extractPatientName } from "../brain/extractor.js";
 import { resolvePatientSubject } from "../brain/identity.js";
 import { createCase, getCase, listCases, addUpdate, setStatus, linkEventToCase, assignCase, getCaseContext, saveCaseDraft, attachEventId } from "../brain/caseStore.js";
+import { vorgangAnhaenge } from "../mail/kvaAnhang.js";
 import { buildCaseBriefing, buildSpokenCaseBriefing } from "../brain/caseBriefing.js";
 import { buildRedList, spokenRedList } from "../brain/redList.js";
 import { searchBrain, buildKarteikarte, answerBrain } from "../brain/search.js";
@@ -603,14 +604,18 @@ router.post("/brain/cases/:id/send", async (req, res) => {
     }
     if (!subject && !String(body).trim()) return res.status(400).json({ ok: false, reason: "empty_message" });
 
-    const sent = await sendMail(clientId, accountId, { to: [to], subject, text: body });
+    // Anhaenge des Vorgangs (z. B. Kostenvoranschlag als PDF, von Clara bestellt). Laesst sich einer nicht
+    // erzeugen, wird nichts gesendet: die Mail kuendigt den Anhang im Text an.
+    const anh = await vorgangAnhaenge(clientId, c);
+    if (!anh.ok) return res.status(409).json({ ok: false, reason: "anhang_fehlt", message: anh.message });
+    const sent = await sendMail(clientId, accountId, { to: [to], subject, text: body, ...(anh.attachments.length ? { attachments: anh.attachments } : {}) });
     if (!sent.ok) return res.status(400).json({ ok: false, ...sent });
 
     // Explicit approval audit: WHO signed off, WHEN, and that it actually went out.
     await addUpdate(clientId, req.params.id, {
       by,
       kind: "note",
-      text: `Freigegeben & gesendet von ${by} an ${to}${subject ? ` (Betreff: ${subject})` : ""}${sent.dryRun ? " [Testmodus]" : ""}.`,
+      text: `Freigegeben & gesendet von ${by} an ${to}${subject ? ` (Betreff: ${subject})` : ""}${anh.namen.length ? `, Anhang: ${anh.namen.join(", ")}` : ""}${sent.dryRun ? " [Testmodus]" : ""}.`,
     });
 
     // Record the send in the shared brain too (timeline parity with log-reply),
