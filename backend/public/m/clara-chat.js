@@ -727,6 +727,105 @@ function mountBesuchsgruende(host, card) {
   });
 }
 
+// ── Benachrichtigungen (Einrichtung): der Weg des Patienten als leuchtende Zeitleiste ──
+function bnStil() {
+  if (document.getElementById("bn-stil")) return;
+  const st = document.createElement("style");
+  st.id = "bn-stil";
+  st.textContent = `
+    .bn { font-family: Inter, system-ui, sans-serif; color: #fff; }
+    .bn-sms { display: flex; gap: 10px; align-items: flex-start; padding: 12px; margin-bottom: 12px; border-radius: 16px; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.09); }
+    .bn-sms.neu { border-color: rgba(255,79,154,.6); box-shadow: 0 0 18px -6px rgba(233,30,99,.8); }
+    .bn-sms-ic { flex: none; width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; background: linear-gradient(135deg,#2ee6c8,#0a84c6); font: 800 13px system-ui, sans-serif; color: #062a24; }
+    .bn-sms b { display: block; font: 800 13px Inter, system-ui, sans-serif; }
+    .bn-sms b span { font: 600 10px 'JetBrains Mono', ui-monospace, monospace; color: rgba(231,237,246,.45); margin-left: 6px; }
+    .bn-blase { margin-top: 5px; padding: 8px 11px; border-radius: 4px 14px 14px 14px; background: rgba(255,255,255,.09); font-size: 12.5px; line-height: 1.4; color: rgba(231,237,246,.9); }
+    .bn-weg { position: relative; padding-left: 4px; }
+    .bn-weg::before { content: ""; position: absolute; left: 15px; top: 14px; bottom: 14px; width: 2px; border-radius: 2px; background: linear-gradient(180deg,#ff4f9a,#cfa3ff 50%,#2ee6c8); opacity: .55; }
+    .bn-punkt { position: relative; display: flex; align-items: center; gap: 12px; padding: 7px 0; }
+    .bn-knoten { position: relative; z-index: 1; flex: none; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; background: #0b1020; border: 2px solid rgba(255,255,255,.25); }
+    .bn-punkt.an .bn-knoten { border-color: #ff4f9a; box-shadow: 0 0 12px rgba(255,79,154,.8); }
+    .bn-punkt.an .bn-knoten::after { content: ""; width: 9px; height: 9px; border-radius: 50%; background: #ff4f9a; }
+    .bn-punkt.fest .bn-knoten { width: 30px; height: 30px; margin-left: -3px; border: none; background: linear-gradient(135deg,#ff4f9a,#7c4dff); box-shadow: 0 0 18px rgba(124,77,255,.8); font-size: 14px; }
+    .bn-punkt.fest .bn-knoten::after { display: none; }
+    .bn-text { flex: 1; min-width: 0; }
+    .bn-text b { display: block; font: 800 13.5px Inter, system-ui, sans-serif; }
+    .bn-punkt:not(.an):not(.fest) .bn-text b { color: rgba(231,237,246,.45); }
+    .bn-text small { display: block; font-size: 11.5px; color: rgba(231,237,246,.55); }
+    .bn-punkt.neu .bn-text b::after { content: "NEU"; margin-left: 6px; padding: 1px 6px; border-radius: 999px; font: 800 8.5px system-ui, sans-serif; letter-spacing: .1em; background: #ff4f9a; vertical-align: 2px; }
+    .bn-h { flex: none; padding: 4px 9px; border-radius: 999px; border: 1px solid rgba(255,255,255,.14); background: rgba(255,255,255,.05); color: #fff; font: 700 11.5px 'JetBrains Mono', ui-monospace, monospace; }
+    .bn-h.neu { border-color: #ff4f9a; color: #ffd1e4; }
+    .bn-wahl { display: flex; flex-wrap: wrap; gap: 5px; margin: 0 0 6px 40px; }
+    .bn-wahl button { padding: 6px 10px; border-radius: 999px; border: 1px solid rgba(255,79,154,.45); background: rgba(255,79,154,.08); color: #ffd1e4; font: 700 12px 'JetBrains Mono', ui-monospace, monospace; }
+  `;
+  document.head.appendChild(st);
+}
+
+function mountBenachrichtigungen(host, card) {
+  bgStil();
+  bnStil();
+  const weg = (Array.isArray(card?.weg) ? card.weg : []).slice(0, 12);
+  const stunden = (Array.isArray(card?.stunden) ? card.stunden : []).map(Number).filter((x) => x > 0);
+  const abs = card?.absender || {};
+  const sAn = String(card?.satzAn || ""), sH = String(card?.satzStunden || "");
+  const sende = (vorlage, titel, wert) => host.dispatchEvent(new CustomEvent("clara-sagen", { bubbles: true, detail: { text: vorlage.split("{titel}").join(titel).split("{wert}").join(wert) } }));
+  host.innerHTML = `<div class="bn">
+    <div class="bn-sms${abs.neu ? " neu" : ""}">
+      <span class="bn-sms-ic">SMS</span>
+      <div style="min-width:0;flex:1">
+        <b>${abs.an && abs.name ? escapeHtml(String(abs.name)) : "Standard-Absender"}<span>${abs.an ? "eigener Absender" : ""}</span></b>
+        <div class="bn-blase">Beispiel: Erinnerung an Ihren Termin${card?.praxis ? ` bei ${escapeHtml(String(card.praxis))}` : ""}.</div>
+      </div>
+    </div>
+    <div class="bn-weg">${weg.map((w, i) => `<div class="bn-punkt${w?.an ? " an" : ""}${w?.fest ? " fest" : ""}${w?.neu ? " neu" : ""}" data-bn="${i}">
+      <span class="bn-knoten">${w?.fest ? "📅" : ""}</span>
+      <span class="bn-text"><b>${escapeHtml(String(w?.titel || ""))}</b>${w?.wann ? `<small>${escapeHtml(String(w.wann))}</small>` : ""}</span>
+      ${w?.stunden && w?.an ? `<button type="button" class="bn-h${w?.stundenNeu ? " neu" : ""}" data-bn-h>${Number(w.stunden)} h</button>` : ""}
+      ${w?.fest ? "" : `<button type="button" class="bg-schalter${w?.an ? " an" : ""}" data-bn-an aria-label="${escapeHtml(String(w?.titel || ""))}"></button>`}
+    </div>`).join("")}</div>
+  </div>`;
+  if (!sAn) return;
+  for (const art of ["touchstart", "touchend"]) {
+    host.addEventListener(art, (e) => { if (e.target.closest?.("[data-bn], .bn-wahl")) e.stopPropagation(); }, { passive: true });
+  }
+  host.addEventListener("click", (e) => {
+    const wahl = e.target.closest?.("[data-bn-wahl]");
+    if (wahl) {
+      e.stopPropagation();
+      const fuer = wahl.parentElement.dataset.fuer;
+      const w = weg[Number(fuer)];
+      wahl.parentElement.remove();
+      if (w) {
+        sende(sH, w.titel, wahl.dataset.bnWahl);
+        const knopf = host.querySelector(`[data-bn="${fuer}"] [data-bn-h]`);
+        if (knopf) { knopf.textContent = `${wahl.dataset.bnWahl} h`; knopf.classList.add("neu"); }
+      }
+      return;
+    }
+    const zeile = e.target.closest?.("[data-bn]");
+    if (!zeile) return;
+    e.stopPropagation();
+    const i = Number(zeile.dataset.bn), w = weg[i];
+    if (!w || w.fest) return;
+    if (e.target.closest?.("[data-bn-h]")) {
+      host.querySelectorAll(".bn-wahl").forEach((x) => x.remove());
+      const leiste = document.createElement("div");
+      leiste.className = "bn-wahl";
+      leiste.dataset.fuer = String(i);
+      leiste.innerHTML = stunden.map((h) => `<button type="button" data-bn-wahl="${h}">${h} h</button>`).join("");
+      zeile.after(leiste);
+      return;
+    }
+    const schalter = zeile.querySelector("[data-bn-an]");
+    if (!schalter) return;
+    const neu = !schalter.classList.contains("an");
+    schalter.classList.toggle("an", neu);
+    zeile.classList.toggle("an", neu);
+    zeile.classList.add("neu");
+    sende(sAn, w.titel, neu ? "an" : "aus");
+  });
+}
+
 /**
  * Übersichts-Karte im Website-Hero-Design ("Nächster Patient" /
  * "Das Wichtigste") als DOM-Element. Reine Anzeige — AUSSER: Kandidaten-
@@ -778,6 +877,8 @@ export function renderOverviewCard(card, { when = "", onRemoveKandidat = null } 
       <div class="card-key-h">${escapeHtml(card?.heading || "Das Wichtigste")}</div>
       <ul>${lis}</ul>
     </div>` : ""}
+    ${String(card?.kind) === "benachrichtigungen" && Array.isArray(card?.weg) ? `
+    <div class="card-key"><div data-benachrichtigungen></div></div>` : ""}
     ${String(card?.kind) === "besuchsgruende" && Array.isArray(card?.gruende) ? `
     <div class="card-key"><div data-besuchsgruende></div></div>` : ""}
     ${String(card?.kind) === "team" && Array.isArray(card?.leute) ? `
@@ -800,6 +901,8 @@ export function renderOverviewCard(card, { when = "", onRemoveKandidat = null } 
     </div>` : ""}
   `;
 
+  const bnHost = el.querySelector("[data-benachrichtigungen]");
+  if (bnHost) mountBenachrichtigungen(bnHost, card);
   const bgHost = el.querySelector("[data-besuchsgruende]");
   if (bgHost) mountBesuchsgruende(bgHost, card);
   const tmHost = el.querySelector("[data-team]");

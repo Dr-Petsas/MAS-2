@@ -1,6 +1,6 @@
 // Praxis-Einrichtung mit Clara (04.12.2026). Start: node backend/tests/einrichtung.test.mjs
 import assert from "node:assert/strict";
-const { einrichtung, einrichtungZurueck, zimmerZuordnen, profilSpeichern, einrichtungsKarte, praxisKarte, teamKarte, besuchsgrundAenderungen, offenePunkte, praxisFelder, mitarbeiterEingabe, pruefeAufrufer, sprechzeitenEingabe, sprechzeitenSagen, sprechzeitenKarte, arbeitszeitenAus } = await import("../src/clara/einrichtung.js");
+const { einrichtung, einrichtungZurueck, zimmerZuordnen, profilSpeichern, einrichtungsKarte, praxisKarte, teamKarte, besuchsgrundAenderungen, benachrichtigungenPatch, benachrichtigungenStand, offenePunkte, praxisFelder, mitarbeiterEingabe, pruefeAufrufer, sprechzeitenEingabe, sprechzeitenSagen, sprechzeitenKarte, arbeitszeitenAus } = await import("../src/clara/einrichtung.js");
 const { mitUndo, zuruecknehmen } = await import("../src/clara/rueckgaengig.js");
 
 let ok = 0;
@@ -415,17 +415,17 @@ await t("Cockpit: Gruppen wie im Menue, Fortschritt, naechster Punkt, Satz zum A
     ich,
   });
   assert.equal(k.kind, "einrichtung");
-  assert.deepEqual(k.gruppen.map((g) => g.titel), ["Meine Praxis", "CalendR", "Für Sie"]);
-  assert.equal(k.gesamt, 10);
+  assert.deepEqual(k.gruppen.map((g) => g.titel), ["Meine Praxis", "CalendR", "Benachrichtigungen", "Für Sie"]);
+  assert.equal(k.gesamt, 11);
   assert.equal(k.erledigt, 9);
-  assert.equal(k.naechster, "unterschrift");
-  assert.equal(k.gruppen[2].punkte[1].wert, "4,5 h pro Woche");
+  assert.equal(k.naechster, "benachrichtigungen");
+  assert.equal(k.gruppen[3].punkte[1].wert, "4,5 h pro Woche");
   assert.equal(k.gruppen[1].punkte[0].wert, "Zahnmedizin");
   assert.ok(k.gruppen.every((g) => g.punkte.every((p) => p.sagen)));
   const { deps } = attrappe();
   const r = await einrichtung("c1", { aktion: "stand" }, { deps, mitUndo });
   assert.equal(r.card.kind, "einrichtung");
-  assert.equal(r.card.gruppen.length, 2);
+  assert.equal(r.card.gruppen.length, 3);
 });
 
 
@@ -502,6 +502,36 @@ await t("Besuchsgruende: Liste, Vorschau, schreiben, neu online in Claras Sprech
   assert.deepEqual([daten.gruende.v2.allowOnlineBooking, daten.gruende.v2.duration], [false, 60]);
   assert.deepEqual(daten.kalender.k1.availabilitySlots[0].allowedVisitMotives.map((m) => m.visitMotiveId), ["v1"]);
   assert.equal(pruefeAufrufer({ auth: { kind: "anon" }, herkunft: "lokal", aktion: "besuchsgruende", operator: { userId: "u1" }, nutzer: { isAdmin: false } }).grund, "nur_admin");
+});
+
+
+await t("Benachrichtigungen: Vorgaben, Patch nur Geaendertes, 2. Erinnerung naeher am Termin, Absender", () => {
+  const st = benachrichtigungenStand(undefined);
+  assert.deepEqual([st.firstReminderEnabled, st.firstReminderHoursBefore, st.secondReminderEnabled], [true, 24, false]);
+  const a = benachrichtigungenPatch({ erinnerung2: true, erinnerung2Stunden: 2, recall: true, absender: "Muster Zahn" }, st);
+  assert.deepEqual(a.patch, { secondReminderEnabled: true, customSenderName: "MusterZahn", useCustomSenderName: true, reminderSmsEnabled: true });
+  assert.equal(a.fehler.length, 0);
+  assert.equal(benachrichtigungenPatch({ erinnerung2: true, erinnerung2Stunden: 48 }, st).fehler.length, 1);
+  assert.equal(benachrichtigungenPatch({ erinnerung1Stunden: 3 }, st).fehler.length, 1);
+  assert.equal(benachrichtigungenPatch({ absender: "Zahnärzte Düsseldorf" }, st).fehler.length, 1);
+  assert.deepEqual(benachrichtigungenPatch({ erinnerung1: false }, st).patch, { firstReminderEnabled: false, reminderSmsEnabled: false });
+});
+
+await t("Benachrichtigungen: Karte als Patientenweg, Vorschau, schreiben, zuruecknehmen", async () => {
+  const { daten, deps } = attrappe();
+  deps.standortSetzen = async (c, lid, f) => { daten.standort.notificationsSettings = { ...(daten.standort.notificationsSettings || {}), ...(f.notificationsSettings || {}) }; };
+  const l = await einrichtung("c1", { aktion: "benachrichtigungen" }, { deps, mitUndo });
+  assert.equal(l.status, "auswahl");
+  assert.deepEqual(l.card.weg.map((w) => w.key), ["bestaetigung", "erinnerung1", "erinnerung2", "termin", "bewertungEmail", "bewertungSms", "folgetermin", "recall"]);
+  const v = await einrichtung("c1", { aktion: "benachrichtigungen", einstellungen: { erinnerung1Stunden: 48 } }, { deps, mitUndo });
+  assert.equal(v.status, "vorschau");
+  assert.equal(v.card.weg[1].stundenNeu, true);
+  assert.equal(daten.standort.notificationsSettings, undefined);
+  const r = await einrichtung("c1", { aktion: "benachrichtigungen", einstellungen: { erinnerung1Stunden: 48 }, bestaetigt: true }, { deps, mitUndo });
+  assert.equal(daten.standort.notificationsSettings.firstReminderHoursBefore, 48);
+  await zuruecknehmen("c1", r.undo, { einrichtungZurueck: (c, u) => einrichtungZurueck(c, u, deps) });
+  assert.equal(daten.standort.notificationsSettings.firstReminderHoursBefore, 24);
+  assert.equal(daten.standort.notificationsSettings.reminderSmsEnabled, true);
 });
 
 console.log(`einrichtung: ${ok} Tests gruen`);
