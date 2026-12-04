@@ -631,14 +631,16 @@
       <h3 id="pfTitel">Ihr Foto</h3>
       <p id="pfText"></p>
       <div class="pf-buehne">
-        <div class="pf-foto" id="pfFoto"><span>Noch kein Foto.<br>Tippen Sie auf „Kamera“.</span></div>
+        <div class="pf-foto" id="pfFoto"><span>Noch kein Foto.<br>Kamera oder Galerie antippen.</span></div>
         <div class="pf-pad pf-hidden" id="pfPad"><canvas id="pfCanvas"></canvas><b>×</b><i></i></div>
       </div>
       <input type="file" id="pfDatei" accept="image/*" capture="user" class="pf-hidden">
+      <input type="file" id="pfGalerieDatei" accept="image/*" class="pf-hidden">
       <div class="pf-meldung" id="pfMeldung"></div>
       <div class="pf-knoepfe">
         <button type="button" id="pfAb">Abbrechen</button>
         <button type="button" id="pfNeu">Kamera</button>
+        <button type="button" id="pfGalerie">Galerie</button>
         <button type="button" class="pf-ok" id="pfOk" disabled>Speichern</button>
       </div>
     </div>
@@ -1134,6 +1136,7 @@
       el: document.getElementById("pfSheet"), titel: document.getElementById("pfTitel"), text: document.getElementById("pfText"),
       foto: document.getElementById("pfFoto"), pad: document.getElementById("pfPad"), canvas: document.getElementById("pfCanvas"),
       datei: document.getElementById("pfDatei"), meldung: document.getElementById("pfMeldung"),
+      galerie: document.getElementById("pfGalerie"), galerieDatei: document.getElementById("pfGalerieDatei"),
       ab: document.getElementById("pfAb"), neu: document.getElementById("pfNeu"), ok: document.getElementById("pfOk"),
       card: null, bild: "", striche: 0,
     };
@@ -1154,7 +1157,8 @@
       pf.foto.classList.toggle("pf-hidden", !foto);
       pf.pad.classList.toggle("pf-hidden", foto);
       pf.neu.textContent = foto ? "Kamera" : "Löschen";
-      if (foto) pf.foto.innerHTML = "<span>Noch kein Foto.<br>Tippen Sie auf „Kamera“.</span>";
+      pf.galerie?.classList.toggle("pf-hidden", !foto);
+      if (foto) pf.foto.innerHTML = "<span>Noch kein Foto.<br>Kamera oder Galerie antippen.</span>";
       pf.el.classList.remove("hidden");
       if (!foto) requestAnimationFrame(pfPadBereit);
     }
@@ -1164,9 +1168,12 @@
       if (pf.card?.kind === "profil_foto") { pf.datei.value = ""; pf.datei.click(); return; }
       pfPadBereit(); pf.ok.disabled = true; pf.meldung.textContent = "";
     });
+    // Michael 04.12.2026: Foto auch aus der Galerie (zweites Feld ohne capture).
+    pf.galerie?.addEventListener("click", () => { pf.galerieDatei.value = ""; pf.galerieDatei.click(); });
+    pf.galerieDatei?.addEventListener("change", () => pfBildLesen(pf.galerieDatei.files?.[0]));
     // Foto: quadratisch aus der Mitte, 512 Pixel, JPEG.
-    pf.datei?.addEventListener("change", () => {
-      const f = pf.datei.files?.[0];
+    pf.datei?.addEventListener("change", () => pfBildLesen(pf.datei.files?.[0]));
+    function pfBildLesen(f) {
       if (!f) return;
       const url = URL.createObjectURL(f);
       const img = new Image();
@@ -1174,7 +1181,9 @@
         const k = Math.min(img.naturalWidth, img.naturalHeight);
         const c = document.createElement("canvas");
         c.width = 512; c.height = 512;
-        c.getContext("2d").drawImage(img, (img.naturalWidth - k) / 2, (img.naturalHeight - k) / 2, k, k, 0, 0, 512, 512);
+        const g2 = c.getContext("2d");
+        g2.fillStyle = "#fff"; g2.fillRect(0, 0, 512, 512); // durchsichtige PNGs aus der Galerie nicht schwarz
+        g2.drawImage(img, (img.naturalWidth - k) / 2, (img.naturalHeight - k) / 2, k, k, 0, 0, 512, 512);
         URL.revokeObjectURL(url);
         pf.bild = c.toDataURL("image/jpeg", 0.86);
         pf.foto.innerHTML = "";
@@ -1182,12 +1191,12 @@
         vorschau.src = pf.bild;
         vorschau.alt = "Ihr Foto";
         pf.foto.appendChild(vorschau);
-        pf.neu.textContent = "Neu aufnehmen";
+        pf.meldung.textContent = "";
         pf.ok.disabled = false;
       };
-      img.onerror = () => { URL.revokeObjectURL(url); pf.meldung.textContent = "Das Bild konnte nicht gelesen werden."; };
+      img.onerror = () => { URL.revokeObjectURL(url); pf.meldung.textContent = "Das Bild konnte nicht gelesen werden. Bitte ein anderes wählen."; };
       img.src = url;
-    });
+    }
     // Unterschrift: Striche mit dem Finger, transparenter Hintergrund wie in den Pickadoc-Einstellungen.
     let pfZug = null;
     const pfPunkt = (e) => { const r = pf.canvas.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
