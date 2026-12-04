@@ -1,0 +1,254 @@
+// Praxis-Einrichtung mit Clara: Teil "deps" (Aufteilung in Module 04.12.2026, Michael: "Einrichtung modular halten").
+// Einstieg und Ueberblick: ../einrichtung.js
+import { s } from "./basis.js";
+
+/** Firestore-Zugriffe. In Tests durch eine Attrappe ersetzt. */
+export async function firestoreDeps() {
+  const { default: admin } = await import("../../firebase.js");
+  const db = admin.firestore();
+  const client = (cid) => db.collection("clients").doc(cid);
+  // Cloud Functions im Callable-Protokoll aufrufen (wie das Frontend mit httpsCallable).
+  const callable = async (name, daten, ms) => {
+    const basis = (process.env.PICKADOC_REAL_CF_BASE_URL || "https://europe-west3-docgenda.cloudfunctions.net").replace(/\/+$/, "");
+    const r = await fetch(`${basis}/${name}`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ data: daten }), signal: AbortSignal.timeout(ms) });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok || j?.error) throw new Error(s(j?.error?.message) || `HTTP ${r.status}`);
+    return j?.result ?? null;
+  };
+  return {
+    async standorte(cid) {
+      const snap = await client(cid).collection("locations").get();
+      return snap.docs.map((d) => ({ id: d.id, ...d.data() })).filter((l) => l.isDeleted !== true);
+    },
+    async standortSetzen(cid, lid, felder) {
+      await client(cid).collection("locations").doc(lid).set(felder, { merge: true });
+    },
+    async mitarbeiter(cid) {
+      const snap = await client(cid).collection("users").get();
+      return snap.docs.map((d) => ({ id: d.id, ...d.data() })).filter((u) => u.isEnabled !== false && u.role !== "patient");
+    },
+    async kalender(cid, lid) {
+      const snap = await client(cid).collection("locations").doc(lid).collection("calendars").get();
+      return snap.docs.map((d) => ({ id: d.id, ...d.data() })).filter((c) => c.isDeleted !== true);
+    },
+    async besuchsgruende(cid, lid) {
+      const snap = await client(cid).collection("locations").doc(lid).collection("visitMotives").limit(1).get();
+      return snap.size;
+    },
+    async emailVergeben(email) {
+      try { await admin.auth().getUserByEmail(email); return true; } catch (e) {
+        if (e?.code === "auth/user-not-found") return false;
+        throw e;
+      }
+    },
+    async zugangAnlegen(email) {
+      const u = await admin.auth().createUser({ email, disabled: false });
+      return u.uid;
+    },
+    async zugangRechte(uid, claims) { await admin.auth().setCustomUserClaims(uid, claims); },
+    async zugangLoeschen(uid) { await admin.auth().deleteUser(uid); },
+    neueId(cid) { return client(cid).collection("users").doc().id; },
+    neueKalenderId(cid, lid) { return client(cid).collection("locations").doc(lid).collection("calendars").doc().id; },
+    async nutzerSchreiben(cid, uid, daten) { await client(cid).collection("users").doc(uid).set(daten); },
+    async nutzerLesen(cid, uid) {
+      const doc = await client(cid).collection("users").doc(uid).get();
+      return doc.exists ? doc.data() : null;
+    },
+    async nutzerLoeschen(cid, uid) { await client(cid).collection("users").doc(uid).delete(); },
+    async kalenderSchreiben(cid, lid, kid, daten) {
+      await client(cid).collection("locations").doc(lid).collection("calendars").doc(kid).set(daten);
+    },
+    async kalenderAendern(cid, lid, kid, patch) {
+      await client(cid).collection("locations").doc(lid).collection("calendars").doc(kid).set(patch, { merge: true });
+    },
+    async buchbareBesuchsgruende(cid, lid) {
+      const snap = await client(cid).collection("locations").doc(lid).collection("visitMotives").get();
+      return snap.docs.filter((x) => x.data()?.allowOnlineBooking === true && x.data()?.isDeleted !== true).map((x) => x.id);
+    },
+    // Sicherung fuer "doch nicht": der alte Stand bleibt bei uns, Clara haelt nur die zufaellige Kennung.
+    async sicherungAnlegen(cid, daten) {
+      const ref = client(cid).collection("mas_einrichtung_zurueck").doc();
+      await ref.set({ ...daten, amMs: Date.now() });
+      return ref.id;
+    },
+    async sicherungLesen(cid, id) {
+      const doc = await client(cid).collection("mas_einrichtung_zurueck").doc(id).get();
+      return doc.exists ? doc.data() : null;
+    },
+    async sicherungLoeschen(cid, id) { await client(cid).collection("mas_einrichtung_zurueck").doc(id).delete(); },
+    // Behandlungszimmer: clients/{cid}/locations/{lid}/rooms (wie roomsService im Frontend), Zuordnung users.roomIds.
+    async zimmer(cid, lid) {
+      const snap = await client(cid).collection("locations").doc(lid).collection("rooms").get();
+      return snap.docs.map((x) => ({ id: x.id, name: s(x.data()?.name), cardinality: Number(x.data()?.cardinality) || 0 }));
+    },
+    async zimmerAnlegen(cid, lid, { name, cardinality }) {
+      const ref = client(cid).collection("locations").doc(lid).collection("rooms").doc();
+      await ref.set({ id: ref.id, name, cardinality });
+      return ref.id;
+    },
+    async zimmerLoeschen(cid, lid, rid) { await client(cid).collection("locations").doc(lid).collection("rooms").doc(rid).delete(); },
+    async besuchsgruendeListe(cid, lid) {
+      const snap = await client(cid).collection("locations").doc(lid).collection("visitMotives").get();
+      return snap.docs.filter((x) => x.id !== "selfCheckinEmergencyVisitMotive" && x.data()?.isDeleted !== true).map((x) => ({
+        id: x.id, name: s(x.data()?.name), duration: Number(x.data()?.duration) || 15,
+        allowOnlineBooking: x.data()?.allowOnlineBooking === true, cardinality: Number(x.data()?.cardinality) || 0,
+      }));
+    },
+    async besuchsgrundAendern(cid, lid, id, patch) {
+      await client(cid).collection("locations").doc(lid).collection("visitMotives").doc(id).set(patch, { merge: true });
+    },
+    // Zusatzmodule nur lesen (Pfade wie im Frontend): SignR-Dokumente, ClonR-Avatare, Telefon-Agenten, Self-Check-in.
+    async module(cid, lid) {
+      const zaehle = (q) => q.get().then((x) => x.size).catch(() => null);
+      const loc = client(cid).collection("locations").doc(lid);
+      const [dokumente, avatare, terminals, agenten] = await Promise.all([
+        zaehle(loc.collection("pdocuments")),
+        zaehle(client(cid).collection("clonRAvatars").where("isDeleted", "==", false)),
+        zaehle(loc.collection("selfCheckInTerminals")),
+        db.collection("agents").where("clientId", "==", cid).get()
+          .then((x) => x.docs.filter((a) => a.data()?.enabled !== false).length).catch(() => null),
+      ]);
+      return { dokumente, avatare, terminals, agenten };
+    },
+    // ClonR je Behandler (wie clonRAvatarsService/clonRVoicesService im Frontend): Avatare und Stimmen der Praxis,
+    // fertige Videos stehen an den Besuchsgruenden (landingPage.videoGroups je Kalender).
+    async clonrStand(cid, lid) {
+      const [av, st, vm] = await Promise.all([
+        client(cid).collection("clonRAvatars").where("isDeleted", "==", false).get(),
+        client(cid).collection("clonRVoices").get(),
+        client(cid).collection("locations").doc(lid).collection("visitMotives").get(),
+      ]);
+      return {
+        avatare: av.docs.map((x) => ({ id: x.id, ...x.data() })),
+        stimmen: st.docs.map((x) => ({ id: x.id, ...x.data() })).filter((x) => x.isDeleted !== true),
+        besuchsgruende: vm.docs.filter((x) => x.id !== "selfCheckinEmergencyVisitMotive" && x.data()?.isDeleted !== true)
+          .map((x) => ({ id: x.id, name: s(x.data()?.name), online: x.data()?.allowOnlineBooking === true, videoGroups: x.data()?.landingPage?.videoGroups || [] })),
+      };
+    },
+    // Avatar-Foto wie onboarderGuide/clonRStudio: Storage clients/{cid}/clonRAvatars/{id}.jpg, Avatar sourceType "photo".
+    async clonrAvatarSpeichern(cid, { avatarId, uid, kalender, name, puffer }) {
+      const { randomUUID } = await import("node:crypto");
+      const id = avatarId || randomUUID();
+      const bucket = admin.storage().bucket();
+      const pfad = `clients/${cid}/clonRAvatars/${id}.jpg`;
+      const token = randomUUID();
+      await bucket.file(pfad).save(puffer, { contentType: "image/jpeg", resumable: false, metadata: { metadata: { firebaseStorageDownloadTokens: token } } });
+      const url = `https://firebasestorage.googleapis.com/v0/b/${bucket.name}/o/${encodeURIComponent(pfad)}?alt=media&token=${token}`;
+      const ref = client(cid).collection("clonRAvatars").doc(id);
+      const da = (await ref.get()).exists;
+      await ref.set({
+        id, userId: uid, name, sourceType: "photo", originalPhotoUrl: url, editedPhotoUrl: "", imageFileExtension: "jpg",
+        calendarId: kalender, status: "completed", errorReason: "",
+        ...(da ? {} : { videoUrl: "", videoFileExtension: "", thumbnailUrl: "", editPrompt: "", createdAt: new Date(), createdBy: uid,
+          isDeleted: false, deletedAt: null, deletedBy: "", isSystem: false }),
+      }, { merge: true });
+      return { id, url };
+    },
+    // Stimmklon wie clonRVoiceCreateCtrl: Probe nach clients/{cid}/clonRVoices/{id}.wav, Stimme "completed" mit
+    // customVoiceId "qwen:<id>". Qwen klont erst beim Erzeugen eines Videos aus dieser Probe (textToSpeechService).
+    async clonrStimmeSpeichern(cid, { voiceId, uid, name, puffer }) {
+      const { randomUUID } = await import("node:crypto");
+      const id = voiceId || randomUUID();
+      const bucket = admin.storage().bucket();
+      const pfad = `clients/${cid}/clonRVoices/${id}.wav`;
+      const token = randomUUID();
+      await bucket.file(pfad).save(puffer, { contentType: "audio/wav", resumable: false, metadata: { metadata: { firebaseStorageDownloadTokens: token } } });
+      const url = `https://firebasestorage.googleapis.com/v0/b/${bucket.name}/o/${encodeURIComponent(pfad)}?alt=media&token=${token}`;
+      const ref = client(cid).collection("clonRVoices").doc(id);
+      const da = (await ref.get()).exists;
+      await ref.set({
+        id, customVoiceId: `qwen:${id}`, userId: uid, name, audioUrl: url, audioFileExtension: "wav", status: "completed", errorReason: "",
+        ...(da ? {} : { createdAt: new Date(), createdBy: uid, isDeleted: false, deletedAt: null, deletedBy: "", isSystem: false, audioFx: null, previewAudioUrl: "" }),
+      }, { merge: true });
+      return { id, url };
+    },
+    // Sprechskripte aus dem Fachgruppen-Paket (seedClonRScriptsFromCatalog): je Besuchsgrund eins.
+    async clonrSkripte(cid) {
+      const snap = await client(cid).collection("clonRScripts").get();
+      return snap.docs.map((x) => {
+        const v = x.data() || {};
+        const tr = Array.isArray(v.translations) ? v.translations : [];
+        const de = tr.find((x2) => x2?.language === "de");
+        return { id: x.id, motiv: s(v.linkedVisitMotiveBlueprintId), text: s(de?.text), sekunden: Number(de?.audioLength) || 0,
+          sprachen: tr.filter((x2) => s(x2?.text)).map((x2) => s(x2.language)) };
+      }).filter((x) => x.motiv && x.text && x.text.length > 0);
+    },
+    // Video wie das ClonR-Studio ueber die Cloud Function generateBehandlerVideo (Callable-Protokoll).
+    async clonrVideoStarten(daten) { return callable("generateBehandlerVideo", daten, 560000); },
+    // Uebersetzung wie das Studio: Callable "translate" mit DeepL.
+    async clonrUebersetzen(text, lang) { return s(await callable("translate", { text, targetLanguage: lang, engine: "deepl" }, 60000)); },
+    async clonrSkriptSprache(cid, sid, lang, text) {
+      const ref = client(cid).collection("clonRScripts").doc(sid);
+      await db.runTransaction(async (tx) => {
+        const doc = await tx.get(ref);
+        const tr = Array.isArray(doc.data()?.translations) ? doc.data().translations.filter((x) => x?.language !== lang) : [];
+        tr.push({ language: lang, text, audioId: "", audioUrl: "", audioLength: 0, audioTextHash: 0, status: "" });
+        tx.set(ref, { translations: tr }, { merge: true });
+      });
+    },
+    async clonrVideosVon(cid, avatarId) {
+      const snap = await client(cid).collection("clonRVideos").where("avatarId", "==", avatarId).get();
+      return snap.docs.map((x) => ({ id: x.id, scriptId: s(x.data()?.scriptId), language: s(x.data()?.language), status: s(x.data()?.status) }));
+    },
+    // Credits wie creditsService/creditPolicy: 500 Frei-Credits je Monat (settings/global), Verbrauch = fertige Videos
+    // des Monats, Superuser-Gutschriften (creditGrants) nur fuer diesen Monat.
+    async creditsStand(cid) {
+      const jetzt = new Date();
+      const t = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Berlin", year: "numeric", month: "2-digit" }).format(jetzt).slice(0, 7);
+      const [jahr, monat] = t.split("-").map(Number);
+      const start = new Date(Date.UTC(jahr, monat - 1, 1) - 2 * 3600000), ende = new Date(Date.UTC(jahr, monat, 1));
+      const [gs, vids, grants] = await Promise.all([
+        db.collection("settings").doc("global").get(),
+        client(cid).collection("clonRVideos").where("createdAt", ">=", start).where("createdAt", "<", ende).get(),
+        client(cid).collection("creditGrants").where("month", "==", t).get(),
+      ]);
+      const g = gs.data() || {};
+      const frei = (Number(g.monthlyFreeCredits) > 0 ? Number(g.monthlyFreeCredits) : 500) + grants.docs.reduce((n, x) => n + (Number(x.data()?.credits) || 0), 0);
+      const verbraucht = vids.docs.filter((x) => x.data()?.status === "finished").reduce((n, x) => n + Math.max(0, Number(x.data()?.credits) || 0), 0);
+      return { freiUebrig: Math.max(0, frei - verbraucht), verbraucht, euroJeCredit: Number(g.creditToEuroFactor) > 0 ? Number(g.creditToEuroFactor) : 0.1,
+        jeVierSek: Number(g.clonRVideoCreditsPerFourSeconds) > 0 ? Number(g.clonRVideoCreditsPerFourSeconds) : 5 };
+    },
+    async nutzerAendern(cid, uid, patch) { await client(cid).collection("users").doc(uid).set(patch, { merge: true }); },
+    // Profilfoto wie das Frontend (usersService.updateUserAvatar): Storage clients/{cid}/users/{uid}.jpg,
+    // Download-URL mit Token, dazu avatarUrl am Nutzer und an seinen Kalendern.
+    async fotoHochladen(cid, uid, puffer) {
+      const { randomUUID } = await import("node:crypto");
+      const bucket = admin.storage().bucket();
+      const pfad = `clients/${cid}/users/${uid}.jpg`;
+      const token = randomUUID();
+      await bucket.file(pfad).save(puffer, { contentType: "image/jpeg", resumable: false, metadata: { metadata: { firebaseStorageDownloadTokens: token } } });
+      return `https://firebasestorage.googleapis.com/v0/b/${bucket.name}/o/${encodeURIComponent(pfad)}?alt=media&token=${token}`;
+    },
+    async kalenderBildSetzen(cid, uid, url) {
+      const orte = await client(cid).collection("locations").get();
+      for (const ort of orte.docs) {
+        const snap = await ort.ref.collection("calendars").where("userId", "==", uid).get();
+        for (const k of snap.docs) await k.ref.set({ avatarUrl: url }, { merge: true });
+      }
+    },
+    async kalenderLoeschen(cid, lid, kid) {
+      await client(cid).collection("locations").doc(lid).collection("calendars").doc(kid).delete();
+    },
+    // Gemeinsame Einrichtungsliste der Praxis: wer hat die Praxis-Ebene erledigt?
+    async einrichtungLesen(cid) {
+      const doc = await client(cid).collection("mas_config").doc("einrichtung").get();
+      return doc.exists ? doc.data() : {};
+    },
+    async einrichtungMerken(cid, patch) {
+      await client(cid).collection("mas_config").doc("einrichtung").set(patch, { merge: true });
+    },
+    // Fachgruppen-Paket: Auftrag an die Cloud Function onClaraEinrichtungAuftrag (docgendaweb), Ergebnis abwarten.
+    async fachgruppeAuftrag(cid, auftrag, { warteMs = 25000 } = {}) {
+      const ref = client(cid).collection("mas_einrichtung").doc();
+      await ref.set({ ...auftrag, angelegtAmMs: Date.now() });
+      const ende = Date.now() + warteMs;
+      while (Date.now() < ende) {
+        await new Promise((r) => setTimeout(r, 1500));
+        const snap = await ref.get();
+        const st = snap.exists ? snap.data()?.status : "";
+        if (st === "ok" || st === "fehler") return { id: ref.id, ...snap.data() };
+      }
+      return { id: ref.id, status: "laeuft" };
+    },
+  };
+}
