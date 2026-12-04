@@ -117,10 +117,10 @@ export async function firestoreDeps() {
       return wert;
     },
     // Modul bestellen (bestellen.js), erst nach Ja des Admins: sofort frei, gemerkt, Mail an Pickadoc und Besteller.
-    // Probe (Standard, bis Michael es scharf schaltet): nichts freischalten, Mails nur mit [TEST] an Pickadoc.
-    // Scharf: MAS_BESTELLEN_PROBE=0.
+    // Scharf seit Michaels Wort 04.12.2026 22:21 ("Du kannst das scharf schalten").
+    // Notaus/Probe: MAS_BESTELLEN_PROBE=1 (nichts freischalten, Mails nur mit [TEST] an Pickadoc).
     async modulBestellen(cid, b) {
-      const probe = process.env.MAS_BESTELLEN_PROBE !== "0";
+      const probe = process.env.MAS_BESTELLEN_PROBE === "1";
       if (!probe) await client(cid).collection("settings").doc("billing").set({ appOverrides: { [b.app]: true } }, { merge: true });
       for (const k of gebuchtGemerkt.keys()) if (k.startsWith(`${cid}|`)) gebuchtGemerkt.delete(k);
       const amMs = Date.now();
