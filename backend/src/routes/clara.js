@@ -20,6 +20,7 @@ import { createSession, endSession, setOperator } from "../clara/sessions.js";
 import { listDirectory, upsertDirectoryEntry, removeDirectoryEntry } from "../clara/directory.js";
 import { identifyByPin, listOperators, saveOperators, OPERATOR_ROLES, roleLabel } from "../clara/operators.js";
 import { identifyByDevice, callOperator, consumePendingCallContext } from "../clara/devices.js";
+import { standortMerken } from "../clara/websuche.js";
 import { operatorZielFuer } from "../clara/operatorZiel.js";
 import { getGreetingContext } from "../clara/greetingContext.js";
 import { listPatientNamesForStt } from "../clara/sttPatientNames.js";
@@ -476,6 +477,23 @@ router.post("/clara/session", async (req, res) => {
     res.json({ ok: true, ...session, operator, pinError });
   } catch (e) {
     res.status(400).json({ error: String(e?.message || e) });
+  }
+});
+
+// Standort des gekoppelten Handys fuer "wo ist der naechste ..." (Websuche, Michael 04.12.2026: ab dem Handy,
+// nicht ab der Praxis). Nur mit Geraeteschluessel; nur im Speicher, 30 Minuten gueltig, nie gespeichert.
+router.post("/clara/standort", async (req, res) => {
+  try {
+    const clientId = resolveClientId(req);
+    const deviceId = String(req.body?.deviceId || "").trim();
+    const deviceKey = String(req.body?.deviceKey || "").trim();
+    if (!deviceId || !deviceKey || !(await identifyByDevice(clientId, deviceId, deviceKey))) {
+      return res.status(403).json({ ok: false, error: "device_invalid" });
+    }
+    const ok = standortMerken(clientId, { lat: req.body?.lat, lon: req.body?.lon, genau: req.body?.genau });
+    res.status(ok ? 200 : 400).json({ ok });
+  } catch (e) {
+    res.status(400).json({ ok: false, error: String(e?.message || e) });
   }
 });
 

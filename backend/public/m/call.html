@@ -939,6 +939,20 @@
     try { deck = JSON.parse(sessionStorage.getItem(CARDS_KEY) || "[]"); } catch {}
     if (!Array.isArray(deck)) deck = [];
 
+    // Standort fuer Claras Websuche "wo ist der naechste ..." (04.12.2026): einmal je Gespraech, im Hintergrund,
+    // nur gekoppeltes Handy. Der Browser fragt beim ersten Mal um Erlaubnis; ohne Erlaubnis fragt Clara nach dem Ort.
+    function standortSenden() {
+      if (!navigator.geolocation || !device?.deviceId || !device?.deviceKey || device.clientId !== clientId) return;
+      navigator.geolocation.getCurrentPosition((pos) => {
+        fetch("/clara/standort", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ clientId, deviceId: device.deviceId, deviceKey: device.deviceKey,
+            lat: pos.coords.latitude, lon: pos.coords.longitude, genau: pos.coords.accuracy }),
+        }).catch(() => {});
+      }, () => {}, { enableHighAccuracy: false, maximumAge: 5 * 60 * 1000, timeout: 15000 });
+    }
+
     // Muelltonne auf der Kandidaten-Karte: Server-Aufruf (deviceKey-gesichert)
     // + Deck-Pflege, damit Reload/Flip die entfernte Zeile nicht zurueckholt.
     async function removeKandidatVomServer({ caseId, patientId }) {
@@ -1777,6 +1791,7 @@
           location.replace(devices.length ? "/m/pair.html?manage=1" : "/m/pair.html");
           return;
         }
+        standortSenden();
         if (cfg.operator?.name) els.calling.textContent = `Verbunden · ${cfg.operator.name}`;
 
         room = new Room({

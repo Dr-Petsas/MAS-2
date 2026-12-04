@@ -62,6 +62,8 @@ function isPublic(req) {
   // deviceKey-gesichert (28.07.2026): Muelltonne auf der Telefon-Karte —
   // das gekoppelte Handy nimmt Kandidaten von der Anrufliste.
   if (p === "/clara/devices/recall-remove") return true;
+  // deviceKey-gesichert (04.12.2026): Handy-Standort fuer Claras Websuche "der naechste ...".
+  if (p === "/clara/standort") return true;
   // deviceKey-gesichert: Lisa-Live-Ansicht + Übernehmen auf Handy/iPad.
   if (p === "/clara/devices/lisa-live" || p === "/clara/devices/lisa-takeover") return true;
   if (p === "/clara/devices/lisa-sms-send") return true;

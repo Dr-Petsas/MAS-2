@@ -4,6 +4,7 @@
 import { zimmerPlan } from "../clara/zimmerPlan.js";
 import { konter } from "../clara/replyr/konter.js";
 import { optimieren } from "../hkp/optimieren.js";
+import { webSuche } from "../clara/websuche.js";
 import express from "express";
 import { completeTask } from "../tools/createTask.js";
 import { assertAppEnabled, getBilling } from "../entitlements.js";
@@ -858,6 +859,21 @@ router.post("/tools/replyr-konter", async (req, res) => {
   } catch (e) {
     log.error?.("replyr-konter", { err: String(e?.message || e) });
     res.status(500).json({ ok: false, message: "Das ReplyR-Wissen konnte ich gerade nicht lesen." });
+  }
+});
+
+// Schnelle Websuche, kostenfrei (Michael 04.12.2026): Orte/Adressen/Telefon ueber OpenStreetMap, Wissen ueber
+// Wikipedia. Nach aussen geht nur die Suchfrage; "in der Naehe" ab dem Handy-Standort (/clara/standort).
+router.post("/tools/web-suche", async (req, res) => {
+  try {
+    const clientId = resolveClientId(req);
+    if (!(await assertAppEnabled(clientId, "clara"))) return res.status(403).json({ error: "clara_not_entitled", clientId });
+    const b = req.body || {};
+    const r = await webSuche({ frage: b.frage, art: b.art === "wissen" ? "wissen" : "ort", naehe: b.naehe === true || b.naehe === "true", ort: b.ort, clientId });
+    res.json({ ok: true, status: r.status, message: r.sagen, ...(r.context ? { context: r.context } : {}), ...(r.card ? { card: r.card } : {}), anrede: "du" });
+  } catch (e) {
+    log.error?.("web-suche", { err: String(e?.message || e) });
+    res.json({ ok: false, message: "Die Suche im Internet klappt gerade nicht. Versuch es gleich noch einmal." });
   }
 });
 
