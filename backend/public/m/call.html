@@ -939,10 +939,18 @@
     try { deck = JSON.parse(sessionStorage.getItem(CARDS_KEY) || "[]"); } catch {}
     if (!Array.isArray(deck)) deck = [];
 
-    // Standort fuer Claras Websuche "wo ist der naechste ..." (04.12.2026): einmal je Gespraech, im Hintergrund,
-    // nur gekoppeltes Handy. Der Browser fragt beim ersten Mal um Erlaubnis; ohne Erlaubnis fragt Clara nach dem Ort.
-    function standortSenden() {
+    // Standort fuer Claras Websuche "wo ist der naechste ..." (04.12.2026), nur gekoppeltes Handy.
+    // Michael 05.12.2026: "Die Standortabfrage nervt, einmal und nicht jedes Mal". Beim Gespraechsstart nur still,
+    // wenn der Browser die Erlaubnis schon hat; sonst fragt das Handy erst, wenn eine Suche den Standort braucht
+    // (Karte "standort_anfrage" von MAS), also hoechstens dann.
+    async function standortSenden(fragenErlaubt = false) {
       if (!navigator.geolocation || !device?.deviceId || !device?.deviceKey || device.clientId !== clientId) return;
+      if (!fragenErlaubt) {
+        try {
+          const st = await navigator.permissions?.query?.({ name: "geolocation" });
+          if (!st || st.state !== "granted") return;
+        } catch { return; }
+      }
       navigator.geolocation.getCurrentPosition((pos) => {
         fetch("/clara/standort", {
           method: "POST",
@@ -1001,6 +1009,7 @@
     });
 
     function addCardToDeck(card) {
+      if (card?.kind === "standort_anfrage") standortSenden(true);
       const when = new Date().toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" });
       // Gleiche Karte (Art + Titel) ersetzen statt stapeln — beim Diktieren
       // wächst EINE Doku-Karte mit, statt fünf fast gleiche zu zeigen.

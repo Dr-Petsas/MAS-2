@@ -72,6 +72,21 @@ async function holen(url, fetcher) {
   return j;
 }
 
+// Photon (komoot, OpenStreetMap-Daten, kostenfrei, fehlertolerant: "McDonalds" findet "McDonald's", Standort-Bias).
+// Live 05.12.2026 00:30: Nominatim fand "McDonalds" ohne Apostroph gar nicht. Photon findet, Nominatim /lookup liefert
+// danach Telefon, Webseite und Oeffnungszeiten (extratags) der besten Treffer in einer Anfrage.
+const KEIN_ORT = new Set(["highway", "boundary", "place", "landuse", "natural", "waterway", "railway"]);
+function ausPhoton(f) {
+  const x = f.properties || {};
+  const [lon, lat] = f.geometry?.coordinates || [];
+  return {
+    name: x.name, osm_type: { N: "node", W: "way", R: "relation" }[x.osm_type] || x.osm_type, osm_id: x.osm_id, osm_kurz: `${x.osm_type}${x.osm_id}`,
+    lat, lon, poi: !KEIN_ORT.has(x.osm_key),
+    address: { road: x.street, house_number: x.housenumber, postcode: x.postcode, city: x.city || x.town || x.village, suburb: x.district },
+    display_name: [x.name, x.street, x.city].filter(Boolean).join(", "),
+  };
+}
+
 function ortErgebnis(t, von) {
   const x = t.extratags || {};
   const name = s(t.name) || s(t.display_name).split(",")[0];
@@ -109,18 +124,35 @@ export async function webSuche({ frage, art = "ort", naehe = false, ort = "", cl
 
   // Orte
   let von = null;
-  let url = `https://nominatim.openstreetmap.org/search?format=jsonv2&addressdetails=1&extratags=1&q=${encodeURIComponent([q, s(ort)].filter(Boolean).join(" "))}`;
   if (naehe && !s(ort)) {
     von = standortLesen(clientId, jetzt);
-    if (!von) return { ok: true, status: "rueckfrage", sagen: "Ich kenne deinen Standort gerade nicht. Erlaube auf dem Handy den Standort für die Clara-App, oder sag mir, in welchem Ort ich suchen soll." };
-    const d = 0.15;
-    url += `&limit=15&bounded=1&viewbox=${von.lon - d},${von.lat + d / 1.5},${von.lon + d},${von.lat - d / 1.5}`;
-  } else {
-    url += "&limit=3";
+    if (!von) {
+      // Die Karte laesst das Handy den Standort anfragen (call.html); erlaubt der Arzt ihn, fragt es danach nicht mehr.
+      return { ok: true, status: "rueckfrage", standortFehlt: true,
+        sagen: "Dafür brauche ich deinen Standort. Ich frage ihn jetzt auf dem Handy an. Erlaube ihn bitte und frag mich dann noch einmal, oder sag mir den Ort.",
+        card: { kind: "standort_anfrage", tag: "Websuche", title: "Standort für die Suche", items: [{ text: "Bitte den Standort einmal erlauben. Danach fragt das Handy nicht mehr.", level: "info" }] } };
+    }
   }
-  const roh = await holen(url, fetcher);
-  let treffer = (Array.isArray(roh) ? roh : []).map((t) => ortErgebnis(t, von));
-  if (von) treffer = treffer.sort((a, b) => a.km - b.km);
+  const photonUrl = `https://photon.komoot.io/api/?lang=de&limit=${von ? 15 : 8}&q=${encodeURIComponent([q, s(ort)].filter(Boolean).join(" "))}`
+    + (von ? `&lat=${von.lat.toFixed(4)}&lon=${von.lon.toFixed(4)}` : "");
+  let roh = ((await holen(photonUrl, fetcher))?.features || []).map(ausPhoton).filter((x) => x.name && Number.isFinite(x.lat));
+  // Geschaefte, Praxen, Labore vor Strassen und Ortsnamen; in der Naehe nach Entfernung, sonst in Photons Reihenfolge.
+  if (roh.some((x) => x.poi)) roh = roh.filter((x) => x.poi);
+  let treffer = roh.map((t) => ortErgebnis(t, von));
+  if (von) treffer = treffer.sort((a, b) => a.km - b.km).filter((x, i) => i < 3 || x.km < 30);
+  treffer = treffer.slice(0, 5);
+  // Telefon, Webseite, Oeffnungszeiten der ersten drei aus Nominatim (eine Anfrage).
+  const ids = roh.filter((x) => treffer.slice(0, 3).some((t) => t.karte.endsWith(`/${x.osm_type}/${x.osm_id}`))).map((x) => x.osm_kurz).filter((x) => /^[NWR]\d+$/.test(x));
+  if (ids.length) {
+    try {
+      const extra = await holen(`https://nominatim.openstreetmap.org/lookup?format=jsonv2&extratags=1&osm_ids=${ids.join(",")}`, fetcher);
+      for (const e of Array.isArray(extra) ? extra : []) {
+        const t = treffer.find((x) => x.karte.endsWith(`/${e.osm_type}/${e.osm_id}`));
+        const x = e.extratags || {};
+        if (t) Object.assign(t, { telefon: s(x.phone || x["contact:phone"]), web: s(x.website || x["contact:website"]), zeiten: s(x.opening_hours) });
+      }
+    } catch { /* ohne Telefon weiter */ }
+  }
   if (!treffer.length) {
     return { ok: true, status: "ok", sagen: von ? `In deiner Nähe finde ich kein ${q}.` : `Zu ${q} finde ich nichts.` };
   }
