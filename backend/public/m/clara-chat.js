@@ -580,6 +580,78 @@ function mountAuswahl(host, card) {
   });
 }
 
+// ── Team-Karte (Einrichtung): Mitarbeiter als Kacheln, die neue Person leuchtet, Fehlendes gestrichelt ──
+function tmStil() {
+  if (document.getElementById("tm-stil")) return;
+  const st = document.createElement("style");
+  st.id = "tm-stil";
+  st.textContent = `
+    @keyframes tm-auf { from { opacity: 0; transform: translateY(8px) scale(.97); } to { opacity: 1; transform: none; } }
+    .tm { font-family: Inter, system-ui, sans-serif; color: #fff; }
+    .tm-neu { position: relative; display: flex; gap: 12px; align-items: center; padding: 12px; margin-bottom: 10px; border-radius: 16px; animation: tm-auf .35s ease;
+      border: 1px solid transparent; background: linear-gradient(#171328,#171328) padding-box, linear-gradient(135deg,#ff4f9a,#cfa3ff) border-box; box-shadow: 0 0 26px -8px rgba(233,30,99,.8); }
+    .tm-neu.ist-da { background: linear-gradient(#0f1f22,#0f1f22) padding-box, linear-gradient(135deg,#2ee6c8,#cfa3ff) border-box; box-shadow: 0 0 26px -8px rgba(46,230,200,.7); }
+    .tm-bild { flex: none; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; overflow: hidden;
+      font: 800 15px Sora, Inter, system-ui, sans-serif; background: linear-gradient(135deg,#ff4f9a,#7c4dff); box-shadow: 0 0 0 2px rgba(255,255,255,.12); }
+    .tm-bild img { width: 100%; height: 100%; object-fit: cover; }
+    .tm-neu .tm-bild { width: 52px; height: 52px; font-size: 18px; }
+    .tm-name { font: 800 15px Inter, system-ui, sans-serif; letter-spacing: -.01em; }
+    .tm-neu .tm-name { font-size: 17px; }
+    .tm-rolle { font-size: 12px; color: rgba(231,237,246,.6); margin-top: 1px; }
+    .tm-chips { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+    .tm-chips span { padding: 2px 8px; border-radius: 999px; font: 700 10.5px system-ui, sans-serif; background: rgba(255,255,255,.08); color: rgba(231,237,246,.85); }
+    .tm-chips .fehlt { background: transparent; border: 1px dashed rgba(255,79,154,.7); color: #ff9db8; }
+    .tm-chips .an { background: rgba(46,230,200,.15); color: #7ff3de; }
+    .tm-marke { position: absolute; top: -8px; right: 12px; padding: 2px 9px; border-radius: 999px; font: 800 9.5px system-ui, sans-serif; letter-spacing: .12em; background: #ff4f9a; }
+    .ist-da .tm-marke { background: #2ee6c8; color: #062a24; }
+    .tm-liste { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+    .tm-kachel { display: flex; gap: 9px; align-items: center; padding: 9px; border-radius: 13px; background: rgba(255,255,255,.045); border: 1px solid rgba(255,255,255,.08); min-width: 0; }
+    .tm-kachel .tm-bild { width: 34px; height: 34px; font-size: 12px; }
+    .tm-kachel .tm-name { font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .tm-kachel > div:last-child { min-width: 0; }
+    .tm-plus { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; border-radius: 13px; cursor: pointer; font: 800 13px system-ui, sans-serif; color: #ffd1e4;
+      border: 1px dashed rgba(255,79,154,.6); background: rgba(255,79,154,.06); }
+  `;
+  document.head.appendChild(st);
+}
+
+function kuerzel(name) {
+  const w = String(name || "").split(" ").filter((x) => x && !x.endsWith("."));
+  return ((w[0]?.[0] || "") + (w.length > 1 ? w[w.length - 1][0] : "")).toUpperCase() || "?";
+}
+
+function mountTeam(host, card) {
+  tmStil();
+  const leute = (Array.isArray(card?.leute) ? card.leute : []).slice(0, 30);
+  const neu = card?.neu && typeof card.neu === "object" ? card.neu : null;
+  const bild = (p) => `<span class="tm-bild">${/^https:\/\//.test(String(p?.bild || "")) ? `<img src="${escapeHtml(p.bild)}" alt="">` : escapeHtml(kuerzel(p?.name))}</span>`;
+  const neuHtml = neu ? `<div class="tm-neu${neu.angelegt ? " ist-da" : ""}">
+      <span class="tm-marke">${neu.angelegt ? "ANGELEGT" : "NEU"}</span>
+      ${bild(neu)}
+      <div>
+        <div class="tm-name">${escapeHtml(String(neu.name || ""))}</div>
+        <div class="tm-rolle">${escapeHtml(String(neu.rolle || ""))}</div>
+        <div class="tm-chips">
+          ${(Array.isArray(neu.fehlt) ? neu.fehlt : []).map((f) => `<span class="fehlt">${escapeHtml(String(f))} fehlt</span>`).join("")}
+          ${neu.kalender ? '<span class="an">eigener Kalender</span>' : ""}
+          ${neu.email ? `<span class="an">Zugang ${escapeHtml(String(neu.email))}</span>` : '<span>ohne Zugang</span>'}
+          ${neu.admin ? '<span class="an">Admin</span>' : ""}
+        </div>
+      </div>
+    </div>` : "";
+  host.innerHTML = `<div class="tm">${neuHtml}
+    <div class="tm-liste">
+      ${leute.map((p) => `<div class="tm-kachel">${bild(p)}<div><div class="tm-name">${escapeHtml(String(p?.name || ""))}</div><div class="tm-rolle">${escapeHtml(String(p?.rolle || ""))}${p?.admin ? " · Admin" : ""}</div></div></div>`).join("")}
+      ${!neu && card?.neuSatz ? `<button type="button" class="tm-plus" data-tm-plus>＋ Mitarbeiter</button>` : ""}
+    </div>
+  </div>`;
+  host.addEventListener("click", (e) => {
+    if (!e.target.closest?.("[data-tm-plus]")) return;
+    e.stopPropagation();
+    host.dispatchEvent(new CustomEvent("clara-sagen", { bubbles: true, detail: { text: String(card.neuSatz) } }));
+  });
+}
+
 /**
  * Übersichts-Karte im Website-Hero-Design ("Nächster Patient" /
  * "Das Wichtigste") als DOM-Element. Reine Anzeige — AUSSER: Kandidaten-
@@ -631,6 +703,8 @@ export function renderOverviewCard(card, { when = "", onRemoveKandidat = null } 
       <div class="card-key-h">${escapeHtml(card?.heading || "Das Wichtigste")}</div>
       <ul>${lis}</ul>
     </div>` : ""}
+    ${String(card?.kind) === "team" && Array.isArray(card?.leute) ? `
+    <div class="card-key"><div data-team></div></div>` : ""}
     ${String(card?.kind) === "auswahl" && Array.isArray(card?.optionen) ? `
     <div class="card-key"><div data-auswahl></div></div>` : ""}
     ${String(card?.kind) === "formular" && Array.isArray(card?.felder) ? `
@@ -649,6 +723,8 @@ export function renderOverviewCard(card, { when = "", onRemoveKandidat = null } 
     </div>` : ""}
   `;
 
+  const tmHost = el.querySelector("[data-team]");
+  if (tmHost) mountTeam(tmHost, card);
   const awHost = el.querySelector("[data-auswahl]");
   if (awHost) mountAuswahl(awHost, card);
   const fmHost = el.querySelector("[data-formular]");

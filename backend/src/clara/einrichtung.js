@@ -509,10 +509,47 @@ export function mitarbeiterEingabe(eingabe) {
   return { person: p, fehlt };
 }
 
+/**
+ * Team-Karte: alle Mitarbeiter als Kacheln, dazu die Person, die gerade angelegt wird (mit fehlenden Angaben).
+ * Rein, damit testbar.
+ */
+export function teamKarte(mitarbeiter, { neu = null, fehlt = [], vorschau = false, angelegt = false } = {}) {
+  const leute = mitarbeiter.map((u) => ({
+    name: personName({ titel: u.title, vorname: u.firstName, nachname: u.lastName }) || s(u.email) || "ohne Namen",
+    rolle: ROLLEN[u.role] || s(u.role),
+    kalender: Array.isArray(u.calendarIds) && u.calendarIds.length > 0,
+    admin: u.isAdmin === true,
+    ...(s(u.avatarUrl).startsWith("https://") ? { bild: s(u.avatarUrl) } : {}),
+  })).sort((a, b) => a.name.localeCompare(b.name, "de")).slice(0, 30);
+  const karte = {
+    kind: "team", tag: vorschau ? "Einrichtung · Vorschau" : "Einrichtung", title: "Team",
+    heading: `${leute.length} ${leute.length === 1 ? "Person" : "Personen"}`, leute,
+    neuSatz: "Ich möchte einen Mitarbeiter anlegen.",
+    footer: vorschau ? "Clara mit Ja bestätigen" : fehlt.length ? "Sagen Sie Clara, was fehlt" : "Plus antippen oder Clara sagen, wen sie anlegen soll",
+  };
+  if (neu) {
+    karte.neu = {
+      name: personName(neu) || "Neue Person", rolle: ROLLEN[neu.rolle] || "", email: s(neu.email),
+      kalender: neu.kalender === true, admin: neu.admin === true, fehlt: fehlt.map((f) => f.replace(/^(den|die|eine) /, "").split(" (")[0]),
+      angelegt: !!angelegt,
+    };
+  }
+  return karte;
+}
+
 async function mitarbeiter(cid, body, d, { mitUndo }) {
+  const leer = !body.person || typeof body.person !== "object" || !Object.values(body.person).some((v) => s(v));
   const { person: p, fehlt } = mitarbeiterEingabe(body.person);
+  if (leer) {
+    const team = await d.mitarbeiter(cid);
+    return {
+      ok: true, status: "auswahl", card: teamKarte(team),
+      sagen: `Im Team ${team.length === 1 ? "ist eine Person" : `sind ${team.length} Personen`}. Wen soll ich anlegen? Ich brauche Name und Rolle, für einen eigenen Zugang auch die E-Mail.`,
+    };
+  }
   if (fehlt.length) {
-    return { ok: false, status: "rueckfrage", fehlt, sagen: `Dafür brauche ich noch ${fehlt.join(" und ")}.` };
+    const team = await d.mitarbeiter(cid);
+    return { ok: false, status: "rueckfrage", fehlt, card: teamKarte(team, { neu: p, fehlt }), sagen: `Dafür brauche ich noch ${fehlt.join(" und ")}.` };
   }
   const standort = await hauptStandort(cid, d);
   if (!standort) return { ok: false, status: "fehler", grund: "kein_standort", sagen: "Ich finde für diese Praxis noch keinen Standort." };
@@ -527,7 +564,7 @@ async function mitarbeiter(cid, body, d, { mitUndo }) {
     p.admin ? "mit Admin-Rechten" : "",
   ].filter(Boolean).join(", ");
   if (!istJa(body.bestaetigt)) {
-    return { ok: true, status: "vorschau", bestaetigungNoetig: true, person: p, sagen: `Ich lege an: ${vorschau}. Soll ich?` };
+    return { ok: true, status: "vorschau", bestaetigungNoetig: true, person: p, card: teamKarte(await d.mitarbeiter(cid), { neu: p, vorschau: true }), sagen: `Ich lege an: ${vorschau}. Soll ich?` };
   }
 
   // Zugang zuerst: scheitert er, ist noch nichts geschrieben.
@@ -589,6 +626,7 @@ async function mitarbeiter(cid, body, d, { mitUndo }) {
   const login = p.email ? ` ${p.vorname || name} setzt das Passwort selbst über „Passwort vergessen“ auf der Login-Seite.` : "";
   return {
     ok: true, status: "ok", person: { ...p, id: uid, kalenderId: kid || null },
+    card: teamKarte((await d.mitarbeiter(cid)).filter((u) => u.id !== uid), { neu: p, angelegt: true }),
     sagen: `Erledigt, ${name} ist angelegt${kid ? " und hat einen eigenen Kalender" : ""}.${login}`,
     ...mitUndo("einrichtung", { id: `mitarbeiter:${standort.id}:${uid}:${kid}:${p.email ? "1" : "0"}`, label: `${name} anlegen` }),
   };

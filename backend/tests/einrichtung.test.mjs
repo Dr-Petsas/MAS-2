@@ -1,6 +1,6 @@
 // Praxis-Einrichtung mit Clara (04.12.2026). Start: node backend/tests/einrichtung.test.mjs
 import assert from "node:assert/strict";
-const { einrichtung, einrichtungZurueck, zimmerZuordnen, profilSpeichern, einrichtungsKarte, praxisKarte, offenePunkte, praxisFelder, mitarbeiterEingabe, pruefeAufrufer, sprechzeitenEingabe, sprechzeitenSagen, sprechzeitenKarte, arbeitszeitenAus } = await import("../src/clara/einrichtung.js");
+const { einrichtung, einrichtungZurueck, zimmerZuordnen, profilSpeichern, einrichtungsKarte, praxisKarte, teamKarte, offenePunkte, praxisFelder, mitarbeiterEingabe, pruefeAufrufer, sprechzeitenEingabe, sprechzeitenSagen, sprechzeitenKarte, arbeitszeitenAus } = await import("../src/clara/einrichtung.js");
 const { mitUndo, zuruecknehmen } = await import("../src/clara/rueckgaengig.js");
 
 let ok = 0;
@@ -452,6 +452,22 @@ await t("Fachgruppe: Auswahl zum Antippen, Vorschau zeigt das Paket", async () =
   assert.equal(u.card.satz, "Unsere Fachgruppe ist {wahl}.");
   const v = await einrichtung("c1", { aktion: "fachgruppe", fachgruppe: "zahnmedizin" }, { deps, mitUndo });
   assert.equal(v.card.kind, "fachgruppe");
+});
+
+
+await t("Team-Karte: ohne Person das Team, Rueckfrage zeigt Fehlendes, Vorschau die neue Person", async () => {
+  const { daten, deps } = attrappe();
+  daten.nutzer.u1 = { id: "u1", title: "Dr.", firstName: "Anna", lastName: "Meier", role: "doctor", calendarIds: ["k1"], isAdmin: true };
+  const a = await einrichtung("c1", { aktion: "mitarbeiter" }, { deps, mitUndo });
+  assert.equal(a.status, "auswahl");
+  assert.deepEqual(a.card.leute.map((l) => [l.name, l.rolle, l.kalender, l.admin]), [["Dr. Anna Meier", "Behandler", true, true]]);
+  const r = await einrichtung("c1", { aktion: "mitarbeiter", person: { vorname: "Ben" } }, { deps, mitUndo });
+  assert.equal(r.status, "rueckfrage");
+  assert.deepEqual(r.card.neu.fehlt, ["Nachnamen", "Rolle"]);
+  const v = await einrichtung("c1", { aktion: "mitarbeiter", person: { vorname: "Ben", nachname: "Kurz", rolle: "assistant" } }, { deps, mitUndo });
+  assert.equal(v.card.neu.name, "Ben Kurz");
+  assert.equal(v.card.neu.rolle, "Assistenz");
+  assert.equal(teamKarte([]).heading, "0 Personen");
 });
 
 console.log(`einrichtung: ${ok} Tests gruen`);
