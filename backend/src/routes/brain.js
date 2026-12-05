@@ -32,6 +32,7 @@ import { analyzeContactDupes, mergeContacts } from "../brain/addressBook.js";
 import { enqueueBrainWrite } from "../brain/outbox.js";
 import { sendMail } from "../mail/mailbox.js";
 import { prepareCaseDraft } from "../mail/nadineAuto.js";
+import { auftragAngenommen, ladeAuftraege, meldeAuftrag } from "../brain/claraAuftraege.js";
 import { buildLetterPdf, letterFilename, archiveLetter } from "../mail/letter.js";
 import { PUBLIC_BASE_URL, actorName, fmtDay, nurAngemeldet, renderArgs, resolveAnsweredEvent, resolveClientId } from "./_shared.js";
 
@@ -745,8 +746,41 @@ router.post("/brain/cases/:id/assign", async (req, res) => {
     // background (LLM may take a few seconds; we don't block the response).
     const preparing = String(out.assignee || "").toLowerCase() === "nadine";
     if (preparing) prepareCaseDraft(clientId, req.params.id, { by: "Nadine" }).catch(() => { /* best-effort */ });
+    // Auftrag an Clara (Handy-Seite /notiz): sofort ein Eingang, damit die Person sieht, dass er angekommen ist.
+    if (String(out.assignee || "").toLowerCase() === "clara") auftragAngenommen(clientId, req.params.id).catch(() => { /* best-effort */ });
 
     res.json({ ok: true, clientId, preparing, ...out });
+  } catch (e) {
+    res.status(400).json({ error: String(e?.message || e) });
+  }
+});
+
+
+// Auftraege an Clara (Michael 05.12.2026): die offenen Auftraege einer Person (?wer=Name), fuer
+// Clara V8 beim Gespraech. Ohne wer: alle offenen. Additiv, eigenes Format.
+router.get("/brain/clara-auftraege", async (req, res) => {
+  try {
+    const clientId = resolveClientId(req);
+    if (!(await assertAppEnabled(clientId, "clara"))) {
+      return res.status(403).json({ error: "clara_not_entitled", clientId });
+    }
+    const auftraege = await ladeAuftraege(clientId, { wer: String(req.query?.wer || "") });
+    res.json({ ok: true, clientId, auftraege });
+  } catch (e) {
+    res.status(400).json({ error: String(e?.message || e) });
+  }
+});
+
+// Claras Meldung zu einem Auftrag. Body: { art: "stand"|"rueckfrage"|"erledigt", text }.
+router.post("/brain/clara-auftraege/:id/melden", async (req, res) => {
+  try {
+    const clientId = resolveClientId(req);
+    if (!(await assertAppEnabled(clientId, "clara"))) {
+      return res.status(403).json({ error: "clara_not_entitled", clientId });
+    }
+    const out = await meldeAuftrag(clientId, req.params.id, { art: req.body?.art, text: req.body?.text });
+    if (!out.ok) return res.status(out.reason === "not_found" ? 404 : 400).json({ ok: false, ...out });
+    res.json({ ok: true, clientId, ...out });
   } catch (e) {
     res.status(400).json({ error: String(e?.message || e) });
   }

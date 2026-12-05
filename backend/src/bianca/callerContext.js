@@ -76,13 +76,39 @@ export function nurPraxisErledigt(event) {
   return istLisaAnruf(event) && vonHandEintragen(event.anruf);
 }
 
+// Team-Notiz "an alle" (Handy-Seite /notiz, Michael 05.12.2026: "etwas, das alle wissen muessen"):
+// gilt fuer jeden Anrufer, gehoert keiner Rufnummer. Bianca kennt sie, traegt sie nicht vor und
+// schliesst sie nie; erledigt wird sie nur vom Team.
+export const TEAMNOTIZ_KENNUNG = "teamnotiz-alle";
+const TEAMNOTIZ_HOECHSTENS = 3;
+
+export function istTeamNotiz(event) {
+  return event?.extractor === TEAMNOTIZ_KENNUNG;
+}
+
+/** Offene Team-Notizen an alle, neueste zuerst, als Eintraege fuer `items` (nur Wissen, nicht vortragen). */
+export function teamNotizItems(events, max = TEAMNOTIZ_HOECHSTENS) {
+  return (events || [])
+    .map((e) => applyHumanReview(e))
+    .filter((e) => istTeamNotiz(e) && e.status === "open" && String(e.summary || "").trim())
+    .sort((a, b) => (b.ts || 0) - (a.ts || 0))
+    .slice(0, max)
+    .map((e) => ({
+      ...itemAus(e),
+      art: "team_notiz",
+      patient: "",
+      grund: `Hinweis an das ganze Team (gilt fuer alle Anrufer, nicht nur diese Rufnummer): ${ohneRegie(e.summary)}`,
+      nicht_vortragen: true,
+    }));
+}
+
 /** Offene Treffer zur Nummer, neueste zuerst — erledigte nie. */
 export function openCallerHits(events, phone, max = MAX_ITEMS) {
   const digits = canonDigits(phone);
   if (digits.length < 7) return [];
   return (events || [])
     .map((e) => applyHumanReview(e))
-    .filter((e) => istOffenFuerBianca(e) && !nurTatsache(e) && eventMatchesPhone(e, digits))
+    .filter((e) => istOffenFuerBianca(e) && !nurTatsache(e) && !istTeamNotiz(e) && eventMatchesPhone(e, digits))
     .sort((a, b) => (b.ts || 0) - (a.ts || 0))
     .slice(0, max);
 }
@@ -119,7 +145,8 @@ export async function buildCallerContext(clientId, phone) {
   const hits = openCallerHits(events, digits);
   // Zusatz fuer Bianca V8: dieselben offenen Eintraege als Liste, dazu Tatsachen
   // ("nicht mehr anrufen"), die weder in `context` noch in `openEventIds` stehen.
-  const items = [...hits, ...callerTatsachen(events, digits)].map(itemAus);
+  // Team-Notizen an alle haengen hinten an: Wissen fuer jeden Anruf, nie in `context` oder `openEventIds`.
+  const items = [...[...hits, ...callerTatsachen(events, digits)].map(itemAus), ...teamNotizItems(events)];
 
   // Geteiltes Adressbuch: kennt die Nummer auch dann, wenn (noch) kein Event
   // passt — z.B. ein Lieferant, der bisher nur per E-Mail Kontakt hatte und
