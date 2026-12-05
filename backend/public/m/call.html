@@ -703,6 +703,47 @@
     } catch (e) {}
   </script>
 
+  <script>
+    // Mikrofon einmal pro App-Start (05.12.2026, Michael: Abfrage nervt).
+    // iOS merkt sich die Mikrofon-Freigabe in Home-Bildschirm-Apps nicht und
+    // fragt bei JEDEM neuen getUserMedia erneut. Darum holen wir das Mikrofon
+    // nur einmal und geben danach Kopien desselben Tons heraus (LiveKit,
+    // Diktat). Endet eine Kopie, bleibt der Ursprung offen; das Handy zeigt
+    // dafür den orangen Punkt, solange die App offen ist. Ton geht nur an
+    // Clara, wenn ein Gespräch läuft (LiveKit veröffentlicht nur dann).
+    (function () {
+      var md = navigator.mediaDevices;
+      if (!md || typeof md.getUserMedia !== "function") return;
+      var original = md.getUserMedia.bind(md);
+      var basis = null;
+      var holen = null;
+      function kopie() {
+        var t = basis && basis.getAudioTracks()[0];
+        return t && t.readyState === "live" ? new MediaStream([t.clone()]) : null;
+      }
+      md.getUserMedia = function (c) {
+        var nurTon = c && c.audio && !c.video;
+        if (!nurTon) return original(c);
+        var k = kopie();
+        if (k) return Promise.resolve(k);
+        if (!holen) {
+          holen = original(c).then(function (s) { basis = s; holen = null; return s; },
+                                   function (e) { holen = null; throw e; });
+        }
+        return holen.then(function () { return kopie() || original(c); });
+      };
+      // Michael 05.12.2026: Abfrage einmal direkt beim Öffnen der App, nicht
+      // erst beim ersten Gespräch. Nur auf einem gekoppelten Handy.
+      try {
+        if (localStorage.getItem("clara.device.v1")) {
+          md.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } })
+            .then(function (s) { s.getTracks().forEach(function (t) { t.stop(); }); })
+            .catch(function () { /* abgelehnt: beim Gespräch fragt das Handy erneut */ });
+        }
+      } catch (e) {}
+    })();
+  </script>
+
   <script type="module">
     import { Room, RoomEvent, Track } from "https://cdn.jsdelivr.net/npm/livekit-client@2.7.5/dist/livekit-client.esm.mjs";
     // ?v= bustet den HTTP-Cache installierter PWAs beim Modul-Update.
@@ -1737,11 +1778,11 @@
       return micHintOffen;
     }
     // true = weiter mit Mikrofon; false = Nutzer will lieber tippen (Chat).
+    // 05.12.2026 (Michael: "sinnlos"): Der eigene Hinweis ersetzt die
+    // iPhone-Abfrage nicht und kam in der Home-Bildschirm-App jedes Mal, weil
+    // iOS dort die Freigabe nicht merkt. Deshalb aus: direkt weiter.
     async function mikroVorbereiten() {
-      if (await mikroSchonFrei()) return true;
-      const ja = await mikroHinweis();
-      if (!ja) chatUi.setMode("chat");
-      return ja;
+      return true;
     }
 
     async function connect({ textOnly = false } = {}) {
