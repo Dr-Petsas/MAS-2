@@ -151,7 +151,7 @@ export function kolleginKarte(id, { preis, behandler, tag, stand = "angebot", ad
   return {
     kind: "kollegin", kollegin: id, stand, tag: "Noch nicht im Team", title: `${k.name} · ${k.aufgabe}`, subtitle: k.rolle,
     heading: "Freischalten", items,
-    footer: admin ? "Sag „Ja“, dann schalte ich sie frei" : "Freischalten kann nur ein Admin der Praxis",
+    footer: admin ? "Sag „Ja“, dann schalte ich sie frei" : "Freischalten kann ein Admin oder wer die Rechnungen bezahlt",
   };
 }
 

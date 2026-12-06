@@ -1,0 +1,86 @@
+// Praxis-Einrichtung mit Clara: Teil "bestellstand" (Michael 06.12.2026: "der gesamte Bestellprozess bis zur Freigabe
+// soll von Clara ueberwacht und gesteuert werden. Sie soll auch das Konto bei Echtzeitzahlungen ueberpruefen koennen").
+//
+// Andocken statt neu bauen: Rechnungen, Zahlungsabgleich und Freischaltung nach Zahlung macht die Plattform
+// (pickadoc-platform functions: bestellung.ts, creditKauf.ts, banking.ts, bankUeberwachung.ts). Clara LIEST hier nur,
+// was die Plattform dazu festhaelt, und sagt es an:
+//   customerInvoices (clientId)      offene und bezahlte Rechnungen der Praxis (Bestellung, Credits, Monatsrechnung)
+//   settings/banking.ueberwachung    wann die Bank-Ueberwachung das Konto zuletzt geprueft hat
+//   settings/billing.kolleginnen     wer seit wann im Team ist
+// Kein Bankabruf von hier, kein Kontostand, keine Umsaetze: nur "Rechnung als bezahlt erkannt" (wie
+// zahlungStatusFuerPraxis: "Nur Bankdaten, nie ein Kontostand"). Betraege hoert nur, wer freischalten darf.
+// Einstieg und Ueberblick: ../einrichtung.js
+import { s } from "./basis.js";
+import { euro } from "./bestellen.js";
+import { KOLLEGINNEN, KOLLEGIN_IDS } from "./kolleginnen.js";
+
+const TZ = "Europe/Berlin";
+const tagDe = (ms) => (ms ? new Date(ms).toLocaleDateString("de-DE", { day: "2-digit", month: "2-digit", timeZone: TZ }) : "");
+const uhrDe = (ms) => (ms ? new Date(ms).toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit", timeZone: TZ }) : "");
+const isoDe = (iso) => (/^\d{4}-\d{2}-\d{2}/.test(s(iso)) ? `${iso.slice(8, 10)}.${iso.slice(5, 7)}.` : "");
+const WOFUER = { bestellung: "eure Bestellung", creditKauf: "Video-Credits", billingRun: "die Monatsrechnung", hardwareForm: "Hardware" };
+const NEU_TAGE = 30;
+
+/** Rein, damit testbar: aus den gelesenen Daten Stand, Satz und Karte. */
+export function bestellStandAus({ rechnungen = [], bank = null, billing = null, jetzt = Date.now() }) {
+  const offen = rechnungen.filter((r) => r.status !== "paid" && r.status !== "cancelled" && r.status !== "storniert")
+    .sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
+  const bezahlt = rechnungen.filter((r) => r.status === "paid" && r.paidAtMs && jetzt - r.paidAtMs < NEU_TAGE * 86400000)
+    .sort((a, b) => b.paidAtMs - a.paidAtMs);
+  const heute = new Intl.DateTimeFormat("en-CA", { timeZone: TZ }).format(new Date(jetzt));
+  const grenze = new Intl.DateTimeFormat("en-CA", { timeZone: TZ }).format(new Date(jetzt - NEU_TAGE * 86400000));
+  const neu = KOLLEGIN_IDS.map((id) => ({ id, b: billing?.kolleginnen?.[id] }))
+    .filter((x) => x.b && x.b.aktiv === true && s(x.b.seit) >= grenze && s(x.b.seit) <= heute && ["clara", "app"].includes(s(x.b.quelle)))
+    .map((x) => ({ id: x.id, name: KOLLEGINNEN[x.id].name, seit: s(x.b.seit), quelle: s(x.b.quelle) }));
+
+  // Bank-Ueberwachung: laeuft nur, solange eine Bestellung auf Zahlung wartet (bankUeberwachung.ts).
+  const ue = bank || {};
+  const geprueft = ue.an && ue.status === "ok" && ue.letzterAbrufMs ? `Das Konto wurde zuletzt am ${tagDe(ue.letzterAbrufMs)} um ${uhrDe(ue.letzterAbrufMs)} Uhr geprüft.` : "";
+  const pausiert = ue.an === false || ["tan_noetig", "pin_falsch", "gestoert"].includes(s(ue.status));
+
+  const saetze = [];
+  const items = [];
+  for (const r of offen.slice(0, 3)) {
+    const was = WOFUER[r.source] || "eine Rechnung";
+    const zuNiedrig = r.zuNiedrig === true;
+    saetze.push(zuNiedrig
+      ? `Für ${was} ist die Rechnung ${r.invoiceNumber} über ${euro(r.amountGross)} offen. Eingegangen ist bisher nur ${euro(r.eingegangen)}, der Rest fehlt noch.`
+      : `Für ${was} ist die Rechnung ${r.invoiceNumber} über ${euro(r.amountGross)}${r.createdAtMs ? ` vom ${tagDe(r.createdAtMs)}` : ""} offen. Der Zahlungseingang ist noch nicht da.`);
+    items.push({ level: "ok", icon: "check", text: `Bestellt: ${was.replace(/^eure /, "")}` });
+    items.push({ level: r.emailSentAtMs ? "ok" : "warn", icon: "mail", text: r.emailSentAtMs ? `Rechnung ${r.invoiceNumber} verschickt am ${tagDe(r.emailSentAtMs)}` : `Rechnung ${r.invoiceNumber} erstellt, Mail noch nicht verschickt` });
+    items.push({ level: "warn", icon: "euro", text: zuNiedrig ? `Zahlung: ${euro(r.eingegangen)} von ${euro(r.amountGross)} eingegangen` : `Zahlung: ${euro(r.amountGross)} noch offen` });
+    if (r.source === "bestellung" || r.source === "creditKauf") items.push({ level: "info", icon: "clock", text: r.source === "creditKauf" ? "Credits: sobald die Zahlung erkannt ist" : "Freischaltung: sobald die Zahlung erkannt ist" });
+  }
+  if (offen.length) {
+    if (geprueft) saetze.push(geprueft);
+    else if (pausiert) saetze.push("Die automatische Kontoprüfung läuft gerade nicht, das Pickadoc-Team prüft den Eingang von Hand.");
+    saetze.push("Mit einer Echtzeitüberweisung und der Rechnungsnummer als Verwendungszweck geht es am schnellsten; die Bankdaten stehen auf der Rechnung.");
+  }
+  for (const r of bezahlt.slice(0, 2)) {
+    saetze.push(`Die Rechnung ${r.invoiceNumber} über ${euro(r.amountGross)} ist am ${tagDe(r.paidAtMs)} als bezahlt erkannt.`);
+    items.push({ level: "ok", icon: "euro", text: `Bezahlt: ${r.invoiceNumber}, ${euro(r.amountGross)}, am ${tagDe(r.paidAtMs)}` });
+  }
+  for (const k of neu) {
+    saetze.push(`${k.name} ist seit dem ${isoDe(k.seit)} im Team und kommt auf die nächste Monatsrechnung.`);
+    items.push({ level: "ok", icon: "person", text: `${k.name}: freigeschaltet am ${isoDe(k.seit)}, über die Monatsrechnung` });
+  }
+  if (!saetze.length) saetze.push("Es ist keine Bestellung offen und keine Rechnung unbezahlt.");
+  const card = {
+    kind: "bestellung", tag: offen.length ? "Wartet auf Zahlung" : "Alles erledigt", title: "Bestellungen und Rechnungen",
+    subtitle: offen.length ? `${offen.length === 1 ? "Eine Rechnung" : `${offen.length} Rechnungen`} offen` : "Nichts offen",
+    heading: "Stand", items: items.length ? items : [{ level: "ok", icon: "check", text: "Keine offene Bestellung, keine offene Rechnung" }],
+    footer: geprueft ? `Konto zuletzt geprüft ${uhrDe(ue.letzterAbrufMs)} Uhr` : "",
+  };
+  return { offen, bezahlt, neu, sagen: saetze.join(" "), card };
+}
+
+/** aktion "bestellung_stand": was ist bestellt, welche Rechnung ist offen, ist die Zahlung erkannt, was ist frei. */
+export async function bestellStand(cid, body, d) {
+  const [rechnungen, bank, billing] = await Promise.all([
+    d.rechnungenLesen(cid),
+    d.bankUeberwachungLesen ? d.bankUeberwachungLesen().catch(() => null) : null,
+    d.billingLesen(cid),
+  ]);
+  const r = bestellStandAus({ rechnungen, bank, billing });
+  return { ok: true, status: "ok", offen: r.offen.length, bezahlt: r.bezahlt.length, neuImTeam: r.neu.map((k) => k.id), sagen: r.sagen, card: r.card };
+}

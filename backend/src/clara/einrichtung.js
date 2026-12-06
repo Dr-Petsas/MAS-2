@@ -35,6 +35,7 @@ import { firestoreDeps } from "./einrichtung/deps.js";
 import { nichtGebucht } from "./einrichtung/freischaltung.js";
 import { modulBestellen } from "./einrichtung/bestellen.js";
 import { kolleginFreischalten, kolleginnenStand } from "./einrichtung/kolleginnen.js";
+import { bestellStand } from "./einrichtung/bestellstand.js";
 import { erstGrundlagen, modul } from "./einrichtung/module.js";
 import { fachgruppe, mitarbeiter, praxis, praxisRoh, praxisVonMerken } from "./einrichtung/praxis.js";
 import { CLONR_FOTO_MAX, FOTO_MAX, PROFIL_ARTEN, STIMME_MAX, STIMME_MIN_S, UNTERSCHRIFT_MAX, UNTERSCHRIFT_MIN, aufsHandy, profilKarte, wavSekunden } from "./einrichtung/profil.js";
@@ -49,6 +50,7 @@ export * from "./einrichtung/cockpit.js";
 export * from "./einrichtung/deps.js";
 export * from "./einrichtung/freischaltung.js";
 export * from "./einrichtung/kolleginnen.js";
+export * from "./einrichtung/bestellstand.js";
 export * from "./einrichtung/melden.js";
 export * from "./einrichtung/module.js";
 export * from "./einrichtung/wissen.js";
@@ -169,9 +171,12 @@ export async function einrichtungZurueck(cid, undo, deps) {
   return { ok: false };
 }
 
-export const EINRICHTUNG_AKTIONEN = ["stand", "praxis", "fachgruppe", "mitarbeiter", "sprechzeiten", "zimmer", "foto", "unterschrift", "besuchsgruende", "benachrichtigungen", "modul", "modul_bestellen", "kolleginnen", "kollegin_freischalten", "clonr", "clonr_foto", "clonr_stimme", "clonr_videos", "team"];
+export const EINRICHTUNG_AKTIONEN = ["stand", "praxis", "fachgruppe", "mitarbeiter", "sprechzeiten", "zimmer", "foto", "unterschrift", "besuchsgruende", "benachrichtigungen", "modul", "modul_bestellen", "kolleginnen", "kollegin_freischalten", "bestellung_stand", "clonr", "clonr_foto", "clonr_stimme", "clonr_videos", "team"];
 /** Persoenliche Ebene: jeder fuer sich selbst, ohne Admin-Recht, aber nur mit bekanntem Sprecher. */
 export const PERSOENLICH = new Set(["sprechzeiten", "zimmer", "foto", "unterschrift", "clonr", "clonr_foto", "clonr_stimme", "clonr_videos"]);
+
+/** Kosten Geld oder nennen Betraege: nur Admin oder wer die Kontogewalt hat, immer mit bekanntem Sprecher. */
+export const GELD_AKTIONEN = new Set(["modul_bestellen", "kollegin_freischalten", "bestellung_stand"]);
 
 /** Einstieg fuer die Route. `deps` nur fuer Tests. */
 /**
@@ -187,16 +192,18 @@ export const PERSOENLICH = new Set(["sprechzeiten", "zimmer", "foto", "unterschr
  * Sprecher am gekoppelten Geraet. Schreiben darf, wer Praxis-Admin ist; den Stand darf jeder abfragen.
  * Ein aelteres Geraet ohne verknuepften Nutzer hat ein Admin gekoppelt und darf weiter wie bisher.
  */
-export function pruefeAufrufer({ auth, herkunft, aktion, operator = null, nutzer = null }) {
+export function pruefeAufrufer({ auth, herkunft, aktion, operator = null, nutzer = null, kontogewalt = false }) {
   const a = auth || {};
   const liest = s(aktion) === "stand" || s(aktion) === "modul" || s(aktion) === "team" || s(aktion) === "kolleginnen";
   const fuerMich = PERSOENLICH.has(s(aktion));
   const nameVon = (n) => (n ? [n.title, n.firstName, n.lastName].map(s).filter(Boolean).join(" ") : "");
   // Bestellen und Kolleginnen freischalten kosten Geld: nur ein bekannter Sprecher mit Admin-Recht
   // (wie der Knopf in der App, kolleginnenService.ts darfFreischalten).
-  if (s(aktion) === "modul_bestellen" || s(aktion) === "kollegin_freischalten") {
+  // Michael 06.12.2026: "der Admin nur bzw. derjenige, der Accountgewalt und Kontogewalt hat" = Admin oder der
+  // zahlende Kunde der Praxis (billing.zahlenderKunde, `kontogewalt`). Den Bestell-Stand mit Betraegen hoert derselbe Kreis.
+  if (GELD_AKTIONEN.has(s(aktion))) {
     const uid = a.kind === "user" ? s(a.userId) : s(operator?.userId);
-    const admin = a.kind === "user" ? (a.isAdmin || a.superUser) : nutzer?.isAdmin === true;
+    const admin = (a.kind === "user" ? (a.isAdmin || a.superUser) : nutzer?.isAdmin === true) || (kontogewalt === true && !!uid);
     if (!uid || (a.kind !== "user" && !nutzer)) return { ok: false, grund: "sprecher_unbekannt" };
     if (!admin) return { ok: false, grund: "nur_admin" };
     if (a.kind !== "user" && !["service", "anon", "public"].includes(a.kind)) return { ok: false, grund: "anmeldung_noetig" };
@@ -241,6 +248,7 @@ async function einrichtungAusfuehren(cid, body, { deps, mitUndo } = {}) {
   if (aktion === "team") return team(cid, b, d);
   if (aktion === "kolleginnen") return kolleginnenStand(cid, b, d);
   if (aktion === "kollegin_freischalten") return kolleginFreischalten(cid, b, d);
+  if (aktion === "bestellung_stand") return bestellStand(cid, b, d);
   if (aktion === "modul_bestellen") {
     return modulBestellen(cid, b, d, { weiter: s(b.modul) === "clonr" ? async () => (await erstGrundlagen(cid, b, d, "clonr")) || clonrMein(cid, { ...b, aktion: "clonr" }, d) : null });
   }

@@ -3,7 +3,7 @@
 import assert from "node:assert/strict";
 const {
   einrichtung, pruefeAufrufer, gebuchtAus, kolleginPreis, kolleginnenStatus, sperreAktiv, zaehleBehandler,
-  kolleginKarte, freischaltMailTexte, abrechnungSatz, KOLLEGINNEN,
+  kolleginKarte, freischaltMailTexte, abrechnungSatz, bestellStandAus, KOLLEGINNEN,
 } = await import("../src/clara/einrichtung.js");
 
 let ok = 0;
@@ -126,12 +126,46 @@ await t("Karten und Mailtexte", async () => {
   const k = kolleginKarte("sophie", { preis: 299, behandler: 1, tag: "2026-12-06" });
   assert.equal(k.items[0].text, "299 € netto im Monat für 1 Behandler");
   assert.equal(k.items[3].href, KOLLEGINNEN.sophie.seite);
-  assert.match(kolleginKarte("sophie", { preis: 299, behandler: 1, tag: "2026-12-06", admin: false }).footer, /nur ein Admin/);
+  assert.match(kolleginKarte("sophie", { preis: 299, behandler: 1, tag: "2026-12-06", admin: false }).footer, /Admin oder wer die Rechnungen bezahlt/);
   assert.match(abrechnungSatz("2026-12-21"), /Rest dieses Monats ist frei/);
   assert.match(abrechnungSatz("2026-12-20"), /anteilig ab heute/);
   const m = freischaltMailTexte({ praxis: "Praxis Test", cid: "c1", name: "Julia", aufgabe: "QM", tag: "2026-12-06", preis: 99, behandler: 1, von: "Dr. Eva Muster", email: "eva@example.org" });
   assert.match(m.intern, /^Praxis Test hat Julia \(QM\) am 2026-12-06 per Clara freigeschaltet\. 99,00 € netto im Monat für 1 Behandler, anteilig ab heute\./);
   assert.match(m.kunde, /^Hallo Dr\. Eva Muster,/);
+});
+
+await t("Kontogewalt: der zahlende Kunde darf wie ein Admin freischalten und den Bestell-Stand hoeren", async () => {
+  const lokal = { auth: { kind: "anon" }, herkunft: "lokal", operator: { userId: "u9" }, nutzer: { isAdmin: false } };
+  assert.equal(pruefeAufrufer({ ...lokal, aktion: "kollegin_freischalten" }).grund, "nur_admin");
+  assert.equal(pruefeAufrufer({ ...lokal, aktion: "kollegin_freischalten", kontogewalt: true }).ok, true);
+  assert.equal(pruefeAufrufer({ ...lokal, aktion: "bestellung_stand" }).grund, "nur_admin");
+  assert.equal(pruefeAufrufer({ ...lokal, aktion: "bestellung_stand", kontogewalt: true }).ok, true);
+  assert.equal(pruefeAufrufer({ auth: { kind: "anon" }, herkunft: "lokal", operator: null, nutzer: null, aktion: "bestellung_stand", kontogewalt: true }).grund, "sprecher_unbekannt");
+  assert.equal(pruefeAufrufer({ ...lokal, aktion: "praxis", kontogewalt: true }).grund, "nur_admin");
+});
+
+await t("Bestell-Stand: offene Rechnung, Kontopruefung, Zahlung erkannt, neu im Team; nie ein Kontostand", async () => {
+  const jetzt = new Date("2026-12-06T19:00:00Z").getTime();
+  const tag = 86400000;
+  const offen = bestellStandAus({
+    jetzt,
+    rechnungen: [{ invoiceNumber: "RE-2026-0101", amountGross: 117.81, status: "open", source: "creditKauf", createdAtMs: jetzt - 3600000, emailSentAtMs: jetzt - 3500000 }],
+    bank: { an: true, status: "ok", letzterAbrufMs: jetzt - 120000 },
+    billing: { kolleginnen: { julia: { aktiv: true, seit: "2026-12-06", quelle: "clara" }, lisa: { aktiv: true, seit: "2026-01-01", quelle: "umstellung" } } },
+  });
+  assert.match(offen.sagen, /^Für Video-Credits ist die Rechnung RE-2026-0101 über 117,81 € vom 06\.12\. offen\. Der Zahlungseingang ist noch nicht da\. Das Konto wurde zuletzt am 06\.12\. um 19:58 Uhr geprüft\./);
+  assert.match(offen.sagen, /Julia ist seit dem 06\.12\. im Team und kommt auf die nächste Monatsrechnung\.$/);
+  assert.doesNotMatch(offen.sagen, /Lisa|Kontostand|Saldo/);
+  assert.equal(offen.card.tag, "Wartet auf Zahlung");
+  assert.equal(offen.card.items.filter((i) => i.level === "warn").length, 1);
+  const knapp = bestellStandAus({ jetzt, rechnungen: [{ invoiceNumber: "RE-1", amountGross: 500, status: "open", source: "bestellung", zuNiedrig: true, eingegangen: 400 }], bank: { an: false, status: "tan_noetig" } });
+  assert.match(knapp.sagen, /Eingegangen ist bisher nur 400 €, der Rest fehlt noch\. Die automatische Kontoprüfung läuft gerade nicht/);
+  const fertig = bestellStandAus({ jetzt, rechnungen: [{ invoiceNumber: "RE-2", amountGross: 99, status: "paid", source: "creditKauf", paidAtMs: jetzt - tag }, { invoiceNumber: "RE-0", amountGross: 99, status: "paid", paidAtMs: jetzt - 90 * tag }] });
+  assert.equal(fertig.sagen, "Die Rechnung RE-2 über 99 € ist am 05.12. als bezahlt erkannt.");
+  assert.equal(fertig.card.tag, "Alles erledigt");
+  assert.equal(bestellStandAus({ jetzt }).sagen, "Es ist keine Bestellung offen und keine Rechnung unbezahlt.");
+  const d = { rechnungenLesen: async () => [], billingLesen: async () => null };
+  assert.equal((await einrichtung("c1", { aktion: "bestellung_stand" }, { deps: d })).status, "ok");
 });
 
 console.log(`kolleginnen: ${ok} ok`);

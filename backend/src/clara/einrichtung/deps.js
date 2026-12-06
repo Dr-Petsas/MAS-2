@@ -201,6 +201,30 @@ export async function firestoreDeps() {
       }
       return { schonDa: false };
     },
+    // Bestell-Stand (bestellstand.js, 06.12.2026): nur lesen, was die Plattform zu Rechnungen und Zahlung festhaelt.
+    async rechnungenLesen(cid) {
+      const ms = (x) => (x && typeof x.toDate === "function" ? x.toDate().getTime() : x ? new Date(x).getTime() || 0 : 0);
+      const snap = await db.collection("customerInvoices").where("clientId", "==", cid).get();
+      const liste = snap.docs.map((x) => {
+        const v = x.data() || {};
+        return {
+          id: x.id, invoiceNumber: s(v.invoiceNumber), amountGross: Number(v.amountGross) || 0, status: s(v.status), source: s(v.source),
+          createdAtMs: ms(v.createdAt), paidAtMs: ms(v.paidAt), emailSentAtMs: ms(v.emailSentAt), bestellungId: s(v.bestellungId),
+          zuNiedrig: v.creditKauf?.status === "betrag_zu_niedrig", eingegangen: Number(v.creditKauf?.eingegangen) || 0,
+        };
+      }).sort((a, b) => b.createdAtMs - a.createdAtMs).slice(0, 30);
+      for (const r of liste) {
+        if (r.status === "paid" || !r.bestellungId) continue;
+        const b = (await db.collection("bestellungen").doc(r.bestellungId).get()).data() || {};
+        if (b.status === "betrag_zu_niedrig") { r.zuNiedrig = true; r.eingegangen = Number(b.eingegangen) || 0; }
+      }
+      return liste;
+    },
+    async bankUeberwachungLesen() {
+      const ue = ((await db.doc("settings/banking").get()).data() || {}).ueberwachung || {};
+      const t = ue.letzterAbruf;
+      return { an: ue.an === true, status: s(ue.status), letzterAbrufMs: t && typeof t.toDate === "function" ? t.toDate().getTime() : t ? new Date(t).getTime() || 0 : 0 };
+    },
     // Zusatzmodule nur lesen (Pfade wie im Frontend): SignR-Dokumente, ClonR-Avatare, Telefon-Agenten, Self-Check-in.
     async module(cid, lid) {
       const zaehle = (q) => q.get().then((x) => x.size).catch(() => null);
