@@ -116,11 +116,33 @@ export function kolleginnenStatus(billing, kalender = [], jetzt = new Date()) {
  * Deshalb nur im Kolleginnen-Tarif, und fuer eine Testpraxis per MAS_KOLLEGINNEN_SPERRE=<clientId,...>.
  * MAS_KOLLEGINNEN_SPERRE=aus schaltet die Sperre ueberall ab (Not-Aus).
  */
-export function sperreAktiv(cid, billing, env = process.env) {
+export function sperreAktiv(cid, billing, env = process.env, jetzt = new Date()) {
   const schalter = s(env.MAS_KOLLEGINNEN_SPERRE);
   if (schalter === "aus") return false;
   if (schalter.split(",").map(s).filter(Boolean).includes(s(cid))) return true;
+  if (probeOhne(cid, env, jetzt).size) return true;
   return tarifVon(billing) === "kolleginnen";
+}
+
+/**
+ * Test-Schalter fuer eine Praxis, die schon alles gebucht hat (Michael 06.12.2026: er will die Bestellung in der eigenen
+ * Praxis am Handy ausprobieren): MAS_KOLLEGINNEN_PROBE_OHNE="<clientId>:<kollegin>[+<kollegin>]@<Ende als ISO-Zeit>".
+ * Bis zum Ende gilt die genannte Kollegin dort fuer Clara als nicht gebucht, und die Sperre greift in dieser Praxis.
+ * Wirkt nur im Probe-Modus (MAS_BESTELLEN_PROBE=1, es wird nichts gebucht oder berechnet) und nur mit gueltigem Ende:
+ * so kann der Schalter nicht versehentlich stehen bleiben. An den Buchungen der Praxis aendert er nichts.
+ */
+export function probeOhne(cid, env = process.env, jetzt = new Date()) {
+  const leer = new Set();
+  if (s(env.MAS_BESTELLEN_PROBE) !== "1") return leer;
+  for (const eintrag of s(env.MAS_KOLLEGINNEN_PROBE_OHNE).split(";").map(s).filter(Boolean)) {
+    const [vorn, ende] = eintrag.split("@").map(s);
+    const trenn = vorn.indexOf(":");
+    if (trenn < 1 || vorn.slice(0, trenn) !== s(cid)) continue;
+    const bis = Date.parse(ende || "");
+    if (!Number.isFinite(bis) || jetzt.getTime() >= bis) continue;
+    return new Set(vorn.slice(trenn + 1).split("+").map(s).filter(istKolleginId));
+  }
+  return leer;
 }
 
 const behandlerText = (n) => `${n} ${n === 1 ? "Behandler" : "Behandler"}`;
@@ -229,6 +251,7 @@ export function bestellKarte(b, { fertig = false } = {}) {
 async function lage(cid, d) {
   const [billing, kalender] = await Promise.all([d.billingLesen(cid), d.alleKalender(cid)]);
   const status = kolleginnenStatus(billing, kalender);
+  for (const id of probeOhne(cid)) status[id] = { gebucht: false, quelle: null };
   const behandler = zaehleBehandler(kalender, billing?.behandlerAusgenommen || []);
   return { billing: billing || {}, kalender, status, behandler };
 }

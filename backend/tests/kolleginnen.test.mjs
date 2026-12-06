@@ -2,7 +2,7 @@
 // Ohne Firestore: alle Zugriffe ueber eine Attrappe.
 import assert from "node:assert/strict";
 const {
-  einrichtung, pruefeAufrufer, gebuchtAus, kolleginPreis, kolleginnenStatus, sperreAktiv, zaehleBehandler,
+  einrichtung, pruefeAufrufer, gebuchtAus, kolleginPreis, kolleginnenStatus, sperreAktiv, probeOhne, zaehleBehandler,
   kolleginKarte, bestellKarte, bestellPosten, rechnungAnAus, kolleginnenBestellMailTexte, bestellungUnterschreiben, BESTELLUNG_GILT_MS,
   abrechnungSatz, bestellStandAus, KOLLEGINNEN,
   ausstellerAus, blattAus, bestellPdf, bestellRahmen, mitUst, euro, zusageSatz, AUSSTELLER_VORGABE, RECHT_LINKS,
@@ -82,6 +82,35 @@ await t("Sperre nur im Kolleginnen-Tarif oder fuer eine Testpraxis; Not-Aus", as
   assert.equal(sperreAktiv("c1", { tarif: "kolleginnen" }, {}), true);
   assert.equal(sperreAktiv("c1", {}, { MAS_KOLLEGINNEN_SPERRE: "c0, c1" }), true);
   assert.equal(sperreAktiv("c1", { tarif: "kolleginnen" }, { MAS_KOLLEGINNEN_SPERRE: "aus" }), false);
+});
+
+await t("Test-Schalter: Kollegin gilt bis zum Ende als nicht gebucht, nur im Probe-Modus, nur fuer diese Praxis", async () => {
+  const vor = new Date("2026-12-06T22:00:00+01:00"), nach = new Date("2026-12-07T01:00:00+01:00");
+  const env = { MAS_BESTELLEN_PROBE: "1", MAS_KOLLEGINNEN_PROBE_OHNE: "c1:bianca+julia+unsinn@2026-12-07T00:30:00+01:00" };
+  assert.deepEqual([...probeOhne("c1", env, vor)], ["bianca", "julia"]);
+  assert.equal(sperreAktiv("c1", {}, env, vor), true);
+  assert.equal(probeOhne("c1", env, nach).size, 0, "nach dem Ende von selbst aus");
+  assert.equal(sperreAktiv("c1", {}, env, nach), false);
+  assert.equal(probeOhne("c2", env, vor).size, 0, "andere Praxis merkt nichts");
+  assert.equal(sperreAktiv("c2", {}, env, vor), false);
+  assert.equal(probeOhne("c1", { ...env, MAS_BESTELLEN_PROBE: "" }, vor).size, 0, "ohne Probe-Modus wirkungslos");
+  assert.equal(probeOhne("c1", { MAS_BESTELLEN_PROBE: "1", MAS_KOLLEGINNEN_PROBE_OHNE: "c1:bianca" }, vor).size, 0, "ohne Ende wirkungslos");
+  assert.equal(sperreAktiv("c1", {}, { ...env, MAS_KOLLEGINNEN_SPERRE: "aus" }, vor), false, "Not-Aus gilt weiter");
+
+  // Im Stand der Praxis: Bianca fehlt, obwohl sie gebucht ist; an den Buchungen aendert sich nichts.
+  const { deps, zustand } = attrappe({ tarif: "kolleginnen", kolleginnen: { clara: { aktiv: true }, bianca: { aktiv: true } } });
+  const alt = { p: process.env.MAS_BESTELLEN_PROBE, o: process.env.MAS_KOLLEGINNEN_PROBE_OHNE };
+  process.env.MAS_BESTELLEN_PROBE = "1";
+  process.env.MAS_KOLLEGINNEN_PROBE_OHNE = `c1:bianca@${new Date(Date.now() + 3600e3).toISOString()}`;
+  try {
+    const r = await einrichtung("c1", { aktion: "kolleginnen" }, { deps });
+    assert.equal(r.team.bianca, false);
+    assert.equal(r.team.clara, true);
+    assert.equal(r.sperre, true);
+  } finally {
+    for (const [k, v] of [["MAS_BESTELLEN_PROBE", alt.p], ["MAS_KOLLEGINNEN_PROBE_OHNE", alt.o]]) { if (v === undefined) delete process.env[k]; else process.env[k] = v; }
+  }
+  void zustand;
 });
 
 await t("Stand: wer dabei ist, wer fehlt, mit Preis", async () => {
