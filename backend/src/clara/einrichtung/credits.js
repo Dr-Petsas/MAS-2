@@ -99,14 +99,17 @@ export function creditBestellKarte(b, { fertig = false } = {}) {
   ];
   if (fertig) {
     const wann = b.unterschriebenAmMs ? ` am ${datumDe(heuteIso(new Date(b.unterschriebenAmMs)))} um ${uhrDe(b.unterschriebenAmMs)} Uhr` : "";
+    const probe = b.probe === true;  // Probelauf: nichts gutgeschrieben, also auch nichts so melden
     return {
-      kind: "bestellung_unterschrift", bestellId: s(b.id), offen: false, tag: "Gutgeschrieben", title: "Bestellung",
-      subtitle: `vom ${datumDe(b.tag)}`, heading: "Unterschrieben und gutgeschrieben",
+      kind: "bestellung_unterschrift", bestellId: s(b.id), offen: false, tag: probe ? "Probelauf" : "Gutgeschrieben", title: "Bestellung",
+      subtitle: `vom ${datumDe(b.tag)}`, heading: probe ? "Unterschrieben (Probelauf)" : "Unterschrieben und gutgeschrieben",
       items: [
-        { level: "ok", icon: "check", text: `${zahl(b.credits)} Video-Credits sind ab sofort da` },
+        probe
+          ? { level: "warn", icon: "clock", text: "Probelauf: die Video-Credits sind nicht gutgeschrieben, es wird nichts berechnet" }
+          : { level: "ok", icon: "check", text: `${zahl(b.credits)} Video-Credits sind ab sofort da` },
         { level: "ok", icon: "doc", text: `Unterschrieben${wann}${b.von ? ` von ${b.von}` : ""}` },
         ...fest,
-        { level: "info", icon: "mail", text: "Bestätigung kommt per E-Mail" },
+        ...(probe ? [] : [{ level: "info", icon: "mail", text: "Bestätigung kommt per E-Mail" }]),
       ],
       footer: "Bestellt per Clara, mit Unterschrift",
     };

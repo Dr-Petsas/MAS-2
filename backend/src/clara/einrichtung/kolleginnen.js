@@ -221,14 +221,18 @@ export function bestellKarte(b, { fertig = false } = {}) {
   ];
   if (fertig) {
     const wann = b.unterschriebenAmMs ? ` am ${datumDe(heuteIso(new Date(b.unterschriebenAmMs)))} um ${uhrDe(b.unterschriebenAmMs)} Uhr` : "";
+    // Probelauf (MAS_BESTELLEN_PROBE, steht an der Bestellung): die Karte darf nichts als freigeschaltet melden.
+    const probe = b.probe === true;
     return {
-      kind: "bestellung_unterschrift", bestellId: s(b.id), offen: false, tag: "Neu im Team", title: "Bestellung",
-      subtitle: `vom ${datumDe(b.tag)}`, heading: "Unterschrieben und freigeschaltet",
+      kind: "bestellung_unterschrift", bestellId: s(b.id), offen: false, tag: probe ? "Probelauf" : "Neu im Team", title: "Bestellung",
+      subtitle: `vom ${datumDe(b.tag)}`, heading: probe ? "Unterschrieben (Probelauf)" : "Unterschrieben und freigeschaltet",
       items: [
-        { level: "ok", icon: "check", text: `${und(posten.map((p) => p.name))} ${mehrere ? "sind" : "ist"} ab sofort in eurem Team` },
+        probe
+          ? { level: "warn", icon: "clock", text: `Probelauf: ${und(posten.map((p) => p.name))} ${mehrere ? "sind" : "ist"} nicht freigeschaltet, es wird nichts berechnet` }
+          : { level: "ok", icon: "check", text: `${und(posten.map((p) => p.name))} ${mehrere ? "sind" : "ist"} ab sofort in eurem Team` },
         { level: "ok", icon: "doc", text: `Unterschrieben${wann}${b.von ? ` von ${b.von}` : ""}` },
         ...fest,
-        { level: "info", icon: "mail", text: "Bestätigung kommt per E-Mail" },
+        ...(probe ? [] : [{ level: "info", icon: "mail", text: "Bestätigung kommt per E-Mail" }]),
       ],
       footer: "Bestellt per Clara, mit Unterschrift",
     };
@@ -246,6 +250,21 @@ export function bestellKarte(b, { fertig = false } = {}) {
       erfolg: `${und(posten.map((p) => p.name))} ${mehrere ? "sind" : "ist"} damit sofort freigeschaltet.`,
     }),
   };
+}
+
+/**
+ * Was das Handy nach der Unterschrift feiert (Michael 06.12.2026: "es fehlt noch eine Bestaetigung der Bestellung ...
+ * eine Animation wie auf der Homepage, wenn jemand ins Team kommt, aber im Flipscreen-Design"). Rein, damit testbar:
+ * wer neu dazukommt, wer schon im Team ist (fuer den Kreis um Clara), und ob es nur ein Probelauf war.
+ */
+export function feierAus(b, status = {}) {
+  const probe = b?.probe === true;
+  if (s(b?.art) === "credits") return { art: "credits", probe, credits: Number(b.credits) || 0 };
+  const neu = (b?.kolleginnen || []).filter((p) => istKolleginId(p?.id)).map((p) => ({ id: p.id, name: KOLLEGINNEN[p.id].name, rolle: KOLLEGINNEN[p.id].rolle }));
+  if (!neu.length) return null;
+  const neuIds = new Set(neu.map((k) => k.id));
+  const team = KOLLEGIN_IDS.filter((id) => id !== "clara" && !neuIds.has(id) && status[id]?.gebucht).map((id) => ({ id, name: KOLLEGINNEN[id].name }));
+  return { art: "kolleginnen", probe, neu, team };
 }
 
 async function lage(cid, d) {
@@ -398,7 +417,10 @@ export async function bestellungUnterschreiben(cid, uid, eingabe, d, jetzt = Dat
     throw e;
   }
   const fertig = { ...b, id: bestellId, status: "unterschrieben", unterschriebenAmMs: jetzt };
-  return { ok: true, art: "bestellung", bestellId, freigeschaltet: r?.freigeschaltet || [], credits: r?.credits || 0, card: art.karte(fertig, { fertig: true }) };
+  // Fuer die Bestaetigung auf dem Handy: wer ist jetzt im Team. Schlaegt das Lesen fehl, bleibt die Bestellung gueltig.
+  let feier = null;
+  try { feier = feierAus(fertig, s(b.art) === "credits" ? {} : (await lage(cid, d)).status); } catch { feier = feierAus(fertig, {}); }
+  return { ok: true, art: "bestellung", bestellId, freigeschaltet: r?.freigeschaltet || [], credits: r?.credits || 0, card: art.karte(fertig, { fertig: true }), ...(feier ? { feier } : {}) };
 }
 bestellArt("kolleginnen", { karte: bestellKarte, abschliessen: "bestellungAbschliessen" });
 

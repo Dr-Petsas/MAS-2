@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 const {
   einrichtung, pruefeAufrufer, gebuchtAus, kolleginPreis, kolleginnenStatus, sperreAktiv, probeOhne, zaehleBehandler,
   kolleginKarte, bestellKarte, bestellPosten, rechnungAnAus, kolleginnenBestellMailTexte, bestellungUnterschreiben, BESTELLUNG_GILT_MS,
-  abrechnungSatz, bestellStandAus, KOLLEGINNEN,
+  abrechnungSatz, bestellStandAus, feierAus, KOLLEGINNEN,
   ausstellerAus, blattAus, bestellPdf, bestellRahmen, mitUst, euro, zusageSatz, AUSSTELLER_VORGABE, RECHT_LINKS,
   creditVorrat, creditRegeln, paketPreis, videoMinuten, creditBestellKarte, creditBestellMailTexte, creditBezeichnung, CREDIT_PAKETE,
 } = await import("../src/clara/einrichtung.js");
@@ -309,7 +309,38 @@ await t("Bestell-Stand: Bestellung wartet auf Unterschrift, danach neu im Team",
   const nach = await einrichtung("c1", { aktion: "bestellung_stand" }, { deps: d });
   assert.equal(nach.wartetAufUnterschrift, 0);
   assert.deepEqual(nach.neuImTeam, ["julia"]);
-  assert.match(nach.sagen, /^Julia ist seit dem \d\d\.\d\d\. im Team und kommt auf die nächste Monatsrechnung\.$/);
+  // Michael 06.12.2026: "es fehlt noch eine Bestätigung der Bestellung ... im Gespräch": gleich nach der Unterschrift.
+  assert.equal(nach.sagen, "Geschafft, deine Unterschrift ist da. Willkommen im Team, Julia! Sie ist ab sofort für euch da und kommt auf die nächste Monatsrechnung. Die Bestätigung kommt per E-Mail.");
+  assert.equal(nach.ebenUnterschrieben, 1);
+});
+
+await t("Bestätigung nach der Unterschrift: Satz von Clara und Feier auf dem Handy; im Probelauf wird nichts als freigeschaltet gemeldet", async () => {
+  const jetzt = new Date("2026-12-06T22:10:00Z").getTime();
+  const marie = { id: "b1", art: "kolleginnen", status: "unterschrieben", unterschriebenAmMs: jetzt - 60000, amMs: jetzt - 120000, tag: "2026-12-06", summe: 123.75, behandler: 2,
+    kolleginnen: [{ id: "marie", name: "Marie", aufgabe: "Personal", preis: 123.75 }] };
+  const echt = bestellStandAus({ jetzt, bestellungen: [marie], billing: { kolleginnen: { marie: { aktiv: true, seit: "2026-12-06", quelle: "clara" } } } });
+  assert.equal(echt.sagen, "Geschafft, deine Unterschrift ist da. Willkommen im Team, Marie! Sie ist ab sofort für euch da und kommt auf die nächste Monatsrechnung. Die Bestätigung kommt per E-Mail.");
+  const probe = bestellStandAus({ jetzt, bestellungen: [{ ...marie, probe: true }] });
+  assert.equal(probe.sagen, "Deine Unterschrift ist angekommen. Das war ein Probelauf: Marie ist nicht freigeschaltet, und es wird nichts berechnet.");
+  assert.doesNotMatch(probe.sagen, /Willkommen|ab sofort/);
+  const zwei = bestellStandAus({ jetzt, bestellungen: [{ ...marie, kolleginnen: [...marie.kolleginnen, { id: "julia", name: "Julia", aufgabe: "QM", preis: 123.75 }] }] });
+  assert.match(zwei.sagen, /^Geschafft, deine Unterschrift ist da\. Willkommen im Team, Marie und Julia! Sie sind ab sofort für euch da und kommen auf die nächste Monatsrechnung\./);
+  // Nach einer halben Stunde ist es keine Neuigkeit mehr: dann der gewohnte Satz zum Stand.
+  const spaeter = bestellStandAus({ jetzt: jetzt + 45 * 60000, bestellungen: [marie], billing: { kolleginnen: { marie: { aktiv: true, seit: "2026-12-06", quelle: "clara" } } } });
+  assert.match(spaeter.sagen, /^Marie ist seit dem 06\.12\. im Team und kommt auf die nächste Monatsrechnung\.$/);
+  const credits = { id: "c9", art: "credits", status: "unterschrieben", unterschriebenAmMs: jetzt - 60000, amMs: jetzt - 120000, credits: 600, preis: 99, probe: true };
+  assert.equal(bestellStandAus({ jetzt, bestellungen: [credits] }).sagen, "Deine Unterschrift ist angekommen. Das war ein Probelauf: Die Video-Credits sind nicht gutgeschrieben, und es wird nichts berechnet.");
+  // Feier auf dem Handy: wer neu ist, wer schon da ist (ohne Clara und ohne die Neue), ob Probelauf.
+  const status = { clara: { gebucht: true }, bianca: { gebucht: true }, lisa: { gebucht: false }, marie: { gebucht: true } };
+  assert.deepEqual(feierAus(marie, status), { art: "kolleginnen", probe: false, neu: [{ id: "marie", name: "Marie", rolle: KOLLEGINNEN.marie.rolle }], team: [{ id: "bianca", name: "Bianca" }] });
+  assert.equal(feierAus({ ...marie, probe: true }, status).probe, true);
+  assert.deepEqual(feierAus(credits, {}), { art: "credits", probe: true, credits: 600 });
+  assert.equal(feierAus({ art: "kolleginnen", kolleginnen: [] }, status), null);
+  // Karte nach der Unterschrift: im Probelauf steht dort nicht "freigeschaltet".
+  const karteProbe = bestellKarte({ ...marie, probe: true }, { fertig: true });
+  assert.equal(karteProbe.tag, "Probelauf");
+  assert.doesNotMatch(JSON.stringify(karteProbe), /ab sofort in eurem Team|und freigeschaltet|Bestätigung kommt/);
+  assert.equal(bestellKarte(marie, { fertig: true }).tag, "Neu im Team");
 });
 
 await t("Bestell-Stand: offene Rechnung, Kontopruefung, Zahlung erkannt, neu im Team; nie ein Kontostand", async () => {

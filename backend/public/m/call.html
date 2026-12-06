@@ -787,6 +787,7 @@
     import { mountClaraChat, renderOverviewCard } from "/m/clara-chat.js?v=karten-23";
     import { mountLisaLive } from "/m/lisa-live.js?v=9";
     import { bindCrewChips } from "/m/crew.js?v=1";
+    import { feierZeigen } from "/m/feier.js?v=1";
 
     const qs = new URLSearchParams(location.search);
     // STORE_KEY = zuletzt benutzte Kopplung, DEVICES_KEY = alle Kopplungen dieses
@@ -1503,6 +1504,8 @@
         try { sessionStorage.setItem(CARDS_KEY, JSON.stringify(deck)); } catch {}
         renderDeck();
         pfSchliessen();
+        // Bestaetigung auf dem Flipscreen (Michael 06.12.2026): die neue Kollegin kommt ins Team, wie auf der Homepage.
+        if (d.feier) { try { feierZeigen(d.feier); } catch (e) { console.warn("feier", e); } }
         // Unterschriebene Bestellung: Clara erfaehrt es als Satz (wie gesprochen) und bestaetigt, wer jetzt im Team ist.
         if (card.kind === "bestellung_unterschrift") document.dispatchEvent(new CustomEvent("clara-sagen", { detail: { text: "Ich habe die Bestellung unterschrieben." } }));
       } catch (e) {

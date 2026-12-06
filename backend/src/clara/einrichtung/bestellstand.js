@@ -22,6 +22,9 @@ const uhrDe = (ms) => (ms ? new Date(ms).toLocaleTimeString("de-DE", { hour: "2-
 const isoDe = (iso) => (/^\d{4}-\d{2}-\d{2}/.test(s(iso)) ? `${iso.slice(8, 10)}.${iso.slice(5, 7)}.` : "");
 const WOFUER = { bestellung: "eure Bestellung", creditKauf: "Video-Credits", billingRun: "die Monatsrechnung", hardwareForm: "Hardware" };
 const NEU_TAGE = 30;
+// So lange nach der Unterschrift bestaetigt Clara die Bestellung ausdruecklich ("Willkommen im Team").
+const FRISCH_MS = 30 * 60 * 1000;
+const und = (namen) => (namen.length > 1 ? `${namen.slice(0, -1).join(", ")} und ${namen[namen.length - 1]}` : namen[0] || "");
 const zahl = (n) => Number(n).toLocaleString("de-DE");
 
 /** Rein, damit testbar: aus den gelesenen Daten Stand, Satz und Karte. */
@@ -43,6 +46,31 @@ export function bestellStandAus({ rechnungen = [], bank = null, billing = null, 
 
   const saetze = [];
   const items = [];
+  // Eben unterschrieben (Michael 06.12.2026: "es fehlt noch eine Bestaetigung der Bestellung ... im Gespraech"): Clara
+  // bestaetigt es als Erstes. Im Probelauf (probe steht an der Bestellung) ist nichts freigeschaltet: das sagt sie dann.
+  const frisch = bestellungen.filter((b) => b && ["kolleginnen", "credits"].includes(b.art) && b.status === "unterschrieben" && jetzt - (Number(b.unterschriebenAmMs) || 0) < FRISCH_MS)
+    .sort((a, b) => (b.unterschriebenAmMs || 0) - (a.unterschriebenAmMs || 0)).slice(0, 1);
+  const begruesst = new Set();
+  for (const b of frisch) {
+    if (b.art === "credits") {
+      if (b.probe !== true) continue; // echt: der Satz "gutgeschrieben" kommt unten
+      saetze.push("Deine Unterschrift ist angekommen. Das war ein Probelauf: Die Video-Credits sind nicht gutgeschrieben, und es wird nichts berechnet.");
+      items.push({ level: "warn", icon: "clock", text: `Probelauf: ${zahl(b.credits)} Video-Credits unterschrieben, nichts gutgeschrieben` });
+      continue;
+    }
+    const posten = (b.kolleginnen || []).filter((p) => s(p.name));
+    const namen = und(posten.map((p) => s(p.name)));
+    if (!namen) continue;
+    const mehrere = posten.length > 1;
+    if (b.probe === true) {
+      saetze.push(`Deine Unterschrift ist angekommen. Das war ein Probelauf: ${namen} ${mehrere ? "sind" : "ist"} nicht freigeschaltet, und es wird nichts berechnet.`);
+      items.push({ level: "warn", icon: "clock", text: `Probelauf: Bestellung ${namen} unterschrieben, nichts freigeschaltet` });
+    } else {
+      saetze.push(`Geschafft, deine Unterschrift ist da. Willkommen im Team, ${namen}! ${mehrere ? "Sie sind" : "Sie ist"} ab sofort für euch da und ${mehrere ? "kommen" : "kommt"} auf die nächste Monatsrechnung. Die Bestätigung kommt per E-Mail.`);
+      items.push({ level: "ok", icon: "check", text: `Neu im Team: ${namen}, unterschrieben um ${uhrDe(b.unterschriebenAmMs)} Uhr` });
+      for (const p of posten) begruesst.add(s(p.id));
+    }
+  }
   // Bestellung bei Clara, die noch nicht unterschrieben ist: nichts freigeschaltet, nichts berechnet.
   const wartet = bestellungen.filter((b) => b && ["kolleginnen", "credits"].includes(b.art) && b.status === "wartet" && jetzt - (Number(b.amMs) || 0) <= BESTELLUNG_GILT_MS);
   for (const b of wartet.slice(0, 2)) {
@@ -58,7 +86,7 @@ export function bestellStandAus({ rechnungen = [], bank = null, billing = null, 
     items.push({ level: "warn", icon: "doc", text: `Bestellung ${namen}: Unterschrift fehlt noch` });
   }
   // Unterschriebene Credit-Bestellungen der letzten 30 Tage: gutgeschrieben, kommen auf die Monatsrechnung.
-  const creditsNeu = bestellungen.filter((b) => b && b.art === "credits" && b.status === "unterschrieben" && jetzt - (Number(b.unterschriebenAmMs) || 0) < NEU_TAGE * 86400000)
+  const creditsNeu = bestellungen.filter((b) => b && b.art === "credits" && b.probe !== true && b.status === "unterschrieben" && jetzt - (Number(b.unterschriebenAmMs) || 0) < NEU_TAGE * 86400000)
     .sort((a, b) => (b.unterschriebenAmMs || 0) - (a.unterschriebenAmMs || 0));
   for (const r of offen.slice(0, 3)) {
     const was = WOFUER[r.source] || "eine Rechnung";
@@ -81,6 +109,7 @@ export function bestellStandAus({ rechnungen = [], bank = null, billing = null, 
     items.push({ level: "ok", icon: "euro", text: `Bezahlt: ${r.invoiceNumber}, ${euro(r.amountGross)}, am ${tagDe(r.paidAtMs)}` });
   }
   for (const k of neu) {
+    if (begruesst.has(k.id)) continue; // eben schon begruesst
     saetze.push(`${k.name} ist seit dem ${isoDe(k.seit)} im Team und kommt auf die nächste Monatsrechnung.`);
     items.push({ level: "ok", icon: "person", text: `${k.name}: freigeschaltet am ${isoDe(k.seit)}, über die Monatsrechnung` });
   }
@@ -95,7 +124,7 @@ export function bestellStandAus({ rechnungen = [], bank = null, billing = null, 
     heading: "Stand", items: items.length ? items : [{ level: "ok", icon: "check", text: "Keine offene Bestellung, keine offene Rechnung" }],
     footer: geprueft ? `Konto zuletzt geprüft ${uhrDe(ue.letzterAbrufMs)} Uhr` : "",
   };
-  return { offen, bezahlt, neu, wartet, creditsNeu, sagen: saetze.join(" "), card };
+  return { offen, bezahlt, neu, wartet, creditsNeu, frisch, sagen: saetze.join(" "), card };
 }
 
 /** aktion "bestellung_stand": was ist bestellt, welche Rechnung ist offen, ist die Zahlung erkannt, was ist frei. */
@@ -107,5 +136,5 @@ export async function bestellStand(cid, body, d) {
     d.bestellungenSeit ? d.bestellungenSeit(cid, Date.now() - NEU_TAGE * 86400000).catch(() => []) : [],
   ]);
   const r = bestellStandAus({ rechnungen, bank, billing, bestellungen });
-  return { ok: true, status: "ok", offen: r.offen.length, bezahlt: r.bezahlt.length, wartetAufUnterschrift: r.wartet.length, neuImTeam: r.neu.map((k) => k.id), creditsNeu: r.creditsNeu.reduce((n, b) => n + (Number(b.credits) || 0), 0), sagen: r.sagen, card: r.card };
+  return { ok: true, status: "ok", offen: r.offen.length, bezahlt: r.bezahlt.length, wartetAufUnterschrift: r.wartet.length, neuImTeam: r.neu.map((k) => k.id), creditsNeu: r.creditsNeu.reduce((n, b) => n + (Number(b.credits) || 0), 0), ebenUnterschrieben: r.frisch.length, sagen: r.sagen, card: r.card };
 }
