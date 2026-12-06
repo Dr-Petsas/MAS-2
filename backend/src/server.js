@@ -56,6 +56,7 @@ import { qwenTtsProxy } from "./routes/qwenTtsProxy.js";
 import { qwenAsrProxy } from "./routes/qwenAsrProxy.js";
 import { voiceEnhanceProxy } from "./routes/voiceEnhanceProxy.js";
 import lisaV8Proxy from "./routes/lisaV8Proxy.js";
+import { createLlmRouter } from "./routes/llmProxy.js";
 import { DEFAULT_CLIENT_ID, PUBLIC_BASE_URL, resolveClientId } from "./routes/_shared.js";
 import { herkunft, programm, seite } from "./zugang.js";
 import { fuerAlleMandanten } from "./tenants.js";
@@ -73,6 +74,9 @@ app.use("/qwen-asr", qwenAsrProxy);
 app.use("/voice-enhance", voiceEnhanceProxy);
 // Lisa V8 (Auftragsannahme im LAN) fuer die Plattform. VOR express.json: der Koerper geht roh durch.
 app.use("/lisa-v8", lisaV8Proxy);
+// LLM-Zugang fuer die Cloud Functions (Qwen + Vektoren, eigener Schluessel LLM_SERVICE_TOKEN).
+// VOR express.json und VOR der Anmeldung: die Route prueft ihren Schluessel selbst und liest den Koerper selbst.
+app.use("/llm/v1", createLlmRouter());
 // 25mb: Nadines Composer erlaubt bis 15 MB Anhaenge pro Mail; base64 in JSON
 // blaeht das auf ~20 MB auf. Mit dem alten 8mb-Limit scheiterte /mail/send ab
 // ~6 MB echter Dateigroesse mit einem nichtssagenden HTTP 413.
