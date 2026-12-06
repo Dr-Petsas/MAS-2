@@ -144,6 +144,63 @@ export async function firestoreDeps() {
         console.warn("[einrichtung] Bestellmail fehlgeschlagen:", e?.message || e);
       }
     },
+    // KI-Kolleginnen (kolleginnen.js, 06.12.2026): Billing-Dokument und alle Kalender aller Standorte fuer den Preis.
+    async billingLesen(cid) {
+      const x = await client(cid).collection("settings").doc("billing").get();
+      return x.exists ? x.data() : null;
+    },
+    async alleKalender(cid) {
+      const locs = await client(cid).collection("locations").get();
+      const out = [];
+      for (const l of locs.docs) {
+        const cals = await l.ref.collection("calendars").get();
+        for (const c of cals.docs) {
+          const d = c.data() || {};
+          out.push({ id: c.id, internal: d.internal === true, isDeleted: d.isDeleted === true, license: d.license });
+        }
+      }
+      return out;
+    },
+    // Kollegin freischalten, erst nach Ja des Admins: schreibt genau, was der Knopf in der App schreibt
+    // (pickadoc-platform kolleginnenService.ts kolleginFreischalten), nur mit quelle "clara". Pruefung in der
+    // Transaktion, damit nichts doppelt gebucht wird. Mail an Pickadoc wie die App, Bestaetigung an den Besteller.
+    // Notaus/Probe: MAS_BESTELLEN_PROBE=1 (nichts schreiben, Mails nur mit [TEST] an Pickadoc).
+    async kolleginFreischalten(cid, b) {
+      const probe = process.env.MAS_BESTELLEN_PROBE === "1";
+      const { kolleginnenStatus } = await import("./kolleginnen.js");
+      const ref = client(cid).collection("settings").doc("billing");
+      const kalender = await this.alleKalender(cid);
+      if (!probe) {
+        const schonDa = await db.runTransaction(async (tx) => {
+          const billing = (await tx.get(ref)).data() || {};
+          if (billing.gesperrt === true) throw new Error("praxis_gesperrt");
+          if (kolleginnenStatus(billing, kalender)[b.id].gebucht) return true;
+          tx.set(ref, { kolleginnen: { [b.id]: { aktiv: true, seit: b.tag, quelle: "clara", gebuchtVon: b.userId } } }, { merge: true });
+          return false;
+        });
+        if (schonDa) return { schonDa: true };
+      }
+      for (const k of gebuchtGemerkt.keys()) if (k.startsWith(`${cid}|`)) gebuchtGemerkt.delete(k);
+      await client(cid).collection("modulBestellungen").add({ art: "kollegin", kollegin: b.id, preisMonat: b.preis, behandler: b.behandler, userId: b.userId, von: b.von, quelle: "clara", amMs: Date.now(), probe });
+      try {
+        const { freischaltMailTexte } = await import("./kolleginnen.js");
+        const { listAccounts } = await import("../../mail/accounts.js");
+        const { sendMail } = await import("../../mail/mailbox.js");
+        const { DEMO_MANDANT } = await import("../../demo/tor.js");
+        const konto = (await listAccounts(DEMO_MANDANT).catch(() => [])).find((k) => k.id);
+        if (!konto) return { schonDa: false };
+        const standort = await hauptStandort(cid, this);
+        const praxis = s(standort?.name) || cid;
+        const { intern, kunde } = freischaltMailTexte({ praxis, cid, ...b });
+        const pickadoc = (process.env.DEMO_LEAD_MAIL || "info@pickadoc.de").trim();
+        const vor = probe ? "[TEST] " : "";
+        await sendMail(DEMO_MANDANT, konto.id, { to: [pickadoc], subject: `${vor}Freigeschaltet: ${b.name} bei ${praxis}`, text: (probe ? "PROBE: nichts freigeschaltet, nichts abrechnen.\n\n" : "") + intern });
+        if (b.email) await sendMail(DEMO_MANDANT, konto.id, { to: [probe ? pickadoc : b.email], subject: `${vor}Ihre Bestellung: ${b.name} ist freigeschaltet`, text: (probe ? `PROBE, ginge an ${b.email}:\n\n` : "") + kunde });
+      } catch (e) {
+        console.warn("[einrichtung] Freischalt-Mail fehlgeschlagen:", e?.message || e);
+      }
+      return { schonDa: false };
+    },
     // Zusatzmodule nur lesen (Pfade wie im Frontend): SignR-Dokumente, ClonR-Avatare, Telefon-Agenten, Self-Check-in.
     async module(cid, lid) {
       const zaehle = (q) => q.get().then((x) => x.size).catch(() => null);

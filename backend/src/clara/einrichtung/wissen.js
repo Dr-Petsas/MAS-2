@@ -33,6 +33,9 @@ export const WISSEN = {
   team: "Team lesen: zu jeder Person aus den Einstellungen Rolle, Zimmer, Kalender, Sprechzeiten und ob Foto und Unterschrift hinterlegt sind. Ändern geht für die eigenen Sachen per Clara, für andere am PC unter Einstellungen.",
   modul: "Module: Zusatzbausteine wie ClonR, Telefon oder Self-Check-in. Eingerichtet wird nur, was gebucht ist; nicht Gebuchtes kann Clara mit Preis zur Bestellung anbieten.",
   modul_bestellen: "Modul bestellen: nur Praxis-Admins; Clara nennt den Preis und bestellt erst nach einem klaren Ja. Das Pickadoc-Team bekommt eine Mail.",
+  // kolleginnen.js (06.12.2026): wie der Knopf "Freischalten" in der App (kolleginnenService.ts)
+  kolleginnen: "KI-Kolleginnen: Clara (Kalender), Bianca (Telefon), Lisa (Recall), Nadine (Post), Lena (Doku), Sophie (Abrechnung), Julia (QM), Marie (Personal), Vera (Videos), Diana (Marketing). Jede Praxis bucht, wen sie braucht; nicht Gebuchte kann Clara mit Preis zum Freischalten anbieten.",
+  kollegin_freischalten: "Kollegin freischalten: nur Praxis-Admins; Clara nennt Preis und Abrechnung und schaltet erst nach einem klaren Ja frei. Die Kollegin ist sofort im Team, bezahlt wird über die Monatsrechnung (bis zum 20. anteilig ab heute, danach ist der Rest des Monats frei), beim einzelnen Nachbuchen gibt es keinen Rabatt. Pickadoc und der Besteller bekommen eine Mail. Abbestellen geht per E-Mail an Pickadoc.",
 };
 
 /** Alles Wissen am Stueck (fuer den Stand beim Einstieg): Clara kennt dann jede Aktion, bevor sie sie ruft. */

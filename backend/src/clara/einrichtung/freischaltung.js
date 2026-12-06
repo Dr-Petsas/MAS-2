@@ -4,6 +4,7 @@
 // resolvePickadocAccess, plus Testabo aus trialService.ts): Billing-Pakete, Behandler-Lizenzen, Superuser-Schalter.
 // Laesst sich nichts lesen, gilt alles als gebucht: niemand wird durch einen Lesefehler ausgesperrt.
 // Einstieg und Ueberblick: ../einrichtung.js
+import { KOLLEGIN_APPS, kolleginnenStatus } from "./kolleginnen.js";
 
 /** Aktion -> App. Fehlt eine Aktion hier, gehoert sie zu den Grundlagen (Praxis, Team, Zimmer, Foto, Unterschrift). */
 export const AKTION_APP = {
@@ -85,6 +86,15 @@ export function gebuchtAus({ billing = null, kalender = [], client = null, stand
   }
   if (!useBilling && standort?.features?.hasDocuments !== false && !apps.signr && ueber.signr === undefined) {
     if (coreKal.length || aktiv.some((c) => !c.internal && c.license !== "free")) apps.signr = true;
+  }
+  // KI-Kolleginnen (06.12.2026, wie entitlementsResolver.ts): eigene Buchungen oeffnen zusaetzlich ihre Apps,
+  // ein expliziter Superuser-Schalter (appOverrides false) hat Vorrang. Ohne Buchungen (Bestand) aendert sich nichts.
+  if (billing && billing.gesperrt !== true) {
+    const status = kolleginnenStatus(billing, kalender, new Date(jetzt));
+    for (const [id, st] of Object.entries(status)) {
+      if (!st.gebucht || st.quelle === "bestand") continue;
+      for (const app of KOLLEGIN_APPS[id] || []) if (ueber[app] !== false) apps[app] = true;
+    }
   }
   // Eine neue Praxis hat beim ersten Gespraech oft noch keinen Kalender: CalendR gehoert zum Grundpaket.
   if (!aktiv.length && ueber.calendr !== false) apps.calendr = true;
