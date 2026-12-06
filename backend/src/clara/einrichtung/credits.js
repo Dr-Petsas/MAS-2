@@ -17,7 +17,7 @@
 // Einstieg und Ueberblick: ../einrichtung.js
 import { hauptStandort, istJa, s } from "./basis.js";
 import { euro } from "./bestellen.js";
-import { bestellRahmen, blattAus } from "./bestellblatt.js";
+import { bestellRahmen, blattAus, zusageSatz } from "./bestellblatt.js";
 import { bestellArt, heuteIso, kolleginnenStatus, rechnungAnAus } from "./kolleginnen.js";
 
 export const CREDIT_PAKETE = [500, 1000, 2500];
@@ -149,7 +149,7 @@ export async function creditsBestellen(cid, body, d) {
       ok: true, status: "vorschau", paket: credits, preis: paket.preis, erledigt: false,
       sagen: `Das Paket mit ${zahl(credits)} Video-Credits kostet ${euro(paket.preis)} netto, einmalig. Das reicht für ${minutenText(paket.minuten)}.${habt} `
         + "Die Credits sind mit deiner Unterschrift sofort da und verfallen nicht. Berechnet wird mit der nächsten Monatsrechnung. "
-        + "Soll ich dir die Bestellung zum Unterschreiben aufs Handy legen?",
+        + `${zusageSatz(process.env, { garantie: false })} Soll ich dir die Bestellung zum Unterschreiben aufs Handy legen?`,
       card: {
         kind: "credits", tag: "Vera · Videos", title: `${zahl(credits)} Video-Credits`, subtitle: stand ? `Ihr habt noch ${zahl(stand.uebrig)} Credits` : "",
         heading: "Nachbestellen",

@@ -12,7 +12,7 @@
 import { hauptStandort, istJa, s } from "./basis.js";
 import { UNTERSCHRIFT_MAX, UNTERSCHRIFT_MIN } from "./profil.js";
 import { euro } from "./bestellen.js";
-import { bestellRahmen, blattAus } from "./bestellblatt.js";
+import { bestellRahmen, blattAus, zusageSatz } from "./bestellblatt.js";
 
 /** Preise = pickadoc.ai, Stand 06.12.2026 (kolleginnenKatalog.ts KOLLEGINNEN). Netto je Monat fuer 1 Behandler. */
 export const KOLLEGINNEN = {
@@ -299,7 +299,7 @@ export async function kolleginFreischalten(cid, body, d) {
       : `${namen} kostet für eure Praxis ${euro(summe)} netto im Monat bei ${beiBehandlern(behandler)}.`;
     return {
       ok: true, status: "vorschau", kollegin: neu[0], kolleginnen: neu, preisMonat: summe, behandler, erledigt: false,
-      sagen: `${schonSatz ? `${schonSatz} ` : ""}${preisSatz} ${abrechnungSatz(tag)} `
+      sagen: `${schonSatz ? `${schonSatz} ` : ""}${preisSatz} ${abrechnungSatz(tag)} ${zusageSatz()} `
         + `Soll ich dir die Bestellung für ${namen} zum Unterschreiben aufs Handy legen?`,
       card: kolleginKarte(neu, { behandler, tag }),
     };

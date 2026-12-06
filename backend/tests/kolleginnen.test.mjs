@@ -5,7 +5,7 @@ const {
   einrichtung, pruefeAufrufer, gebuchtAus, kolleginPreis, kolleginnenStatus, sperreAktiv, zaehleBehandler,
   kolleginKarte, bestellKarte, bestellPosten, rechnungAnAus, kolleginnenBestellMailTexte, bestellungUnterschreiben, BESTELLUNG_GILT_MS,
   abrechnungSatz, bestellStandAus, KOLLEGINNEN,
-  ausstellerAus, blattAus, bestellPdf, bestellRahmen, mitUst, euro, AUSSTELLER_VORGABE, RECHT_LINKS,
+  ausstellerAus, blattAus, bestellPdf, bestellRahmen, mitUst, euro, zusageSatz, AUSSTELLER_VORGABE, RECHT_LINKS,
   creditVorrat, creditRegeln, paketPreis, videoMinuten, creditBestellKarte, creditBestellMailTexte, creditBezeichnung, CREDIT_PAKETE,
 } = await import("../src/clara/einrichtung.js");
 
@@ -101,6 +101,10 @@ await t("Freischalten: ohne Ja nur Preis fuer die Behandlerzahl, Abrechnung, Fra
   assert.equal(r.status, "vorschau");
   assert.equal(r.erledigt, false);
   assert.equal(r.preisMonat, 123.75);
+  // Michael 06.12.2026: vor dem Abschluss sagt Clara die 30 Tage Geld-zurück-Garantie und dass sie bei Problemen hilft.
+  assert.match(r.sagen, / Du hast 30 Tage Geld-zurück-Garantie, und wenn es Probleme gibt, helfe ich dir weiter\. Soll ich dir die Bestellung für Julia zum Unterschreiben aufs Handy legen\?$/);
+  assert.equal(zusageSatz({ MAS_BESTELL_GARANTIE: "aus" }), "Wenn es Probleme gibt, helfe ich dir weiter.");
+  assert.equal(zusageSatz({}, { garantie: false }), "Wenn es Probleme gibt, helfe ich dir weiter.");
   assert.match(r.sagen, /^Julia kostet für eure Praxis 123,75 € netto im Monat bei 2 Behandlern\. .* Soll ich dir die Bestellung für Julia zum Unterschreiben aufs Handy legen\?$/);
   assert.equal(r.card.kind, "kollegin");
   assert.equal(r.card.title, "Julia · QM");
@@ -405,7 +409,7 @@ await t("Video-Credits bestellen: ohne Paket Rückfrage, ohne Ja Vorschau, mit J
   assert.equal((await einrichtung("c1", { aktion: "credits_bestellen", paket: 750, bestaetigt: true, userId: "u1" }, { deps })).grund, "paket_fehlt");
   const v = await einrichtung("c1", { aktion: "credits_bestellen", paket: 1000, userId: "u1" }, { deps });
   assert.equal(v.status, "vorschau");
-  assert.equal(v.sagen, "Das Paket mit 1.000 Video-Credits kostet 100 € netto, einmalig. Das reicht für etwa 13 Videominuten. Ihr habt gerade noch 40 Credits. Die Credits sind mit deiner Unterschrift sofort da und verfallen nicht. Berechnet wird mit der nächsten Monatsrechnung. Soll ich dir die Bestellung zum Unterschreiben aufs Handy legen?");
+  assert.equal(v.sagen, "Das Paket mit 1.000 Video-Credits kostet 100 € netto, einmalig. Das reicht für etwa 13 Videominuten. Ihr habt gerade noch 40 Credits. Die Credits sind mit deiner Unterschrift sofort da und verfallen nicht. Berechnet wird mit der nächsten Monatsrechnung. Wenn es Probleme gibt, helfe ich dir weiter. Soll ich dir die Bestellung zum Unterschreiben aufs Handy legen?");
   assert.deepEqual(daten.bestellungen, {});
   const r = await einrichtung("c1", { aktion: "credits_bestellen", paket: 1000, bestaetigt: true, userId: "u1" }, { deps });
   assert.equal(r.status, "unterschrift");

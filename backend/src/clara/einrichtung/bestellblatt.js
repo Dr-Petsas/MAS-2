@@ -67,6 +67,18 @@ export function garantieText(a) {
     + "auf Wunsch den für diese Bestellung gezahlten Betrag.";
 }
 
+/**
+ * Was Clara vor dem Abschluss dazu sagt (Michael 06.12.2026, 20:07 Uhr: "Clara muss auch erklären, dass es eine 30 Tage
+ * Geld-zurück-Garantie gibt, bevor abgeschlossen wird, und sie bei Problemen weiterhilft"). Ist die Garantie
+ * abgeschaltet (MAS_BESTELL_GARANTIE=aus) oder gilt sie für die Bestellung nicht, bleibt die Zusage der Hilfe.
+ */
+export function zusageSatz(env = process.env, { garantie = true } = {}) {
+  const gilt = garantie && s(env.MAS_BESTELL_GARANTIE).toLowerCase() !== "aus";
+  return gilt
+    ? `Du hast ${GARANTIE_TAGE} Tage Geld-zurück-Garantie, und wenn es Probleme gibt, helfe ich dir weiter.`
+    : "Wenn es Probleme gibt, helfe ich dir weiter.";
+}
+
 const wahl = (eigen, vorgabe) => (s(eigen).toLowerCase() === "aus" ? "" : s(eigen) || vorgabe);
 
 /**
