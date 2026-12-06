@@ -787,6 +787,7 @@ await t("Bestellen: Preis wie Homepage; das Ja schaltet nichts frei, es legt das
   assert.match(angebot.sagen, /123,75 € netto im Monat bei 2 Behandlern\. Soll ich dir die Bestellung zum Unterschreiben aufs Handy legen\?/);
   const v = await einrichtung("c1", { aktion: "modul_bestellen", modul: "clonr", userId: "u1" }, { deps, mitUndo });
   assert.equal(v.status, "vorschau");
+  assert.match(v.sagen, /^ClonR gehört zu Vera\. Vera kostet für eure Praxis 123,75 € netto im Monat bei 2 Behandlern\./);
   assert.equal(v.modul, "clonr");
   assert.equal(v.kollegin, "vera");
   assert.equal(v.preisMonat, 123.75);

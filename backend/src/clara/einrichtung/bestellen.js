@@ -13,7 +13,7 @@ import { s } from "./basis.js";
  * `kollegin`: die KI-Kollegin, zu der das Modul gehoert; bestellt und abgerechnet wird sie (gleicher Preis).
  */
 export const BESTELLBAR = {
-  clonr: { titel: "ClonR", kollegin: "vera", basisEur: 99, danach: "dann kannst du heute noch deine Videos erstellen" },
+  clonr: { titel: "ClonR", kollegin: "vera", kolleginName: "Vera", basisEur: 99, danach: "dann kannst du heute noch deine Videos erstellen" },
 };
 
 export function modulPreis(app, aerzte = 1) {
@@ -49,5 +49,7 @@ export async function modulBestellen(cid, body, d, { weiter, kollegin } = {}) {
   if (gebucht?.[app]) return weiter ? weiter() : { ok: true, status: "ok", sagen: `${m.titel} ist schon gebucht.` };
   const r = await kollegin(m.kollegin);
   if (r?.schonDa) return weiter ? weiter() : { ok: true, status: "ok", sagen: `${m.titel} ist schon gebucht.` };
-  return { ...r, modul: app };
+  // In der Vorschau einmal sagen, warum von der Kollegin die Rede ist: gefragt war nach dem Modul.
+  const vor = r?.status === "vorschau" && s(r.sagen) ? `${m.titel} gehört zu ${m.kolleginName}. ` : "";
+  return { ...r, modul: app, ...(vor ? { sagen: `${vor}${r.sagen}` } : {}) };
 }
