@@ -5,6 +5,8 @@ const {
   einrichtung, pruefeAufrufer, gebuchtAus, kolleginPreis, kolleginnenStatus, sperreAktiv, zaehleBehandler,
   kolleginKarte, bestellKarte, bestellPosten, rechnungAnAus, kolleginnenBestellMailTexte, bestellungUnterschreiben, BESTELLUNG_GILT_MS,
   abrechnungSatz, bestellStandAus, KOLLEGINNEN,
+  ausstellerAus, blattAus, bestellPdf, bestellRahmen, AUSSTELLER_VORGABE, RECHT_LINKS,
+  creditVorrat, creditRegeln, paketPreis, videoMinuten, creditBestellKarte, creditBestellMailTexte, creditBezeichnung, CREDIT_PAKETE,
 } = await import("../src/clara/einrichtung.js");
 
 let ok = 0;
@@ -27,7 +29,17 @@ function attrappe(billing = {}, kalender = [{ id: "k1", license: "premium" }], n
       return id;
     },
     bestellungLesen: async (cid, id) => (daten.bestellungen[id] ? { id, ...daten.bestellungen[id] } : null),
-    bestellungenWartend: async () => Object.entries(daten.bestellungen).filter(([, b]) => b.status === "wartet").map(([id, b]) => ({ id, ...b })),
+    bestellungenSeit: async (cid, seit) => Object.entries(daten.bestellungen).filter(([, b]) => (b.amMs || 0) >= seit).map(([id, b]) => ({ id, ...b })),
+    creditsStand: async () => daten.credits || null,
+    creditBestellungAbschliessen: async (cid, id, x) => {
+      const b = daten.bestellungen[id];
+      if (daten.billing.gesperrt === true) throw new Error("praxis_gesperrt");
+      daten.kaeufe = [...(daten.kaeufe || []), { id, credits: b.credits }];
+      daten.positionen = [...(daten.positionen || []), { id, bezeichnung: creditBezeichnung(b.credits), betragNetto: b.preis, abrechnungsart: "einmalig", status: "vorgemerkt" }];
+      if (daten.credits) daten.credits = { ...daten.credits, uebrig: daten.credits.uebrig + b.credits };
+      Object.assign(b, { status: "unterschrieben", unterschrift: x.bild, unterschriebenAmMs: x.amMs, geraet: x.geraet });
+      return { credits: b.credits };
+    },
     bestellungAbschliessen: async (cid, id, x) => {
       const b = daten.bestellungen[id];
       if (daten.billing.gesperrt === true) throw new Error("praxis_gesperrt");
@@ -223,7 +235,8 @@ await t("Karten und Mailtexte", async () => {
   const b = { id: "b1", kolleginnen: bestellPosten(["julia", "marie"], 1).posten, summe: 198, behandler: 1, tag: "2026-12-06", von: "Dr. Eva Muster", email: "eva@example.org", praxis: "Praxis Test", rechnungAn: { name: "Dr. Eva Muster", street: "Hauptstr. 1", zipCity: "12345 Musterstadt" } };
   const offen = bestellKarte(b);
   assert.equal(offen.subtitle, "vom 06.12.2026");
-  assert.equal(offen.blatt.summeText, "198 € netto im Monat");
+  assert.deepEqual(offen.blatt.summe, { titel: "Summe für 1 Behandler", preis: "198 €", klein: "netto im Monat" });
+  assert.deepEqual(offen.blatt.posten[0], { titel: "Julia · QM", preis: "99 €", klein: "netto im Monat" });
   const m = kolleginnenBestellMailTexte(b, { cid: "c1", unterschriebenAmMs: new Date("2026-12-06T19:14:00Z").getTime() });
   assert.match(m.intern, /^Praxis Test hat per Clara bestellt und auf dem Handy unterschrieben\.\n\n- Julia \(QM\): 99,00 € netto im Monat\n- Marie \(Personal\): 99,00 € netto im Monat\nSumme: 198,00 € netto im Monat für 1 Behandler\n/);
   assert.match(m.intern, /Rechnung an: Dr\. Eva Muster, Hauptstr\. 1, 12345 Musterstadt/);
@@ -281,6 +294,159 @@ await t("Bestell-Stand: offene Rechnung, Kontopruefung, Zahlung erkannt, neu im 
   assert.equal(bestellStandAus({ jetzt }).sagen, "Es ist keine Bestellung offen und keine Rechnung unbezahlt.");
   const d = { rechnungenLesen: async () => [], billingLesen: async () => null };
   assert.equal((await einrichtung("c1", { aktion: "bestellung_stand" }, { deps: d })).status, "ok");
+});
+
+await t("Bestellblatt wie ein Vertrag: Aussteller wie die Rechnung, Verweise auf AGB, Vertrag und AVV, Widerruf nur mit freigegebenem Text", async () => {
+  assert.equal(ausstellerAus(null).name, "Pickadoc GmbH");
+  assert.equal(ausstellerAus(null).iban, AUSSTELLER_VORGABE.iban);
+  const eigen = ausstellerAus({ companyName: "Pickadoc GmbH", addressLine: "Oststraße 34a", zipCity: "40211 Düsseldorf", iban: "de11300606010028618646", taxId: "DE1" });
+  assert.equal(eigen.strasse, "Oststraße 34a");
+  assert.equal(eigen.iban, "DE11 3006 0601 0028 6186 46");
+  assert.equal(eigen.register, "HRB 99537 Amtsgericht Düsseldorf");
+  assert.deepEqual(RECHT_LINKS.map((l) => l.href), ["https://pickadoc.ai/agb.html", "https://pickadoc.ai/dienstleistungsvertrag.html", "https://pickadoc.ai/avv.html"]);
+  const ohne = await bestellRahmen({ ausstellerLesen: async () => ({ addressLine: "Oststraße 34a" }) }, {});
+  assert.equal(ohne.aussteller.strasse, "Oststraße 34a");
+  assert.equal(ohne.widerruf, "");
+  assert.equal((await bestellRahmen({ ausstellerLesen: async () => { throw new Error("weg"); } }, { MAS_BESTELL_WIDERRUF: "Freigegebener Text." })).widerruf, "Freigegebener Text.");
+  const blatt = blattAus({ tag: "2026-12-06", von: "Dr. Eva Muster", praxis: "Praxis Test", rechnungAn: { name: "Praxis Test" }, aussteller: eigen }, { posten: [{ titel: "Julia · QM", preis: "99 €" }], bedingungen: ["Satz.", ""], erfolg: "Dann frei." });
+  assert.equal(blatt.aussteller.strasse, "Oststraße 34a");
+  assert.equal(blatt.datum, "06.12.2026");
+  assert.match(blatt.recht.satz, /^Es gelten die Allgemeinen Geschäftsbedingungen, der Dienstleistungsvertrag und die Vereinbarung zur Auftragsverarbeitung \(AVV\) der Pickadoc GmbH\.$/);
+  assert.equal(blatt.widerruf, "");
+  assert.deepEqual(blatt.bedingungen, ["Satz."]);
+  // Bestellung über Clara trägt den Aussteller mit, damit Blatt und Beleg später gleich aussehen.
+  const { daten, deps } = attrappe({ tarif: "kolleginnen", kolleginnen: { clara: { aktiv: true } } });
+  deps.ausstellerLesen = async () => ({ addressLine: "Oststraße 34a", zipCity: "40211 Düsseldorf" });
+  const r = await einrichtung("c1", { aktion: "kollegin_freischalten", kollegin: "julia", bestaetigt: true, userId: "u1" }, { deps });
+  assert.equal(daten.bestellungen[r.bestellId].aussteller.strasse, "Oststraße 34a");
+  assert.equal(r.card.blatt.aussteller.plzOrt, "40211 Düsseldorf");
+  assert.equal(r.card.blatt.praxis, "Zahnarztpraxis Dr. Muster");
+  assert.match(r.card.blatt.erfolg, /^Julia ist damit sofort freigeschaltet\.$/);
+});
+
+await t("Beleg: das Bestellblatt als PDF mit Unterschrift, mit Prüfsumme", async () => {
+  const b = { id: "b1", kolleginnen: bestellPosten(["julia", "marie"], 2).posten, summe: 247.5, behandler: 2, tag: "2026-12-06", von: "Dr. Eva Muster", praxis: "Praxis Test", rechnungAn: { name: "Praxis Test", street: "Weg 2", zipCity: "11111 Ort" } };
+  // kleinstes gültiges PNG (1x1), damit pdfkit ein echtes Bild einbettet
+  const png = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==";
+  const amMs = new Date("2026-12-06T19:14:00Z").getTime();
+  const eins = await bestellPdf(bestellKarte(b).blatt, { id: "b1", cid: "c1", bild: png, amMs, von: b.von });
+  assert.equal(eins.pdf.subarray(0, 5).toString(), "%PDF-");
+  assert.ok(eins.pdf.length > 3000);
+  assert.match(eins.sha256, /^[0-9a-f]{64}$/);
+  const { PDFParse } = await import("pdf-parse");
+  const leser = new PDFParse({ data: new Uint8Array(eins.pdf) });
+  const gelesen = await leser.getText();
+  const text = gelesen.text.replace(/\s+/g, " ");
+  assert.equal(gelesen.total, 1, "der Beleg passt auf eine Seite");
+  for (const stueck of ["Bestellung", "Bestell-Nr. b1", "vom 06.12.2026", "Praxis Test", "Praxis-ID c1", "Julia · QM", "123,75 €", "Summe für 2 Behandler", "247,50 €",
+    "Es gelten die Allgemeinen Geschäftsbedingungen", "https://pickadoc.ai/avv.html", "Dr. Eva Muster, Praxis Test", "unterschrieben am 06.12.2026 um 20:14:00 Uhr",
+    "HRB 99537 Amtsgericht Düsseldorf", "IBAN: DE11 3006 0601 0028 6186 46"]) {
+    assert.ok(text.includes(stueck), `im Beleg fehlt: ${stueck}`);
+  }
+  const ohneBild = await bestellPdf(bestellKarte(b).blatt, { id: "b1", bild: "kaputt", amMs });
+  assert.equal(ohneBild.pdf.subarray(0, 5).toString(), "%PDF-");
+});
+
+await t("Video-Credits: Vorrat wie die Plattform, Pakete und Preise", async () => {
+  assert.deepEqual(CREDIT_PAKETE, [500, 1000, 2500]);
+  assert.deepEqual(creditVorrat({}), { gesamt: 250, uebrig: 250, ueber: 0 });
+  assert.deepEqual(creditVorrat({ gekauft: 500, vorher: 300, gutschrift: 100, verbraucht: 120 }), { gesamt: 550, uebrig: 430, ueber: 0 });
+  assert.deepEqual(creditVorrat({ vorher: 400, verbraucht: 30 }), { gesamt: 0, uebrig: 0, ueber: 30 });
+  assert.deepEqual(creditRegeln(null), { euroJeCredit: 0.1, freiEinmalig: 250, jeVierSek: 5 });
+  assert.equal(creditRegeln({ creditToEuroFactor: 0.12, oneTimeFreeCredits: 300 }).freiEinmalig, 300);
+  assert.equal(paketPreis(500), 50);
+  assert.equal(paketPreis(2500, 0.12), 300);
+  assert.equal(videoMinuten(500), 6);
+  assert.equal(videoMinuten(75), 1);
+  assert.equal(creditBezeichnung(1000), "Video-Credits für Vera (ClonR und Marketing-Videos), Paket 1.000 Credits");
+  assert.ok(creditBezeichnung(2500).length <= 120);
+});
+
+await t("Video-Credits: Stand und Pakete ansagen; ohne Vera das Angebot, Vera freizuschalten", async () => {
+  const { daten, deps } = attrappe({ tarif: "kolleginnen", kolleginnen: { clara: { aktiv: true }, vera: { aktiv: true } } });
+  daten.credits = { uebrig: 40, euroJeCredit: 0.1, jeVierSek: 5 };
+  const r = await einrichtung("c1", { aktion: "credits" }, { deps });
+  assert.equal(r.ok, true);
+  assert.equal(r.sagen, "Ihr habt noch 40 Video-Credits, das reicht für weniger als eine Videominute. Nachbestellen kannst du Pakete mit 500 Credits für 50 €, 1.000 Credits für 100 €, 2.500 Credits für 250 €, jeweils netto. Gekaufte Credits verfallen nicht.");
+  assert.equal(r.card.kind, "credits");
+  assert.equal(r.card.items.length, 3);
+  assert.equal(pruefeAufrufer({ auth: { kind: "anon" }, herkunft: "lokal", operator: { userId: "u2" }, nutzer: { isAdmin: false }, aktion: "credits" }).ok, true);
+  assert.equal(pruefeAufrufer({ auth: { kind: "anon" }, herkunft: "lokal", operator: { userId: "u2" }, nutzer: { isAdmin: false }, aktion: "credits_bestellen" }).grund, "nur_admin");
+  const ohne = attrappe({ tarif: "kolleginnen", kolleginnen: { clara: { aktiv: true } } });
+  const o = await einrichtung("c1", { aktion: "credits_bestellen", paket: 500, bestaetigt: true, userId: "u1" }, { deps: ohne.deps });
+  assert.equal(o.grund, "vera_fehlt");
+  assert.match(o.sagen, /Vera ist bei euch noch nicht im Team/);
+  assert.deepEqual(ohne.daten.bestellungen, {});
+});
+
+await t("Video-Credits bestellen: ohne Paket Rückfrage, ohne Ja Vorschau, mit Ja das Bestellblatt; gutgeschrieben erst mit der Unterschrift", async () => {
+  const { daten, deps } = attrappe({ tarif: "kolleginnen", kolleginnen: { clara: { aktiv: true }, vera: { aktiv: true } } });
+  daten.credits = { uebrig: 40, euroJeCredit: 0.1, jeVierSek: 5 };
+  const frage = await einrichtung("c1", { aktion: "credits_bestellen", userId: "u1" }, { deps });
+  assert.equal(frage.grund, "paket_fehlt");
+  assert.match(frage.sagen, /^Welches Paket soll es sein\? Es gibt 500 Credits für 50 €, 1\.000 Credits für 100 €, 2\.500 Credits für 250 €, jeweils netto\.$/);
+  assert.equal((await einrichtung("c1", { aktion: "credits_bestellen", paket: 750, bestaetigt: true, userId: "u1" }, { deps })).grund, "paket_fehlt");
+  const v = await einrichtung("c1", { aktion: "credits_bestellen", paket: 1000, userId: "u1" }, { deps });
+  assert.equal(v.status, "vorschau");
+  assert.equal(v.sagen, "Das Paket mit 1.000 Video-Credits kostet 100 € netto, einmalig. Das reicht für etwa 13 Videominuten. Ihr habt gerade noch 40 Credits. Die Credits sind mit deiner Unterschrift sofort da und verfallen nicht. Berechnet wird mit der nächsten Monatsrechnung. Soll ich dir die Bestellung zum Unterschreiben aufs Handy legen?");
+  assert.deepEqual(daten.bestellungen, {});
+  const r = await einrichtung("c1", { aktion: "credits_bestellen", paket: 1000, bestaetigt: true, userId: "u1" }, { deps });
+  assert.equal(r.status, "unterschrift");
+  assert.equal(r.erledigt, false);
+  assert.equal(r.card.kind, "bestellung_unterschrift");
+  assert.equal(r.card.offen, true);
+  assert.deepEqual(r.card.blatt.posten, [{ titel: "Video-Credits für Vera · Paket 1.000 Credits", preis: "100 €", klein: "netto, einmalig" }]);
+  assert.equal(r.card.blatt.summe, null);
+  assert.deepEqual(r.card.blatt.bedingungen, ["Berechnet wird einmalig mit der nächsten Monatsrechnung.", "Gekaufte Credits verfallen nicht."]);
+  assert.match(r.sagen, /^Die Bestellung liegt jetzt auf deinem Handy: 1\.000 Video-Credits für 100 € netto, Rechnung an Zahnarztpraxis Dr\. Muster\. Bitte lies sie durch und unterschreib mit dem Finger\. Erst mit deiner Unterschrift sind die Credits da\.$/);
+  assert.equal(daten.kaeufe, undefined);
+  const b = daten.bestellungen[r.bestellId];
+  assert.equal(b.art, "credits");
+  assert.equal(b.status, "wartet");
+  // Bestell-Stand: wartet auf Unterschrift
+  const vor = await einrichtung("c1", { aktion: "bestellung_stand", userId: "u1" }, { deps: { ...deps, rechnungenLesen: async () => [] } });
+  assert.equal(vor.wartetAufUnterschrift, 1);
+  assert.match(vor.sagen, /^Die Bestellung über 1\.000 Video-Credits wartet noch auf deine Unterschrift auf dem Handy\. Erst damit sind die Credits da\.$/);
+  // Falscher Unterschreiber, dann der richtige
+  assert.equal((await bestellungUnterschreiben("c1", "u3", { bestellId: r.bestellId, bild: STRICH }, deps)).error, "nicht_besteller");
+  assert.equal(daten.kaeufe, undefined);
+  const u = await bestellungUnterschreiben("c1", "u1", { bestellId: r.bestellId, bild: STRICH, geraet: "g1" }, deps);
+  assert.equal(u.ok, true);
+  assert.equal(u.credits, 1000);
+  assert.equal(u.card.offen, false);
+  assert.equal(u.card.tag, "Gutgeschrieben");
+  assert.equal(u.card.items[0].text, "1.000 Video-Credits sind ab sofort da");
+  assert.deepEqual(daten.kaeufe, [{ id: r.bestellId, credits: 1000 }]);
+  assert.deepEqual(daten.positionen, [{ id: r.bestellId, bezeichnung: "Video-Credits für Vera (ClonR und Marketing-Videos), Paket 1.000 Credits", betragNetto: 100, abrechnungsart: "einmalig", status: "vorgemerkt" }]);
+  assert.equal(b.geraet, "g1");
+  // zweimal unterschreiben schreibt nicht doppelt gut
+  const nochmal = await bestellungUnterschreiben("c1", "u1", { bestellId: r.bestellId, bild: STRICH }, deps);
+  assert.equal(nochmal.schon, true);
+  assert.equal(daten.kaeufe.length, 1);
+  const nach = await einrichtung("c1", { aktion: "bestellung_stand", userId: "u1" }, { deps: { ...deps, rechnungenLesen: async () => [] } });
+  assert.equal(nach.wartetAufUnterschrift, 0);
+  assert.equal(nach.creditsNeu, 1000);
+  assert.match(nach.sagen, /^1\.000 Video-Credits sind seit dem \d\d\.\d\d\. gutgeschrieben und kommen mit 100 € netto auf die nächste Monatsrechnung\.$/);
+  const stand = await einrichtung("c1", { aktion: "credits" }, { deps });
+  assert.match(stand.sagen, /^Ihr habt noch 1\.040 Video-Credits, das reicht für etwa 13 Videominuten\./);
+  // abgelaufen, gesperrt
+  const alt = await einrichtung("c1", { aktion: "credits_bestellen", paket: 500, bestaetigt: true, userId: "u1" }, { deps });
+  assert.equal((await bestellungUnterschreiben("c1", "u1", { bestellId: alt.bestellId, bild: STRICH }, deps, Date.now() + BESTELLUNG_GILT_MS + 1000)).error, "abgelaufen");
+  daten.billing.gesperrt = true;
+  assert.equal((await einrichtung("c1", { aktion: "credits_bestellen", paket: 500, userId: "u1" }, { deps })).grund, "praxis_gesperrt");
+  assert.equal(daten.kaeufe.length, 1);
+});
+
+await t("Video-Credits: Karten und Mailtexte", async () => {
+  const b = { id: "b7", art: "credits", credits: 2500, preis: 250, tag: "2026-12-06", von: "Dr. Eva Muster", email: "eva@example.org", praxis: "Praxis Test", rechnungAn: { name: "Praxis Test", street: "Weg 2", zipCity: "11111 Ort" } };
+  const offen = creditBestellKarte(b);
+  assert.equal(offen.items[0].text, "Paket 2.500 Video-Credits: 250 € netto, einmalig");
+  assert.match(offen.blatt.erfolg, /^Die 2\.500 Credits sind damit sofort gutgeschrieben\.$/);
+  const m = creditBestellMailTexte(b, { cid: "c1", unterschriebenAmMs: new Date("2026-12-06T19:14:00Z").getTime() });
+  assert.match(m.intern, /^Praxis Test hat per Clara Video-Credits bestellt und auf dem Handy unterschrieben\.\n\n- Paket 2\.500 Video-Credits: 250,00 € netto, einmalig\nBerechnet wird einmalig mit der nächsten Monatsrechnung\.\nRechnung an: Praxis Test, Weg 2, 11111 Ort\n/);
+  assert.match(m.intern, /Bestellt und unterschrieben von Dr\. Eva Muster <eva@example\.org> am 06\.12\.2026 um 20:14 Uhr\./);
+  assert.match(m.kunde, /2\.500 Video-Credits sind für Praxis Test ab sofort gutgeschrieben\./);
+  assert.equal(m.betreff, "2.500 Video-Credits");
 });
 
 console.log(`kolleginnen: ${ok} ok`);

@@ -12,6 +12,7 @@
 import { hauptStandort, istJa, s } from "./basis.js";
 import { UNTERSCHRIFT_MAX, UNTERSCHRIFT_MIN } from "./profil.js";
 import { euro } from "./bestellen.js";
+import { bestellRahmen, blattAus } from "./bestellblatt.js";
 
 /** Preise = pickadoc.ai, Stand 06.12.2026 (kolleginnenKatalog.ts KOLLEGINNEN). Netto je Monat fuer 1 Behandler. */
 export const KOLLEGINNEN = {
@@ -215,11 +216,12 @@ export function bestellKarte(b, { fertig = false } = {}) {
     subtitle: `vom ${datumDe(b.tag)}`, heading: "Verbindliche Bestellung",
     items: [...fest, ...(b.von ? [{ level: "info", icon: "person", text: `Bestellt von ${b.von}` }] : [])],
     footer: "Antippen, um mit dem Finger zu unterschreiben",
-    blatt: {
-      datum: datumDe(b.tag), von: s(b.von), rechnungAn: b.rechnungAn || {}, behandler: b.behandler, summe: b.summe,
-      posten: posten.map((p) => ({ name: p.name, aufgabe: p.aufgabe, preis: euro(p.preis) })),
-      summePreis: euro(b.summe), summeText: `${euro(b.summe)} netto im Monat`, abrechnung,
-    },
+    blatt: blattAus(b, {
+      posten: posten.map((p) => ({ titel: `${p.name} · ${p.aufgabe}`, preis: euro(p.preis), klein: "netto im Monat" })),
+      summe: { titel: `Summe für ${behandlerText(b.behandler)}`, preis: euro(b.summe), klein: "netto im Monat" },
+      bedingungen: [abrechnung],
+      erfolg: `${und(posten.map((p) => p.name))} ${mehrere ? "sind" : "ist"} damit sofort freigeschaltet.`,
+    }),
   };
 }
 
@@ -295,7 +297,7 @@ export async function kolleginFreischalten(cid, body, d) {
   const standort = d.standorte ? await hauptStandort(cid, d).catch(() => null) : null;
   const bestellung = {
     art: "kolleginnen", status: "wartet", kolleginnen: posten, summe, behandler, tag, userId: uid, von, email: s(ich?.email),
-    rechnungAn: rechnungAnAus(billing, standort), praxis: s(standort?.name),
+    rechnungAn: rechnungAnAus(billing, standort), praxis: s(standort?.name), ...(await bestellRahmen(d)),
   };
   bestellung.id = await d.bestellungAnlegen(cid, bestellung);
   const an = s(bestellung.rechnungAn.name);
@@ -308,7 +310,15 @@ export async function kolleginFreischalten(cid, body, d) {
   };
 }
 
-const NEU_BESTELLEN = "Bitte sag Clara noch einmal, wen du freischalten möchtest.";
+const NEU_BESTELLEN = "Bitte bestell noch einmal bei Clara.";
+
+/**
+ * Arten von Bestellungen, die auf dem Handy unterschrieben werden. Jede Art bringt ihre Karte (Bestellblatt und
+ * fertige Karte) und den Namen der Funktion in den deps mit, die nach der Unterschrift schreibt.
+ * Weitere Arten melden sich selbst an (credits.js).
+ */
+const BESTELL_ARTEN = {};
+export function bestellArt(name, { karte, abschliessen }) { BESTELL_ARTEN[name] = { karte, abschliessen }; }
 
 /**
  * Die Finger-Unterschrift vom Handy (Route /clara/devices/profil, art "bestellung"): erst jetzt wird freigeschaltet.
@@ -324,22 +334,24 @@ export async function bestellungUnterschreiben(cid, uid, eingabe, d, jetzt = Dat
   if (!bild.startsWith("data:image/png;base64,") || bild.length > UNTERSCHRIFT_MAX) return { ok: false, error: "bild_ungueltig", message: "Die Unterschrift konnte nicht gelesen werden. Bitte noch einmal." };
   if (bild.length <= UNTERSCHRIFT_MIN) return { ok: false, error: "zu_kurz", message: "Die Unterschrift ist zu kurz. Bitte etwas größer unterschreiben." };
   const b = await d.bestellungLesen(cid, bestellId);
-  if (!b || b.art !== "kolleginnen") return { ok: false, error: "bestellung_fehlt", message: `Diese Bestellung finde ich nicht mehr. ${NEU_BESTELLEN}` };
-  if (b.status === "unterschrieben") return { ok: true, art: "bestellung", schon: true, freigeschaltet: [], card: bestellKarte(b, { fertig: true }) };
+  const art = b ? BESTELL_ARTEN[s(b.art)] : null;
+  if (!art) return { ok: false, error: "bestellung_fehlt", message: `Diese Bestellung finde ich nicht mehr. ${NEU_BESTELLEN}` };
+  if (b.status === "unterschrieben") return { ok: true, art: "bestellung", schon: true, freigeschaltet: [], card: art.karte(b, { fertig: true }) };
   if (b.status !== "wartet" || jetzt - (Number(b.amMs) || 0) > BESTELLUNG_GILT_MS) return { ok: false, error: "abgelaufen", message: `Diese Bestellung ist abgelaufen. ${NEU_BESTELLEN}` };
   if (s(b.userId) !== s(uid)) return { ok: false, error: "nicht_besteller", message: "Unterschreiben muss, wer die Bestellung bei Clara aufgegeben hat." };
   const ich = (await d.mitarbeiter(cid)).find((u) => u.id === s(uid));
   if (!ich || ich.isAdmin !== true) return { ok: false, error: "nur_admin", message: "Unterschreiben kann nur ein Admin eurer Praxis." };
   let r;
   try {
-    r = await d.bestellungAbschliessen(cid, bestellId, { bild, amMs: jetzt, tag: heuteIso(new Date(jetzt)) });
+    r = await d[art.abschliessen](cid, bestellId, { bild, amMs: jetzt, tag: heuteIso(new Date(jetzt)), geraet: s(eingabe?.geraet) });
   } catch (e) {
     if (s(e?.message) === "praxis_gesperrt") return { ok: false, error: "praxis_gesperrt", message: "Die Praxis ist gerade gesperrt. Bitte meldet euch bei Pickadoc." };
     throw e;
   }
   const fertig = { ...b, id: bestellId, status: "unterschrieben", unterschriebenAmMs: jetzt };
-  return { ok: true, art: "bestellung", bestellId, freigeschaltet: r?.freigeschaltet || [], card: bestellKarte(fertig, { fertig: true }) };
+  return { ok: true, art: "bestellung", bestellId, freigeschaltet: r?.freigeschaltet || [], credits: r?.credits || 0, card: art.karte(fertig, { fertig: true }) };
 }
+bestellArt("kolleginnen", { karte: bestellKarte, abschliessen: "bestellungAbschliessen" });
 
 /** Mailtexte zur unterschriebenen Bestellung: an Pickadoc (mit Unterschrift im Anhang) und die Bestaetigung an den Besteller. */
 export function kolleginnenBestellMailTexte(b, { cid = "", unterschriebenAmMs = 0 } = {}) {

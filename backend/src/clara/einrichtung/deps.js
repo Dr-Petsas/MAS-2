@@ -179,13 +179,14 @@ export async function firestoreDeps() {
       const snap = await client(cid).collection("modulBestellungen").doc(id).get();
       return snap.exists ? { id: snap.id, ...snap.data() } : null;
     },
-    async bestellungenWartend(cid) {
-      const snap = await client(cid).collection("modulBestellungen").where("status", "==", "wartet").get();
-      return snap.docs.map((x) => ({ id: x.id, ...x.data() }));
+    /** Bestellungen bei Clara seit einem Zeitpunkt (wartend und unterschrieben), ohne das Bild der Unterschrift. */
+    async bestellungenSeit(cid, seitMs) {
+      const snap = await client(cid).collection("modulBestellungen").where("amMs", ">=", seitMs).get();
+      return snap.docs.map((x) => { const { unterschrift, ...rest } = x.data() || {}; return { id: x.id, ...rest }; });
     },
     async bestellungAbschliessen(cid, id, x) {
       const probe = process.env.MAS_BESTELLEN_PROBE === "1";
-      const { kolleginnenStatus, kolleginnenBestellMailTexte } = await import("./kolleginnen.js");
+      const { kolleginnenStatus, kolleginnenBestellMailTexte, bestellKarte } = await import("./kolleginnen.js");
       const bref = client(cid).collection("modulBestellungen").doc(id);
       const ref = client(cid).collection("settings").doc("billing");
       const kalender = await this.alleKalender(cid);
@@ -206,23 +207,107 @@ export async function firestoreDeps() {
       for (const k of gebuchtGemerkt.keys()) if (k.startsWith(`${cid}|`)) gebuchtGemerkt.delete(k);
       const freigeschaltet = aus.neu.map((p) => p.id);
       if (aus.doppelt) return { freigeschaltet };
+      const fertig = { ...aus.b, id };
+      await this.bestellBeleg(cid, id, fertig, x, {
+        blatt: bestellKarte(fertig).blatt, texte: kolleginnenBestellMailTexte(fertig, { cid, unterschriebenAmMs: x.amMs }),
+        probe, probeSatz: "PROBE: nichts freigeschaltet, nichts abrechnen.",
+      });
+      return { freigeschaltet };
+    },
+    /** Rechnungs-Stammdaten der Plattform (settings/billing, wie customerBillingService.getIssuerConfig): Aussteller des Bestellblatts. */
+    async ausstellerLesen() {
+      const snap = await db.collection("settings").doc("billing").get();
+      return snap.exists ? snap.data() : null;
+    },
+    // Der Beleg zur unterschriebenen Bestellung (Michael 06.12.2026: "wir müssen die Unterschrift irgendwo sichern, um
+    // das belegen zu können"): das Bestellblatt als PDF mit Unterschrift, Zeit, Name, Praxis, Inhalt und Preis.
+    //   Storage  clients/{cid}/bestellungen/{id}.pdf   (nur Server; die Praxis-App kann dort nicht schreiben)
+    //   Bestellung (modulBestellungen/{id}).beleg      Pfad, Größe und SHA-256 des PDFs: jede spätere Änderung fiele auf
+    //   Mail an Pickadoc mit PDF und Unterschrift im Anhang (zweite, unabhängige Ablage), PDF auch an den Besteller.
+    // Die Unterschrift selbst und der Inhalt stehen schon aus der Transaktion an der Bestellung; schlägt hier etwas
+    // fehl, bleibt die Bestellung gültig und der Fehler steht im Log.
+    async bestellBeleg(cid, id, b, x, { blatt, texte, probe, probeSatz }) {
+      let pdf = null, sha256 = "";
+      try {
+        const { bestellPdf } = await import("./bestellblatt.js");
+        ({ pdf, sha256 } = await bestellPdf(blatt, { id, cid, bild: x.bild, amMs: x.amMs, von: s(b.von), probe }));
+        const pfad = `clients/${cid}/bestellungen/${id}.pdf`;
+        if (!probe) {
+          await admin.storage().bucket().file(pfad).save(pdf, { contentType: "application/pdf", resumable: false, metadata: { metadata: { bestellId: id, sha256, unterschriebenAmMs: String(x.amMs) } } });
+        }
+        await client(cid).collection("modulBestellungen").doc(id).set({ beleg: { pfad: probe ? "" : pfad, sha256, bytes: pdf.length, amMs: x.amMs }, unterschriebenAufGeraet: s(x.geraet) }, { merge: true });
+      } catch (e) {
+        console.warn("[einrichtung] Bestell-Beleg (PDF) fehlgeschlagen:", e?.message || e);
+      }
       try {
         const { listAccounts } = await import("../../mail/accounts.js");
         const { sendMail } = await import("../../mail/mailbox.js");
         const { DEMO_MANDANT } = await import("../../demo/tor.js");
         const konto = (await listAccounts(DEMO_MANDANT).catch(() => [])).find((k) => k.id);
-        if (!konto) return { freigeschaltet };
-        const { intern, kunde, betreff } = kolleginnenBestellMailTexte({ ...aus.b, id }, { cid, unterschriebenAmMs: x.amMs });
-        const praxis = s(aus.b.praxis) || cid;
+        if (!konto) return;
+        const { intern, kunde, betreff } = texte;
+        const praxis = s(b.praxis) || cid;
         const pickadoc = (process.env.DEMO_LEAD_MAIL || "info@pickadoc.de").trim();
         const vor = probe ? "[TEST] " : "";
-        const anhang = [{ filename: `unterschrift-${id}.png`, content: String(x.bild).slice("data:image/png;base64,".length) }];
-        await sendMail(DEMO_MANDANT, konto.id, { to: [pickadoc], subject: `${vor}Bestellt mit Unterschrift: ${betreff} bei ${praxis}`, text: (probe ? "PROBE: nichts freigeschaltet, nichts abrechnen.\n\n" : "") + intern, attachments: anhang });
-        if (aus.b.email) await sendMail(DEMO_MANDANT, konto.id, { to: [probe ? pickadoc : aus.b.email], subject: `${vor}Ihre Bestellung: ${betreff}`, text: (probe ? `PROBE, ginge an ${aus.b.email}:\n\n` : "") + kunde });
+        const beleg = pdf ? [{ filename: `bestellung-${id}.pdf`, content: pdf.toString("base64") }] : [];
+        const anhang = [...beleg, { filename: `unterschrift-${id}.png`, content: String(x.bild).slice("data:image/png;base64,".length) }];
+        const pruef = sha256 ? `\n\nBeleg: bestellung-${id}.pdf, SHA-256 ${sha256}` : "";
+        await sendMail(DEMO_MANDANT, konto.id, { to: [pickadoc], subject: `${vor}Bestellt mit Unterschrift: ${betreff} bei ${praxis}`, text: (probe ? `${probeSatz}\n\n` : "") + intern + pruef, attachments: anhang });
+        if (b.email) await sendMail(DEMO_MANDANT, konto.id, { to: [probe ? pickadoc : b.email], subject: `${vor}Ihre Bestellung: ${betreff}`, text: (probe ? `PROBE, ginge an ${b.email}:\n\n` : "") + kunde, attachments: beleg });
       } catch (e) {
         console.warn("[einrichtung] Bestell-Mail fehlgeschlagen:", e?.message || e);
       }
-      return { freigeschaltet };
+    },
+    // Video-Credits mit Finger-Unterschrift (credits.js, Michael 06.12.2026: "ja Video-Credits bestellen sollte auch
+    // gehen"). Nach der Unterschrift in EINER Transaktion:
+    //   creditKaeufe/{bestellId}    zaehlt sofort zum Vorrat. Dieselbe Sammlung schreibt die Plattform nach einer
+    //                               bezahlten Credit-Rechnung (creditKauf.ts onCreditRechnungBezahlt); App und
+    //                               Monatslauf zaehlen alle Eintraege mit paidAt (creditsService.getPurchasedUntil).
+    //   zusatzAntraege/{bestellId}  angenommene einmalige Rechnungsposition, "vorgemerkt": der Monatslauf der Plattform
+    //                               setzt sie genau einmal auf die naechste Monatsrechnung (customerBillingService.ts
+    //                               zusatzPositionen) und beendet sie danach. Sichtbar im Superuser, Wunschfunktionen.
+    // Beides zusammen oder gar nicht: ohne die Rechnungsposition waeren die Credits verschenkt.
+    // Notaus/Probe: MAS_BESTELLEN_PROBE=1 (nichts gutschreiben, nichts vormerken, Mails nur mit [TEST] an Pickadoc).
+    async creditBestellungAbschliessen(cid, id, x) {
+      const probe = process.env.MAS_BESTELLEN_PROBE === "1";
+      const { creditBestellMailTexte, creditBezeichnung, creditBestellKarte } = await import("./credits.js");
+      const bref = client(cid).collection("modulBestellungen").doc(id);
+      const ref = client(cid).collection("settings").doc("billing");
+      const kref = client(cid).collection("creditKaeufe").doc(id);
+      const zref = client(cid).collection("zusatzAntraege").doc(id);
+      const aus = await db.runTransaction(async (tx) => {
+        const b = (await tx.get(bref)).data();
+        const billing = (await tx.get(ref)).data() || {};
+        if (!b) throw new Error("bestellung_fehlt");
+        if (b.status !== "wartet") return { b, doppelt: true };
+        if (billing.gesperrt === true) throw new Error("praxis_gesperrt");
+        const credits = Math.max(0, Math.round(Number(b.credits) || 0));
+        const preis = Math.round((Number(b.preis) || 0) * 100) / 100;
+        if (!credits || !preis) throw new Error("bestellung_fehlt");
+        if (!probe) {
+          const jetzt = new Date(x.amMs);
+          const text = creditBezeichnung(credits);
+          tx.set(kref, { credits, paidAt: jetzt, createdAt: jetzt, matchedBy: "clara-unterschrift", bestellId: id, amountNet: preis, gebuchtVon: s(b.userId) });
+          tx.set(zref, {
+            id, clientId: cid, locationId: "", praxisName: s(b.praxis), titel: text,
+            beschreibung: `Über Clara bestellt und auf dem Handy unterschrieben von ${s(b.von) || "unbekannt"} am ${x.tag}. Bestellung ${id}.`,
+            nutzen: "", kontaktEmail: s(b.email), gestelltVon: { uid: s(b.userId), email: s(b.email) },
+            status: "angenommen", erstelltAm: jetzt, aktualisiertAm: jetzt, quelle: "clara",
+            antwort: { stellungnahme: "Video-Credits, bestellt über Clara mit Unterschrift.", umsetzbar: true, betragNetto: preis, abrechnungsart: "einmalig", von: "clara", am: jetzt },
+            entscheidung: { art: "angenommen", bemerkung: "Finger-Unterschrift auf dem Handy", von: s(b.userId), am: jetzt },
+            rechnungsposition: { status: "vorgemerkt", bezeichnung: text.slice(0, 120), betragNetto: preis, abrechnungsart: "einmalig", vorgemerktAm: jetzt },
+          });
+        }
+        tx.set(bref, { status: "unterschrieben", unterschrift: x.bild, unterschriebenAmMs: x.amMs, unterschriebenVon: b.userId, gutgeschrieben: probe ? 0 : credits }, { merge: true });
+        return { b, credits, doppelt: false };
+      });
+      if (aus.doppelt) return { credits: 0 };
+      const fertig = { ...aus.b, id };
+      await this.bestellBeleg(cid, id, fertig, x, {
+        blatt: creditBestellKarte(fertig).blatt, texte: creditBestellMailTexte(fertig, { cid, unterschriebenAmMs: x.amMs }),
+        probe, probeSatz: "PROBE: nichts gutgeschrieben, nichts abrechnen.",
+      });
+      return { credits: aus.credits };
     },
     // Bestell-Stand (bestellstand.js, 06.12.2026): nur lesen, was die Plattform zu Rechnungen und Zahlung festhaelt.
     async rechnungenLesen(cid) {
@@ -341,23 +426,30 @@ export async function firestoreDeps() {
       const snap = await client(cid).collection("clonRVideos").where("avatarId", "==", avatarId).get();
       return snap.docs.map((x) => ({ id: x.id, scriptId: s(x.data()?.scriptId), language: s(x.data()?.language), status: s(x.data()?.status) }));
     },
-    // Credits wie creditsService/creditPolicy: 500 Frei-Credits je Monat (settings/global), Verbrauch = fertige Videos
-    // des Monats, Superuser-Gutschriften (creditGrants) nur fuer diesen Monat.
+    // Credits wie die Plattform seit 12/2026 (creditsService.ts, creditPolicy.ts buildMonthlyCreditSummary): 250
+    // Frei-Credits einmalig je Praxis + bezahlte Pakete (creditKaeufe) - Verbrauch seit 01.12.2026 vor diesem Monat,
+    // dazu Superuser-Gutschriften (creditGrants) nur fuer diesen Monat. Verbrauch = fertige Videos.
     async creditsStand(cid) {
+      const { creditRegeln, creditVorrat, CREDITS_EINMALIG_AB_MS } = await import("./credits.js");
       const jetzt = new Date();
       const t = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Berlin", year: "numeric", month: "2-digit" }).format(jetzt).slice(0, 7);
       const [jahr, monat] = t.split("-").map(Number);
-      const start = new Date(Date.UTC(jahr, monat - 1, 1) - 2 * 3600000), ende = new Date(Date.UTC(jahr, monat, 1));
-      const [gs, vids, grants] = await Promise.all([
+      const start = Date.UTC(jahr, monat - 1, 1) - 2 * 3600000, ende = new Date(Date.UTC(jahr, monat, 1));
+      const ms = (x) => (x && typeof x.toDate === "function" ? x.toDate().getTime() : x ? new Date(x).getTime() || 0 : 0);
+      const [gs, vids, grants, kaeufe] = await Promise.all([
         db.collection("settings").doc("global").get(),
-        client(cid).collection("clonRVideos").where("createdAt", ">=", start).where("createdAt", "<", ende).get(),
+        client(cid).collection("clonRVideos").where("createdAt", ">=", new Date(Math.min(start, CREDITS_EINMALIG_AB_MS))).where("createdAt", "<", ende).get(),
         client(cid).collection("creditGrants").where("month", "==", t).get(),
+        client(cid).collection("creditKaeufe").where("paidAt", "<", ende).get(),
       ]);
-      const g = gs.data() || {};
-      const frei = (Number(g.monthlyFreeCredits) > 0 ? Number(g.monthlyFreeCredits) : 500) + grants.docs.reduce((n, x) => n + (Number(x.data()?.credits) || 0), 0);
-      const verbraucht = vids.docs.filter((x) => x.data()?.status === "finished").reduce((n, x) => n + Math.max(0, Number(x.data()?.credits) || 0), 0);
-      return { freiUebrig: Math.max(0, frei - verbraucht), verbraucht, euroJeCredit: Number(g.creditToEuroFactor) > 0 ? Number(g.creditToEuroFactor) : 0.1,
-        jeVierSek: Number(g.clonRVideoCreditsPerFourSeconds) > 0 ? Number(g.clonRVideoCreditsPerFourSeconds) : 5 };
+      const regeln = creditRegeln(gs.data());
+      const fertig = vids.docs.map((x) => x.data() || {}).filter((v) => v.status === "finished").map((v) => ({ am: ms(v.createdAt), credits: Math.max(0, Number(v.credits) || 0) }));
+      const verbraucht = fertig.filter((v) => v.am >= start).reduce((n, v) => n + v.credits, 0);
+      const vorher = fertig.filter((v) => v.am >= CREDITS_EINMALIG_AB_MS && v.am < start).reduce((n, v) => n + v.credits, 0);
+      const gekauft = kaeufe.docs.reduce((n, x) => n + Math.max(0, Number(x.data()?.credits) || 0), 0);
+      const gutschrift = grants.docs.reduce((n, x) => n + Math.max(0, Number(x.data()?.credits) || 0), 0);
+      const v = creditVorrat({ freiEinmalig: regeln.freiEinmalig, gekauft, vorher, gutschrift, verbraucht });
+      return { uebrig: v.uebrig, freiUebrig: v.uebrig, verbraucht, gekauft, euroJeCredit: regeln.euroJeCredit, jeVierSek: regeln.jeVierSek };
     },
     async nutzerAendern(cid, uid, patch) { await client(cid).collection("users").doc(uid).set(patch, { merge: true }); },
     // Profilfoto wie das Frontend (usersService.updateUserAvatar): Storage clients/{cid}/users/{uid}.jpg,

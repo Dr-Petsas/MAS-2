@@ -649,7 +649,7 @@ await t("ClonR: Stimme vom Handy (WAV, Mindestlaenge), dann Videos erst nach Ja,
 
   const v = await einrichtung("c1", { aktion: "clonr_videos", userId: "u1" }, { deps, mitUndo });
   assert.equal(v.status, "vorschau");
-  assert.match(v.sagen, /ein Video .*für Kontrolle auf Deutsch\. Das kostet etwa 5 Credits\. Diesen Monat sind noch 10 Frei-Credits übrig\..*1 weitere fehlt noch das Sprechskript.*komfortabler/);
+  assert.match(v.sagen, /ein Video .*für Kontrolle auf Deutsch\. Das kostet etwa 5 Credits\. Ihr habt noch 10 Credits\..*1 weitere fehlt noch das Sprechskript.*komfortabler/);
   assert.equal(gestartet.length, 0);
   const ja = await einrichtung("c1", { aktion: "clonr_videos", userId: "u1", bestaetigt: true }, { deps, mitUndo });
   assert.equal(ja.gestartet, 1);

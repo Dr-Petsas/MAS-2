@@ -36,6 +36,7 @@ import { nichtGebucht } from "./einrichtung/freischaltung.js";
 import { modulBestellen } from "./einrichtung/bestellen.js";
 import { kolleginFreischalten, kolleginnenStand } from "./einrichtung/kolleginnen.js";
 import { bestellStand } from "./einrichtung/bestellstand.js";
+import { creditsBestellen, creditsStandSagen } from "./einrichtung/credits.js";
 import { erstGrundlagen, modul } from "./einrichtung/module.js";
 import { fachgruppe, mitarbeiter, praxis, praxisRoh, praxisVonMerken } from "./einrichtung/praxis.js";
 import { CLONR_FOTO_MAX, FOTO_MAX, PROFIL_ARTEN, STIMME_MAX, STIMME_MIN_S, UNTERSCHRIFT_MAX, UNTERSCHRIFT_MIN, aufsHandy, profilKarte, wavSekunden } from "./einrichtung/profil.js";
@@ -50,6 +51,8 @@ export * from "./einrichtung/cockpit.js";
 export * from "./einrichtung/deps.js";
 export * from "./einrichtung/freischaltung.js";
 export * from "./einrichtung/kolleginnen.js";
+export * from "./einrichtung/credits.js";
+export * from "./einrichtung/bestellblatt.js";
 export * from "./einrichtung/bestellstand.js";
 export * from "./einrichtung/melden.js";
 export * from "./einrichtung/module.js";
@@ -171,12 +174,12 @@ export async function einrichtungZurueck(cid, undo, deps) {
   return { ok: false };
 }
 
-export const EINRICHTUNG_AKTIONEN = ["stand", "praxis", "fachgruppe", "mitarbeiter", "sprechzeiten", "zimmer", "foto", "unterschrift", "besuchsgruende", "benachrichtigungen", "modul", "modul_bestellen", "kolleginnen", "kollegin_freischalten", "bestellung_stand", "clonr", "clonr_foto", "clonr_stimme", "clonr_videos", "team"];
+export const EINRICHTUNG_AKTIONEN = ["stand", "praxis", "fachgruppe", "mitarbeiter", "sprechzeiten", "zimmer", "foto", "unterschrift", "besuchsgruende", "benachrichtigungen", "modul", "modul_bestellen", "kolleginnen", "kollegin_freischalten", "bestellung_stand", "credits", "credits_bestellen", "clonr", "clonr_foto", "clonr_stimme", "clonr_videos", "team"];
 /** Persoenliche Ebene: jeder fuer sich selbst, ohne Admin-Recht, aber nur mit bekanntem Sprecher. */
 export const PERSOENLICH = new Set(["sprechzeiten", "zimmer", "foto", "unterschrift", "clonr", "clonr_foto", "clonr_stimme", "clonr_videos"]);
 
 /** Kosten Geld oder nennen Betraege: nur Admin oder wer die Kontogewalt hat, immer mit bekanntem Sprecher. */
-export const GELD_AKTIONEN = new Set(["modul_bestellen", "kollegin_freischalten", "bestellung_stand"]);
+export const GELD_AKTIONEN = new Set(["modul_bestellen", "kollegin_freischalten", "bestellung_stand", "credits_bestellen"]);
 // Michael 06.12.2026, 19:50 ("nur admin"): bestellen und freischalten darf nur ein Admin. Den Bestell-Stand mit
 // Betraegen hoert ausserdem, wer die Kontogewalt hat (zahlender Kunde der Praxis).
 export const KONTOGEWALT_AKTIONEN = new Set(["bestellung_stand"]);
@@ -197,7 +200,7 @@ export const KONTOGEWALT_AKTIONEN = new Set(["bestellung_stand"]);
  */
 export function pruefeAufrufer({ auth, herkunft, aktion, operator = null, nutzer = null, kontogewalt = false }) {
   const a = auth || {};
-  const liest = s(aktion) === "stand" || s(aktion) === "modul" || s(aktion) === "team" || s(aktion) === "kolleginnen";
+  const liest = s(aktion) === "stand" || s(aktion) === "modul" || s(aktion) === "team" || s(aktion) === "kolleginnen" || s(aktion) === "credits";
   const fuerMich = PERSOENLICH.has(s(aktion));
   const nameVon = (n) => (n ? [n.title, n.firstName, n.lastName].map(s).filter(Boolean).join(" ") : "");
   // Bestellen und Kolleginnen freischalten kosten Geld: nur ein bekannter Sprecher mit Admin-Recht
@@ -251,6 +254,8 @@ async function einrichtungAusfuehren(cid, body, { deps, mitUndo } = {}) {
   if (aktion === "kolleginnen") return kolleginnenStand(cid, b, d);
   if (aktion === "kollegin_freischalten") return kolleginFreischalten(cid, b, d);
   if (aktion === "bestellung_stand") return bestellStand(cid, b, d);
+  if (aktion === "credits") return creditsStandSagen(cid, b, d);
+  if (aktion === "credits_bestellen") return creditsBestellen(cid, b, d);
   if (aktion === "modul_bestellen") {
     return modulBestellen(cid, b, d, { weiter: s(b.modul) === "clonr" ? async () => (await erstGrundlagen(cid, b, d, "clonr")) || clonrMein(cid, { ...b, aktion: "clonr" }, d) : null });
   }

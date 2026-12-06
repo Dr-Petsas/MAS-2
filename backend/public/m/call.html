@@ -489,15 +489,39 @@
     .pf-knoepfe .pf-ok { flex: 1.5; border: none; background: linear-gradient(135deg,#ff4f9a,#e91e63); box-shadow: 0 10px 24px -8px rgba(233,30,99,.8); }
     .pf-knoepfe button:disabled { opacity: .5; }
     /* Bestellblatt ueber dem Unterschriftfeld (Michael 06.12.2026: Bestellung, Preis, Datum, Name, Rechnung an) */
-    .pf-blatt { margin: 0 0 12px; padding: 12px 14px; border-radius: 16px; background: #fbf7fa; color: #141a33; max-height: 38vh; overflow-y: auto; }
-    .pf-blatt .pfb-zeile { display: flex; justify-content: space-between; gap: 12px; padding: 5px 0; font-size: 14px; }
-    .pf-blatt .pfb-zeile b { font-weight: 800; white-space: nowrap; }
-    .pf-blatt .pfb-zeile small { display: block; font-size: 12px; font-weight: 400; color: #6b6f85; }
-    .pf-blatt .pfb-summe { margin-top: 4px; padding-top: 9px; border-top: 1.5px solid #e3cbd7; font-weight: 800; font-size: 15px; }
-    .pf-blatt .pfb-fuss { margin-top: 8px; padding-top: 8px; border-top: 1px solid #efe3ea; font-size: 12.5px; line-height: 1.45; color: #4b4f66; }
-    .pf-blatt .pfb-fuss div + div { margin-top: 3px; }
-    .pf-box.ist-bestellung .pf-pad { height: 150px; }
-    .pf-box.ist-bestellung p { margin-bottom: 10px; }
+    /* Bestellblatt (Michael 06.12.2026: "wie ein Vertrag. Weiß. Mit Pickadoc-Logo, Anschrift, Bankverbindung"). */
+    .pf-box.ist-bestellung { background: #fff; color: #16202e; border: none; padding-top: 16px; box-shadow: 0 -20px 60px rgba(0,0,0,.55); }
+    .pf-box.ist-bestellung .pf-kopf, .pf-box.ist-bestellung h3, .pf-box.ist-bestellung > p { display: none; }
+    .pf-blatt { margin: 0 0 8px; color: #16202e; max-height: calc(100vh - 330px - env(safe-area-inset-bottom)); overflow-y: auto; -webkit-overflow-scrolling: touch; font-size: 13.5px; line-height: 1.4; }
+    .pf-blatt .pfb-kopf { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+    .pf-blatt .pfb-kopf img { height: 34px; width: auto; }
+    .pf-blatt .pfb-kopf address { font-style: normal; text-align: right; font-size: 11px; line-height: 1.35; color: #6b7785; }
+    .pf-blatt .pfb-linie { width: 150px; height: 3px; margin: 8px 0 12px; background: #d862c8; }
+    .pf-blatt h4 { margin: 0; font: 800 22px Sora, Inter, system-ui, sans-serif; letter-spacing: -.02em; color: #16202e; }
+    .pf-blatt .pfb-nr { margin: 2px 0 12px; font-size: 12px; color: #6b7785; }
+    .pf-blatt .pfb-zwei { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+    .pf-blatt .pfb-marke { display: block; margin-bottom: 2px; font: 800 9.5px system-ui, sans-serif; letter-spacing: .12em; text-transform: uppercase; color: #6b7785; }
+    .pf-blatt .pfb-zeile { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; border-top: 1px solid #d8dee6; font-size: 14px; }
+    .pf-blatt .pfb-zeile b { font-weight: 800; white-space: nowrap; text-align: right; }
+    .pf-blatt .pfb-zeile b small { display: block; font-size: 11px; font-weight: 400; color: #6b7785; }
+    .pf-blatt .pfb-summe { border-top: 1.5px solid #16202e; font-weight: 800; }
+    .pf-blatt .pfb-text { margin-top: 10px; padding-top: 10px; border-top: 1px solid #d8dee6; font-size: 12.5px; color: #16202e; }
+    .pf-blatt .pfb-text div + div { margin-top: 6px; }
+    .pf-blatt .pfb-text a { color: #16202e; font-weight: 700; text-decoration: underline; }
+    .pf-blatt .pfb-text .pfb-stark { font-weight: 700; }
+    .pf-blatt .pfb-fuss { margin-top: 12px; padding-top: 8px; border-top: 1px solid #d8dee6; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; font-size: 9.5px; line-height: 1.4; color: #6b7785; }
+    .pf-blatt .pfb-fuss > div:last-child { text-align: right; }
+    .pf-box.ist-bestellung .pf-marke-u { display: block; margin: 6px 0 4px; font: 800 9.5px system-ui, sans-serif; letter-spacing: .12em; text-transform: uppercase; color: #6b7785; }
+    .pf-box.ist-bestellung .pf-pad { height: 120px; border-radius: 10px; background: #fff; box-shadow: inset 0 0 0 1.5px #16202e; }
+    .pf-box.ist-bestellung .pf-pad i { bottom: 30px; border-top-color: #c3cad3; }
+    .pf-box.ist-bestellung .pf-pad b { bottom: 34px; color: #c3cad3; }
+    .pf-box.ist-bestellung .pf-wer { margin-top: 4px; font-size: 11.5px; color: #6b7785; }
+    .pf-box.ist-bestellung .pf-meldung { min-height: 16px; margin-top: 4px; font-size: 13px; color: #c2185b; }
+    .pf-box.ist-bestellung .pf-knoepfe { margin-top: 6px; }
+    .pf-box.ist-bestellung .pf-knoepfe button { color: #16202e; border: 1px solid #c3cad3; background: #fff; }
+    .pf-box.ist-bestellung .pf-knoepfe .pf-ok { color: #fff; border: none; background: linear-gradient(135deg,#ff4f9a,#e91e63); box-shadow: none; }
+    .pf-marke-u, .pf-wer { display: none; }
+    .pf-box.ist-bestellung .pf-wer { display: block; }
     .pf-hidden { display: none !important; }
 
     /* Eigener Hinweis VOR der Mikrofon-Abfrage des Handys (04.12.2026):
@@ -655,6 +679,7 @@
       <h3 id="pfTitel">Ihr Foto</h3>
       <p id="pfText"></p>
       <div class="pf-blatt pf-hidden" id="pfBlatt"></div>
+      <span class="pf-marke-u" id="pfMarkeU">Unterschrift</span>
       <div class="pf-buehne">
         <div class="pf-foto" id="pfFoto"><span>Noch kein Foto.<br>Kamera oder Galerie antippen.</span></div>
         <div class="pf-stimme pf-hidden" id="pfStimme">
@@ -667,6 +692,7 @@
       </div>
       <input type="file" id="pfDatei" accept="image/*" capture="user" class="pf-hidden">
       <input type="file" id="pfGalerieDatei" accept="image/*" class="pf-hidden">
+      <div class="pf-wer" id="pfWer"></div>
       <div class="pf-meldung" id="pfMeldung"></div>
       <div class="pf-knoepfe">
         <button type="button" id="pfAb">Abbrechen</button>
@@ -1229,7 +1255,7 @@
     // wird ueber /clara/devices/profil immer beim Nutzer, mit dem dieses Handy gekoppelt ist.
     const pf = {
       el: document.getElementById("pfSheet"), titel: document.getElementById("pfTitel"), text: document.getElementById("pfText"),
-      kopf: document.getElementById("pfKopf"), blatt: document.getElementById("pfBlatt"),
+      kopf: document.getElementById("pfKopf"), blatt: document.getElementById("pfBlatt"), wer: document.getElementById("pfWer"),
       foto: document.getElementById("pfFoto"), pad: document.getElementById("pfPad"), canvas: document.getElementById("pfCanvas"),
       datei: document.getElementById("pfDatei"), meldung: document.getElementById("pfMeldung"),
       stimme: document.getElementById("pfStimme"), rec: document.getElementById("pfRec"), zeit: document.getElementById("pfZeit"), hoeren: document.getElementById("pfHoeren"),
@@ -1246,31 +1272,53 @@
       pf.striche = 0;
     }
     // Bestellblatt (Kolleginnen freischalten): Inhalt kommt fertig von MAS (card.blatt), hier nur als Text eingesetzt.
-    function pfBlattFuellen(blatt) {
-      const zeile = (links, rechts, klein, klasse) => {
-        const z = document.createElement("div");
-        z.className = `pfb-zeile${klasse ? ` ${klasse}` : ""}`;
-        const l = document.createElement("span");
-        l.textContent = links;
-        if (klein) { const k = document.createElement("small"); k.textContent = klein; l.appendChild(k); }
-        const r = document.createElement("b");
-        r.textContent = rechts || "";
-        z.append(l, r);
+    // Das Bestellblatt: Inhalt kommt fertig von MAS (einrichtung/bestellblatt.js blattAus), hier nur die Darstellung.
+    function pfBlattFuellen(blatt, bestellId) {
+      const el = (tag, klasse, text) => { const x = document.createElement(tag); if (klasse) x.className = klasse; if (text != null) x.textContent = text; return x; };
+      const a = blatt?.aussteller || {};
+      pf.blatt.textContent = "";
+      const kopf = el("div", "pfb-kopf");
+      const logo = el("img"); logo.src = "/m/pickadoc-logo-text.png"; logo.alt = a.name || "Pickadoc";
+      const adr = el("address");
+      for (const z of [a.name, a.strasse, a.plzOrt].filter(Boolean)) adr.appendChild(el("div", "", z));
+      kopf.append(logo, adr);
+      pf.blatt.append(kopf, el("div", "pfb-linie"), el("h4", "", blatt?.titel || "Bestellung"),
+        el("div", "pfb-nr", [bestellId ? `Nr. ${bestellId}` : "", blatt?.datum ? `vom ${blatt.datum}` : ""].filter(Boolean).join(" · ")));
+      const zwei = el("div", "pfb-zwei");
+      const block = (marke, zeilen) => { const b = el("div"); b.appendChild(el("span", "pfb-marke", marke)); for (const z of zeilen.filter(Boolean)) b.appendChild(el("div", "", z)); return b; };
+      zwei.append(block("Auftraggeber", [blatt?.praxis, blatt?.von ? `bestellt von ${blatt.von}` : ""]),
+        block("Rechnung an", [blatt?.rechnungAn?.name, blatt?.rechnungAn?.street, blatt?.rechnungAn?.zipCity]));
+      pf.blatt.append(zwei, el("span", "pfb-marke", "Leistung"));
+      const zeile = (p, klasse) => {
+        const z = el("div", `pfb-zeile${klasse ? ` ${klasse}` : ""}`);
+        const r = el("b", "", p.preis || "");
+        if (p.klein) r.appendChild(el("small", "", p.klein));
+        z.append(el("span", "", p.titel || ""), r);
         return z;
       };
-      pf.blatt.textContent = "";
-      for (const p of blatt?.posten || []) pf.blatt.appendChild(zeile(`${p.name} · ${p.aufgabe}`, p.preis, "netto im Monat"));
-      pf.blatt.appendChild(zeile(`Summe für ${blatt?.behandler || 1} Behandler`, blatt?.summePreis || "", "netto im Monat", "pfb-summe"));
-      const fuss = document.createElement("div");
-      fuss.className = "pfb-fuss";
-      const an = [blatt?.rechnungAn?.name, blatt?.rechnungAn?.street, blatt?.rechnungAn?.zipCity].filter(Boolean).join(", ");
-      for (const satz of [blatt?.abrechnung, an ? `Rechnung an ${an}` : "", [blatt?.von ? `Bestellt von ${blatt.von}` : "", blatt?.datum ? `am ${blatt.datum}` : ""].filter(Boolean).join(" ")]) {
-        if (!satz) continue;
-        const d = document.createElement("div");
-        d.textContent = satz;
-        fuss.appendChild(d);
+      for (const p of blatt?.posten || []) pf.blatt.appendChild(zeile(p));
+      if (blatt?.summe) pf.blatt.appendChild(zeile(blatt.summe, "pfb-summe"));
+      const text = el("div", "pfb-text");
+      for (const satz of blatt?.bedingungen || []) text.appendChild(el("div", "", satz));
+      if (blatt?.recht?.satz) {
+        const r = el("div", "", `${blatt.recht.satz} `);
+        (blatt.recht.links || []).forEach((l, i) => {
+          if (i) r.appendChild(document.createTextNode(" · "));
+          const link = el("a", "", l.text); link.href = l.href; link.target = "_blank"; link.rel = "noopener";
+          r.appendChild(link);
+        });
+        text.appendChild(r);
       }
+      if (blatt?.widerruf) text.appendChild(el("div", "", blatt.widerruf));
+      text.appendChild(el("div", "pfb-stark", [blatt?.hinweis, blatt?.erfolg].filter(Boolean).join(" ")));
+      pf.blatt.appendChild(text);
+      const fuss = el("div", "pfb-fuss");
+      const spalte = (zeilen) => { const s = el("div"); for (const z of zeilen.filter(Boolean)) s.appendChild(el("div", "", z)); return s; };
+      fuss.append(spalte([a.name, a.register, a.vertretung, a.ustId ? `USt-IdNr.: ${a.ustId}` : "", a.email, a.web]),
+        spalte(["Bankverbindung", a.kontoinhaber, a.bank, a.iban ? `IBAN: ${a.iban}` : ""]));
       pf.blatt.appendChild(fuss);
+      pf.blatt.scrollTop = 0;
+      pf.wer.textContent = [blatt?.von, blatt?.datum].filter(Boolean).join(", ");
     }
     function pfOeffnen(card) {
       if (!pf.el) return;
@@ -1283,7 +1331,7 @@
       pf.kopf.textContent = bestellung ? "Bestellung · Pickadoc" : "Einrichtung · Persönlich";
       pf.el.querySelector(".pf-box")?.classList.toggle("ist-bestellung", bestellung);
       pf.blatt.classList.toggle("pf-hidden", !bestellung);
-      if (bestellung) pfBlattFuellen(card.blatt);
+      if (bestellung) pfBlattFuellen(card.blatt, card.bestellId);
       pf.ok.textContent = bestellung ? "Verbindlich bestellen" : "Speichern";
       pf.titel.textContent = bestellung ? "Bestellung unterschreiben" : stimme ? "Stimme für ClonR" : clonr ? "Foto für ClonR" : foto ? "Ihr Foto" : "Ihre Unterschrift";
       pf.text.textContent = bestellung ? "Bitte lies die Bestellung durch und unterschreib unten mit dem Finger. Erst mit deiner Unterschrift wird freigeschaltet."

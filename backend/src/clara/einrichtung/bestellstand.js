@@ -7,7 +7,8 @@
 //   customerInvoices (clientId)      offene und bezahlte Rechnungen der Praxis (Bestellung, Credits, Monatsrechnung)
 //   settings/banking.ueberwachung    wann die Bank-Ueberwachung das Konto zuletzt geprueft hat
 //   settings/billing.kolleginnen     wer seit wann im Team ist
-//   modulBestellungen (status wartet) Bestellungen bei Clara, die noch auf die Finger-Unterschrift am Handy warten
+//   modulBestellungen (letzte 30 Tage) Bestellungen bei Clara: wartet noch auf die Finger-Unterschrift, oder ist
+//                                    unterschrieben (Kolleginnen, Video-Credits)
 // Kein Bankabruf von hier, kein Kontostand, keine Umsaetze: nur "Rechnung als bezahlt erkannt" (wie
 // zahlungStatusFuerPraxis: "Nur Bankdaten, nie ein Kontostand"). Betraege hoert nur, wer freischalten darf.
 // Einstieg und Ueberblick: ../einrichtung.js
@@ -21,9 +22,10 @@ const uhrDe = (ms) => (ms ? new Date(ms).toLocaleTimeString("de-DE", { hour: "2-
 const isoDe = (iso) => (/^\d{4}-\d{2}-\d{2}/.test(s(iso)) ? `${iso.slice(8, 10)}.${iso.slice(5, 7)}.` : "");
 const WOFUER = { bestellung: "eure Bestellung", creditKauf: "Video-Credits", billingRun: "die Monatsrechnung", hardwareForm: "Hardware" };
 const NEU_TAGE = 30;
+const zahl = (n) => Number(n).toLocaleString("de-DE");
 
 /** Rein, damit testbar: aus den gelesenen Daten Stand, Satz und Karte. */
-export function bestellStandAus({ rechnungen = [], bank = null, billing = null, wartend = [], jetzt = Date.now() }) {
+export function bestellStandAus({ rechnungen = [], bank = null, billing = null, bestellungen = [], jetzt = Date.now() }) {
   const offen = rechnungen.filter((r) => r.status !== "paid" && r.status !== "cancelled" && r.status !== "storniert")
     .sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
   const bezahlt = rechnungen.filter((r) => r.status === "paid" && r.paidAtMs && jetzt - r.paidAtMs < NEU_TAGE * 86400000)
@@ -42,12 +44,20 @@ export function bestellStandAus({ rechnungen = [], bank = null, billing = null, 
   const saetze = [];
   const items = [];
   // Bestellung bei Clara, die noch nicht unterschrieben ist: nichts freigeschaltet, nichts berechnet.
-  const wartet = wartend.filter((b) => b && b.art === "kolleginnen" && b.status === "wartet" && jetzt - (Number(b.amMs) || 0) <= BESTELLUNG_GILT_MS);
+  const wartet = bestellungen.filter((b) => b && ["kolleginnen", "credits"].includes(b.art) && b.status === "wartet" && jetzt - (Number(b.amMs) || 0) <= BESTELLUNG_GILT_MS);
   for (const b of wartet.slice(0, 2)) {
+    if (b.art === "credits") {
+      saetze.push(`Die Bestellung über ${zahl(b.credits)} Video-Credits wartet noch auf deine Unterschrift auf dem Handy. Erst damit sind die Credits da.`);
+      items.push({ level: "warn", icon: "doc", text: `Bestellung ${zahl(b.credits)} Video-Credits: Unterschrift fehlt noch` });
+      continue;
+    }
     const namen = (b.kolleginnen || []).map((p) => s(p.name)).filter(Boolean).join(" und ");
     saetze.push(`Die Bestellung für ${namen} wartet noch auf deine Unterschrift auf dem Handy. Erst damit ist freigeschaltet.`);
     items.push({ level: "warn", icon: "doc", text: `Bestellung ${namen}: Unterschrift fehlt noch` });
   }
+  // Unterschriebene Credit-Bestellungen der letzten 30 Tage: gutgeschrieben, kommen auf die Monatsrechnung.
+  const creditsNeu = bestellungen.filter((b) => b && b.art === "credits" && b.status === "unterschrieben" && jetzt - (Number(b.unterschriebenAmMs) || 0) < NEU_TAGE * 86400000)
+    .sort((a, b) => (b.unterschriebenAmMs || 0) - (a.unterschriebenAmMs || 0));
   for (const r of offen.slice(0, 3)) {
     const was = WOFUER[r.source] || "eine Rechnung";
     const zuNiedrig = r.zuNiedrig === true;
@@ -72,6 +82,10 @@ export function bestellStandAus({ rechnungen = [], bank = null, billing = null, 
     saetze.push(`${k.name} ist seit dem ${isoDe(k.seit)} im Team und kommt auf die nächste Monatsrechnung.`);
     items.push({ level: "ok", icon: "person", text: `${k.name}: freigeschaltet am ${isoDe(k.seit)}, über die Monatsrechnung` });
   }
+  for (const b of creditsNeu.slice(0, 2)) {
+    saetze.push(`${zahl(b.credits)} Video-Credits sind seit dem ${tagDe(b.unterschriebenAmMs)} gutgeschrieben und kommen mit ${euro(b.preis)} netto auf die nächste Monatsrechnung.`);
+    items.push({ level: "ok", icon: "euro", text: `${zahl(b.credits)} Video-Credits: gutgeschrieben am ${tagDe(b.unterschriebenAmMs)}, über die Monatsrechnung` });
+  }
   if (!saetze.length) saetze.push("Es ist keine Bestellung offen und keine Rechnung unbezahlt.");
   const card = {
     kind: "bestellung", tag: offen.length ? "Wartet auf Zahlung" : wartet.length ? "Wartet auf Unterschrift" : "Alles erledigt", title: "Bestellungen und Rechnungen",
@@ -79,17 +93,17 @@ export function bestellStandAus({ rechnungen = [], bank = null, billing = null, 
     heading: "Stand", items: items.length ? items : [{ level: "ok", icon: "check", text: "Keine offene Bestellung, keine offene Rechnung" }],
     footer: geprueft ? `Konto zuletzt geprüft ${uhrDe(ue.letzterAbrufMs)} Uhr` : "",
   };
-  return { offen, bezahlt, neu, wartet, sagen: saetze.join(" "), card };
+  return { offen, bezahlt, neu, wartet, creditsNeu, sagen: saetze.join(" "), card };
 }
 
 /** aktion "bestellung_stand": was ist bestellt, welche Rechnung ist offen, ist die Zahlung erkannt, was ist frei. */
 export async function bestellStand(cid, body, d) {
-  const [rechnungen, bank, billing, wartend] = await Promise.all([
+  const [rechnungen, bank, billing, bestellungen] = await Promise.all([
     d.rechnungenLesen(cid),
     d.bankUeberwachungLesen ? d.bankUeberwachungLesen().catch(() => null) : null,
     d.billingLesen(cid),
-    d.bestellungenWartend ? d.bestellungenWartend(cid).catch(() => []) : [],
+    d.bestellungenSeit ? d.bestellungenSeit(cid, Date.now() - NEU_TAGE * 86400000).catch(() => []) : [],
   ]);
-  const r = bestellStandAus({ rechnungen, bank, billing, wartend });
-  return { ok: true, status: "ok", offen: r.offen.length, bezahlt: r.bezahlt.length, wartetAufUnterschrift: r.wartet.length, neuImTeam: r.neu.map((k) => k.id), sagen: r.sagen, card: r.card };
+  const r = bestellStandAus({ rechnungen, bank, billing, bestellungen });
+  return { ok: true, status: "ok", offen: r.offen.length, bezahlt: r.bezahlt.length, wartetAufUnterschrift: r.wartet.length, neuImTeam: r.neu.map((k) => k.id), creditsNeu: r.creditsNeu.reduce((n, b) => n + (Number(b.credits) || 0), 0), sagen: r.sagen, card: r.card };
 }

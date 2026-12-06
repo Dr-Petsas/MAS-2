@@ -341,8 +341,8 @@ router.post("/clara/devices/profil", async (req, res) => {
     if (!who) return res.status(401).json({ ok: false, error: "device_auth_failed" });
     // Bestellung von Kolleginnen (Michael 06.12.2026): die Finger-Unterschrift schaltet frei, nicht das gesprochene Ja.
     if (req.body?.art === "bestellung") {
-      const b = await bestellungUnterschreiben(clientId, who.userId || "", { bestellId: req.body?.bestellId, bild: req.body?.bild }, await firestoreDeps());
-      if (b.ok) log.info?.(`[clara] Bestellung ${b.bestellId || ""} per Handy unterschrieben, freigeschaltet: ${(b.freigeschaltet || []).join(", ") || "nichts Neues"}`);
+      const b = await bestellungUnterschreiben(clientId, who.userId || "", { bestellId: req.body?.bestellId, bild: req.body?.bild, geraet: req.body?.deviceId }, await firestoreDeps());
+      if (b.ok) log.info?.(`[clara] Bestellung ${b.bestellId || ""} per Handy unterschrieben, freigeschaltet: ${(b.freigeschaltet || []).join(", ") || "nichts Neues"}${b.credits ? `, Credits: ${b.credits}` : ""}`);
       return res.status(b.ok ? 200 : 400).json(b);
     }
     const r = await profilSpeichern(clientId, who.userId || "", { art: req.body?.art, bild: req.body?.bild });

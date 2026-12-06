@@ -108,8 +108,9 @@ export async function clonrVideos(cid, body, d, { ich, standort, m }) {
   const sprachText = listeSatzDe(sprachen.map((x) => CLONR_SPRACHEN[x]));
   let creditText = `Das kostet etwa ${summe} Credits.`;
   if (credits) {
-    const ueber = Math.max(0, summe - credits.freiUebrig);
-    creditText += ` Diesen Monat sind noch ${credits.freiUebrig} Frei-Credits übrig${ueber ? `; etwa ${ueber} Credits, also rund ${String((ueber * credits.euroJeCredit).toFixed(2)).replace(".", ",")} Euro, kämen auf die Monatsrechnung` : ""}.`;
+    const da = Number(credits.uebrig ?? credits.freiUebrig) || 0;
+    const ueber = Math.max(0, summe - da);
+    creditText += ` Ihr habt noch ${da} Credits${ueber ? `; etwa ${ueber} Credits, also rund ${String((ueber * credits.euroJeCredit).toFixed(2)).replace(".", ",")} Euro, kämen auf die Monatsrechnung` : ""}.`;
   }
   const ja = istJa(body.bestaetigt);
   const karte = auswahlKarte({
