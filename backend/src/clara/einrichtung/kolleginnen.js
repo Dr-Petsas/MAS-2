@@ -219,6 +219,7 @@ export function bestellKarte(b, { fertig = false } = {}) {
     blatt: blattAus(b, {
       posten: posten.map((p) => ({ titel: `${p.name} · ${p.aufgabe}`, preis: euro(p.preis), klein: "netto im Monat" })),
       summe: { titel: `Summe für ${behandlerText(b.behandler)}`, preis: euro(b.summe), klein: "netto im Monat" },
+      netto: b.summe, takt: "im Monat",
       bedingungen: [abrechnung],
       erfolg: `${und(posten.map((p) => p.name))} ${mehrere ? "sind" : "ist"} damit sofort freigeschaltet.`,
     }),

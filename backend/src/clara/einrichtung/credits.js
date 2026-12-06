@@ -118,6 +118,7 @@ export function creditBestellKarte(b, { fertig = false } = {}) {
     footer: "Antippen, um mit dem Finger zu unterschreiben",
     blatt: blattAus(b, {
       posten: [{ titel: `Video-Credits für Vera · Paket ${zahl(b.credits)} Credits`, preis: euro(b.preis), klein: "netto, einmalig" }],
+      netto: b.preis, takt: "einmalig",
       bedingungen: [abrechnung, "Gekaufte Credits verfallen nicht."],
       erfolg: `Die ${zahl(b.credits)} Credits sind damit sofort gutgeschrieben.`,
     }),
@@ -169,7 +170,7 @@ export async function creditsBestellen(cid, body, d) {
   const standort = d.standorte ? await hauptStandort(cid, d).catch(() => null) : null;
   const bestellung = {
     art: "credits", status: "wartet", credits, preis: paket.preis, euroJeCredit: regeln.euroJeCredit, tag, userId: uid, von, email: s(ich?.email),
-    rechnungAn: rechnungAnAus(billing, standort), praxis: s(standort?.name), ...(await bestellRahmen(d)),
+    rechnungAn: rechnungAnAus(billing, standort), praxis: s(standort?.name), ...(await bestellRahmen(d, process.env, { garantie: false })),
   };
   bestellung.id = await d.bestellungAnlegen(cid, bestellung);
   const an = s(bestellung.rechnungAn.name);

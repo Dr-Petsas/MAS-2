@@ -1298,6 +1298,7 @@
       };
       for (const p of blatt?.posten || []) pf.blatt.appendChild(zeile(p));
       if (blatt?.summe) pf.blatt.appendChild(zeile(blatt.summe, "pfb-summe"));
+      for (const z of blatt?.steuer || []) pf.blatt.appendChild(zeile(z, z.stark ? "pfb-summe" : ""));
       const text = el("div", "pfb-text");
       for (const satz of blatt?.bedingungen || []) text.appendChild(el("div", "", satz));
       if (blatt?.recht?.satz) {
@@ -1309,6 +1310,7 @@
         });
         text.appendChild(r);
       }
+      if (blatt?.garantie) text.appendChild(el("div", "", blatt.garantie));
       if (blatt?.widerruf) text.appendChild(el("div", "", blatt.widerruf));
       text.appendChild(el("div", "pfb-stark", [blatt?.hinweis, blatt?.erfolg].filter(Boolean).join(" ")));
       pf.blatt.appendChild(text);

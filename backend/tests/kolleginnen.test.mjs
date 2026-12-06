@@ -5,7 +5,7 @@ const {
   einrichtung, pruefeAufrufer, gebuchtAus, kolleginPreis, kolleginnenStatus, sperreAktiv, zaehleBehandler,
   kolleginKarte, bestellKarte, bestellPosten, rechnungAnAus, kolleginnenBestellMailTexte, bestellungUnterschreiben, BESTELLUNG_GILT_MS,
   abrechnungSatz, bestellStandAus, KOLLEGINNEN,
-  ausstellerAus, blattAus, bestellPdf, bestellRahmen, AUSSTELLER_VORGABE, RECHT_LINKS,
+  ausstellerAus, blattAus, bestellPdf, bestellRahmen, mitUst, euro, AUSSTELLER_VORGABE, RECHT_LINKS,
   creditVorrat, creditRegeln, paketPreis, videoMinuten, creditBestellKarte, creditBestellMailTexte, creditBezeichnung, CREDIT_PAKETE,
 } = await import("../src/clara/einrichtung.js");
 
@@ -296,7 +296,7 @@ await t("Bestell-Stand: offene Rechnung, Kontopruefung, Zahlung erkannt, neu im 
   assert.equal((await einrichtung("c1", { aktion: "bestellung_stand" }, { deps: d })).status, "ok");
 });
 
-await t("Bestellblatt wie ein Vertrag: Aussteller wie die Rechnung, Verweise auf AGB, Vertrag und AVV, Widerruf nur mit freigegebenem Text", async () => {
+await t("Bestellblatt wie ein Vertrag: Aussteller wie die Rechnung, Verweise auf AGB, Vertrag und AVV, Widerruf 14 Tage, 30 Tage Geld zurück, Umsatzsteuer", async () => {
   assert.equal(ausstellerAus(null).name, "Pickadoc GmbH");
   assert.equal(ausstellerAus(null).iban, AUSSTELLER_VORGABE.iban);
   const eigen = ausstellerAus({ companyName: "Pickadoc GmbH", addressLine: "Oststraße 34a", zipCity: "40211 Düsseldorf", iban: "de11300606010028618646", taxId: "DE1" });
@@ -306,13 +306,25 @@ await t("Bestellblatt wie ein Vertrag: Aussteller wie die Rechnung, Verweise auf
   assert.deepEqual(RECHT_LINKS.map((l) => l.href), ["https://pickadoc.ai/agb.html", "https://pickadoc.ai/dienstleistungsvertrag.html", "https://pickadoc.ai/avv.html"]);
   const ohne = await bestellRahmen({ ausstellerLesen: async () => ({ addressLine: "Oststraße 34a" }) }, {});
   assert.equal(ohne.aussteller.strasse, "Oststraße 34a");
-  assert.equal(ohne.widerruf, "");
-  assert.equal((await bestellRahmen({ ausstellerLesen: async () => { throw new Error("weg"); } }, { MAS_BESTELL_WIDERRUF: "Freigegebener Text." })).widerruf, "Freigegebener Text.");
+  // Michael 06.12.2026: Widerruf "klassischer Text binnen 2 Wochenfrist", "30 Tage Geld zurück. Ja".
+  assert.match(ohne.widerruf, /^Widerruf: Diese Bestellung kann innerhalb von 14 Tagen ohne Angabe von Gründen in Textform widerrufen werden, zum Beispiel per E-Mail an info@pickadoc\.de oder per Brief an Pickadoc GmbH, Oststraße 34a, 40235 Düsseldorf\. Die Frist beginnt mit dem Tag der Unterschrift\./);
+  assert.equal(ohne.garantie, "30 Tage Geld zurück: Innerhalb von 30 Tagen nach der Bestellung erstattet die Pickadoc GmbH auf Wunsch den für diese Bestellung gezahlten Betrag.");
+  const weg = async () => { throw new Error("weg"); };
+  assert.equal((await bestellRahmen({ ausstellerLesen: weg }, { MAS_BESTELL_WIDERRUF: "Freigegebener Text." })).widerruf, "Freigegebener Text.");
+  assert.deepEqual(await bestellRahmen({ ausstellerLesen: weg }, { MAS_BESTELL_WIDERRUF: "aus", MAS_BESTELL_GARANTIE: "AUS" }).then((x) => [x.widerruf, x.garantie]), ["", ""]);
+  assert.equal((await bestellRahmen({ ausstellerLesen: weg }, {}, { garantie: false })).garantie, "");
+  assert.match((await bestellRahmen({ ausstellerLesen: weg }, {})).widerruf, /Luise-Rainer-Str\. 6–12, 40235 Düsseldorf/);
+  // Umsatzsteuer wie auf der Rechnung: Satz aus settings/billing, sonst 19 %.
+  assert.deepEqual(mitUst(247.5, 19), { netto: 247.5, satz: 19, ust: 47.03, brutto: 294.53 });
+  assert.equal(ausstellerAus({ vatRate: 7 }).ustSatz, 7);
+  assert.equal(ausstellerAus({}).ustSatz, 19);
   const blatt = blattAus({ tag: "2026-12-06", von: "Dr. Eva Muster", praxis: "Praxis Test", rechnungAn: { name: "Praxis Test" }, aussteller: eigen }, { posten: [{ titel: "Julia · QM", preis: "99 €" }], bedingungen: ["Satz.", ""], erfolg: "Dann frei." });
   assert.equal(blatt.aussteller.strasse, "Oststraße 34a");
   assert.equal(blatt.datum, "06.12.2026");
   assert.match(blatt.recht.satz, /^Es gelten die Allgemeinen Geschäftsbedingungen, der Dienstleistungsvertrag und die Vereinbarung zur Auftragsverarbeitung \(AVV\) der Pickadoc GmbH\.$/);
   assert.equal(blatt.widerruf, "");
+  assert.equal(blatt.garantie, "");
+  assert.deepEqual(blatt.steuer, [], "ohne Nettobetrag keine Steuerzeilen");
   assert.deepEqual(blatt.bedingungen, ["Satz."]);
   // Bestellung über Clara trägt den Aussteller mit, damit Blatt und Beleg später gleich aussehen.
   const { daten, deps } = attrappe({ tarif: "kolleginnen", kolleginnen: { clara: { aktiv: true } } });
@@ -322,6 +334,11 @@ await t("Bestellblatt wie ein Vertrag: Aussteller wie die Rechnung, Verweise auf
   assert.equal(r.card.blatt.aussteller.plzOrt, "40211 Düsseldorf");
   assert.equal(r.card.blatt.praxis, "Zahnarztpraxis Dr. Muster");
   assert.match(r.card.blatt.erfolg, /^Julia ist damit sofort freigeschaltet\.$/);
+  assert.match(r.card.blatt.widerruf, /innerhalb von 14 Tagen/);
+  assert.match(r.card.blatt.garantie, /^30 Tage Geld zurück/);
+  const netto = daten.bestellungen[r.bestellId].summe;
+  assert.deepEqual(r.card.blatt.steuer.map((z) => [z.titel, z.klein]), [["zuzüglich 19 % Umsatzsteuer", "im Monat"], ["Gesamtbetrag", "brutto im Monat"]]);
+  assert.equal(r.card.blatt.steuer[1].preis, euro(mitUst(netto, 19).brutto));
 });
 
 await t("Beleg: das Bestellblatt als PDF mit Unterschrift, mit Prüfsumme", async () => {
