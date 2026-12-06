@@ -279,9 +279,21 @@ export async function kolleginnenStand(cid, body, d) {
   const team = Object.fromEntries(KOLLEGIN_IDS.map((id) => [id, status[id].gebucht]));
   const liste = KOLLEGIN_IDS.map((id) => ({ id, name: KOLLEGINNEN[id].name, aufgabe: KOLLEGINNEN[id].aufgabe, rolle: KOLLEGINNEN[id].rolle, gebucht: team[id], preis: kolleginPreis(id, behandler) }));
   const dabei = liste.filter((k) => k.gebucht).map((k) => k.name);
-  const fehlt = liste.filter((k) => !k.gebucht).map((k) => `${k.name} (${k.aufgabe})`);
-  const sagen = `Im Team sind ${dabei.join(", ") || "noch keine Kolleginnen"}.${fehlt.length ? ` Noch nicht dabei: ${fehlt.join(", ")}.` : ""}`;
-  return { ok: true, status: "ok", sperre, tarif: tarifVon(billing), behandler, team, kolleginnen: liste, gesperrt: billing.gesperrt === true, sagen };
+  // Mit Preis: ohne ihn im Satz nannte das Modell am 06.12.2026 in der Probe einmal einen erfundenen ("299 Euro").
+  const fehlt = liste.filter((k) => !k.gebucht).map((k) => `${k.name} (${k.aufgabe}, ${euro(k.preis)})`);
+  // Preisfrage zu bestimmten Kolleginnen ("was kostet Marie"), ohne Bestellwunsch: nur Preis und ob sie dabei ist.
+  const gefragt = kolleginIdsAus(body).filter(istKolleginId).map((id) => liste.find((k) => k.id === id));
+  const sagen = gefragt.length
+    ? gefragt.map((k) => `${k.name} kostet für eure Praxis ${euro(k.preis)} netto im Monat bei ${beiBehandlern(behandler)}. ${k.name} ist ${k.gebucht ? "schon" : "noch nicht"} in eurem Team.`).join(" ")
+    : `Im Team sind ${dabei.join(", ") || "noch keine Kolleginnen"}.${fehlt.length ? ` Noch nicht dabei: ${fehlt.join(", ")}. Die Preise gelten netto im Monat bei ${beiBehandlern(behandler)}.` : ""}`;
+  // Clara fragt nach einer Bestellung am Handy nach, ob noch eine Unterschrift aussteht (nur dann, kostet einen Lesezugriff).
+  let wartet;
+  if (body?.mitBestellungen === true && d.bestellungenSeit) {
+    const jetzt = Date.now();
+    const alle = await d.bestellungenSeit(cid, jetzt - BESTELLUNG_GILT_MS).catch(() => null);
+    if (alle) wartet = alle.filter((b) => b && b.status === "wartet" && jetzt - (Number(b.amMs) || 0) <= BESTELLUNG_GILT_MS).length;
+  }
+  return { ok: true, status: "ok", sperre, tarif: tarifVon(billing), behandler, team, kolleginnen: liste, gesperrt: billing.gesperrt === true, ...(wartet === undefined ? {} : { wartet }), sagen };
 }
 
 /** Welche Kolleginnen meint die Bestellung? `kollegin` und dazu beliebig viele in `weitere`. */

@@ -37,7 +37,7 @@ test("von aussen ohne Nachweis: abgelehnt, lesend wie schreibend", async () => {
   assert.equal(TUNNEL_NUR_ANGEMELDET, true);
   for (const [method, pfad] of [
     ["GET", "/brain/tagesliste?x=1"], ["POST", "/brain/search"], ["GET", "/brain/karteikarte/abc"], ["GET", "/brain/kontakt-verlauf"],
-    ["GET", "/mail/accounts"], ["GET", "/mail/messages"], ["POST", "/mail/send"], ["POST", "/tools/send-sms"],
+    ["GET", "/clara/devices/profil"], ["GET", "/mail/accounts"], ["GET", "/mail/messages"], ["POST", "/mail/send"], ["POST", "/tools/send-sms"],
     ["POST", "/tools/delegate-call"], ["POST", "/tools/search-patient"], ["POST", "/cf/createAppointment"],
     ["GET", "/lisa/tasks"], ["GET", "/clara/qm/praxen"], ["GET", "/admin/tenant/export"], ["POST", "/brain/luecke-fuellen"],
     ["GET", "/treatment/room-capture-state"], ["GET", "/gibt/es/nicht"],
@@ -56,7 +56,7 @@ test("von aussen ohne Nachweis: abgelehnt, lesend wie schreibend", async () => {
 test("von aussen weiter offen: was sich selbst schuetzt, der Dienstschluessel, der Uebergang", async () => {
   for (const [method, pfad] of [
     ["GET", "/health"], ["POST", "/brain/kontakt-verlauf/sendung"], ["POST", "/brain/kontakt-verlauf/reaktion"],
-    ["GET", "/clara/qm/portal/job"], ["POST", "/clara/devices/refresh"], ["GET", "/clara/pending-context"],
+    ["GET", "/clara/qm/portal/job"], ["POST", "/clara/devices/refresh"], ["POST", "/clara/devices/profil"], ["GET", "/clara/pending-context"],
     ["POST", "/lisa/tools/offer-slots"], ["POST", "/lisa/twilio/status"], ["GET", "/planr/berechtigung"],
     ["GET", "/z/abc/def"], ["GET", "/remote/pending"], ["POST", "/treatment/heartbeat"], ["POST", "/treatment/lena-segment"],
     ["POST", "/treatment/room-capture"], ["POST", "/treatment/lena-suggest"], ["POST", "/treatment/lena-consolidate-01"],

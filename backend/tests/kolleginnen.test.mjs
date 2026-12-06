@@ -121,7 +121,7 @@ await t("Stand: wer dabei ist, wer fehlt, mit Preis", async () => {
   assert.equal(r.team.julia, false);
   assert.equal(r.sperre, true);
   assert.equal(r.kolleginnen.find((k) => k.id === "julia").preis, 99);
-  assert.match(r.sagen, /^Im Team sind Clara, Vera\. Noch nicht dabei: Bianca \(Telefon\)/);
+  assert.match(r.sagen, /^Im Team sind Clara, Vera\. Noch nicht dabei: Bianca \(Telefon, 149 €\), .* Die Preise gelten netto im Monat bei 1 Behandler\.$/);
 });
 
 await t("Freischalten: ohne Ja nur Preis fuer die Behandlerzahl, Abrechnung, Frage und Karte; nichts angelegt", async () => {
@@ -295,7 +295,14 @@ await t("Bestell-Stand: Bestellung wartet auf Unterschrift, danach neu im Team",
   const d = { ...deps, rechnungenLesen: async () => [] };
   const vor = await einrichtung("c1", { aktion: "bestellung_stand" }, { deps: d });
   assert.equal(vor.wartetAufUnterschrift, 1);
-  assert.equal(vor.sagen, "Die Bestellung für Julia wartet noch auf deine Unterschrift auf dem Handy. Erst damit ist freigeschaltet.");
+  assert.match(vor.sagen, /^Die Bestellung für Julia, [\d.,]+ € netto im Monat, wartet noch auf deine Unterschrift auf dem Handy\. Erst damit ist freigeschaltet\.$/);
+  // Preisfrage ohne Bestellwunsch: Preis und ob sie dabei ist, nichts wird angelegt.
+  const preis = await einrichtung("c1", { aktion: "kolleginnen", kollegin: "julia" }, { deps: d });
+  assert.match(preis.sagen, /^Julia kostet für eure Praxis [\d.,]+ € netto im Monat bei 1 Behandler\. Julia ist noch nicht in eurem Team\.$/);
+  const dabei = await einrichtung("c1", { aktion: "kolleginnen", kollegin: "clara" }, { deps: d });
+  assert.match(dabei.sagen, /Clara ist schon in eurem Team\.$/);
+  assert.equal(preis.wartet, undefined, "ohne Nachfrage kein Lesezugriff auf Bestellungen");
+  assert.equal((await einrichtung("c1", { aktion: "kolleginnen", mitBestellungen: true }, { deps: d })).wartet, 1);
   assert.equal(vor.card.tag, "Wartet auf Unterschrift");
   assert.deepEqual(vor.neuImTeam, []);
   await bestellungUnterschreiben("c1", "u1", { bestellId: r.bestellId, bild: STRICH }, d);
@@ -456,7 +463,7 @@ await t("Video-Credits bestellen: ohne Paket Rückfrage, ohne Ja Vorschau, mit J
   // Bestell-Stand: wartet auf Unterschrift
   const vor = await einrichtung("c1", { aktion: "bestellung_stand", userId: "u1" }, { deps: { ...deps, rechnungenLesen: async () => [] } });
   assert.equal(vor.wartetAufUnterschrift, 1);
-  assert.match(vor.sagen, /^Die Bestellung über 1\.000 Video-Credits wartet noch auf deine Unterschrift auf dem Handy\. Erst damit sind die Credits da\.$/);
+  assert.match(vor.sagen, /^Die Bestellung über 1\.000 Video-Credits für [\d.,]+ € netto wartet noch auf deine Unterschrift auf dem Handy\. Erst damit sind die Credits da\.$/);
   // Falscher Unterschreiber, dann der richtige
   assert.equal((await bestellungUnterschreiben("c1", "u3", { bestellId: r.bestellId, bild: STRICH }, deps)).error, "nicht_besteller");
   assert.equal(daten.kaeufe, undefined);

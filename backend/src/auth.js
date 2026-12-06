@@ -64,6 +64,10 @@ function isPublic(req) {
   if (p === "/clara/devices/recall-remove") return true;
   // deviceKey-gesichert (04.12.2026): Handy-Standort fuer Claras Websuche "der naechste ...".
   if (p === "/clara/standort") return true;
+  // deviceKey-gesichert (06.12.2026): Foto und Unterschrift aus dem Handy-Popup (Profil, ClonR, Bestellung bei Clara).
+  // Die Route prueft das gekoppelte Handy selbst (identifyByDevice) und speichert nur bei dessen Nutzer. Ohne diese
+  // Zeile wies der Tunnel das Speichern ab (401), weil das Handy keine Plattform-Anmeldung mitschickt.
+  if (p === "/clara/devices/profil" && req.method === "POST") return true;
   // deviceKey-gesichert: Lisa-Live-Ansicht + Übernehmen auf Handy/iPad.
   if (p === "/clara/devices/lisa-live" || p === "/clara/devices/lisa-takeover") return true;
   if (p === "/clara/devices/lisa-sms-send") return true;

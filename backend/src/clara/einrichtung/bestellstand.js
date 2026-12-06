@@ -47,12 +47,14 @@ export function bestellStandAus({ rechnungen = [], bank = null, billing = null, 
   const wartet = bestellungen.filter((b) => b && ["kolleginnen", "credits"].includes(b.art) && b.status === "wartet" && jetzt - (Number(b.amMs) || 0) <= BESTELLUNG_GILT_MS);
   for (const b of wartet.slice(0, 2)) {
     if (b.art === "credits") {
-      saetze.push(`Die Bestellung über ${zahl(b.credits)} Video-Credits wartet noch auf deine Unterschrift auf dem Handy. Erst damit sind die Credits da.`);
+      const fuer = Number(b.preis) > 0 ? ` für ${euro(b.preis)} netto` : "";
+      saetze.push(`Die Bestellung über ${zahl(b.credits)} Video-Credits${fuer} wartet noch auf deine Unterschrift auf dem Handy. Erst damit sind die Credits da.`);
       items.push({ level: "warn", icon: "doc", text: `Bestellung ${zahl(b.credits)} Video-Credits: Unterschrift fehlt noch` });
       continue;
     }
     const namen = (b.kolleginnen || []).map((p) => s(p.name)).filter(Boolean).join(" und ");
-    saetze.push(`Die Bestellung für ${namen} wartet noch auf deine Unterschrift auf dem Handy. Erst damit ist freigeschaltet.`);
+    const kostet = Number(b.summe) > 0 ? `, ${euro(b.summe)} netto im Monat,` : "";
+    saetze.push(`Die Bestellung für ${namen}${kostet} wartet noch auf deine Unterschrift auf dem Handy. Erst damit ist freigeschaltet.`);
     items.push({ level: "warn", icon: "doc", text: `Bestellung ${namen}: Unterschrift fehlt noch` });
   }
   // Unterschriebene Credit-Bestellungen der letzten 30 Tage: gutgeschrieben, kommen auf die Monatsrechnung.
