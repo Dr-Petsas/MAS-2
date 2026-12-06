@@ -233,6 +233,19 @@ async function lage(cid, d) {
 }
 
 /**
+ * Behandlerzahl fuer ein Preisangebot, gezaehlt wie auf dem Bestellblatt und der Rechnung. Laesst sich das gerade nicht
+ * lesen, zaehlen die Aerzte der Praxis; verbindlich ist ohnehin erst der Preis in der Vorschau und auf dem Bestellblatt.
+ */
+export async function behandlerFuerPreis(cid, d) {
+  try {
+    return (await lage(cid, d)).behandler;
+  } catch {
+    const alle = d?.mitarbeiter ? await d.mitarbeiter(cid).catch(() => []) : [];
+    return alle.filter((u) => s(u.role) === "doctor").length || 1;
+  }
+}
+
+/**
  * aktion "kolleginnen": wer ist im Team, wer nicht, mit Preis. Clara V8 liest es beim Gespraechsbeginn und sperrt danach
  * Faehigkeiten nicht gebuchter Kolleginnen (nur wenn `sperre`). Lesen darf jeder.
  */

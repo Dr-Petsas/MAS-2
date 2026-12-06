@@ -116,34 +116,8 @@ export async function firestoreDeps() {
       gebuchtGemerkt.set(schluessel, { wann: Date.now(), wert });
       return wert;
     },
-    // Modul bestellen (bestellen.js), erst nach Ja des Admins: sofort frei, gemerkt, Mail an Pickadoc und Besteller.
-    // Scharf seit Michaels Wort 04.12.2026 22:21 ("Du kannst das scharf schalten").
-    // Notaus/Probe: MAS_BESTELLEN_PROBE=1 (nichts freischalten, Mails nur mit [TEST] an Pickadoc).
-    async modulBestellen(cid, b) {
-      const probe = process.env.MAS_BESTELLEN_PROBE === "1";
-      if (!probe) await client(cid).collection("settings").doc("billing").set({ appOverrides: { [b.app]: true } }, { merge: true });
-      for (const k of gebuchtGemerkt.keys()) if (k.startsWith(`${cid}|`)) gebuchtGemerkt.delete(k);
-      const amMs = Date.now();
-      await client(cid).collection("modulBestellungen").add({ ...b, quelle: "clara", amMs, probe });
-      try {
-        const { bestellMailTexte } = await import("./bestellen.js");
-        const { listAccounts } = await import("../../mail/accounts.js");
-        const { sendMail } = await import("../../mail/mailbox.js");
-        const { DEMO_MANDANT } = await import("../../demo/tor.js");
-        const konto = (await listAccounts(DEMO_MANDANT).catch(() => [])).find((k) => k.id);
-        if (!konto) return;
-        const standort = await hauptStandort(cid, this);
-        const praxis = s(standort?.name) || cid;
-        const wann = new Date(amMs).toLocaleString("de-DE", { timeZone: "Europe/Berlin" });
-        const { intern, kunde } = bestellMailTexte({ praxis, wann, ...b });
-        const pickadoc = (process.env.DEMO_LEAD_MAIL || "info@pickadoc.de").trim();
-        const vor = probe ? "[TEST] " : "";
-        await sendMail(DEMO_MANDANT, konto.id, { to: [pickadoc], subject: `${vor}Bestellung per Clara: ${b.titel} für ${praxis}`, text: (probe ? "PROBE: nichts freigeschaltet, nichts abrechnen.\n\n" : "") + intern });
-        if (b.email) await sendMail(DEMO_MANDANT, konto.id, { to: [probe ? pickadoc : b.email], subject: `${vor}Ihre Bestellung: ${b.titel} ist freigeschaltet`, text: (probe ? `PROBE, ginge an ${b.email}:\n\n` : "") + kunde });
-      } catch (e) {
-        console.warn("[einrichtung] Bestellmail fehlgeschlagen:", e?.message || e);
-      }
-    },
+    // Das fruehere modulBestellen (Ja am Telefon -> sofort billing.appOverrides) gibt es nicht mehr (Michael 06.12.2026:
+    // "Das Ja am Telefon reicht nicht"). Bestellt wird nur noch ueber bestellungAnlegen/bestellungAbschliessen mit Unterschrift.
     // KI-Kolleginnen (kolleginnen.js, 06.12.2026): Billing-Dokument und alle Kalender aller Standorte fuer den Preis.
     async billingLesen(cid) {
       const x = await client(cid).collection("settings").doc("billing").get();

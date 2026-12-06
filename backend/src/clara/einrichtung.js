@@ -257,7 +257,11 @@ async function einrichtungAusfuehren(cid, body, { deps, mitUndo } = {}) {
   if (aktion === "credits") return creditsStandSagen(cid, b, d);
   if (aktion === "credits_bestellen") return creditsBestellen(cid, b, d);
   if (aktion === "modul_bestellen") {
-    return modulBestellen(cid, b, d, { weiter: s(b.modul) === "clonr" ? async () => (await erstGrundlagen(cid, b, d, "clonr")) || clonrMein(cid, { ...b, aktion: "clonr" }, d) : null });
+    return modulBestellen(cid, b, d, {
+      weiter: s(b.modul) === "clonr" ? async () => (await erstGrundlagen(cid, b, d, "clonr")) || clonrMein(cid, { ...b, aktion: "clonr" }, d) : null,
+      // Bestellt wird die Kollegin, zu der das Modul gehoert: Bestellblatt mit Unterschrift, nichts wird hier frei.
+      kollegin: (id) => kolleginFreischalten(cid, { ...b, kollegin: id, weitere: [] }, d),
+    });
   }
   const aus = await nichtGebucht(cid, aktion, d);
   if (aus) return aus;

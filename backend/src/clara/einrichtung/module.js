@@ -6,6 +6,7 @@ import { clonrMein } from "./clonr.js";
 import { stand } from "./cockpit.js";
 import { angebotSatz } from "./bestellen.js";
 import { APP_NAME, MODUL_APP, appsLesen, nichtGebuchtSatz } from "./freischaltung.js";
+import { behandlerFuerPreis } from "./kolleginnen.js";
 
 // Module mit ihrem Stand. Eingerichtet wird SignR, Telefon und Self-Check-in heute am PC; ClonR macht Clara selbst.
 export const MODULE = {
@@ -70,8 +71,7 @@ export async function modul(cid, body, d) {
   const app = key === "calendr" ? "calendr" : MODUL_APP[key];
   const apps = await appsLesen(cid, standort.id, d);
   if (!apps[app]) {
-    const aerzte = (await d.mitarbeiter(cid).catch(() => [])).filter((u) => s(u.role) === "doctor").length || 1;
-    const angebot = angebotSatz(app, aerzte);
+    const angebot = angebotSatz(app, await behandlerFuerPreis(cid, d));
     return { ok: true, status: "nicht_gebucht", modul: key, app, bestellbar: !!angebot, sagen: angebot || nichtGebuchtSatz(app) };
   }
   if (key === "calendr") return stand(cid, body, d);

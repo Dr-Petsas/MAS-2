@@ -4,7 +4,7 @@
 // resolvePickadocAccess, plus Testabo aus trialService.ts): Billing-Pakete, Behandler-Lizenzen, Superuser-Schalter.
 // Laesst sich nichts lesen, gilt alles als gebucht: niemand wird durch einen Lesefehler ausgesperrt.
 // Einstieg und Ueberblick: ../einrichtung.js
-import { KOLLEGIN_APPS, kolleginnenStatus } from "./kolleginnen.js";
+import { KOLLEGIN_APPS, behandlerFuerPreis, kolleginnenStatus } from "./kolleginnen.js";
 
 /** Aktion -> App. Fehlt eine Aktion hier, gehoert sie zu den Grundlagen (Praxis, Team, Zimmer, Foto, Unterschrift). */
 export const AKTION_APP = {
@@ -124,7 +124,6 @@ export async function nichtGebucht(cid, aktion, d, lid = "") {
   if (apps[app]) return null;
   // Bestellbar (bestellen.js): Clara bietet es mit Preis an, statt aufs Team zu verweisen.
   const { angebotSatz } = await import("./bestellen.js");
-  const aerzte = d.mitarbeiter ? (await d.mitarbeiter(cid).catch(() => [])).filter((u) => u.role === "doctor").length || 1 : 1;
-  const angebot = angebotSatz(app, aerzte);
+  const angebot = angebotSatz(app, await behandlerFuerPreis(cid, d));
   return { ok: false, status: "nicht_gebucht", grund: "app_aus", app, bestellbar: !!angebot, sagen: angebot || nichtGebuchtSatz(app) };
 }

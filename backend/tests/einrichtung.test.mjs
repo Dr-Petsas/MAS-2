@@ -1,6 +1,6 @@
 // Praxis-Einrichtung mit Clara (04.12.2026). Start: node backend/tests/einrichtung.test.mjs
 import assert from "node:assert/strict";
-const { gebuchtAus, modulPreis, bestellMailTexte, einrichtung, einrichtungZurueck, clonrMeinStand, clonrKarte, wavSekunden, zimmerZuordnen, profilSpeichern, einrichtungsKarte, praxisKarte, teamKarte, besuchsgrundAenderungen, benachrichtigungenPatch, benachrichtigungenStand, offenePunkte, praxisFelder, mitarbeiterEingabe, pruefeAufrufer, sprechzeitenEingabe, sprechzeitenSagen, sprechzeitenKarte, arbeitszeitenAus } = await import("../src/clara/einrichtung.js");
+const { gebuchtAus, modulPreis, einrichtung, einrichtungZurueck, clonrMeinStand, clonrKarte, wavSekunden, zimmerZuordnen, profilSpeichern, einrichtungsKarte, praxisKarte, teamKarte, besuchsgrundAenderungen, benachrichtigungenPatch, benachrichtigungenStand, offenePunkte, praxisFelder, mitarbeiterEingabe, pruefeAufrufer, sprechzeitenEingabe, sprechzeitenSagen, sprechzeitenKarte, arbeitszeitenAus } = await import("../src/clara/einrichtung.js");
 const { mitUndo, zuruecknehmen } = await import("../src/clara/rueckgaengig.js");
 
 let ok = 0;
@@ -692,7 +692,7 @@ await t("Modular: nicht gebuchte Apps fehlen im Cockpit, Clara richtet sie nicht
     const x = await einrichtung("c1", { aktion, userId: "u1" }, { deps, mitUndo });
     assert.equal(x.status, "nicht_gebucht", aktion);
   }
-  assert.match((await einrichtung("c1", { aktion: "clonr" }, { deps, mitUndo })).sagen, /^ClonR ist für eure Praxis noch nicht gebucht\. Soll ich es für dich bestellen\? Es kostet 99 € im Monat/);
+  assert.match((await einrichtung("c1", { aktion: "clonr" }, { deps, mitUndo })).sagen, /^ClonR ist für eure Praxis noch nicht gebucht\. Es kostet 99 € netto im Monat\. Soll ich dir die Bestellung zum Unterschreiben aufs Handy legen\?/);
   assert.match((await einrichtung("c1", { aktion: "sprechzeiten", userId: "u1" }, { deps, mitUndo })).sagen, /^CalendR ist für eure Praxis nicht gebucht\. .*Pickadoc-Team/);
   assert.equal((await einrichtung("c1", { aktion: "modul", modul: "dokumente" }, { deps, mitUndo })).status, "nicht_gebucht");
   assert.equal((await profilSpeichern("c1", "u1", { art: "clonr_foto", bild: "data:image/jpeg;base64,AAAA" }, deps)).error, "nicht_gebucht");
@@ -762,7 +762,7 @@ await t("Reihenfolge: erst Grundlagen, dann Module; Wunsch gemerkt; Nachgebuchte
   assert.equal(daten.liste.modulWunsch, "");
 });
 
-await t("Bestellen: Preis wie Homepage, erst nach Ja, nur Admin; danach frei, gemerkt, weiter mit ClonR", async () => {
+await t("Bestellen: Preis wie Homepage; das Ja schaltet nichts frei, es legt das Bestellblatt für Vera aufs Handy", async () => {
   assert.equal(modulPreis("clonr", 1), 99);
   assert.equal(modulPreis("clonr", 3), 148.5);
   assert.equal(modulPreis("selfcheckin", 1), null);
@@ -774,18 +774,41 @@ await t("Bestellen: Preis wie Homepage, erst nach Ja, nur Admin; danach frei, ge
   deps.clonrStand = async () => ({ avatare: [], stimmen: [], besuchsgruende: [] });
   let gebucht = { calendr: true, signr: true, clonr: false, callr: false, campaignr: false, selfcheckin: false };
   deps.gebucht = async () => gebucht;
-  deps.modulBestellen = async (c, b) => { daten.bestellt = b; gebucht = { ...gebucht, [b.app]: true }; };
+  // Preis wie auf Bestellblatt und Rechnung: nach den Behandler-Kalendern der Praxis (hier zwei).
+  const ohneClonr = { calendarAppOverrides: { k1: { clonr: false }, k2: { clonr: false } } };  // Bestandspraxis ohne ClonR
+  daten.billing = structuredClone(ohneClonr);
+  deps.billingLesen = async () => daten.billing;
+  deps.alleKalender = async () => [{ id: "k1", license: "premium" }, { id: "k2", license: "premium" }];
+  deps.bestellungAnlegen = async (c, b) => { daten.bestellung = b; return "b1"; };
+  // Den frueheren Weg (Ja am Telefon -> sofort frei) darf es nicht mehr geben.
+  deps.modulBestellen = async () => { daten.altBestellt = true; };
   const angebot = await einrichtung("c1", { aktion: "modul", modul: "clonr", userId: "u1" }, { deps, mitUndo });
   assert.equal(angebot.bestellbar, true);
-  assert.match(angebot.sagen, /123,75 € im Monat für eure 2 Ärzte/);
+  assert.match(angebot.sagen, /123,75 € netto im Monat bei 2 Behandlern\. Soll ich dir die Bestellung zum Unterschreiben aufs Handy legen\?/);
   const v = await einrichtung("c1", { aktion: "modul_bestellen", modul: "clonr", userId: "u1" }, { deps, mitUndo });
   assert.equal(v.status, "vorschau");
-  assert.equal(daten.bestellt, undefined);
+  assert.equal(v.modul, "clonr");
+  assert.equal(v.kollegin, "vera");
+  assert.equal(v.preisMonat, 123.75);
+  assert.equal(daten.bestellung, undefined);
   const r = await einrichtung("c1", { aktion: "modul_bestellen", modul: "clonr", userId: "u1", bestaetigt: true }, { deps, mitUndo });
-  assert.deepEqual(daten.bestellt, { app: "clonr", titel: "ClonR", preisMonat: 123.75, aerzte: 2, userId: "u1", von: "Dr. Muster", email: "a@p.de" });
-  assert.equal(r.bestellt, "clonr");
-  assert.match(r.sagen, /^Erledigt: ClonR ist bestellt und freigeschaltet\. .*Foto/);
-  assert.equal(r.card.kind, "einrichtung");
+  assert.equal(r.status, "unterschrift");
+  assert.equal(r.freigeschaltet, false);
+  assert.equal(r.erledigt, false);
+  assert.equal(r.bestellId, "b1");
+  assert.equal(r.card.kind, "bestellung_unterschrift");
+  assert.match(r.sagen, /liegt jetzt auf deinem Handy: Vera für 123,75 € netto im Monat/);
+  assert.equal(daten.bestellung.art, "kolleginnen");
+  assert.equal(daten.bestellung.status, "wartet");
+  assert.deepEqual(daten.bestellung.kolleginnen.map((p) => p.id), ["vera"]);
+  assert.equal(daten.altBestellt, undefined);
+  assert.deepEqual(daten.billing, ohneClonr, "ohne Unterschrift ist nichts freigeschaltet");
+  // Ist Vera inzwischen im Team (unterschrieben), geht dieselbe Aktion gleich mit ClonR weiter.
+  gebucht = { ...gebucht, clonr: true };
+  const w = await einrichtung("c1", { aktion: "modul_bestellen", modul: "clonr", userId: "u1", bestaetigt: true }, { deps, mitUndo });
+  assert.equal(w.card.kind, "einrichtung");
+  assert.match(w.sagen, /Foto/);
+  gebucht = { ...gebucht, clonr: false };
   assert.equal((await einrichtung("c1", { aktion: "modul_bestellen", modul: "selfcheckin", userId: "u1", bestaetigt: true }, { deps, mitUndo })).grund, "nicht_bestellbar");
   // Rechte: nur Admin mit bekanntem Sprecher.
   assert.equal(pruefeAufrufer({ auth: { kind: "user", userId: "u2" }, aktion: "modul_bestellen" }).grund, "nur_admin");
@@ -793,9 +816,6 @@ await t("Bestellen: Preis wie Homepage, erst nach Ja, nur Admin; danach frei, ge
   assert.equal(pruefeAufrufer({ auth: { kind: "service" }, aktion: "modul_bestellen" }).grund, "sprecher_unbekannt");
   assert.equal(pruefeAufrufer({ auth: { kind: "service" }, aktion: "modul_bestellen", operator: { userId: "u2" }, nutzer: { id: "u2" } }).grund, "nur_admin");
   assert.equal(pruefeAufrufer({ auth: { kind: "service" }, aktion: "modul_bestellen", operator: { userId: "u1" }, nutzer: { id: "u1", isAdmin: true } }).ok, true);
-  const m = bestellMailTexte({ praxis: "Praxis Test", titel: "ClonR", preisMonat: 123.75, aerzte: 2, von: "Dr. Muster", email: "a@p.de", wann: "04.12.2026" });
-  assert.match(m.intern, /123,75 € im Monat \(2 Ärzte/);
-  assert.match(m.kunde, /ab sofort freigeschaltet/);
 });
 
 await t("Alte Kopplung ohne Nutzer: Zuordnung ueber den Namen nur bei genau einem Treffer", async () => {
