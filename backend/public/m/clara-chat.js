@@ -934,7 +934,7 @@ export function renderOverviewCard(card, { when = "", onRemoveKandidat = null } 
   }
 
   // Foto/Unterschrift der Einrichtung: Antippen oeffnet das Popup wieder (call.html hoert auf "clara-profil").
-  if (["profil_foto", "clonr_foto", "clonr_stimme", "unterschrift"].includes(String(card?.kind)) && card?.offen !== false) {
+  if (["profil_foto", "clonr_foto", "clonr_stimme", "unterschrift", "bestellung_unterschrift"].includes(String(card?.kind)) && card?.offen !== false) {
     el.addEventListener("click", () => {
       el.dispatchEvent(new CustomEvent("clara-profil", { bubbles: true, detail: card }));
     });

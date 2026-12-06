@@ -7,7 +7,7 @@
 // am gekoppelten Geraet (pruefeAufrufer). Den Stand darf jeder Angemeldete abfragen.
 // Neue Route, keine bestehende veraendert.
 import express from "express";
-import { einrichtung, pruefeAufrufer, GELD_AKTIONEN, MELDEN_GRUENDE, GEMELDET_SATZ, sollMelden, teamMelden } from "../clara/einrichtung.js";
+import { einrichtung, pruefeAufrufer, GELD_AKTIONEN, KONTOGEWALT_AKTIONEN, MELDEN_GRUENDE, GEMELDET_SATZ, sollMelden, teamMelden } from "../clara/einrichtung.js";
 import { emitCommand, getOperator } from "../clara/sessions.js";
 import { herkunft } from "../zugang.js";
 import { plattformNutzer } from "../clara/devices.js";
@@ -46,9 +46,10 @@ router.post("/tools/einrichtung", async (req, res) => {
     }
     const nutzerId = a.kind === "user" ? a.userId : operator?.userId;
     const nutzer = nutzerId ? await plattformNutzer(clientId, nutzerId).catch(() => null) : null;
-    // Kontogewalt (Michael 06.12.2026): der zahlende Kunde der Praxis darf wie ein Admin bestellen und freischalten.
+    // Kontogewalt (Michael 06.12.2026): der zahlende Kunde der Praxis hoert den Bestell-Stand wie ein Admin.
+    // Bestellen und freischalten darf nur ein Admin ("nur admin").
     let kontogewalt = false;
-    if (GELD_AKTIONEN.has(String(body.aktion || "")) && nutzerId) {
+    if (KONTOGEWALT_AKTIONEN.has(String(body.aktion || "")) && nutzerId) {
       try {
         const { firestoreDeps } = await import("../clara/einrichtung.js");
         const billing = await (await firestoreDeps()).billingLesen(clientId);
@@ -57,7 +58,8 @@ router.post("/tools/einrichtung", async (req, res) => {
     }
     const recht = pruefeAufrufer({ auth: a, herkunft: herkunft(req), aktion: body.aktion, operator, nutzer, kontogewalt });
     if (!recht.ok) {
-      let sagen = recht.grund === "nur_admin" && GELD_AKTIONEN.has(String(body.aktion || "")) ? "Das darf nur ein Admin eurer Praxis oder wer bei euch die Rechnungen bezahlt."
+      let sagen = recht.grund === "nur_admin" && KONTOGEWALT_AKTIONEN.has(String(body.aktion || "")) ? "Das darf nur ein Admin eurer Praxis oder wer bei euch die Rechnungen bezahlt."
+        : recht.grund === "nur_admin" && GELD_AKTIONEN.has(String(body.aktion || "")) ? "Das darf nur ein Admin eurer Praxis."
         : recht.grund === "nur_admin" ? "Die Einrichtung darf nur ein Praxis-Admin ändern."
         : recht.grund === "sprecher_unbekannt" ? "Dieses Handy ist noch keinem Pickadoc-Zugang zugeordnet, deshalb weiß ich nicht, für wen ich das einrichte. Bitte das Handy einmal neu mit deinem Zugang koppeln."
           : "Das geht nur mit Anmeldung.";

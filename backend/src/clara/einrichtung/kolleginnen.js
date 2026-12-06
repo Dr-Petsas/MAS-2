@@ -9,7 +9,8 @@
 // Abgerechnet wird dann vom Monatslauf der Plattform (anteilig ab heute, nach dem 20. Rest frei, kein Rabatt).
 // Aendert sich der Katalog dort, muss diese Abschrift mitgezogen werden (Test: kolleginnen.test.mjs).
 // Einstieg und Ueberblick: ../einrichtung.js
-import { istJa, s } from "./basis.js";
+import { hauptStandort, istJa, s } from "./basis.js";
+import { UNTERSCHRIFT_MAX, UNTERSCHRIFT_MIN } from "./profil.js";
 import { euro } from "./bestellen.js";
 
 /** Preise = pickadoc.ai, Stand 06.12.2026 (kolleginnenKatalog.ts KOLLEGINNEN). Netto je Monat fuer 1 Behandler. */
@@ -130,28 +131,95 @@ export function abrechnungSatz(tag) {
     : "Der Rest dieses Monats ist frei, berechnet wird ab dem nächsten Monat mit der Monatsrechnung.";
 }
 
-/** Karte fuer den Flipscreen (Handy-App, karten.js-Schema): reine Daten, gerendert von renderOverviewCard. */
-export function kolleginKarte(id, { preis, behandler, tag, stand = "angebot", admin = true }) {
-  const k = KOLLEGINNEN[id];
-  const items = [
-    { level: "info", icon: "euro", text: `${euro(preis)} netto im Monat für ${behandlerText(behandler)}` },
-    { level: "info", icon: "calendar", text: abrechnungSatz(tag) },
-    { level: "info", icon: "doc", text: "Bezahlung über die Monatsrechnung, kein Rabatt beim Nachbuchen" },
-    { level: "info", icon: "person", text: `Mehr über ${k.name}`, href: k.seite },
+const und = (liste) => (liste.length <= 1 ? liste.join("") : `${liste.slice(0, -1).join(", ")} und ${liste[liste.length - 1]}`);
+const beiBehandlern = (n) => (n === 1 ? "1 Behandler" : `${n} Behandlern`);
+const TZ = "Europe/Berlin";
+const datumDe = (iso) => (s(iso).length >= 10 ? `${iso.slice(8, 10)}.${iso.slice(5, 7)}.${iso.slice(0, 4)}` : "");
+const uhrDe = (ms) => new Date(ms).toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit", timeZone: TZ });
+
+/**
+ * Posten einer Bestellung (Michael 06.12.2026: "sie muss Behandler zaehlen und Preise aufaddieren koennen"):
+ * je Kollegin der Monatspreis fuer die Behandlerzahl der Praxis, dazu die Summe.
+ */
+export function bestellPosten(ids, behandler) {
+  const posten = ids.map((id) => ({ id, name: KOLLEGINNEN[id].name, aufgabe: KOLLEGINNEN[id].aufgabe, preis: kolleginPreis(id, behandler) }));
+  return { posten, summe: r2(posten.reduce((x, p) => x + p.preis, 0)) };
+}
+
+/** Rechnungsempfaenger wie die Plattform (customerBillingService.ts): abweichender Empfaenger vor den Praxisdaten. */
+export function rechnungAnAus(billing, standort) {
+  const rec = billing?.invoiceRecipient || {};
+  return {
+    name: s(rec.recipientName) || s(standort?.name),
+    street: s(rec.street) || s(standort?.street),
+    zipCity: s(rec.zipCity) || [standort?.postalCode, standort?.city].map(s).filter(Boolean).join(" "),
+  };
+}
+
+const postenZeile = (p) => ({ level: "info", icon: "person", text: `${p.name} · ${p.aufgabe}: ${euro(p.preis)} netto im Monat` });
+const summenText = (summe, behandler, mehrere) => `${mehrere ? "Zusammen " : ""}${euro(summe)} netto im Monat für ${behandlerText(behandler)}`;
+
+/** Karte fuer den Flipscreen (Handy-App, karten.js-Schema): das Angebot, noch nichts bestellt. */
+export function kolleginKarte(ids, { behandler, tag, admin = true }) {
+  const { posten, summe } = bestellPosten(ids, behandler);
+  const eine = posten.length === 1 ? KOLLEGINNEN[posten[0].id] : null;
+  return {
+    kind: "kollegin", kollegin: posten[0].id, stand: "angebot", tag: "Noch nicht im Team",
+    title: eine ? `${eine.name} · ${eine.aufgabe}` : und(posten.map((p) => p.name)),
+    subtitle: eine ? eine.rolle : `${posten.length} Kolleginnen`,
+    heading: "Freischalten",
+    items: [
+      ...(eine ? [] : posten.map(postenZeile)),
+      { level: "info", icon: "euro", text: summenText(summe, behandler, !eine) },
+      { level: "info", icon: "calendar", text: abrechnungSatz(tag) },
+      { level: "info", icon: "doc", text: "Auf die Monatsrechnung, mit deiner Unterschrift auf dem Handy" },
+      ...posten.map((p) => ({ level: "info", icon: "person", text: `Mehr über ${p.name}`, href: KOLLEGINNEN[p.id].seite })),
+    ],
+    footer: admin ? "Sag „Ja“, dann kommt die Bestellung zum Unterschreiben" : "Freischalten kann nur ein Admin eurer Praxis",
+  };
+}
+
+/**
+ * Das Bestellblatt auf dem Flipscreen (Michael 06.12.2026: "bei Ja kommt die Bestellung, der Preis, Datum, Name auf
+ * den Flipscreen, Rechnung an Dr. xyz, und das muss mit einer Finger-Unterschrift bestaetigt werden").
+ * offen=true oeffnet auf dem Handy das Unterschriftfeld (call.html pfOeffnen); `blatt` ist der Inhalt dafuer.
+ * Nach der Unterschrift ersetzt das Handy die Karte durch die fertige (fertig=true).
+ */
+export function bestellKarte(b, { fertig = false } = {}) {
+  const posten = b.kolleginnen || [];
+  const mehrere = posten.length > 1;
+  const an = [b.rechnungAn?.name, b.rechnungAn?.street, b.rechnungAn?.zipCity].map(s).filter(Boolean).join(", ");
+  const abrechnung = abrechnungSatz(b.tag);
+  const fest = [
+    ...posten.map(postenZeile),
+    ...(mehrere ? [{ level: "info", icon: "euro", text: summenText(b.summe, b.behandler, true) }] : [{ level: "info", icon: "euro", text: `Für ${behandlerText(b.behandler)}` }]),
+    { level: "info", icon: "calendar", text: abrechnung },
+    ...(an ? [{ level: "info", icon: "doc", text: `Rechnung an ${an}` }] : []),
   ];
-  if (stand === "frei") {
+  if (fertig) {
+    const wann = b.unterschriebenAmMs ? ` am ${datumDe(heuteIso(new Date(b.unterschriebenAmMs)))} um ${uhrDe(b.unterschriebenAmMs)} Uhr` : "";
     return {
-      kind: "kollegin", kollegin: id, stand, tag: "Neu im Team", title: `${k.name} · ${k.aufgabe}`, subtitle: k.rolle,
-      heading: "Freigeschaltet",
-      items: [{ level: "ok", icon: "check", text: `${k.name} ist ab sofort in eurem Team` }, ...items.slice(0, 2),
-        { level: "info", icon: "mail", text: "Bestätigung kommt per E-Mail" }],
-      footer: "Freigeschaltet per Clara",
+      kind: "bestellung_unterschrift", bestellId: s(b.id), offen: false, tag: "Neu im Team", title: "Bestellung",
+      subtitle: `vom ${datumDe(b.tag)}`, heading: "Unterschrieben und freigeschaltet",
+      items: [
+        { level: "ok", icon: "check", text: `${und(posten.map((p) => p.name))} ${mehrere ? "sind" : "ist"} ab sofort in eurem Team` },
+        { level: "ok", icon: "doc", text: `Unterschrieben${wann}${b.von ? ` von ${b.von}` : ""}` },
+        ...fest,
+        { level: "info", icon: "mail", text: "Bestätigung kommt per E-Mail" },
+      ],
+      footer: "Bestellt per Clara, mit Unterschrift",
     };
   }
   return {
-    kind: "kollegin", kollegin: id, stand, tag: "Noch nicht im Team", title: `${k.name} · ${k.aufgabe}`, subtitle: k.rolle,
-    heading: "Freischalten", items,
-    footer: admin ? "Sag „Ja“, dann schalte ich sie frei" : "Freischalten kann ein Admin oder wer die Rechnungen bezahlt",
+    kind: "bestellung_unterschrift", bestellId: s(b.id), offen: true, tag: "Bitte unterschreiben", title: "Bestellung",
+    subtitle: `vom ${datumDe(b.tag)}`, heading: "Verbindliche Bestellung",
+    items: [...fest, ...(b.von ? [{ level: "info", icon: "person", text: `Bestellt von ${b.von}` }] : [])],
+    footer: "Antippen, um mit dem Finger zu unterschreiben",
+    blatt: {
+      datum: datumDe(b.tag), von: s(b.von), rechnungAn: b.rechnungAn || {}, behandler: b.behandler, summe: b.summe,
+      posten: posten.map((p) => ({ name: p.name, aufgabe: p.aufgabe, preis: euro(p.preis) })),
+      summePreis: euro(b.summe), summeText: `${euro(b.summe)} netto im Monat`, abrechnung,
+    },
   };
 }
 
@@ -177,55 +245,134 @@ export async function kolleginnenStand(cid, body, d) {
   return { ok: true, status: "ok", sperre, tarif: tarifVon(billing), behandler, team, kolleginnen: liste, gesperrt: billing.gesperrt === true, sagen };
 }
 
+/** Welche Kolleginnen meint die Bestellung? `kollegin` und dazu beliebig viele in `weitere`. */
+export function kolleginIdsAus(body) {
+  const roh = [body?.kollegin, ...(Array.isArray(body?.weitere) ? body.weitere : [])].map((x) => s(x).toLowerCase()).filter(Boolean);
+  return [...new Set(roh)];
+}
+
+/** So lange kann eine Bestellung auf dem Handy unterschrieben werden; danach neu bei Clara bestellen. */
+export const BESTELLUNG_GILT_MS = 30 * 60 * 1000;
+
 /**
- * aktion "kollegin_freischalten": ohne Ja Preis, Abrechnung und Frage (Vorschau mit Karte), mit Ja freigeschaltet wie
- * der Knopf in der App. Nur Admin mit bekanntem Sprecher (pruefeAufrufer, wie modul_bestellen).
+ * aktion "kollegin_freischalten" (Michael 06.12.2026, abends: "sie muss das schriftlich haben, am besten mit
+ * Unterschrift auf dem Flipscreen"):
+ *   ohne Ja  Preis je Kollegin fuer die Behandlerzahl, Summe, Abrechnung und die Frage (Vorschau mit Karte)
+ *   mit Ja   NICHTS freigeschaltet: die Bestellung wird angelegt und liegt als Bestellblatt mit Unterschriftfeld
+ *            auf dem Handy (status "unterschrift"). Freigeschaltet wird erst in bestellungUnterschreiben.
+ * Nur Admin mit bekanntem Sprecher (pruefeAufrufer).
  */
 export async function kolleginFreischalten(cid, body, d) {
-  const id = s(body.kollegin).toLowerCase();
-  if (!istKolleginId(id)) {
+  const ids = kolleginIdsAus(body);
+  if (!ids.length || ids.some((id) => !istKolleginId(id))) {
     return { ok: false, status: "fehler", grund: "kollegin_unbekannt", sagen: `Diese Kollegin kenne ich nicht. Bei Pickadoc gibt es ${KOLLEGIN_IDS.map((x) => KOLLEGINNEN[x].name).join(", ")}.` };
   }
-  const k = KOLLEGINNEN[id];
   const { billing, status, behandler } = await lage(cid, d);
   if (billing.gesperrt === true) return { ok: false, status: "fehler", grund: "praxis_gesperrt", sagen: "Die Praxis ist gerade gesperrt, deshalb kann ich niemanden freischalten. Bitte meldet euch bei Pickadoc." };
-  if (status[id].gebucht) return { ok: true, status: "ok", kollegin: id, schonDa: true, sagen: `${k.name} ist schon in eurem Team.` };
+  const schon = ids.filter((id) => status[id].gebucht);
+  const neu = ids.filter((id) => !status[id].gebucht);
+  const schonSatz = schon.length ? `${und(schon.map((id) => KOLLEGINNEN[id].name))} ${schon.length > 1 ? "sind" : "ist"} schon in eurem Team.` : "";
+  if (!neu.length) return { ok: true, status: "ok", kollegin: ids[0], schonDa: true, sagen: schonSatz };
   const tag = heuteIso();
-  const preis = kolleginPreis(id, behandler);
+  const { posten, summe } = bestellPosten(neu, behandler);
+  const namen = und(posten.map((p) => p.name));
+  const mehrere = posten.length > 1;
   if (!istJa(body.bestaetigt)) {
+    const preisSatz = mehrere
+      ? `${posten.map((p) => `${p.name} kostet ${euro(p.preis)}`).join(", ")}, jeweils netto im Monat bei ${beiBehandlern(behandler)}. Zusammen sind das ${euro(summe)} netto im Monat.`
+      : `${namen} kostet für eure Praxis ${euro(summe)} netto im Monat bei ${beiBehandlern(behandler)}.`;
     return {
-      ok: true, status: "vorschau", kollegin: id, preisMonat: preis, behandler, erledigt: false,
-      sagen: `${k.name} kostet für eure Praxis ${euro(preis)} netto im Monat bei ${behandlerText(behandler)}. `
-        + `Sie ist sofort im Team. ${abrechnungSatz(tag)} Soll ich ${k.name} verbindlich freischalten?`,
-      card: kolleginKarte(id, { preis, behandler, tag }),
+      ok: true, status: "vorschau", kollegin: neu[0], kolleginnen: neu, preisMonat: summe, behandler, erledigt: false,
+      sagen: `${schonSatz ? `${schonSatz} ` : ""}${preisSatz} ${abrechnungSatz(tag)} `
+        + `Soll ich dir die Bestellung für ${namen} zum Unterschreiben aufs Handy legen?`,
+      card: kolleginKarte(neu, { behandler, tag }),
     };
   }
+  const uid = s(body.userId);
   const alle = d.mitarbeiter ? await d.mitarbeiter(cid).catch(() => []) : [];
-  const ich = alle.find((u) => u.id === s(body.userId)) || null;
+  const ich = alle.find((u) => u.id === uid) || null;
   const von = ich ? [ich.title, ich.firstName, ich.lastName].map(s).filter(Boolean).join(" ") : s(body.sprecherName);
-  const r = await d.kolleginFreischalten(cid, { id, name: k.name, aufgabe: k.aufgabe, tag, preis, behandler, userId: s(body.userId), von, email: s(ich?.email) });
-  if (r && r.schonDa) return { ok: true, status: "ok", kollegin: id, schonDa: true, sagen: `${k.name} ist schon in eurem Team.` };
+  const standort = d.standorte ? await hauptStandort(cid, d).catch(() => null) : null;
+  const bestellung = {
+    art: "kolleginnen", status: "wartet", kolleginnen: posten, summe, behandler, tag, userId: uid, von, email: s(ich?.email),
+    rechnungAn: rechnungAnAus(billing, standort), praxis: s(standort?.name),
+  };
+  bestellung.id = await d.bestellungAnlegen(cid, bestellung);
+  const an = s(bestellung.rechnungAn.name);
   return {
-    ok: true, status: "ok", kollegin: id, freigeschaltet: true, erledigt: true, preisMonat: preis, behandler,
-    sagen: `Erledigt: ${k.name} ist ab sofort in eurem Team. ${abrechnungSatz(tag)} Die Bestätigung kommt per E-Mail.`,
-    card: kolleginKarte(id, { preis, behandler, tag, stand: "frei" }),
+    ok: true, status: "unterschrift", kollegin: neu[0], kolleginnen: neu, bestellId: bestellung.id, erledigt: false, freigeschaltet: false,
+    preisMonat: summe, behandler,
+    sagen: `Die Bestellung liegt jetzt auf deinem Handy: ${namen} für ${mehrere ? "zusammen " : ""}${euro(summe)} netto im Monat${an ? `, Rechnung an ${an}` : ""}. `
+      + `Bitte lies sie durch und unterschreib mit dem Finger. Erst mit deiner Unterschrift ${mehrere ? "sind" : "ist"} ${namen} freigeschaltet.`,
+    card: bestellKarte(bestellung),
   };
 }
 
-/** Mailtexte zur Freischaltung: wie die App an Pickadoc, dazu die Bestaetigung an den Besteller. */
-export function freischaltMailTexte({ praxis, name, aufgabe, tag, preis, behandler, von, email, cid }) {
-  const anteilig = Number(s(tag).slice(8, 10)) <= NACHBUCHEN_ANTEILIG_BIS_TAG ? "anteilig ab heute" : "Rest des Monats frei";
-  const intern = `${praxis} hat ${name} (${aufgabe}) am ${tag} per Clara freigeschaltet. `
-    + `${Number(preis).toLocaleString("de-DE", { minimumFractionDigits: 2 })} € netto im Monat für ${behandler} Behandler, ${anteilig}. `
-    + `Bestellt von ${von || "unbekannt"}${email ? ` <${email}>` : ""}. Praxis-ID ${cid}.`;
-  const kunde = [
-    von ? `Hallo ${von},` : "Hallo,",
+const NEU_BESTELLEN = "Bitte sag Clara noch einmal, wen du freischalten möchtest.";
+
+/**
+ * Die Finger-Unterschrift vom Handy (Route /clara/devices/profil, art "bestellung"): erst jetzt wird freigeschaltet.
+ * Unterschreiben kann nur, wer die Bestellung bei Clara aufgegeben hat, und nur als Admin der Praxis. Die
+ * Unterschrift wird mit der Bestellung gespeichert (clients/{id}/modulBestellungen), das Freischalten schreibt
+ * dasselbe wie der Knopf in der App; damit kommt es auf die Monatsrechnung der Plattform.
+ */
+export async function bestellungUnterschreiben(cid, uid, eingabe, d, jetzt = Date.now()) {
+  const bild = String(eingabe?.bild || "");
+  const bestellId = s(eingabe?.bestellId);
+  if (!s(uid)) return { ok: false, error: "kein_nutzer", message: "Dieses Handy ist keinem Pickadoc-Zugang zugeordnet." };
+  if (!bestellId) return { ok: false, error: "bestellung_fehlt", message: `Diese Bestellung finde ich nicht mehr. ${NEU_BESTELLEN}` };
+  if (!bild.startsWith("data:image/png;base64,") || bild.length > UNTERSCHRIFT_MAX) return { ok: false, error: "bild_ungueltig", message: "Die Unterschrift konnte nicht gelesen werden. Bitte noch einmal." };
+  if (bild.length <= UNTERSCHRIFT_MIN) return { ok: false, error: "zu_kurz", message: "Die Unterschrift ist zu kurz. Bitte etwas größer unterschreiben." };
+  const b = await d.bestellungLesen(cid, bestellId);
+  if (!b || b.art !== "kolleginnen") return { ok: false, error: "bestellung_fehlt", message: `Diese Bestellung finde ich nicht mehr. ${NEU_BESTELLEN}` };
+  if (b.status === "unterschrieben") return { ok: true, art: "bestellung", schon: true, freigeschaltet: [], card: bestellKarte(b, { fertig: true }) };
+  if (b.status !== "wartet" || jetzt - (Number(b.amMs) || 0) > BESTELLUNG_GILT_MS) return { ok: false, error: "abgelaufen", message: `Diese Bestellung ist abgelaufen. ${NEU_BESTELLEN}` };
+  if (s(b.userId) !== s(uid)) return { ok: false, error: "nicht_besteller", message: "Unterschreiben muss, wer die Bestellung bei Clara aufgegeben hat." };
+  const ich = (await d.mitarbeiter(cid)).find((u) => u.id === s(uid));
+  if (!ich || ich.isAdmin !== true) return { ok: false, error: "nur_admin", message: "Unterschreiben kann nur ein Admin eurer Praxis." };
+  let r;
+  try {
+    r = await d.bestellungAbschliessen(cid, bestellId, { bild, amMs: jetzt, tag: heuteIso(new Date(jetzt)) });
+  } catch (e) {
+    if (s(e?.message) === "praxis_gesperrt") return { ok: false, error: "praxis_gesperrt", message: "Die Praxis ist gerade gesperrt. Bitte meldet euch bei Pickadoc." };
+    throw e;
+  }
+  const fertig = { ...b, id: bestellId, status: "unterschrieben", unterschriebenAmMs: jetzt };
+  return { ok: true, art: "bestellung", bestellId, freigeschaltet: r?.freigeschaltet || [], card: bestellKarte(fertig, { fertig: true }) };
+}
+
+/** Mailtexte zur unterschriebenen Bestellung: an Pickadoc (mit Unterschrift im Anhang) und die Bestaetigung an den Besteller. */
+export function kolleginnenBestellMailTexte(b, { cid = "", unterschriebenAmMs = 0 } = {}) {
+  const posten = b.kolleginnen || [];
+  const zahl = (n) => Number(n).toLocaleString("de-DE", { minimumFractionDigits: 2 });
+  const an = [b.rechnungAn?.name, b.rechnungAn?.street, b.rechnungAn?.zipCity].map(s).filter(Boolean).join(", ");
+  const wann = unterschriebenAmMs ? `${datumDe(heuteIso(new Date(unterschriebenAmMs)))} um ${uhrDe(unterschriebenAmMs)} Uhr` : datumDe(b.tag);
+  const zeilen = posten.map((p) => `- ${p.name} (${p.aufgabe}): ${zahl(p.preis)} € netto im Monat`);
+  const kopf = [
+    ...zeilen,
+    `Summe: ${zahl(b.summe)} € netto im Monat für ${b.behandler} Behandler`,
+    abrechnungSatz(b.tag),
+    an ? `Rechnung an: ${an}` : "",
+  ].filter(Boolean);
+  const praxis = s(b.praxis) || cid;
+  const intern = [
+    `${praxis} hat per Clara bestellt und auf dem Handy unterschrieben.`,
     "",
-    `vielen Dank für Ihre Bestellung. ${name} (${aufgabe}) ist für ${praxis} ab sofort freigeschaltet.`,
-    `Preis: ${euro(preis)} netto im Monat für ${behandler} Behandler.`,
-    abrechnungSatz(tag),
+    ...kopf,
+    "",
+    `Bestellt und unterschrieben von ${b.von || "unbekannt"}${b.email ? ` <${b.email}>` : ""} am ${wann}.`,
+    "Die Unterschrift hängt an. Freigeschaltet ist ab sofort, abgerechnet wird über den Monatslauf.",
+    `Praxis-ID ${cid}, Bestellung ${s(b.id)}.`,
+  ].join("\n");
+  const namen = und(posten.map((p) => p.name));
+  const kunde = [
+    b.von ? `Hallo ${b.von},` : "Hallo,",
+    "",
+    `vielen Dank für Ihre Bestellung vom ${wann}. ${namen} ${posten.length > 1 ? "sind" : "ist"} für ${praxis} ab sofort freigeschaltet.`,
+    "",
+    ...kopf,
     "",
     "Ihr Pickadoc-Team",
   ].join("\n");
-  return { intern, kunde };
+  return { intern, kunde, betreff: namen };
 }

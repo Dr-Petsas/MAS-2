@@ -177,6 +177,9 @@ export const PERSOENLICH = new Set(["sprechzeiten", "zimmer", "foto", "unterschr
 
 /** Kosten Geld oder nennen Betraege: nur Admin oder wer die Kontogewalt hat, immer mit bekanntem Sprecher. */
 export const GELD_AKTIONEN = new Set(["modul_bestellen", "kollegin_freischalten", "bestellung_stand"]);
+// Michael 06.12.2026, 19:50 ("nur admin"): bestellen und freischalten darf nur ein Admin. Den Bestell-Stand mit
+// Betraegen hoert ausserdem, wer die Kontogewalt hat (zahlender Kunde der Praxis).
+export const KONTOGEWALT_AKTIONEN = new Set(["bestellung_stand"]);
 
 /** Einstieg fuer die Route. `deps` nur fuer Tests. */
 /**
@@ -199,11 +202,10 @@ export function pruefeAufrufer({ auth, herkunft, aktion, operator = null, nutzer
   const nameVon = (n) => (n ? [n.title, n.firstName, n.lastName].map(s).filter(Boolean).join(" ") : "");
   // Bestellen und Kolleginnen freischalten kosten Geld: nur ein bekannter Sprecher mit Admin-Recht
   // (wie der Knopf in der App, kolleginnenService.ts darfFreischalten).
-  // Michael 06.12.2026: "der Admin nur bzw. derjenige, der Accountgewalt und Kontogewalt hat" = Admin oder der
-  // zahlende Kunde der Praxis (billing.zahlenderKunde, `kontogewalt`). Den Bestell-Stand mit Betraegen hoert derselbe Kreis.
+  // Michael 06.12.2026: freischalten "nur admin"; `kontogewalt` (zahlender Kunde) zaehlt nur fuer KONTOGEWALT_AKTIONEN.
   if (GELD_AKTIONEN.has(s(aktion))) {
     const uid = a.kind === "user" ? s(a.userId) : s(operator?.userId);
-    const admin = (a.kind === "user" ? (a.isAdmin || a.superUser) : nutzer?.isAdmin === true) || (kontogewalt === true && !!uid);
+    const admin = (a.kind === "user" ? (a.isAdmin || a.superUser) : nutzer?.isAdmin === true) || (kontogewalt === true && !!uid && KONTOGEWALT_AKTIONEN.has(s(aktion)));
     if (!uid || (a.kind !== "user" && !nutzer)) return { ok: false, grund: "sprecher_unbekannt" };
     if (!admin) return { ok: false, grund: "nur_admin" };
     if (a.kind !== "user" && !["service", "anon", "public"].includes(a.kind)) return { ok: false, grund: "anmeldung_noetig" };

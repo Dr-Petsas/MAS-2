@@ -17,7 +17,7 @@ import { plattformNutzer, normalizeWorkplaceApps, nutzerIdFuerName } from "../cl
 import { getCase, setCaseAbsender, setCaseDraftTo } from "../brain/caseStore.js";
 import { absenderMerken, kontenFuerOperator } from "../mail/absender.js";
 import { getAssistantName } from "../shared/rufname.js";
-import { profilSpeichern } from "../clara/einrichtung.js";
+import { profilSpeichern, bestellungUnterschreiben, firestoreDeps } from "../clara/einrichtung.js";
 import { HANDY_BASE_URL, PUBLIC_BASE_URL, resolveClientId } from "./_shared.js";
 
 const router = express.Router();
@@ -339,6 +339,12 @@ router.post("/clara/devices/profil", async (req, res) => {
     if (!clientId) return res.status(400).json({ ok: false, error: "client_id_required" });
     const who = await identifyByDevice(clientId, req.body?.deviceId, req.body?.deviceKey);
     if (!who) return res.status(401).json({ ok: false, error: "device_auth_failed" });
+    // Bestellung von Kolleginnen (Michael 06.12.2026): die Finger-Unterschrift schaltet frei, nicht das gesprochene Ja.
+    if (req.body?.art === "bestellung") {
+      const b = await bestellungUnterschreiben(clientId, who.userId || "", { bestellId: req.body?.bestellId, bild: req.body?.bild }, await firestoreDeps());
+      if (b.ok) log.info?.(`[clara] Bestellung ${b.bestellId || ""} per Handy unterschrieben, freigeschaltet: ${(b.freigeschaltet || []).join(", ") || "nichts Neues"}`);
+      return res.status(b.ok ? 200 : 400).json(b);
+    }
     const r = await profilSpeichern(clientId, who.userId || "", { art: req.body?.art, bild: req.body?.bild });
     if (r.ok) log.info?.(`[clara] Einrichtung: ${r.art} per Handy gespeichert`);
     res.status(r.ok ? 200 : 400).json(r);

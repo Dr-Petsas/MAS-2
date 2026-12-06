@@ -161,45 +161,68 @@ export async function firestoreDeps() {
       }
       return out;
     },
-    // Kollegin freischalten, erst nach Ja des Admins: schreibt genau, was der Knopf in der App schreibt
-    // (pickadoc-platform kolleginnenService.ts kolleginFreischalten), nur mit quelle "clara". Pruefung in der
-    // Transaktion, damit nichts doppelt gebucht wird. Mail an Pickadoc wie die App, Bestaetigung an den Besteller.
-    // Notaus/Probe: MAS_BESTELLEN_PROBE=1 (nichts schreiben, Mails nur mit [TEST] an Pickadoc).
-    async kolleginFreischalten(cid, b) {
+    // Bestellung von Kolleginnen mit Finger-Unterschrift (kolleginnen.js, Michael 06.12.2026 abends: "sie muss das
+    // schriftlich haben, mit Unterschrift auf dem Flipscreen ... dann kommt das auf die Rechnung").
+    //   bestellungAnlegen       nach dem Ja bei Clara: das Bestellblatt, status "wartet". Noch nichts freigeschaltet.
+    //   bestellungAbschliessen  nach der Unterschrift am Handy: Unterschrift zur Bestellung, und in derselben
+    //                           Transaktion genau das, was der Knopf in der App schreibt (pickadoc-platform
+    //                           kolleginnenService.ts kolleginFreischalten), nur mit quelle "clara". Damit rechnet
+    //                           der Monatslauf der Plattform ab. Mail an Pickadoc mit der Unterschrift, Bestaetigung
+    //                           an den Besteller.
+    // Notaus/Probe: MAS_BESTELLEN_PROBE=1 (nichts freischalten, Mails nur mit [TEST] an Pickadoc).
+    async bestellungAnlegen(cid, b) {
       const probe = process.env.MAS_BESTELLEN_PROBE === "1";
-      const { kolleginnenStatus } = await import("./kolleginnen.js");
+      const ref = await client(cid).collection("modulBestellungen").add({ ...b, quelle: "clara", amMs: Date.now(), probe });
+      return ref.id;
+    },
+    async bestellungLesen(cid, id) {
+      const snap = await client(cid).collection("modulBestellungen").doc(id).get();
+      return snap.exists ? { id: snap.id, ...snap.data() } : null;
+    },
+    async bestellungenWartend(cid) {
+      const snap = await client(cid).collection("modulBestellungen").where("status", "==", "wartet").get();
+      return snap.docs.map((x) => ({ id: x.id, ...x.data() }));
+    },
+    async bestellungAbschliessen(cid, id, x) {
+      const probe = process.env.MAS_BESTELLEN_PROBE === "1";
+      const { kolleginnenStatus, kolleginnenBestellMailTexte } = await import("./kolleginnen.js");
+      const bref = client(cid).collection("modulBestellungen").doc(id);
       const ref = client(cid).collection("settings").doc("billing");
       const kalender = await this.alleKalender(cid);
-      if (!probe) {
-        const schonDa = await db.runTransaction(async (tx) => {
-          const billing = (await tx.get(ref)).data() || {};
-          if (billing.gesperrt === true) throw new Error("praxis_gesperrt");
-          if (kolleginnenStatus(billing, kalender)[b.id].gebucht) return true;
-          tx.set(ref, { kolleginnen: { [b.id]: { aktiv: true, seit: b.tag, quelle: "clara", gebuchtVon: b.userId } } }, { merge: true });
-          return false;
-        });
-        if (schonDa) return { schonDa: true };
-      }
+      const aus = await db.runTransaction(async (tx) => {
+        const b = (await tx.get(bref)).data();
+        const billing = (await tx.get(ref)).data() || {};
+        if (!b) throw new Error("bestellung_fehlt");
+        if (b.status !== "wartet") return { b, neu: [], doppelt: true };
+        if (billing.gesperrt === true) throw new Error("praxis_gesperrt");
+        const status = kolleginnenStatus(billing, kalender);
+        const neu = (b.kolleginnen || []).filter((p) => !status[p.id]?.gebucht);
+        if (!probe && neu.length) {
+          tx.set(ref, { kolleginnen: Object.fromEntries(neu.map((p) => [p.id, { aktiv: true, seit: x.tag, quelle: "clara", gebuchtVon: b.userId }])) }, { merge: true });
+        }
+        tx.set(bref, { status: "unterschrieben", unterschrift: x.bild, unterschriebenAmMs: x.amMs, unterschriebenVon: b.userId, freigeschaltet: neu.map((p) => p.id), freigeschaltetAb: x.tag }, { merge: true });
+        return { b, neu, doppelt: false };
+      });
       for (const k of gebuchtGemerkt.keys()) if (k.startsWith(`${cid}|`)) gebuchtGemerkt.delete(k);
-      await client(cid).collection("modulBestellungen").add({ art: "kollegin", kollegin: b.id, preisMonat: b.preis, behandler: b.behandler, userId: b.userId, von: b.von, quelle: "clara", amMs: Date.now(), probe });
+      const freigeschaltet = aus.neu.map((p) => p.id);
+      if (aus.doppelt) return { freigeschaltet };
       try {
-        const { freischaltMailTexte } = await import("./kolleginnen.js");
         const { listAccounts } = await import("../../mail/accounts.js");
         const { sendMail } = await import("../../mail/mailbox.js");
         const { DEMO_MANDANT } = await import("../../demo/tor.js");
         const konto = (await listAccounts(DEMO_MANDANT).catch(() => [])).find((k) => k.id);
-        if (!konto) return { schonDa: false };
-        const standort = await hauptStandort(cid, this);
-        const praxis = s(standort?.name) || cid;
-        const { intern, kunde } = freischaltMailTexte({ praxis, cid, ...b });
+        if (!konto) return { freigeschaltet };
+        const { intern, kunde, betreff } = kolleginnenBestellMailTexte({ ...aus.b, id }, { cid, unterschriebenAmMs: x.amMs });
+        const praxis = s(aus.b.praxis) || cid;
         const pickadoc = (process.env.DEMO_LEAD_MAIL || "info@pickadoc.de").trim();
         const vor = probe ? "[TEST] " : "";
-        await sendMail(DEMO_MANDANT, konto.id, { to: [pickadoc], subject: `${vor}Freigeschaltet: ${b.name} bei ${praxis}`, text: (probe ? "PROBE: nichts freigeschaltet, nichts abrechnen.\n\n" : "") + intern });
-        if (b.email) await sendMail(DEMO_MANDANT, konto.id, { to: [probe ? pickadoc : b.email], subject: `${vor}Ihre Bestellung: ${b.name} ist freigeschaltet`, text: (probe ? `PROBE, ginge an ${b.email}:\n\n` : "") + kunde });
+        const anhang = [{ filename: `unterschrift-${id}.png`, content: String(x.bild).slice("data:image/png;base64,".length) }];
+        await sendMail(DEMO_MANDANT, konto.id, { to: [pickadoc], subject: `${vor}Bestellt mit Unterschrift: ${betreff} bei ${praxis}`, text: (probe ? "PROBE: nichts freigeschaltet, nichts abrechnen.\n\n" : "") + intern, attachments: anhang });
+        if (aus.b.email) await sendMail(DEMO_MANDANT, konto.id, { to: [probe ? pickadoc : aus.b.email], subject: `${vor}Ihre Bestellung: ${betreff}`, text: (probe ? `PROBE, ginge an ${aus.b.email}:\n\n` : "") + kunde });
       } catch (e) {
-        console.warn("[einrichtung] Freischalt-Mail fehlgeschlagen:", e?.message || e);
+        console.warn("[einrichtung] Bestell-Mail fehlgeschlagen:", e?.message || e);
       }
-      return { schonDa: false };
+      return { freigeschaltet };
     },
     // Bestell-Stand (bestellstand.js, 06.12.2026): nur lesen, was die Plattform zu Rechnungen und Zahlung festhaelt.
     async rechnungenLesen(cid) {

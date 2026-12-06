@@ -7,12 +7,13 @@
 //   customerInvoices (clientId)      offene und bezahlte Rechnungen der Praxis (Bestellung, Credits, Monatsrechnung)
 //   settings/banking.ueberwachung    wann die Bank-Ueberwachung das Konto zuletzt geprueft hat
 //   settings/billing.kolleginnen     wer seit wann im Team ist
+//   modulBestellungen (status wartet) Bestellungen bei Clara, die noch auf die Finger-Unterschrift am Handy warten
 // Kein Bankabruf von hier, kein Kontostand, keine Umsaetze: nur "Rechnung als bezahlt erkannt" (wie
 // zahlungStatusFuerPraxis: "Nur Bankdaten, nie ein Kontostand"). Betraege hoert nur, wer freischalten darf.
 // Einstieg und Ueberblick: ../einrichtung.js
 import { s } from "./basis.js";
 import { euro } from "./bestellen.js";
-import { KOLLEGINNEN, KOLLEGIN_IDS } from "./kolleginnen.js";
+import { BESTELLUNG_GILT_MS, KOLLEGINNEN, KOLLEGIN_IDS } from "./kolleginnen.js";
 
 const TZ = "Europe/Berlin";
 const tagDe = (ms) => (ms ? new Date(ms).toLocaleDateString("de-DE", { day: "2-digit", month: "2-digit", timeZone: TZ }) : "");
@@ -22,7 +23,7 @@ const WOFUER = { bestellung: "eure Bestellung", creditKauf: "Video-Credits", bil
 const NEU_TAGE = 30;
 
 /** Rein, damit testbar: aus den gelesenen Daten Stand, Satz und Karte. */
-export function bestellStandAus({ rechnungen = [], bank = null, billing = null, jetzt = Date.now() }) {
+export function bestellStandAus({ rechnungen = [], bank = null, billing = null, wartend = [], jetzt = Date.now() }) {
   const offen = rechnungen.filter((r) => r.status !== "paid" && r.status !== "cancelled" && r.status !== "storniert")
     .sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
   const bezahlt = rechnungen.filter((r) => r.status === "paid" && r.paidAtMs && jetzt - r.paidAtMs < NEU_TAGE * 86400000)
@@ -40,6 +41,13 @@ export function bestellStandAus({ rechnungen = [], bank = null, billing = null, 
 
   const saetze = [];
   const items = [];
+  // Bestellung bei Clara, die noch nicht unterschrieben ist: nichts freigeschaltet, nichts berechnet.
+  const wartet = wartend.filter((b) => b && b.art === "kolleginnen" && b.status === "wartet" && jetzt - (Number(b.amMs) || 0) <= BESTELLUNG_GILT_MS);
+  for (const b of wartet.slice(0, 2)) {
+    const namen = (b.kolleginnen || []).map((p) => s(p.name)).filter(Boolean).join(" und ");
+    saetze.push(`Die Bestellung für ${namen} wartet noch auf deine Unterschrift auf dem Handy. Erst damit ist freigeschaltet.`);
+    items.push({ level: "warn", icon: "doc", text: `Bestellung ${namen}: Unterschrift fehlt noch` });
+  }
   for (const r of offen.slice(0, 3)) {
     const was = WOFUER[r.source] || "eine Rechnung";
     const zuNiedrig = r.zuNiedrig === true;
@@ -66,21 +74,22 @@ export function bestellStandAus({ rechnungen = [], bank = null, billing = null, 
   }
   if (!saetze.length) saetze.push("Es ist keine Bestellung offen und keine Rechnung unbezahlt.");
   const card = {
-    kind: "bestellung", tag: offen.length ? "Wartet auf Zahlung" : "Alles erledigt", title: "Bestellungen und Rechnungen",
-    subtitle: offen.length ? `${offen.length === 1 ? "Eine Rechnung" : `${offen.length} Rechnungen`} offen` : "Nichts offen",
+    kind: "bestellung", tag: offen.length ? "Wartet auf Zahlung" : wartet.length ? "Wartet auf Unterschrift" : "Alles erledigt", title: "Bestellungen und Rechnungen",
+    subtitle: offen.length ? `${offen.length === 1 ? "Eine Rechnung" : `${offen.length} Rechnungen`} offen` : wartet.length ? "Unterschrift fehlt noch" : "Nichts offen",
     heading: "Stand", items: items.length ? items : [{ level: "ok", icon: "check", text: "Keine offene Bestellung, keine offene Rechnung" }],
     footer: geprueft ? `Konto zuletzt geprüft ${uhrDe(ue.letzterAbrufMs)} Uhr` : "",
   };
-  return { offen, bezahlt, neu, sagen: saetze.join(" "), card };
+  return { offen, bezahlt, neu, wartet, sagen: saetze.join(" "), card };
 }
 
 /** aktion "bestellung_stand": was ist bestellt, welche Rechnung ist offen, ist die Zahlung erkannt, was ist frei. */
 export async function bestellStand(cid, body, d) {
-  const [rechnungen, bank, billing] = await Promise.all([
+  const [rechnungen, bank, billing, wartend] = await Promise.all([
     d.rechnungenLesen(cid),
     d.bankUeberwachungLesen ? d.bankUeberwachungLesen().catch(() => null) : null,
     d.billingLesen(cid),
+    d.bestellungenWartend ? d.bestellungenWartend(cid).catch(() => []) : [],
   ]);
-  const r = bestellStandAus({ rechnungen, bank, billing });
-  return { ok: true, status: "ok", offen: r.offen.length, bezahlt: r.bezahlt.length, neuImTeam: r.neu.map((k) => k.id), sagen: r.sagen, card: r.card };
+  const r = bestellStandAus({ rechnungen, bank, billing, wartend });
+  return { ok: true, status: "ok", offen: r.offen.length, bezahlt: r.bezahlt.length, wartetAufUnterschrift: r.wartet.length, neuImTeam: r.neu.map((k) => k.id), sagen: r.sagen, card: r.card };
 }

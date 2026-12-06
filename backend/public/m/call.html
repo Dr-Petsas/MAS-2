@@ -488,6 +488,16 @@
     .pf-knoepfe button { flex: 1; height: 50px; border-radius: 14px; font: 800 15px system-ui, sans-serif; cursor: pointer; color: #fff; border: 1px solid rgba(255,255,255,.16); background: rgba(255,255,255,.06); }
     .pf-knoepfe .pf-ok { flex: 1.5; border: none; background: linear-gradient(135deg,#ff4f9a,#e91e63); box-shadow: 0 10px 24px -8px rgba(233,30,99,.8); }
     .pf-knoepfe button:disabled { opacity: .5; }
+    /* Bestellblatt ueber dem Unterschriftfeld (Michael 06.12.2026: Bestellung, Preis, Datum, Name, Rechnung an) */
+    .pf-blatt { margin: 0 0 12px; padding: 12px 14px; border-radius: 16px; background: #fbf7fa; color: #141a33; max-height: 38vh; overflow-y: auto; }
+    .pf-blatt .pfb-zeile { display: flex; justify-content: space-between; gap: 12px; padding: 5px 0; font-size: 14px; }
+    .pf-blatt .pfb-zeile b { font-weight: 800; white-space: nowrap; }
+    .pf-blatt .pfb-zeile small { display: block; font-size: 12px; font-weight: 400; color: #6b6f85; }
+    .pf-blatt .pfb-summe { margin-top: 4px; padding-top: 9px; border-top: 1.5px solid #e3cbd7; font-weight: 800; font-size: 15px; }
+    .pf-blatt .pfb-fuss { margin-top: 8px; padding-top: 8px; border-top: 1px solid #efe3ea; font-size: 12.5px; line-height: 1.45; color: #4b4f66; }
+    .pf-blatt .pfb-fuss div + div { margin-top: 3px; }
+    .pf-box.ist-bestellung .pf-pad { height: 150px; }
+    .pf-box.ist-bestellung p { margin-bottom: 10px; }
     .pf-hidden { display: none !important; }
 
     /* Eigener Hinweis VOR der Mikrofon-Abfrage des Handys (04.12.2026):
@@ -641,9 +651,10 @@
 
   <div class="pf-sheet hidden" id="pfSheet" role="dialog" aria-label="Foto oder Unterschrift">
     <div class="pf-box">
-      <div class="pf-kopf">Einrichtung · Persönlich</div>
+      <div class="pf-kopf" id="pfKopf">Einrichtung · Persönlich</div>
       <h3 id="pfTitel">Ihr Foto</h3>
       <p id="pfText"></p>
+      <div class="pf-blatt pf-hidden" id="pfBlatt"></div>
       <div class="pf-buehne">
         <div class="pf-foto" id="pfFoto"><span>Noch kein Foto.<br>Kamera oder Galerie antippen.</span></div>
         <div class="pf-stimme pf-hidden" id="pfStimme">
@@ -747,7 +758,7 @@
   <script type="module">
     import { Room, RoomEvent, Track } from "https://cdn.jsdelivr.net/npm/livekit-client@2.7.5/dist/livekit-client.esm.mjs";
     // ?v= bustet den HTTP-Cache installierter PWAs beim Modul-Update.
-    import { mountClaraChat, renderOverviewCard } from "/m/clara-chat.js?v=karten-22";
+    import { mountClaraChat, renderOverviewCard } from "/m/clara-chat.js?v=karten-23";
     import { mountLisaLive } from "/m/lisa-live.js?v=9";
     import { bindCrewChips } from "/m/crew.js?v=1";
 
@@ -1075,7 +1086,7 @@
       if (card?.kind === "hkp" || card?.kind === "befund") hkpOeffnen(card);
       else hkpSchliessen(false);
       if (card?.kind === "email_eingabe" && card.offen !== false) mailOeffnen(card);
-      if (["profil_foto", "clonr_foto", "clonr_stimme", "unterschrift"].includes(card?.kind) && card.offen !== false) pfOeffnen(card);
+      if (["profil_foto", "clonr_foto", "clonr_stimme", "unterschrift", "bestellung_unterschrift"].includes(card?.kind) && card.offen !== false) pfOeffnen(card);
       if (card?.kind === "lisa_live" || card?.kind === "lisa_sms") lisaLive.start(card);
       if (typeof noteCrew === "function") noteCrew({ card });
     }
@@ -1218,6 +1229,7 @@
     // wird ueber /clara/devices/profil immer beim Nutzer, mit dem dieses Handy gekoppelt ist.
     const pf = {
       el: document.getElementById("pfSheet"), titel: document.getElementById("pfTitel"), text: document.getElementById("pfText"),
+      kopf: document.getElementById("pfKopf"), blatt: document.getElementById("pfBlatt"),
       foto: document.getElementById("pfFoto"), pad: document.getElementById("pfPad"), canvas: document.getElementById("pfCanvas"),
       datei: document.getElementById("pfDatei"), meldung: document.getElementById("pfMeldung"),
       stimme: document.getElementById("pfStimme"), rec: document.getElementById("pfRec"), zeit: document.getElementById("pfZeit"), hoeren: document.getElementById("pfHoeren"),
@@ -1233,15 +1245,49 @@
       g.lineWidth = 2.6; g.lineCap = "round"; g.lineJoin = "round"; g.strokeStyle = "#141a33";
       pf.striche = 0;
     }
+    // Bestellblatt (Kolleginnen freischalten): Inhalt kommt fertig von MAS (card.blatt), hier nur als Text eingesetzt.
+    function pfBlattFuellen(blatt) {
+      const zeile = (links, rechts, klein, klasse) => {
+        const z = document.createElement("div");
+        z.className = `pfb-zeile${klasse ? ` ${klasse}` : ""}`;
+        const l = document.createElement("span");
+        l.textContent = links;
+        if (klein) { const k = document.createElement("small"); k.textContent = klein; l.appendChild(k); }
+        const r = document.createElement("b");
+        r.textContent = rechts || "";
+        z.append(l, r);
+        return z;
+      };
+      pf.blatt.textContent = "";
+      for (const p of blatt?.posten || []) pf.blatt.appendChild(zeile(`${p.name} · ${p.aufgabe}`, p.preis, "netto im Monat"));
+      pf.blatt.appendChild(zeile(`Summe für ${blatt?.behandler || 1} Behandler`, blatt?.summePreis || "", "netto im Monat", "pfb-summe"));
+      const fuss = document.createElement("div");
+      fuss.className = "pfb-fuss";
+      const an = [blatt?.rechnungAn?.name, blatt?.rechnungAn?.street, blatt?.rechnungAn?.zipCity].filter(Boolean).join(", ");
+      for (const satz of [blatt?.abrechnung, an ? `Rechnung an ${an}` : "", [blatt?.von ? `Bestellt von ${blatt.von}` : "", blatt?.datum ? `am ${blatt.datum}` : ""].filter(Boolean).join(" ")]) {
+        if (!satz) continue;
+        const d = document.createElement("div");
+        d.textContent = satz;
+        fuss.appendChild(d);
+      }
+      pf.blatt.appendChild(fuss);
+    }
     function pfOeffnen(card) {
       if (!pf.el) return;
+      const bestellung = card?.kind === "bestellung_unterschrift";
       const clonr = card?.kind === "clonr_foto";
       const stimme = card?.kind === "clonr_stimme";
       const foto = card?.kind === "profil_foto" || clonr;
       pfAufnahmeStopp(true);
       pf.card = card; pf.bild = ""; pf.meldung.textContent = ""; pf.ok.disabled = true;
-      pf.titel.textContent = stimme ? "Stimme für ClonR" : clonr ? "Foto für ClonR" : foto ? "Ihr Foto" : "Ihre Unterschrift";
-      pf.text.textContent = stimme ? "Lesen Sie diesen Text ruhig und deutlich vor, etwa 30 Sekunden, in einem stillen Raum. Clara hört solange nicht zu."
+      pf.kopf.textContent = bestellung ? "Bestellung · Pickadoc" : "Einrichtung · Persönlich";
+      pf.el.querySelector(".pf-box")?.classList.toggle("ist-bestellung", bestellung);
+      pf.blatt.classList.toggle("pf-hidden", !bestellung);
+      if (bestellung) pfBlattFuellen(card.blatt);
+      pf.ok.textContent = bestellung ? "Verbindlich bestellen" : "Speichern";
+      pf.titel.textContent = bestellung ? "Bestellung unterschreiben" : stimme ? "Stimme für ClonR" : clonr ? "Foto für ClonR" : foto ? "Ihr Foto" : "Ihre Unterschrift";
+      pf.text.textContent = bestellung ? "Bitte lies die Bestellung durch und unterschreib unten mit dem Finger. Erst mit deiner Unterschrift wird freigeschaltet."
+        : stimme ? "Lesen Sie diesen Text ruhig und deutlich vor, etwa 30 Sekunden, in einem stillen Raum. Clara hört solange nicht zu."
         : clonr ? "Daraus entsteht Ihr sprechender Avatar. Frontal, Schultern sichtbar, ruhiger Hintergrund, gutes Licht."
         : foto ? "Für Ihren Kalender und die Online-Buchung. Ruhiger Hintergrund, gutes Licht." : "Mit dem Finger auf das Feld schreiben. Sie erscheint auf Ihren Dokumenten.";
       pf.foto.classList.toggle("ist-hoch", clonr);
@@ -1398,7 +1444,8 @@
       try {
         const r = await fetch("/clara/devices/profil", {
           method: "POST", headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ clientId, deviceId: device.deviceId, deviceKey: device.deviceKey, art: card.kind === "profil_foto" ? "foto" : card.kind === "clonr_foto" || card.kind === "clonr_stimme" ? card.kind : "unterschrift", bild }),
+          body: JSON.stringify({ clientId, deviceId: device.deviceId, deviceKey: device.deviceKey, art: card.kind === "bestellung_unterschrift" ? "bestellung" : card.kind === "profil_foto" ? "foto" : card.kind === "clonr_foto" || card.kind === "clonr_stimme" ? card.kind : "unterschrift", bild,
+            ...(card.kind === "bestellung_unterschrift" ? { bestellId: card.bestellId } : {}) }),
         });
         const d = await r.json().catch(() => ({}));
         if (!r.ok || !d.ok) throw new Error(d.message || "Speichern hat nicht geklappt.");
@@ -1406,6 +1453,8 @@
         try { sessionStorage.setItem(CARDS_KEY, JSON.stringify(deck)); } catch {}
         renderDeck();
         pfSchliessen();
+        // Unterschriebene Bestellung: Clara erfaehrt es als Satz (wie gesprochen) und bestaetigt, wer jetzt im Team ist.
+        if (card.kind === "bestellung_unterschrift") document.dispatchEvent(new CustomEvent("clara-sagen", { detail: { text: "Ich habe die Bestellung unterschrieben." } }));
       } catch (e) {
         pf.meldung.textContent = e?.message || "Speichern hat nicht geklappt.";
         pf.ok.disabled = false;
