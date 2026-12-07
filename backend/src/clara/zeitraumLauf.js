@@ -11,7 +11,7 @@ import { loadBooking } from "./booking.js";
 import { lueckenFinden, passendFuerLuecke } from "./lueckeFuellen.js";
 import { auftragFuer, kandidatenFuerLisa, plattform } from "./lueckeDelegieren.js";
 import {
-  RUNDE_HOECHSTENS, aktionUebernehmen, alternativenFuer, liveAnsicht, lueckenAus, naechsteLuecke, poolFuerRunde, zeitraumBericht,
+  RUNDE_HOECHSTENS, VORLAUF_MS, aktionUebernehmen, alternativenFuer, liveAnsicht, lueckenAus, lueckenErgaenzen, tageVon, naechsteLuecke, poolFuerRunde, zeitraumBericht,
 } from "./zeitraumFuellen.js";
 import { log } from "../log.js";
 
@@ -135,7 +135,19 @@ export async function takt(clientId) {
       if (z.aktionId) {
         const a = await aktionRef(clientId, z.locationId, z.aktionId).get();
         const fertig = !a.exists || aktionUebernehmen(z, a.data(), Date.now());
-        if (fertig) z.aktionId = "";
+        if (fertig) {
+          z.aktionId = "";
+          // Nach einer Buchung den Zeitraum neu einlesen: der Rest einer grossen Luecke wird zur neuen Luecke.
+          const gebucht = a.exists && (a.data().patienten || []).some((p) => p.status === "termin" || p.status === "termin_anders");
+          if (gebucht) {
+            const frisch = await lueckenImZeitraum(clientId, { von: z.von, bis: z.bis, tage: tageVon(z.von, z.bis), calendarId: z.calendarId || null })
+              .catch(() => ({ ok: false }));
+            if (frisch.ok) {
+              const n = lueckenErgaenzen(z, frisch.luecken.filter((l) => l.startMs - VORLAUF_MS > Date.now()));
+              if (n) log.info("zeitraum.luecken_neu", { clientId, id: z.id, neu: n });
+            }
+          }
+        }
       }
       if (!z.aktionId && z.status === "laeuft") await runde(z);
       if (JSON.stringify(z) !== vorher) {
@@ -183,4 +195,40 @@ export async function live(clientId) {
     if (a?.exists) aktion = a.data();
   }
   return liveAnsicht(z, aktion);
+}
+
+/**
+ * "Clara, stopp das Lueckenfuellen" (Michael 07.12.2026): laufende Zeitraeume beenden und jede laufende Lisa-Aktion,
+ * die Clara angelegt hat, bei der Plattform stoppen (ein laufender Anruf wird aufgelegt). Wartet auf den Takt, damit
+ * er nicht gleichzeitig eine neue Runde startet.
+ */
+export async function stoppenAlle(clientId, locationId) {
+  for (let i = 0; i < 60 && laeuft.has(clientId); i += 1) await new Promise((r) => setTimeout(r, 500));
+  laeuft.add(clientId);
+  const aus = { zeitraeume: 0, aktionen: 0, fehler: 0 };
+  try {
+    const snap = await sammlung(clientId).where("status", "==", "laeuft").get();
+    for (const d of snap.docs) {
+      await d.ref.set({ status: "gestoppt", gestopptMs: Date.now(), geaendertMs: Date.now() }, { merge: true });
+      aus.zeitraeume += 1;
+    }
+    const orte = [...new Set([s(locationId), ...snap.docs.map((d) => s(d.data().locationId))].filter(Boolean))];
+    for (const ort of orte) {
+      const laufend = await admin.firestore().collection("clients").doc(clientId).collection("locations").doc(ort)
+        .collection("lueckenAktionen").where("status", "==", "laeuft").get();
+      for (const a of laufend.docs) {
+        if (!s(a.data().erstelltVon).startsWith("clara")) continue; // Aktionen aus der Maske bleiben
+        try {
+          await plattform({ aktion: "stoppen", clientId, locationId: ort, aktionId: a.id });
+          aus.aktionen += 1;
+        } catch (e) {
+          aus.fehler += 1;
+          log.warn("zeitraum.stopp_fehler", { clientId, aktionId: a.id, error: s(e?.message).slice(0, 200) });
+        }
+      }
+    }
+  } finally {
+    laeuft.delete(clientId);
+  }
+  return aus;
 }

@@ -72,7 +72,7 @@ import { appendEvent, queryRecent } from "../brain/eventStore.js";
 import { resolvePatientSubject } from "../brain/identity.js";
 import { lueckenFinden, lueckenMitAusblick, tagGesprochen as lueckenTag, lueckeZurUhrzeit, passendFuerLuecke, lueckenSatz, passendSatz, uhrzeitMinuten, NICHTS_ANGELEGT, START_GESPERRT, NICHTS_ANGELEGT_LISA, lisaStartAn, lueckeOrt } from "../clara/lueckeFuellen.js";
 import { zeitraumPruefen, zeitraumVorschau } from "../clara/zeitraumFuellen.js";
-import { planen as zeitraumPlanen, starten as zeitraumStarten, stand as zeitraumStand } from "../clara/zeitraumLauf.js";
+import { planen as zeitraumPlanen, starten as zeitraumStarten, stand as zeitraumStand, stoppenAlle as zeitraumStoppen } from "../clara/zeitraumLauf.js";
 import { auftragFuer, holen as lueckeGemerkt, kandidatenFuerLisa, merken as lueckeMerken, plattform as lueckePlattform, vergessen as lueckeVergessen, vorschauSatz as lueckeVorschauSatz } from "../clara/lueckeDelegieren.js";
 import { createCase, getCase, listCases, listActiveCasesByPatientIds, addUpdate, setStatus, linkEventToCase, assignCase, getCaseContext, setCaseAnhaenge, setCaseAbsender } from "../brain/caseStore.js";
 import { kvaAnhangGewuenscht, plaeneWaehlen, vorgangAnhaenge } from "../mail/kvaAnhang.js";
@@ -3072,6 +3072,19 @@ router.post("/tools/luecke-fuellen", async (req, res) => {
     }
     const start = req.body?.action === "start";
     if ((start || req.body?.action === "zeitraum") && !lisaStartAn()) return res.json({ ok: true, message: START_GESPERRT, gestartet: false });
+    // "Clara, stopp das Lueckenfuellen" (Michael 07.12.2026): sofort, ohne Vorschau; Aktionen aus der Maske bleiben.
+    if (req.body?.action === "stoppen") {
+      const booking = await loadBooking(clientId).catch(() => null);
+      const r = await zeitraumStoppen(clientId, booking?.locationId || "");
+      lueckeVergessen(`zeitraum:${clientId}`);
+      if (!r.zeitraeume && !r.aktionen && !r.fehler) return res.json({ ok: true, message: "Lisa füllt gerade nichts für Sie, da läuft nichts zum Stoppen." });
+      return res.json({
+        ok: true,
+        message: r.fehler
+          ? "Ich habe das Lückenfüllen beendet, aber einen laufenden Anruf konnte ich gerade nicht abbrechen. Bitte stoppen Sie ihn in der FillR-Maske."
+          : "Gestoppt. Lisa ruft niemanden mehr an, ein laufender Anruf ist beendet.",
+      });
+    }
     // "Wie weit ist Lisa mit dem Kalender?"
     if (req.body?.action === "stand") {
       const st = await zeitraumStand(clientId).catch(() => null);

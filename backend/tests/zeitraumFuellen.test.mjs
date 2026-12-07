@@ -1,7 +1,7 @@
 // Kalender fuellen ueber Clara und Lisa (Michael 07.12.2026): reine Regeln. node tests/zeitraumFuellen.test.mjs
 import assert from "node:assert/strict";
 import {
-  aktionUebernehmen, alternativenFuer, liveAnsicht, lueckenAus, naechsteLuecke, poolFuerRunde, zeitraumBericht, zeitraumPruefen, zeitraumVorschau,
+  aktionUebernehmen, alternativenFuer, liveAnsicht, lueckenAus, lueckenErgaenzen, tageVon, naechsteLuecke, poolFuerRunde, zeitraumBericht, zeitraumPruefen, zeitraumVorschau,
 } from "../src/clara/zeitraumFuellen.js";
 
 let n = 0;
@@ -128,6 +128,21 @@ t("Live-Ansicht: Telefonliste der laufenden Runde, Luecken mit Stand, ohne Zeitr
   assert.equal(v.aktuell.trocken, true);
   assert.equal(v.bericht, "");
   assert.match(liveAnsicht({ ...z, status: "fertig" }, null).zeitraum.bericht, /^Zum Zeitraum/);
+});
+
+t("Leerer Tag: nach einer Buchung kommt der Rest als neue Luecke dazu, Bekanntes nie doppelt", () => {
+  const tag = [{ date: "2026-12-11", startMin: 540, endMin: 1020, minutes: 480, calendarId: "k1" }];
+  const z = { luecken: lueckenAus(tag, { von: "2026-12-11", bis: "2026-12-11" }) };
+  z.luecken[0].status = "zu"; z.luecken[0].wer = "Dora";
+  const rest = lueckenAus([{ date: "2026-12-11", startMin: 570, endMin: 1020, minutes: 450, calendarId: "k1" }], { von: "2026-12-11", bis: "2026-12-11" });
+  assert.equal(lueckenErgaenzen(z, rest), 1);
+  assert.equal(z.luecken.length, 2);
+  assert.equal(naechsteLuecke(z.luecken, ms("2026-12-10T10:00:00Z")).startMin, 570);
+  assert.equal(lueckenErgaenzen(z, rest), 0, "nicht doppelt");
+  z.luecken[1].status = "pool_leer";
+  assert.equal(lueckenErgaenzen(z, rest), 0, "ohne Pool nicht wieder von vorn");
+  assert.equal(tageVon("2026-12-08", "2026-12-11"), 4);
+  assert.equal(tageVon("2026-12-11", "2026-12-11"), 1);
 });
 
 console.log(`\n${n} Tests gruen`);

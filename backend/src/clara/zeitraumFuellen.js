@@ -210,3 +210,21 @@ export function liveAnsicht(z, aktion, jetzt = Date.now()) {
     },
   };
 }
+
+/**
+ * Pure: frisch gelesene Luecken nach einer Buchung dazunehmen (Michael 07.12.2026: ein leerer Tag ist EINE grosse
+ * Luecke; nach jeder Buchung den Tag neu einlesen und weiterfuellen, bis er voll ist oder niemand mehr passt).
+ * Neu ist eine Luecke, deren Beginn und Kalender es noch nicht gibt; bekannte (auch die ohne Pool) kommen nie doppelt.
+ * Gibt die Zahl der neuen Luecken zurueck und aendert `z.luecken`.
+ */
+export function lueckenErgaenzen(z, frisch) {
+  const bekannt = new Set((z.luecken || []).map((l) => `${s(l.calendarId)}|${l.startMs}`));
+  const neu = (frisch || []).filter((l) => !bekannt.has(`${s(l.calendarId)}|${l.startMs}`));
+  if (neu.length) z.luecken = [...(z.luecken || []), ...neu].sort((a, b) => a.startMs - b.startMs);
+  return neu.length;
+}
+
+/** Pure: Zahl der Tage von `von` bis `bis` einschliesslich. */
+export function tageVon(von, bis) {
+  return Math.max(1, Math.round((berlinMs(bis, 12 * 60) - berlinMs(von, 12 * 60)) / 86_400_000) + 1);
+}
