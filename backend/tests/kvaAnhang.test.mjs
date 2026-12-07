@@ -105,3 +105,34 @@ test("Plaene eines Patienten: Kassen-HKP und PlanR-Plaene, verworfene fallen weg
   assert.ok(aufrufe.every((u) => u.includes("clientId=c1")));
   _setzen({});
 });
+
+test("Plan per Mail: Inhalt jedes Plans aus der Sicht der KI-Zeile (Positionen zusammengefasst)", async () => {
+  process.env.PLANR_HKP_KEY ||= "k";
+  const { _setzen, plaeneFuerAnhang } = await import("../src/hkp/planSprache.js");
+  _setzen({
+    holen: async (url) => {
+      const u = new URL(String(url));
+      const body = u.pathname === "/api/intern/plaene"
+        ? { ok: true, plaene: [{ modul: "privat-schiene", nummer: "S-3", patient: "Erika Probefall", betrag: 380, status: "entwurf", geaendert: "2026-12-01T10:00:00Z" }] }
+        : { ok: true, plan: { x: 1 }, stand: 1, karte: { status: "entwurf", betrag: 380 } };
+      return { ok: true, status: 200, json: async () => body };
+    },
+    engine: {
+      MODULE_NAMEN: { "privat-schiene": "Kostenvoranschlag Schiene", hkp: "Heil- und Kostenplan" },
+      blick: () => ({ positionen: [
+        { id: "a", nr: "7000", text: "Aufbissbehelf mit adjustierter Oberfläche", zahn: "OK", anzahl: 1 },
+        { id: "b", nr: "8000", text: "Klinische Funktionsanalyse", anzahl: 1 },
+        { id: "c", nr: "0010", text: "Eingehende Untersuchung", anzahl: 1 },
+      ], hinweise: [] }),
+    },
+  });
+  const d = { namePasst: (n, p) => (p.lastName === "Probefall" ? 1 : 0), hkpListe: async () => [] };
+  const r = await plaeneFuerAnhang("praxis", { name: "Erika Probefall", mitInhalt: true }, d);
+  assert.equal(r.plaene.length, 1);
+  assert.equal(r.plaene[0].planart, "Kostenvoranschlag Schiene");
+  assert.match(r.plaene[0].inhalt, /7000 Aufbissbehelf mit adjustierter Oberfläche \(Zahn OK\)/);
+  assert.match(r.plaene[0].inhalt, /8000 Klinische Funktionsanalyse/);
+  const ohne = await plaeneFuerAnhang("praxis", { name: "Erika Probefall" }, d);
+  assert.equal(ohne.plaene[0].inhalt, undefined);
+  _setzen({});
+});

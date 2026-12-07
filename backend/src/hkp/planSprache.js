@@ -156,7 +156,7 @@ export function planSaetze(kand, namen) {
  * Ohne Namen: der Patient des zuletzt besprochenen Plans (letzteKennung, sonst das Gedächtnis dieses Moduls).
  * Liefert { plaene: [{ kennung, modul, nummer, patient, satz, versorgung }], planrOk } oder { frage }.
  */
-export async function plaeneFuerAnhang(clientId, { name = "", letzteKennung = "", letzteAt = 0 } = {}, d = {}) {
+export async function plaeneFuerAnhang(clientId, { name = "", letzteKennung = "", letzteAt = 0, mitInhalt = false } = {}, d = {}) {
   const s = await S();
   const namen = s.MODULE_NAMEN;
   const { liste: alle, planrOk, meldung } = await ziele(clientId, d);
@@ -176,15 +176,50 @@ export async function plaeneFuerAnhang(clientId, { name = "", letzteKennung = ""
     return { frage: `${planrOk ? "" : `${meldung || "PlanR ist gerade nicht erreichbar."} `}Für ${name || "diesen Patienten"} finde ich keinen Plan.` };
   }
   const personen = [...new Set(kand.map((z) => z.patient))];
-  if (personen.length > 1) return { frage: `Dazu finde ich Pläne für ${liste(personen.slice(0, 4))}. Wen meinen Sie?` };
+  if (personen.length > 1) return { frage: `Dazu finde ich Pläne für ${liste(personen.slice(0, 4))}. Wen meinen Sie?`, personen: personen.slice(0, 4) };
   const saetze = planSaetze(kand, namen);
-  return {
-    planrOk,
-    plaene: kand.slice(0, 8).map((z, i) => ({
-      kennung: kennung(z), modul: z.modul, nummer: z.nummer, patient: z.patient, satz: saetze[i],
-      versorgung: String(z.hkp?.versorgungText || ""), status: z.status,
-    })),
-  };
+  const plaene = kand.slice(0, 8).map((z, i) => ({
+    kennung: kennung(z), modul: z.modul, nummer: z.nummer, patient: z.patient, satz: saetze[i],
+    versorgung: String(z.hkp?.versorgungText || ""), status: z.status,
+  }));
+  if (mitInhalt) {
+    // Plan per Mail (Michael 07.12.2026): welcher Plan gemeint ist, entscheidet das Sprachmodell am Inhalt.
+    const inhalte = await Promise.all(kand.slice(0, 8).map((z) => planInhaltText(clientId, z, d, s).catch(() => "")));
+    plaene.forEach((p, i) => {
+      const z = kand[i];
+      Object.assign(p, { planart: namen[z.modul] || z.modul, geaendert: z.geaendert, betrag: z.betrag, inhalt: inhalte[i] });
+    });
+  }
+  return { planrOk, plaene };
+}
+
+/**
+ * Inhalt eines Plans als kurze Aufstellung fürs Sprachmodell: Positionen mit Ziffer, Text, Zähnen und Anzahl, so wie
+ * die KI-Zeile des Planers sie sieht (blick). Leer, wenn der Inhalt nicht lesbar ist; dann zählt nur der Kopf.
+ */
+export async function planInhaltText(clientId, z, d, s) {
+  if (z.inhalt === false) return "";
+  const g = await laden(clientId, z, d);
+  if (g.fehler || !g.plan) return "";
+  let b;
+  try { b = s.blick(z.modul, g.plan, g.einst, g.gesperrt); } catch { return ""; }
+  const zeilen = [];
+  const versorgung = String(z.hkp?.versorgungText || "").trim();
+  if (versorgung) zeilen.push(`Versorgung laut Plan: ${versorgung}`);
+  const gesehen = new Map();
+  for (const p of (Array.isArray(b?.positionen) ? b.positionen : [])) {
+    if (!p?.nr) continue;
+    const text = String(p.text || "").slice(0, 70);
+    const k = `${p.nr}|${text}`;
+    const e = gesehen.get(k) || { nr: String(p.nr), text, zaehne: [], anzahl: 0 };
+    if (p.zahn && !e.zaehne.includes(String(p.zahn))) e.zaehne.push(String(p.zahn));
+    e.anzahl += Number(p.anzahl) || 1;
+    gesehen.set(k, e);
+  }
+  const liste = [...gesehen.values()].slice(0, 45)
+    .map((e) => `${e.nr}${e.text ? ` ${e.text}` : ""}${e.zaehne.length ? ` (Zahn ${e.zaehne.slice(0, 12).join(", ")})` : ""}${e.anzahl > 1 ? ` x${e.anzahl}` : ""}`);
+  if (liste.length) zeilen.push(`Positionen: ${liste.join("; ")}${gesehen.size > 45 ? `; und ${gesehen.size - 45} weitere` : ""}`);
+  return zeilen.join("\n");
 }
 
 /** PDF eines Plans aus PlanR (dasselbe Blatt wie beim Versenden aus dem Planer). nurPruefen: ohne Datei, nur ob es eins gibt. */

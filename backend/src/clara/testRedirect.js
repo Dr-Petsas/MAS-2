@@ -77,6 +77,7 @@ const DENY_REASONS = {
   "/tools/recall-approve": "Recall-Aktionen freigeben",
   "/tools/motive-overwatch": "Besuchsgruende im Kalender korrigieren",
   "/tools/send-prepared-email": "E-Mails verschicken",
+  "/tools/plan-mailen": "Pläne per E-Mail verschicken",
 };
 
 export function classifyToolPath(path) {

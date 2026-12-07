@@ -3712,11 +3712,11 @@ router.post("/tools/plan-ablegen", async (req, res) => {
  * Pläne eines Patienten als Anhang einer E-Mail (Michael 04.12.2026: Clara nimmt den Auftrag an, Nadine verschickt):
  * Kassen-HKPs aus dem Register und alle Pläne aus PlanR. Ohne Namen gilt der Patient des eben besprochenen Plans.
  */
-export async function kvaPlaeneFinden(clientId, { name = "" } = {}) {
+export async function kvaPlaeneFinden(clientId, { name = "", mitInhalt = false } = {}) {
   await registerFuer(clientId);
   const l = letzterHkp.get(clientId);
   const frisch = l && Date.now() - l.at < LETZTER_MS;
-  return plaeneFuerAnhang(clientId, { name, letzteKennung: frisch ? `hkp|${l.id}` : "", letzteAt: frisch ? l.at : 0 }, planSpracheZugang());
+  return plaeneFuerAnhang(clientId, { name, letzteKennung: frisch ? `hkp|${l.id}` : "", letzteAt: frisch ? l.at : 0, mitInhalt }, planSpracheZugang());
 }
 
 /** PDF des Kostenvoranschlags: gerechnet mit den Praxis-Listen wie der PVS-Export, auf dem Briefpapier der Praxis. */
