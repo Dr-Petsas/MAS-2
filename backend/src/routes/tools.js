@@ -4611,7 +4611,7 @@ router.post("/tools/plan-mailen", async (req, res) => {
     const karte = fehlt || konten.length > 1 ? planMailKarte(caseId, eintrag, { brauchtAdresse: !to, konten, kontoId: acc?.id }) : null;
     let message;
     if (!to && andere) message = `Ich schicke ${an} ${planSatz}. Trag bitte die Adresse auf dem Handy ein, dann sag „senden“.`;
-    else if (!to) message = `Für ${an} habe ich keine E-Mail-Adresse. Trag sie bitte auf dem Handy ein, dann schicke ich ${planSatz}.`;
+    else if (!to) message = `Für ${anMich ? "dich" : an} habe ich keine E-Mail-Adresse. Trag sie bitte auf dem Handy ein, dann schicke ich ${planSatz}.`;
     else message = `Ich würde ${an} ${planSatz}${anMich ? ` von ${subject.name}` : ""} schicken, an ${to}. Soll ich?`;
     if (!acc && konten.length > 1) message += ` Über welches Postfach soll die Mail gehen: ${aufzaehlenOder(kontenSprechen(konten))}? Bitte auf dem Handy antippen.`;
     return res.json(_du({

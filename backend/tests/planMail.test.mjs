@@ -67,3 +67,13 @@ test("Rueckfragen nennen die Plaene nach Inhalt und sagen, dass nichts geschickt
 test("Plan zum Vorlesen: Planart, Datum, Versorgung", () => {
   assert.equal(planSprechen(plaene[0], "Aufbissschiene"), "Kostenvoranschlag Schiene vom 1.12. (Aufbissschiene)");
 });
+
+test("ohne Beschreibung und ohne Treffer: alle Pläne zur Auswahl, kein 'finde ich nicht'", async () => {
+  const { planWaehlen } = await import("../src/mail/planMail.js");
+  const plaene = [{ planart: "A", inhalt: "x" }, { planart: "B", inhalt: "y" }];
+  const chatFn = async () => ({ ok: true, text: '{"versorgung":["a","b"],"passend":[],"sicher":false}' });
+  const w = await planWaehlen("", plaene, { chatFn });
+  assert.deepEqual(w.passend, [0, 1]);
+  const w2 = await planWaehlen("Implantatplan", plaene, { chatFn });
+  assert.deepEqual(w2.passend, []);
+});

@@ -81,6 +81,8 @@ export async function planWaehlen(beschreibung, plaene, { heute = new Date(), ch
     { role: "user", content: `Heute ist ${datumLang(heute)}.\nDer Arzt sagt, welcher Plan: "${String(beschreibung || "").slice(0, 400) || "(keine Beschreibung)"}"\n\nPläne:\n${liste}` },
   ], { temperature: 0, maxTokens: 400, timeoutMs: 25000 }).catch(() => null);
   const wahl = r?.ok ? wahlLesen(r.text, plaene.length) : null;
+  // Ohne Beschreibung kommt jeder Plan in Frage: dann nie "einen solchen Plan finde ich nicht", sondern die Auswahl.
+  if (wahl && !String(beschreibung || "").trim() && !wahl.passend.length) wahl.passend = plaene.map((_, i) => i);
   if (!wahl) log.warn?.(`[plan-mail] Planwahl nicht lesbar (${r?.reason || "keine Antwort"})`);
   return wahl;
 }
