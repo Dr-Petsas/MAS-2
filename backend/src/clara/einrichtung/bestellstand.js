@@ -48,10 +48,27 @@ export function bestellStandAus({ rechnungen = [], bank = null, billing = null, 
   const items = [];
   // Eben unterschrieben (Michael 06.12.2026: "es fehlt noch eine Bestaetigung der Bestellung ... im Gespraech"): Clara
   // bestaetigt es als Erstes. Im Probelauf (probe steht an der Bestellung) ist nichts freigeschaltet: das sagt sie dann.
-  const frisch = bestellungen.filter((b) => b && ["kolleginnen", "credits"].includes(b.art) && b.status === "unterschrieben" && jetzt - (Number(b.unterschriebenAmMs) || 0) < FRISCH_MS)
+  const frisch = bestellungen.filter((b) => b && ["kolleginnen", "credits", "abbestellung"].includes(b.art) && b.status === "unterschrieben" && jetzt - (Number(b.unterschriebenAmMs) || 0) < FRISCH_MS)
     .sort((a, b) => (b.unterschriebenAmMs || 0) - (a.unterschriebenAmMs || 0)).slice(0, 1);
   const begruesst = new Set();
   for (const b of frisch) {
+    if (b.art === "abbestellung") {
+      // Abbestellung (kolleginnen.js, 07.12.2026): zum Monatsende, bis dahin laeuft alles weiter.
+      const weg = und([...(b.abbestellen || []), ...(b.wunsch || [])].map((p) => s(p.name)).filter(Boolean));
+      if (!weg) continue;
+      const zum = isoDe(b.bis);
+      if (b.probe === true) {
+        saetze.push(`Deine Unterschrift ist angekommen. Das war ein Probelauf: ${weg} ist nicht abbestellt.`);
+        items.push({ level: "warn", icon: "clock", text: `Probelauf: Abbestellung ${weg} unterschrieben, nichts geändert` });
+      } else {
+        const nurWunsch = !(b.abbestellen || []).length;
+        saetze.push(nurWunsch
+          ? `Deine Unterschrift ist da. Den Wunsch, ${weg} zum ${zum} zu beenden, hat Pickadoc bekommen und bestätigt ihn euch.`
+          : `Deine Unterschrift ist da. ${weg} ist zum ${zum} abbestellt, bis dahin bleibt alles wie gewohnt. Pickadoc weiß Bescheid, die Bestätigung kommt per E-Mail.`);
+        items.push({ level: "ok", icon: "check", text: `Abbestellt zum ${zum}: ${weg}, unterschrieben um ${uhrDe(b.unterschriebenAmMs)} Uhr` });
+      }
+      continue;
+    }
     if (b.art === "credits") {
       if (b.probe !== true) continue; // echt: der Satz "gutgeschrieben" kommt unten
       saetze.push("Deine Unterschrift ist angekommen. Das war ein Probelauf: Die Video-Credits sind nicht gutgeschrieben, und es wird nichts berechnet.");
@@ -72,8 +89,14 @@ export function bestellStandAus({ rechnungen = [], bank = null, billing = null, 
     }
   }
   // Bestellung bei Clara, die noch nicht unterschrieben ist: nichts freigeschaltet, nichts berechnet.
-  const wartet = bestellungen.filter((b) => b && ["kolleginnen", "credits"].includes(b.art) && b.status === "wartet" && jetzt - (Number(b.amMs) || 0) <= BESTELLUNG_GILT_MS);
+  const wartet = bestellungen.filter((b) => b && ["kolleginnen", "credits", "abbestellung"].includes(b.art) && b.status === "wartet" && jetzt - (Number(b.amMs) || 0) <= BESTELLUNG_GILT_MS);
   for (const b of wartet.slice(0, 2)) {
+    if (b.art === "abbestellung") {
+      const weg = und([...(b.abbestellen || []), ...(b.wunsch || [])].map((p) => s(p.name)).filter(Boolean));
+      saetze.push(`Die Abbestellung für ${weg} wartet noch auf deine Unterschrift auf dem Handy. Erst damit ist abbestellt.`);
+      items.push({ level: "warn", icon: "doc", text: `Abbestellung ${weg}: Unterschrift fehlt noch` });
+      continue;
+    }
     if (b.art === "credits") {
       const fuer = Number(b.preis) > 0 ? ` für ${euro(b.preis)} netto` : "";
       saetze.push(`Die Bestellung über ${zahl(b.credits)} Video-Credits${fuer} wartet noch auf deine Unterschrift auf dem Handy. Erst damit sind die Credits da.`);

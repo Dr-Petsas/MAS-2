@@ -137,7 +137,7 @@ const zeitDe = (ms) => `${new Date(ms).toLocaleDateString("de-DE", { day: "2-dig
 export async function bestellPdf(blatt, { id = "", cid = "", bild = "", amMs = 0, von = "", probe = false } = {}) {
   const { default: PDFDocument } = await import("pdfkit");
   const logo = await readFile(LOGO).catch(() => null);
-  const doc = new PDFDocument({ size: "A4", bufferPages: true, margins: { top: 50, left: 55, right: 55, bottom: 90 }, info: { Title: `Bestellung ${id}`, Author: blatt.aussteller.name } });
+  const doc = new PDFDocument({ size: "A4", bufferPages: true, margins: { top: 50, left: 55, right: 55, bottom: 90 }, info: { Title: `${s(blatt.titel) || "Bestellung"} ${id}`, Author: blatt.aussteller.name } });
   const teile = [];
   doc.on("data", (x) => teile.push(x));
   const fertig = new Promise((ok) => doc.on("end", ok));
@@ -150,14 +150,14 @@ export async function bestellPdf(blatt, { id = "", cid = "", bild = "", amMs = 0
   doc.font("Helvetica").fontSize(8.5).fillColor(SOFT).text([a.name, a.strasse, a.plzOrt, a.email].filter(Boolean).join("\n"), 55, 50, { width: breit, align: "right" });
   doc.rect(55, 100, 240, 3).fill(PINK);
 
-  doc.font("Helvetica-Bold").fontSize(20).fillColor(INK).text(probe ? "Bestellung (PROBE)" : "Bestellung", 55, 124);
+  doc.font("Helvetica-Bold").fontSize(20).fillColor(INK).text(`${s(blatt.titel) || "Bestellung"}${probe ? " (PROBE)" : ""}`, 55, 124);
   doc.font("Helvetica").fontSize(10).fillColor(SOFT).text([id ? `Bestell-Nr. ${id}` : "", blatt.datum ? `vom ${blatt.datum}` : ""].filter(Boolean).join(" · "));
   doc.moveDown(1.2);
 
   const an = [blatt.rechnungAn?.name, blatt.rechnungAn?.street, blatt.rechnungAn?.zipCity].map(s).filter(Boolean);
   const y0 = doc.y;
   doc.font("Helvetica-Bold").fontSize(9).fillColor(SOFT).text("AUFTRAGGEBER", 55, y0);
-  doc.font("Helvetica").fontSize(11).fillColor(INK).text([blatt.praxis, blatt.von ? `bestellt von ${blatt.von}` : "", cid ? `Praxis-ID ${cid}` : ""].filter(Boolean).join("\n") || "–", 55, y0 + 14, { width: breit / 2 - 10 });
+  doc.font("Helvetica").fontSize(11).fillColor(INK).text([blatt.praxis, blatt.von ? `${s(blatt.vonWort) || "bestellt von"} ${blatt.von}` : "", cid ? `Praxis-ID ${cid}` : ""].filter(Boolean).join("\n") || "–", 55, y0 + 14, { width: breit / 2 - 10 });
   const yLinks = doc.y;
   doc.font("Helvetica-Bold").fontSize(9).fillColor(SOFT).text("RECHNUNG AN", 55 + breit / 2, y0);
   doc.font("Helvetica").fontSize(11).fillColor(INK).text(an.join("\n") || "–", 55 + breit / 2, y0 + 14, { width: breit / 2 });

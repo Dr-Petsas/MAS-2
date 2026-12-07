@@ -1287,7 +1287,7 @@
         el("div", "pfb-nr", [bestellId ? `Nr. ${bestellId}` : "", blatt?.datum ? `vom ${blatt.datum}` : ""].filter(Boolean).join(" · ")));
       const zwei = el("div", "pfb-zwei");
       const block = (marke, zeilen) => { const b = el("div"); b.appendChild(el("span", "pfb-marke", marke)); for (const z of zeilen.filter(Boolean)) b.appendChild(el("div", "", z)); return b; };
-      zwei.append(block("Auftraggeber", [blatt?.praxis, blatt?.von ? `bestellt von ${blatt.von}` : ""]),
+      zwei.append(block("Auftraggeber", [blatt?.praxis, blatt?.von ? `${blatt.vonWort || "bestellt von"} ${blatt.von}` : ""]),
         block("Rechnung an", [blatt?.rechnungAn?.name, blatt?.rechnungAn?.street, blatt?.rechnungAn?.zipCity]));
       pf.blatt.append(zwei, el("span", "pfb-marke", "Leistung"));
       const zeile = (p, klasse) => {
@@ -1326,18 +1326,20 @@
     function pfOeffnen(card) {
       if (!pf.el) return;
       const bestellung = card?.kind === "bestellung_unterschrift";
+      const abbestellung = bestellung && card?.zweck === "abbestellung"; // Abbestell-Blatt (07.12.2026): gleiches Feld, andere Worte
       const clonr = card?.kind === "clonr_foto";
       const stimme = card?.kind === "clonr_stimme";
       const foto = card?.kind === "profil_foto" || clonr;
       pfAufnahmeStopp(true);
       pf.card = card; pf.bild = ""; pf.meldung.textContent = ""; pf.ok.disabled = true;
-      pf.kopf.textContent = bestellung ? "Bestellung · Pickadoc" : "Einrichtung · Persönlich";
+      pf.kopf.textContent = abbestellung ? "Abbestellung · Pickadoc" : bestellung ? "Bestellung · Pickadoc" : "Einrichtung · Persönlich";
       pf.el.querySelector(".pf-box")?.classList.toggle("ist-bestellung", bestellung);
       pf.blatt.classList.toggle("pf-hidden", !bestellung);
       if (bestellung) pfBlattFuellen(card.blatt, card.bestellId);
-      pf.ok.textContent = bestellung ? "Verbindlich bestellen" : "Speichern";
-      pf.titel.textContent = bestellung ? "Bestellung unterschreiben" : stimme ? "Stimme für ClonR" : clonr ? "Foto für ClonR" : foto ? "Ihr Foto" : "Ihre Unterschrift";
-      pf.text.textContent = bestellung ? "Bitte lies die Bestellung durch und unterschreib unten mit dem Finger. Erst mit deiner Unterschrift wird freigeschaltet."
+      pf.ok.textContent = abbestellung ? "Verbindlich abbestellen" : bestellung ? "Verbindlich bestellen" : "Speichern";
+      pf.titel.textContent = abbestellung ? "Abbestellung unterschreiben" : bestellung ? "Bestellung unterschreiben" : stimme ? "Stimme für ClonR" : clonr ? "Foto für ClonR" : foto ? "Ihr Foto" : "Ihre Unterschrift";
+      pf.text.textContent = abbestellung ? "Bitte lies die Abbestellung durch und unterschreib unten mit dem Finger. Erst mit deiner Unterschrift ist abbestellt."
+        : bestellung ? "Bitte lies die Bestellung durch und unterschreib unten mit dem Finger. Erst mit deiner Unterschrift wird freigeschaltet."
         : stimme ? "Lesen Sie diesen Text ruhig und deutlich vor, etwa 30 Sekunden, in einem stillen Raum. Clara hört solange nicht zu."
         : clonr ? "Daraus entsteht Ihr sprechender Avatar. Frontal, Schultern sichtbar, ruhiger Hintergrund, gutes Licht."
         : foto ? "Für Ihren Kalender und die Online-Buchung. Ruhiger Hintergrund, gutes Licht." : "Mit dem Finger auf das Feld schreiben. Sie erscheint auf Ihren Dokumenten.";
@@ -1507,7 +1509,7 @@
         // Bestaetigung auf dem Flipscreen (Michael 06.12.2026): die neue Kollegin kommt ins Team, wie auf der Homepage.
         if (d.feier) { try { feierZeigen(d.feier); } catch (e) { console.warn("feier", e); } }
         // Unterschriebene Bestellung: Clara erfaehrt es als Satz (wie gesprochen) und bestaetigt, wer jetzt im Team ist.
-        if (card.kind === "bestellung_unterschrift") document.dispatchEvent(new CustomEvent("clara-sagen", { detail: { text: "Ich habe die Bestellung unterschrieben." } }));
+        if (card.kind === "bestellung_unterschrift") document.dispatchEvent(new CustomEvent("clara-sagen", { detail: { text: card.zweck === "abbestellung" ? "Ich habe die Abbestellung unterschrieben." : "Ich habe die Bestellung unterschrieben." } }));
       } catch (e) {
         pf.meldung.textContent = e?.message || "Speichern hat nicht geklappt.";
         pf.ok.disabled = false;

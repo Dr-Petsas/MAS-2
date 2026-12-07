@@ -193,40 +193,33 @@ export async function firestoreDeps() {
       });
       return { freigeschaltet };
     },
-    // Abbestellen bei Clara (kolleginnen.js kolleginAbbestellen, 07.12.2026): setzt `bis` wie der Knopf im Superuser,
-    // haelt den Vorgang in modulAbbestellungen fest und meldet ihn Pickadoc per Mail; Bestaetigung an die Person.
+    // Abbestellen bei Clara (kolleginnen.js kolleginAbbestellen, 07.12.2026), nach der Unterschrift am Handy: in
+    // EINER Transaktion die Unterschrift zur Abbestellung und `bis` am Billing, wie der Knopf im Superuser. Danach
+    // Beleg (PDF), Mail an Pickadoc mit Unterschrift, Bestaetigung an die Person.
     // Probe (MAS_BESTELLEN_PROBE=1): nichts am Billing, Mails nur mit [TEST] an Pickadoc.
-    async kolleginnenAbbestellen(cid, a) {
+    async abbestellungAbschliessen(cid, id, x) {
       const probe = process.env.MAS_BESTELLEN_PROBE === "1";
+      const { kolleginnenAbbestellMailTexte, abbestellKarte } = await import("./kolleginnen.js");
+      const bref = client(cid).collection("modulBestellungen").doc(id);
       const ref = client(cid).collection("settings").doc("billing");
-      const amMs = Date.now();
-      const abbestellt = await db.runTransaction(async (tx) => {
+      const aus = await db.runTransaction(async (tx) => {
+        const b = (await tx.get(bref)).data();
         const billing = (await tx.get(ref)).data() || {};
-        const dran = (a.kolleginnen || []).filter((id) => billing.kolleginnen?.[id]?.aktiv === true && !billing.kolleginnen[id].bis);
-        if (!probe && dran.length) tx.update(ref, Object.fromEntries(dran.map((id) => [`kolleginnen.${id}.bis`, a.bis])));
-        return dran;
+        if (!b) throw new Error("bestellung_fehlt");
+        if (b.status !== "wartet") return { b, dran: [], doppelt: true };
+        const dran = (b.abbestellen || []).map((p) => p.id).filter((k) => billing.kolleginnen?.[k]?.aktiv === true && !billing.kolleginnen[k].bis);
+        if (!probe && dran.length) tx.update(ref, Object.fromEntries(dran.map((k) => [`kolleginnen.${k}.bis`, b.bis])));
+        tx.set(bref, { status: "unterschrieben", unterschrift: x.bild, unterschriebenAmMs: x.amMs, unterschriebenVon: b.userId, abbestellt: dran, abbestelltZum: b.bis }, { merge: true });
+        return { b, dran, doppelt: false };
       });
       for (const k of gebuchtGemerkt.keys()) if (k.startsWith(`${cid}|`)) gebuchtGemerkt.delete(k);
-      await client(cid).collection("modulAbbestellungen").add({ ...a, abbestellt, quelle: "clara", amMs, probe })
-        .catch((e) => console.warn("[einrichtung] Abbestellung festhalten fehlgeschlagen:", e?.message || e));
-      try {
-        const { kolleginnenAbbestellMailTexte } = await import("./kolleginnen.js");
-        const { listAccounts } = await import("../../mail/accounts.js");
-        const { sendMail } = await import("../../mail/mailbox.js");
-        const { DEMO_MANDANT } = await import("../../demo/tor.js");
-        const konto = (await listAccounts(DEMO_MANDANT).catch(() => [])).find((k) => k.id);
-        if (konto) {
-          const { intern, kunde, betreff } = kolleginnenAbbestellMailTexte(a, { cid, abbestellt, amMs });
-          const praxis = s(a.praxis) || cid;
-          const pickadoc = (process.env.DEMO_LEAD_MAIL || "info@pickadoc.de").trim();
-          const vor = probe ? "[TEST] " : "";
-          await sendMail(DEMO_MANDANT, konto.id, { to: [pickadoc], subject: `${vor}Abbestellt: ${betreff} bei ${praxis}`, text: (probe ? "PROBE: nichts geändert.\n\n" : "") + intern });
-          if (a.email) await sendMail(DEMO_MANDANT, konto.id, { to: [probe ? pickadoc : a.email], subject: `${vor}Deine Abbestellung: ${betreff}`, text: (probe ? `PROBE, ginge an ${a.email}:\n\n` : "") + kunde });
-        }
-      } catch (e) {
-        console.warn("[einrichtung] Mail zur Abbestellung fehlgeschlagen:", e?.message || e);
-      }
-      return { abbestellt };
+      if (aus.doppelt) return { abbestellt: aus.dran };
+      const fertig = { ...aus.b, id };
+      await this.bestellBeleg(cid, id, fertig, x, {
+        blatt: abbestellKarte(fertig).blatt, texte: kolleginnenAbbestellMailTexte(fertig, { cid, abbestellt: aus.dran, unterschriebenAmMs: x.amMs }),
+        probe, probeSatz: "PROBE: nichts abbestellt, an der Abrechnung nichts geändert.",
+      });
+      return { abbestellt: aus.dran };
     },
     /** Rechnungs-Stammdaten der Plattform (settings/billing, wie customerBillingService.getIssuerConfig): Aussteller des Bestellblatts. */
     async ausstellerLesen() {
@@ -259,15 +252,15 @@ export async function firestoreDeps() {
         const { DEMO_MANDANT } = await import("../../demo/tor.js");
         const konto = (await listAccounts(DEMO_MANDANT).catch(() => [])).find((k) => k.id);
         if (!konto) return;
-        const { intern, kunde, betreff } = texte;
+        const { intern, kunde, betreff, betreffIntern, betreffKunde } = texte;
         const praxis = s(b.praxis) || cid;
         const pickadoc = (process.env.DEMO_LEAD_MAIL || "info@pickadoc.de").trim();
         const vor = probe ? "[TEST] " : "";
         const beleg = pdf ? [{ filename: `bestellung-${id}.pdf`, content: pdf.toString("base64") }] : [];
         const anhang = [...beleg, { filename: `unterschrift-${id}.png`, content: String(x.bild).slice("data:image/png;base64,".length) }];
         const pruef = sha256 ? `\n\nBeleg: bestellung-${id}.pdf, SHA-256 ${sha256}` : "";
-        await sendMail(DEMO_MANDANT, konto.id, { to: [pickadoc], subject: `${vor}Bestellt mit Unterschrift: ${betreff} bei ${praxis}`, text: (probe ? `${probeSatz}\n\n` : "") + intern + pruef, attachments: anhang });
-        if (b.email) await sendMail(DEMO_MANDANT, konto.id, { to: [probe ? pickadoc : b.email], subject: `${vor}Ihre Bestellung: ${betreff}`, text: (probe ? `PROBE, ginge an ${b.email}:\n\n` : "") + kunde, attachments: beleg });
+        await sendMail(DEMO_MANDANT, konto.id, { to: [pickadoc], subject: `${vor}${betreffIntern || `Bestellt mit Unterschrift: ${betreff} bei ${praxis}`}`, text: (probe ? `${probeSatz}\n\n` : "") + intern + pruef, attachments: anhang });
+        if (b.email) await sendMail(DEMO_MANDANT, konto.id, { to: [probe ? pickadoc : b.email], subject: `${vor}${betreffKunde || `Ihre Bestellung: ${betreff}`}`, text: (probe ? `PROBE, ginge an ${b.email}:\n\n` : "") + kunde, attachments: beleg });
       } catch (e) {
         console.warn("[einrichtung] Bestell-Mail fehlgeschlagen:", e?.message || e);
       }
