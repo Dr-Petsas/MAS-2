@@ -54,3 +54,14 @@ export function zielFuerWeiterePraxis({ eintrag, wunsch, v8Laeuft, betrieb, nota
   if (eintrag === "test") return gewuenscht ? "v8" : "alt";
   return betrieb || gewuenscht ? "v8" : "alt";
 }
+
+export const GERADE_NICHT_DA = "Clara ist gerade nicht erreichbar. Bitte versuchen Sie es gleich noch einmal.";
+
+/**
+ * Praxen, deren Clara-Profil es nur in der Clara V8 gibt (mas_config/booking.claraNurV8, 07.12.2026: Blessing, Thaler,
+ * Ruether): der bisherige Worker kennt ihr Profil nicht. Steht die Praxis nicht in der Schalterliste oder laeuft die
+ * V8 gerade nicht, gibt es deshalb keine Sitzung statt einer beim bisherigen Worker. Reine Entscheidung.
+ */
+export function nurV8Gesperrt({ ziel, booking }) {
+  return booking?.claraNurV8 === true && ziel !== "v8";
+}

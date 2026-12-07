@@ -11,6 +11,7 @@ import { getClientSpecialty } from "../lena/specialty.js";
 import { resolveSpec } from "../lena/domainKnowledge.js";
 import { loadOverlay } from "../lena/lenaLearn.js";
 import { claraZielFuer, createClaraSession } from "../clara/session.js";
+import { nurV8Gesperrt, GERADE_NICHT_DA } from "../clara/v8Praxen.js";
 import { intakeToAbsichten } from "../clara/billingIntake.js";
 import { cacheSophieKatalog } from "../clara/sophieKatalog.js";
 import { resolveAppointmentInfo, readAppointmentSegments, combineActiveSegments } from "../clara/treatmentDoc.js";
@@ -452,6 +453,11 @@ router.post("/clara/session", async (req, res) => {
     // Clara V8 bedient die Standardpraxis; jede andere Praxis bleibt bei ihrem eigenen Worker, bis sie
     // in der Schalterliste steht (clara/v8Praxen.js, anfangs leer).
     const ziel = await claraZielFuer(clientId, req.body?.ziel || req.query?.ziel, DEFAULT_CLIENT_ID);
+    // Praxis mit einem Profil nur fuer die Clara V8: nie zum bisherigen Worker (der kennt das Profil nicht).
+    if (clientId !== DEFAULT_CLIENT_ID && ziel !== "v8"
+        && nurV8Gesperrt({ ziel, booking: await loadBooking(clientId).catch(() => null) })) {
+      return res.status(503).json({ error: "clara_gerade_nicht_da", message: GERADE_NICHT_DA, clientId });
+    }
     const session = await createClaraSession({ clientId, profileId, pipeline, ziel });
     // Optional identification — two PIN-less-friendly paths:
     //   a) paired phone: deviceId + deviceKey (from the QR pairing) resolve the

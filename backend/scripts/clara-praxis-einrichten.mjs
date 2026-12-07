@@ -74,6 +74,8 @@ for (const { id, profil } of praxen) {
     calendars,
     visitMotives,
     claraProfileId: profil,
+    // Dieses Profil gibt es nur in der Clara V8; ohne V8 keine Sitzung statt einer beim bisherigen Worker.
+    claraNurV8: true,
     angelegtVon: "clara-praxis-einrichten",
   };
   console.log(`Praxis: ${booking.clientName} | Standort: ${booking.locationName} (${booking.locationId}) | Profil: ${profil}`);

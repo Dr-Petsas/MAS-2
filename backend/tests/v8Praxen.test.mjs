@@ -1,5 +1,5 @@
 ﻿// Schalterliste der Clara V8 fuer weitere Praxen (src/clara/v8Praxen.js): reine Entscheidung, kein Netz, kein Firestore.
-import { praxenAusText, praxenLesen, zielFuerWeiterePraxis } from "../src/clara/v8Praxen.js";
+import { praxenAusText, praxenLesen, zielFuerWeiterePraxis, nurV8Gesperrt } from "../src/clara/v8Praxen.js";
 
 let ok = 0;
 let fail = 0;
@@ -26,6 +26,11 @@ check("voll ohne Betriebsmarke: alt", zielFuerWeiterePraxis({ ...an, betrieb: fa
 check("voll ohne Betriebsmarke, mit Wunsch: v8", zielFuerWeiterePraxis({ ...an, betrieb: false, eintrag: "voll", wunsch: "v8" }) === "v8");
 check("V8 laeuft nicht: alt", zielFuerWeiterePraxis({ ...an, v8Laeuft: false, eintrag: "voll", wunsch: "v8" }) === "alt");
 check("Notaus: alt", zielFuerWeiterePraxis({ ...an, notaus: true, eintrag: "voll", wunsch: "v8" }) === "alt");
+
+// Profil nur in der Clara V8 (Blessing, Thaler, Ruether): ohne V8 keine Sitzung beim bisherigen Worker.
+check("nur V8, Ziel alt: gesperrt", nurV8Gesperrt({ ziel: "alt", booking: { claraNurV8: true } }) === true);
+check("nur V8, Ziel v8: frei", nurV8Gesperrt({ ziel: "v8", booking: { claraNurV8: true } }) === false);
+check("ohne Kennzeichen oder ohne Einstellung: frei wie bisher", nurV8Gesperrt({ ziel: "alt", booking: {} }) === false && nurV8Gesperrt({ ziel: "alt", booking: null }) === false);
 
 console.log(fail ? `ERGEBNIS: ${ok} ok, ${fail} FEHLGESCHLAGEN` : `ERGEBNIS: alle ${ok} Pruefungen gruen`);
 process.exit(fail ? 1 : 0);
