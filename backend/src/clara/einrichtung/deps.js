@@ -193,6 +193,41 @@ export async function firestoreDeps() {
       });
       return { freigeschaltet };
     },
+    // Abbestellen bei Clara (kolleginnen.js kolleginAbbestellen, 07.12.2026): setzt `bis` wie der Knopf im Superuser,
+    // haelt den Vorgang in modulAbbestellungen fest und meldet ihn Pickadoc per Mail; Bestaetigung an die Person.
+    // Probe (MAS_BESTELLEN_PROBE=1): nichts am Billing, Mails nur mit [TEST] an Pickadoc.
+    async kolleginnenAbbestellen(cid, a) {
+      const probe = process.env.MAS_BESTELLEN_PROBE === "1";
+      const ref = client(cid).collection("settings").doc("billing");
+      const amMs = Date.now();
+      const abbestellt = await db.runTransaction(async (tx) => {
+        const billing = (await tx.get(ref)).data() || {};
+        const dran = (a.kolleginnen || []).filter((id) => billing.kolleginnen?.[id]?.aktiv === true && !billing.kolleginnen[id].bis);
+        if (!probe && dran.length) tx.update(ref, Object.fromEntries(dran.map((id) => [`kolleginnen.${id}.bis`, a.bis])));
+        return dran;
+      });
+      for (const k of gebuchtGemerkt.keys()) if (k.startsWith(`${cid}|`)) gebuchtGemerkt.delete(k);
+      await client(cid).collection("modulAbbestellungen").add({ ...a, abbestellt, quelle: "clara", amMs, probe })
+        .catch((e) => console.warn("[einrichtung] Abbestellung festhalten fehlgeschlagen:", e?.message || e));
+      try {
+        const { kolleginnenAbbestellMailTexte } = await import("./kolleginnen.js");
+        const { listAccounts } = await import("../../mail/accounts.js");
+        const { sendMail } = await import("../../mail/mailbox.js");
+        const { DEMO_MANDANT } = await import("../../demo/tor.js");
+        const konto = (await listAccounts(DEMO_MANDANT).catch(() => [])).find((k) => k.id);
+        if (konto) {
+          const { intern, kunde, betreff } = kolleginnenAbbestellMailTexte(a, { cid, abbestellt, amMs });
+          const praxis = s(a.praxis) || cid;
+          const pickadoc = (process.env.DEMO_LEAD_MAIL || "info@pickadoc.de").trim();
+          const vor = probe ? "[TEST] " : "";
+          await sendMail(DEMO_MANDANT, konto.id, { to: [pickadoc], subject: `${vor}Abbestellt: ${betreff} bei ${praxis}`, text: (probe ? "PROBE: nichts geändert.\n\n" : "") + intern });
+          if (a.email) await sendMail(DEMO_MANDANT, konto.id, { to: [probe ? pickadoc : a.email], subject: `${vor}Deine Abbestellung: ${betreff}`, text: (probe ? `PROBE, ginge an ${a.email}:\n\n` : "") + kunde });
+        }
+      } catch (e) {
+        console.warn("[einrichtung] Mail zur Abbestellung fehlgeschlagen:", e?.message || e);
+      }
+      return { abbestellt };
+    },
     /** Rechnungs-Stammdaten der Plattform (settings/billing, wie customerBillingService.getIssuerConfig): Aussteller des Bestellblatts. */
     async ausstellerLesen() {
       const snap = await db.collection("settings").doc("billing").get();

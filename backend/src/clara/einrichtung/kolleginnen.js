@@ -476,3 +476,104 @@ export function kolleginnenBestellMailTexte(b, { cid = "", unterschriebenAmMs = 
   ].join("\n");
   return { intern, kunde, betreff: namen };
 }
+
+// --- Abbestellen (Michael 07.12.2026: "Clara muss auch abbestellen können und uns Mitteilung dazu geben") -----------
+// Andocken wie beim Freischalten: geschrieben wird genau das, was der Knopf "Abbestellen" im Superuser schreibt
+// (pickadoc-platform kolleginnenPanel.tsx): settings/billing.kolleginnen.<id>.bis = letzter Tag des Monats. Die
+// Kollegin laeuft bis dahin weiter, der laufende Monat wird voll berechnet (kolleginnenKatalog.ts anteilImMonat), und
+// im Superuser steht "abbestellt zum ...". Zuruecknehmen geht dort mit einem Knopf.
+//   ohne Ja  wer zu wann abbestellt wuerde, und die Frage
+//   mit Ja   `bis` wird gesetzt, Pickadoc bekommt eine Mail, der Besteller eine Bestaetigung
+// Eine Unterschrift braucht es nicht: es wird nichts gekauft. Nur Admin mit bekanntem Sprecher (GELD_AKTIONEN).
+// Clara selbst laesst sich nicht abbestellen (Michael 07.12.2026: "Sie ist Grundausstattung"). Abbestellt wird zum
+// Monatsende (Michael, ebenda). Laeuft eine Kollegin noch ueber den alten Vertrag (Tarif
+// "bestand"), gibt es kein Feld zum Beenden: dann geht der Wunsch als Mail an Pickadoc, und Clara sagt das so.
+
+/** Letzter Tag des Monats zu einem Tag JJJJ-MM-TT. */
+export function monatsendeIso(tag) {
+  const jahr = Number(s(tag).slice(0, 4)), monat = Number(s(tag).slice(5, 7));
+  const letzter = new Date(Date.UTC(jahr, monat, 0)).getUTCDate();
+  return `${s(tag).slice(0, 8)}${String(letzter).padStart(2, "0")}`;
+}
+
+export async function kolleginAbbestellen(cid, body, d) {
+  const ids = kolleginIdsAus(body);
+  if (!ids.length || ids.some((id) => !istKolleginId(id))) {
+    return { ok: false, status: "fehler", grund: "kollegin_unbekannt", sagen: "Diese Kollegin kenne ich nicht. Sag mir bitte, wen du abbestellen möchtest." };
+  }
+  if (ids.includes("clara")) {
+    return { ok: false, status: "fehler", grund: "clara_selbst", sagen: "Mich selbst kannst du nicht abbestellen, ich bin die Grundausstattung. Die anderen Kolleginnen bestelle ich dir gern ab." };
+  }
+  const { billing, status } = await lage(cid, d);
+  const buchungen = leseBuchungen(billing);
+  const name = (liste) => und(liste.map((id) => KOLLEGINNEN[id].name));
+  const istSind = (liste) => (liste.length > 1 ? "sind" : "ist");
+  const nichtDa = ids.filter((id) => !status[id].gebucht);
+  const schonAb = ids.filter((id) => status[id].gebucht && status[id].quelle !== "bestand" && buchungen[id]?.bis);
+  const alt = ids.filter((id) => status[id].gebucht && status[id].quelle === "bestand");
+  const offen = ids.filter((id) => status[id].gebucht && status[id].quelle !== "bestand" && !buchungen[id]?.bis);
+  const vorab = [
+    nichtDa.length ? `${name(nichtDa)} ${istSind(nichtDa)} gar nicht in eurem Team.` : "",
+    schonAb.length ? `${name(schonAb)} ${istSind(schonAb)} schon abbestellt, zum ${datumDe(buchungen[schonAb[0]].bis)}.` : "",
+  ].filter(Boolean).join(" ");
+  const gemeint = [...offen, ...alt];
+  if (!gemeint.length) return { ok: true, status: "ok", kollegin: ids[0], nichtsZuTun: true, sagen: vorab };
+  const tag = heuteIso();
+  const bis = monatsendeIso(tag);
+  if (!istJa(body.bestaetigt)) {
+    const satz = offen.length
+      ? `${name(offen)} ${offen.length > 1 ? "laufen" : "läuft"} dann noch bis zum ${datumDe(bis)}, dieser Monat wird noch voll berechnet. Danach kann ich das nicht mehr, was ${name(offen)} für euch ${offen.length > 1 ? "machen" : "macht"}.`
+      : "";
+    const altSatz = alt.length ? `${name(alt)} ${alt.length > 1 ? "laufen" : "läuft"} bei euch noch über den bisherigen Vertrag. Das kann ich nicht selbst beenden, ich gebe den Wunsch aber an Pickadoc weiter.` : "";
+    return {
+      ok: true, status: "vorschau", kollegin: gemeint[0], kolleginnen: gemeint, bis, erledigt: false,
+      sagen: [vorab, satz, altSatz, offen.length ? `Soll ich ${name(offen)} zum ${datumDe(bis)} abbestellen?` : `Soll ich Pickadoc Bescheid geben?`].filter(Boolean).join(" "),
+    };
+  }
+  const uid = s(body.userId);
+  const alle = d.mitarbeiter ? await d.mitarbeiter(cid).catch(() => []) : [];
+  const ich = alle.find((u) => u.id === uid) || null;
+  const von = ich ? [ich.title, ich.firstName, ich.lastName].map(s).filter(Boolean).join(" ") : s(body.sprecherName);
+  const standort = d.standorte ? await hauptStandort(cid, d).catch(() => null) : null;
+  const auftrag = { kolleginnen: offen, wunsch: alt, bis, tag, userId: uid, von, email: s(ich?.email), praxis: s(standort?.name) };
+  const r = await d.kolleginnenAbbestellen(cid, auftrag);
+  const erledigt = (r?.abbestellt || []).filter((id) => offen.includes(id));
+  const teile = [
+    vorab,
+    erledigt.length ? `${name(erledigt)} ${istSind(erledigt)} zum ${datumDe(bis)} abbestellt. Bis dahin bleibt alles wie gewohnt.` : "",
+    alt.length ? `Für ${name(alt)} habe ich euren Wunsch an Pickadoc weitergegeben, die bestätigen euch das.` : "",
+    erledigt.length ? `Pickadoc weiß Bescheid${auftrag.email ? ", und du bekommst eine Bestätigung per Mail" : ""}. Wenn ihr es euch anders überlegt, nimmt Pickadoc die Abbestellung bis dahin zurück.` : "",
+  ].filter(Boolean);
+  if (!erledigt.length && !alt.length) {
+    return { ok: false, status: "fehler", grund: "nicht_abbestellt", sagen: "Das Abbestellen hat gerade nicht geklappt. Bitte versuch es noch einmal oder schreibt an Pickadoc." };
+  }
+  return { ok: true, status: "ok", kollegin: gemeint[0], kolleginnen: gemeint, abbestellt: erledigt, weitergegeben: alt, bis, erledigt: true, sagen: teile.join(" ") };
+}
+
+/** Mailtexte zur Abbestellung: an Pickadoc und die Bestaetigung an die Person, die abbestellt hat. */
+export function kolleginnenAbbestellMailTexte(a, { cid = "", abbestellt = [], amMs = Date.now() } = {}) {
+  const name = (liste) => und(liste.map((id) => KOLLEGINNEN[id]?.name || id));
+  const praxis = s(a.praxis) || cid;
+  const wann = `${datumDe(heuteIso(new Date(amMs)))} um ${uhrDe(amMs)} Uhr`;
+  const wunsch = a.wunsch || [];
+  const intern = [
+    `${praxis} hat per Clara abbestellt.`,
+    "",
+    abbestellt.length ? `Abbestellt zum ${datumDe(a.bis)}: ${name(abbestellt)}. Im Superuser steht das Enddatum schon, der laufende Monat wird noch voll berechnet.` : "",
+    wunsch.length ? `Wunsch, bitte von Hand erledigen (alter Vertrag, nichts geändert): ${name(wunsch)} zum ${datumDe(a.bis)} beenden.` : "",
+    "",
+    `Abbestellt von ${a.von || "unbekannt"}${a.email ? ` <${a.email}>` : ""} am ${wann}.`,
+    `Praxis-ID ${cid}.`,
+  ].filter((z, i, alle) => z !== "" || alle[i - 1] !== "").join("\n");
+  const kunde = [
+    a.von ? `Hallo ${a.von},` : "Hallo,",
+    "",
+    abbestellt.length ? `du hast am ${wann} bei Clara abbestellt: ${name(abbestellt)}, zum ${datumDe(a.bis)}. Bis dahin bleibt alles wie gewohnt, der laufende Monat wird noch voll berechnet.` : "",
+    wunsch.length ? `Deinen Wunsch, ${name(wunsch)} zum ${datumDe(a.bis)} zu beenden, haben wir bekommen. Wir melden uns dazu bei dir.` : "",
+    "",
+    "Wenn ihr es euch anders überlegt, reicht eine kurze Antwort auf diese Mail.",
+    "",
+    "Euer Pickadoc-Team",
+  ].filter((z, i, alle) => z !== "" || alle[i - 1] !== "").join("\n");
+  return { intern, kunde, betreff: name([...abbestellt, ...wunsch]) };
+}

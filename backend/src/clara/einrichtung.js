@@ -34,7 +34,7 @@ import { stand } from "./einrichtung/cockpit.js";
 import { firestoreDeps } from "./einrichtung/deps.js";
 import { nichtGebucht } from "./einrichtung/freischaltung.js";
 import { modulBestellen } from "./einrichtung/bestellen.js";
-import { kolleginFreischalten, kolleginnenStand } from "./einrichtung/kolleginnen.js";
+import { kolleginAbbestellen, kolleginFreischalten, kolleginnenStand } from "./einrichtung/kolleginnen.js";
 import { bestellStand } from "./einrichtung/bestellstand.js";
 import { creditsBestellen, creditsStandSagen } from "./einrichtung/credits.js";
 import { erstGrundlagen, modul } from "./einrichtung/module.js";
@@ -174,12 +174,12 @@ export async function einrichtungZurueck(cid, undo, deps) {
   return { ok: false };
 }
 
-export const EINRICHTUNG_AKTIONEN = ["stand", "praxis", "fachgruppe", "mitarbeiter", "sprechzeiten", "zimmer", "foto", "unterschrift", "besuchsgruende", "benachrichtigungen", "modul", "modul_bestellen", "kolleginnen", "kollegin_freischalten", "bestellung_stand", "credits", "credits_bestellen", "clonr", "clonr_foto", "clonr_stimme", "clonr_videos", "team"];
+export const EINRICHTUNG_AKTIONEN = ["stand", "praxis", "fachgruppe", "mitarbeiter", "sprechzeiten", "zimmer", "foto", "unterschrift", "besuchsgruende", "benachrichtigungen", "modul", "modul_bestellen", "kolleginnen", "kollegin_freischalten", "kollegin_abbestellen", "bestellung_stand", "credits", "credits_bestellen", "clonr", "clonr_foto", "clonr_stimme", "clonr_videos", "team"];
 /** Persoenliche Ebene: jeder fuer sich selbst, ohne Admin-Recht, aber nur mit bekanntem Sprecher. */
 export const PERSOENLICH = new Set(["sprechzeiten", "zimmer", "foto", "unterschrift", "clonr", "clonr_foto", "clonr_stimme", "clonr_videos"]);
 
 /** Kosten Geld oder nennen Betraege: nur Admin oder wer die Kontogewalt hat, immer mit bekanntem Sprecher. */
-export const GELD_AKTIONEN = new Set(["modul_bestellen", "kollegin_freischalten", "bestellung_stand", "credits_bestellen"]);
+export const GELD_AKTIONEN = new Set(["modul_bestellen", "kollegin_freischalten", "kollegin_abbestellen", "bestellung_stand", "credits_bestellen"]);
 // Michael 06.12.2026, 19:50 ("nur admin"): bestellen und freischalten darf nur ein Admin. Den Bestell-Stand mit
 // Betraegen hoert ausserdem, wer die Kontogewalt hat (zahlender Kunde der Praxis).
 export const KONTOGEWALT_AKTIONEN = new Set(["bestellung_stand"]);
@@ -253,6 +253,7 @@ async function einrichtungAusfuehren(cid, body, { deps, mitUndo } = {}) {
   if (aktion === "team") return team(cid, b, d);
   if (aktion === "kolleginnen") return kolleginnenStand(cid, b, d);
   if (aktion === "kollegin_freischalten") return kolleginFreischalten(cid, b, d);
+  if (aktion === "kollegin_abbestellen") return kolleginAbbestellen(cid, b, d);
   if (aktion === "bestellung_stand") return bestellStand(cid, b, d);
   if (aktion === "credits") return creditsStandSagen(cid, b, d);
   if (aktion === "credits_bestellen") return creditsBestellen(cid, b, d);

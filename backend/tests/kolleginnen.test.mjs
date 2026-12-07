@@ -552,4 +552,92 @@ await t("praxisart: ohne Angabe und bei Zahn-Fachrichtungen Zahnarztpraxis, sons
   assert.deepEqual((await kolleginnenStand("p", {}, { billingLesen: d.billingLesen, alleKalender: d.alleKalender })).praxisart, { zahn: true });
 });
 
+// --- Abbestellen (07.12.2026) ---------------------------------------------------------------------------------------
+const { kolleginAbbestellen, kolleginnenAbbestellMailTexte, monatsendeIso } = await import("../src/clara/einrichtung/kolleginnen.js");
+
+function abAttrappe(kolleginnen, extra = {}) {
+  const a = attrappe({ tarif: "kolleginnen", kolleginnen, ...extra });
+  a.daten.abbestellt = [];
+  a.deps.kolleginnenAbbestellen = async (cid, auftrag) => {
+    const dran = auftrag.kolleginnen.filter((id) => a.daten.billing.kolleginnen?.[id]?.aktiv === true && !a.daten.billing.kolleginnen[id].bis);
+    for (const id of dran) a.daten.billing.kolleginnen[id] = { ...a.daten.billing.kolleginnen[id], bis: auftrag.bis };
+    a.daten.abbestellt.push({ ...auftrag, abbestellt: dran });
+    return { abbestellt: dran };
+  };
+  return a;
+}
+
+await t("Monatsende: letzter Tag des Monats, auch im Februar und im Schaltjahr", async () => {
+  assert.equal(monatsendeIso("2026-12-07"), "2026-12-31");
+  assert.equal(monatsendeIso("2027-02-10"), "2027-02-28");
+  assert.equal(monatsendeIso("2028-02-10"), "2028-02-29");
+  assert.equal(monatsendeIso("2027-04-30"), "2027-04-30");
+});
+
+await t("Abbestellen ohne Ja: nennt das Monatsende und fragt, ändert nichts", async () => {
+  const a = abAttrappe({ clara: { aktiv: true, seit: "2026-12-01" }, lisa: { aktiv: true, seit: "2026-12-01", quelle: "clara" } });
+  const r = await kolleginAbbestellen("p", { kollegin: "lisa", userId: "u1" }, a.deps);
+  assert.equal(r.status, "vorschau"); assert.equal(r.erledigt, false);
+  assert.equal(r.bis, monatsendeIso(r.bis));
+  assert.ok(r.sagen.includes("Lisa") && r.sagen.includes("voll berechnet") && r.sagen.endsWith("abbestellen?"), r.sagen);
+  assert.ok(!/\b(Sie|Ihnen)\b/.test(r.sagen), r.sagen);
+  assert.equal(a.daten.abbestellt.length, 0);
+  assert.equal(a.daten.billing.kolleginnen.lisa.bis, undefined);
+});
+
+await t("Abbestellen mit Ja: Enddatum zum Monatsende, Kollegin läuft weiter, Mitteilung mit Namen", async () => {
+  const a = abAttrappe({ clara: { aktiv: true, seit: "2026-12-01" }, lisa: { aktiv: true, seit: "2026-12-01", quelle: "clara" } });
+  const r = await kolleginAbbestellen("p", { kollegin: "lisa", bestaetigt: true, userId: "u1" }, a.deps);
+  assert.equal(r.status, "ok"); assert.deepEqual(r.abbestellt, ["lisa"]); assert.equal(r.erledigt, true);
+  assert.equal(a.daten.billing.kolleginnen.lisa.bis, r.bis);
+  assert.equal(a.daten.billing.kolleginnen.lisa.aktiv, true);
+  assert.equal(a.daten.abbestellt[0].von, "Dr. Eva Muster");
+  assert.equal(a.daten.abbestellt[0].email, "eva@example.org");
+  assert.ok(r.sagen.includes("abbestellt") && r.sagen.includes("Pickadoc weiß Bescheid"), r.sagen);
+  // Noch einmal: schon abbestellt, nichts doppelt.
+  const r2 = await kolleginAbbestellen("p", { kollegin: "lisa", bestaetigt: true, userId: "u1" }, a.deps);
+  assert.equal(r2.nichtsZuTun, true); assert.ok(r2.sagen.includes("schon abbestellt"), r2.sagen);
+  assert.equal(a.daten.abbestellt.length, 1);
+});
+
+await t("Clara ist Grundausstattung und lässt sich nicht abbestellen; Unbekannte und nicht Gebuchte auch nicht", async () => {
+  const a = abAttrappe({ clara: { aktiv: true, seit: "2026-12-01" } });
+  const r = await kolleginAbbestellen("p", { kollegin: "clara", bestaetigt: true, userId: "u1" }, a.deps);
+  assert.equal(r.ok, false); assert.equal(r.grund, "clara_selbst"); assert.ok(r.sagen.includes("Grundausstattung"));
+  assert.equal((await kolleginAbbestellen("p", { kollegin: "erna", bestaetigt: true }, a.deps)).grund, "kollegin_unbekannt");
+  const n = await kolleginAbbestellen("p", { kollegin: "marie", bestaetigt: true, userId: "u1" }, a.deps);
+  assert.equal(n.nichtsZuTun, true); assert.ok(n.sagen.includes("gar nicht in eurem Team"), n.sagen);
+  assert.equal(a.daten.abbestellt.length, 0);
+});
+
+await t("Alter Vertrag: Clara ändert nichts an der Abrechnung und gibt den Wunsch an Pickadoc weiter", async () => {
+  const a = attrappe({ subscriptions: { callr: { enabled: true } } });
+  a.daten.abbestellt = [];
+  a.deps.kolleginnenAbbestellen = async (cid, auftrag) => { a.daten.abbestellt.push(auftrag); return { abbestellt: [] }; };
+  const alt = Object.entries((await einrichtung("p", { aktion: "kolleginnen" }, { deps: a.deps })).team || {}).filter(([id, da]) => da && id !== "clara").map(([id]) => id);
+  if (alt.length) {
+    const v = await kolleginAbbestellen("p", { kollegin: alt[0], userId: "u1" }, a.deps);
+    assert.equal(v.status, "vorschau"); assert.ok(v.sagen.includes("bisherigen Vertrag") && v.sagen.endsWith("Bescheid geben?"), v.sagen);
+    const r = await kolleginAbbestellen("p", { kollegin: alt[0], bestaetigt: true, userId: "u1" }, a.deps);
+    assert.equal(r.status, "ok"); assert.deepEqual(r.abbestellt, []); assert.deepEqual(r.weitergegeben, [alt[0]]);
+    assert.deepEqual(a.daten.abbestellt[0].wunsch, [alt[0]]); assert.deepEqual(a.daten.abbestellt[0].kolleginnen, []);
+  }
+  console.log("     alter Vertrag geprüft mit:", alt[0] || "(keine Kollegin aus alten Feldern in der Attrappe)");
+});
+
+await t("Abbestellen nur für Admins mit bekanntem Sprecher", async () => {
+  const lokal = { auth: { kind: "anon" }, herkunft: "lokal", aktion: "kollegin_abbestellen" };
+  assert.equal(pruefeAufrufer({ ...lokal, operator: { userId: "u2" }, nutzer: { isAdmin: false } }).grund, "nur_admin");
+  assert.equal(pruefeAufrufer({ ...lokal, operator: null, nutzer: null }).grund, "sprecher_unbekannt");
+  assert.equal(pruefeAufrufer({ ...lokal, operator: { userId: "u1" }, nutzer: { isAdmin: true } }).ok, true);
+  assert.equal(pruefeAufrufer({ ...lokal, herkunft: "tunnel", operator: { userId: "u1" }, nutzer: { isAdmin: true } }).grund, "anmeldung_noetig");
+});
+
+await t("Mail zur Abbestellung: an Pickadoc mit Praxis, Namen und Datum; Bestätigung in Du-Form", async () => {
+  const m = kolleginnenAbbestellMailTexte({ kolleginnen: ["lisa"], wunsch: ["bianca"], bis: "2026-12-31", von: "Dr. Eva Muster", email: "eva@example.org", praxis: "Praxis Muster" }, { cid: "p", abbestellt: ["lisa"], amMs: Date.UTC(2026, 11, 7, 9, 0) });
+  assert.ok(m.intern.includes("Praxis Muster hat per Clara abbestellt") && m.intern.includes("Abbestellt zum 31.12.2026: Lisa") && m.intern.includes("von Hand") && m.intern.includes("Bianca"), m.intern);
+  assert.ok(m.kunde.startsWith("Hallo Dr. Eva Muster,") && m.kunde.includes("zum 31.12.2026") && !/\b(Sie|Ihnen|Ihre)\b/.test(m.kunde), m.kunde);
+  assert.equal(m.betreff, "Lisa und Bianca");
+});
+
 console.log(`kolleginnen: ${ok} ok`);
