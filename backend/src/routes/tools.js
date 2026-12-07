@@ -70,7 +70,8 @@ import { lisaSendSms, lisaStartCall, findLisaCallResult, ensureDialogSummary, ph
 import { liveBookingConfigured } from "../lisa/agentTools.js";
 import { appendEvent, queryRecent } from "../brain/eventStore.js";
 import { resolvePatientSubject } from "../brain/identity.js";
-import { lueckenFinden, lueckenMitAusblick, tagGesprochen as lueckenTag, lueckeZurUhrzeit, passendFuerLuecke, lueckenSatz, passendSatz, uhrzeitMinuten, NICHTS_ANGELEGT, START_GESPERRT } from "../clara/lueckeFuellen.js";
+import { lueckenFinden, lueckenMitAusblick, tagGesprochen as lueckenTag, lueckeZurUhrzeit, passendFuerLuecke, lueckenSatz, passendSatz, uhrzeitMinuten, NICHTS_ANGELEGT, START_GESPERRT, NICHTS_ANGELEGT_LISA, lisaStartAn, lueckeOrt } from "../clara/lueckeFuellen.js";
+import { auftragFuer, holen as lueckeGemerkt, kandidatenFuerLisa, merken as lueckeMerken, plattform as lueckePlattform, vergessen as lueckeVergessen, vorschauSatz as lueckeVorschauSatz } from "../clara/lueckeDelegieren.js";
 import { createCase, getCase, listCases, listActiveCasesByPatientIds, addUpdate, setStatus, linkEventToCase, assignCase, getCaseContext, setCaseAnhaenge, setCaseAbsender } from "../brain/caseStore.js";
 import { kvaAnhangGewuenscht, plaeneWaehlen, vorgangAnhaenge } from "../mail/kvaAnhang.js";
 import { absenderAusAuftrag, absenderFuerVorgang, absenderKonten, absenderMerken, kontenFuerKarte, kontenSprechen, kontoName, letzterAbsender } from "../mail/absender.js";
@@ -3067,13 +3068,41 @@ router.post("/tools/luecke-fuellen", async (req, res) => {
     if (!(await assertAppEnabled(clientId, "clara"))) {
       return res.status(403).json({ error: "clara_not_entitled", clientId });
     }
-    if (req.body?.action === "start") return res.json({ ok: true, message: START_GESPERRT, gestartet: false });
+    const start = req.body?.action === "start";
+    if (start && !lisaStartAn()) return res.json({ ok: true, message: START_GESPERRT, gestartet: false });
+    const nichtsAngelegt = lisaStartAn() ? NICHTS_ANGELEGT_LISA : NICHTS_ANGELEGT;
+    // Clara beauftragt Lisa (Michael 07.12.2026). Das Ja startet genau den Vorschlag, den Clara vorgelesen hat.
+    const ja = req.body?.confirm === true || req.body?.confirm === "true";
+    if (start && ja) {
+      const vorschlag = lueckeGemerkt(clientId);
+      if (!vorschlag) {
+        return res.json({ ok: true, gestartet: false, message: "Ich habe gerade keinen Vorschlag für Lisa vorliegen. Angelegt ist nichts. Für welche Lücke soll ich ihn noch einmal zusammenstellen?" });
+      }
+      try {
+        const wer = (await operatorZielFuer(clientId).catch(() => null))?.name || "";
+        const r = await lueckePlattform({ ...vorschlag.auftrag, aktion: "starten", wer });
+        lueckeVergessen(clientId);
+        const n = r?.aktion?.patienten?.length || vorschlag.auftrag.patienten.length;
+        const probe = r?.aktion?.trocken ? " Lisa ist im Probebetrieb, es wird niemand wirklich angerufen." : "";
+        return res.json({
+          ok: true, gestartet: true, aktionId: r?.aktion?.id || "",
+          message: `Lisa ruft für ${vorschlag.wo} jetzt der Reihe nach ${n === 1 ? "einen Patienten" : `${n} Patienten`} an.${probe} `
+            + "Wie es läuft, steht im Kalender unter Lücke füllen, die Gespräche stehen unter Lisa.",
+        });
+      } catch (e) {
+        log.warn("luecke.lisa_start_fehler", { clientId, error: String(e?.message || e).slice(0, 200) });
+        return res.json({ ok: true, gestartet: false, message: e?.abgelehnt ? `Lisa kann nicht starten: ${String(e.message)} Angelegt ist nichts.` : "Der Start bei Lisa hat gerade nicht geklappt. Angelegt ist nichts, niemand wird angerufen." });
+      }
+    }
     const { calendarId } = await resolveDayCalendarScope(clientId, req.body);
     const minuten = uhrzeitMinuten(req.body?.time);
+    if (start && minuten == null) {
+      return res.json({ ok: true, gestartet: false, message: "Für welche Lücke soll Lisa anrufen? Nennen Sie mir Tag und Uhrzeit." });
+    }
     if (minuten == null) {
       const { fund, leerAm } = await lueckenMitAusblick(clientId, { date: req.body?.date, horizonDays: req.body?.horizonDays, calendarId });
       const vorweg = leerAm ? `Für ${lueckenTag(leerAm)} sehe ich keine Lücke. In den Tagen danach: ` : "";
-      return res.json({ ok: true, message: vorweg + lueckenSatz(fund), context: NICHTS_ANGELEGT, luecken: fund.gaps });
+      return res.json({ ok: true, message: vorweg + lueckenSatz(fund), context: nichtsAngelegt, luecken: fund.gaps });
     }
     // Ohne Datum ("die um Viertel nach neun" nach einer Liste ueber mehrere Tage): der erste Tag mit einer Luecke zu dieser Uhrzeit.
     const ohneDatum = !String(req.body?.date || "").trim();
@@ -3095,7 +3124,28 @@ router.post("/tools/luecke-fuellen", async (req, res) => {
       besuchsgrund: req.body?.visitMotiveName,
       nurAbsager: req.body?.onlyMissed === true || req.body?.onlyMissed === "true",
     });
-    res.json({ ok: true, message: passendSatz(passend, { namenJeGrund: req.body?.visitMotiveName || req.body?.onlyMissed ? 8 : 3 }), context: NICHTS_ANGELEGT, luecke: passend.luecke, gruppen: passend.gruppen, gesamt: passend.gesamt });
+    if (start) {
+      if (!passend.ok || !passend.gesamt) return res.json({ ok: true, gestartet: false, message: `${passendSatz(passend)} Angelegt ist nichts.` });
+      const booking = await loadBooking(clientId).catch(() => null);
+      const wo = lueckeOrt(passend.luecke);
+      const patienten = kandidatenFuerLisa(passend.gruppen);
+      if (!patienten.length || !booking?.locationId) {
+        return res.json({ ok: true, gestartet: false, message: `Für ${wo} ist niemand dabei, den Lisa ohne Rückfrage anrufen kann. Die Auswahl geht im Kalender unter Lücke füllen. Angelegt ist nichts.` });
+      }
+      const auftrag = auftragFuer(passend.luecke, patienten, { clientId, locationId: booking.locationId });
+      let pruefung;
+      try {
+        pruefung = await lueckePlattform({ ...auftrag, aktion: "pruefen" });
+      } catch (e) {
+        log.warn("luecke.lisa_pruefen_fehler", { clientId, error: String(e?.message || e).slice(0, 200) });
+        return res.json({ ok: true, gestartet: false, message: e?.abgelehnt ? `Lisa kann nicht anrufen: ${String(e.message)} Angelegt ist nichts.` : "Ich erreiche Lisa gerade nicht. Angelegt ist nichts." });
+      }
+      const satz = lueckeVorschauSatz(wo, patienten, pruefung);
+      if (satz.start) lueckeMerken(clientId, { wo, auftrag: { ...auftrag, patienten: satz.anrufbar } });
+      else lueckeVergessen(clientId);
+      return res.json({ ok: true, gestartet: false, vorschau: satz.start, message: satz.text });
+    }
+    res.json({ ok: true, message: passendSatz(passend, { namenJeGrund: req.body?.visitMotiveName || req.body?.onlyMissed ? 8 : 3 }), context: nichtsAngelegt, luecke: passend.luecke, gruppen: passend.gruppen, gesamt: passend.gesamt });
   } catch (e) {
     res.status(400).json({ error: String(e?.message || e) });
   }

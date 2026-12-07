@@ -569,6 +569,56 @@ router.get("/clara/operator", async (req, res) => {
 });
 
 
+// Bericht im naechsten Gespraech: was Lisa fuer die Luecken erreicht hat, die Clara ihr gegeben hat (Michael
+// 07.12.2026). GET liefert die fertigen, noch nicht gemeldeten Aktionen (je Aktion ein Satz); POST .../gesagt
+// mit den Kennungen traegt sie als gemeldet ein. Liest nur Aktionen der letzten 14 Tage.
+async function claraLueckenAktionen(clientId) {
+  const booking = await loadBooking(clientId).catch(() => null);
+  if (!booking?.locationId) return { ref: null, docs: [] };
+  const { default: admin } = await import("../firebase.js");
+  const ref = admin.firestore().collection("clients").doc(clientId).collection("locations").doc(booking.locationId).collection("lueckenAktionen");
+  const snap = await ref.where("erstelltMs", ">=", Date.now() - 14 * 86_400_000).get();
+  return { ref, docs: snap.docs.map((d) => ({ id: d.id, ...d.data() })) };
+}
+
+router.get("/clara/luecken-bericht", async (req, res) => {
+  try {
+    const clientId = resolveClientId(req);
+    if (!(await assertAppEnabled(clientId, "clara"))) {
+      return res.status(403).json({ error: "clara_not_entitled", clientId });
+    }
+    const { zuBerichten, berichtSatz } = await import("../clara/lueckeDelegieren.js");
+    const { docs } = await claraLueckenAktionen(clientId);
+    const offen = zuBerichten(docs, String(req.query?.wer || "")).sort((a, b) => (a.startMs || 0) - (b.startMs || 0)).slice(0, 5);
+    res.json({ ok: true, berichte: offen.map((a) => ({ id: a.id, satz: berichtSatz(a), namen: (a.patienten || []).filter((p) => p.status === "termin" || p.status === "termin_anders").map((p) => p.name) })) });
+  } catch (e) {
+    res.status(400).json({ error: String(e?.message || e) });
+  }
+});
+
+router.post("/clara/luecken-bericht/gesagt", async (req, res) => {
+  try {
+    const clientId = resolveClientId(req);
+    if (!(await assertAppEnabled(clientId, "clara"))) {
+      return res.status(403).json({ error: "clara_not_entitled", clientId });
+    }
+    const ids = (Array.isArray(req.body?.ids) ? req.body.ids : []).map((x) => String(x || "").trim()).filter(Boolean).slice(0, 10);
+    const { ref, docs } = await claraLueckenAktionen(clientId);
+    const erlaubt = new Set(docs.filter((a) => String(a.erstelltVon || "").startsWith("clara")).map((a) => a.id));
+    const jetzt = Date.now();
+    let n = 0;
+    for (const id of ids) {
+      if (!ref || !erlaubt.has(id)) continue;
+      await ref.doc(id).set({ claraBerichtetMs: jetzt }, { merge: true });
+      n += 1;
+    }
+    res.json({ ok: true, gesagt: n });
+  } catch (e) {
+    res.status(400).json({ error: String(e?.message || e) });
+  }
+});
+
+
 // Begruessung der Clara V8: Vorname der sprechenden Person und, bei den ersten zwei Gespraechen am gekoppelten
 // Handy, die Vorstellung (clara/begruessung.js, Michael 07.12.2026).
 router.get("/clara/begruessung", async (req, res) => {

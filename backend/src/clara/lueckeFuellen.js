@@ -644,14 +644,18 @@ export function lueckenSatz(fund) {
   return `${zahl(fund.gaps.length, "Eine Lücke", "Lücken")} im Kalender. ${teile.join(". ")}.`;
 }
 
+/** "die Lücke morgen von 9:00 bis 9:45 Uhr (45 Minuten) bei Dr. X" */
+export function lueckeOrt(l) {
+  const tag = tagGesprochen(l.date);
+  return `die Lücke ${tag.startsWith("heute") || tag.startsWith("morgen") ? "" : "am "}${tag} von ${lueckeGesprochen(l)}${l.calendarName ? ` bei ${l.calendarName}` : ""}`;
+}
+
 /** Sprechtext: wer sich fuer eine Luecke anbietet, je Besuchsgrund mit den am laengsten Faelligen. */
 export function passendSatz(fund, { namenJeGrund = 3 } = {}) {
   if (fund.reason === "interner_kalender") return "Das ist ein interner Kalender. Dort fülle ich keine Lücken.";
   if (fund.reason === "kartei_nicht_lesbar") return "Die Kartei kann ich gerade nicht lesen, deshalb schlage ich niemanden vor. Bitte gleich noch einmal.";
   if (!fund.ok) return "Dazu fehlt mir die Buchungskonfiguration der Praxis.";
-  const l = fund.luecke;
-  const tag = tagGesprochen(l.date);
-  const wo = `die Lücke ${tag.startsWith("heute") || tag.startsWith("morgen") ? "" : "am "}${tag} von ${lueckeGesprochen(l)}${l.calendarName ? ` bei ${l.calendarName}` : ""}`;
+  const wo = lueckeOrt(fund.luecke);
   if (!fund.gesamt) return `Für ${wo} finde ich gerade niemanden, der hineinpasst.`;
   const gruende = fund.gruppen.slice(0, 4).map((g) => {
     const namen = g.patienten.slice(0, namenJeGrund).map((p) => (p.faellig ? `${p.name} (${p.faellig})` : p.name));
@@ -667,6 +671,13 @@ export function passendSatz(fund, { namenJeGrund = 3 } = {}) {
     : `In ${wo} passen ${fund.gesamt} Patienten${davon.length ? `, davon ${davon.join(" und ")}` : ""}.`;
   return `${kopf} Der jüngste Anlass steht vorn. ${gruende.join(". ")}.${mehr}`;
 }
+
+/** Clara darf Lisa fuer eine Luecke beauftragen (Michael 07.12.2026). MAS_LUECKE_LISA=0 schaltet zurueck auf gesperrt. */
+export const lisaStartAn = () => process.env.MAS_LUECKE_LISA !== "0";
+
+export const NICHTS_ANGELEGT_LISA = "Es ist nichts angelegt und niemand wird angerufen: besprochen wird nur die Auswahl. "
+  + "Will der Arzt, dass Lisa die Vorschlaege fuer diese Luecke anruft: aktion start mit derselben Luecke. Das zeigt zuerst, wen Lisa "
+  + "zu welchem Thema anrufen wuerde, und startet erst mit seinem Ja. Lege nichts stattdessen an, auch keinen Termin.";
 
 export const NICHTS_ANGELEGT = "Es ist nichts angelegt und niemand wird angerufen: besprochen wird nur die Auswahl. "
   + "Der Start über Lisa ist noch nicht freigeschaltet, freigeben lässt sich also nichts, und Lisa ruft aus diesem Gespräch niemanden an: verlangt der Arzt das, sag es ihm und lege nichts stattdessen an, auch keinen Termin. "
