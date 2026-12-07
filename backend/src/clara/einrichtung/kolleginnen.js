@@ -154,6 +154,33 @@ export function abrechnungSatz(tag) {
     : "Der Rest dieses Monats ist frei, berechnet wird ab dem nächsten Monat mit der Monatsrechnung.";
 }
 
+/**
+ * Kostenfreie Testphase einer Praxis (Michael 07.12.2026, Thaler: "6 monatliche kostenfreie MAS-Testphase ... aktivieren
+ * und 6 Monate zum Preis von 0", "0 € nur für Neubuchungen ... bei Thaler auch nur", bis 31.05.2027, kostenpflichtig ab
+ * 01.06.2027). Steht an der Praxis als settings/billing.kolleginnenTestphase = { bis: "JJJJ-MM-TT" }; ohne das Feld
+ * gibt es keine Testphase. Sie gilt nur fuer Kolleginnen, die in dieser Zeit NEU bestellt werden: was die Praxis schon
+ * hat, bleibt auf der Rechnung, wie es ist. Nach der Unterschrift bekommt die neue Kollegin festpreis 0 (das Feld kennt
+ * die Abrechnung der Plattform) und festpreisBis = Ende der Testphase.
+ * ACHTUNG: festpreisBis wertet die Plattform noch nicht aus. Bis das dort eingebaut ist, muss der Festpreis zum Ende
+ * der Testphase im Superuser von Hand herausgenommen werden, sonst bleibt es bei 0 €.
+ */
+export function testphaseVon(billing, tag = heuteIso()) {
+  const bis = s(billing?.kolleginnenTestphase?.bis);
+  if (bis.length !== 10 || Number.isNaN(Date.parse(`${bis}T00:00:00Z`)) || s(tag) > bis) return null;
+  const ab = new Date(Date.parse(`${bis}T00:00:00Z`) + 86400000).toISOString().slice(0, 10);
+  return { bis, ab };
+}
+/** Satz zur Abrechnung in der Testphase, mit dem Preis danach. */
+export function testphaseSatz(tp, summe) {
+  return `In eurer kostenfreien Testphase bis zum ${datumDe(tp.bis)} wird dafür nichts berechnet. Ab dem ${datumDe(tp.ab)} sind es ${euro(summe)} netto im Monat.`;
+}
+/** Was nach der Unterschrift zusaetzlich an die Buchung kommt, wenn die Bestellung in der Testphase liegt; sonst nichts. */
+export function testphaseBuchung(b, tag) {
+  const bis = s(b?.testphaseBis);
+  return bis && s(tag) <= bis ? { festpreis: 0, festpreisBehandler: Number(b.behandler) || 1, festpreisBis: bis } : {};
+}
+const tpAus = (b) => (s(b?.testphaseBis) ? testphaseVon({ kolleginnenTestphase: { bis: b.testphaseBis } }, s(b.tag) || undefined) : null);
+
 const und = (liste) => (liste.length <= 1 ? liste.join("") : `${liste.slice(0, -1).join(", ")} und ${liste[liste.length - 1]}`);
 const beiBehandlern = (n) => (n === 1 ? "1 Behandler" : `${n} Behandlern`);
 const TZ = "Europe/Berlin";
@@ -183,7 +210,7 @@ const postenZeile = (p) => ({ level: "info", icon: "person", text: `${p.name} ·
 const summenText = (summe, behandler, mehrere) => `${mehrere ? "Zusammen " : ""}${euro(summe)} netto im Monat für ${behandlerText(behandler)}`;
 
 /** Karte fuer den Flipscreen (Handy-App, karten.js-Schema): das Angebot, noch nichts bestellt. */
-export function kolleginKarte(ids, { behandler, tag, admin = true }) {
+export function kolleginKarte(ids, { behandler, tag, admin = true, testphase = null }) {
   const { posten, summe } = bestellPosten(ids, behandler);
   const eine = posten.length === 1 ? KOLLEGINNEN[posten[0].id] : null;
   return {
@@ -193,9 +220,10 @@ export function kolleginKarte(ids, { behandler, tag, admin = true }) {
     heading: "Freischalten",
     items: [
       ...(eine ? [] : posten.map(postenZeile)),
-      { level: "info", icon: "euro", text: summenText(summe, behandler, !eine) },
-      { level: "info", icon: "calendar", text: abrechnungSatz(tag) },
-      { level: "info", icon: "doc", text: "Auf die Monatsrechnung, mit deiner Unterschrift auf dem Handy" },
+      ...(testphase ? [{ level: "ok", icon: "euro", text: `Testphase: 0,00 € bis ${datumDe(testphase.bis)}` }] : []),
+      { level: "info", icon: "euro", text: `${testphase ? `Ab ${datumDe(testphase.ab)}: ` : ""}${summenText(summe, behandler, !eine)}` },
+      ...(testphase ? [] : [{ level: "info", icon: "calendar", text: abrechnungSatz(tag) }]),
+      { level: "info", icon: "doc", text: testphase ? "Mit deiner Unterschrift auf dem Handy" : "Auf die Monatsrechnung, mit deiner Unterschrift auf dem Handy" },
       ...posten.map((p) => ({ level: "info", icon: "person", text: `Mehr über ${p.name}`, href: KOLLEGINNEN[p.id].seite })),
     ],
     footer: admin ? "Sag „Ja“, dann kommt die Bestellung zum Unterschreiben" : "Freischalten kann nur ein Admin eurer Praxis",
@@ -212,9 +240,11 @@ export function bestellKarte(b, { fertig = false } = {}) {
   const posten = b.kolleginnen || [];
   const mehrere = posten.length > 1;
   const an = [b.rechnungAn?.name, b.rechnungAn?.street, b.rechnungAn?.zipCity].map(s).filter(Boolean).join(", ");
-  const abrechnung = abrechnungSatz(b.tag);
+  const tp = tpAus(b);
+  const abrechnung = tp ? testphaseSatz(tp, b.summe) : abrechnungSatz(b.tag);
   const fest = [
-    ...posten.map(postenZeile),
+    ...(tp ? [{ level: "ok", icon: "euro", text: `Testphase: 0,00 € bis ${datumDe(tp.bis)}` }] : []),
+    ...posten.map(tp ? (p) => ({ level: "info", icon: "person", text: `${p.name} · ${p.aufgabe}: ab ${datumDe(tp.ab)} ${euro(p.preis)} netto im Monat` }) : postenZeile),
     ...(mehrere ? [{ level: "info", icon: "euro", text: summenText(b.summe, b.behandler, true) }] : [{ level: "info", icon: "euro", text: `Für ${behandlerText(b.behandler)}` }]),
     { level: "info", icon: "calendar", text: abrechnung },
     ...(an ? [{ level: "info", icon: "doc", text: `Rechnung an ${an}` }] : []),
@@ -243,9 +273,13 @@ export function bestellKarte(b, { fertig = false } = {}) {
     items: [...fest, ...(b.von ? [{ level: "info", icon: "person", text: `Bestellt von ${b.von}` }] : [])],
     footer: "Antippen, um mit dem Finger zu unterschreiben",
     blatt: blattAus(b, {
-      posten: posten.map((p) => ({ titel: `${p.name} · ${p.aufgabe}`, preis: euro(p.preis), klein: "netto im Monat" })),
-      summe: { titel: `Summe für ${behandlerText(b.behandler)}`, preis: euro(b.summe), klein: "netto im Monat" },
-      netto: b.summe, takt: "im Monat",
+      posten: posten.map((p) => (tp
+        ? { titel: `${p.name} · ${p.aufgabe}`, preis: euro(0), klein: `bis ${datumDe(tp.bis)}, danach ${euro(p.preis)} netto im Monat` }
+        : { titel: `${p.name} · ${p.aufgabe}`, preis: euro(p.preis), klein: "netto im Monat" })),
+      summe: tp
+        ? { titel: `Ab ${datumDe(tp.ab)} für ${behandlerText(b.behandler)}`, preis: euro(b.summe), klein: "netto im Monat, zuzüglich Umsatzsteuer" }
+        : { titel: `Summe für ${behandlerText(b.behandler)}`, preis: euro(b.summe), klein: "netto im Monat" },
+      netto: tp ? 0 : b.summe, takt: "im Monat",
       bedingungen: [abrechnung],
       erfolg: `${und(posten.map((p) => p.name))} ${mehrere ? "sind" : "ist"} damit sofort freigeschaltet.`,
     }),
@@ -329,7 +363,9 @@ export async function kolleginnenStand(cid, body, d) {
     const alle = await d.bestellungenSeit(cid, jetzt - BESTELLUNG_GILT_MS).catch(() => null);
     if (alle) wartet = alle.filter((b) => b && b.status === "wartet" && jetzt - (Number(b.amMs) || 0) <= BESTELLUNG_GILT_MS).length;
   }
-  return { ok: true, status: "ok", sperre, tarif: tarifVon(billing), behandler, team, kolleginnen: liste, gesperrt: billing.gesperrt === true, praxisart: praxisart(fach), ...(wartet === undefined ? {} : { wartet }), sagen };
+  const tp = testphaseVon(billing);
+  const tpSatz = tp ? ` Ihr seid bis zum ${datumDe(tp.bis)} in der kostenfreien Testphase: Kolleginnen, die ihr bis dahin neu bestellt, kosten so lange nichts, ab dem ${datumDe(tp.ab)} dann den normalen Preis.` : "";
+  return { ok: true, status: "ok", sperre, tarif: tarifVon(billing), behandler, team, kolleginnen: liste, gesperrt: billing.gesperrt === true, praxisart: praxisart(fach), ...(tp ? { testphase: tp } : {}), ...(wartet === undefined ? {} : { wartet }), sagen: sagen + tpSatz };
 }
 
 /** Welche Kolleginnen meint die Bestellung? `kollegin` und dazu beliebig viele in `weitere`. */
@@ -364,7 +400,20 @@ export async function kolleginFreischalten(cid, body, d) {
   const { posten, summe } = bestellPosten(neu, behandler);
   const namen = und(posten.map((p) => p.name));
   const mehrere = posten.length > 1;
+  const tp = testphaseVon(billing, tag);
   if (!istJa(body.bestaetigt)) {
+    if (tp) {
+      const danach = mehrere
+        ? `${posten.map((p) => `${p.name} ${euro(p.preis)}`).join(", ")}, zusammen ${euro(summe)} netto im Monat bei ${beiBehandlern(behandler)}`
+        : `${euro(summe)} netto im Monat bei ${beiBehandlern(behandler)}`;
+      return {
+        ok: true, status: "vorschau", kollegin: neu[0], kolleginnen: neu, preisMonat: summe, preisJetzt: 0, testphase: tp, behandler, erledigt: false,
+        sagen: `${schonSatz ? `${schonSatz} ` : ""}Ihr seid in der kostenfreien Testphase: ${namen} ${mehrere ? "kosten" : "kostet"} euch bis zum ${datumDe(tp.bis)} nichts. `
+          + `Ab dem ${datumDe(tp.ab)} ${mehrere ? "kosten sie" : "sind es"} ${danach}. ${zusageSatz()} `
+          + `Soll ich dir die Bestellung für ${namen} zum Unterschreiben aufs Handy legen?`,
+        card: kolleginKarte(neu, { behandler, tag, testphase: tp }),
+      };
+    }
     const preisSatz = mehrere
       ? `${posten.map((p) => `${p.name} kostet ${euro(p.preis)}`).join(", ")}, jeweils netto im Monat bei ${beiBehandlern(behandler)}. Zusammen sind das ${euro(summe)} netto im Monat.`
       : `${namen} kostet für eure Praxis ${euro(summe)} netto im Monat bei ${beiBehandlern(behandler)}.`;
@@ -383,9 +432,19 @@ export async function kolleginFreischalten(cid, body, d) {
   const bestellung = {
     art: "kolleginnen", status: "wartet", kolleginnen: posten, summe, behandler, tag, userId: uid, von, email: s(ich?.email),
     rechnungAn: rechnungAnAus(billing, standort), praxis: s(standort?.name), ...(await bestellRahmen(d)),
+    ...(tp ? { testphaseBis: tp.bis } : {}),
   };
   bestellung.id = await d.bestellungAnlegen(cid, bestellung);
   const an = s(bestellung.rechnungAn.name);
+  if (tp) {
+    return {
+      ok: true, status: "unterschrift", kollegin: neu[0], kolleginnen: neu, bestellId: bestellung.id, erledigt: false, freigeschaltet: false,
+      preisMonat: summe, preisJetzt: 0, testphase: tp, behandler,
+      sagen: `Die Bestellung liegt jetzt auf deinem Handy: ${namen}, in der Testphase bis zum ${datumDe(tp.bis)} kostenfrei, ab dem ${datumDe(tp.ab)} ${mehrere ? "zusammen " : ""}${euro(summe)} netto im Monat${an ? `, Rechnung an ${an}` : ""}. `
+        + `Bitte lies sie durch und unterschreib mit dem Finger. Erst mit deiner Unterschrift ${mehrere ? "sind" : "ist"} ${namen} freigeschaltet.`,
+      card: bestellKarte(bestellung),
+    };
+  }
   return {
     ok: true, status: "unterschrift", kollegin: neu[0], kolleginnen: neu, bestellId: bestellung.id, erledigt: false, freigeschaltet: false,
     preisMonat: summe, behandler,
@@ -447,11 +506,12 @@ export function kolleginnenBestellMailTexte(b, { cid = "", unterschriebenAmMs = 
   const zahl = (n) => Number(n).toLocaleString("de-DE", { minimumFractionDigits: 2 });
   const an = [b.rechnungAn?.name, b.rechnungAn?.street, b.rechnungAn?.zipCity].map(s).filter(Boolean).join(", ");
   const wann = unterschriebenAmMs ? `${datumDe(heuteIso(new Date(unterschriebenAmMs)))} um ${uhrDe(unterschriebenAmMs)} Uhr` : datumDe(b.tag);
-  const zeilen = posten.map((p) => `- ${p.name} (${p.aufgabe}): ${zahl(p.preis)} € netto im Monat`);
+  const tp = tpAus(b);
+  const zeilen = posten.map((p) => `- ${p.name} (${p.aufgabe}): ${zahl(p.preis)} € netto im Monat${tp ? ` ab ${datumDe(tp.ab)}` : ""}`);
   const kopf = [
     ...zeilen,
-    `Summe: ${zahl(b.summe)} € netto im Monat für ${b.behandler} Behandler`,
-    abrechnungSatz(b.tag),
+    `Summe: ${zahl(b.summe)} € netto im Monat für ${b.behandler} Behandler${tp ? ` ab ${datumDe(tp.ab)}` : ""}`,
+    tp ? `Kostenfreie Testphase bis ${datumDe(tp.bis)}: bis dahin 0,00 €.` : abrechnungSatz(b.tag),
     an ? `Rechnung an: ${an}` : "",
   ].filter(Boolean);
   const praxis = s(b.praxis) || cid;
@@ -461,7 +521,9 @@ export function kolleginnenBestellMailTexte(b, { cid = "", unterschriebenAmMs = 
     ...kopf,
     "",
     `Bestellt und unterschrieben von ${b.von || "unbekannt"}${b.email ? ` <${b.email}>` : ""} am ${wann}.`,
-    "Die Unterschrift hängt an. Freigeschaltet ist ab sofort, abgerechnet wird über den Monatslauf.",
+    tp
+      ? `Die Unterschrift hängt an. Freigeschaltet ist ab sofort, mit Festpreis 0 € im Superuser. ACHTUNG: Den Festpreis zum ${datumDe(tp.ab)} herausnehmen, sonst bleibt es bei 0 €.`
+      : "Die Unterschrift hängt an. Freigeschaltet ist ab sofort, abgerechnet wird über den Monatslauf.",
     `Praxis-ID ${cid}, Bestellung ${s(b.id)}.`,
   ].join("\n");
   const namen = und(posten.map((p) => p.name));

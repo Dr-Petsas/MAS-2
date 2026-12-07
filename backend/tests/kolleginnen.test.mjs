@@ -692,4 +692,54 @@ await t("Bestell-Stand: Clara bestätigt die unterschriebene Abbestellung und ne
   }
 });
 
+// --- Kostenfreie Testphase (07.12.2026, Thaler): nur neu bestellte Kolleginnen, bis zum Enddatum 0 Euro --------------
+const { testphaseVon, testphaseBuchung, kolleginFreischalten: freischalten } = await import("../src/clara/einrichtung/kolleginnen.js");
+
+await t("Testphase: nur mit Feld an der Praxis und nur bis zum Enddatum; danach und ohne Feld nichts", async () => {
+  const b = { kolleginnenTestphase: { bis: "2027-05-31" } };
+  assert.deepEqual(testphaseVon(b, "2026-12-07"), { bis: "2027-05-31", ab: "2027-06-01" });
+  assert.deepEqual(testphaseVon(b, "2027-05-31"), { bis: "2027-05-31", ab: "2027-06-01" });
+  assert.equal(testphaseVon(b, "2027-06-01"), null);
+  assert.equal(testphaseVon({}, "2026-12-07"), null);
+  assert.equal(testphaseVon({ kolleginnenTestphase: { bis: "bald" } }, "2026-12-07"), null);
+  assert.deepEqual(testphaseBuchung({ testphaseBis: "2027-05-31", behandler: 2 }, "2026-12-07"), { festpreis: 0, festpreisBehandler: 2, festpreisBis: "2027-05-31" });
+  assert.deepEqual(testphaseBuchung({ testphaseBis: "2027-05-31", behandler: 2 }, "2027-06-01"), {});
+  assert.deepEqual(testphaseBuchung({ behandler: 2 }, "2026-12-07"), {});
+});
+
+await t("Testphase: Clara nennt 0 Euro bis zum Enddatum und den normalen Preis danach, auf Karte und Bestellblatt", async () => {
+  const bis = "2099-05-31"; // weit in der Zukunft, damit der Test nicht vom heutigen Datum abhaengt
+  const a = attrappe({ tarif: "kolleginnen", kolleginnen: { clara: { aktiv: true, seit: "2026-12-01" } }, kolleginnenTestphase: { bis } });
+  const normal = kolleginPreis("julia", 1);
+  const v = await freischalten("p", { kollegin: "julia", userId: "u1" }, a.deps);
+  assert.equal(v.status, "vorschau"); assert.equal(v.preisJetzt, 0); assert.equal(v.preisMonat, normal);
+  assert.ok(v.sagen.includes("kostenfreien Testphase") && v.sagen.includes("bis zum 31.05.2099 nichts") && v.sagen.includes("Ab dem 01.06.2099") && v.sagen.includes(euro(normal)), v.sagen);
+  assert.ok(v.card.items.some((i) => i.text === "Testphase: 0,00 € bis 31.05.2099"), JSON.stringify(v.card.items));
+  const r = await freischalten("p", { kollegin: "julia", bestaetigt: true, userId: "u1" }, a.deps);
+  assert.equal(r.status, "unterschrift");
+  const b = a.daten.bestellungen[r.bestellId];
+  assert.equal(b.testphaseBis, bis); assert.equal(b.summe, normal);
+  const blatt = r.card.blatt;
+  assert.equal(blatt.posten[0].preis, euro(0));
+  assert.ok(blatt.posten[0].klein.includes("bis 31.05.2099, danach") && blatt.posten[0].klein.includes(euro(normal)), blatt.posten[0].klein);
+  assert.ok(blatt.summe.titel.startsWith("Ab 01.06.2099") && blatt.summe.preis === euro(normal), JSON.stringify(blatt.summe));
+  assert.deepEqual(blatt.steuer, []);
+  assert.ok(blatt.bedingungen[0].includes("kostenfreien Testphase bis zum 31.05.2099"), blatt.bedingungen[0]);
+  const m = kolleginnenBestellMailTexte({ ...b, id: r.bestellId }, { cid: "p", unterschriebenAmMs: Date.now() });
+  assert.ok(m.intern.includes("Kostenfreie Testphase bis 31.05.2099") && m.intern.includes("Festpreis 0 €") && m.intern.includes("herausnehmen"), m.intern);
+  assert.ok(m.kunde.includes("Kostenfreie Testphase bis 31.05.2099"), m.kunde);
+  const st = await einrichtung("p", { aktion: "kolleginnen" }, { deps: a.deps });
+  assert.deepEqual(st.testphase, { bis, ab: "2099-06-01" }); assert.ok(st.sagen.includes("kostenfreien Testphase"), st.sagen);
+});
+
+await t("Ohne Testphase bleibt beim Bestellen alles wie bisher", async () => {
+  const a = attrappe({ tarif: "kolleginnen", kolleginnen: { clara: { aktiv: true, seit: "2026-12-01" } } });
+  const v = await freischalten("p", { kollegin: "julia", userId: "u1" }, a.deps);
+  assert.equal(v.preisJetzt, undefined); assert.equal(v.testphase, undefined); assert.ok(!v.sagen.includes("Testphase"), v.sagen);
+  const r = await freischalten("p", { kollegin: "julia", bestaetigt: true, userId: "u1" }, a.deps);
+  assert.equal(a.daten.bestellungen[r.bestellId].testphaseBis, undefined);
+  assert.equal(r.card.blatt.posten[0].klein, "netto im Monat");
+  assert.equal((await einrichtung("p", { aktion: "kolleginnen" }, { deps: a.deps })).testphase, undefined);
+});
+
 console.log(`kolleginnen: ${ok} ok`);

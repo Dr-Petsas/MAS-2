@@ -165,7 +165,7 @@ export async function firestoreDeps() {
     },
     async bestellungAbschliessen(cid, id, x) {
       const probe = process.env.MAS_BESTELLEN_PROBE === "1";
-      const { kolleginnenStatus, kolleginnenBestellMailTexte, bestellKarte } = await import("./kolleginnen.js");
+      const { kolleginnenStatus, kolleginnenBestellMailTexte, bestellKarte, testphaseBuchung } = await import("./kolleginnen.js");
       const bref = client(cid).collection("modulBestellungen").doc(id);
       const ref = client(cid).collection("settings").doc("billing");
       const kalender = await this.alleKalender(cid);
@@ -178,7 +178,9 @@ export async function firestoreDeps() {
         const status = kolleginnenStatus(billing, kalender);
         const neu = (b.kolleginnen || []).filter((p) => !status[p.id]?.gebucht);
         if (!probe && neu.length) {
-          tx.set(ref, { kolleginnen: Object.fromEntries(neu.map((p) => [p.id, { aktiv: true, seit: x.tag, quelle: "clara", gebuchtVon: b.userId }])) }, { merge: true });
+          // Testphase (kolleginnen.js testphaseVon): die neue Kollegin steht mit Festpreis 0 in der Abrechnung der Plattform.
+          const frei = testphaseBuchung(b, x.tag);
+          tx.set(ref, { kolleginnen: Object.fromEntries(neu.map((p) => [p.id, { aktiv: true, seit: x.tag, quelle: "clara", gebuchtVon: b.userId, ...frei }])) }, { merge: true });
         }
         tx.set(bref, { status: "unterschrieben", unterschrift: x.bild, unterschriebenAmMs: x.amMs, unterschriebenVon: b.userId, freigeschaltet: neu.map((p) => p.id), freigeschaltetAb: x.tag }, { merge: true });
         return { b, neu, doppelt: false };
