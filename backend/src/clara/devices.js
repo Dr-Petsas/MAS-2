@@ -742,3 +742,14 @@ export async function callOperator(clientId, operatorId, { reason = "", publicBa
   }
   return { ok: sent > 0, sent, failed };
 }
+
+// Begruessung der Clara V8 (clara/begruessung.js, 07.12.2026): wie oft hat sich Clara an diesem Handy schon vorgestellt?
+export async function geraetLesen(clientId, deviceId) {
+  if (!s(deviceId)) return null;
+  const snap = await devicesCol(clientId).doc(s(deviceId)).get();
+  return snap.exists ? snap.data() : null;
+}
+export async function vorstellungZaehlen(clientId, deviceId) {
+  if (!s(deviceId)) return;
+  await devicesCol(clientId).doc(s(deviceId)).update({ claraVorstellungen: admin.firestore.FieldValue.increment(1), claraVorgestelltAmMs: Date.now() });
+}

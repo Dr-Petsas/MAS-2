@@ -556,6 +556,33 @@ router.get("/clara/operator", async (req, res) => {
 });
 
 
+// Begruessung der Clara V8: Vorname der sprechenden Person und, bei den ersten zwei Gespraechen am gekoppelten
+// Handy, die Vorstellung (clara/begruessung.js, Michael 07.12.2026).
+router.get("/clara/begruessung", async (req, res) => {
+  try {
+    const clientId = resolveClientId(req);
+    if (!(await assertAppEnabled(clientId, "clara"))) {
+      return res.status(403).json({ error: "clara_not_entitled", clientId });
+    }
+    const { begruessungFuer, begruessungDeps } = await import("../clara/begruessung.js");
+    res.json(await begruessungFuer(clientId, await begruessungDeps()));
+  } catch (e) {
+    res.status(400).json({ error: String(e?.message || e) });
+  }
+});
+router.post("/clara/begruessung/gesagt", async (req, res) => {
+  try {
+    const clientId = resolveClientId(req);
+    if (!(await assertAppEnabled(clientId, "clara"))) {
+      return res.status(403).json({ error: "clara_not_entitled", clientId });
+    }
+    const { vorstellungGesagt, begruessungDeps } = await import("../clara/begruessung.js");
+    res.json(await vorstellungGesagt(clientId, await begruessungDeps()));
+  } catch (e) {
+    res.status(400).json({ error: String(e?.message || e) });
+  }
+});
+
 // --- Praxis-Verzeichnis (Kollegen mit Kontaktdaten) -----------------------
 // Chef 27.07.2026: "Koennen wir alle Aerzte, Telefonnummer und E-Mails
 // permanent speichern?" Genau dafuer. Von Hand gepflegt, wird von keinem
