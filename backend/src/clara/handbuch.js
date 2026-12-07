@@ -18,6 +18,10 @@ const s = (x) => (x == null ? "" : String(x).trim());
 const INDEX_URL = s(process.env.HANDBUCH_INDEX_URL) || "https://help.pickadoc.de/handbuch-index.json";
 const INDEX_DATEI = s(process.env.HANDBUCH_INDEX_DATEI) || "F:/pickadoc-live-base-main/help/handbuch-index.json";
 const CACHE_MS = 30 * 60 * 1000;
+// Schalter fuer den Teil, der die neue Hilfe (help.pickadoc.de) und die Karte in der App braucht: Links aufs
+// Handbuch und "am PC zeigen". Solange beides nicht veroeffentlicht ist (HANDBUCH_HILFE_LIVE != 1), erklaert Clara
+// nur und legt die Schritte aufs Handy; sie bietet keinen PC an und verlinkt keine Seiten, die es noch nicht gibt.
+export function hilfeLive() { return s(process.env.HANDBUCH_HILFE_LIVE) === "1"; }
 let _index = null;
 let _geladen = 0;
 
@@ -127,7 +131,7 @@ const MIN_PUNKTE = 3;
  * Antwort fuer Clara. frage = was der Nutzer wissen will.
  * Liefert { ok, status, sagen, context?, card?, fuehrung? }.
  */
-export function nachschlagen(idx, frage, { bereich = "" } = {}) {
+export function nachschlagen(idx, frage, { bereich = "", live = hilfeLive() } = {}) {
   if (!idx) return { ok: false, status: "fehler", sagen: "Das Handbuch kann ich gerade nicht öffnen. Versuch es gleich noch einmal." };
   const alle = suchen(idx, frage, { bereich });
   const abschn = alle.filter((t) => t.art === "abschnitt");
@@ -149,8 +153,17 @@ export function nachschlagen(idx, frage, { bereich = "" } = {}) {
     "Aus dem Pickadoc-Handbuch (nur dieses Wissen verwenden, nichts dazuerfinden; kurz, in du, in eigenen Worten, " +
       "Knopfnamen woertlich; ist etwas als ungeprueft markiert, sag dazu, dass es noch nicht geprueft ist):",
     ...gewaehlt.map((t) => `### ${t.a.artikel} › ${t.a.titel}${t.a.stand === "ungeprueft" ? " (ungeprueft)" : ""}\n${t.a.text.slice(0, 1800)}`),
-    fTreffer ? `Es gibt dazu eine Fuehrung am Bildschirm: "${fTreffer.titel}" (id ${fTreffer.id}). Biete an: "Soll ich es dir am PC zeigen?" Sagt er ja, rufe handbuch_nachschlagen mit aktion zeigen und fuehrung ${fTreffer.id}.` : "",
+    fTreffer && live ? `Es gibt dazu eine Fuehrung am Bildschirm: "${fTreffer.titel}" (id ${fTreffer.id}). Biete an: "Soll ich es dir am PC zeigen?" Sagt er ja, rufe handbuch_nachschlagen mit aktion zeigen und fuehrung ${fTreffer.id}.` : "",
+    fTreffer && !live ? "Die Schritte stehen auf dem Handy. Biete NICHT an, es am PC zu zeigen." : "",
   ].filter(Boolean).join("\n\n");
+  if (!live) {
+    return {
+      ok: true, status: "ok",
+      sagen: `Im Handbuch steht dazu „${erster.a.titel}“.`,
+      context: kontext.slice(0, 5500),
+      card: fTreffer ? ohneLinks(schritteKarte(fTreffer)) : { kind: "handbuch", tag: "Handbuch", title: erster.a.titel, subtitle: erster.a.artikel, items: [] },
+    };
+  }
   return {
     ok: true, status: "ok",
     sagen: `Im Handbuch steht dazu „${erster.a.titel}“.`,
@@ -184,9 +197,12 @@ export function schritteKarte(f) {
  * Fuehrungswunsch fuer den Sprecher anlegen. deps.anlegen(clientId, doc) schreibt (Firestore; in Tests Attrappe).
  * userId = Plattform-Nutzer des Sprechers am gekoppelten Geraet. Ohne userId geht nichts an einen PC.
  */
-export async function zeigen(idx, { clientId, userId, sprecherName = "", fuehrungId }, deps, jetzt = Date.now()) {
+const ohneLinks = (k) => ({ ...k, items: k.items.filter((x) => !x.href) });
+
+export async function zeigen(idx, { clientId, userId, sprecherName = "", fuehrungId }, deps, jetzt = Date.now(), live = hilfeLive()) {
   const f = idx?.roh?.fuehrungen?.find((x) => x.id === s(fuehrungId));
   if (!f) return { ok: false, status: "fehler", sagen: "Diese Führung kenne ich nicht. Sag mir noch einmal, was ich dir zeigen soll." };
+  if (!live) return { ok: true, status: "nur_handy", card: ohneLinks(schritteKarte(f)), sagen: `Am PC kann ich es dir noch nicht zeigen. Die Schritte für „${f.titel}“ stehen hier auf dem Handy.` };
   const karte = schritteKarte(f);
   if (!s(userId)) {
     return {

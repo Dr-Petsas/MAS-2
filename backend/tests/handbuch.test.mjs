@@ -1,6 +1,7 @@
 // Handbuch nachschlagen + Fuehrung am richtigen PC (07.12.2026). Start: node backend/tests/handbuch.test.mjs
 // Ohne Firestore: der Index kommt aus einer Attrappe, das Anlegen des Fuehrungswunsches auch.
 import assert from "node:assert/strict";
+process.env.HANDBUCH_HILFE_LIVE = "1";
 const H = await import("../src/clara/handbuch.js");
 
 let ok = 0;
@@ -77,5 +78,17 @@ await t("echter Index: typische Fragen treffen", async () => {
     assert.equal(r.status, "ok", f);
     assert.match(`${r.card.title} ${r.context.slice(0, 600)}`, muster, f);
   }
+});
+await t("ohne veröffentlichte Hilfe: kein PC, keine Links, Schritte aufs Handy", async () => {
+  H.indexSetzen(idx);
+  const I2 = await H.indexLaden();
+  const r = H.nachschlagen(I2, "Wie ändere ich den SMS Absender?", { live: false });
+  assert.doesNotMatch(r.context, /aktion zeigen/);
+  assert.match(r.context, /NICHT/);
+  assert.ok(r.card.items.every((x) => !x.href));
+  let angelegt = 0;
+  const z = await H.zeigen(I2, { clientId: "c1", userId: "u7", fuehrungId: "sms.senderName.change" }, { anlegen: async () => { angelegt += 1; return "x"; } }, Date.now(), false);
+  assert.equal(angelegt, 0);
+  assert.equal(z.status, "nur_handy");
 });
 console.log(`handbuch: ${ok} ok`);
