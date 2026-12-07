@@ -537,4 +537,19 @@ await t("Video-Credits: Karten und Mailtexte", async () => {
   assert.equal(m.betreff, "2.500 Video-Credits");
 });
 
+await t("praxisart: ohne Angabe und bei Zahn-Fachrichtungen Zahnarztpraxis, sonst der Name der Fachrichtung", async () => {
+  const { praxisart, kolleginnenStand } = await import("../src/clara/einrichtung/kolleginnen.js");
+  assert.deepEqual(praxisart(""), { zahn: true });
+  assert.deepEqual(praxisart("zahnmedizin"), { zahn: true });
+  assert.deepEqual(praxisart("Kieferorthopädie"), { zahn: true });
+  assert.deepEqual(praxisart("Dermatologie"), { zahn: false, name: "Dermatologie" });
+  assert.deepEqual(praxisart("gynaekologie"), { zahn: false, name: "Gynäkologie" });
+  const d = { billingLesen: async () => null, alleKalender: async () => [], fachrichtung: async () => "Dermatologie" };
+  assert.deepEqual((await kolleginnenStand("p", {}, d)).praxisart, { zahn: false, name: "Dermatologie" });
+  // Laesst sich die Fachrichtung nicht lesen, bleibt es bei der Zahnarztpraxis und der Stand kommt trotzdem.
+  const kaputt = { ...d, fachrichtung: async () => { throw new Error("weg"); } };
+  assert.deepEqual((await kolleginnenStand("p", {}, kaputt)).praxisart, { zahn: true });
+  assert.deepEqual((await kolleginnenStand("p", {}, { billingLesen: d.billingLesen, alleKalender: d.alleKalender })).praxisart, { zahn: true });
+});
+
 console.log(`kolleginnen: ${ok} ok`);

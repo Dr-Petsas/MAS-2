@@ -288,12 +288,29 @@ export async function behandlerFuerPreis(cid, d) {
   }
 }
 
+const FACH_NAMEN = { gynaekologie: "Gynäkologie", dermatologie: "Dermatologie", allgemeinmedizin: "Allgemeinmedizin", orthopaedie: "Orthopädie", paediatrie: "Kinderheilkunde" };
+
+/**
+ * Was fuer eine Praxis ist das? Michael 07.12.2026: Blessing (Hautarzt) und Ruether (Frauenaerztin) bekommen Clara;
+ * ihr Grundtext sagt "Zahnarztpraxis". Clara V8 bekommt die Tatsache mit dem Team-Stand. Ohne Angabe: Zahnarztpraxis
+ * (wie bisher, derselbe Default wie bei Lena). `name` nur fuer Nicht-Zahnarztpraxen.
+ */
+export function praxisart(fachrichtung) {
+  const roh = s(fachrichtung);
+  const klein = roh.toLowerCase();
+  if (!klein || ["zahn", "dental", "kfo", "kiefer", "mkg", "oralchir", "parodont", "prophyl"].some((w) => klein.includes(w))) return { zahn: true };
+  return { zahn: false, name: FACH_NAMEN[klein] || roh.charAt(0).toUpperCase() + roh.slice(1) };
+}
+
 /**
  * aktion "kolleginnen": wer ist im Team, wer nicht, mit Preis. Clara V8 liest es beim Gespraechsbeginn und sperrt danach
  * Faehigkeiten nicht gebuchter Kolleginnen (nur wenn `sperre`). Lesen darf jeder.
  */
 export async function kolleginnenStand(cid, body, d) {
-  const { billing, status, behandler } = await lage(cid, d);
+  const [{ billing, status, behandler }, fach] = await Promise.all([
+    lage(cid, d),
+    d.fachrichtung ? Promise.resolve().then(() => d.fachrichtung(cid)).catch(() => "") : "",
+  ]);
   const sperre = sperreAktiv(cid, billing);
   const team = Object.fromEntries(KOLLEGIN_IDS.map((id) => [id, status[id].gebucht]));
   const liste = KOLLEGIN_IDS.map((id) => ({ id, name: KOLLEGINNEN[id].name, aufgabe: KOLLEGINNEN[id].aufgabe, rolle: KOLLEGINNEN[id].rolle, gebucht: team[id], preis: kolleginPreis(id, behandler) }));
@@ -312,7 +329,7 @@ export async function kolleginnenStand(cid, body, d) {
     const alle = await d.bestellungenSeit(cid, jetzt - BESTELLUNG_GILT_MS).catch(() => null);
     if (alle) wartet = alle.filter((b) => b && b.status === "wartet" && jetzt - (Number(b.amMs) || 0) <= BESTELLUNG_GILT_MS).length;
   }
-  return { ok: true, status: "ok", sperre, tarif: tarifVon(billing), behandler, team, kolleginnen: liste, gesperrt: billing.gesperrt === true, ...(wartet === undefined ? {} : { wartet }), sagen };
+  return { ok: true, status: "ok", sperre, tarif: tarifVon(billing), behandler, team, kolleginnen: liste, gesperrt: billing.gesperrt === true, praxisart: praxisart(fach), ...(wartet === undefined ? {} : { wartet }), sagen };
 }
 
 /** Welche Kolleginnen meint die Bestellung? `kollegin` und dazu beliebig viele in `weitere`. */

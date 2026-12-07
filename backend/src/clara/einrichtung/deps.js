@@ -123,6 +123,11 @@ export async function firestoreDeps() {
       const x = await client(cid).collection("settings").doc("billing").get();
       return x.exists ? x.data() : null;
     },
+    // Fachrichtung der Praxis (dieselbe Quelle wie Lena): Clara V8 spricht sonst jede Praxis als Zahnarztpraxis an.
+    async fachrichtung(cid) {
+      const { getClientSpecialty } = await import("../../lena/specialty.js");
+      return getClientSpecialty(cid);
+    },
     async alleKalender(cid) {
       const locs = await client(cid).collection("locations").get();
       const out = [];
