@@ -152,6 +152,30 @@ await t("Kopplung: Notaus MAS_PROFIL_BINDUNG=0 gibt den QR-Code wie vorher", asy
   }
 });
 
+await t("Zugangsschutz: ohne Schalter bekommt jeder die Sitzung wie bisher", async () => {
+  assert.equal(B.sitzungVonAussenErlaubt({ herkunft: "tunnel", auth: { kind: "public" }, erkannt: false, env: {} }), true);
+  assert.equal(B.sitzungVonAussenErlaubt({ herkunft: "tunnel", auth: { kind: "public" }, erkannt: false, env: { MAS_SITZUNG_NUR_BEKANNT: "0" } }), true);
+});
+
+await t("Zugangsschutz an: von aussen nur mit gueltigem Geraet, gueltiger PIN oder Anmeldung", async () => {
+  const env = { MAS_SITZUNG_NUR_BEKANNT: "1" };
+  for (const kind of ["public", "anon", undefined]) {
+    assert.equal(B.sitzungVonAussenErlaubt({ herkunft: "tunnel", auth: kind ? { kind } : undefined, erkannt: false, env }), false, String(kind));
+  }
+  assert.equal(B.sitzungVonAussenErlaubt({ herkunft: "tunnel", auth: { kind: "public" }, erkannt: true, env }), true);
+  assert.equal(B.sitzungVonAussenErlaubt({ herkunft: "tunnel", auth: { kind: "user" }, erkannt: false, env }), true);
+  assert.equal(B.sitzungVonAussenErlaubt({ herkunft: "tunnel", auth: { kind: "service" }, erkannt: false, env }), true);
+  // Nur ein echtes true zaehlt als erkannt, kein Objekt und kein Text.
+  assert.equal(B.sitzungVonAussenErlaubt({ herkunft: "tunnel", auth: { kind: "public" }, erkannt: "ja", env }), false);
+});
+
+await t("Zugangsschutz an: dieser Rechner und das Praxisnetz bleiben frei (Clara V8, Proben)", async () => {
+  const env = { MAS_SITZUNG_NUR_BEKANNT: "1" };
+  assert.equal(B.sitzungVonAussenErlaubt({ herkunft: "lokal", auth: { kind: "public" }, erkannt: false, env }), true);
+  assert.equal(B.sitzungVonAussenErlaubt({ herkunft: "netz", auth: { kind: "public" }, erkannt: false, env }), true);
+  assert.ok(!/\b(Sie|Ihnen)\b/.test(B.GERAET_NOETIG), B.GERAET_NOETIG);
+});
+
 P._setBillingLaden(null);
 console.log(`profilBindung: ${ok} Pruefungen bestanden`);
 process.exit(0);

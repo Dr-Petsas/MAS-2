@@ -66,3 +66,22 @@ export async function gespraechSperre({ clientId, planrProfil, ladeBooking, stan
   const e = await sitzungsEntscheidung({ clientId, gewuenscht: "", planrProfil, ladeBooking, standardClient, standardProfil: "standard" });
   return e.gesperrt ? { error: e.error, message: e.message } : null;
 }
+
+export const GERAET_NOETIG = "Dieses Gerät ist für Clara nicht gekoppelt. Bitte kopple es zuerst in Pickadoc unter Einstellungen, Geräte.";
+
+/**
+ * Wer bekommt von aussen eine Clara-Sitzung? (07.12.2026, Michael: "Wie ist sichergestellt, dass nur 2 Claras pro
+ * Lizenz laufen?") Die Zwei-Geraete-Regel gilt beim Koppeln; /clara/session gab die Sitzung aber auch ganz ohne
+ * Geraet heraus, wenn nur die Kennung der Praxis mitkam. Mit dem Schalter MAS_SITZUNG_NUR_BEKANNT=1 gibt es am Tunnel
+ * eine Sitzung nur noch mit gueltig gekoppeltem Geraet, gueltiger PIN oder Anmeldung. Dieser Rechner und das
+ * Praxisnetz bleiben, wie sie sind (Clara V8, Proben, Waechter). Reine Entscheidung; ohne Schalter wie bisher.
+ *   herkunft  "tunnel" | "lokal" | "netz" (zugang.js)
+ *   auth      req.auth ({ kind })
+ *   erkannt   true, wenn Geraet oder PIN geprueft und gueltig sind
+ */
+export function sitzungVonAussenErlaubt({ herkunft, auth, erkannt, env = process.env }) {
+  if (String(env.MAS_SITZUNG_NUR_BEKANNT || "").trim() !== "1") return true;
+  if (herkunft !== "tunnel") return true;
+  if (auth?.kind === "user" || auth?.kind === "service") return true;
+  return erkannt === true;
+}

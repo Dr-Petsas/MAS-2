@@ -36,7 +36,8 @@ import { getAssistantName } from "../shared/rufname.js";
 import { CLARA_PROFILE_ID, DEFAULT_CLIENT_ID, PUBLIC_BASE_URL, qmRoute, resolveClientId } from "./_shared.js";
 import { loadBooking } from "../clara/booking.js";
 import { sitzungsProfil } from "../hkp/planrClara.js";
-import { sitzungsEntscheidung } from "../clara/profilBindung.js";
+import { sitzungsEntscheidung, sitzungVonAussenErlaubt, GERAET_NOETIG } from "../clara/profilBindung.js";
+import { herkunft } from "../zugang.js";
 
 const router = express.Router();
 // __dirname zeigt wie vor dem Split auf src/ (routes/ liegt eine Ebene tiefer).
@@ -458,28 +459,33 @@ router.post("/clara/session", async (req, res) => {
         && nurV8Gesperrt({ ziel, booking: await loadBooking(clientId).catch(() => null) })) {
       return res.status(503).json({ error: "clara_gerade_nicht_da", message: GERADE_NICHT_DA, clientId });
     }
-    const session = await createClaraSession({ clientId, profileId, pipeline, ziel });
     // Optional identification — two PIN-less-friendly paths:
     //   a) paired phone: deviceId + deviceKey (from the QR pairing) resolve the
     //      operator without any typing — that's the "Clara ruft an" flow;
     //   b) personal PIN (car / shared devices) as before.
+    // Geprueft wird VOR dem Ausstellen der Sitzung (07.12.2026): mit MAS_SITZUNG_NUR_BEKANNT=1 gibt es von aussen
+    // ohne gueltiges Geraet, gueltige PIN oder Anmeldung keine Sitzung mehr (profilBindung.sitzungVonAussenErlaubt).
     let operator = null;
     let pinError = null;
+    let erkannter = null;
     const deviceId = (req.body?.deviceId || "").trim();
     const deviceKey = (req.body?.deviceKey || "").trim();
     const pin = (req.body?.pin || "").trim();
     if (deviceId && deviceKey) {
-      const op = await identifyByDevice(clientId, deviceId, deviceKey);
-      if (op) { await setOperator(clientId, op); operator = { name: op.name, role: op.role }; }
-      else { pinError = "device_invalid"; }
+      erkannter = await identifyByDevice(clientId, deviceId, deviceKey);
+      if (!erkannter) pinError = "device_invalid";
     } else if (pin) {
-      const op = await identifyByPin(clientId, pin);
-      if (op) { await setOperator(clientId, op); operator = { name: op.name, role: op.role }; }
+      erkannter = await identifyByPin(clientId, pin);
       // Be honest: a wrong PIN must NOT silently fall back to an anonymous
       // operator (which would give the wrong role-scoped briefing). The token is
       // still minted so the channel works, but the UI shows the PIN was rejected.
-      else { pinError = "pin_invalid"; }
+      if (!erkannter) pinError = "pin_invalid";
     }
+    if (!sitzungVonAussenErlaubt({ herkunft: herkunft(req), auth: req.auth, erkannt: !!erkannter })) {
+      return res.status(403).json({ error: "geraet_noetig", message: GERAET_NOETIG, clientId, pinError });
+    }
+    const session = await createClaraSession({ clientId, profileId, pipeline, ziel });
+    if (erkannter) { await setOperator(clientId, erkannter); operator = { name: erkannter.name, role: erkannter.role }; }
     res.json({ ok: true, ...session, operator, pinError });
   } catch (e) {
     res.status(400).json({ error: String(e?.message || e) });
