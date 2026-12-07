@@ -18,7 +18,9 @@ $LogDir = 'F:\MAS-2\logs'
 $Leerlauf = @('/clara/devices', '/remote/pending', '/health', '/planr/berechtigung', '/planr/hkp', '/planr/entwuerfe',
               '/clara/qm/calendar', '/brain/tagesliste', '/clara-switch/status',
               # Nur lesend (04.12.2026): Zaehler der Verbesserungs-Zentrale (alle 2 min) und PlanR-Konto-Abfrage.
-              '/improve/zentrale/anzahl', '/planr/konto')
+              '/improve/zentrale/anzahl', '/planr/konto',
+              # Nur lesend (07.12.2026): iPad-App fragt alle 10 s Ruf-Name und gesperrte Kolleginnen ab.
+              '/clara/assistant-name')
 
 function Raeume {
     $py = 'F:\Clara-V8\.venv\Scripts\python.exe'
