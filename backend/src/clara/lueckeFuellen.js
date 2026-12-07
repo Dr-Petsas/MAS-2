@@ -672,8 +672,11 @@ export function passendSatz(fund, { namenJeGrund = 3 } = {}) {
   return `${kopf} Der jüngste Anlass steht vorn. ${gruende.join(". ")}.${mehr}`;
 }
 
-/** Clara darf Lisa fuer eine Luecke beauftragen (Michael 07.12.2026). MAS_LUECKE_LISA=0 schaltet zurueck auf gesperrt. */
-export const lisaStartAn = () => process.env.MAS_LUECKE_LISA !== "0";
+/**
+ * Clara darf Lisa fuer eine Luecke beauftragen (Michael 07.12.2026). Erst mit MAS_LUECKE_LISA=1 (Schalter fuer den
+ * Live-Gang auf Michaels Wort); sonst bleibt der Start gesperrt wie bisher, auch nach einem Neustart.
+ */
+export const lisaStartAn = () => process.env.MAS_LUECKE_LISA === "1";
 
 export const NICHTS_ANGELEGT_LISA = "Es ist nichts angelegt und niemand wird angerufen: besprochen wird nur die Auswahl. "
   + "Will der Arzt, dass Lisa die Vorschlaege fuer diese Luecke anruft: aktion start mit derselben Luecke. Das zeigt zuerst, wen Lisa "
