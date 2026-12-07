@@ -5,6 +5,7 @@ import { zimmerPlan } from "../clara/zimmerPlan.js";
 import { konter } from "../clara/replyr/konter.js";
 import { optimieren } from "../hkp/optimieren.js";
 import { webSuche } from "../clara/websuche.js";
+import { indexLaden as handbuchIndex, nachschlagen as handbuchNachschlagen, zeigen as handbuchZeigen } from "../clara/handbuch.js";
 import express from "express";
 import { completeTask } from "../tools/createTask.js";
 import { assertAppEnabled, getBilling } from "../entitlements.js";
@@ -860,6 +861,32 @@ router.post("/tools/replyr-konter", async (req, res) => {
   } catch (e) {
     log.error?.("replyr-konter", { err: String(e?.message || e) });
     res.status(500).json({ ok: false, message: "Das ReplyR-Wissen konnte ich gerade nicht lesen." });
+  }
+});
+
+// Handbuch nachschlagen und am richtigen PC zeigen (Michael 07.12.2026). Wissen = help.pickadoc.de
+// (handbuch-index.json); je Frage nur die passenden Abschnitte. "zeigen" legt einen Fuehrungswunsch NUR fuer den
+// Sprecher am gekoppelten Geraet an (getOperator, nie aus dem Koerper); ohne bekannten Sprecher nur das Handy.
+router.post("/tools/handbuch", async (req, res) => {
+  try {
+    const clientId = resolveClientId(req);
+    if (!(await assertAppEnabled(clientId, "clara"))) return res.status(403).json({ error: "clara_not_entitled", clientId });
+    const b = req.body || {};
+    const idx = await handbuchIndex();
+    const antwort = (r) => res.json({ ok: r.ok !== false, status: r.status, message: r.sagen,
+      ...(r.context ? { context: r.context } : {}), ...(r.card ? { card: r.card } : {}), anrede: "du" });
+    if (String(b.aktion || "") === "zeigen") {
+      const op = await getOperator(clientId).catch(() => null);
+      const r = await handbuchZeigen(idx, { clientId, userId: op?.userId || "", sprecherName: op?.name || "", fuehrungId: b.fuehrung }, {
+        anlegen: async (cid, doc) => (await admin.firestore().collection("clients").doc(cid).collection("mas_fuehrung")
+          .add({ ...doc, erstellt: FieldValue.serverTimestamp() })).id,
+      });
+      return antwort(r);
+    }
+    return antwort(handbuchNachschlagen(idx, String(b.frage || ""), { bereich: String(b.bereich || "") }));
+  } catch (e) {
+    log.error?.("handbuch", { err: String(e?.message || e) });
+    res.json({ ok: false, message: "Das Handbuch kann ich gerade nicht öffnen. Versuch es gleich noch einmal." });
   }
 });
 
