@@ -336,12 +336,19 @@ export function praxisart(fachrichtung) {
   return { zahn: false, name: FACH_NAMEN[klein] || roh.charAt(0).toUpperCase() + roh.slice(1) };
 }
 
+/** Praxen, in denen die iPad-Apps gesperrte Kolleginnen ausgrauen: Thaler, Blessing. */
+export const IPAD_SPERRE_PRAXEN = ["7tTnJZfJkb801r2rmYed", "UUJnPzoYPa4yYyzcaGlm"];
+
 /**
  * Kolleginnen, deren Faehigkeiten Clara in dieser Praxis sperrt: Sperre aktiv (sperreAktiv) und nicht gebucht.
  * Dieselbe Regel wie fuer Clara, damit die iPad-App dasselbe zeigt (Michael 07.12.2026: "Kannst du Dokumente sperren
  * vorübergehend", Thaler und Blessing). Ohne Sperre: leere Liste, Bestandspraxen merken nichts.
  */
-export async function gesperrteKolleginnen(cid, d) {
+export async function gesperrteKolleginnen(cid, d, env = process.env) {
+  // Michael 07.12.2026: "Beide aber nur Thaler und Blessing" (Rüther nicht). Liste per MAS_IPAD_SPERRE_PRAXEN
+  // ueberschreibbar ("aus" = nirgends).
+  const liste = s(env.MAS_IPAD_SPERRE_PRAXEN) || IPAD_SPERRE_PRAXEN.join(",");
+  if (liste === "aus" || !liste.split(",").map(s).includes(s(cid))) return [];
   const { billing, status } = await lage(cid, d);
   if (!sperreAktiv(cid, billing)) return [];
   return KOLLEGIN_IDS.filter((id) => !status[id].gebucht);

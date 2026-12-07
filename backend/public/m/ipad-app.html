@@ -155,6 +155,16 @@
     .mode-switch[data-active="doku"] button.is-on {
       background: linear-gradient(135deg, #1a9b8e, var(--lena)); box-shadow: 0 0 22px rgba(15,118,110,.45);
     }
+    /* Lena nicht gebucht (Michael 07.12.2026): Dokumentation ausgegraut mit Schloss, Hinweis beim Antippen. */
+    .mode-switch button.is-locked { opacity: .5; }
+    .mode-switch button.is-locked::after { content: " \1F512"; font-size: .85em; }
+    #lenaSperre { position: fixed; inset: 0; z-index: 9000; display: flex; align-items: center; justify-content: center; background: rgba(5,2,10,.72); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+    #lenaSperre[hidden] { display: none; }
+    #lenaSperre .ls-box { width: min(440px, 88vw); background: #1a1124; border: 1px solid var(--line); border-radius: 22px; padding: 26px 24px 20px; text-align: center; box-shadow: 0 20px 60px rgba(0,0,0,.5); color: var(--ink); }
+    #lenaSperre .ls-orb { width: 54px; height: 54px; margin: 0 auto 14px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, var(--lena-soft), var(--lena)); opacity: .55; display: flex; align-items: center; justify-content: center; font-size: 22px; }
+    #lenaSperre h2 { margin: 0 0 10px; font-size: 1.15rem; }
+    #lenaSperre p { margin: 0 0 12px; color: var(--ink-soft); line-height: 1.45; font-size: .92rem; }
+    #lenaSperre button { margin-top: 6px; border: 0; border-radius: 999px; padding: 11px 26px; font: inherit; font-weight: 700; color: #fff; background: linear-gradient(135deg, var(--magenta), var(--magenta-deep)); cursor: pointer; }
     .clock { font-variant-numeric: tabular-nums; font-weight: 700; font-size: .82rem; color: var(--mute); min-width: 42px; text-align: right; }
     /* touch-action: Ohne diese Zeile wartet das Geraet nach jedem Tippen rund
        eine drittel Sekunde ab, ob ein Doppeltipp zum Zoomen folgt — genau die
@@ -2718,6 +2728,7 @@
       modeSwitch.querySelectorAll("button").forEach((btn) => {
         btn.addEventListener("click", () => {
           const mode = btn.dataset.mode;
+          if (mode === "doku" && window.__lenaGesperrt) { try { window.__zeigeLenaSperre?.(); } catch (_) {} return; }
           if (mode === activeMode) return;
           modeSwitch.querySelectorAll("button").forEach((b) => b.classList.remove("is-on"));
           btn.classList.add("is-on");
@@ -5844,6 +5855,7 @@
 
       async function startRecording() {
         if (recording) return;
+        if (window.__lenaGesperrt) return;
         if (!treatmentIds()) {
           setRecLive("kein Termin gewählt", true);
           setMicActiveLabel("Kein Termin gewählt — erst Patient auf „Termin“ auswählen", true);
@@ -5966,6 +5978,7 @@
 
       async function startRecordingReceiveOnly() {
         if (recording) return;
+        if (window.__lenaGesperrt) return;
         recLocalAt = Date.now();
         await stopMicPreview();
         recording = true; paused = false; seconds = 0; t0 = performance.now();
@@ -6191,5 +6204,41 @@
     })();
   </script>
   <div id="lenaToast" role="status" aria-live="polite"></div>
+  <!-- Lena-Sperre (Michael 07.12.2026): gleiche Regel wie bei Clara, Quelle /clara/assistant-name (Feld gesperrt). -->
+  <div id="lenaSperre" hidden role="dialog" aria-modal="true" aria-labelledby="lenaSperreTitel">
+    <div class="ls-box">
+      <div class="ls-orb">&#128274;</div>
+      <h2 id="lenaSperreTitel">Dokumentation ist noch gesperrt</h2>
+      <p>Lena macht bei euch die Dokumentation im Sprechzimmer, ist aber noch nicht in eurem Team.</p>
+      <p>Sobald Lena gebucht ist, ist die Dokumentation hier sofort frei. Frag dazu einfach Clara.</p>
+      <button type="button">Verstanden</button>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const box = document.getElementById("lenaSperre");
+      window.__zeigeLenaSperre = () => { if (box) box.hidden = false; };
+      box?.querySelector("button")?.addEventListener("click", () => { box.hidden = true; });
+      const qs = new URLSearchParams(location.search);
+      let cid = "";
+      try { cid = (JSON.parse(localStorage.getItem("pickadoc.ipad.v1") || "null")?.clientId || qs.get("c") || "").trim(); } catch (_) { cid = (qs.get("c") || "").trim(); }
+      const anwenden = (liste) => {
+        const zu = Array.isArray(liste) && liste.includes("lena");
+        window.__lenaGesperrt = zu;
+        const btn = document.querySelector('#modeSwitch button[data-mode="doku"]');
+        if (btn) { btn.classList.toggle("is-locked", zu); btn.title = zu ? "Lena ist noch nicht im Team" : ""; }
+        if (zu && document.body.dataset.appMode === "doku") document.querySelector('#modeSwitch button[data-mode="clara"]')?.click();
+      };
+      const laden = () => {
+        if (!cid) return;
+        fetch("/clara/assistant-name?clientId=" + encodeURIComponent(cid), { cache: "no-store" })
+          .then((r) => (r.ok ? r.json() : null))
+          .then((j) => { if (j && Array.isArray(j.gesperrt)) anwenden(j.gesperrt); })
+          .catch(() => {});
+      };
+      laden();
+      setInterval(() => { if (!document.hidden) laden(); }, 10 * 60 * 1000);
+    })();
+  </script>
 </body>
 </html>

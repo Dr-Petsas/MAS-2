@@ -745,7 +745,14 @@ await t("Ohne Testphase bleibt beim Bestellen alles wie bisher", async () => {
 await t("iPad-App: gesperrt nennt nur nicht gebuchte Kolleginnen, und nur wenn Clara sperrt", async () => {
   const { gesperrteKolleginnen } = await import("../src/clara/einrichtung.js");
   const alt = process.env.MAS_KOLLEGINNEN_SPERRE;
+  const altListe = process.env.MAS_IPAD_SPERRE_PRAXEN;
   try {
+    // Nur Praxen auf der Liste (Standard Thaler, Blessing): andere nie gesperrt.
+    delete process.env.MAS_IPAD_SPERRE_PRAXEN;
+    process.env.MAS_KOLLEGINNEN_SPERRE = "p,AWdFeDldR81P3jmiq869,UUJnPzoYPa4yYyzcaGlm";
+    assert.deepEqual(await gesperrteKolleginnen("AWdFeDldR81P3jmiq869", attrappe({}).deps), [], "Rüther bleibt offen");
+    assert.ok((await gesperrteKolleginnen("UUJnPzoYPa4yYyzcaGlm", attrappe({}).deps)).includes("lena"), "Blessing gesperrt");
+    process.env.MAS_IPAD_SPERRE_PRAXEN = "p";
     delete process.env.MAS_KOLLEGINNEN_SPERRE;
     // Bestandspraxis ohne Sperre: nichts gesperrt, auch wenn Lena fehlt.
     assert.deepEqual(await gesperrteKolleginnen("p", attrappe({}).deps), []);
@@ -759,6 +766,7 @@ await t("iPad-App: gesperrt nennt nur nicht gebuchte Kolleginnen, und nur wenn C
     assert.deepEqual(await gesperrteKolleginnen("p", attrappe({ tarif: "kolleginnen" }).deps), []);
   } finally {
     if (alt === undefined) delete process.env.MAS_KOLLEGINNEN_SPERRE; else process.env.MAS_KOLLEGINNEN_SPERRE = alt;
+    if (altListe === undefined) delete process.env.MAS_IPAD_SPERRE_PRAXEN; else process.env.MAS_IPAD_SPERRE_PRAXEN = altListe;
   }
 });
 
