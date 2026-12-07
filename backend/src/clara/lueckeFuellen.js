@@ -547,7 +547,7 @@ export async function bucketKandidaten(clientId, booking, vorhandene, jetzt = Da
  * Anruflisten (Dauer passt, Behandler passt, nicht kuerzlich kontaktiert, kein Spam-Risiko),
  * aber ohne etwas zu speichern.
  */
-export async function passendFuerLuecke(clientId, { date, calendarId, startMin, minutes, besuchsgrund = "", nurAbsager = false, anlassFuer = [], ausser = [] } = {}) {
+export async function passendFuerLuecke(clientId, { date, calendarId, startMin, minutes, besuchsgrund = "", nurAbsager = false, anlassFuer = [], ausser = [], aeltesteZuerst = false } = {}) {
   const booking = await loadBooking(clientId).catch(() => null);
   if (!booking?.locationId) return { ok: false, reason: "no_booking_config", gruppen: [], gesamt: 0 };
   const dauer = Number(minutes) || 0;
@@ -603,6 +603,9 @@ export async function passendFuerLuecke(clientId, { date, calendarId, startMin, 
     const weg = new Set(ausser.map(s));
     passend = passend.filter((c) => !weg.has(s(c.patientId)));
   }
+  // Clara und Lisa (Michael 07.12.2026: "Ja immer die ältesten. Und lass den Limit mit 100 weg. Anrufen bis erledigt"):
+  // wer am laengsten nicht da war zuerst, ohne Kappung je Besuchsgrund. Die Maske bleibt bei juengster Anlass zuerst.
+  if (aeltesteZuerst) passend = [...passend].sort((a, b) => (Number(b.overdueDays) || 0) - (Number(a.overdueDays) || 0));
   const gruppen0 = nachBesuchsgrund(passend);
   let gruppen = besuchsgrundWaehlen(gruppen0, besuchsgrund);
   // Gezaehlt werden alle, mitgeliefert je Besuchsgrund nur die vordersten (juengster Anlass zuerst).
@@ -611,7 +614,7 @@ export async function passendFuerLuecke(clientId, { date, calendarId, startMin, 
   const gezaehlt = passend.filter((c) => gewaehlt.has(s(c.patientId)));
   const absagerZahl = gezaehlt.filter(hatAbgesagt).length;
   const juengst = gezaehlt.filter((c) => !hatAbgesagt(c) && (Number(c.overdueDays) || 0) <= 730).length;
-  gruppen = gruppen.map((g) => ({ ...g, patienten: g.patienten.slice(0, JE_GRUND) }));
+  if (!aeltesteZuerst) gruppen = gruppen.map((g) => ({ ...g, patienten: g.patienten.slice(0, JE_GRUND) }));
   // Anlass-Abgleich Praxisprogramm gegen Terminhistorie; `anlassFuer`: Patienten, die die Maske zuerst geprueft haben will.
   if (anlassAn(clientId)) gruppen = await anlassAbgleichen(clientId, gruppen, { zuerst: anlassFuer });
   const calendar = (booking.calendars || []).find((c) => c.id === s(calendarId));

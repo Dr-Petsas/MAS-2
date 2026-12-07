@@ -49,10 +49,10 @@ async function inLaufendenAktionen(clientId, locationId) {
 /** Pool fuer eine Luecke, frisch gelesen. */
 export async function poolFuer(clientId, luecke, { angerufen = [], frueher = [], belegt = [] } = {}) {
   const passend = await passendFuerLuecke(clientId, {
-    date: luecke.date, calendarId: luecke.calendarId, startMin: luecke.startMin, minutes: luecke.minutes, ausser: angerufen,
+    date: luecke.date, calendarId: luecke.calendarId, startMin: luecke.startMin, minutes: luecke.minutes, ausser: angerufen, aeltesteZuerst: true,
   });
   if (!passend.ok) return [];
-  return poolFuerRunde(kandidatenFuerLisa(passend.gruppen, 500), { angerufen, frueher, belegt });
+  return poolFuerRunde(kandidatenFuerLisa(passend.gruppen, Infinity), { angerufen, frueher, belegt });
 }
 
 function rundenAuftrag(z, luecke, patienten, jetzt) {

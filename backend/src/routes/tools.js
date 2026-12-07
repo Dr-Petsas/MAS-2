@@ -3171,6 +3171,7 @@ router.post("/tools/luecke-fuellen", async (req, res) => {
       date: gap.date, calendarId: gap.calendarId, startMin: gap.startMin, minutes: gap.minutes,
       besuchsgrund: req.body?.visitMotiveName,
       nurAbsager: req.body?.onlyMissed === true || req.body?.onlyMissed === "true",
+      aeltesteZuerst: true,
     });
     if (start) {
       if (!passend.ok || !passend.gesamt) return res.json({ ok: true, gestartet: false, message: `${passendSatz(passend)} Angelegt ist nichts.` });
