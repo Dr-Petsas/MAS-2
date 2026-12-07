@@ -547,7 +547,7 @@ export async function bucketKandidaten(clientId, booking, vorhandene, jetzt = Da
  * Anruflisten (Dauer passt, Behandler passt, nicht kuerzlich kontaktiert, kein Spam-Risiko),
  * aber ohne etwas zu speichern.
  */
-export async function passendFuerLuecke(clientId, { date, calendarId, startMin, minutes, besuchsgrund = "", nurAbsager = false, anlassFuer = [] } = {}) {
+export async function passendFuerLuecke(clientId, { date, calendarId, startMin, minutes, besuchsgrund = "", nurAbsager = false, anlassFuer = [], ausser = [] } = {}) {
   const booking = await loadBooking(clientId).catch(() => null);
   if (!booking?.locationId) return { ok: false, reason: "no_booking_config", gruppen: [], gesamt: 0 };
   const dauer = Number(minutes) || 0;
@@ -597,6 +597,11 @@ export async function passendFuerLuecke(clientId, { date, calendarId, startMin, 
     passend = gegenTermineGeprueft(mitAbstand, await naechsteTermine(clientId, booking.locationId));
   } catch (e) {
     log.warn("luecke.termine_nicht_lesbar", { clientId, error: String(e?.message || e) });
+  }
+  // `ausser`: wer in diesem Zeitraum schon angerufen wurde (Kalender fuellen, Michael 07.12.2026), vor der Kappung je Grund.
+  if (ausser.length) {
+    const weg = new Set(ausser.map(s));
+    passend = passend.filter((c) => !weg.has(s(c.patientId)));
   }
   const gruppen0 = nachBesuchsgrund(passend);
   let gruppen = besuchsgrundWaehlen(gruppen0, besuchsgrund);

@@ -71,6 +71,8 @@ import { liveBookingConfigured } from "../lisa/agentTools.js";
 import { appendEvent, queryRecent } from "../brain/eventStore.js";
 import { resolvePatientSubject } from "../brain/identity.js";
 import { lueckenFinden, lueckenMitAusblick, tagGesprochen as lueckenTag, lueckeZurUhrzeit, passendFuerLuecke, lueckenSatz, passendSatz, uhrzeitMinuten, NICHTS_ANGELEGT, START_GESPERRT, NICHTS_ANGELEGT_LISA, lisaStartAn, lueckeOrt } from "../clara/lueckeFuellen.js";
+import { zeitraumPruefen, zeitraumVorschau } from "../clara/zeitraumFuellen.js";
+import { planen as zeitraumPlanen, starten as zeitraumStarten, stand as zeitraumStand } from "../clara/zeitraumLauf.js";
 import { auftragFuer, holen as lueckeGemerkt, kandidatenFuerLisa, merken as lueckeMerken, plattform as lueckePlattform, vergessen as lueckeVergessen, vorschauSatz as lueckeVorschauSatz } from "../clara/lueckeDelegieren.js";
 import { createCase, getCase, listCases, listActiveCasesByPatientIds, addUpdate, setStatus, linkEventToCase, assignCase, getCaseContext, setCaseAnhaenge, setCaseAbsender } from "../brain/caseStore.js";
 import { kvaAnhangGewuenscht, plaeneWaehlen, vorgangAnhaenge } from "../mail/kvaAnhang.js";
@@ -3069,7 +3071,50 @@ router.post("/tools/luecke-fuellen", async (req, res) => {
       return res.status(403).json({ error: "clara_not_entitled", clientId });
     }
     const start = req.body?.action === "start";
-    if (start && !lisaStartAn()) return res.json({ ok: true, message: START_GESPERRT, gestartet: false });
+    if ((start || req.body?.action === "zeitraum") && !lisaStartAn()) return res.json({ ok: true, message: START_GESPERRT, gestartet: false });
+    // "Wie weit ist Lisa mit dem Kalender?"
+    if (req.body?.action === "stand") {
+      const st = await zeitraumStand(clientId).catch(() => null);
+      return res.json({ ok: true, message: st ? st.text : "Lisa füllt gerade keinen Zeitraum für Sie." });
+    }
+    // "Clara, fuell mir meinen Kalender vom ... bis ..." (Michael 07.12.2026). Erst Vorschau, mit confirm der Start.
+    if (req.body?.action === "zeitraum") {
+      const zja = req.body?.confirm === true || req.body?.confirm === "true";
+      if (zja) {
+        const plan = lueckeGemerkt(`zeitraum:${clientId}`);
+        if (!plan) return res.json({ ok: true, gestartet: false, message: "Ich habe gerade keinen Plan für den Zeitraum vorliegen. Angelegt ist nichts. Für welchen Zeitraum soll ich ihn noch einmal zusammenstellen?" });
+        try {
+          const wer = (await operatorZielFuer(clientId).catch(() => null))?.name || "";
+          const z = await zeitraumStarten(clientId, plan.plan, wer);
+          lueckeVergessen(`zeitraum:${clientId}`);
+          return res.json({
+            ok: true, gestartet: true, zeitraumId: z.id,
+            message: z.aktionId
+              ? `Lisa fängt jetzt mit der frühesten Lücke an und macht weiter, bis alles gefüllt ist.${z.trocken ? " Sie ist im Probebetrieb, es wird niemand wirklich angerufen." : ""} Den Bericht bekommen Sie, wenn sie fertig ist.`
+              : `Der Auftrag steht. Lisa ruft an, sobald es geht${z.warteGrund && z.warteGrund !== "plattform_nicht_erreichbar" ? ` (${z.warteGrund})` : ""}. Den Bericht bekommen Sie, wenn sie fertig ist.`,
+          });
+        } catch (e) {
+          log.warn("zeitraum.start_fehler", { clientId, error: String(e?.message || e).slice(0, 200) });
+          return res.json({ ok: true, gestartet: false, message: "Der Start bei Lisa hat gerade nicht geklappt. Angelegt ist nichts, niemand wird angerufen." });
+        }
+      }
+      const zr = zeitraumPruefen(req.body?.from || req.body?.date, req.body?.to, todayBerlin());
+      if (zr.fehler) return res.json({ ok: true, gestartet: false, message: zr.fehler });
+      const { calendarId: zCal } = await resolveDayCalendarScope(clientId, req.body);
+      try {
+        const plan = await zeitraumPlanen(clientId, { ...zr, calendarId: zCal });
+        if (!plan.ok) return res.json({ ok: true, gestartet: false, message: plan.grund });
+        const lisa = plan.pruefung?.lisa || {};
+        if (lisa.sperre) return res.json({ ok: true, gestartet: false, message: `Lisa kann gerade nicht anrufen: ${lisa.sperre} Angelegt ist nichts.` });
+        const v = zeitraumVorschau({ ...zr, luecken: plan.luecken, erste: plan.erste, pool: plan.pool, thema: plan.pruefung?.lisaVorschau?.thema || "" });
+        if (v.start) lueckeMerken(`zeitraum:${clientId}`, { plan: { ...zr, calendarId: zCal || "", locationId: plan.booking.locationId, luecken: plan.luecken } });
+        else lueckeVergessen(`zeitraum:${clientId}`);
+        return res.json({ ok: true, gestartet: false, vorschau: v.start, message: v.text });
+      } catch (e) {
+        log.warn("zeitraum.plan_fehler", { clientId, error: String(e?.message || e).slice(0, 200) });
+        return res.json({ ok: true, gestartet: false, message: e?.abgelehnt ? `Lisa kann nicht anrufen: ${String(e.message)} Angelegt ist nichts.` : "Ich erreiche Lisa gerade nicht. Angelegt ist nichts." });
+      }
+    }
     const nichtsAngelegt = lisaStartAn() ? NICHTS_ANGELEGT_LISA : NICHTS_ANGELEGT;
     // Clara beauftragt Lisa (Michael 07.12.2026). Das Ja startet genau den Vorschlag, den Clara vorgelesen hat.
     const ja = req.body?.confirm === true || req.body?.confirm === "true";

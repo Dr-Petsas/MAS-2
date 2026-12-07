@@ -562,6 +562,15 @@ server.listen(PORT, () => {
     log.info("bianca ingest enabled", { intervalMs: 30_000 });
   }
 
+  // Kalender fuellen ueber Clara und Lisa (Michael 07.12.2026): laufende Zeitraeume jede Minute weiterfuehren.
+  // Nur mit MAS_LUECKE_LISA=1; ohne laufenden Zeitraum eine Abfrage je Praxis und Minute.
+  if (DEFAULT_CLIENT_ID && process.env.MAS_LUECKE_LISA === "1") {
+    setInterval(() => {
+      import("./clara/zeitraumLauf.js").then(({ takt }) => fuerAlleMandanten("zeitraum.takt", (cid) => takt(cid)))
+        .catch((e) => log.warn("zeitraum.takt_import", { error: String(e?.message || e) }));
+    }, 60_000);
+  }
+
   // Adressbuch-Backfill: Bestands-Telefonate (Brain) und Nummern aus Mail-
   // Signaturen einmalig ins geteilte Adressbuch holen. Marker-Dokument macht
   // Folge-Starts zum No-op (je Mandant).

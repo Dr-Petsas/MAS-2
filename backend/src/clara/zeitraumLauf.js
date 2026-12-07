@@ -1,0 +1,172 @@
+// Ablauf "Kalender vom ... bis ... fuellen" mit Firestore und Plattform (Regeln und reine Teile: zeitraumFuellen.js).
+//
+//   planen(clientId, {von, bis, calendarId})  Luecken + Pool der ersten Luecke + Pruefung bei der Plattform (liest nur)
+//   starten(clientId, plan, wer)              legt den Zeitraum an und startet die erste Runde
+//   takt(clientId)                            jede Minute: laufende Aktion auswerten, naechste Runde starten
+//   stand(clientId)                           Bericht des juengsten Zeitraums (laufend oder fertig)
+
+import admin from "../firebase.js";
+import { masCollection } from "../tenant.js";
+import { loadBooking } from "./booking.js";
+import { lueckenFinden, passendFuerLuecke } from "./lueckeFuellen.js";
+import { auftragFuer, kandidatenFuerLisa, plattform } from "./lueckeDelegieren.js";
+import {
+  RUNDE_HOECHSTENS, aktionUebernehmen, alternativenFuer, lueckenAus, naechsteLuecke, poolFuerRunde, zeitraumBericht,
+} from "./zeitraumFuellen.js";
+import { log } from "../log.js";
+
+const s = (v) => (v == null ? "" : String(v).trim());
+const sammlung = (clientId) => masCollection(clientId, "mas_luecken_zeitraum");
+const aktionRef = (clientId, locationId, id) => admin.firestore().collection("clients").doc(clientId)
+  .collection("locations").doc(locationId).collection("lueckenAktionen").doc(id);
+
+/** Alle Luecken im Zeitraum (die Suche kann hoechstens 7 Tage auf einmal). */
+export async function lueckenImZeitraum(clientId, { von, bis, tage, calendarId = null }) {
+  const gaps = [];
+  for (let ab = 0; ab < tage; ab += 7) {
+    const tag = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Berlin", year: "numeric", month: "2-digit", day: "2-digit" })
+      .format(new Date(new Date(`${von}T12:00:00Z`).getTime() + ab * 86_400_000));
+    const fund = await lueckenFinden(clientId, { date: tag, horizonDays: Math.min(7, tage - ab), calendarId });
+    if (!fund.ok) return { ok: false, luecken: [] };
+    gaps.push(...fund.gaps);
+  }
+  return { ok: true, luecken: lueckenAus(gaps, { von, bis }) };
+}
+
+/** Wer in den letzten 60 Tagen in einem Zeitraum angerufen wurde (steht diesmal hinten). */
+async function frueherAngerufen(clientId) {
+  const snap = await sammlung(clientId).where("erstelltMs", ">=", Date.now() - 60 * 86_400_000).get().catch(() => null);
+  return [...new Set((snap?.docs || []).flatMap((d) => d.data().angerufen || []))];
+}
+
+/** Wer gerade in einer laufenden Aktion der Praxis steckt (die Plattform wuerde den Start sonst ablehnen). */
+async function inLaufendenAktionen(clientId, locationId) {
+  const snap = await admin.firestore().collection("clients").doc(clientId).collection("locations").doc(locationId)
+    .collection("lueckenAktionen").where("status", "==", "laeuft").get().catch(() => null);
+  return (snap?.docs || []).flatMap((d) => (d.data().patienten || []).map((p) => p.patientId));
+}
+
+/** Pool fuer eine Luecke, frisch gelesen. */
+export async function poolFuer(clientId, luecke, { angerufen = [], frueher = [], belegt = [] } = {}) {
+  const passend = await passendFuerLuecke(clientId, {
+    date: luecke.date, calendarId: luecke.calendarId, startMin: luecke.startMin, minutes: luecke.minutes, ausser: angerufen,
+  });
+  if (!passend.ok) return [];
+  return poolFuerRunde(kandidatenFuerLisa(passend.gruppen, 500), { angerufen, frueher, belegt });
+}
+
+function rundenAuftrag(z, luecke, patienten, jetzt) {
+  const a = auftragFuer({ ...luecke }, patienten, { clientId: z.clientId, locationId: z.locationId });
+  return { ...a, alternativen: alternativenFuer(z.luecken, luecke, jetzt), zeitraumId: z.id };
+}
+
+/** Plant einen Zeitraum, startet nichts. */
+export async function planen(clientId, { von, bis, tage, calendarId }) {
+  const booking = await loadBooking(clientId).catch(() => null);
+  if (!booking?.locationId) return { ok: false, grund: "Dazu fehlt mir die Buchungskonfiguration der Praxis." };
+  const { ok, luecken } = await lueckenImZeitraum(clientId, { von, bis, tage, calendarId });
+  if (!ok) return { ok: false, grund: "Die Lückensuche ist für diese Praxis nicht eingerichtet." };
+  const jetzt = Date.now();
+  const erste = naechsteLuecke(luecken, jetzt);
+  const offen = luecken.filter((l) => l.status === "offen");
+  if (!erste) return { ok: true, luecken: offen, erste: null, pool: [], booking };
+  const z = { clientId, locationId: booking.locationId, luecken: offen, id: "plan" };
+  const frueher = await frueherAngerufen(clientId);
+  const belegt = await inLaufendenAktionen(clientId, booking.locationId);
+  const pool = await poolFuer(clientId, erste, { frueher, belegt });
+  let pruefung = null;
+  if (pool.length) pruefung = await plattform({ ...rundenAuftrag(z, erste, pool.slice(0, RUNDE_HOECHSTENS), jetzt), aktion: "pruefen" });
+  return { ok: true, luecken: offen, erste, pool, pruefung, booking };
+}
+
+/** Legt den Zeitraum an und startet die erste Runde. */
+export async function starten(clientId, plan, wer) {
+  const ref = sammlung(clientId).doc();
+  const z = {
+    id: ref.id, clientId, locationId: plan.locationId, von: plan.von, bis: plan.bis, calendarId: plan.calendarId || "",
+    luecken: plan.luecken, angerufen: [], andereTage: [], aktionId: "", status: "laeuft", wer: s(wer),
+    erstelltMs: Date.now(), geaendertMs: Date.now(), berichtetMs: 0, trocken: false, warteGrund: "",
+  };
+  await ref.set(z);
+  await runde(z);
+  await ref.set(z, { merge: true });
+  return z;
+}
+
+/** Naechste Runde: frueheste offene Luecke, frischer Pool, eine Aktion. Aendert `z`. */
+async function runde(z) {
+  const jetzt = Date.now();
+  for (;;) {
+    const l = naechsteLuecke(z.luecken, jetzt);
+    if (!l) { z.status = "fertig"; z.aktionId = ""; return; }
+    const pool = await poolFuer(z.clientId, l, {
+      angerufen: z.angerufen, frueher: await frueherAngerufen(z.clientId), belegt: await inLaufendenAktionen(z.clientId, z.locationId),
+    });
+    if (!pool.length) { l.status = "pool_leer"; continue; }
+    try {
+      const r = await plattform({ ...rundenAuftrag(z, l, pool.slice(0, RUNDE_HOECHSTENS), jetzt), aktion: "starten", wer: z.wer });
+      z.aktionId = s(r?.aktion?.id);
+      z.trocken = z.trocken || !!r?.aktion?.trocken;
+      z.warteGrund = "";
+      return;
+    } catch (e) {
+      const satz = s(e?.message);
+      if (!e?.abgelehnt) { z.warteGrund = "plattform_nicht_erreichbar"; return; }
+      if (/inzwischen belegt|läuft schon eine Aktion/.test(satz)) { l.status = "zu"; l.wer = ""; continue; }
+      if (/zu bald/.test(satz)) { l.status = "zu_kurzfristig"; continue; }
+      // Ausserhalb der Anrufzeiten, Lisa ausgeschaltet usw.: warten und beim naechsten Takt noch einmal.
+      z.warteGrund = satz.slice(0, 200);
+      return;
+    }
+  }
+}
+
+const laeuft = new Set();
+
+/** Jede Minute je Praxis: laufende Zeitraeume weiterfuehren. Billig, wenn keiner laeuft (eine Abfrage). */
+export async function takt(clientId) {
+  if (laeuft.has(clientId)) return;
+  laeuft.add(clientId);
+  try {
+    const snap = await sammlung(clientId).where("status", "==", "laeuft").get();
+    for (const d of snap.docs) {
+      const z = { ...d.data(), id: d.id };
+      const vorher = JSON.stringify(z);
+      if (z.aktionId) {
+        const a = await aktionRef(clientId, z.locationId, z.aktionId).get();
+        const fertig = !a.exists || aktionUebernehmen(z, a.data(), Date.now());
+        if (fertig) z.aktionId = "";
+      }
+      if (!z.aktionId && z.status === "laeuft") await runde(z);
+      if (JSON.stringify(z) !== vorher) {
+        z.geaendertMs = Date.now();
+        await d.ref.set(z, { merge: true });
+        if (z.status !== "laeuft") log.info("zeitraum.ende", { clientId, id: z.id, status: z.status, angerufen: z.angerufen.length });
+      }
+    }
+  } catch (e) {
+    log.warn("zeitraum.takt_fehler", { clientId, error: String(e?.message || e).slice(0, 200) });
+  } finally {
+    laeuft.delete(clientId);
+  }
+}
+
+/** Bericht des juengsten Zeitraums (fuer "wie weit ist Lisa?"). */
+export async function stand(clientId) {
+  const snap = await sammlung(clientId).orderBy("erstelltMs", "desc").limit(1).get();
+  if (snap.empty) return null;
+  const z = { ...snap.docs[0].data(), id: snap.docs[0].id };
+  return { z, text: zeitraumBericht(z) };
+}
+
+/** Fertige, noch nicht gemeldete Zeitraeume (Bericht im naechsten Gespraech). */
+export async function zuMelden(clientId, wer = "") {
+  const snap = await sammlung(clientId).where("erstelltMs", ">=", Date.now() - 14 * 86_400_000).get();
+  const name = s(wer).toLowerCase();
+  return snap.docs.map((d) => ({ ...d.data(), id: d.id }))
+    .filter((z) => z.status !== "laeuft" && !z.berichtetMs && (!name || !z.wer || s(z.wer).toLowerCase() === name));
+}
+
+export async function gemeldet(clientId, ids) {
+  for (const id of ids) await sammlung(clientId).doc(s(id)).set({ berichtetMs: Date.now() }, { merge: true }).catch(() => undefined);
+}

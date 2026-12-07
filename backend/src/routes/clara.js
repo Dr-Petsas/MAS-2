@@ -588,9 +588,19 @@ router.get("/clara/luecken-bericht", async (req, res) => {
       return res.status(403).json({ error: "clara_not_entitled", clientId });
     }
     const { zuBerichten, berichtSatz } = await import("../clara/lueckeDelegieren.js");
+    const { zuMelden } = await import("../clara/zeitraumLauf.js");
+    const { zeitraumBericht } = await import("../clara/zeitraumFuellen.js");
     const { docs } = await claraLueckenAktionen(clientId);
-    const offen = zuBerichten(docs, String(req.query?.wer || "")).sort((a, b) => (a.startMs || 0) - (b.startMs || 0)).slice(0, 5);
-    res.json({ ok: true, berichte: offen.map((a) => ({ id: a.id, satz: berichtSatz(a), namen: (a.patienten || []).filter((p) => p.status === "termin" || p.status === "termin_anders").map((p) => p.name) })) });
+    // Aktionen eines Zeitraums meldet der Zeitraum selbst.
+    const offen = zuBerichten(docs.filter((a) => !a.zeitraumId), String(req.query?.wer || "")).sort((a, b) => (a.startMs || 0) - (b.startMs || 0)).slice(0, 5);
+    const zeitraeume = await zuMelden(clientId, String(req.query?.wer || "")).catch(() => []);
+    res.json({
+      ok: true,
+      berichte: [
+        ...zeitraeume.map((z) => ({ id: `zeitraum:${z.id}`, satz: zeitraumBericht(z), namen: (z.luecken || []).filter((l) => l.wer).map((l) => l.wer) })),
+        ...offen.map((a) => ({ id: a.id, satz: berichtSatz(a), namen: (a.patienten || []).filter((p) => p.status === "termin" || p.status === "termin_anders").map((p) => p.name) })),
+      ],
+    });
   } catch (e) {
     res.status(400).json({ error: String(e?.message || e) });
   }
@@ -602,7 +612,13 @@ router.post("/clara/luecken-bericht/gesagt", async (req, res) => {
     if (!(await assertAppEnabled(clientId, "clara"))) {
       return res.status(403).json({ error: "clara_not_entitled", clientId });
     }
-    const ids = (Array.isArray(req.body?.ids) ? req.body.ids : []).map((x) => String(x || "").trim()).filter(Boolean).slice(0, 10);
+    const alle = (Array.isArray(req.body?.ids) ? req.body.ids : []).map((x) => String(x || "").trim()).filter(Boolean).slice(0, 10);
+    const zIds = alle.filter((x) => x.startsWith("zeitraum:")).map((x) => x.slice(9));
+    if (zIds.length) {
+      const { gemeldet } = await import("../clara/zeitraumLauf.js");
+      await gemeldet(clientId, zIds);
+    }
+    const ids = alle.filter((x) => !x.startsWith("zeitraum:"));
     const { ref, docs } = await claraLueckenAktionen(clientId);
     const erlaubt = new Set(docs.filter((a) => String(a.erstelltVon || "").startsWith("clara")).map((a) => a.id));
     const jetzt = Date.now();
@@ -612,7 +628,7 @@ router.post("/clara/luecken-bericht/gesagt", async (req, res) => {
       await ref.doc(id).set({ claraBerichtetMs: jetzt }, { merge: true });
       n += 1;
     }
-    res.json({ ok: true, gesagt: n });
+    res.json({ ok: true, gesagt: n + zIds.length });
   } catch (e) {
     res.status(400).json({ error: String(e?.message || e) });
   }

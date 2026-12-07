@@ -39,7 +39,7 @@ export function kandidatenFuerLisa(gruppen, max = HOECHSTENS_ANRUFE) {
     .sort((a, b) => (Number(b.p.overdueDays) || 0) - (Number(a.p.overdueDays) || 0))
     .slice(0, max)
     .map(({ p, grund, grundId }) => ({
-      patientId: s(p.patientId), name: s(p.name), grundId, grundName: grund,
+      patientId: s(p.patientId), name: s(p.name), grundId, grundName: grund, overdueDays: Number(p.overdueDays) || 0,
       quelle: s(p.quelle), anlass: s(p.faellig), kampagne: s(p.kampagne),
       ...(p.letzter_besuch ? { letzter_besuch: p.letzter_besuch } : {}),
       ...(p.kontrollgrund ? { kontrollgrund: p.kontrollgrund } : {}),
