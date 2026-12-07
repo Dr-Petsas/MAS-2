@@ -337,6 +337,17 @@ export function praxisart(fachrichtung) {
 }
 
 /**
+ * Kolleginnen, deren Faehigkeiten Clara in dieser Praxis sperrt: Sperre aktiv (sperreAktiv) und nicht gebucht.
+ * Dieselbe Regel wie fuer Clara, damit die iPad-App dasselbe zeigt (Michael 07.12.2026: "Kannst du Dokumente sperren
+ * vorübergehend", Thaler und Blessing). Ohne Sperre: leere Liste, Bestandspraxen merken nichts.
+ */
+export async function gesperrteKolleginnen(cid, d) {
+  const { billing, status } = await lage(cid, d);
+  if (!sperreAktiv(cid, billing)) return [];
+  return KOLLEGIN_IDS.filter((id) => !status[id].gebucht);
+}
+
+/**
  * aktion "kolleginnen": wer ist im Team, wer nicht, mit Preis. Clara V8 liest es beim Gespraechsbeginn und sperrt danach
  * Faehigkeiten nicht gebuchter Kolleginnen (nur wenn `sperre`). Lesen darf jeder.
  */

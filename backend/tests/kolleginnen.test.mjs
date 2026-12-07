@@ -742,4 +742,24 @@ await t("Ohne Testphase bleibt beim Bestellen alles wie bisher", async () => {
   assert.equal((await einrichtung("p", { aktion: "kolleginnen" }, { deps: a.deps })).testphase, undefined);
 });
 
+await t("iPad-App: gesperrt nennt nur nicht gebuchte Kolleginnen, und nur wenn Clara sperrt", async () => {
+  const { gesperrteKolleginnen } = await import("../src/clara/einrichtung.js");
+  const alt = process.env.MAS_KOLLEGINNEN_SPERRE;
+  try {
+    delete process.env.MAS_KOLLEGINNEN_SPERRE;
+    // Bestandspraxis ohne Sperre: nichts gesperrt, auch wenn Lena fehlt.
+    assert.deepEqual(await gesperrteKolleginnen("p", attrappe({}).deps), []);
+    // Kolleginnen-Tarif mit Lena gebucht: Lena offen, andere gesperrt.
+    const g = await gesperrteKolleginnen("p", attrappe({ tarif: "kolleginnen", kolleginnen: { lena: { aktiv: true } } }).deps);
+    assert.ok(!g.includes("lena") && g.includes("sophie"), JSON.stringify(g));
+    // Testpraxis per Schalter, Lena nicht gebucht: Lena gesperrt.
+    process.env.MAS_KOLLEGINNEN_SPERRE = "x, p";
+    assert.ok((await gesperrteKolleginnen("p", attrappe({}).deps)).includes("lena"));
+    process.env.MAS_KOLLEGINNEN_SPERRE = "aus";
+    assert.deepEqual(await gesperrteKolleginnen("p", attrappe({ tarif: "kolleginnen" }).deps), []);
+  } finally {
+    if (alt === undefined) delete process.env.MAS_KOLLEGINNEN_SPERRE; else process.env.MAS_KOLLEGINNEN_SPERRE = alt;
+  }
+});
+
 console.log(`kolleginnen: ${ok} ok`);

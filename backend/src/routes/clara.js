@@ -418,7 +418,14 @@ router.get("/clara/assistant-name", async (req, res) => {
     if (!(await assertAppEnabled(clientId, "clara"))) {
       return res.status(403).json({ error: "clara_not_entitled", clientId });
     }
-    res.json({ ok: true, clientId, assistantName: await getAssistantName(clientId) });
+    // gesperrt (07.12.2026): Kolleginnen, die Clara hier sperrt (nicht gebucht). Die iPad-App graut damit z. B. die
+    // Dokumentation (Lena) aus. Nur IDs, keine PII. Kann das nicht gelesen werden, fehlt das Feld: dann bleibt alles offen.
+    let gesperrt;
+    try {
+      const einrichtung = await import("../clara/einrichtung.js");
+      gesperrt = await einrichtung.gesperrteKolleginnen(clientId, await einrichtung.firestoreDeps());
+    } catch { gesperrt = undefined; }
+    res.json({ ok: true, clientId, assistantName: await getAssistantName(clientId), ...(gesperrt ? { gesperrt } : {}) });
   } catch (e) {
     res.status(400).json({ error: String(e?.message || e) });
   }
