@@ -173,6 +173,44 @@ export function kommendeGruendeAus(termine, jetzt = Date.now()) {
   return aus;
 }
 
+/**
+ * Pure: je Patient der naechste bevorstehende Termin (bestaetigt oder reserviert, nicht geloescht, nicht abgesagt),
+ * mit Beginn, Besuchsgrund und Kalender. Fuer die Pruefung jedes Vorschlags (Michael 07.12.2026).
+ */
+export function naechsteTermineAus(termine, jetzt = Date.now()) {
+  const aus = new Map();
+  for (const t of termine || []) {
+    const pid = s(t.patient?.id);
+    const ms = millis(t.start);
+    if (!pid || t.isDeleted || ms <= jetzt) continue;
+    if (t.status !== "confirmed" && t.status !== "reserved") continue;
+    const ps = Number(t.patientStatus) || 0;
+    if (ps === NICHT_ERSCHIENEN || ps === ABGESAGT) continue;
+    const alt = aus.get(pid);
+    if (alt && alt.startMs <= ms) continue;
+    aus.set(pid, { startMs: ms, grundId: s(t.visitMotive?.id), grund: s(t.visitMotive?.name), behandler: s(t.calendar?.name) });
+  }
+  return aus;
+}
+
+const termTag = (ms) => new Intl.DateTimeFormat("en-CA", { timeZone: TZ }).format(new Date(ms));
+const termZeit = (ms) => new Intl.DateTimeFormat("de-DE", { timeZone: TZ, hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(new Date(ms));
+
+/**
+ * Pure: jeder Vorschlag gegen die bevorstehenden Termine geprueft. Wer fuer denselben Besuchsgrund schon einen Termin
+ * hat, faellt heraus. Wer einen anderen Termin vor sich hat, bleibt und traegt ihn als `naechsterTermin`. Jeder
+ * Verbleibende traegt `terminGeprueft: true`.
+ */
+export function gegenTermineGeprueft(kandidaten, naechste) {
+  const aus = [];
+  for (const c of kandidaten || []) {
+    const n = naechste.get(s(c.patientId));
+    if (n && n.grundId && s(c.visitMotiveId) && n.grundId === s(c.visitMotiveId)) continue;
+    aus.push({ ...c, terminGeprueft: true, ...(n ? { naechsterTermin: n } : {}) });
+  }
+  return aus;
+}
+
 const istAbsager = (c) => c.source === "absage" || c.source === "nicht_erschienen";
 
 /**
@@ -211,6 +249,14 @@ export function nachBesuchsgrund(kandidaten) {
       quelle: istAbsager(c) ? c.source : c.campaignId ? "kampagne" : "recall",
       kampagne: s(c.campaignName),
       behandler: s(c.doctorName),
+      // Gegen die bevorstehenden Termine geprueft (Michael 07.12.2026). Fehlt das Feld, war die Pruefung nicht moeglich.
+      ...(c.terminGeprueft ? { termin_geprueft: true } : {}),
+      ...(c.naechsterTermin ? {
+        naechster_termin: {
+          datum: termTag(c.naechsterTermin.startMs), uhrzeit: termZeit(c.naechsterTermin.startMs),
+          grund: s(c.naechsterTermin.grund), behandler: s(c.naechsterTermin.behandler),
+        },
+      } : {}),
       // Nur mit verlaesslichem Wert aus der Recall-Einstellung des Besuchsgrunds; sonst fehlt das Feld.
       ...(Number.isInteger(c.kontrollabstandMonate) ? { kontrollabstand_monate: c.kontrollabstandMonate } : {}),
     });
@@ -349,7 +395,7 @@ export async function bucketMitglieder(clientId, locationId, { lesen = bucketMit
 async function kommendeTermineLesen(clientId, locationId, jetzt) {
   const base = admin.firestore().collection("clients").doc(clientId).collection("locations").doc(locationId).collection("appointments")
     .where("start", ">", admin.firestore.Timestamp.fromMillis(jetzt))
-    .select("start", "patientStatus", "status", "isDeleted", "patient.id", "visitMotive.id")
+    .select("start", "patientStatus", "status", "isDeleted", "patient.id", "visitMotive.id", "visitMotive.name", "calendar.name")
     .orderBy("start").limit(2000);
   const termine = [];
   let cursor = null;
@@ -362,13 +408,26 @@ async function kommendeTermineLesen(clientId, locationId, jetzt) {
   }
 }
 
-/** Je Patient die Besuchsgruende mit bevorstehendem Termin, zehn Minuten gemerkt. */
-export async function kommendeGruende(clientId, locationId, { lesen = kommendeTermineLesen, jetzt = Date.now() } = {}) {
+// Bevorstehende Termine nur kurz gemerkt: wer eben gebucht hat, soll nicht mehr vorgeschlagen werden.
+const KOMMEND_CACHE_MS = 2 * 60 * 1000;
+
+async function kommendStand(clientId, locationId, lesen, jetzt) {
   const c = kommendCache.get(clientId);
-  if (c && jetzt - c.at < BUCKET_CACHE_MS) return c.map;
-  const map = kommendeGruendeAus(await lesen(clientId, locationId, jetzt), jetzt);
-  kommendCache.set(clientId, { at: jetzt, map });
-  return map;
+  if (c && jetzt - c.at < KOMMEND_CACHE_MS) return c;
+  const termine = await lesen(clientId, locationId, jetzt);
+  const neu = { at: jetzt, map: kommendeGruendeAus(termine, jetzt), naechste: naechsteTermineAus(termine, jetzt) };
+  kommendCache.set(clientId, neu);
+  return neu;
+}
+
+/** Je Patient die Besuchsgruende mit bevorstehendem Termin, kurz gemerkt. */
+export async function kommendeGruende(clientId, locationId, { lesen = kommendeTermineLesen, jetzt = Date.now() } = {}) {
+  return (await kommendStand(clientId, locationId, lesen, jetzt)).map;
+}
+
+/** Je Patient der naechste bevorstehende Termin, kurz gemerkt. Wirft, wenn die Termine nicht lesbar sind. */
+export async function naechsteTermine(clientId, locationId, { lesen = kommendeTermineLesen, jetzt = Date.now() } = {}) {
+  return (await kommendStand(clientId, locationId, lesen, jetzt)).naechste;
 }
 
 /** Nur fuer Tests. */
@@ -527,10 +586,18 @@ export async function passendFuerLuecke(clientId, { date, calendarId, startMin, 
   }
   const mitAkte = nurMitAkte(passendRoh, vorhanden);
   // Alte Recall-Platzhalter: Kontrollabstand aus dem Besuchsgrund des Termins, aus dem der Recall entstand.
-  const passend = mitAkte.some((c) => c.parentRecallId)
+  const mitAbstand = mitAkte.some((c) => c.parentRecallId)
     ? await mitKontrollabstand(clientId, booking.locationId, mitAkte,
       new Map(((await ladeVisitMotives(clientId, booking.locationId, booking).catch(() => [])) || []).map((v) => [s(v.id), v])))
     : mitAkte;
+  // Jeder Vorschlag gegen die bevorstehenden Termine (Michael 07.12.2026: "werden nicht geprueft"). Sind sie nicht
+  // lesbar, bleibt die Liste, aber ohne `termin_geprueft`: die Maske zeigt dann "nicht geprueft".
+  let passend = mitAbstand;
+  try {
+    passend = gegenTermineGeprueft(mitAbstand, await naechsteTermine(clientId, booking.locationId));
+  } catch (e) {
+    log.warn("luecke.termine_nicht_lesbar", { clientId, error: String(e?.message || e) });
+  }
   const gruppen0 = nachBesuchsgrund(passend);
   let gruppen = besuchsgrundWaehlen(gruppen0, besuchsgrund);
   // Gezaehlt werden alle, mitgeliefert je Besuchsgrund nur die vordersten (juengster Anlass zuerst).
