@@ -3075,7 +3075,8 @@ router.post("/tools/luecke-fuellen", async (req, res) => {
     // "Wie weit ist Lisa mit dem Kalender?"
     if (req.body?.action === "stand") {
       const st = await zeitraumStand(clientId).catch(() => null);
-      return res.json({ ok: true, message: st ? st.text : "Lisa füllt gerade keinen Zeitraum für Sie." });
+      return res.json({ ok: true, message: st ? st.text : "Lisa füllt gerade keinen Zeitraum für Sie.",
+        ...(st ? { card: { kind: "lisa_kalender", zeitraumId: st.z.id, title: "Kalender füllen" } } : {}) });
     }
     // "Clara, fuell mir meinen Kalender vom ... bis ..." (Michael 07.12.2026). Erst Vorschau, mit confirm der Start.
     if (req.body?.action === "zeitraum") {
@@ -3089,6 +3090,8 @@ router.post("/tools/luecke-fuellen", async (req, res) => {
           lueckeVergessen(`zeitraum:${clientId}`);
           return res.json({
             ok: true, gestartet: true, zeitraumId: z.id,
+            // Flipscreen: die Telefonliste live (call.html, kalender-live.js)
+            card: { kind: "lisa_kalender", zeitraumId: z.id, title: "Kalender füllen" },
             message: z.aktionId
               ? `Lisa fängt jetzt mit der frühesten Lücke an und macht weiter, bis alles gefüllt ist.${z.trocken ? " Sie ist im Probebetrieb, es wird niemand wirklich angerufen." : ""} Den Bericht bekommen Sie, wenn sie fertig ist.`
               : `Der Auftrag steht. Lisa ruft an, sobald es geht${z.warteGrund && z.warteGrund !== "plattform_nicht_erreichbar" ? ` (${z.warteGrund})` : ""}. Den Bericht bekommen Sie, wenn sie fertig ist.`,

@@ -11,7 +11,7 @@ import { loadBooking } from "./booking.js";
 import { lueckenFinden, passendFuerLuecke } from "./lueckeFuellen.js";
 import { auftragFuer, kandidatenFuerLisa, plattform } from "./lueckeDelegieren.js";
 import {
-  RUNDE_HOECHSTENS, aktionUebernehmen, alternativenFuer, lueckenAus, naechsteLuecke, poolFuerRunde, zeitraumBericht,
+  RUNDE_HOECHSTENS, aktionUebernehmen, alternativenFuer, liveAnsicht, lueckenAus, naechsteLuecke, poolFuerRunde, zeitraumBericht,
 } from "./zeitraumFuellen.js";
 import { log } from "../log.js";
 
@@ -169,4 +169,18 @@ export async function zuMelden(clientId, wer = "") {
 
 export async function gemeldet(clientId, ids) {
   for (const id of ids) await sammlung(clientId).doc(s(id)).set({ berichtetMs: Date.now() }, { merge: true }).catch(() => undefined);
+}
+
+/** Live-Ansicht des juengsten Zeitraums fuer den Flipscreen: laufend, oder fertig seit hoechstens 2 Stunden. */
+export async function live(clientId) {
+  const snap = await sammlung(clientId).orderBy("erstelltMs", "desc").limit(1).get();
+  if (snap.empty) return liveAnsicht(null);
+  const z = { ...snap.docs[0].data(), id: snap.docs[0].id };
+  if (z.status !== "laeuft" && Date.now() - (Number(z.geaendertMs) || 0) > 2 * 3_600_000) return liveAnsicht(null);
+  let aktion = null;
+  if (z.aktionId && z.locationId) {
+    const a = await aktionRef(clientId, z.locationId, z.aktionId).get().catch(() => null);
+    if (a?.exists) aktion = a.data();
+  }
+  return liveAnsicht(z, aktion);
 }

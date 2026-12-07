@@ -353,6 +353,21 @@ router.post("/clara/devices/profil", async (req, res) => {
   }
 });
 
+// Kalender fuellen ueber Lisa, live auf dem Flipscreen (Michael 07.12.2026): juengster Zeitraum mit der Telefonliste
+// der laufenden Runde. Unabhaengig vom Gespraech mit Clara: nach Auflegen und Neustart zeigt die Seite ihn wieder.
+router.post("/clara/devices/kalender-live", async (req, res) => {
+  try {
+    const clientId = (req.body?.clientId || "").trim();
+    if (!clientId) return res.status(400).json({ ok: false, error: "client_required" });
+    const who = await identifyByDevice(clientId, req.body?.deviceId, req.body?.deviceKey);
+    if (!who) return res.status(401).json({ ok: false, error: "device_auth_failed" });
+    const { live } = await import("../clara/zeitraumLauf.js");
+    res.json(await live(clientId));
+  } catch (e) {
+    res.status(400).json({ ok: false, error: String(e?.message || e).slice(0, 200) });
+  }
+});
+
 router.post("/clara/devices/lisa-live", async (req, res) => {
   try {
     const clientId = (req.body?.clientId || "").trim();

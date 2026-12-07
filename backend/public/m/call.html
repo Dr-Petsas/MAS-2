@@ -614,6 +614,7 @@
         <!-- Rückseite: Übersichtskarten (Heads-up, Doku-Memos, Tagesplan) -->
         <div class="flip-face flip-face--cards" data-clara-face-cards>
           <div id="lisaLiveHost"></div>
+          <div id="kalenderLiveHost"></div>
           <div class="cards-face-head">
             <b data-aname>Clara</b>
             <small>VOLLINFORMIERT IN 10 SEKUNDEN</small>
@@ -786,6 +787,7 @@
     // ?v= bustet den HTTP-Cache installierter PWAs beim Modul-Update.
     import { mountClaraChat, renderOverviewCard } from "/m/clara-chat.js?v=karten-23";
     import { mountLisaLive } from "/m/lisa-live.js?v=9";
+    import { mountKalenderLive } from "/m/kalender-live.js?v=1";
     import { bindCrewChips } from "/m/crew.js?v=1";
     import { feierZeigen } from "/m/feier.js?v=1";
 
@@ -1087,7 +1089,16 @@
       onReleaseMic: releaseClaraMic,
     });
 
+    // Kalender fuellen ueber Lisa (Michael 07.12.2026): Telefonliste live, auch nach Auflegen und Neustart.
+    const kalenderLive = mountKalenderLive(document.getElementById("kalenderLiveHost"), {
+      getAuth: () => (device?.deviceId && device?.deviceKey)
+        ? { clientId, deviceId: device.deviceId, deviceKey: device.deviceKey }
+        : null,
+      onShow: () => setFlipped(true),
+    });
+
     function addCardToDeck(card) {
+      if (card?.kind === "lisa_kalender") { kalenderLive.start(card); setFlipped(true); return; }
       if (card?.kind === "standort_anfrage") standortSenden(true);
       const when = new Date().toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" });
       // Gleiche Karte (Art + Titel) ersetzen statt stapeln — beim Diktieren

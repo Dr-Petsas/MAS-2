@@ -1,7 +1,7 @@
 // Kalender fuellen ueber Clara und Lisa (Michael 07.12.2026): reine Regeln. node tests/zeitraumFuellen.test.mjs
 import assert from "node:assert/strict";
 import {
-  aktionUebernehmen, alternativenFuer, lueckenAus, naechsteLuecke, poolFuerRunde, zeitraumBericht, zeitraumPruefen, zeitraumVorschau,
+  aktionUebernehmen, alternativenFuer, liveAnsicht, lueckenAus, naechsteLuecke, poolFuerRunde, zeitraumBericht, zeitraumPruefen, zeitraumVorschau,
 } from "../src/clara/zeitraumFuellen.js";
 
 let n = 0;
@@ -111,6 +111,23 @@ t("Vorschau: ohne Luecke / ohne Pool kein Start; sonst Thema, erste Namen, Frage
   assert.match(v.text, /3 Lücken/);
   assert.match(v.text, /Zuerst ruft sie A, B und C an/);
   assert.match(v.text, /Soll Lisa loslegen\?$/);
+});
+
+t("Live-Ansicht: Telefonliste der laufenden Runde, Luecken mit Stand, ohne Zeitraum leer", () => {
+  assert.equal(liveAnsicht(null).zeitraum, null);
+  const L = lueckenAus(gaps, { von: "2026-12-09", bis: "2026-12-12" });
+  L[1].status = "zu"; L[1].wer = "Dora";
+  const z = { id: "z1", von: "2026-12-09", bis: "2026-12-12", status: "laeuft", luecken: L, angerufen: ["a"], andereTage: [] };
+  const a = { status: "laeuft", startMs: L[0].startMs, calendarId: "k1", trocken: true, patienten: [
+    { name: "Anna", grundName: "PZR", status: "wird_angerufen" }, { name: "Bernd", status: "wartet" }] };
+  const v = liveAnsicht(z, a).zeitraum;
+  assert.equal(v.zuZahl, 1);
+  assert.equal(v.luecken[0].jetzt, true);
+  assert.equal(v.luecken[1].wort, "gefüllt: Dora");
+  assert.deepEqual(v.aktuell.patienten.map((p) => p.wort), ["wird gerade angerufen", "wartet"]);
+  assert.equal(v.aktuell.trocken, true);
+  assert.equal(v.bericht, "");
+  assert.match(liveAnsicht({ ...z, status: "fertig" }, null).zeitraum.bericht, /^Zum Zeitraum/);
 });
 
 console.log(`\n${n} Tests gruen`);

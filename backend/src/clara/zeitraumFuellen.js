@@ -167,3 +167,46 @@ export function zeitraumVorschau({ von, bis, luecken, erste, pool, thema }) {
       + "Sie macht weiter, bis alles gefüllt ist, auch an den nächsten Tagen in den Anrufzeiten. Soll Lisa loslegen?",
   };
 }
+
+const ZEIT_KURZ = (ms) => new Intl.DateTimeFormat("de-DE", { timeZone: TZ, weekday: "short", day: "numeric", month: "numeric", hour: "2-digit", minute: "2-digit" }).format(new Date(ms));
+const PATIENT_WORT = {
+  wartet: "wartet", wird_angerufen: "wird gerade angerufen", termin: "Termin gebucht", termin_anders: "anderer Termin gebucht",
+  rueckruf: "will zurückrufen", erreicht: "erreicht, kein Termin", nicht_erreicht: "nicht erreicht", nicht_angerufen: "nicht mehr angerufen",
+};
+const LUECKE_WORT = { offen: "offen", zu: "gefüllt", zu_kurzfristig: "zu kurzfristig", pool_leer: "niemand mehr im Pool" };
+
+/**
+ * Pure: Live-Ansicht fuer den Flipscreen (Michael 07.12.2026: "die Telefonliste in real-time wie beim FillR",
+ * auch nach Auflegen und Neustart von Clara). `aktion` ist die laufende Lisa-Aktion (oder null).
+ */
+export function liveAnsicht(z, aktion, jetzt = Date.now()) {
+  if (!z) return { ok: true, zeitraum: null };
+  const L = z.luecken || [];
+  const lauf = aktion && s(aktion.status) ? aktion : null;
+  const haupt = lauf ? L.find((l) => l.startMs === lauf.startMs && s(l.calendarId) === s(lauf.calendarId)) : null;
+  return {
+    ok: true,
+    zeitraum: {
+      id: s(z.id), von: s(z.von), bis: s(z.bis), status: s(z.status), trocken: !!z.trocken,
+      titel: `Kalender füllen ${tagKurz(z.von)} bis ${tagKurz(z.bis)}`,
+      zuZahl: L.filter((l) => l.status === "zu").length, lueckenZahl: L.length, angerufen: (z.angerufen || []).length,
+      warteGrund: s(z.warteGrund),
+      luecken: L.map((l) => ({
+        zeit: ZEIT_KURZ(l.startMs), wer: s(l.wer), status: s(l.status) || "offen",
+        wort: l.wer ? `${LUECKE_WORT.zu}: ${l.wer}` : (LUECKE_WORT[l.status] || "offen"),
+        jetzt: !!haupt && l === haupt,
+      })),
+      aktuell: lauf ? {
+        zeit: ZEIT_KURZ(lauf.startMs), status: s(lauf.status), trocken: !!lauf.trocken,
+        patienten: (lauf.patienten || []).map((p) => ({
+          name: s(p.name), grund: s(p.grundName), status: s(p.status),
+          wort: PATIENT_WORT[p.status] || s(p.status), hinweis: s(p.hinweis).slice(0, 160),
+        })),
+      } : null,
+      andereTage: (z.andereTage || []).map((a) => ({ name: s(a.name), zeit: ZEIT_KURZ(a.ms) })),
+      bericht: z.status === "laeuft" ? "" : zeitraumBericht(z),
+      geaendertMs: Number(z.geaendertMs) || 0,
+      stand: jetzt,
+    },
+  };
+}
