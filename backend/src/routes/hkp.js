@@ -76,7 +76,7 @@ import {
   HKP_VORSCHLAG, auftragsKiefer, befundAendernPvs, befundErmitteln, befundInsPvs, befundVerwerfenPvs, befundWerkzeugMitNummer, datumDe, fremdeKuerzel, hkpVorschlag, karteiNotiz, kieferBefund, lenaFreigeschaltet, neuFrage, planZeilen, pvsBefund, pvsKennung, quelleAntwort, quelleAus, vorgangMelden,
 } from "../hkp/befundQuelle.js";
 import { detailSatz, euroSprech, hkpKurz, hkpTitel, implSummenSatz, konsSummenSatz, liste, mkvSummenSatz, nurSummenFrage, privatSummenSatz, schieneSummenSatz, summenAntwort, summenSatz, uebersichtSatz, versorgungSatz, zahlWort, zeitraumSatz } from "../hkp/sprech.js";
-import { MODULE as ENTWURF_MODULE, entwuerfeOffen, entwurfAbgeholt, entwurfAblegen } from "../hkp/planrEntwuerfe.js";
+import { MODULE as ENTWURF_MODULE, entwuerfeOffen, entwurfAbgeholt, entwurfAblegen, entwurfLesen, entwurfVerwerfen } from "../hkp/planrEntwuerfe.js";
 import { ereignisAus, imZeitraum, zeitraumAus } from "../hkp/zeitraum.js";
 import { liveAbonnieren, liveAus, liveMelden, livePatient } from "../hkp/live.js";
 import { registerFuer, verbundLesen, verbundLoesen, verbundSetzen } from "../hkp/verbund.js";
@@ -1571,6 +1571,31 @@ function vorschauMerken(clientId, v) {
 
 const vorschauWeg = (clientId, v) => vorschauOffen.set(clientId, vorschauen(clientId).filter((x) => x !== v));
 
+// Frisch per Sprache abgelegte Privat-Entwuerfe (Live 07.12.2026, Bronckhorst): Bis die PlanR-Uebersicht einen Entwurf
+// abholt, steht er in keinem Planer. "Mach das mit Zirkon und Intraoralscan" eine Minute nach dem Anlegen fand deshalb
+// keinen Plan. Solange der Entwurf offen ist, rechnet Clara ihn mit der Aenderung neu und ersetzt ihn beim naechsten Ja.
+const FRISCH_MS = 2 * 60 * 60 * 1000;
+const frischeEntwuerfe = new Map();
+function frischMerken(clientId, entwurfId, vs) {
+  const alle = (frischeEntwuerfe.get(clientId) || []).filter((f) => Date.now() - f.at <= FRISCH_MS && f.vs.patient?.id !== vs.patient?.id);
+  frischeEntwuerfe.set(clientId, [{ entwurfId, vs, at: Date.now() }, ...alle].slice(0, VORSCHAU_MAX));
+}
+/** Der frische, noch nicht abgeholte Entwurf, den ein Aufruf meint (Name, sonst der neueste). */
+export async function frischerEntwurf(clientId, name = "") {
+  const alle = (frischeEntwuerfe.get(clientId) || []).filter((f) => Date.now() - f.at <= FRISCH_MS);
+  const n = String(name || "").trim();
+  const f = n ? alle.find((x) => namePasst(n, x.vs.patient) > 0 || nurVornamePasst(n, x.vs.patient)) : alle[0];
+  if (!f) return null;
+  const e = await entwurfLesen(clientId, f.entwurfId).catch(() => null);
+  return e?.status === "offen" ? f : null;
+}
+/** Satz zu einer Krone auf Implantat im Privatplan: die Implantation selbst rechnet der Zahnersatz-Planer nicht. */
+export function implantatSatz(z) {
+  const zs = Array.isArray(z?.implantatkronen) ? z.implantatkronen.map(String) : [];
+  if (!zs.length) return "";
+  return `Gerechnet ist die Krone auf dem Implantat${zs.length > 1 ? "en" : ""} ${liste(zs)}. Das Implantat selbst, also die Implantation, ist darin nicht enthalten, das kommt in einen eigenen Implantologie-Plan.`;
+}
+
 /** Die Vorschau, die ein Aufruf meint: passender Auftrag, bei Namen nur dessen Patient; sonst die neueste */
 export function vorschauFinden(liste, b, jetzt = Date.now()) {
   return (liste || []).find((v) => vorschauPasst(v, b, jetzt)) || null;
@@ -2309,7 +2334,7 @@ async function fachRechnen(clientId, patient, b, st, p, { privat, sagen, nurVors
     return { fertig: e.message ? { ...e, message: `${vorweg}${e.message}` } : e };
   }
   vorschauMerken(clientId, { ...daten, spanne: alsPrivat ? null : spanneZahlen(r.plan, praxis), namenGesagt: [String(b.name || "").trim()], at: Date.now() });
-  const teilplanung = alsPrivat ? "" : teilplanungSatz(r.plan);
+  const teilplanung = alsPrivat ? implantatSatz(z) : teilplanungSatz(r.plan);
   const voll = vorleseSatz({
     patient, versorgungText, kiefer: geplanteKiefer(auftrag, z), zaehne: r.plan.zaehne, versorgung: versorgungSatz(z),
     ausfuehrung: alsPrivat ? "" : ausfuehrungText(r.plan), summen: alsPrivat ? privatSummenSatz(summen) : summenSatz(summen),
@@ -2322,7 +2347,7 @@ async function fachRechnen(clientId, patient, b, st, p, { privat, sagen, nurVors
   const vorschau = nurVorschau
     ? `${versorgungText} für ${wen}. ${String(preis).replace(/\.+\s*$/, "")}. ${teilplanung ? `${teilplanung} ` : ""}Anlegen?`.replace(/\s+\./g, ".").replace(/\s+/g, " ")
     : voll;
-  return { vorschau: `${vorweg}${vorschau}`, doppelt, ...(teilplanung ? { unversorgt: zahnListe(r.plan.unversorgt) } : {}) };
+  return { vorschau: `${vorweg}${vorschau}`, doppelt, ...(teilplanung && !alsPrivat ? { unversorgt: zahnListe(r.plan.unversorgt) } : {}) };
 }
 
 /** Ein Zug im Fachgespraech. -> Antwort fuer Clara ({ message, rueckfrage, stimme, card }) */
@@ -3158,7 +3183,18 @@ router.post("/tools/plan-ki", async (req, res) => {
     if (!clientId) return;
     if (!planSpracheAn()) return res.json({ ok: false, message: "Pläne ändern per Sprache ist gerade abgeschaltet. Bitte in PlanR ändern." });
     mitTatsachen(req, res);
-    res.json(await planSprache(clientId, req.body || {}, planSpracheZugang()));
+    const b = req.body || {};
+    const r = await planSprache(clientId, b, planSpracheZugang());
+    // Kein Plan in PlanR, aber ein frisch per Sprache angelegter Entwurf wartet noch im Eingang (Live 07.12.2026):
+    // die Aenderung gilt ihm, nicht "finde ich keinen Plan".
+    if (r?.rueckfrage === "patient" && !r.auswahl && String(b.text || "").trim() && !wahr(b.loeschen)) {
+      const f = await frischerEntwurf(clientId, b.name);
+      if (f) {
+        const praxis = await praxisLaden(clientId).catch(() => ({ preislisten: [], eigen: [], einstellungen: {} }));
+        return res.json(entwurfNeuRechnen(clientId, f, String(b.text).trim(), praxis));
+      }
+    }
+    res.json(r);
   } catch (e) {
     if (e instanceof KonfliktFehler) return res.json({ ok: false, message: "Der Plan wurde gerade in PlanR geändert. Bitte noch einmal versuchen." });
     log.warn?.(`[plan-sprache] ${String(e?.message || e)}`);
@@ -3202,6 +3238,19 @@ function vorschauFuerAenderung(clientId, b) {
   if (!vs) return null;
   const l = letzterHkp.get(clientId);
   return !name && l && l.at > vs.at ? null : vs;
+}
+
+/** Frischen Entwurf mit der Aenderung neu rechnen: wieder eine Vorschau, die beim Ja den alten Entwurf ersetzt. */
+function entwurfNeuRechnen(clientId, f, text, praxis) {
+  vorschauMerken(clientId, { ...f.vs, ersetzt: f.entwurfId, at: Date.now() });
+  const vs = vorschauen(clientId).find((v) => v.patient?.id === f.vs.patient?.id);
+  const x = vorschauKorrigieren(clientId, vs, text, praxis);
+  log.info?.(`[hkp] frischer Entwurf ${f.entwurfId} neu gerechnet (${x.rueckfrage || "-"})`);
+  const neu = x.rueckfrage === "vorlesen" ? vorschauBetraege(vorschauen(clientId).find((v) => v.patient?.id === f.vs.patient?.id)) : null;
+  return {
+    ...x, ...(neu ? { betraege: neu } : {}), entwurf: f.entwurfId,
+    message: `Der Plan liegt noch als Entwurf im Eingang von PlanR, darum rechne ich ihn mit der Änderung neu; beim Ja ersetzt er den alten Entwurf. ${x.message || ""}`.trim(),
+  };
 }
 
 function vorschauKorrigieren(clientId, vs, text, praxis) {
@@ -3255,6 +3304,7 @@ function vorschauKorrigieren(clientId, vs, text, praxis) {
       ausfuehrung: vs.privat ? "" : ausfuehrungText(r.plan), summen: vs.privat ? privatSummenSatz(summen) : summenSatz(summen),
       spanne: vs.privat ? "" : spanneVon(r.plan, praxis),
       doppelt: vs.doppelt?.length ? doppelungHinweis(vs.doppelt, vs.alteVerwerfen) : "",
+      hinweis: vs.privat ? implantatSatz(z) : "",
     }),
   };
 }
@@ -3274,6 +3324,8 @@ router.post("/tools/hkp-ausfuehrung-aendern", async (req, res) => {
         const neu = x.rueckfrage === "vorlesen" ? vorschauBetraege(vorschauen(clientId).find((v) => v.patient?.id === vs.patient?.id)) : null;
         return res.json(neu ? { ...x, betraege: neu } : x);
       }
+      const f = await frischerEntwurf(clientId, b.name);
+      if (f) return res.json(entwurfNeuRechnen(clientId, f, text, praxis));
     }
     const r = await hkpAufloesen(clientId, b, "In welchem HKP soll ich die Ausführung ändern – für welchen Patienten?");
     if (r.antwort) return res.json(r.patientFrage ? patientFrage(r.antwort) : r.antwort);
@@ -3689,11 +3741,32 @@ router.post("/tools/plan-ablegen", async (req, res) => {
     const vs = vorschauen(clientId).find((v) => v.patient?.id === patient.id);
     if (!vs) return res.json({ ok: false, angelegt: false, message: `Für ${patient.anredeLabel} habe ich noch keinen gerechneten Plan. Ich rechne ihn zuerst.` });
     if (!wahr(b.freigabe)) return res.json({ ok: false, angelegt: false, rueckfrage: "freigabe", betraege: vorschauBetraege(vs), message: "Soll ich den Plan so anlegen?" });
+    // Wunschpreis beim Privatplan (Live 07.12.2026: "leg den an, aber mach ihn ungefähr 300 Euro teurer"): Clara stellt
+    // ihn nicht ein. Statt still ohne ihn anzulegen, sagt sie es einmal und fragt; das naechste Ja legt an.
+    if (vs.privat && String(b.eigenanteil ?? "").trim() && !vs.wunschpreisGesagt) {
+      vorschauMerken(clientId, { ...vs, wunschpreisGesagt: true, at: Date.now() });
+      return res.json({
+        ok: false, angelegt: false, rueckfrage: "freigabe", betraege: vorschauBetraege(vs),
+        message: `Einen Wunschpreis kann ich beim Privatplan nicht einstellen, das geht in PlanR über die Regler und Faktoren. Soll ich ihn so anlegen, mit ${privatSummenSatz(vs.summen)}?`,
+      });
+    }
     vorschauWeg(clientId, vs);
     log.info?.(`[hkp] plan-ablegen: Patient ${patient.id} (${vs.fall ? "fall" : vs.sprachPlan || (vs.privat ? "privat" : "kasse")})`);
     if (vs.fall) return res.json(angelegtAntwort(await fallAnlegen(clientId, vs), vs, "fall"));
     if (vs.sprachPlan) return res.json(angelegtAntwort(await sprachPlanAnlegen(clientId, vs), vs, SPRACH_PLAENE[vs.sprachPlan].modul));
-    if (vs.privat) return res.json(angelegtAntwort(await privatAnlegen(clientId, { ...vs, vorgelesen: true }), vs, "privat-kv"));
+    if (vs.privat) {
+      const a = await privatAnlegen(clientId, { ...vs, vorgelesen: true });
+      const neu = a.entwurfId && a.entwurfId !== "trocken" ? a.entwurfId : "";
+      let ersetzt = "";
+      if (neu && vs.ersetzt) {
+        const w = await entwurfVerwerfen(clientId, vs.ersetzt).catch(() => ({ ok: false }));
+        log.info?.(`[hkp] Privat-Entwurf ${vs.ersetzt} durch ${neu} ersetzt (${w.ok ? "verworfen" : w.grund || "nicht verworfen"})`);
+        ersetzt = w.ok ? " Den vorherigen Entwurf habe ich dafür verworfen."
+          : w.grund === "abgeholt" ? ` Der vorherige Entwurf war schon in PlanR übernommen${w.nummer ? ` als ${w.nummer}` : ""}, den bitte dort löschen.` : "";
+      }
+      if (neu) frischMerken(clientId, neu, { ...vs, ersetzt: undefined, wunschpreisGesagt: undefined });
+      return res.json(angelegtAntwort(ersetzt ? { ...a, message: `${a.message}${ersetzt}` } : a, vs, "privat-kv"));
+    }
     // Wunsch-Eigenanteil aus dem Feld eigenanteil (das Modell fuellt es): Regler wie im festen Ablauf stellen
     const ziel = zielpreisAn() ? zielpreisAus(b.eigenanteil) : null;
     const praxisZiel = ziel ? await praxisLaden(clientId).catch(() => null) : null;
