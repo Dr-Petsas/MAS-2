@@ -1,6 +1,7 @@
 import { listCases } from "../brain/caseStore.js";
 import { queryRecent } from "../brain/eventStore.js";
 import { findContactsByPhone } from "../brain/addressBook.js";
+import { findPatientIdsByPhone, fetchPatientsByIds } from "./patientCatalog.js";
 
 // ============================================================================
 // Caller-ID lookup for the INBOUND phone AI (Bianca) and Clara.
@@ -67,13 +68,19 @@ const CHANNEL_PHRASE = {
  *
  * @returns {Promise<{found:boolean, phone:string, matches:object[], message:string}>}
  */
-export async function lookupCaller(clientId, { phone, name } = {}) {
+export async function lookupCaller(clientId, { phone, name, kartei = false } = {}) {
   const norm = normalizePhone(phone);
   if (!norm) {
     return { found: false, phone: "", matches: [], message: "Keine verwertbare Rufnummer übermittelt — bitte regulär nach dem Namen fragen." };
   }
 
   const matches = [];
+
+  // 0) Nur auf Wunsch (Clara, "Wem gehoert die Nummer ...?", Michael 08.12.2026): die Patientenkartei.
+  // Bianca und alle anderen Aufrufer bleiben ohne `kartei` beim bisherigen Verhalten.
+  const karteiLauf = kartei
+    ? findPatientIdsByPhone(clientId, norm).then((ids) => fetchPatientsByIds(clientId, ids)).catch(() => [])
+    : Promise.resolve([]);
 
   // 1) Active call lists: is this number on a Gesprächsauftrag?
   const cases = await listCases(clientId, { activeOnly: true, assignee: "Lisa", limit: 100 }).catch(() => []);
@@ -115,6 +122,8 @@ export async function lookupCaller(clientId, { phone, name } = {}) {
   // 3) Geteiltes Adressbuch: kennt die Nummer auch ohne offene Vorgänge
   // (z.B. Lieferant, dessen Nummer aus der Mail-Signatur stammt).
   const bookHit = (await findContactsByPhone(clientId, norm).catch(() => []))[0] || null;
+  const patienten = await karteiLauf;
+  if (kartei) return karteiAntwort(norm, patienten, matches, bookHit);
 
   if (!matches.length) {
     if (bookHit?.name) {
@@ -142,4 +151,51 @@ export async function lookupCaller(clientId, { phone, name } = {}) {
   lines.push("Knüpfe wissend daran an, ohne medizinische Details zu nennen, bevor die Identität bestätigt ist.");
 
   return { found: true, phone: norm, matches, message: lines.join(" ") };
+}
+
+
+function jahrgang(p) {
+  const j = String(p?.birthDate || "").slice(0, 4);
+  return /^\d{4}$/.test(j) ? `, Jahrgang ${j}` : "";
+}
+
+function voll(p) {
+  return `${s(p?.firstName)} ${s(p?.lastName)}`.trim();
+}
+
+/**
+ * Antwort fuer Clara: zuerst die Kartei, dann was sonst zu der Nummer bekannt ist.
+ * Keine medizinischen Inhalte; Clara spricht mit dem Praxisteam.
+ */
+export function karteiAntwort(norm, patienten, matches = [], bookHit = null) {
+  const lines = [];
+  const liste = (patienten || []).filter((p) => voll(p));
+  if (liste.length === 1) {
+    lines.push(`Die Nummer gehört zu ${voll(liste[0])}${jahrgang(liste[0])}.`);
+  } else if (liste.length > 1) {
+    lines.push(`Die Nummer ist bei ${liste.length} Patienten hinterlegt: ${liste.map((p) => `${voll(p)}${jahrgang(p)}`).join("; ")}.`);
+  } else if (bookHit?.name) {
+    lines.push(`In der Patientenkartei steht die Nummer nicht. Laut Adressbuch gehört sie zu ${bookHit.name}${bookHit.category ? ` (${bookHit.category})` : ""}.`);
+  } else {
+    const name = matches.find((m) => m.patientName)?.patientName;
+    lines.push(name
+      ? `In der Patientenkartei steht die Nummer nicht. Aus den letzten Kontakten passt sie zu ${name}.`
+      : "Zu dieser Nummer habe ich weder in der Patientenkartei noch in den Anrufen der letzten 30 Tage oder im Adressbuch jemanden gefunden.");
+  }
+  for (const m of matches.slice(0, 3)) {
+    if (m.kind === "call_list") {
+      lines.push(`Offener Gesprächsauftrag: ${m.reason}.`);
+    } else {
+      const phrase = CHANNEL_PHRASE[m.channel] || `Kontakt (${m.channel})`;
+      lines.push(`${fmtDay(m.ts)}: ${phrase}${m.summary ? ` — ${m.summary}` : ""}.`);
+    }
+  }
+  return {
+    found: liste.length > 0 || matches.length > 0 || !!bookHit?.name,
+    phone: norm,
+    matches,
+    patients: liste.map((p) => ({ id: p.id, name: voll(p), birthDate: p.birthDate || null })),
+    patientRecords: liste,
+    message: lines.join(" "),
+  };
 }

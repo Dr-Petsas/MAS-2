@@ -371,7 +371,90 @@ async function writeToDisk(cid, lid, row) {
   }
 }
 
-/** Kartei seitenweise lesen. Liest bewusst nur Vor- und Nachname. */
+// ----------------------------------------------------------------------------
+// TELEFONNUMMER -> PATIENT (Michael 08.12.2026: "Kann Clara mir den Patienten
+// nennen, wenn ich ihr die Telefonnummer sage?"). Der Katalog traegt je Akte die
+// Nummern (Handy, Festnetz) in nationaler Ziffernform, Feld `p`. Die Kartei
+// speichert Nummern in wechselnder Schreibweise ("0176 123", "+49176...");
+// gefaltet wird hier, gesucht im Speicher -- keine Such-Reads pro Frage.
+// Kataloge von vor dieser Aenderung haben kein `p`: dann fragt
+// findPatientIdsByPhone die Kartei gezielt nach den gaengigen Schreibweisen,
+// bis der Katalog beim naechsten Aufbau (TTL) die Nummern kennt.
+// ----------------------------------------------------------------------------
+
+/** Rufnummer auf nationale Ziffern falten: "+49 176 1234" == "0176/1234" -> "01761234". */
+export function telefonZiffern(raw) {
+  const roh = String(raw || "").trim();
+  let d = roh.replace(/\D/g, "");
+  if (roh.startsWith("+")) d = `00${d}`;
+  if (d.startsWith("00")) {
+    d = d.slice(2);
+    d = d.startsWith("49") ? `0${d.slice(2)}` : `+${d}`; // Ausland bleibt erkennbar
+  } else if (d.startsWith("49") && d.length >= 11) {
+    d = `0${d.slice(2)}`;
+  }
+  return d.replace(/\D/g, "").length >= 6 ? d : "";
+}
+
+function katalogEintrag(doc) {
+  const d = doc.data() || {};
+  const l = String(d.lastName || "").trim();
+  const f = String(d.firstName || "").trim();
+  if (!l && !f) return null;
+  const e = { i: doc.id, f, l, c: entryCodes(f, l) };
+  const p = [...new Set([d.mobilePhoneNumber, d.phoneNumber].map(telefonZiffern).filter(Boolean))];
+  if (p.length) e.p = p;
+  return e;
+}
+
+/** Akten mit dieser Nummer im Katalog (Eintraege mit Feld `p`). */
+export function katalogNachNummer(entries, phone) {
+  const ziel = telefonZiffern(phone);
+  if (!ziel || !Array.isArray(entries)) return [];
+  const genau = entries.filter((e) => (e.p || []).includes(ziel)).map((e) => e.i);
+  if (genau.length) return genau;
+  // Gleiche letzte acht Ziffern (wie phonesMatch): faengt Vorwahl-Schreibweisen ab.
+  const ende = ziel.replace(/\D/g, "").slice(-8);
+  if (ende.length < 8) return [];
+  return entries.filter((e) => (e.p || []).some((x) => x.replace(/\D/g, "").slice(-8) === ende)).map((e) => e.i);
+}
+
+function nummerSchreibweisen(phone) {
+  const n = telefonZiffern(phone);
+  if (!n || !n.startsWith("0")) return n ? [n] : [];
+  const ohne = n.slice(1);
+  return [n, `+49${ohne}`, `0049${ohne}`, `49${ohne}`];
+}
+
+/**
+ * Patienten-Kennungen zu einer Telefonnummer (hoechstens `limit`).
+ * Best-effort: faellt etwas aus, kommt eine leere Liste.
+ */
+export async function findPatientIdsByPhone(clientId, phone, { limit = 5 } = {}) {
+  const cid = String(clientId || "").trim();
+  if (!cid || !telefonZiffern(phone)) return [];
+  try {
+    const cat = await mitNeuen(cid, await ensureCatalog(cid));
+    // Nur ein Katalog, der beim Vollaufbau die Nummern mitgelesen hat, darf "keiner" sagen.
+    if (cat?.telefon) return katalogNachNummer(cat.entries, phone).slice(0, limit);
+    const lid = cat?.locationId || String((await loadBooking(cid).catch(() => null))?.locationId || "").trim();
+    if (!lid) return [];
+    const col = admin.firestore()
+      .collection("clients").doc(cid)
+      .collection("locations").doc(lid)
+      .collection("patients");
+    const varianten = nummerSchreibweisen(phone);
+    const snaps = await Promise.all(["mobilePhoneNumber", "phoneNumber"].map((feld) =>
+      col.where(feld, "in", varianten).select("firstName").limit(limit).get().catch(() => null)));
+    const ids = [];
+    for (const snap of snaps) for (const doc of snap?.docs || []) if (!ids.includes(doc.id)) ids.push(doc.id);
+    return ids.slice(0, limit);
+  } catch {
+    return [];
+  }
+}
+
+/** Kartei seitenweise lesen. Liest Vor- und Nachname und die Nummern (Telefon -> Patient). */
 async function fetchAllNames(cid, lid) {
   const col = admin.firestore()
     .collection("clients").doc(cid)
@@ -384,20 +467,17 @@ async function fetchAllNames(cid, lid) {
   for (;;) {
     let q = col.orderBy(admin.firestore.FieldPath.documentId()).limit(PAGE_SIZE);
     if (cursor) q = q.startAfter(cursor);
-    const snap = await q.select("firstName", "lastName").get();
+    const snap = await q.select("firstName", "lastName", "mobilePhoneNumber", "phoneNumber").get();
     if (snap.empty) break;
     for (const doc of snap.docs) {
-      const d = doc.data() || {};
-      const l = String(d.lastName || "").trim();
-      const f = String(d.firstName || "").trim();
-      if (!l && !f) continue;
-      entries.push({ i: doc.id, f, l, c: entryCodes(f, l) });
+      const e = katalogEintrag(doc);
+      if (e) entries.push(e);
     }
     cursor = snap.docs[snap.docs.length - 1];
     if (snap.size < PAGE_SIZE) break;
     if (entries.length >= MAX_PATIENTS) { truncated = true; break; }
   }
-  return { entries, truncated };
+  return { entries, truncated, telefon: true };
 }
 
 function activate(cid, lid, row) {
@@ -408,6 +488,7 @@ function activate(cid, lid, row) {
     index: buildIndex(row.entries),
     count: row.entries.length,
     truncated: !!row.truncated,
+    telefon: !!row.telefon,
   };
   memory.set(`${cid}/${lid}`, held);
   return held;
@@ -456,8 +537,8 @@ export async function ensureCatalog(clientId, opts = {}) {
 
   const job = (async () => {
     try {
-      const { entries, truncated } = await fetchAllNames(cid, lid);
-      const row = { at: Date.now(), entries, truncated, locationId: lid };
+      const { entries, truncated, telefon } = await fetchAllNames(cid, lid);
+      const row = { at: Date.now(), entries, truncated, telefon, locationId: lid };
       await writeToDisk(cid, lid, row);
       return activate(cid, lid, row);
     } catch (e) {
@@ -498,7 +579,7 @@ export function eintraegeNachtragen(entries, neue) {
       pos.set(n.i, entries.length);
       entries.push(n);
       geaendert = true;
-    } else if (entries[i].f !== n.f || entries[i].l !== n.l) {
+    } else if (entries[i].f !== n.f || entries[i].l !== n.l || String(entries[i].p || "") !== String(n.p || "")) {
       entries[i] = n;
       geaendert = true;
     }
@@ -513,14 +594,12 @@ async function neueLesen(cid, held) {
     .collection("locations").doc(held.locationId)
     .collection("patients")
     .where("createdAt", ">", admin.firestore.Timestamp.fromDate(seit))
-    .select("firstName", "lastName")
+    .select("firstName", "lastName", "mobilePhoneNumber", "phoneNumber")
     .get();
   const neue = [];
   for (const doc of snap.docs) {
-    const d = doc.data() || {};
-    const l = String(d.lastName || "").trim();
-    const f = String(d.firstName || "").trim();
-    if (l || f) neue.push({ i: doc.id, f, l, c: entryCodes(f, l) });
+    const e = katalogEintrag(doc);
+    if (e) neue.push(e);
   }
   if (eintraegeNachtragen(held.entries, neue)) {
     held.index = buildIndex(held.entries);

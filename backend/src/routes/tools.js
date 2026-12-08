@@ -3948,7 +3948,14 @@ router.post("/tools/lookup-caller", async (req, res) => {
     if (!(await assertAppEnabled(clientId, "clara"))) {
       return res.status(403).json({ error: "clara_not_entitled", clientId });
     }
-    const out = await lookupCaller(clientId, { phone: req.body?.phone || req.body?.number, name: req.body?.name });
+    const kartei = req.body?.kartei === true;
+    const { patientRecords, ...out } = await lookupCaller(clientId, { phone: req.body?.phone || req.body?.number, name: req.body?.name, kartei });
+    // Genau ein Patient zur Nummer: als gemerkten Patienten setzen, damit "schick ihm eine SMS" / "ruf sie an" ihn trifft.
+    if (kartei && Array.isArray(patientRecords) && patientRecords.length === 1) {
+      await setPatientCandidates(clientId, patientRecords, patientRecords[0]).catch(() => {});
+    } else if (kartei && Array.isArray(patientRecords) && patientRecords.length > 1) {
+      await setPatientCandidates(clientId, patientRecords, null).catch(() => {});
+    }
     res.json({ ok: true, clientId, ...out });
   } catch (e) {
     res.status(400).json({ error: String(e?.message || e) });
