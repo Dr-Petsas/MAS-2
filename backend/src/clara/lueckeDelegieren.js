@@ -36,10 +36,13 @@ export function kandidatenFuerLisa(gruppen, max = HOECHSTENS_ANRUFE) {
   const gesehen = new Set();
   return zeilen
     .filter((z) => z.grundId && !gesehen.has(z.p.patientId) && gesehen.add(z.p.patientId))
-    .sort((a, b) => (Number(b.p.overdueDays) || 0) - (Number(a.p.overdueDays) || 0))
+    // Kuerzlich Angerufene (gemeinsamer Anrufstand) hinten, sonst wer am laengsten nicht da war zuerst.
+    .sort((a, b) => (a.p.kuerzlich_angerufen ? 1 : 0) - (b.p.kuerzlich_angerufen ? 1 : 0)
+      || (Number(b.p.overdueDays) || 0) - (Number(a.p.overdueDays) || 0))
     .slice(0, max)
     .map(({ p, grund, grundId }) => ({
       patientId: s(p.patientId), name: s(p.name), grundId, grundName: grund, overdueDays: Number(p.overdueDays) || 0,
+      ...(p.kuerzlich_angerufen ? { kuerzlichAngerufen: true } : {}),
       quelle: s(p.quelle), anlass: s(p.faellig), kampagne: s(p.kampagne),
       ...(p.letzter_besuch ? { letzter_besuch: p.letzter_besuch } : {}),
       ...(p.kontrollgrund ? { kontrollgrund: p.kontrollgrund } : {}),

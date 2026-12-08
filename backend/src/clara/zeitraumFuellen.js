@@ -72,7 +72,7 @@ export function poolFuerRunde(kandidaten, { angerufen = [], belegt = [], frueher
   const hinten = new Set(frueher.map(s));
   return (kandidaten || [])
     .filter((p) => !raus.has(s(p.patientId)))
-    .map((p, i) => ({ p, i, hinten: hinten.has(s(p.patientId)) ? 1 : 0 }))
+    .map((p, i) => ({ p, i, hinten: hinten.has(s(p.patientId)) || p.kuerzlichAngerufen ? 1 : 0 }))
     .sort((a, b) => a.hinten - b.hinten || (Number(b.p.overdueDays) || 0) - (Number(a.p.overdueDays) || 0) || a.i - b.i)
     .slice(0, max)
     .map((x) => x.p);

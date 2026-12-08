@@ -10,6 +10,7 @@ import { loadBooking } from "./booking.js";
 import { normalizePhone } from "./callerLookup.js";
 import { runGapFill, interneKalender, kandidatenBestand, rankCandidatesForGap, spokenMotiveLabel, faelligSeit, durationOfMotive, bucketKeyOf, fachbereichOf } from "./gapFill.js";
 import { anlassAbgleichen } from "./anlassAbgleich.js";
+import { anrufStand, nachAnrufstand } from "./anrufStand.js";
 import { bestaetigterAbstand, mitKontrollabstand, SPIEL_BUCKET_TAGE } from "./kontrollabstand.js";
 import { anlassAn } from "./leistungsAnlass.js";
 import { ladeVisitMotives } from "./motiveOverwatch.js";
@@ -249,6 +250,8 @@ export function nachBesuchsgrund(kandidaten) {
       quelle: istAbsager(c) ? c.source : c.campaignId ? "kampagne" : "recall",
       kampagne: s(c.campaignName),
       behandler: s(c.doctorName),
+      // Gemeinsamer Anrufstand (anrufStand.js): in den letzten 60 Tagen schon angerufen, steht hinten.
+      ...(c.kuerzlichAngerufen ? { kuerzlich_angerufen: true } : {}),
       // Gegen die bevorstehenden Termine geprueft (Michael 07.12.2026). Fehlt das Feld, war die Pruefung nicht moeglich.
       ...(c.terminGeprueft ? { termin_geprueft: true } : {}),
       ...(c.naechsterTermin ? {
@@ -606,6 +609,9 @@ export async function passendFuerLuecke(clientId, { date, calendarId, startMin, 
   // Clara und Lisa (Michael 07.12.2026: "Ja immer die ältesten. Und lass den Limit mit 100 weg. Anrufen bis erledigt"):
   // wer am laengsten nicht da war zuerst, ohne Kappung je Besuchsgrund. Die Maske bleibt bei juengster Anlass zuerst.
   if (aeltesteZuerst) passend = [...passend].sort((a, b) => (Number(b.overdueDays) || 0) - (Number(a.overdueDays) || 0));
+  // Ein Anrufstand fuer Maske, Clara und CampaignR (Michael 08.12.2026): wer gerade in einem Lisa-Auftrag steckt,
+  // faellt raus; wer in den letzten 60 Tagen angerufen wurde, steht hinten.
+  passend = nachAnrufstand(passend, await anrufStand(clientId, booking.locationId));
   const gruppen0 = nachBesuchsgrund(passend);
   let gruppen = besuchsgrundWaehlen(gruppen0, besuchsgrund);
   // Gezaehlt werden alle, mitgeliefert je Besuchsgrund nur die vordersten (juengster Anlass zuerst).
