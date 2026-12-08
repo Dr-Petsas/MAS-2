@@ -11,9 +11,10 @@ const CID = "zzz-mas2-entwurf-eingang";
 process.env.PLANR_HKP_KEY = "k";
 
 const I = await import("../src/vendor/impl-engine.mjs");
+const planrPlaene = [];
 const planr = http.createServer((req, res) => {
   res.writeHead(200, { "Content-Type": "application/json" });
-  res.end(JSON.stringify(new URL(req.url, "http://planr").pathname === "/api/intern/plaene" ? { ok: true, plaene: [] } : { ok: false }));
+  res.end(JSON.stringify(new URL(req.url, "http://planr").pathname === "/api/intern/plaene" ? { ok: true, plaene: planrPlaene } : { ok: false }));
 });
 await new Promise((r) => planr.listen(0, "127.0.0.1", r));
 process.env.PLANR_URL = `http://127.0.0.1:${planr.address().port}`;
@@ -119,6 +120,35 @@ test("Wunschpreis an der Vorschau vor dem Anlegen: gestellt, oder ehrlich nicht 
   assert.equal(nein.geaendert, false);
   assert.match(nein.text, /möglich/);
   assert.equal(nein.plan, roh.ablagePlan);
+});
+
+test("Plan per Mail: gibt es nur den Entwurf im Eingang, sagt Clara das, statt nach dem Patienten zu fragen", async () => {
+  const { plaeneFuerAnhang } = await import("../src/hkp/planSprache.js");
+  planMerken(CID, kenn);
+  const ohneNamen = await plaeneFuerAnhang(CID, {}, d);
+  assert.equal(ohneNamen.grund, "nur_entwurf");
+  assert.match(ohneNamen.frage, /Kostenvoranschlag Implantologie für Mario Bronckhorst ist noch ein Entwurf im Eingang von PlanR/);
+  const mitNamen = await plaeneFuerAnhang(CID, { name: "Bronckhorst" }, d);
+  assert.equal(mitNamen.grund, "nur_entwurf");
+});
+
+test("Plan per Mail: der eben besprochene Plan wird mitgegeben, der Entwurf ohne PDF bleibt draußen", async () => {
+  const { plaeneFuerAnhang } = await import("../src/hkp/planSprache.js");
+  planrPlaene.push(
+    { modul: "privat-impl", nummer: "IMPL-2026-0007", patient: "Mario Bronckhorst", betrag: 1500, status: "entwurf", geaendert: "2026-12-01T10:00:00.000Z", inhalt: false },
+    { modul: "privat-kb", nummer: "KB-2026-0003", patient: "Mario Bronckhorst", betrag: 380, status: "entwurf", geaendert: "2026-11-20T10:00:00.000Z", inhalt: false },
+  );
+  try {
+    planMerken(CID, "privat-kb|KB-2026-0003");
+    const r = await plaeneFuerAnhang(CID, {}, d);
+    assert.deepEqual(r.plaene.map((p) => p.kennung), ["privat-impl|IMPL-2026-0007", "privat-kb|KB-2026-0003"]);
+    assert.equal(r.zuletzt, "privat-kb|KB-2026-0003");
+    assert.equal(r.entwurfOffen, true);
+    planMerken(CID, kenn);
+    const e = await plaeneFuerAnhang(CID, { name: "Bronckhorst" }, d);
+    assert.equal(e.zuletzt, "", "ein Entwurf ohne PDF ist nie der Plan für die Mail");
+    assert.equal(e.plaene.length, 2);
+  } finally { planrPlaene.length = 0; }
 });
 
 test("privater Zahnersatz bleibt auf seinem eigenen Weg (frischer Entwurf, neu rechnen)", async () => {

@@ -67,7 +67,7 @@ export async function planKiZug(b = {}) {
   const { base, model } = strongLlm();
   const nachrichten = [
     { role: "system", content: PLAN_KI_SYSTEM },
-    { role: "user", content: planKiNachricht({ text, blick, verlauf: b.verlauf, tabelle, wissen, nachlauf: b.nachlauf, korrektur }) },
+    { role: "user", content: planKiNachricht({ text, blick, verlauf: b.verlauf, tabelle, wissen, nachlauf: b.nachlauf, korrektur, sprache: b.sprache }) },
   ];
   const beginn = Date.now();
   const frist = Number(process.env.MAS_PLAN_KI_MS || 55000);

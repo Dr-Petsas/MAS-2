@@ -277,7 +277,31 @@ function nachlaufText(n) {
   return `NACH DEINEN SCHRITTEN (Runde ${Number(n.runde) || 2} dieses Auftrags; PLAN und PRÜFHINWEISE oben sind der Stand danach):\nAusgeführt:\n${getan || "- nichts"}\nVom Planer abgelehnt:\n${nicht || "- nichts"}`;
 }
 
-export function planKiNachricht({ text, blick, verlauf = [], tabelle = [], wissen = "", nachlauf = null, korrektur = false }) {
+/**
+ * Der Satz kommt per Sprache über Clara (hkp/planSprache.js), nicht aus der KI-Zeile im offenen Planer: der Arzt sieht
+ * den Plan nicht, und welcher Plan gemeint ist, hat Clara schon geklärt (Probe 08.12.2026: auf "Such mir den Privatplan
+ * Zahnersatz von Herrn Meier" kam "Ich habe keinen Zugriff auf Patientendaten").
+ */
+function spracheText(s, blick) {
+  if (!s || typeof s !== "object") return "";
+  const wer = String(s.patient || "").trim().slice(0, 80);
+  const art = String(s.planart || "").trim().slice(0, 80);
+  // Probe 08.12.2026: am Schienenplan mit einer Laborposition ohne Preis kam in einem von vier Läufen "die Gesamtsumme
+  // kann nicht ermittelt werden", obwohl sie in PLAN steht. Die Zahl kommt deshalb als Tatsache vom Programm dazu.
+  const gesamt = Number(blick?.summen?.gesamt);
+  const summe = Number.isFinite(gesamt) && gesamt > 0
+    ? ` Die Gesamtsumme hat das Programm gerechnet: ${gesamt.toFixed(2).replace(".", ",")} Euro. Sie gilt auch, wenn eine Position noch keinen Preis hat; `
+      + "nenne dann diese Summe und sage dazu, welche Position noch ohne Preis ist."
+    : "";
+  return `PER SPRACHE: Der Zahnarzt spricht mit Clara und sieht den Plan nicht. PLAN ist ${art ? `der Plan „${art}“` : "der Plan"}${wer ? ` von ${wer}` : ""}; `
+    + "genau diesen Plan meint er, er ist schon herausgesucht. Bittet er nur darum, den Plan herauszusuchen, zu zeigen, vorzulesen "
+    + "oder zusammenzufassen, antworte mit einer kurzen Zusammenfassung: was geplant ist, an welchen Zähnen, und die Gesamtsumme. "
+    + "Jede Änderung ist sofort im Plan gespeichert. Bittet er darum, den Plan zu speichern, ändere nichts und sag ihm, dass "
+    + "der Plan so gespeichert ist, mit der Gesamtsumme. "
+    + `Clara liest deine Antwort vor: ganze Sätze, keine Abkürzungen für Kiefer oder Seiten, Beträge in Euro.${summe}`;
+}
+
+export function planKiNachricht({ text, blick, verlauf = [], tabelle = [], wissen = "", nachlauf = null, korrektur = false, sprache = null }) {
   const genannt = genannteNummern(text, blick);
   const zuvor = (Array.isArray(verlauf) ? verlauf : []).slice(-6)
     .map((z) => `${z?.wer === "clara" ? "Clara" : "Zahnarzt"}: ${String(z?.text || "").slice(0, 400)}`).join("\n");
@@ -288,6 +312,7 @@ export function planKiNachricht({ text, blick, verlauf = [], tabelle = [], wisse
   const faktoren = faktorenText(blick);
   const bema = bemaRechnungText(blick);
   return [
+    spracheText(sprache, blick),
     `ERLAUBT: ${blick.gesperrt ? "nichts (Plan gesperrt)" : blick.kann.join(", ") || "nichts (dieser Planer nimmt von hier noch keine Änderungen an)"}${blick.ebenen.length ? `\nEbenen für "hinzu": ${blick.ebenen.join(", ")}` : ""}`,
     `PLAN:\n${JSON.stringify(plan)}`,
     grund.length ? `GRUNDSÄTZE DIESER PLANART (verbindlich, gelten vor deiner Erinnerung):\n${grund.map((g) => `- ${g}`).join("\n")}` : "",

@@ -21,11 +21,50 @@ export const datumKurz = (iso) => {
 };
 const euro = (n) => (Number(n) ? `${Number(n).toFixed(2).replace(".", ",")} Euro` : "");
 
-const SYSTEM = [
-  "Du arbeitest in einer Zahnarztpraxis. Der Arzt will einem Patienten einen seiner Pläne (Heil- und Kostenplan, "
+const KOPF_MAIL = "Du arbeitest in einer Zahnarztpraxis. Der Arzt will einem Patienten einen seiner Pläne (Heil- und Kostenplan, "
   + "Kostenvoranschlag) per E-Mail schicken und nennt den Plan so, wie man im Praxisalltag spricht. Unten stehen alle "
   + "Pläne dieses Patienten, nummeriert, mit Planart, Datum, Betrag und Inhalt (Gebührenziffern aus BEMA, GOZ, BEL oder "
-  + "BEB mit Leistungstext und Zähnen).",
+  + "BEB mit Leistungstext und Zähnen).";
+// Arbeit an einem Plan (Clara plan_ki, Michael 08.12.2026: "such mir den Privatplan Zahnersatz von Herrn XY"): im Satz
+// steht auch, was er will; hier zählt nur, welcher Plan gemeint ist.
+const KOPF_PLAN = "Du arbeitest in einer Zahnarztpraxis. Der Arzt spricht über einen Plan eines Patienten (Heil- und Kostenplan, "
+  + "Kostenvoranschlag): er will ihn sehen, etwas dazu wissen oder ihn ändern, und nennt den Plan so, wie man im "
+  + "Praxisalltag spricht. In seinem Satz steht auch, was er will; hier zählt nur, WELCHER Plan gemeint ist. Unten stehen alle "
+  + "Pläne dieses Patienten, nummeriert, mit Planart, Datum, Betrag und Inhalt (Gebührenziffern aus BEMA, GOZ, BEL oder "
+  + "BEB mit Leistungstext und Zähnen).";
+// bezug: ob der Satz überhaupt sagt, WELCHER Plan gemeint ist. Probe 08.12.2026: auf "Was sind die wichtigsten Punkte?"
+// (Name vom Modell mitgeschickt) antwortete die Wahl einmal "sicher Plan 1", einmal "passt keiner". Jetzt ordnet das
+// Modell nur noch den Satz ein; was ohne Beschreibung gilt (der eben besprochene Plan), entscheidet das Programm.
+const REGELN_PLAN = [
+  "2. bezug: Was sagt der Satz darüber, WELCHER Plan gemeint ist?\n"
+  + "\"beschrieben\": er nennt ein Merkmal des gemeinten Plans: Versorgung, Kiefer, Zähne, Material, Planart (Implantatplan, "
+  + "Privatplan, Zahnersatzplan, Schienenplan, Kostenvoranschlag, Heil- und Kostenplan), Datum, Wochentag, den Betrag, den "
+  + "der Plan schon hat (\"der für 700 Euro\"), "
+  + "oder \"der andere\", \"der erste\", \"der zweite\", \"der letzte\".\n"
+  + "\"keiner\": er nennt kein Merkmal. Er sagt nur \"der Plan\", \"ihn\", \"den\", \"diesen\", oder sein Satz ist nur eine Frage "
+  + "oder ein Auftrag zum Plan (\"Was sind die wichtigsten Punkte?\", \"Fass ihn zusammen\", \"Was kostet das?\", \"Mach ihn "
+  + "hundert Euro teurer\", \"Such mir den Plan von Herrn Meier\"). Was er am Plan ändern, streichen oder hinzufügen will, ist "
+  + "kein Merkmal des Plans (\"Füg noch eine Krone an 16 hinzu\", \"Nimm die Zahnreinigung raus\"). Auch ein Betrag oder "
+  + "Faktor, auf den er den Plan STELLEN will, ist kein Merkmal (\"Stell ihn auf 1.800 Euro\", \"Setz die Gesamtsumme auf "
+  + "2000\", \"Mach Faktor 3,5\"): bezug \"keiner\".\n"
+  + "\"alle\": er fragt nach mehreren oder allen Plänen des Patienten (\"Welche Pläne hat er?\", \"Was liegt für ihn vor?\").",
+  "3. merkmal: bei bezug \"beschrieben\" jedes Merkmal einzeln, mit seinen Worten (\"der andere Plan, der mit der Krone\" "
+  + "sind zwei Merkmale: \"ein anderer als der zuletzt besprochene\" und \"Krone\"). Bei \"keiner\" und \"alle\" leer.",
+  "4. passend nur bei bezug \"beschrieben\": die Pläne, auf die JEDES Merkmal zutrifft; prüfe jedes Merkmal an den Positionen "
+  + "jedes Plans. Alltagsnamen zählen (Knirscherschiene ist ein Aufbissbehelf, All-on-4 sind vier Implantate mit festsitzender "
+  + "Brücke in einem Kiefer). Nennt er eine Versorgung, passt nur ein Plan, in dessen Positionen sie steht; steht sie in "
+  + "keinem, bleibt passend leer. Nennt er eine Planart beim Namen (Zahnersatzplan, Implantatplan, Schienenplan, Kassenplan, "
+  + "Privatplan), zählt zuerst die Planart in der Kopfzeile: gibt es Pläne dieser Planart, passen nur sie (ein Implantatplan "
+  + "ist kein Zahnersatzplan, auch wenn eine Krone darin steht). Bei \"keiner\" und \"alle\" bleibt passend leer.",
+  "5. sicher ist true nur bei bezug \"beschrieben\" und wenn kein Zweifel bleibt, welcher eine Plan gemeint ist. Bei jedem "
+  + "Zweifel false: lieber nachfragen, als am falschen Plan zu arbeiten.",
+  "6. Steht unten \"Zuletzt besprochen\", meint \"der andere\" einen anderen Plan als diesen. Steht unten, welche Pläne Clara "
+  + "eben genannt hat, beziehen sich \"der erste\", \"der zweite\", \"der letzte\" auf diese Reihenfolge.",
+  "Antworte nur mit JSON: {\"versorgung\": [\"...\" für jeden Plan in der Reihenfolge der Liste], \"bezug\": \"beschrieben\" "
+  + "oder \"keiner\" oder \"alle\", \"merkmal\": [\"...\"], \"passend\": [Nummern], \"sicher\": true oder false}",
+];
+const SYSTEM_TEILE = [
+  KOPF_MAIL,
   "1. Ordne jeden Plan fachlich ein: Welche Versorgung ergeben seine Leistungen zusammen, in welchem Kiefer oder an "
   + "welchen Zähnen? Nenne sie kurz, in wenigen Worten, so wie ein Zahnarzt sie im Gespräch nennt; Clara liest es vor, "
   + "darum Kiefer ausgeschrieben (Oberkiefer, Unterkiefer, nicht OK oder UK) und ohne die Planart zu wiederholen. Nimm "
@@ -35,12 +74,46 @@ const SYSTEM = [
   "2. Entscheide, welche Pläne zur Beschreibung des Arztes passen. Zählen kann alles, was er nennt: Versorgung, Kiefer, "
   + "Zähne, Material, Planart, Datum oder Wochentag; Alltagsnamen zählen (Knirscherschiene ist ein Aufbissbehelf, "
   + "All-on-4 sind vier Implantate mit festsitzender Brücke in einem Kiefer). Nennt er eine Versorgung, passt nur ein Plan, der sie enthält; "
-  + "enthält sie keiner, bleibt passend leer. Ohne Beschreibung, oder nur \"der Plan\", passt jeder Plan.",
-  "3. sicher ist true nur, wenn genau ein Plan passt und kein Zweifel bleibt. Bei jedem Zweifel false: lieber "
-  + "nachfragen, als einem Patienten den falschen Plan zu schicken.",
-  "Antworte nur mit JSON: {\"versorgung\": [\"...\" für jeden Plan in der Reihenfolge der Liste], \"passend\": [Nummern], "
-  + "\"sicher\": true oder false}",
-].join("\n");
+  + "enthält sie keiner, bleibt passend leer. Ohne Beschreibung, oder nur \"der Plan\", passt jeder Plan (Ausnahme: Punkt 5). "
+  + "Schreib zuerst jedes Merkmal einzeln in merkmal, mit seinen Worten; ein Plan passt nur, wenn JEDES Merkmal auf ihn "
+  + "zutrifft. Nennt er eine Planart beim Namen (Zahnersatzplan, Implantatplan, Schienenplan, Kassenplan, Privatplan), zählt "
+  + "zuerst die Planart in der Kopfzeile: gibt es Pläne dieser Planart, passen nur sie (ein Implantatplan ist kein "
+  + "Zahnersatzplan, auch wenn eine Krone darin steht).",
+  "3. mehrere ist true nur, wenn der Arzt ausdrücklich mehr als einen Plan in dieser einen E-Mail will (\"alle Pläne\", "
+  + "\"beide\", \"alle drei\", \"die Kostenvoranschläge\", \"den Implantatplan und den Zahnersatzplan\", \"alle zusammen\"). "
+  + "Dann stehen in passend genau die gemeinten Pläne. Sonst ist mehrere false.",
+  "4. sicher ist true nur, wenn kein Zweifel bleibt, welche Pläne gemeint sind: bei mehrere=false genau ein Plan, bei "
+  + "mehrere=true genau die genannten. Bei jedem Zweifel false: lieber nachfragen, als einem Patienten den falschen Plan "
+  + "zu schicken.",
+  "5. Steht unten \"Zuletzt besprochen\" und der Arzt beschreibt keinen Plan oder sagt nur \"der Plan\", \"ihn\", \"den\" oder "
+  + "\"diesen\", ist dieser Plan gemeint: passend ist nur er, sicher ist true. Steht unten, welche Pläne Clara eben genannt "
+  + "hat, beziehen sich \"der erste\", \"der zweite\", \"die ersten beiden\", \"der letzte\" auf diese Reihenfolge.",
+  "Antworte nur mit JSON: {\"versorgung\": [\"...\" für jeden Plan in der Reihenfolge der Liste], \"merkmal\": [\"...\"], "
+  + "\"passend\": [Nummern], \"mehrere\": true oder false, \"sicher\": true oder false}",
+];
+const SYSTEM = SYSTEM_TEILE.join("\n");
+const SYSTEM_PLAN = [KOPF_PLAN, SYSTEM_TEILE[1], ...REGELN_PLAN].join("\n");
+
+// Wie Clara einen Plan genannt hat (je Praxis, Plan und Stand): im ganzen Gespräch heißt derselbe Plan gleich, auch wenn
+// das Modell ihn beim nächsten Aufruf mit anderen Worten beschreibt (Probe 08.12.: erst "Vollkrone", dann "Keramikkrone").
+const _wort = new Map();
+const _WORT_MS = 60 * 60 * 1000;
+export function benennung(clientId, p, neu) {
+  const k = [clientId, p.kennung, p.geaendert || ""].join("|");
+  const alt = _wort.get(k);
+  if (alt && Date.now() - alt.at < _WORT_MS) return alt.text;
+  const text = String(neu || "").trim();
+  if (text) {
+    if (_wort.size > 500) _wort.clear();
+    _wort.set(k, { at: Date.now(), text });
+  }
+  return text;
+}
+/** Nur für Tests. */
+export const _benennungLeeren = () => _wort.clear();
+
+/** In eine Mail passen so viele Pläne, wie der Vorgang Anhänge trägt (brain/caseStore.js, setCaseAnhaenge). */
+export const MAX_PLAENE_JE_MAIL = 5;
 
 /** Kopf eines Plans für Liste und Satz: "Kostenvoranschlag Schiene vom 1.12., 380,00 Euro". */
 export function planKopf(p) {
@@ -62,29 +135,79 @@ export function wahlLesen(text, anzahl) {
     const v = Array.isArray(d.versorgung) ? String(d.versorgung[i] ?? "").trim() : "";
     return v && v.toLowerCase() !== "unklar" ? v.slice(0, 120) : "";
   });
-  return { passend, sicher: d.sicher === true && passend.length === 1, versorgung };
+  // Mehrere Pläne in einer Mail (Michael 08.12.2026) nur, wenn das Modell sagt, dass der Arzt das ausdrücklich will.
+  const mehrere = d.mehrere === true && passend.length > 1;
+  const bezug = ["beschrieben", "keiner", "alle"].includes(d.bezug) ? d.bezug : "";
+  const merkmal = bezug && Array.isArray(d.merkmal) ? d.merkmal.map((m) => String(m ?? "").trim()).filter(Boolean).slice(0, 6) : [];
+  return { passend, mehrere, sicher: d.sicher === true && (passend.length === 1 || mehrere), versorgung, ...(bezug ? { bezug } : {}), ...(merkmal.length ? { merkmal } : {}) };
 }
 
 /**
  * Welcher Plan ist gemeint? plaene: [{ planart, geaendert, betrag, status, inhalt, satz }] (neueste zuerst).
- * Liefert { passend: [Index], sicher, versorgung: [Text je Plan] } oder null (Modell nicht erreichbar oder nicht lesbar).
+ * zuletzt: Index des eben besprochenen Plans (-1: keiner), genannt: Indizes der Pläne, die Clara in ihrer letzten
+ * Rückfrage genannt hat, in dieser Reihenfolge.
+ * zweck "plan": es geht um die Arbeit an einem Plan (plan_ki), nicht ums Verschicken; dann ist mehrere immer false.
+ * Liefert { passend: [Index], mehrere, sicher, versorgung: [Text je Plan] } oder null (Modell nicht erreichbar oder nicht lesbar).
  */
-export async function planWaehlen(beschreibung, plaene, { heute = new Date(), chatFn = chat } = {}) {
-  if (!plaene.length) return { passend: [], sicher: false, versorgung: [] };
+export async function planWaehlen(beschreibung, plaene, { heute = new Date(), chatFn = chat, zuletzt = -1, genannt = [], zweck = "mail" } = {}) {
+  const amPlan = zweck === "plan";
+  if (!plaene.length) return { passend: [], mehrere: false, sicher: false, versorgung: [] };
+  const ohne = !String(beschreibung || "").trim();
+  const faden = Number.isInteger(zuletzt) && zuletzt >= 0 && zuletzt < plaene.length;
+  const dazu = [
+    faden ? `Zuletzt besprochen: Plan ${zuletzt + 1}.` : "",
+    genannt.length ? `Clara hat eben diese Pläne genannt, in dieser Reihenfolge: ${genannt.map((i) => `Plan ${i + 1}`).join(", ")}.` : "",
+  ].filter(Boolean).join("\n");
   const liste = plaene.map((p, i) => {
     const kopf = [`${i + 1}. ${p.planart || p.satz}`, datumLang(p.geaendert) && `vom ${datumLang(p.geaendert)}`,
       euro(p.betrag), p.status && `Status ${p.status}`].filter(Boolean).join(", ");
     return `${kopf}\n${p.inhalt ? p.inhalt : "Inhalt nicht lesbar."}`;
   }).join("\n\n");
   const r = await chatFn([
-    { role: "system", content: SYSTEM },
-    { role: "user", content: `Heute ist ${datumLang(heute)}.\nDer Arzt sagt, welcher Plan: "${String(beschreibung || "").slice(0, 400) || "(keine Beschreibung)"}"\n\nPläne:\n${liste}` },
+    { role: "system", content: amPlan ? SYSTEM_PLAN : SYSTEM },
+    { role: "user", content: `Heute ist ${datumLang(heute)}.\n${amPlan ? "Der Arzt sagt" : "Der Arzt sagt, welcher Plan"}: "${String(beschreibung || "").slice(0, 400) || "(keine Beschreibung)"}"${dazu ? `\n${dazu}` : ""}\n\nPläne:\n${liste}` },
   ], { temperature: 0, maxTokens: 400, timeoutMs: 25000 }).catch(() => null);
-  const wahl = r?.ok ? wahlLesen(r.text, plaene.length) : null;
+  let wahl = r?.ok ? wahlLesen(r.text, plaene.length) : null;
+  if (wahl && amPlan) wahl = amPlanEntscheiden(wahl, plaene.length, faden && !genannt.length ? zuletzt : -1);
+  // Der Faden (Michael 08.12.2026): ohne ein Wort zum Plan ist der eben besprochene gemeint. Das entscheidet das
+  // Programm, nicht das Modell; vom Modell kommt dann nur noch, wie die Versorgung heißt. Gesendet wird ohnehin erst
+  // nach der vorgelesenen Vorschau und dem Ja.
+  if (ohne && faden) {
+    wahl = { passend: [zuletzt], mehrere: false, sicher: true, versorgung: wahl?.versorgung || plaene.map(() => "") };
+  }
   // Ohne Beschreibung kommt jeder Plan in Frage: dann nie "einen solchen Plan finde ich nicht", sondern die Auswahl.
-  if (wahl && !String(beschreibung || "").trim() && !wahl.passend.length) wahl.passend = plaene.map((_, i) => i);
+  if (wahl && ohne && !wahl.passend.length) wahl.passend = plaene.map((_, i) => i);
   if (!wahl) log.warn?.(`[plan-mail] Planwahl nicht lesbar (${r?.reason || "keine Antwort"})`);
   return wahl;
+}
+
+/**
+ * Arbeit an einem Plan: aus der Einordnung des Modells (bezug, passend) wird die Entscheidung. zuletzt: Index des eben
+ * besprochenen Plans, -1 ohne Faden oder solange Claras Frage "Welchen Plan meinen Sie?" offen ist.
+ *  - bezug "alle": er fragt nach den Plänen; alle stehen zur Wahl, Clara nennt sie.
+ *  - bezug "keiner": der eben besprochene Plan, sonst stehen alle zur Wahl.
+ *  - beschrieben, aber nicht eindeutig: passt der eben besprochene Plan dazu, ist er gemeint.
+ */
+// Ein Merkmal, das nur ein Betrag oder Faktor ist ("1.800 Euro", "Gesamtsumme 2000", "Faktor 3,5"). Eine nackte Zahl
+// unter 100 kann ein Zahn sein und zählt nicht.
+const NUR_BETRAG = /^(?:(?:auf|von|ca\.?|etwa|rund|ungefähr|gesamtsumme|gesamtbetrag|gesamt|summe|betrag|zielbetrag|preis|eigenanteil|faktor|euro|eur|€|[\d.,]+)\s*)+$/i;
+export function istBetragsMerkmal(m) {
+  const text = String(m || "").trim();
+  if (!/\d/.test(text) || !NUR_BETRAG.test(text)) return false;
+  return /euro|eur|€|summe|betrag|preis|faktor|eigenanteil/i.test(text) || Number(text.replace(/[^\d,]/g, "").replace(",", ".")) >= 100;
+}
+
+export function amPlanEntscheiden(wahl, anzahl, zuletzt = -1) {
+  const alle = Array.from({ length: anzahl }, (_, i) => i);
+  const aus = { ...wahl, mehrere: false, sicher: wahl.sicher && !wahl.mehrere };
+  // Vierter Probelauf 08.12.2026: auf "Stell ihn auf 1.800 Euro." nach dem Heraussuchen ordnete das Modell den Betrag in
+  // drei von vier Läufen als Merkmal ein; kein Plan hat diesen Betrag, und Clara sagte "Einen solchen Plan finde ich
+  // nicht". Passt kein Plan und nennen die Merkmale nur Beträge oder einen Faktor, beschreibt der Satz keinen Plan.
+  if (aus.bezug === "beschrieben" && !aus.passend.length && aus.merkmal?.length && aus.merkmal.every(istBetragsMerkmal)) aus.bezug = "keiner";
+  if (aus.bezug === "alle") return { ...aus, passend: alle, sicher: false };
+  if (aus.bezug === "keiner") return zuletzt >= 0 ? { ...aus, passend: [zuletzt], sicher: true } : { ...aus, passend: alle, sicher: false };
+  if (zuletzt >= 0 && !aus.sicher && aus.passend.includes(zuletzt)) return { ...aus, passend: [zuletzt], sicher: true };
+  return aus;
 }
 
 /** Ein Plan zum Vorlesen: "den Kostenvoranschlag Schiene vom 1.12. (Aufbissschiene im Oberkiefer)". */
@@ -104,5 +227,68 @@ export function rueckfrage(patient, plaene, wahl) {
   if (wahl.passend.length === 1) {
     return `Für ${patient} habe ich ${zeigen(wahl.passend)[0]}. Meinst du den? Geschickt habe ich noch nichts.`;
   }
-  return `Für ${patient} kommen ${wahl.passend.length} Pläne in Frage: ${aufzaehlen(zeigen(wahl.passend))}. Welchen soll ich schicken?`;
+  if (wahl.passend.length > 4) {
+    return `Für ${patient} kommen ${wahl.passend.length} Pläne in Frage, zum Beispiel ${aufzaehlen(zeigen(wahl.passend))}. Welchen soll ich schicken?`;
+  }
+  return `Für ${patient} kommen ${wahl.passend.length} Pläne in Frage: ${aufzaehlen(zeigen(wahl.passend))}. Welchen soll ich schicken, oder alle zusammen in einer Mail?`;
+}
+
+/** Welche Pläne die Rückfrage nennt, in der Reihenfolge, in der Clara sie vorliest (für "der erste", "die ersten beiden"). */
+export function rueckfrageGenannt(plaene, wahl) {
+  return (wahl.passend.length ? wahl.passend : plaene.map((_, i) => i)).slice(0, 4);
+}
+
+// --- Fester Text der Plan-Mail (Michael 08.12.2026: "ordentlich durchformuliert, dass wir uns bedanken und nun die
+// Kostenvoranschläge übersenden"). Kein Modell: derselbe Auftrag ergibt immer denselben Text, und es steht nichts
+// darin, was nicht am Plan steht (Planart und Datum). Die Signatur des Postfachs hängt der Versand an.
+const datumVoll = (iso) => {
+  const d = new Date(iso);
+  return Number.isNaN(d.getTime()) ? "" : `${d.getDate()}.${d.getMonth() + 1}.${d.getFullYear()}`;
+};
+const planName = (p) => String(p.planart || p.satz || "Behandlungsplan").trim();
+const planZeile = (p) => `${planName(p)}${datumVoll(p.geaendert) ? ` vom ${datumVoll(p.geaendert)}` : ""}`;
+const weiblich = (p) => /vereinbarung$/i.test(planName(p));
+const sammelwort = (plaene) => (plaene.every((p) => /^Kostenvoranschlag/i.test(planName(p))) ? "Kostenvoranschläge" : "Behandlungspläne");
+
+/**
+ * Betreff und Text der Mail. an: "patient" (Anrede mit Namen, Dank), "andere" (fremde Adresse: neutrale Anrede, der
+ * Patient wird genannt) oder "mich" (der Arzt selbst). gruss: Zeilen unter "Mit freundlichen Grüßen" (Name der Praxis),
+ * leer, wenn das Postfach eine eigene Signatur anhängt.
+ */
+export function planMailText({ patient = "", plaene = [], an = "patient", sprecher = "", gruss = "" } = {}) {
+  const viele = plaene.length > 1;
+  const liste = plaene.map((p) => `- ${planZeile(p)}`).join("\n");
+  const ende = ["Mit freundlichen Grüßen", String(gruss || "").trim()].filter(Boolean).join("\n");
+  if (an === "mich") {
+    return {
+      subject: viele ? `${sammelwort(plaene)} von ${patient}` : `${planName(plaene[0])} von ${patient}`,
+      body: [`Hallo${sprecher ? ` ${sprecher}` : ""},`, "",
+        viele ? `im Anhang liegen die ${sammelwort(plaene)} von ${patient}:\n\n${liste}` : `im Anhang liegt ${weiblich(plaene[0]) ? "die" : "der"} ${planZeile(plaene[0])} von ${patient}.`,
+      ].join("\n"),
+    };
+  }
+  const fragen = "Bitte sehen Sie sich die Unterlagen in Ruhe an. Wenn Sie Fragen haben oder etwas mit uns besprechen möchten, "
+    + "rufen Sie uns gern an oder antworten Sie einfach auf diese E-Mail.";
+  if (an === "andere") {
+    return {
+      subject: `${viele ? sammelwort(plaene) : planName(plaene[0])} für ${patient}`,
+      body: ["Guten Tag,", "",
+        viele ? `anbei übersenden wir Ihnen die ${sammelwort(plaene)} für ${patient}:\n\n${liste}`
+          : `anbei übersenden wir Ihnen ${weiblich(plaene[0]) ? "die" : "den"} ${planZeile(plaene[0])} für ${patient}.`,
+        "", fragen, "", ende].join("\n"),
+    };
+  }
+  return {
+    subject: viele ? `Ihre ${sammelwort(plaene)}` : `${weiblich(plaene[0]) ? "Ihre" : "Ihr"} ${planName(plaene[0])}`,
+    body: [`Guten Tag${patient ? ` ${patient}` : ""},`, "",
+      "vielen Dank für Ihr Vertrauen in unsere Praxis.", "",
+      viele ? `Anbei übersenden wir Ihnen Ihre ${sammelwort(plaene)}:\n\n${liste}`
+        : `Anbei übersenden wir Ihnen ${weiblich(plaene[0]) ? "Ihre" : "Ihren"} ${planZeile(plaene[0])}.`,
+      "", fragen, "", ende].join("\n"),
+  };
+}
+
+/** Was Clara vor dem Senden vorliest: ein Plan wie bisher, mehrere als Aufzählung in einer Mail. */
+export function vorschauSatz(saetze) {
+  return saetze.length > 1 ? `${saetze.length} Pläne in einer Mail: ${aufzaehlen(saetze)}` : saetze[0] || "";
 }

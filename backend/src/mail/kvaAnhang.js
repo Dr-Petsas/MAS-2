@@ -92,12 +92,14 @@ export async function vorgangAnhaenge(clientId, c) {
       const r = await kvaPdfErzeugen(clientId, a.hkpId).catch((e) => ({ ok: false, grund: String(e?.message || e) }));
       pdf = r.ok ? { filename: r.filename, content: r.base64 } : { fehler: r.grund };
     } else if (a?.art === "planr" && a.modul && a.nummer) {
-      const r = await planPdfHolen(clientId, a.modul, a.nummer).catch((e) => ({ ok: false, meldung: String(e?.message || e) }));
-      pdf = r.ok && r.base64 ? { filename: r.dateiname, content: r.base64 } : { fehler: r.meldung || "kein PDF" };
+      // technisch: ein Fehler beim Holen, nur fürs Protokoll. meldung: der Satz von planPdfHolen, den Clara sagen kann
+      // ("Das PDF in PlanR ist älter als der Plan. Bitte den Plan einmal in PlanR öffnen.").
+      const r = await planPdfHolen(clientId, a.modul, a.nummer).catch((e) => ({ ok: false, technisch: String(e?.message || e) }));
+      pdf = r.ok && r.base64 ? { filename: r.dateiname, content: r.base64 } : { fehler: r.meldung || r.technisch || "kein PDF", grund: r.meldung || "" };
     } else continue;
     if (pdf.fehler) {
       log.warn?.(`[kva] PDF fuer ${a.art} ${a.hkpId || `${a.modul}|${a.nummer}`} nicht erzeugt: ${pdf.fehler}`);
-      return { ok: false, message: `${a.titel ? `Den ${a.titel}` : "Einen Plan"} konnte ich nicht als PDF anhängen. Es wurde nichts gesendet.` };
+      return { ok: false, message: `${a.titel ? `Den ${a.titel}` : "Einen Plan"} konnte ich nicht als PDF anhängen. Es wurde nichts gesendet.`, ...(pdf.grund ? { grund: pdf.grund } : {}) };
     }
     attachments.push({ filename: pdf.filename, content: pdf.content });
   }
