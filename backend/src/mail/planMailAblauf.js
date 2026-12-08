@@ -6,7 +6,7 @@
 //
 // Der Ablauf steht hier ohne Express und ohne Firestore: alle Zugänge kommen über d herein (routes/tools.js setzt die
 // echten ein, Tests und Proben eigene). So lässt sich jeder Weg durch das Gespräch ohne Server nachstellen.
-import { planMailAn, planWaehlen, planSprechen, rueckfrage, rueckfrageGenannt, planMailText, vorschauSatz, MAX_PLAENE_JE_MAIL } from "./planMail.js";
+import { planMailAn, planWaehlen, planSprechen, rueckfrage, rueckfrageGenannt, planMailText, vorschauSatz, benennung, _benennungLeeren, MAX_PLAENE_JE_MAIL } from "./planMail.js";
 import { log } from "../log.js";
 
 // Gemerkt je Vorgang (nur im Speicher; nach einem Neustart wird nichts aus einer alten Vorschau gesendet).
@@ -23,6 +23,7 @@ const aufzaehlenOder = (xs) => (xs.length <= 1 ? xs.join("") : `${xs.slice(0, -1
 export function _leeren() {
   _offen.clear();
   _genannt.clear();
+  _benennungLeeren();
 }
 
 async function adresse(c, eintrag, { op, acc }, d) {
@@ -125,6 +126,7 @@ export async function planMailAblauf(clientId, b = {}, d = {}) {
   const genannt = g && Date.now() - g.at < _MS ? g.kennungen.map((k) => plaene.findIndex((x) => x.kennung === k)).filter((n) => n >= 0) : [];
   const wahl = await waehlen(beschreibung, plaene, { zuletzt, genannt });
   if (!wahl) return _du({ ok: false, message: "Die Pläne konnte ich gerade nicht auswerten. Geschickt habe ich nichts. Versuch es bitte gleich noch einmal." });
+  wahl.versorgung = plaene.map((p, i) => benennung(clientId, p, wahl.versorgung?.[i]));
   // Nur ein Plan und keine Beschreibung: das ist er. Sonst muss das Modell sicher sein, sonst fragt Clara.
   const eindeutig = wahl.sicher || (plaene.length === 1 && !beschreibung && wahl.passend.length === 1);
   if (!eindeutig) {
@@ -138,6 +140,9 @@ export async function planMailAblauf(clientId, b = {}, d = {}) {
     return _du({ ok: false, rueckfrage: "plan_wahl", message: `Das sind ${gewaehlt.length} Pläne für ${patient}. In eine Mail passen höchstens ${MAX_PLAENE_JE_MAIL}. Welche sollen mit? Geschickt habe ich nichts.` });
   }
   _genannt.delete(merkGenannt);
+  // Der Faden in die andere Richtung: nach der Vorschau für genau einen Plan ist er der eben besprochene
+  // ("mach ihn vorher noch hundert Euro teurer" braucht dann weder Patient noch Plan).
+  if (gewaehlt.length === 1) d.planMerken?.(plaene[gewaehlt[0]].kennung);
   const teile = gewaehlt.map((n) => ({ p: plaene[n], satz: planSprechen(plaene[n], wahl.versorgung[n]) }));
   const planSatz = vorschauSatz(teile.map((t) => t.satz));
   for (const t of teile) {

@@ -60,7 +60,7 @@ import {
   AKTION_AUSWAHL, AUSFUEHRUNG_FRAGEN, ausfuehrungAuswahl, ausfuehrungFragen, ausfuehrungWorte, kassePrivatAuswahl, planartWort, werkzeugAntwort,
 } from "../hkp/werkzeugAntwort.js";
 import { mitUndo } from "../clara/rueckgaengig.js";
-import { betragVon, entwurfKennung, planMerken, planSprache, planSpracheAn, plaeneFuerAnhang, zielbetragStellen } from "../hkp/planSprache.js";
+import { betragVon, entwurfKennung, planMerken, planSprache, planSpracheAn, planStattHkp, plaeneFuerAnhang, zielbetragStellen } from "../hkp/planSprache.js";
 import { abrechnungAntwort, antwortVerstehen, befundListe, fachEntscheiden, nackteNichtEntfernen, planIntent, befundSatz as befundAusAntwort } from "../hkp/antwortVerstehen.js";
 import { planPruefen, positionenVon } from "../hkp/ausschluss.js";
 import { akteVon, bonusAusBesuchen, bonusNorm, fallRechnen, protheseGesagt, verbundSatz } from "../hkp/coach.js";
@@ -1524,7 +1524,7 @@ async function hkpAufloesen(clientId, body, askWho) {
   const p = await patientAufloesen(clientId, body, askWho);
   if (p.antwort) return { ...p, patientFrage: true };
   const hkps = await hkpsVonPatient(clientId, p.patient);
-  if (!hkps.length) return { antwort: { ok: true, message: `Für ${p.patient.anredeLabel} gibt es noch keinen HKP.` } };
+  if (!hkps.length) return { antwort: { ok: true, message: `Für ${p.patient.anredeLabel} gibt es noch keinen HKP.` }, keinHkp: true, patient: p.patient };
   const h = waehleHkp(hkps, body?.auswahl || body?.hint);
   if (!h) return { antwort: { ok: true, message: welcherFrage(hkps, p.patient.anredeLabel), hkpAuswahl: hkps.map((x) => x.id) } };
   letzterMerken(clientId, h);
@@ -1887,7 +1887,12 @@ function geplanteKiefer(auftrag, zusammenfassung) {
 // Folgefragen ohne Namen ("Was sind die Summen?") meinen den HKP, ueber den gerade gesprochen wurde.
 const LETZTER_MS = 15 * 60 * 1000;
 const letzterHkp = new Map();
-const letzterMerken = (clientId, h) => h?.id && letzterHkp.set(clientId, { id: h.id, at: Date.now() });
+// Auch die Plan-KI (hkp/planSprache.js) weiß dann, welcher Plan eben besprochen wurde: "mach ihn teurer" nach dem Vorlesen.
+const letzterMerken = (clientId, h) => {
+  if (!h?.id) return;
+  letzterHkp.set(clientId, { id: h.id, at: Date.now() });
+  planMerken(clientId, `hkp|${h.id}`);
+};
 
 /** Doppelte, noch nicht freigegebene HKPs verwerfen – freigegebene bleiben unberuehrt */
 async function alteVerwerfen(clientId, doppelt, neu) {
@@ -3052,7 +3057,19 @@ router.post("/tools/hkp-details", async (req, res) => {
         });
       }
     }
+    // Alle Pläne, nicht nur der Kassen-HKP (Michael 08.12.2026: "such mir den Privatplan Zahnersatz von Herrn XY"):
+    // hat der Patient Pläne aus den Planern, antwortet die Plan-KI. Notaus MAS_PLAN_LESEN=0.
+    if (process.env.MAS_PLAN_LESEN !== "0") {
+      const p = await planStattHkp(clientId, b, planSpracheZugang()).catch((e) => { log.warn?.(`[hkp] details über Plan-KI: ${String(e?.message || e).slice(0, 200)}`); return null; });
+      if (p) return res.json(p);
+    }
     const r = await hkpAufloesen(clientId, b, "Zu welchem Patienten soll ich den HKP vorlesen?");
+    if (r.keinHkp && process.env.MAS_PLAN_LESEN !== "0") {
+      // Erst die Rückfrage hat geklärt, wer gemeint ist ("welcher Meier?"), und er hat keinen Kassen-HKP: seine anderen Pläne.
+      const voll = [r.patient?.firstName, r.patient?.lastName].filter(Boolean).join(" ").trim();
+      const p = voll ? await planStattHkp(clientId, { name: voll, frage: b.frage }, planSpracheZugang()).catch(() => null) : null;
+      if (p) return res.json(p);
+    }
     if (r.antwort) return res.json(r.antwort);
     letzterMerken(clientId, r.hkp);
     const card = hkpKarte(r.hkp, clientId);
@@ -3175,7 +3192,10 @@ router.post("/tools/hkp-position-change", async (req, res) => {
 // Die KI-Zeile der Planer per Sprache (18.11.2026): Fragen zur Abrechnung, ändern, erweitern, kürzen, löschen –
 // an jedem Plan aller Planer. Ablauf und Modell wie in der KI-Zeile (hkp/planSprache.js).
 /** Zugänge des Registers für planSprache und sein Rückgängig. */
-export const planSpracheZugang = () => ({ hkpListe, hkpLesen, hkpAktualisieren, praxisLaden, praxisListen, planAus, summenAus, E, namePasst, mitUndo, entwuerfeOffen, entwurfLesen, entwurfAendern, entwurfVerwerfen });
+export const planSpracheZugang = () => ({
+  hkpListe, hkpLesen, hkpAktualisieren, praxisLaden, praxisListen, planAus, summenAus, E, namePasst, mitUndo, entwuerfeOffen, entwurfLesen, entwurfAendern, entwurfVerwerfen,
+  hkpMerken: (clientId, id) => id && letzterHkp.set(clientId, { id: String(id), at: Date.now() }),
+});
 
 router.post("/tools/plan-ki", async (req, res) => {
   try {

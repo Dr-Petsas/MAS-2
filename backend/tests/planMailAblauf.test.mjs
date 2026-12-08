@@ -214,3 +214,20 @@ test("mehrere Postfächer ohne Wahl: Clara fragt, über welches, und sendet erst
   assert.equal(s.sent, true);
   assert.equal(x.gesendet[0].kontoId, "k2");
 });
+
+test("derselbe Plan heißt im ganzen Gespräch gleich, auch wenn die Planwahl ihn beim zweiten Mal anders beschreibt", async () => {
+  let schritt = 0;
+  const x = praxis({ wahl: () => (++schritt === 1
+    ? { passend: [1], sicher: true, versorgung: ["Implantat an 37", "Vollkrone an 36", "Krone an 46"] }
+    : { passend: [1], sicher: true, versorgung: ["Implantat an 37", "Keramikkrone an 36", "Krone an 46"] }) });
+  const v = await planMailAblauf(CID, { name: "Erika Beispiel", plan: "den Zahnersatzplan" }, x.d);
+  assert.match(v.message, /Kostenvoranschlag Zahnersatz vom 1\.12\. \(Vollkrone an 36\)/);
+  const a = await planMailAblauf(CID, { name: "Erika Beispiel", plan: "den Zahnersatzplan", andereAdresse: true }, x.d);
+  assert.match(a.message, /\(Vollkrone an 36\)/, a.message);
+  assert.doesNotMatch(a.message, /Keramikkrone/);
+  // Ein geänderter Plan (neuer Stand) wird neu beschrieben.
+  const geaendert = P.map((p, i) => (i === 1 ? { ...p, geaendert: "2026-12-08T16:00:00Z" } : p));
+  x.d.plaeneFinden = async () => ({ plaene: geaendert, planrOk: true, zuletzt: "" });
+  const n = await planMailAblauf(CID, { name: "Erika Beispiel", plan: "den Zahnersatzplan" }, x.d);
+  assert.match(n.message, /\(Keramikkrone an 36\)/, n.message);
+});
