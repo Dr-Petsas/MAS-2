@@ -60,7 +60,7 @@ import {
   AKTION_AUSWAHL, AUSFUEHRUNG_FRAGEN, ausfuehrungAuswahl, ausfuehrungFragen, ausfuehrungWorte, kassePrivatAuswahl, planartWort, werkzeugAntwort,
 } from "../hkp/werkzeugAntwort.js";
 import { mitUndo } from "../clara/rueckgaengig.js";
-import { entwurfKennung, planMerken, planSprache, planSpracheAn, plaeneFuerAnhang } from "../hkp/planSprache.js";
+import { betragVon, entwurfKennung, planMerken, planSprache, planSpracheAn, plaeneFuerAnhang, zielbetragStellen } from "../hkp/planSprache.js";
 import { abrechnungAntwort, antwortVerstehen, befundListe, fachEntscheiden, nackteNichtEntfernen, planIntent, befundSatz as befundAusAntwort } from "../hkp/antwortVerstehen.js";
 import { planPruefen, positionenVon } from "../hkp/ausschluss.js";
 import { akteVon, bonusAusBesuchen, bonusNorm, fallRechnen, protheseGesagt, verbundSatz } from "../hkp/coach.js";
@@ -3769,13 +3769,36 @@ router.post("/tools/plan-ablegen", async (req, res) => {
     const p = await patientAufloesen(clientId, b, "Für welchen Patienten soll ich den Plan ablegen?");
     if (p.antwort) return res.json(patientFrage(p.antwort));
     const patient = p.patient;
-    const vs = vorschauen(clientId).find((v) => v.patient?.id === patient.id);
+    let vs = vorschauen(clientId).find((v) => v.patient?.id === patient.id);
     if (!vs) {
       // Live 08.12.2026 (Bronckhorst): eine Minute nach dem Anlegen "mach das auf ungefähr 2000 Euro" → "noch keinen
       // gerechneten Plan". Der Plan ist aber angelegt und wartet als Entwurf; der Wunsch gilt ihm.
       const schon = await schonAngelegt(clientId, patient, b);
       if (schon) return res.json(schon);
       return res.json({ ok: false, angelegt: false, message: `Für ${patient.anredeLabel} habe ich noch keinen gerechneten Plan. Ich rechne ihn zuerst.` });
+    }
+    // Wunschpreis vor dem Anlegen (Probe 08.12.2026: "Mach das auf ungefähr 2000 Euro" auf "Soll ich den Entwurf so
+    // anlegen?"): der Regler zielbetrag des Planers an der Vorschau, ohne Modell. Mit Ja wird so angelegt; ohne Ja oder
+    // wenn der Betrag nicht geht, liest Clara den Stand vor und fragt noch einmal. Nie still ohne den Wunsch anlegen.
+    const zielWert = betragVon(b.eigenanteil);
+    if (vs.sprachPlan && Number.isFinite(zielWert) && zielWert > 0 && zielWert !== vs.zielGestellt && Number.isFinite(Number(vs.summen?.summe))) {
+      const cfg = SPRACH_PLAENE[vs.sprachPlan];
+      const z = await zielbetragStellen(cfg.modul, vs.r.ablagePlan, zielWert);
+      if (z.geaendert) {
+        const cent = (x) => Math.round((Number(x) || 0) * 100) / 100;
+        const summe = cent(z.betrag);
+        const rest = Number(vs.summen.materialLabor ?? vs.summen.labor) || 0;
+        const summen = { ...vs.summen, summe, ...("honorar" in vs.summen ? { honorar: cent(summe - rest) } : {}) };
+        vorschauMerken(clientId, { ...vs, r: { ...vs.r, ablagePlan: z.plan }, summen, zielGestellt: zielWert, at: Date.now() });
+        vs = vorschauen(clientId).find((v) => v.patient?.id === patient.id);
+      }
+      log.info?.(`[hkp] plan-ablegen: Wunschpreis ${zielWert} an der Vorschau ${z.geaendert ? `gestellt (${z.betrag})` : "nicht moeglich"}`);
+      if (!wahr(b.freigabe) || !z.geaendert) {
+        return res.json({
+          ok: false, angelegt: false, rueckfrage: "freigabe", betraege: vorschauBetraege(vs),
+          message: `${z.text}${z.geaendert ? "" : ` Er steht weiter bei ${cfg.summenSatz(vs.summen)}.`} Soll ich den Entwurf so anlegen?`.trim(),
+        });
+      }
     }
     if (!wahr(b.freigabe)) return res.json({ ok: false, angelegt: false, rueckfrage: "freigabe", betraege: vorschauBetraege(vs), message: "Soll ich den Plan so anlegen?" });
     // Wunschpreis beim Privatplan (Live 07.12.2026: "leg den an, aber mach ihn ungefähr 300 Euro teurer"): Clara stellt
@@ -3796,10 +3819,8 @@ router.post("/tools/plan-ablegen", async (req, res) => {
       if (!a?.angelegt || !a.entwurfId) return res.json(a);
       const kenn = entwurfKennung(modul, a.entwurfId);
       planMerken(clientId, kenn);
-      // Wunschpreis im selben Satz ("leg an, aber auf 2000 Euro"): am frischen Entwurf über den Regler des Planers.
-      if (!String(b.eigenanteil ?? "").trim()) return res.json({ ...a, plan: kenn });
-      const z = await planSprache(clientId, { plan: kenn, zielbetrag: b.eigenanteil }, planSpracheZugang());
-      return res.json({ ...a, plan: kenn, ...(z?.betraege ? { betraege: z.betraege } : {}), message: `${a.message} ${z?.message || ""}`.trim() });
+      // Ein Wunschpreis im selben Satz ist schon an der Vorschau gestellt (oben); angelegt ist der Plan mit ihm.
+      return res.json({ ...a, plan: kenn });
     }
     if (vs.privat) {
       const a = await privatAnlegen(clientId, { ...vs, vorgelesen: true });

@@ -380,6 +380,20 @@ async function schreiben(clientId, z, plan, basisStand, d, { betrag, pvs, was })
   return { ok: true, stand: r.stand };
 }
 
+/**
+ * Wunschpreis an einem Plan, der noch nirgends liegt (Vorschau vor dem Anlegen): der Regler zielbetrag des Planers,
+ * ohne Modell. { geaendert, plan, betrag, text }; geht der Betrag nicht, geaendert=false und text sagt, was möglich ist.
+ */
+export async function zielbetragStellen(modul, plan, wert, einst) {
+  const ziel = betragVon(wert);
+  if (!(Number.isFinite(ziel) && ziel > 0)) return { geaendert: false, plan, text: "Welchen Gesamtbetrag soll der Plan haben?" };
+  const s = await S();
+  if (!s.kennt(modul)) return { geaendert: false, plan, text: "" };
+  const l = await s.lauf({ modul, plan, einst, text: `Gesamtsumme auf ${ziel} Euro stellen`, verlauf: [],
+    fragen: async () => ({ ok: true, antwort: " ", schritte: [{ op: "schalter", name: "zielbetrag", wert: ziel }] }) });
+  return { geaendert: !!l.geaendert, plan: l.geaendert ? l.plan : plan, betrag: l.betrag, text: String(l.text || "").trim() };
+}
+
 /** Betrag aus Zahl oder Text ("2000", "2.000", "1.850,50 €", "ungefähr 2000 Euro"); NaN, wenn keiner drinsteht. */
 export function betragVon(v) {
   if (typeof v === "number") return v;

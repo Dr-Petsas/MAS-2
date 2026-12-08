@@ -110,6 +110,17 @@ test("verwerfen per Sprache: mit Rückfrage, dann verworfen", async () => {
   assert.equal(lager.get(id2).status, "verworfen");
 });
 
+test("Wunschpreis an der Vorschau vor dem Anlegen: gestellt, oder ehrlich nicht möglich", async () => {
+  const { zielbetragStellen } = await import("../src/hkp/planSprache.js");
+  const ok = await zielbetragStellen("privat-impl", roh.ablagePlan, "1.700 Euro");
+  assert.equal(ok.geaendert, true, ok.text);
+  assert.ok(Math.abs(ok.betrag - 1700) < 60);
+  const nein = await zielbetragStellen("privat-impl", roh.ablagePlan, 2000);
+  assert.equal(nein.geaendert, false);
+  assert.match(nein.text, /möglich/);
+  assert.equal(nein.plan, roh.ablagePlan);
+});
+
 test("privater Zahnersatz bleibt auf seinem eigenen Weg (frischer Entwurf, neu rechnen)", async () => {
   ablegen("privat-kv", "Zahnersatzfall", { x: 1 }, 900);
   const r = await planSprache(CID, { name: "Zahnersatzfall", text: "Mach das mit Zirkon." }, d);
