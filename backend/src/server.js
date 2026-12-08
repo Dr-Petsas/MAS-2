@@ -31,6 +31,7 @@ import admin from "./firebase.js";
 import { log } from "./log.js";
 import miscRouter from "./routes/misc.js";
 import toolsRouter from "./routes/tools.js";
+import bedienenRouter from "./routes/bedienen.js";
 import einrichtungRouter from "./routes/einrichtung.js";
 import qmRouter from "./routes/qm.js";
 import brainRouter from "./routes/brain.js";
@@ -274,6 +275,7 @@ app.use(sprechbarMiddleware());
 // PlanR-Standalone: nur Patientensuche + HKP + Rueckgaengig (hkp/planrClara.js).
 app.use(planrClaraSperre(resolveClientId));
 app.use(toolsRouter);
+app.use(bedienenRouter);
 app.use(einrichtungRouter);
 app.use(qmRouter);
 app.use(brainRouter);
