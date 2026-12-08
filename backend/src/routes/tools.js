@@ -882,7 +882,7 @@ router.post("/tools/handbuch", async (req, res) => {
       const op = await getOperator(clientId).catch(() => null);
       const r = await handbuchZeigen(idx, { clientId, userId: op?.userId || "", sprecherName: op?.name || "", fuehrungId: b.fuehrung, pin: b.pin }, {
         anlegen: async (cid, doc) => (await admin.firestore().collection("clients").doc(cid).collection("mas_fuehrung")
-          .add({ ...doc, erstellt: FieldValue.serverTimestamp() })).id,
+          .add({ ...doc, erstellt: admin.firestore.FieldValue.serverTimestamp() })).id,
         // PIN je Fenster: clients/{id}/mas_geraete_pin/{pin} -> mas_geraete/{geraetId} (vom Browser angelegt).
         geraetZuPin: async (cid, pin) => {
           const db = admin.firestore().collection("clients").doc(cid);
