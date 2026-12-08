@@ -150,4 +150,16 @@ await t("Nur bekannte Adressen", async () => {
   assert.equal(B.pruefen({ aktion: "navigieren", route: "/calendr" }, s4, "x").aktion.route, "/calendr");
 });
 
+await t("Video-Studio: Elemente bedienbar, Kaufen nie", async () => {
+  const s5 = { route: "/vera", titel: ["Video-Studio: Neues Video"], studio: { offen: true }, eingebettet: [], elemente: [
+    { id: "e1", art: "button", label: "Vera" },
+    { id: "s:e4", art: "text", label: "Worum geht es?", wert: "", bereich: "Video-Studio" },
+    { id: "s:e9", art: "button", label: "Credits kaufen", bereich: "Video-Studio" },
+  ] };
+  assert.match(B.seiteText(s5), /Video-Studio ist offen/);
+  assert.doesNotMatch(B.seiteText(s5), /NICHT klicken/);
+  assert.equal(B.pruefen({ aktion: "ausfuellen", ziel: "s:e4", wert: "Zahnreinigung" }, s5, "Marketing-Video").aktion.ziel, "s:e4");
+  assert.match(B.pruefen({ aktion: "klicken", ziel: "s:e9" }, s5, "Marketing-Video").fehler, /nicht anklicken/);
+});
+
 console.log(`bedienen: ${ok} Tests ok`);

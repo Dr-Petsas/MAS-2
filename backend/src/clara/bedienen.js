@@ -81,6 +81,8 @@ export function standSagen(d) {
   }
 }
 
+/** Im Video-Studio nie (zusätzlich zu VERBOTEN). */
+export const STUDIO_NIE = /(kaufen|aufladen|bestellen|credits? hinzu)/i;
 export const ENDE = ["fertig", "fehler", "abgelehnt", "gestoppt"];
 
 /**
@@ -132,6 +134,7 @@ export function seiteText(seite) {
     seite?.titel ? `Überschriften: ${(seite.titel || []).slice(0, 6).join(" · ")}` : "",
     seite?.dialog ? `Offenes Fenster: „${s(seite.dialog)}“` : "",
     seite?.meldung ? `Meldung auf der Seite: „${s(seite.meldung).slice(0, 200)}“` : "",
+    seite?.studio?.offen ? `Das Video-Studio ist offen${seite.studio.dialog ? ` (darin das Fenster „${s(seite.studio.dialog)}“)` : ""}. Seine Elemente stehen mit Ids "s:…" und Bereich „Video-Studio“ in der Liste. Dort klickst und tippst du wie sonst.` : "",
     (seite?.eingebettet || []).length ? `Eingebettete Fenster (darin kannst du NICHT klicken oder tippen): ${seite.eingebettet.map(s).join(", ")}` : "",
     seite?.passwortFelder ? "Auf der Seite gibt es ein Passwortfeld. Passwörter trägst du NIE ein: das macht die Person selbst. Frag vor dem Speichern mit \"frage\", ob sie es eingetragen hat." : "",
     (seite?.bekannteSeiten || []).length ? `Seiten der App: ${seite.bekannteSeiten.slice(0, 60).map(s).join("; ")}` : "",
@@ -159,12 +162,14 @@ Aktionen:
 Regeln:
 - Nimm nur Element-Ids aus der Liste. Erfinde keine.
 - Erfinde keine Werte. Was der Nutzer nicht gesagt hat und nicht eindeutig ist, erfragst du mit "frage".
+- Steht die Angabe schon im Auftrag (zum Beispiel das Thema eines Videos), trägst du sie ein und fragst nicht nach Einzelheiten, die das Feld nicht verlangt.
 - Ändere nur, was der Auftrag verlangt. Lass andere Felder, wie sie sind.
 - Nie löschen, kündigen, bezahlen oder abmelden.
 - Wenn ein Feld schon den richtigen Wert hat, fülle es nicht noch einmal aus.
 - Hat ein Schritt „keine sichtbare Veränderung“ gebracht, wiederhole ihn nicht. Nimm einen anderen Weg, zum Beispiel eine Seite aus dem Handbuch mit "navigieren".
 - Etwas Bestehendes ändern: öffne es über seine Liste (zum Beispiel /settings-v2/visitmotives, dann den Eintrag anklicken). Adressen mit /create legen etwas NEU an und sind nur für neue Einträge.
-- Ist das Ziel ein eingebettetes Fenster (zum Beispiel das Video-Studio), ist deine Arbeit dort zu Ende: melde "fertig", zum Beispiel „Das Video-Studio ist offen. Ab hier machst du dort selbst weiter.“
+- Das Video-Studio bedienst du über seine Elemente (Ids "s:…", Bereich „Video-Studio“) wie jede andere Seite. Im Studio gibt es keine Adressen: dort nur klicken, ausfüllen, ersetzen, auswählen. „Video bauen“ und neue Bilder kosten Credits: der Nutzer wird vorher gefragt, du nimmst dafür "speichern". Credits kaufen oder aufladen machst du nie. Aufnehmen und Hochladen (Mikrofon, Kamera, eigene Dateien) macht die Person selbst; ist ein Punkt schon gewählt (●), lass ihn so.
+- Steht ein Fenster unter „Eingebettete Fenster“ (darin kannst du nicht klicken), ist deine Arbeit dort zu Ende: melde "fertig", zum Beispiel „Das Fenster ist offen. Ab hier machst du dort selbst weiter.“
 - Navigiere nur zu Adressen, die unter „Seiten der App“, „Seiten aus der Anleitung“ oder bei einem Link („führt zu“) stehen. Erfinde keine Adressen.
 - Seitenleisten-Filter im Kalender (aufklappbare Bereiche) sind keine Einstellungen. Einstellungen liegen unter Adressen, die mit /settings beginnen.
 - Elemente mit "Handbuch-Schritt" sind die Stellen aus der Anleitung: bevorzuge sie.
@@ -231,6 +236,8 @@ export function pruefen(roh, seite, auftrag = "") {
   const el = (seite?.elemente || []).find((e) => e.id === s(roh.ziel));
   if (!el) return { fehler: `Element „${s(roh.ziel)}“ gibt es auf der Seite nicht` };
   if (VERBOTEN.test(s(el.label))) return { fehler: `„${s(el.label)}“ darf ich nicht anklicken` };
+  // Im Video-Studio nie Credits kaufen oder aufladen (das Studio zeigt solche Knöpfe gar nicht erst an).
+  if (s(el.id).startsWith("s:") && STUDIO_NIE.test(s(el.label))) return { fehler: `„${s(el.label)}“ darf ich nicht anklicken` };
   if (el.aus) return { fehler: `„${s(el.label)}“ ist gesperrt` };
   if (aktion === "ausfuellen") {
     if (!["text", "textarea", "editor"].includes(el.art)) return { fehler: `„${s(el.label)}“ ist kein Textfeld` };
