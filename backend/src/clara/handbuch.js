@@ -162,7 +162,7 @@ export function nachschlagen(idx, frage, { bereich = "", live = hilfeLive() } = 
     "Aus dem Pickadoc-Handbuch (nur dieses Wissen verwenden, nichts dazuerfinden; kurz, in du, in eigenen Worten, " +
       "Knopfnamen woertlich; ist etwas als ungeprueft markiert, sag dazu, dass es noch nicht geprueft ist):",
     ...gewaehlt.map((t) => `### ${t.a.artikel} › ${t.a.titel}${t.a.stand === "ungeprueft" ? " (ungeprueft)" : ""}\n${t.a.text.slice(0, 1800)}`),
-    fTreffer && live ? `Es gibt dazu eine Fuehrung am Bildschirm: "${fTreffer.titel}" (id ${fTreffer.id}). Biete an: "Soll ich es dir am PC zeigen?" Sagt er ja, rufe handbuch_nachschlagen mit aktion zeigen und fuehrung ${fTreffer.id}.${pinLive() ? " Nennt er dabei einen Bildschirm mit vier Ziffern (PIN oben in der Leiste, z. B. \"auf 4711\"), gib sie als pin mit; sonst ohne pin." : ""}` : "",
+    fTreffer && live ? `Es gibt dazu eine Fuehrung am Bildschirm: "${fTreffer.titel}" (id ${fTreffer.id}). Biete an: "Soll ich es dir am PC zeigen?" Sagt er ja, rufe handbuch_nachschlagen mit aktion zeigen und fuehrung ${fTreffer.id}.${pinLive() ? " Nennt er dabei einen Bildschirm mit vier Ziffern (Support-PIN, steht unten im Menü oben rechts, z. B. \"auf 4711\"), gib sie als pin mit; sonst ohne pin." : ""}` : "",
     fTreffer && !live ? "Die Schritte stehen auf dem Handy. Biete NICHT an, es am PC zu zeigen." : "",
   ].filter(Boolean).join("\n\n");
   if (!live) {
@@ -217,10 +217,10 @@ export async function zeigen(idx, { clientId, userId, sprecherName = "", fuehrun
   // Verhörer sofort auffällt. Gestartet wird erst mit dem Klick „Hier zeigen“ dort.
   const p = mitPin ? pinLesen(pin) : "";
   if (s(pin) && mitPin) {
-    if (!p) return { ok: true, status: "pin_unklar", card: karte, sagen: "Die PIN habe ich nicht verstanden. Sag mir die vier Ziffern noch einmal, sie stehen oben in der Leiste am Bildschirm." };
+    if (!p) return { ok: true, status: "pin_unklar", card: karte, sagen: "Die PIN habe ich nicht verstanden. Sag mir die vier Ziffern noch einmal, sie stehen als Support-PIN unten im Menü oben rechts." };
     let g = null;
     try { g = await deps.geraetZuPin(s(clientId), p); } catch { g = null; }
-    if (!g?.id) return { ok: true, status: "pin_unbekannt", card: karte, sagen: `Einen Bildschirm mit der PIN ${p.split("").join(" ")} gibt es in deiner Praxis nicht. Schau bitte oben in der Leiste nach.` };
+    if (!g?.id) return { ok: true, status: "pin_unbekannt", card: karte, sagen: `Einen Bildschirm mit der PIN ${p.split("").join(" ")} gibt es in deiner Praxis nicht. Schau bitte unten im Menü oben rechts unter „Support-PIN“ nach.` };
     const doc = {
       userId: s(userId), geraetId: g.id, pin: p, fuehrungId: f.id, titel: f.titel, status: "offen", von: "clara",
       sprecher: s(sprecherName).slice(0, 80), erstelltMs: jetzt, gueltigBisMs: jetzt + FUEHRUNG_GUELTIG_MS,
