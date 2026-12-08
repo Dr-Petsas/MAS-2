@@ -1,0 +1,117 @@
+// Live 08.12.2026 (Bronckhorst, Implantologie per Sprache): Clara legt den Kostenvoranschlag als Entwurf an, eine Minute
+// später "mach das auf ungefähr 2000 Euro" und "zeig mir den Plan nochmal" – beides fand keinen Plan, weil der Entwurf
+// noch nicht von PlanR abgeholt war. Jetzt gilt der offene Entwurf in MAS (planrEntwuerfe) als Plan: finden über Name,
+// Kennung oder "den eben", ändern auf dem Entwurf, Wunschpreis über den Regler des Planers ohne Modell.
+// PlanR ist ein lokaler Nachbau ohne Pläne, das Entwurfslager liegt im Speicher, gerechnet wird mit den echten Engines.
+import test from "node:test";
+import assert from "node:assert/strict";
+import http from "node:http";
+
+const CID = "zzz-mas2-entwurf-eingang";
+process.env.PLANR_HKP_KEY = "k";
+
+const I = await import("../src/vendor/impl-engine.mjs");
+const planr = http.createServer((req, res) => {
+  res.writeHead(200, { "Content-Type": "application/json" });
+  res.end(JSON.stringify(new URL(req.url, "http://planr").pathname === "/api/intern/plaene" ? { ok: true, plaene: [] } : { ok: false }));
+});
+await new Promise((r) => planr.listen(0, "127.0.0.1", r));
+process.env.PLANR_URL = `http://127.0.0.1:${planr.address().port}`;
+test.after(() => planr.close());
+
+const { planSprache, planMerken, entwurfKennung, betragVon, _setzen } = await import("../src/hkp/planSprache.js");
+
+test("Wunschpreis als Zahl oder gesprochener Betrag", () => {
+  assert.equal(betragVon(2000), 2000);
+  assert.equal(betragVon("2.000"), 2000);
+  assert.equal(betragVon("ungefähr 2000 Euro"), 2000);
+  assert.equal(betragVon("1.850,50 €"), 1850.5);
+  assert.equal(betragVon("1850.5"), 1850.5);
+  assert.ok(Number.isNaN(betragVon("teurer")));
+});
+
+// Entwurfslager wie planrEntwuerfe.js: offen, bis PlanR abholt; ändern nur offen und auf dem Stand der Änderung.
+const lager = new Map();
+let n = 0;
+function ablegen(modul, patient, plan, betrag) {
+  const id = `e${++n}`;
+  lager.set(id, { id, modul, status: "offen", patient: { id: "p1", vorname: "Mario", name: patient }, anzeige: `Mario ${patient}`, betrag, planJson: JSON.stringify(plan), erstellt: `2026-12-08T15:15:${String(n).padStart(2, "0")}.000Z` });
+  return id;
+}
+const d = {
+  namePasst: (g, p) => (String(g).toLowerCase().includes(String(p.lastName).toLowerCase()) ? 1 : 0),
+  entwuerfeOffen: async () => [...lager.values()].filter((e) => e.status === "offen"),
+  entwurfLesen: async (_, id) => lager.get(id) || null,
+  entwurfAendern: async (_, id, { planJson, betrag, basis }) => {
+    const e = lager.get(id);
+    if (!e) return { ok: false, grund: "fehlt" };
+    if (e.status !== "offen") return { ok: false, grund: e.status, nummer: e.nummer || "" };
+    if (basis && String(e.geaendert || e.erstellt) !== String(basis)) return { ok: false, grund: "veraltet" };
+    Object.assign(e, { planJson, betrag, geaendert: new Date(Date.parse(e.geaendert || e.erstellt) + 1000).toISOString() });
+    return { ok: true, stand: e.geaendert };
+  },
+  entwurfVerwerfen: async (_, id) => { const e = lager.get(id); if (e?.status !== "offen") return { ok: false, grund: e?.status }; e.status = "verworfen"; return { ok: true }; },
+};
+const gefragt = [];
+_setzen({ zug: async (b) => { gefragt.push(b); return { ok: true, antwort: `Der Plan hat ${b.blick.positionen.length} Positionen.`, schritte: [], pruefung: false }; } });
+
+const roh = I.implEntwurf("sofortige Implantation an 37", { 37: "x" }, { patient: { name: "Bronckhorst", vorname: "Mario", geburtsdatum: "1978-12-29" } });
+const id = ablegen("privat-impl", "Bronckhorst", roh.ablagePlan, roh.zusammenfassung.summe);
+const kenn = entwurfKennung("privat-impl", id);
+
+test("Name genannt: der offene Entwurf wird gefunden statt 'finde ich keinen Plan'", async () => {
+  const r = await planSprache(CID, { name: "Mario Bronckhorst", planart: "privat-impl", text: "Zeig mir den Plan nochmal." }, d);
+  assert.doesNotMatch(r.message, /finde ich keinen Plan/);
+  assert.match(r.message, /Positionen/);
+  assert.equal(r.plan, kenn);
+});
+
+test("ohne Namen: der eben angelegte Entwurf ist gemeint", async () => {
+  planMerken(CID, kenn);
+  const r = await planSprache(CID, { text: "Jetzt zeig mir die Schieberegler nochmal." }, d);
+  assert.equal(r.plan, kenn);
+  assert.doesNotMatch(r.message, /Um welchen Plan geht es/);
+});
+
+test("Wunschpreis im Rahmen: Regler gestellt, Entwurf in MAS geändert, ohne Modell", async () => {
+  const vorher = gefragt.length;
+  const r = await planSprache(CID, { plan: kenn, zielbetrag: 1600 }, d);
+  assert.equal(r.geaendert, true, r.message);
+  assert.equal(gefragt.length, vorher, "kein Modell-Aufruf für den Wunschpreis");
+  assert.match(r.message, /Zielbetrag 1\.600,00/);
+  assert.ok(Math.abs(lager.get(id).betrag - 1600) < 60, `Betrag ${lager.get(id).betrag}`);
+  assert.equal(JSON.parse(lager.get(id).planJson).regler.gozFaktor > 0, true);
+});
+
+test("Wunschpreis über dem Möglichen: ehrlich, was geht, nichts verstellt", async () => {
+  const vorher = lager.get(id).planJson;
+  const r = await planSprache(CID, { plan: kenn, zielbetrag: "ungefähr 20000 Euro" }, d);
+  assert.notEqual(r.geaendert, true);
+  assert.match(r.message, /möglich/);
+  assert.equal(lager.get(id).planJson, vorher);
+});
+
+test("PlanR hat den Entwurf inzwischen abgeholt: Clara sagt es, ändert nichts", async () => {
+  lager.get(id).status = "abgeholt"; lager.get(id).nummer = "IMPL-2026-0009";
+  try {
+    planMerken(CID, kenn);
+    const r = await planSprache(CID, { name: "Bronckhorst", text: "Mach das teurer." }, d);
+    assert.doesNotMatch(r.message, /Erledigt/);
+  } finally { lager.get(id).status = "offen"; }
+});
+
+test("verwerfen per Sprache: mit Rückfrage, dann verworfen", async () => {
+  const id2 = ablegen("privat-impl", "Zweitfall", roh.ablagePlan, roh.zusammenfassung.summe);
+  const k2 = entwurfKennung("privat-impl", id2);
+  const f = await planSprache(CID, { plan: k2, loeschen: true }, d);
+  assert.equal(f.rueckfrage, "loeschen");
+  const r = await planSprache(CID, { plan: k2, loeschen: true, bestaetigt: true, aenderung_id: f.aenderungId }, d);
+  assert.equal(r.geloescht, true, r.message);
+  assert.equal(lager.get(id2).status, "verworfen");
+});
+
+test("privater Zahnersatz bleibt auf seinem eigenen Weg (frischer Entwurf, neu rechnen)", async () => {
+  ablegen("privat-kv", "Zahnersatzfall", { x: 1 }, 900);
+  const r = await planSprache(CID, { name: "Zahnersatzfall", text: "Mach das mit Zirkon." }, d);
+  assert.match(r.message, /finde ich keinen Plan/);
+});

@@ -52,6 +52,24 @@ async function wechseln(clientId, id, felder) {
 export const entwurfAbgeholt = (clientId, id, nummer) =>
   wechseln(clientId, id, { status: "abgeholt", nummer: String(nummer || "").slice(0, 80), abgeholt: jetzt() });
 
+/**
+ * Offenen Entwurf per Sprache aendern (Live 08.12.2026, Bronckhorst: "mach das auf 2000 Euro" eine Minute nach dem
+ * Anlegen). Nur solange PlanR ihn nicht abgeholt hat und nur auf dem Stand, auf dem die Aenderung fusst.
+ */
+export async function entwurfAendern(clientId, id, { planJson, betrag, basis }) {
+  const ref = (await col(clientId)).doc(String(id));
+  return admin.firestore().runTransaction(async (tx) => {
+    const d = await tx.get(ref);
+    if (!d.exists) return { ok: false, grund: "fehlt" };
+    const e = d.data();
+    if (e.status !== "offen") return { ok: false, grund: e.status, nummer: e.nummer || "" };
+    if (basis && String(e.geaendert || e.erstellt) !== String(basis)) return { ok: false, grund: "veraltet" };
+    const geaendert = jetzt();
+    tx.update(ref, { planJson, betrag: Number(betrag) || 0, geaendert });
+    return { ok: true, stand: geaendert };
+  });
+}
+
 export const entwurfVerwerfen = (clientId, id) => wechseln(clientId, id, { status: "verworfen", verworfen: jetzt() });
 
 export async function entwurfLoeschenFuerTest(clientId, id) {

@@ -60,7 +60,7 @@ import {
   AKTION_AUSWAHL, AUSFUEHRUNG_FRAGEN, ausfuehrungAuswahl, ausfuehrungFragen, ausfuehrungWorte, kassePrivatAuswahl, planartWort, werkzeugAntwort,
 } from "../hkp/werkzeugAntwort.js";
 import { mitUndo } from "../clara/rueckgaengig.js";
-import { planSprache, planSpracheAn, plaeneFuerAnhang } from "../hkp/planSprache.js";
+import { entwurfKennung, planMerken, planSprache, planSpracheAn, plaeneFuerAnhang } from "../hkp/planSprache.js";
 import { abrechnungAntwort, antwortVerstehen, befundListe, fachEntscheiden, nackteNichtEntfernen, planIntent, befundSatz as befundAusAntwort } from "../hkp/antwortVerstehen.js";
 import { planPruefen, positionenVon } from "../hkp/ausschluss.js";
 import { akteVon, bonusAusBesuchen, bonusNorm, fallRechnen, protheseGesagt, verbundSatz } from "../hkp/coach.js";
@@ -76,7 +76,7 @@ import {
   HKP_VORSCHLAG, auftragsKiefer, befundAendernPvs, befundErmitteln, befundInsPvs, befundVerwerfenPvs, befundWerkzeugMitNummer, datumDe, fremdeKuerzel, hkpVorschlag, karteiNotiz, kieferBefund, lenaFreigeschaltet, neuFrage, planZeilen, pvsBefund, pvsKennung, quelleAntwort, quelleAus, vorgangMelden,
 } from "../hkp/befundQuelle.js";
 import { detailSatz, euroSprech, hkpKurz, hkpTitel, implSummenSatz, konsSummenSatz, liste, mkvSummenSatz, nurSummenFrage, privatSummenSatz, schieneSummenSatz, summenAntwort, summenSatz, uebersichtSatz, versorgungSatz, zahlWort, zeitraumSatz } from "../hkp/sprech.js";
-import { MODULE as ENTWURF_MODULE, entwuerfeOffen, entwurfAbgeholt, entwurfAblegen, entwurfLesen, entwurfVerwerfen } from "../hkp/planrEntwuerfe.js";
+import { MODULE as ENTWURF_MODULE, entwuerfeOffen, entwurfAbgeholt, entwurfAblegen, entwurfAendern, entwurfLesen, entwurfVerwerfen } from "../hkp/planrEntwuerfe.js";
 import { ereignisAus, imZeitraum, zeitraumAus } from "../hkp/zeitraum.js";
 import { liveAbonnieren, liveAus, liveMelden, livePatient } from "../hkp/live.js";
 import { registerFuer, verbundLesen, verbundLoesen, verbundSetzen } from "../hkp/verbund.js";
@@ -3175,7 +3175,7 @@ router.post("/tools/hkp-position-change", async (req, res) => {
 // Die KI-Zeile der Planer per Sprache (18.11.2026): Fragen zur Abrechnung, ändern, erweitern, kürzen, löschen –
 // an jedem Plan aller Planer. Ablauf und Modell wie in der KI-Zeile (hkp/planSprache.js).
 /** Zugänge des Registers für planSprache und sein Rückgängig. */
-export const planSpracheZugang = () => ({ hkpListe, hkpLesen, hkpAktualisieren, praxisLaden, praxisListen, planAus, summenAus, E, namePasst, mitUndo });
+export const planSpracheZugang = () => ({ hkpListe, hkpLesen, hkpAktualisieren, praxisLaden, praxisListen, planAus, summenAus, E, namePasst, mitUndo, entwuerfeOffen, entwurfLesen, entwurfAendern, entwurfVerwerfen });
 
 router.post("/tools/plan-ki", async (req, res) => {
   try {
@@ -3719,6 +3719,37 @@ function angelegtAntwort(a, vs, planart) {
   };
 }
 
+/**
+ * Ablegen ohne offene Vorschau, aber der Patient hat einen eben per Sprache angelegten, noch offenen Entwurf: nicht
+ * "noch keinen gerechneten Plan", sondern der Entwurf ist gemeint. Mit Wunschpreis stellt der Planer ihn ein
+ * (Regler zielbetrag), ohne sagt Clara, dass er schon angelegt ist. null: kein solcher Entwurf.
+ */
+async function schonAngelegt(clientId, patient, b) {
+  const offen = (await entwuerfeOffen(clientId).catch(() => [])).filter((e) => e.patient?.id === patient.id);
+  const e = offen.at(-1);
+  if (!e) return null;
+  const titel = `${PLANER_TEXT[e.modul] || "Plan"} für ${patient.anredeLabel}`;
+  const wunsch = String(b.eigenanteil ?? "").trim();
+  if (e.modul !== "privat-kv") {
+    const kenn = entwurfKennung(e.modul, e.id);
+    planMerken(clientId, kenn);
+    if (wunsch) {
+      const z = await planSprache(clientId, { plan: kenn, zielbetrag: wunsch }, planSpracheZugang());
+      return { ...z, angelegt: true, schonAngelegt: true, plan: kenn };
+    }
+    return {
+      ok: true, angelegt: true, schonAngelegt: true, plan: kenn, planart: e.modul, betraege: { gesamt: Number(e.betrag) || 0 },
+      message: `Der ${titel} ist schon angelegt und wartet als Entwurf im Eingang von PlanR, vorläufig ${euroSprech(Number(e.betrag) || 0)}. Was soll ich daran ändern?`,
+    };
+  }
+  return {
+    ok: true, angelegt: true, schonAngelegt: true, planart: e.modul, betraege: { gesamt: Number(e.betrag) || 0 },
+    message: `Der ${titel} ist schon angelegt und wartet als Entwurf im Eingang von PlanR, vorläufig ${euroSprech(Number(e.betrag) || 0)}.`
+      + (wunsch ? " Einen Wunschpreis stellt beim Privatplan Zahnersatz der Planer in PlanR über die Regler und Faktoren ein." : " Was soll ich daran ändern?"),
+  };
+}
+const PLANER_TEXT = { "privat-kv": "Privatplan Zahnersatz", ...Object.fromEntries(Object.values(SPRACH_PLAENE).map((c) => [c.modul, c.text])) };
+
 router.post("/tools/plan-ablegen", async (req, res) => {
   try {
     const clientId = await claraVorspann(req, res);
@@ -3739,7 +3770,13 @@ router.post("/tools/plan-ablegen", async (req, res) => {
     if (p.antwort) return res.json(patientFrage(p.antwort));
     const patient = p.patient;
     const vs = vorschauen(clientId).find((v) => v.patient?.id === patient.id);
-    if (!vs) return res.json({ ok: false, angelegt: false, message: `Für ${patient.anredeLabel} habe ich noch keinen gerechneten Plan. Ich rechne ihn zuerst.` });
+    if (!vs) {
+      // Live 08.12.2026 (Bronckhorst): eine Minute nach dem Anlegen "mach das auf ungefähr 2000 Euro" → "noch keinen
+      // gerechneten Plan". Der Plan ist aber angelegt und wartet als Entwurf; der Wunsch gilt ihm.
+      const schon = await schonAngelegt(clientId, patient, b);
+      if (schon) return res.json(schon);
+      return res.json({ ok: false, angelegt: false, message: `Für ${patient.anredeLabel} habe ich noch keinen gerechneten Plan. Ich rechne ihn zuerst.` });
+    }
     if (!wahr(b.freigabe)) return res.json({ ok: false, angelegt: false, rueckfrage: "freigabe", betraege: vorschauBetraege(vs), message: "Soll ich den Plan so anlegen?" });
     // Wunschpreis beim Privatplan (Live 07.12.2026: "leg den an, aber mach ihn ungefähr 300 Euro teurer"): Clara stellt
     // ihn nicht ein. Statt still ohne ihn anzulegen, sagt sie es einmal und fragt; das naechste Ja legt an.
@@ -3753,7 +3790,17 @@ router.post("/tools/plan-ablegen", async (req, res) => {
     vorschauWeg(clientId, vs);
     log.info?.(`[hkp] plan-ablegen: Patient ${patient.id} (${vs.fall ? "fall" : vs.sprachPlan || (vs.privat ? "privat" : "kasse")})`);
     if (vs.fall) return res.json(angelegtAntwort(await fallAnlegen(clientId, vs), vs, "fall"));
-    if (vs.sprachPlan) return res.json(angelegtAntwort(await sprachPlanAnlegen(clientId, vs), vs, SPRACH_PLAENE[vs.sprachPlan].modul));
+    if (vs.sprachPlan) {
+      const modul = SPRACH_PLAENE[vs.sprachPlan].modul;
+      const a = angelegtAntwort(await sprachPlanAnlegen(clientId, vs), vs, modul);
+      if (!a?.angelegt || !a.entwurfId) return res.json(a);
+      const kenn = entwurfKennung(modul, a.entwurfId);
+      planMerken(clientId, kenn);
+      // Wunschpreis im selben Satz ("leg an, aber auf 2000 Euro"): am frischen Entwurf über den Regler des Planers.
+      if (!String(b.eigenanteil ?? "").trim()) return res.json({ ...a, plan: kenn });
+      const z = await planSprache(clientId, { plan: kenn, zielbetrag: b.eigenanteil }, planSpracheZugang());
+      return res.json({ ...a, plan: kenn, ...(z?.betraege ? { betraege: z.betraege } : {}), message: `${a.message} ${z?.message || ""}`.trim() });
+    }
     if (vs.privat) {
       const a = await privatAnlegen(clientId, { ...vs, vorgelesen: true });
       const neu = a.entwurfId && a.entwurfId !== "trocken" ? a.entwurfId : "";

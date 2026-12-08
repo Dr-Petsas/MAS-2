@@ -110,7 +110,33 @@ async function ziele(clientId, d) {
       betrag: Number(h.summen?.eigenanteil) || 0, status: h.status, geaendert: String(h.aktualisiert || h.erstellt || ""), inhalt: true, hkp: h,
     });
   }
+  aus.push(...await entwurfZiele(clientId, d));
   return { liste: aus.sort((a, b) => b.geaendert.localeCompare(a.geaendert)), planrOk: p.ok, meldung: p.meldung };
+}
+
+// Per Sprache angelegte Entwürfe, die PlanR noch nicht abgeholt hat (Live 08.12.2026, Bronckhorst: eine Minute nach
+// dem Anlegen "zeig mir die Schieberegler" → "finde ich keinen Plan"). Sie stehen in MAS (planrEntwuerfe) und werden
+// dort gelesen und geändert, bis die PlanR-Übersicht sie in den Planer holt. Der private Zahnersatz behält seinen
+// eigenen Weg (frischer Entwurf, neu rechnen und ersetzen, routes/hkp.js).
+export const ENTWURF_PRAEFIX = "entwurf-";
+const istEntwurf = (z) => !!z?.entwurf;
+async function entwurfZiele(clientId, d) {
+  if (!d.entwuerfeOffen) return [];
+  const s = await S();
+  const offen = await d.entwuerfeOffen(clientId).catch(() => []);
+  return offen.filter((e) => e.modul !== "privat-kv" && s.kennt(e.modul) && e.planJson).map((e) => ({
+    modul: String(e.modul), nummer: `${ENTWURF_PRAEFIX}${e.id}`, entwurf: String(e.id),
+    patient: String(e.anzeige || [e.patient?.vorname, e.patient?.name].filter(Boolean).join(" ") || e.patient?.label || ""),
+    betrag: Number(e.betrag) || 0, status: "entwurf", geaendert: String(e.geaendert || e.erstellt || ""), inhalt: true,
+  }));
+}
+
+/** Kennung eines frisch angelegten Entwurfs, wie das Werkzeug sie im Feld plan wieder annimmt. */
+export const entwurfKennung = (modul, id) => `${modul}|${ENTWURF_PRAEFIX}${id}`;
+
+/** Den eben angelegten Entwurf als zuletzt besprochenen Plan merken: "zeig ihn mir nochmal" braucht dann keinen Namen. */
+export function planMerken(clientId, kenn) {
+  if (clientId && kenn) letzter.set(clientId, { kennung: String(kenn), at: Date.now() });
 }
 
 const alsPatient = (name) => {
@@ -119,6 +145,7 @@ const alsPatient = (name) => {
 };
 
 function planSatz(z, namen) {
+  if (istEntwurf(z)) return `${namen[z.modul] || z.modul} (Entwurf, noch im Eingang von PlanR)`;
   const wann = datumDe(z.geaendert);
   return `${namen[z.modul] || z.modul}${z.modul === "hkp" ? "" : ` ${z.nummer}`}${wann ? ` vom ${wann}` : ""}`;
 }
@@ -171,7 +198,8 @@ export async function plaeneFuerAnhang(clientId, { name = "", letzteKennung = ""
     kand = ziel ? alle.filter((z) => z.patient === ziel.patient) : [];
     if (!ziel) return { frage: "Für welchen Patienten sind die Pläne?" };
   }
-  kand = kand.filter((z) => z.status !== "verworfen" && z.status !== "abgelehnt");
+  // Entwürfe im Eingang haben noch kein PDF in PlanR; als Anhang zählen nur Pläne, die PlanR führt.
+  kand = kand.filter((z) => z.status !== "verworfen" && z.status !== "abgelehnt" && !istEntwurf(z));
   if (!kand.length) {
     return { frage: `${planrOk ? "" : `${meldung || "PlanR ist gerade nicht erreichbar."} `}Für ${name || "diesen Patienten"} finde ich keinen Plan.` };
   }
@@ -298,6 +326,19 @@ async function laden(clientId, z, d) {
     const praxis = await d.praxisLaden(clientId).catch(() => ({ preislisten: [], eigen: [] }));
     return { plan, einst: d.praxisListen(praxis), stand: h.version, gesperrt: h.status !== "wartet_auf_freigabe", hkp: h };
   }
+  if (istEntwurf(z)) {
+    // Gerechnet wie beim Anlegen (Vorgaben des Planers); die Praxis-Einstellungen setzt PlanR beim Abholen ein.
+    const e = d.entwurfLesen ? await d.entwurfLesen(clientId, z.entwurf).catch(() => null) : null;
+    if (!e) return { fehler: "Den Entwurf finde ich nicht mehr. Bitte in PlanR nachsehen." };
+    if (e.status !== "offen") {
+      return { fehler: e.status === "abgeholt"
+        ? `PlanR hat den Entwurf gerade übernommen${e.nummer ? ` als ${e.nummer}` : ""}. Bitte den Planer einmal öffnen, dann kann ich daran weiterarbeiten.`
+        : "Der Entwurf ist verworfen." };
+    }
+    let plan;
+    try { plan = JSON.parse(e.planJson); } catch { return { fehler: "Den Entwurf kann ich nicht lesen. Bitte in PlanR öffnen." }; }
+    return { plan, einst: undefined, stand: String(e.geaendert || e.erstellt || ""), gesperrt: false };
+  }
   const r = await planr(clientId, "/api/intern/plan", { query: { modul: z.modul, nummer: z.nummer } });
   if (!r.ok || !r.plan) return { fehler: r.meldung || "Den Plan kann ich gerade nicht aus PlanR lesen." };
   return { plan: r.plan, einst: r.einst || undefined, stand: r.stand, gesperrt: r.karte?.status === "freigegeben", karte: Number(r.karte?.betrag) };
@@ -327,9 +368,24 @@ async function schreiben(clientId, z, plan, basisStand, d, { betrag, pvs, was })
     });
     return { ok: true, stand: neu?.version ?? Number(basisStand) + 1, summen: d.summenAus(ergebnis) };
   }
+  if (istEntwurf(z)) {
+    const r = await d.entwurfAendern(clientId, z.entwurf, { planJson: JSON.stringify(plan), betrag, basis: basisStand });
+    if (r.ok) return { ok: true, stand: r.stand };
+    return { ok: false, meldung: r.grund === "abgeholt"
+      ? `PlanR hat den Entwurf gerade übernommen${r.nummer ? ` als ${r.nummer}` : ""}, geändert habe ich nichts. Bitte den Planer einmal öffnen, dann mache ich es dort.`
+      : r.grund === "veraltet" ? "Der Entwurf wurde gerade geändert. Bitte sagen Sie es noch einmal." : "Den Entwurf konnte ich nicht ändern. Er ist unverändert." };
+  }
   const r = await planr(clientId, "/api/intern/plan", { body: { modul: z.modul, nummer: z.nummer, plan, betrag, ...(pvs ? { pvs } : {}), basis: basisStand }, ms: 15000 });
   if (!r.ok) return { ok: false, meldung: r.veraltet ? "Der Plan wurde gerade in PlanR geändert. Bitte sagen Sie es noch einmal." : r.meldung || "Speichern in PlanR hat nicht geklappt. Der Plan ist unverändert." };
   return { ok: true, stand: r.stand };
+}
+
+/** Betrag aus Zahl oder Text ("2000", "2.000", "1.850,50 €", "ungefähr 2000 Euro"); NaN, wenn keiner drinsteht. */
+export function betragVon(v) {
+  if (typeof v === "number") return v;
+  const t = String(v ?? "").replace(/[^\d,.]/g, "");
+  if (!/\d/.test(t)) return NaN;
+  return Number(/^\d{1,3}(\.\d{3})+(,\d+)?$/.test(t) ? t.replace(/\./g, "").replace(",", ".") : t.replace(",", "."));
 }
 
 const summeSatz = (z, betrag, summen) => (z.modul === "hkp" && summen
@@ -365,6 +421,15 @@ export async function planSprache(clientId, b = {}, d = {}) {
       return { ok: true, needsConfirm: true, aenderungId: id, rueckfrage: "loeschen", ...kopf, message: `Soll ich den ${titel} über ${euroSprech(z.betrag)} wirklich löschen?` };
     }
     offenLoeschen.delete(clientId);
+    if (istEntwurf(z)) {
+      const r = d.entwurfVerwerfen ? await d.entwurfVerwerfen(clientId, z.entwurf).catch(() => ({ ok: false })) : { ok: false };
+      if (!r.ok) {
+        return { ok: false, ...kopf, message: r.grund === "abgeholt"
+          ? `PlanR hat den Entwurf schon übernommen${r.nummer ? ` als ${r.nummer}` : ""}. Bitte dort löschen.` : "Den Entwurf konnte ich nicht verwerfen." };
+      }
+      log.info?.(`[plan-sprache] ${kennung(z)} verworfen`);
+      return { ok: true, geloescht: true, ...kopf, message: `Erledigt: Der ${titel} ist verworfen.` };
+    }
     if (z.modul === "hkp") {
       const h = await d.hkpLesen(clientId, z.nummer);
       if (!h || h.status !== "wartet_auf_freigabe") return { ok: false, ...kopf, message: "Diesen HKP kann ich nicht mehr löschen. Bitte in PlanR prüfen." };
@@ -377,7 +442,11 @@ export async function planSprache(clientId, b = {}, d = {}) {
     return { ok: true, geloescht: true, ...kopf, ...undo("plan_weg", kennung(z), `den ${titel}`), message: `Erledigt: Der ${titel} ist gelöscht.` };
   }
 
-  const text = String(b.text || "").trim();
+  // Wunschpreis als Zahl (hkp_plan_ablegen eigenanteil, Live 08.12.2026 "mach das auf ungefähr 2000 Euro"): der Regler
+  // zielbetrag des Planers wird ohne Modell gestellt; geht der Betrag nicht, sagt der Planer selbst, was möglich ist.
+  const ziel = betragVon(b.zielbetrag);
+  const zielGilt = Number.isFinite(ziel) && ziel > 0;
+  const text = String(b.text || "").trim() || (zielGilt ? `Gesamtsumme auf ${ziel} Euro stellen` : "");
   if (!text) return { ok: true, rueckfrage: "auftrag", ...kopf, message: `Was soll ich am ${titel} tun oder nachsehen?` };
   if (!z.inhalt) return { ok: true, ...kopf, message: `Den Inhalt vom ${titel} kennt PlanR noch nicht. Bitte den Plan einmal im Planer öffnen, dann kann ich daran arbeiten.` };
   const g = await laden(clientId, z, d);
@@ -386,7 +455,9 @@ export async function planSprache(clientId, b = {}, d = {}) {
   const korrektur = wahr(b.korrektur);
   const zuege = [];
   const fragenMit = async (body) => {
-    const antwort = await fragen(korrektur ? { ...body, korrektur: true } : body);
+    const antwort = zielGilt
+      ? { ok: true, antwort: " ", schritte: [{ op: "schalter", name: "zielbetrag", wert: ziel }] }
+      : await fragen(korrektur ? { ...body, korrektur: true } : body);
     zuege.push(antwort);
     return antwort;
   };
@@ -420,7 +491,7 @@ export async function planSprache(clientId, b = {}, d = {}) {
   const e = await schreiben(clientId, z, l.plan, g.stand, d, { betrag: l.betrag, pvs: l.pvs, was: `per Sprache: ${l.getan.join("; ").slice(0, 300)}` });
   if (!e.ok) return { ok: false, ...kopf, message: e.meldung };
   const id = randomUUID().slice(0, 12);
-  merker.set(id, { clientId, ziel: { modul: z.modul, nummer: z.nummer }, plan: g.plan, stand: e.stand, at: Date.now() });
+  merker.set(id, { clientId, ziel: { modul: z.modul, nummer: z.nummer, ...(istEntwurf(z) ? { entwurf: z.entwurf } : {}) }, plan: g.plan, stand: e.stand, at: Date.now() });
   for (const [k, m] of merker) if (Date.now() - m.at > 2 * MERK_MS) merker.delete(k);
   log.info?.(`[plan-sprache] ${kennung(z)} geändert: ${l.getan.length} Schritte`);
   // Was die Änderung im Prüfmodul bewirkt hat, zählt das Programm am Plan vorher und nachher – auch, was neu dazugekommen ist.
