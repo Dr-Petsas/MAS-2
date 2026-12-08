@@ -910,7 +910,7 @@ router.post("/tools/web-suche", async (req, res) => {
     if (!(await assertAppEnabled(clientId, "clara"))) return res.status(403).json({ error: "clara_not_entitled", clientId });
     const b = req.body || {};
     const r = await webSuche({ frage: b.frage, art: b.art === "wissen" ? "wissen" : "ort", naehe: b.naehe === true || b.naehe === "true", ort: b.ort, clientId });
-    res.json({ ok: true, status: r.status, message: r.sagen, ...(r.context ? { context: r.context } : {}), ...(r.card ? { card: r.card } : {}), anrede: "du" });
+    res.json({ ok: true, status: r.status, message: r.sagen, ...(r.context ? { context: r.context } : {}), ...(r.card ? { card: r.card } : {}), ...(r.formulieren ? { formulieren: true } : {}), anrede: "du" });
   } catch (e) {
     log.error?.("web-suche", { err: String(e?.message || e) });
     res.json({ ok: false, message: "Die Suche im Internet klappt gerade nicht. Versuch es gleich noch einmal." });

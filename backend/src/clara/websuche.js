@@ -8,6 +8,15 @@
 //   https://operations.osmfoundation.org/policies/nominatim/).
 // - Wissensfragen: Wikipedia (de), Suche + Kurzfassung der Seite.
 // Nach aussen geht nur die Suchfrage, nie Patientendaten. Ob Ort oder Wissen, entscheidet das Sprachmodell (Feld art).
+//
+// Brave Search davor (Michael 08.12.2026: "ich will gpt level", "jedenfalls ohne kosten", "wenn das frei kontigent
+// aufgebraucht ist im monat gibt es nur noch unsere bisherige suche"): mit BRAVE_SEARCH_API_KEY fragt die Suche zuerst
+// Brave (Wissen: Textstellen aus mehreren Webseiten, die Clara selbst zusammenfasst; Orte: Ortssuche mit Telefon und
+// Oeffnungszeiten). MAS zaehlt die Anfragen je Monat selbst und hoert unter dem Freikontingent auf
+// (BRAVE_MONATS_GRENZE, Vorgabe 950 von rund 1.000). Danach, ohne Schluessel und bei jedem Fehler von Brave gilt die
+// bisherige Suche unten. Rueckweg: BRAVE_SEARCH_API_KEY leeren.
+import fs from "node:fs";
+
 const UA = "Pickadoc-Clara/1.0 (+https://pickadoc.de)";
 const s = (x) => (x == null ? "" : String(x).trim());
 
@@ -87,6 +96,99 @@ function ausPhoton(f) {
   };
 }
 
+// ── Brave Search: Zaehler je Monat, Sperre nach Ablehnung ─────────────────────────────────────────────────
+const BRAVE = "https://api.search.brave.com/res/v1";
+const ZAEHLER_DATEI = new URL("../../data/brave-zaehler.json", import.meta.url);
+let zaehlerStand = null;
+const dateiZaehler = {
+  lesen(monat) {
+    if (!zaehlerStand) { try { zaehlerStand = JSON.parse(fs.readFileSync(ZAEHLER_DATEI, "utf8")); } catch { zaehlerStand = {}; } }
+    return zaehlerStand.monat === monat ? Number(zaehlerStand.n) || 0 : 0;
+  },
+  hoch(monat) {
+    zaehlerStand = { monat, n: this.lesen(monat) + 1 };
+    try { fs.mkdirSync(new URL("./", ZAEHLER_DATEI), { recursive: true }); fs.writeFileSync(ZAEHLER_DATEI, JSON.stringify(zaehlerStand)); } catch { /* zaehlt im Speicher weiter */ }
+  },
+};
+let braveZuBis = 0;
+export const braveSperreLoesen = () => { braveZuBis = 0; };
+export function braveStand(jetzt = Date.now()) {
+  const monat = new Date(jetzt).toISOString().slice(0, 7);
+  return { monat, anfragen: dateiZaehler.lesen(monat), grenze: Number(process.env.BRAVE_MONATS_GRENZE || 950), gesperrt: jetzt < braveZuBis };
+}
+
+// Eine Anfrage an Brave. null heisst: nicht gefragt oder nicht bekommen, dann sucht der Aufrufer wie bisher.
+async function braveHolen(pfad, params, { fetcher, jetzt, brave = {} }) {
+  const key = s(brave.key ?? process.env.BRAVE_SEARCH_API_KEY);
+  if (!key || jetzt < braveZuBis) return null;
+  const url = `${BRAVE}${pfad}?${new URLSearchParams(params)}`;
+  if (CACHE.has(url)) return CACHE.get(url);
+  const zaehler = brave.zaehler || dateiZaehler;
+  const monat = new Date(jetzt).toISOString().slice(0, 7);
+  if (zaehler.lesen(monat) >= Number(brave.grenze ?? process.env.BRAVE_MONATS_GRENZE ?? 950)) return null;
+  zaehler.hoch(monat); // vor der Anfrage: lieber eine zu viel gezaehlt als eine bezahlt
+  try {
+    const antwort = await fetcher(url, { headers: { "X-Subscription-Token": key, Accept: "application/json" }, signal: AbortSignal.timeout(4000) });
+    if (!antwort.ok) {
+      // Schluessel falsch, Guthaben leer oder zu viele Anfragen: eine Stunde nur die bisherige Suche.
+      if ([401, 402, 403, 429].includes(antwort.status)) braveZuBis = jetzt + 60 * 60 * 1000;
+      return null;
+    }
+    const j = await antwort.json();
+    if (CACHE.size > 200) CACHE.clear();
+    CACHE.set(url, j);
+    return j;
+  } catch { return null; }
+}
+
+const hostVon = (u) => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch { return ""; } };
+const ohneAuszeichnung = (t) => s(t).replace(/\*\*|__|`/g, "").replace(/\[([^\]]+)\]\([^)]+\)/g, "$1");
+
+async function braveWissen(q, opt) {
+  const j = await braveHolen("/llm/context", { q, country: "DE", search_lang: "de", maximum_number_of_tokens: "2048", context_threshold_mode: "balanced" }, opt);
+  const liste = (j?.grounding?.generic || []).filter((x) => x?.url && Array.isArray(x.snippets) && x.snippets.length).slice(0, 5);
+  if (!liste.length) return null;
+  let context = "";
+  for (const x of liste) {
+    const block = `Quelle ${hostVon(x.url)}: ${ohneAuszeichnung(x.title)}\n${x.snippets.map(ohneAuszeichnung).join("\n").slice(0, 1400)}`;
+    if (context.length + block.length > 5600) break;
+    context += (context ? "\n\n" : "") + block;
+  }
+  // Notsatz, falls das Sprachmodell nicht selbst formuliert: die ersten zwei Saetze der ersten Textstelle (keine Tabelle).
+  let sagen = "Dazu habe ich im Internet etwas gefunden. Die Quellen stehen auf dem Handy.";
+  for (const x of liste) {
+    const prosa = x.snippets.map((t) => ohneAuszeichnung(t).replace(/^#+\s*/gm, "").replace(/\s+/g, " ").trim()).find((t) => t.length > 40 && !/^[|{[]/.test(t));
+    if (!prosa) continue;
+    sagen = `Laut ${hostVon(x.url)}: ${prosa.split(/(?<=[.!?])\s+(?=[A-ZÄÖÜ])/).slice(0, 2).join(" ").slice(0, 400)}`;
+    break;
+  }
+  return {
+    ok: true, status: "ok", sagen, context: context || undefined, formulieren: true,
+    card: { kind: "websuche", tag: "Websuche", title: q, subtitle: "Quelle: Internet (Brave Search)",
+      items: liste.slice(0, 3).map((x) => ({ text: `${ohneAuszeichnung(x.title)} (${hostVon(x.url)})`, level: "info", href: x.url })) },
+  };
+}
+
+const uhrSagen = (hhmm) => { const [h, m] = (s(hhmm) === "00:00" ? "24:00" : s(hhmm)).split(":"); return m === "00" || m == null ? `${Number(h)}` : `${Number(h)}:${m}`; };
+async function braveOrte(q, ort, von, opt) {
+  const params = { q, country: "DE", search_lang: "de", count: "5" };
+  if (von) Object.assign(params, { latitude: von.lat.toFixed(4), longitude: von.lon.toFixed(4) });
+  else if (s(ort)) params.location = s(ort);
+  const j = await braveHolen("/local/place_search", params, opt);
+  const treffer = (Array.isArray(j?.results) ? j.results : []).filter((x) => s(x?.title) && Array.isArray(x.coordinates)).map((x) => {
+    const [lat, lon] = x.coordinates.map(Number);
+    const heute = Array.isArray(x.opening_hours?.current_day) ? x.opening_hours.current_day.filter((z) => z?.opens && z?.closes) : [];
+    return {
+      name: s(x.title), adresse: s(x.postal_address?.displayAddress).replace(/,\s*(Germany|Deutschland)$/, ""), lat, lon,
+      km: von ? entfernungKm(von, { lat, lon }) : null,
+      telefon: s(x.contact?.telephone), web: s(x.url), zeiten: "",
+      heute: heute.map((z) => `${uhrSagen(z.opens)} bis ${uhrSagen(z.closes)} Uhr`).join(" und "),
+      karte: `https://www.openstreetmap.org/?mlat=${lat}&mlon=${lon}`,
+    };
+  }).filter((x) => Number.isFinite(x.lat) && Number.isFinite(x.lon));
+  return treffer.length ? treffer : null;
+}
+
 function ortErgebnis(t, von) {
   const x = t.extratags || {};
   const name = s(t.name) || s(t.display_name).split(",")[0];
@@ -103,11 +205,14 @@ function ortErgebnis(t, von) {
  * frage: wonach gesucht wird ("McDonald's", "Zahntechnik Müller Düsseldorf"); art: ort | wissen;
  * naehe: true fuer "der naechste ..." (Standort des Handys); ort: optional ein genannter Ort.
  */
-export async function webSuche({ frage, art = "ort", naehe = false, ort = "", clientId = "" } = {}, { fetcher = fetch, jetzt = Date.now() } = {}) {
+export async function webSuche({ frage, art = "ort", naehe = false, ort = "", clientId = "" } = {}, { fetcher = fetch, jetzt = Date.now(), brave } = {}) {
   const q = s(frage);
   if (!q) return { ok: false, status: "rueckfrage", sagen: "Wonach soll ich suchen?" };
+  const braveOpt = { fetcher, jetzt, brave };
 
   if (art === "wissen") {
+    const ausBrave = await braveWissen([q, s(ort)].filter(Boolean).join(" "), braveOpt);
+    if (ausBrave) return ausBrave;
     const such = await holen(`https://de.wikipedia.org/w/rest.php/v1/search/page?q=${encodeURIComponent(q)}&limit=1`, fetcher);
     const seite = such?.pages?.[0];
     if (!seite) return { ok: true, status: "ok", sagen: `Dazu finde ich nichts Verlässliches.` };
@@ -133,12 +238,17 @@ export async function webSuche({ frage, art = "ort", naehe = false, ort = "", cl
         card: { kind: "standort_anfrage", tag: "Websuche", title: "Standort für die Suche", items: [{ text: "Bitte den Standort einmal erlauben. Danach fragt das Handy nicht mehr.", level: "info" }] } };
     }
   }
+  let treffer = await braveOrte(q, ort, von, braveOpt);
+  const quelle = treffer ? "Brave Search" : "OpenStreetMap";
+  if (treffer) {
+    if (von) treffer = treffer.sort((a, b) => a.km - b.km).filter((x, i) => i < 3 || x.km < 30);
+  } else {
   const photonUrl = `https://photon.komoot.io/api/?lang=de&limit=${von ? 15 : 8}&q=${encodeURIComponent([q, s(ort)].filter(Boolean).join(" "))}`
     + (von ? `&lat=${von.lat.toFixed(4)}&lon=${von.lon.toFixed(4)}` : "");
   let roh = ((await holen(photonUrl, fetcher))?.features || []).map(ausPhoton).filter((x) => x.name && Number.isFinite(x.lat));
   // Geschaefte, Praxen, Labore vor Strassen und Ortsnamen; in der Naehe nach Entfernung, sonst in Photons Reihenfolge.
   if (roh.some((x) => x.poi)) roh = roh.filter((x) => x.poi);
-  let treffer = roh.map((t) => ortErgebnis(t, von));
+  treffer = roh.map((t) => ortErgebnis(t, von));
   if (von) treffer = treffer.sort((a, b) => a.km - b.km).filter((x, i) => i < 3 || x.km < 30);
   treffer = treffer.slice(0, 5);
   // Telefon, Webseite, Oeffnungszeiten der ersten drei aus Nominatim (eine Anfrage).
@@ -153,6 +263,7 @@ export async function webSuche({ frage, art = "ort", naehe = false, ort = "", cl
       }
     } catch { /* ohne Telefon weiter */ }
   }
+  }
   if (!treffer.length) {
     return { ok: true, status: "ok", sagen: von ? `In deiner Nähe finde ich kein ${q}.` : `Zu ${q} finde ich nichts.` };
   }
@@ -162,17 +273,18 @@ export async function webSuche({ frage, art = "ort", naehe = false, ort = "", cl
     t.adresse ? `: ${t.adresse}.` : ".",
     t.telefon ? ` Telefon ${t.telefon}.` : "",
     t.zeiten ? ` Geöffnet laut OpenStreetMap: ${zeitenSagen(t.zeiten)}.` : "",
+    t.heute ? ` Heute geöffnet von ${t.heute}.` : "",
   ].join("");
   return {
     ok: true, status: "ok", sagen: `${satz} Die Karte mit dem Weg steht auf dem Handy.`,
     context: treffer.slice(0, 5).map((x) => `${x.name}: ${x.adresse}${x.km != null ? `, ${x.km.toFixed(1)} km` : ""}${x.telefon ? `, Tel. ${x.telefon}` : ""}${x.web ? `, ${x.web}` : ""}`).join("\n"),
     card: {
-      kind: "websuche", tag: "Websuche", title: t.name, subtitle: "Quelle: OpenStreetMap",
+      kind: "websuche", tag: "Websuche", title: t.name, subtitle: `Quelle: ${quelle}`,
       items: treffer.slice(0, 3).flatMap((x, i) => [
         { text: `${x.name}: ${x.adresse}${x.km != null ? ` (${x.km.toFixed(1).replace(".", ",")} km)` : ""}`, level: i ? "info" : "ok", href: `https://www.openstreetmap.org/directions?to=${x.lat},${x.lon}` },
         ...(x.telefon ? [{ text: x.telefon, level: "info", href: `tel:${x.telefon.replace(/[^\d+]/g, "")}` }] : []),
       ]),
-      footer: "Daten © OpenStreetMap-Mitwirkende",
+      footer: quelle === "OpenStreetMap" ? "Daten © OpenStreetMap-Mitwirkende" : "Orte: Brave Search",
     },
   };
 }

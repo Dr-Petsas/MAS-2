@@ -1,7 +1,7 @@
 // Schnelle Websuche (04./05.12.2026): ohne Netz, mit nachgestelltem fetch.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { webSuche, standortMerken, standortLesen, entfernungKm, zeitenSagen } from "../src/clara/websuche.js";
+import { webSuche, standortMerken, standortLesen, entfernungKm, zeitenSagen, braveSperreLoesen } from "../src/clara/websuche.js";
 
 const antwort = (j) => async () => ({ ok: true, json: async () => j });
 const photon = (liste) => ({ features: liste.map(([name, lat, lon, id, x = {}]) => ({ properties: { osm_type: "N", osm_id: id, osm_key: x.key || "amenity", name, street: x.street, housenumber: x.nr, postcode: x.plz, city: x.city }, geometry: { coordinates: [lon, lat] } })) });
@@ -54,4 +54,85 @@ test("Standort verfaellt nach 30 Minuten; Oeffnungszeiten sprechbar", () => {
   assert.equal(standortLesen("k2", 31 * 60 * 1000), null);
   assert.ok(Math.abs(entfernungKm({ lat: 51.2277, lon: 6.7735 }, { lat: 50.9375, lon: 6.9603 }) - 34.5) < 2);
   assert.equal(zeitenSagen("Mo-Fr 08:00-18:30; Su off"), "Montag bis Freitag 8 bis 18:30 Uhr; Sonntag geschlossen");
+});
+
+// ── Brave Search davor (08.12.2026) ───────────────────────────────────────────────────────────────────
+const zaehlerNeu = (n = 0) => ({ n, lesen() { return this.n; }, hoch() { this.n += 1; } });
+
+test("Brave Wissen: Textstellen als Kontext, Clara formuliert selbst", async () => {
+  braveSperreLoesen();
+  const urls = [];
+  const z = zaehlerNeu();
+  const f = async (u, o) => {
+    urls.push(u);
+    assert.equal(o.headers["X-Subscription-Token"], "test-key");
+    return antwort({ grounding: { generic: [
+      { url: "https://www.beispiel.de/pzr", title: "PZR **Kosten**", snippets: ["| Satz | Preis |\n| --- | --- |", "Eine Zahnreinigung kostet meist zwischen 80 und 120 Euro. Die Kasse zahlt oft einen Zuschuss. Dritter Satz."] },
+      { url: "https://anders.de/x", title: "Zweite", snippets: ["Noch eine Stelle mit genug Text, damit sie zaehlt und im Kontext steht."] },
+    ] } })();
+  };
+  const r = await webSuche({ frage: "Was kostet eine Zahnreinigung", art: "wissen" }, { fetcher: f, brave: { key: "test-key", zaehler: z } });
+  assert.match(urls[0], /api\.search\.brave\.com\/res\/v1\/llm\/context\?q=Was\+kostet\+eine\+Zahnreinigung&country=DE&search_lang=de/);
+  assert.equal(urls.length, 1);
+  assert.equal(z.n, 1);
+  assert.equal(r.formulieren, true);
+  assert.equal(r.sagen, "Laut beispiel.de: Eine Zahnreinigung kostet meist zwischen 80 und 120 Euro. Die Kasse zahlt oft einen Zuschuss.");
+  assert.match(r.context, /Quelle beispiel\.de: PZR Kosten\n/);
+  assert.match(r.context, /Quelle anders\.de/);
+  assert.equal(r.card.items[0].href, "https://www.beispiel.de/pzr");
+});
+
+test("Brave: Freikontingent aufgebraucht -> bisherige Suche (Wikipedia), Brave wird nicht gefragt", async () => {
+  braveSperreLoesen();
+  const urls = [];
+  const f = async (u) => { urls.push(u); return (u.includes("search/page") ? antwort({ pages: [{ key: "Sinuslift", title: "Sinuslift" }] }) : antwort({ title: "Sinuslift", extract: "Der Sinuslift ist eine Operation. Zweiter Satz." }))(); };
+  const r = await webSuche({ frage: "Sinuslift Kontingent", art: "wissen" }, { fetcher: f, brave: { key: "test-key", zaehler: zaehlerNeu(950), grenze: 950 } });
+  assert.ok(urls.every((u) => !u.includes("brave.com")));
+  assert.match(r.sagen, /^Laut Wikipedia: Der Sinuslift/);
+  assert.equal(r.formulieren, undefined);
+});
+
+test("Brave lehnt ab (429): bisherige Suche, danach eine Stunde gar nicht mehr gefragt", async () => {
+  braveSperreLoesen();
+  const urls = [];
+  const f = async (u) => {
+    urls.push(u);
+    if (u.includes("brave.com")) return { ok: false, status: 429, json: async () => ({}) };
+    return (u.includes("search/page") ? antwort({ pages: [{ key: "A", title: "A" }] }) : antwort({ title: "A", extract: "Erster Satz hier. Zweiter Satz." }))();
+  };
+  const opt = { fetcher: f, brave: { key: "test-key", zaehler: zaehlerNeu() } };
+  const r1 = await webSuche({ frage: "Ablehnung eins", art: "wissen" }, opt);
+  const r2 = await webSuche({ frage: "Ablehnung zwei", art: "wissen" }, opt);
+  assert.match(r1.sagen, /^Laut Wikipedia/);
+  assert.match(r2.sagen, /^Laut Wikipedia/);
+  assert.equal(urls.filter((u) => u.includes("brave.com")).length, 1);
+  braveSperreLoesen();
+});
+
+test("Brave Orte: naechster ab Standort, Telefon und heutige Zeiten, ohne OpenStreetMap", async () => {
+  braveSperreLoesen();
+  standortMerken("kb", { lat: 51.2277, lon: 6.7735 });
+  const urls = [];
+  const f = async (u) => {
+    urls.push(u);
+    return antwort({ results: [
+      { title: "Fern-Apotheke", coordinates: [51.30, 6.85], postal_address: { displayAddress: "Fernstraße 1, 40000 Düsseldorf, Germany" } },
+      { title: "Licht-Apotheke", url: "https://licht.example", coordinates: [51.2290, 6.7740], postal_address: { displayAddress: "Bolkerstraße 56, 40213 Düsseldorf" },
+        contact: { telephone: "+49211328461" }, opening_hours: { current_day: [{ opens: "08:00", closes: "19:00" }] } },
+    ] })();
+  };
+  const r = await webSuche({ frage: "Apotheke", naehe: true, clientId: "kb" }, { fetcher: f, brave: { key: "test-key", zaehler: zaehlerNeu() } });
+  assert.equal(urls.length, 1);
+  assert.match(urls[0], /local\/place_search\?q=Apotheke&country=DE&search_lang=de&count=5&latitude=51\.2277&longitude=6\.7735/);
+  assert.match(r.sagen, /^Am nächsten ist Licht-Apotheke, 150 Meter entfernt: Bolkerstraße 56, 40213 Düsseldorf\. Telefon \+49211328461\. Heute geöffnet von 8 bis 19 Uhr\./);
+  assert.equal(r.card.subtitle, "Quelle: Brave Search");
+  assert.match(r.context, /Fern-Apotheke: Fernstraße 1, 40000 Düsseldorf, /);
+});
+
+test("Brave Orte ohne Treffer: OpenStreetMap wie bisher", async () => {
+  braveSperreLoesen();
+  const f = async (u) => (u.includes("brave.com") ? antwort({ results: [] })() : u.includes("photon") ? antwort(photon([["Dentallabor Ersatz", 51.2, 6.69, 33, { street: "Laborweg", nr: "5", plz: "41460", city: "Neuss" }]]))() : antwort([])());
+  const r = await webSuche({ frage: "Dentallabor Ersatz", ort: "Neuss" }, { fetcher: f, brave: { key: "test-key", zaehler: zaehlerNeu() } });
+  assert.match(r.sagen, /^Dentallabor Ersatz: Laborweg 5, 41460 Neuss\./);
+  assert.equal(r.card.subtitle, "Quelle: OpenStreetMap");
 });
