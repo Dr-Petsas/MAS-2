@@ -91,4 +91,29 @@ await t("ohne veröffentlichte Hilfe: kein PC, keine Links, Schritte aufs Handy"
   assert.equal(angelegt, 0);
   assert.equal(z.status, "nur_handy");
 });
+await t("PIN je Fenster: genau dieser Bildschirm, Verhörer fallen auf, ohne Schalter wie bisher", async () => {
+  H.indexSetzen(idx);
+  const I3 = await H.indexLaden();
+  assert.equal(H.pinLesen("47 11"), "4711");
+  assert.equal(H.pinLesen("vier sieben eins eins"), "4711");
+  assert.equal(H.pinLesen("471"), "");
+  assert.equal(H.pinLesen("0711"), "");
+  const docs = [];
+  const deps = {
+    anlegen: async (cid, d) => { docs.push(d); return "w1"; },
+    geraetZuPin: async (cid, pin) => (cid === "c1" && pin === "4711" ? { id: "g9", name: "Empfang" } : null),
+  };
+  const z = await H.zeigen(I3, { clientId: "c1", userId: "u7", sprecherName: "Michael", fuehrungId: "sms.senderName.change", pin: "47 11" }, deps, 1000, true, true);
+  assert.equal(z.status, "ok");
+  assert.equal(docs[0].geraetId, "g9");
+  assert.match(z.sagen, /Empfang.*4711/);
+  const fremd = await H.zeigen(I3, { clientId: "c2", userId: "u7", fuehrungId: "sms.senderName.change", pin: "4711" }, deps, 1000, true, true);
+  assert.equal(fremd.status, "pin_unbekannt");
+  const unklar = await H.zeigen(I3, { clientId: "c1", userId: "u7", fuehrungId: "sms.senderName.change", pin: "47" }, deps, 1000, true, true);
+  assert.equal(unklar.status, "pin_unklar");
+  assert.equal(docs.length, 1);
+  const aus = await H.zeigen(I3, { clientId: "c1", userId: "u7", fuehrungId: "sms.senderName.change", pin: "4711" }, deps, 1000, true, false);
+  assert.equal(aus.status, "ok");
+  assert.equal(docs[1].geraetId, undefined);
+});
 console.log(`handbuch: ${ok} ok`);

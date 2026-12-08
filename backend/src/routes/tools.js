@@ -880,9 +880,18 @@ router.post("/tools/handbuch", async (req, res) => {
       ...(r.context ? { context: r.context } : {}), ...(r.card ? { card: r.card } : {}), anrede: "du" });
     if (String(b.aktion || "") === "zeigen") {
       const op = await getOperator(clientId).catch(() => null);
-      const r = await handbuchZeigen(idx, { clientId, userId: op?.userId || "", sprecherName: op?.name || "", fuehrungId: b.fuehrung }, {
+      const r = await handbuchZeigen(idx, { clientId, userId: op?.userId || "", sprecherName: op?.name || "", fuehrungId: b.fuehrung, pin: b.pin }, {
         anlegen: async (cid, doc) => (await admin.firestore().collection("clients").doc(cid).collection("mas_fuehrung")
           .add({ ...doc, erstellt: FieldValue.serverTimestamp() })).id,
+        // PIN je Fenster: clients/{id}/mas_geraete_pin/{pin} -> mas_geraete/{geraetId} (vom Browser angelegt).
+        geraetZuPin: async (cid, pin) => {
+          const db = admin.firestore().collection("clients").doc(cid);
+          const p = await db.collection("mas_geraete_pin").doc(pin).get();
+          const id = p.exists ? String(p.data()?.geraetId || "") : "";
+          if (!id) return null;
+          const g = await db.collection("mas_geraete").doc(id).get();
+          return g.exists ? { id, name: String(g.data()?.name || "") } : null;
+        },
       });
       return antwort(r);
     }

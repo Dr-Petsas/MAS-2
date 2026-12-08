@@ -22,6 +22,15 @@ const CACHE_MS = 30 * 60 * 1000;
 // Handbuch und "am PC zeigen". Solange beides nicht veroeffentlicht ist (HANDBUCH_HILFE_LIVE != 1), erklaert Clara
 // nur und legt die Schritte aufs Handy; sie bietet keinen PC an und verlinkt keine Seiten, die es noch nicht gibt.
 export function hilfeLive() { return s(process.env.HANDBUCH_HILFE_LIVE) === "1"; }
+// PIN je Fenster (Michael 07.12.2026): „Zeig es auf 4711“. Erst mit HANDBUCH_PIN_LIVE=1 (App mit PIN muss live sein).
+export function pinLive() { return hilfeLive() && s(process.env.HANDBUCH_PIN_LIVE) === "1"; }
+/** PIN aus Gesprochenem: „47 11“, „vier sieben eins eins“ -> "4711". Nur genau vier Ziffern, sonst "". */
+export function pinLesen(x) {
+  const Z = { null: 0, eins: 1, ein: 1, zwei: 2, zwo: 2, drei: 3, vier: 4, fuenf: 5, "fünf": 5, sechs: 6, sieben: 7, acht: 8, neun: 9 };
+  const t = s(x).toLowerCase().split(/[^0-9a-zäöüß]+/).map((w) => (w in Z ? String(Z[w]) : w)).join("");
+  const d = t.replace(/[^0-9]/g, "");
+  return /^[1-9][0-9]{3}$/.test(d) ? d : "";
+}
 let _index = null;
 let _geladen = 0;
 
@@ -153,7 +162,7 @@ export function nachschlagen(idx, frage, { bereich = "", live = hilfeLive() } = 
     "Aus dem Pickadoc-Handbuch (nur dieses Wissen verwenden, nichts dazuerfinden; kurz, in du, in eigenen Worten, " +
       "Knopfnamen woertlich; ist etwas als ungeprueft markiert, sag dazu, dass es noch nicht geprueft ist):",
     ...gewaehlt.map((t) => `### ${t.a.artikel} › ${t.a.titel}${t.a.stand === "ungeprueft" ? " (ungeprueft)" : ""}\n${t.a.text.slice(0, 1800)}`),
-    fTreffer && live ? `Es gibt dazu eine Fuehrung am Bildschirm: "${fTreffer.titel}" (id ${fTreffer.id}). Biete an: "Soll ich es dir am PC zeigen?" Sagt er ja, rufe handbuch_nachschlagen mit aktion zeigen und fuehrung ${fTreffer.id}.` : "",
+    fTreffer && live ? `Es gibt dazu eine Fuehrung am Bildschirm: "${fTreffer.titel}" (id ${fTreffer.id}). Biete an: "Soll ich es dir am PC zeigen?" Sagt er ja, rufe handbuch_nachschlagen mit aktion zeigen und fuehrung ${fTreffer.id}.${pinLive() ? " Nennt er dabei einen Bildschirm mit vier Ziffern (PIN oben in der Leiste, z. B. \"auf 4711\"), gib sie als pin mit; sonst ohne pin." : ""}` : "",
     fTreffer && !live ? "Die Schritte stehen auf dem Handy. Biete NICHT an, es am PC zu zeigen." : "",
   ].filter(Boolean).join("\n\n");
   if (!live) {
@@ -199,11 +208,32 @@ export function schritteKarte(f) {
  */
 const ohneLinks = (k) => ({ ...k, items: k.items.filter((x) => !x.href) });
 
-export async function zeigen(idx, { clientId, userId, sprecherName = "", fuehrungId }, deps, jetzt = Date.now(), live = hilfeLive()) {
+export async function zeigen(idx, { clientId, userId, sprecherName = "", fuehrungId, pin = "" }, deps, jetzt = Date.now(), live = hilfeLive(), mitPin = pinLive()) {
   const f = idx?.roh?.fuehrungen?.find((x) => x.id === s(fuehrungId));
   if (!f) return { ok: false, status: "fehler", sagen: "Diese Führung kenne ich nicht. Sag mir noch einmal, was ich dir zeigen soll." };
   if (!live) return { ok: true, status: "nur_handy", card: ohneLinks(schritteKarte(f)), sagen: `Am PC kann ich es dir noch nicht zeigen. Die Schritte für „${f.titel}“ stehen hier auf dem Handy.` };
   const karte = schritteKarte(f);
+  // Mit PIN: genau dieses Fenster der Praxis, egal wer dort angemeldet ist. Clara nennt den Bildschirm, damit ein
+  // Verhörer sofort auffällt. Gestartet wird erst mit dem Klick „Hier zeigen“ dort.
+  const p = mitPin ? pinLesen(pin) : "";
+  if (s(pin) && mitPin) {
+    if (!p) return { ok: true, status: "pin_unklar", card: karte, sagen: "Die PIN habe ich nicht verstanden. Sag mir die vier Ziffern noch einmal, sie stehen oben in der Leiste am Bildschirm." };
+    let g = null;
+    try { g = await deps.geraetZuPin(s(clientId), p); } catch { g = null; }
+    if (!g?.id) return { ok: true, status: "pin_unbekannt", card: karte, sagen: `Einen Bildschirm mit der PIN ${p.split("").join(" ")} gibt es in deiner Praxis nicht. Schau bitte oben in der Leiste nach.` };
+    const doc = {
+      userId: s(userId), geraetId: g.id, pin: p, fuehrungId: f.id, titel: f.titel, status: "offen", von: "clara",
+      sprecher: s(sprecherName).slice(0, 80), erstelltMs: jetzt, gueltigBisMs: jetzt + FUEHRUNG_GUELTIG_MS,
+    };
+    const wo = g.name ? `am Bildschirm „${s(g.name)}“ (${p})` : `am Bildschirm ${p}`;
+    try {
+      const id = await deps.anlegen(s(clientId), doc);
+      return { ok: true, status: "ok", card: karte, wunschId: id,
+        sagen: `Ich zeige es ${wo}. Dort erscheint jetzt „Hier zeigen“, ein Klick startet „${f.titel}“.` };
+    } catch {
+      return { ok: true, status: "nur_handy", card: karte, sagen: `Den Bildschirm erreiche ich gerade nicht. Die Schritte für „${f.titel}“ stehen hier auf dem Handy.` };
+    }
+  }
   if (!s(userId)) {
     return {
       ok: true, status: "nur_handy", card: karte,
