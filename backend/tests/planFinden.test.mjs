@@ -47,8 +47,8 @@ await new Promise((r) => planr.listen(0, "127.0.0.1", r));
 process.env.PLANR_URL = `http://127.0.0.1:${planr.address().port}`;
 test.after(() => planr.close());
 
-const { planSprache, planStattHkp, _setzen } = await import("../src/hkp/planSprache.js");
-const { planWaehlen, amPlanEntscheiden, wahlLesen, _benennungLeeren } = await import("../src/mail/planMail.js");
+const { planSprache, planStattHkp, plaeneFuerAnhang, patientImSatz, _setzen } = await import("../src/hkp/planSprache.js");
+const { planWaehlen, amPlanEntscheiden, wahlLesen, istBetragsMerkmal, _benennungLeeren } = await import("../src/mail/planMail.js");
 const { planKiNachricht } = await import("../src/hkp/planKi.js");
 
 // --- feste Antworten ---
@@ -162,6 +162,104 @@ test("Planwahl nicht erreichbar: Rückfrage mit allen Plänen, nichts geraten", 
   assert.equal(gefragt.length, 0);
 });
 
+test("ohne Patient gefragt: nach 'für welchen Patienten?' gelten Beschreibung und Auftrag von vorher weiter", async () => {
+  neu();
+  const frage = await planSprache(CID, { text: "Such mir den Implantatplan." }, d);
+  assert.equal(frage.rueckfrage, "patient");
+  wahl = (plaene) => ({ passend: [IMPL], sicher: true });
+  const r = await planSprache(CID, { name: "Herrn Meier", text: "Von Herrn Meier." }, d);
+  assert.equal(r.plan, IMPL);
+  // die Planwahl sieht die Beschreibung von vorher, die KI-Zeile den Auftrag von vorher
+  assert.match(gewaehlt.at(-1).text, /^Such mir den Implantatplan\. \(Auf die Rückfrage, für welchen Patienten, sagte er: „Von Herrn Meier\.“\)$/);
+  assert.match(gefragt.at(-1).text, /^Such mir den Implantatplan\. \(Auf die Rückfrage, für welchen Patienten, sagte er: „Von Herrn Meier\.“\)$/);
+  // der Satz von vorher gilt genau einmal
+  await planSprache(CID, { name: "Herr Meier", text: "Was kostet der Schienenplan?" }, d);
+  assert.equal(gewaehlt.at(-1).text, "Was kostet der Schienenplan?");
+});
+
+test("ohne Patient gefragt, dann ein Name ohne Plan: der Satz von vorher bleibt für den richtigen Namen", async () => {
+  neu();
+  await planSprache(CID, { text: "Such mir den Implantatplan." }, d);
+  const leer = await planSprache(CID, { name: "Unbekannt", text: "Von Herrn Unbekannt." }, d);
+  assert.match(leer.message, /Für Unbekannt finde ich keinen Plan/);
+  wahl = () => ({ passend: [IMPL], sicher: true });
+  const r = await planSprache(CID, { name: "Meier", text: "Ich meinte Meier." }, d);
+  assert.equal(r.plan, IMPL);
+  assert.match(gewaehlt.at(-1).text, /^Such mir den Implantatplan\. \(Auf die Rückfrage, für welchen Patienten, sagte er: „Ich meinte Meier\.“\)$/);
+});
+
+test("ohne Patient gefragt, ein einziger Plan: der Auftrag von vorher läuft, ohne Planwahl", async () => {
+  neu();
+  await planSprache(CID, { text: "Was kostet der PAR-Plan?" }, d);
+  const r = await planSprache(CID, { name: "Einzel", text: "Frau Einzel." }, d);
+  assert.equal(r.plan, "privat-par|PAR-2026-0001");
+  assert.equal(gewaehlt.length, 0);
+  assert.match(gefragt.at(-1).text, /^Was kostet der PAR-Plan\? \(Auf die Rückfrage, für welchen Patienten, sagte er: „Frau Einzel\.“\)$/);
+});
+
+test("Lesen über patient_info ohne Namen: der Satz gilt für den Aufruf mit dem Namen weiter, auch ohne neue Frage", async () => {
+  neu();
+  assert.equal(await planStattHkp(CID, { frage: "Such mir den Implantatplan." }, d), null);
+  wahl = () => ({ passend: [IMPL], sicher: true });
+  const r = await planStattHkp(CID, { name: "Meier" }, d);
+  assert.equal(r.plan, IMPL);
+  assert.equal(gewaehlt.at(-1).text, "Such mir den Implantatplan.");
+  assert.equal(gefragt.at(-1).text, "Such mir den Implantatplan.");
+});
+
+// Namensvetter nur für diese Fälle, damit "Herr Meier" in den anderen eindeutig bleibt.
+const SABINE = "privat-par|PAR-2026-0009";
+// Wie routes/hkp.js namePasst: ein genannter Vorname muss stimmen (sonst passt "Sabine Meier" auch auf Thomas Meier).
+const dVetter = { namePasst: (g, p) => {
+  const w = String(g).toLowerCase().split(/\s+/).filter((x) => x && !["herr", "herrn", "frau"].includes(x));
+  if (w.at(-1) !== String(p.lastName).toLowerCase()) return 0;
+  return w.length < 2 ? 1 : w[0] === String(p.firstName).toLowerCase() ? 2 : 0;
+} };
+const mitVetter = async (lauf) => {
+  lege("privat-par", "PAR-2026-0009", "Sabine Meier", 4);
+  try { await lauf(dVetter); } finally { lager.delete(SABINE); }
+};
+
+test("Namensvetter: die Antwort auf 'Wen meinen Sie?' als Name und Hinweis trifft die Person, der Satz von vorher gilt", () => mitVetter(async (d) => {
+  neu();
+  const frage = await planStattHkp(CID, { name: "Frau Meier", frage: "Was kostet der Plan von Frau Meier?" }, d);
+  assert.equal(frage.rueckfrage, "patient");
+  assert.match(frage.message, /Thomas Meier und Sabine Meier\. Wen meinen Sie\?$/);
+  const r = await planStattHkp(CID, { name: "Sabine Meier", hint: "Sabine Meier", frage: "Sabine Meier." }, d);
+  assert.equal(r.plan, SABINE);
+  assert.match(gefragt.at(-1).text, /^Was kostet der Plan von Frau Meier\? \(Auf die Rückfrage, für welchen Patienten, sagte er: „Sabine Meier\.“\)$/);
+}));
+
+test("Namensvetter: der Vorname reicht, als Hinweis, als Name oder nur im Satz", () => mitVetter(async (d) => {
+  for (const antwort of [{ name: "Meier", hint: "Sabine" }, { name: "Sabine" }]) {
+    neu();
+    await planStattHkp(CID, { name: "Meier", frage: "Fass mir den Plan zusammen." }, d);
+    const r = await planStattHkp(CID, antwort, d);
+    assert.equal(r?.plan, SABINE, JSON.stringify(antwort));
+  }
+  neu();
+  await planSprache(CID, { name: "Meier", text: "Fass mir den Plan zusammen." }, d);
+  const r = await planSprache(CID, { text: "Die Sabine." }, d);
+  assert.equal(r.plan, SABINE);
+  assert.match(gefragt.at(-1).text, /^Fass mir den Plan zusammen\. \(Auf die Rückfrage, für welchen Patienten, sagte er: „Die Sabine\.“\)$/);
+}));
+
+test("Namensvetter: ein anderer Patient mit demselben Vornamen ist keine Antwort auf die Frage", () => mitVetter(async (d) => {
+  neu();
+  await planSprache(CID, { name: "Meier", text: "Fass mir den Plan zusammen." }, d);
+  const r = await planSprache(CID, { name: "Sabine Einzel", text: "Den Plan von Sabine Einzel." }, d);
+  assert.notEqual(r.plan, SABINE);
+  assert.match(r.message, /^Für Sabine Einzel finde ich keinen Plan\./);
+}));
+
+test("Namensvetter beim Anhang: nach 'Wen meinen Sie?' reicht der Vorname", () => mitVetter(async (d) => {
+  neu();
+  const frage = await plaeneFuerAnhang(CID, { name: "Meier" }, d);
+  assert.deepEqual(frage.personen, ["Thomas Meier", "Sabine Meier"]);
+  const r = await plaeneFuerAnhang(CID, { name: "Sabine" }, d);
+  assert.deepEqual(r.plaene.map((p) => p.kennung), [SABINE]);
+}));
+
 test("ein einziger Plan des Patienten: keine Planwahl nötig", async () => {
   neu();
   const r = await planSprache(CID, { name: "Frau Einzel", text: "Was steht im Plan?" }, d);
@@ -219,6 +317,92 @@ test("Lesen: Antwort auf die Plan-Rückfrage als Hinweis; war der Auftrag eine �
   assert.equal(stand(PAR), vorher);
 });
 
+test("Name fehlt im Aufruf, steht aber im Satz: der Patient aus dem Satz gilt, auch vor dem zuletzt besprochenen Plan", async () => {
+  neu();
+  const erst = await planSprache(CID, { name: "Erika Einzel", text: "Zeig mir den Plan von Frau Einzel." }, d);
+  assert.equal(erst.plan, "privat-par|PAR-2026-0001");
+  wahl = () => ({ passend: [IMPL], sicher: true });
+  const r = await planSprache(CID, { text: "Zeig mir den Implantatplan von Herrn Meier." }, d);
+  assert.equal(r.plan, IMPL);
+  assert.equal(gefragt.at(-1).sprache.patient, "Thomas Meier");
+  // ohne Patient im Satz bleibt es beim zuletzt besprochenen Plan
+  const weiter = await planSprache(CID, { text: "Was kostet er?" }, d);
+  assert.equal(weiter.plan, IMPL);
+  // über den Lesepfad (hkp-details) genauso
+  neu();
+  const l = await planStattHkp(CID, { frage: "Was kostet der Implantatplan von Herrn Meier?" }, d);
+  assert.equal(l?.plan, IMPL);
+  // und ohne Patient im Satz fragt der alte Weg wie bisher (null)
+  neu();
+  assert.equal(await planStattHkp(CID, { frage: "Was kostet der Implantatplan?" }, d), null);
+});
+
+test("Name fehlt im Aufruf: ist 'Welchen Plan meinen Sie?' offen, wählt die Antwort unter den genannten Plänen", async () => {
+  neu();
+  wahl = () => ({ passend: [IMPL, PAR], sicher: false });
+  const frage = await planSprache(CID, { name: "Herr Meier", text: "Zeig mir den Plan." }, d);
+  assert.match(frage.message, /Welchen Plan meinen Sie\?$/);
+  wahl = () => ({ passend: [PAR], sicher: true });
+  const r = await planSprache(CID, { text: "Den von Herrn Meier mit der Parodontitis." }, d);
+  assert.equal(r.plan, PAR);
+  assert.deepEqual(gewaehlt.at(-1).plaene.map((p) => p.kennung).sort(), [IMPL, PAR].sort());
+});
+
+test("Lesepfad: die Antwort der Plan-KI ist als fertig formuliert gemeldet (Clara spricht sie wörtlich)", async () => {
+  neu();
+  wahl = () => ({ passend: [IMPL], sicher: true });
+  const r = await planStattHkp(CID, { name: "Herr Meier", frage: "Was kostet der Implantatplan von Herrn Meier?" }, d);
+  assert.equal(r.plan, IMPL);
+  assert.equal(r.woertlich, true);
+  // auch die Rückfrage "Welchen Plan meinen Sie?" ist fertig formuliert
+  neu();
+  wahl = () => ({ passend: [IMPL, PAR], sicher: false });
+  const frage = await planStattHkp(CID, { name: "Herr Meier", frage: "Zeig mir den Plan." }, d);
+  assert.match(frage.message, /Welchen Plan meinen Sie\?$/);
+  assert.equal(frage.woertlich, true);
+  // ohne Patient bleibt es beim alten Weg (null), und plan-ki selbst meldet nichts Neues
+  neu();
+  assert.equal(await planStattHkp(CID, { frage: "Such mir den Implantatplan." }, d), null);
+  wahl = () => ({ passend: [IMPL], sicher: true });
+  assert.equal("woertlich" in (await planSprache(CID, { name: "Herr Meier", text: "Zeig mir den Implantatplan." }, d)), false);
+});
+
+test("Antwort auf 'Zu welchem Patienten?' kommt als Hinweis ohne Namen: der Hinweis ist der Name, wenn es zu ihm Pläne gibt", async () => {
+  // ohne offene Frage nach dem Patienten bleibt ein Hinweis ohne Namen beim alten Weg
+  neu();
+  assert.equal(await planStattHkp(CID, { hint: "Herr Meier", frage: "Was kostet der Implantatplan?" }, d), null);
+  // die Frage nach dem Patienten ist offen: "Herr Meier." als Hinweis ist der Name, der Satz von vorher gilt
+  neu();
+  assert.equal(await planStattHkp(CID, { frage: "Was kostet der Implantatplan?" }, d), null);
+  wahl = () => ({ passend: [IMPL], sicher: true });
+  const r = await planStattHkp(CID, { hint: "Herr Meier", frage: "Was kostet der Implantatplan?" }, d);
+  assert.equal(r?.plan, IMPL);
+  assert.equal(r.woertlich, true);
+  // ein Hinweis, der keinen Patienten mit Plänen nennt, bleibt beim alten Weg, auch bei ähnlichem Klang
+  for (const hinweis of ["der erste", "Jahrgang 68", "Herr Maier", "meier"]) {
+    neu();
+    assert.equal(await planStattHkp(CID, { frage: "Was kostet der Implantatplan?" }, d), null);
+    assert.equal(await planStattHkp(CID, { hint: hinweis, frage: "Was kostet der Implantatplan?" }, d), null, hinweis);
+  }
+});
+
+test("patientImSatz: nur großgeschriebene Wörter hinter dem Satzanfang; Namensvetter; zwei Patienten", () => {
+  const alle = ["Thomas Meier", "Thomas Meier", "Karl Kurz", "Erika Einzel", "Anna Müller-Lüdenscheidt"].map((patient) => ({ patient }));
+  assert.equal(patientImSatz(alle, "Zeig mir den KV für die Krone von Herrn Meier."), "Thomas Meier");
+  assert.equal(patientImSatz(alle, "Was steht in Meiers Implantatplan?"), "Thomas Meier");
+  assert.equal(patientImSatz(alle, "Den Plan von Dr. Meier bitte."), "Thomas Meier");
+  assert.equal(patientImSatz(alle, "Den Plan von Frau Mueller-Luedenscheidt."), "Anna Müller-Lüdenscheidt");
+  assert.equal(patientImSatz(alle, "Den Schienenplan von Herrn Kurz bitte."), "Karl Kurz");
+  assert.equal(patientImSatz(alle, "Zeig mir kurz den Schienenplan."), "", "klein geschrieben ist kein Name");
+  assert.equal(patientImSatz(alle, "Kurz den Schienenplan bitte."), "", "Satzanfang");
+  assert.equal(patientImSatz(alle, "Ja. Kurz den Schienenplan bitte."), "", "Satzanfang nach dem Punkt");
+  assert.equal(patientImSatz(alle, "Den Plan, den Frau Einzel für Herrn Meier wollte."), "", "zwei Patienten: Clara fragt");
+  assert.equal(patientImSatz(alle, "Zeig mir den Implantatplan."), "");
+  const vettern = [...alle, { patient: "Sabine Meier" }];
+  assert.equal(patientImSatz(vettern, "Den Plan von Frau Meier."), "Meier", "Namensvetter: der Nachname, dann folgt 'Wen meinen Sie?'");
+  assert.equal(patientImSatz(vettern, "Den Plan von Sabine Meier."), "Sabine Meier");
+});
+
 test("Verlauf gilt nur für denselben Stand des Plans", async () => {
   neu();
   wahl = () => ({ passend: [KB], sicher: true });
@@ -242,6 +426,35 @@ test("amPlanEntscheiden: ohne Beschreibung entscheidet das Programm, nicht das M
   // er fragt nach den Plänen: alle nennen, auch wenn eben einer besprochen wurde
   assert.deepEqual(amPlanEntscheiden(basis("alle"), 3, 1).passend, [0, 1, 2]);
   assert.equal(amPlanEntscheiden(basis("alle"), 3, 1).sicher, false);
+});
+
+test("amPlanEntscheiden: ein Betrag, auf den er den Plan stellen will, beschreibt keinen Plan", () => {
+  const w = (merkmal, passend = []) => ({ passend, mehrere: false, sicher: false, versorgung: ["a", "b", "c"], bezug: "beschrieben", merkmal });
+  // "Stell ihn auf 1.800 Euro." nach dem Heraussuchen: kein Plan hat den Betrag, gemeint ist der eben besprochene
+  assert.deepEqual(amPlanEntscheiden(w(["1.800 Euro"]), 3, 1).passend, [1]);
+  assert.equal(amPlanEntscheiden(w(["1.800 Euro"]), 3, 1).sicher, true);
+  assert.deepEqual(amPlanEntscheiden(w(["Gesamtsumme 2000"]), 3, 0).passend, [0]);
+  assert.deepEqual(amPlanEntscheiden(w(["Faktor 3,5"]), 3, 2).passend, [2]);
+  // ohne Faden stehen alle zur Wahl, ohne "finde ich nicht"
+  assert.deepEqual(amPlanEntscheiden(w(["1.800 Euro"]), 3, -1).passend, [0, 1, 2]);
+  // hat ein Plan diesen Betrag, ist er gemeint ("der für 700 Euro")
+  assert.deepEqual(amPlanEntscheiden({ ...w(["700 Euro"], [2]), sicher: true }, 3, 0).passend, [2]);
+  // ein anderes Merkmal, das auf keinen Plan passt, bleibt "finde ich nicht"
+  assert.deepEqual(amPlanEntscheiden(w(["Brücke"]), 3, 1).passend, []);
+  assert.deepEqual(amPlanEntscheiden(w(["Brücke", "1.800 Euro"]), 3, 1).passend, []);
+  assert.deepEqual(amPlanEntscheiden(w(["36"]), 3, 1).passend, [], "eine nackte Zahl unter 100 kann ein Zahn sein");
+  assert.deepEqual(amPlanEntscheiden(w(["Zahn 36"]), 3, 1).passend, []);
+  assert.deepEqual(amPlanEntscheiden(w(["vom 5.12."]), 3, 1).passend, []);
+  for (const [m, soll] of [["1.800 Euro", true], ["auf 1800", true], ["2000", true], ["Faktor 3,5", true], ["ca. 1.500 €", true],
+    ["36", false], ["3,5", false], ["Implantat", false], ["Krone an 26", false], ["", false]]) {
+    assert.equal(istBetragsMerkmal(m), soll, m);
+  }
+});
+
+test("wahlLesen: die Merkmale kommen mit, wenn das Modell den Satz eingeordnet hat", () => {
+  const r = wahlLesen('{"versorgung":["a","b"],"bezug":"beschrieben","merkmal":["1.800 Euro"],"passend":[],"sicher":false}', 2);
+  assert.deepEqual(r.merkmal, ["1.800 Euro"]);
+  assert.equal("merkmal" in wahlLesen('{"versorgung":["a","b"],"passend":[1],"sicher":true}', 2), false);
 });
 
 test("amPlanEntscheiden: beschrieben", () => {
@@ -309,4 +522,16 @@ test("KI-Zeile per Sprache: der Hinweis steht vorn; ohne Sprache fehlt er", () =
   assert.match(mit, /^PER SPRACHE: Der Zahnarzt spricht mit Clara und sieht den Plan nicht\. PLAN ist der Plan „Kostenvoranschlag Schiene“ von Thomas Meier;/);
   assert.match(mit, /kurzen Zusammenfassung/);
   assert.doesNotMatch(planKiNachricht({ text: "Was kostet das?", blick }), /PER SPRACHE/);
+});
+
+test("KI-Zeile per Sprache: die Gesamtsumme steht als Tatsache dabei, auch wenn eine Position keinen Preis hat", async () => {
+  const KBE = await import("../src/vendor/privat-kb-engine.mjs");
+  const plan = KBE.kbEntwurf({ vorlagen: ["knirscher"] }, { patient: { name: "Meier", vorname: "Thomas" } }).ablagePlan;
+  const blick = S.blick("privat-kb", plan);
+  assert.ok(blick.positionen.some((p) => p.ohnePreis), "die Vorlage hat eine Position ohne Preis");
+  const mit = planKiNachricht({ text: "Was kostet der Plan?", blick, sprache: { patient: "Thomas Meier", planart: "Kostenvoranschlag Schiene" } });
+  assert.match(mit, /Die Gesamtsumme hat das Programm gerechnet: 145,38 Euro\. Sie gilt auch, wenn eine Position noch keinen Preis hat/);
+  // ein leerer Plan hat keine Summe: dann steht auch kein Betrag da
+  const leer = planKiNachricht({ text: "Was kostet der Plan?", blick: S.blick("privat-kb", S.neu("privat-kb")), sprache: { patient: "Thomas Meier" } });
+  assert.doesNotMatch(leer, /Die Gesamtsumme hat das Programm gerechnet/);
 });

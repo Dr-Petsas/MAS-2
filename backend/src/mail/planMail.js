@@ -38,12 +38,15 @@ const KOPF_PLAN = "Du arbeitest in einer Zahnarztpraxis. Der Arzt spricht über 
 const REGELN_PLAN = [
   "2. bezug: Was sagt der Satz darüber, WELCHER Plan gemeint ist?\n"
   + "\"beschrieben\": er nennt ein Merkmal des gemeinten Plans: Versorgung, Kiefer, Zähne, Material, Planart (Implantatplan, "
-  + "Privatplan, Zahnersatzplan, Schienenplan, Kostenvoranschlag, Heil- und Kostenplan), Datum, Wochentag, Betrag des Plans, "
+  + "Privatplan, Zahnersatzplan, Schienenplan, Kostenvoranschlag, Heil- und Kostenplan), Datum, Wochentag, den Betrag, den "
+  + "der Plan schon hat (\"der für 700 Euro\"), "
   + "oder \"der andere\", \"der erste\", \"der zweite\", \"der letzte\".\n"
   + "\"keiner\": er nennt kein Merkmal. Er sagt nur \"der Plan\", \"ihn\", \"den\", \"diesen\", oder sein Satz ist nur eine Frage "
   + "oder ein Auftrag zum Plan (\"Was sind die wichtigsten Punkte?\", \"Fass ihn zusammen\", \"Was kostet das?\", \"Mach ihn "
   + "hundert Euro teurer\", \"Such mir den Plan von Herrn Meier\"). Was er am Plan ändern, streichen oder hinzufügen will, ist "
-  + "kein Merkmal des Plans (\"Füg noch eine Krone an 16 hinzu\", \"Nimm die Zahnreinigung raus\").\n"
+  + "kein Merkmal des Plans (\"Füg noch eine Krone an 16 hinzu\", \"Nimm die Zahnreinigung raus\"). Auch ein Betrag oder "
+  + "Faktor, auf den er den Plan STELLEN will, ist kein Merkmal (\"Stell ihn auf 1.800 Euro\", \"Setz die Gesamtsumme auf "
+  + "2000\", \"Mach Faktor 3,5\"): bezug \"keiner\".\n"
   + "\"alle\": er fragt nach mehreren oder allen Plänen des Patienten (\"Welche Pläne hat er?\", \"Was liegt für ihn vor?\").",
   "3. merkmal: bei bezug \"beschrieben\" jedes Merkmal einzeln, mit seinen Worten (\"der andere Plan, der mit der Krone\" "
   + "sind zwei Merkmale: \"ein anderer als der zuletzt besprochene\" und \"Krone\"). Bei \"keiner\" und \"alle\" leer.",
@@ -135,7 +138,8 @@ export function wahlLesen(text, anzahl) {
   // Mehrere Pläne in einer Mail (Michael 08.12.2026) nur, wenn das Modell sagt, dass der Arzt das ausdrücklich will.
   const mehrere = d.mehrere === true && passend.length > 1;
   const bezug = ["beschrieben", "keiner", "alle"].includes(d.bezug) ? d.bezug : "";
-  return { passend, mehrere, sicher: d.sicher === true && (passend.length === 1 || mehrere), versorgung, ...(bezug ? { bezug } : {}) };
+  const merkmal = bezug && Array.isArray(d.merkmal) ? d.merkmal.map((m) => String(m ?? "").trim()).filter(Boolean).slice(0, 6) : [];
+  return { passend, mehrere, sicher: d.sicher === true && (passend.length === 1 || mehrere), versorgung, ...(bezug ? { bezug } : {}), ...(merkmal.length ? { merkmal } : {}) };
 }
 
 /**
@@ -184,9 +188,22 @@ export async function planWaehlen(beschreibung, plaene, { heute = new Date(), ch
  *  - bezug "keiner": der eben besprochene Plan, sonst stehen alle zur Wahl.
  *  - beschrieben, aber nicht eindeutig: passt der eben besprochene Plan dazu, ist er gemeint.
  */
+// Ein Merkmal, das nur ein Betrag oder Faktor ist ("1.800 Euro", "Gesamtsumme 2000", "Faktor 3,5"). Eine nackte Zahl
+// unter 100 kann ein Zahn sein und zählt nicht.
+const NUR_BETRAG = /^(?:(?:auf|von|ca\.?|etwa|rund|ungefähr|gesamtsumme|gesamtbetrag|gesamt|summe|betrag|zielbetrag|preis|eigenanteil|faktor|euro|eur|€|[\d.,]+)\s*)+$/i;
+export function istBetragsMerkmal(m) {
+  const text = String(m || "").trim();
+  if (!/\d/.test(text) || !NUR_BETRAG.test(text)) return false;
+  return /euro|eur|€|summe|betrag|preis|faktor|eigenanteil/i.test(text) || Number(text.replace(/[^\d,]/g, "").replace(",", ".")) >= 100;
+}
+
 export function amPlanEntscheiden(wahl, anzahl, zuletzt = -1) {
   const alle = Array.from({ length: anzahl }, (_, i) => i);
   const aus = { ...wahl, mehrere: false, sicher: wahl.sicher && !wahl.mehrere };
+  // Vierter Probelauf 08.12.2026: auf "Stell ihn auf 1.800 Euro." nach dem Heraussuchen ordnete das Modell den Betrag in
+  // drei von vier Läufen als Merkmal ein; kein Plan hat diesen Betrag, und Clara sagte "Einen solchen Plan finde ich
+  // nicht". Passt kein Plan und nennen die Merkmale nur Beträge oder einen Faktor, beschreibt der Satz keinen Plan.
+  if (aus.bezug === "beschrieben" && !aus.passend.length && aus.merkmal?.length && aus.merkmal.every(istBetragsMerkmal)) aus.bezug = "keiner";
   if (aus.bezug === "alle") return { ...aus, passend: alle, sicher: false };
   if (aus.bezug === "keiner") return zuletzt >= 0 ? { ...aus, passend: [zuletzt], sicher: true } : { ...aus, passend: alle, sicher: false };
   if (zuletzt >= 0 && !aus.sicher && aus.passend.includes(zuletzt)) return { ...aus, passend: [zuletzt], sicher: true };

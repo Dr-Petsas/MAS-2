@@ -14,6 +14,10 @@ const _offen = new Map();
 const _MS = 15 * 60 * 1000;
 // Welche Pläne Clara in ihrer letzten Rückfrage genannt hat (je Praxis und Patient): "die ersten beiden" bezieht sich darauf.
 const _genannt = new Map();
+// Offene Rückfrage "Für welchen Patienten ist der Plan?" (je Praxis): was der Arzt davor über den Plan gesagt hat
+// ("Schick den Implantatplan raus."). Nennt er danach nur den Namen, gilt es weiter; genau für den nächsten Aufruf.
+const _patientOffen = new Map();
+const _FRAGE_MS = 5 * 60 * 1000;
 const _EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const _du = (o) => ({ anrede: "du", ...o });
 const aufzaehlen = (xs) => (xs.length <= 1 ? xs.join("") : `${xs.slice(0, -1).join(", ")} und ${xs[xs.length - 1]}`);
@@ -23,6 +27,7 @@ const aufzaehlenOder = (xs) => (xs.length <= 1 ? xs.join("") : `${xs.slice(0, -1
 export function _leeren() {
   _offen.clear();
   _genannt.clear();
+  _patientOffen.clear();
   _benennungLeeren();
 }
 
@@ -85,7 +90,9 @@ export async function planMailAblauf(clientId, b = {}, d = {}) {
       return _du({ ok: false, sent: false, needsConfirm: true, caseId, message: `${eintrag.anzahl > 1 ? "Sie gehen" : "Er geht"} dann an ${to}. Soll ich ${eintrag.anzahl > 1 ? "sie" : "ihn"} so schicken?` });
     }
     const anh = await d.anhaenge(c);
-    if (!anh.ok) return _du({ ok: false, sent: false, message: anh.message.replace("Es wurde nichts gesendet.", "Geschickt habe ich nichts.") });
+    // Wurde der Plan seit der Vorschau geändert ("mach ihn vorher fünfzig Euro teurer"), ist das PDF in PlanR älter als
+    // der Plan. Clara sagt dann, woran es liegt (grund: der Satz von planPdfHolen), statt nur "konnte ich nicht anhängen".
+    if (!anh.ok) return _du({ ok: false, sent: false, message: anh.message.replace("Es wurde nichts gesendet.", `${anh.grund ? `${anh.grund} ` : ""}Geschickt habe ich nichts.`) });
     if (anh.attachments.length < (eintrag.anzahl || 1)) return _du({ ok: false, sent: false, message: `Am Entwurf ${eintrag.anzahl > 1 ? "hängen nicht alle Pläne" : "hängt kein Plan"}. Geschickt habe ich nichts.` });
     const sent = await d.senden(acc.id, { to: [to], subject: String(c.draft?.subject || "Ihr Behandlungsplan"), text: String(c.draft?.body || ""), attachments: anh.attachments });
     if (!sent.ok) {
@@ -106,12 +113,24 @@ export async function planMailAblauf(clientId, b = {}, d = {}) {
 
   // --- Schritt 1: Patient, Plan, Adresse; Entwurf anlegen, nichts senden ---
   const name = String(b.name || b.patient || "").trim();
-  const beschreibung = String(b.plan || b.beschreibung || "").trim();
-  const anMich = b.anMich === true;
-  const andere = b.andereAdresse === true && !anMich;
+  const eigen = String(b.plan || b.beschreibung || "").trim();
+  const po = _patientOffen.get(clientId);
+  _patientOffen.delete(clientId);
+  const davor = name && po && Date.now() - po.at < _FRAGE_MS ? po : null;
+  // Die Antwort auf "für welchen Patienten?" nennt oft nur den Namen: was er davor über den Plan gesagt hat, gilt weiter.
+  // Nennt die Antwort selbst etwas zum Plan ("An Herrn Meier, alle drei."), gelten beide Sätze zusammen; welcher zählt,
+  // entscheidet die Planwahl am Wortlaut.
+  const beschreibung = eigen && davor?.beschreibung && eigen !== davor.beschreibung
+    ? `${davor.beschreibung} (Auf die Rückfrage, für welchen Patienten, sagte er: „${eigen}“)`
+    : eigen || davor?.beschreibung || "";
+  // An wen es geht, hat er im Satz davor gesagt ("Schick mir mal den Schienenplan." – "Für welchen Patienten?" – "Den von
+  // Herrn Meier."); das gilt weiter, auch wenn die Antwort den Plan noch einmal nennt. Die Vorschau nennt die Adresse.
+  const anMich = b.anMich === true || (davor?.anMich === true && b.andereAdresse !== true);
+  const andere = (b.andereAdresse === true || davor?.andere === true) && !anMich;
   const r = await d.plaeneFinden(name);
   if (r.frage) {
     if (r.grund === "nur_entwurf") return _du({ ok: false, message: `${r.frage} Geschickt habe ich nichts.` });
+    if (beschreibung || anMich || andere) _patientOffen.set(clientId, { beschreibung, anMich, andere, at: Date.now() });
     const message = r.personen?.length
       ? `Ich finde Pläne für ${aufzaehlenOder(r.personen)}. Welchen Patienten meinst du? Geschickt habe ich nichts.`
       : !name ? "Für welchen Patienten ist der Plan?" : `${r.frage} Geschickt habe ich nichts.`;
@@ -124,8 +143,12 @@ export async function planMailAblauf(clientId, b = {}, d = {}) {
   const merkGenannt = `${clientId}|${patient}`;
   const g = _genannt.get(merkGenannt);
   const genannt = g && Date.now() - g.at < _MS ? g.kennungen.map((k) => plaene.findIndex((x) => x.kennung === k)).filter((n) => n >= 0) : [];
-  const wahl = await waehlen(beschreibung, plaene, { zuletzt, genannt });
+  let wahl = await waehlen(beschreibung, plaene, { zuletzt, genannt });
   if (!wahl) return _du({ ok: false, message: "Die Pläne konnte ich gerade nicht auswerten. Geschickt habe ich nichts. Versuch es bitte gleich noch einmal." });
+  // Siebter Probelauf 08.12.2026: auf "Meinst du den?" sagte der Arzt "Ja.", das Modell schickte dieselbe Beschreibung
+  // noch einmal, und Clara fragte wieder. Hat Clara in ihrer letzten Rückfrage genau einen Plan genannt und meldet sie
+  // als Tatsache, dass der Arzt zugestimmt hat (gemeint), ist er gemeint. Gesendet wird weiter erst nach der Vorschau.
+  if (b.gemeint === true && genannt.length === 1) wahl = { ...wahl, passend: [genannt[0]], mehrere: false, sicher: true };
   wahl.versorgung = plaene.map((p, i) => benennung(clientId, p, wahl.versorgung?.[i]));
   // Nur ein Plan und keine Beschreibung: das ist er. Sonst muss das Modell sicher sein, sonst fragt Clara.
   const eindeutig = wahl.sicher || (plaene.length === 1 && !beschreibung && wahl.passend.length === 1);

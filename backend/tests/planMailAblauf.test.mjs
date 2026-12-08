@@ -101,6 +101,26 @@ test("zwei passen, er will aber nicht ausdrücklich mehrere: Rückfrage; die Ant
   assert.match(v.message, /2 Pläne in einer Mail schicken/);
 });
 
+test("'Meinst du den?' – Ja: meldet Clara die Zustimmung als Tatsache, gilt der eine genannte Plan", async () => {
+  const x = praxis({ wahl: () => ({ passend: [1], sicher: false }) });
+  const f = await planMailAblauf(CID, { name: "Erika Beispiel", plan: "Krone" }, x.d);
+  assert.equal(f.rueckfrage, "plan_wahl");
+  assert.match(f.message, /Meinst du den\? Geschickt habe ich noch nichts\.$/);
+  // ohne die Tatsache bleibt es bei der Rückfrage, solange das Modell unsicher ist
+  assert.equal((await planMailAblauf(CID, { name: "Erika Beispiel", plan: "Krone" }, x.d)).rueckfrage, "plan_wahl");
+  const v = await planMailAblauf(CID, { name: "Erika Beispiel", plan: "Krone", gemeint: true }, x.d);
+  assert.equal(v.vorschau, true);
+  assert.equal(v.plan, "privat-kv|ZE-4");
+  assert.equal(x.gesendet.length, 0, "die Zustimmung zur Planwahl sendet nichts");
+  // hat Clara mehrere Pläne genannt, ist ein Ja keine Wahl
+  const y = praxis({ wahl: () => ({ passend: [0, 1], sicher: false }) });
+  await planMailAblauf(CID, { name: "Erika Beispiel", plan: "seine Pläne" }, y.d);
+  assert.equal((await planMailAblauf(CID, { name: "Erika Beispiel", plan: "seine Pläne", gemeint: true }, y.d)).rueckfrage, "plan_wahl");
+  // ohne offene Rückfrage zählt gemeint nicht
+  const z = praxis({ wahl: () => ({ passend: [1, 2], sicher: false }) });
+  assert.equal((await planMailAblauf(CID, { name: "Erika Beispiel", plan: "Krone", gemeint: true }, z.d)).rueckfrage, "plan_wahl");
+});
+
 test("Faden: 'schick ihn dem Patienten' nach einer Änderung meint den eben besprochenen Plan", async () => {
   const x = praxis({ finden: async () => ({ plaene: P, planrOk: true, zuletzt: "privat-kv|ZE-4" }), wahl: (b, l, o) => ({ passend: [o.zuletzt], sicher: true }) });
   const v = await planMailAblauf(CID, { name: "", plan: "" }, x.d);
@@ -162,6 +182,23 @@ test("Adresse nach der Vorschau am Handy geändert: Clara nennt sie und wartet a
   assert.equal(s.sent, true);
 });
 
+test("nach der Vorschau geändert, dann Ja: das PDF ist älter als der Plan; Clara sagt, woran es liegt, und schickt nichts", async () => {
+  const x = praxis();
+  const v = await planMailAblauf(CID, { name: "Erika Beispiel", plan: "den Implantatplan" }, x.d);
+  assert.equal(v.vorschau, true);
+  // wie mail/kvaAnhang.js vorgangAnhaenge, wenn planPdfHolen "aktuell: false" meldet
+  x.d.anhaenge = async () => ({ ok: false, message: "Den Kostenvoranschlag Implantologie vom 8.12. (Implantat an 37) konnte ich nicht als PDF anhängen. Es wurde nichts gesendet.", grund: "Das PDF in PlanR ist älter als der Plan. Bitte den Plan einmal in PlanR öffnen." });
+  const s = await planMailAblauf(CID, { senden: true, caseId: v.caseId }, x.d);
+  assert.equal(s.sent, false);
+  assert.equal(s.message, "Den Kostenvoranschlag Implantologie vom 8.12. (Implantat an 37) konnte ich nicht als PDF anhängen. Das PDF in PlanR ist älter als der Plan. Bitte den Plan einmal in PlanR öffnen. Geschickt habe ich nichts.");
+  assert.equal(x.gesendet.length, 0);
+  // ohne grund (ein technischer Fehler) bleibt es beim kurzen Satz
+  x.d.anhaenge = async () => ({ ok: false, message: "Einen Plan konnte ich nicht als PDF anhängen. Es wurde nichts gesendet." });
+  const s2 = await planMailAblauf(CID, { senden: true, caseId: v.caseId }, x.d);
+  assert.equal(s2.message, "Einen Plan konnte ich nicht als PDF anhängen. Geschickt habe ich nichts.");
+  assert.equal(x.gesendet.length, 0);
+});
+
 test("ein Plan von mehreren hat kein aktuelles PDF: ehrlich sagen, nichts anlegen, nichts schicken", async () => {
   const x = praxis({ wahl: { passend: [0, 1], mehrere: true, sicher: true }, ohnePdf: ["ZE-4"] });
   const v = await planMailAblauf(CID, { name: "Erika Beispiel", plan: "beide Kostenvoranschläge" }, x.d);
@@ -182,6 +219,26 @@ test("kein Patient und kein Plan im Gespräch: Clara fragt nach dem Patienten", 
   const v = await planMailAblauf(CID, {}, x.d);
   assert.equal(v.rueckfrage, "patient");
   assert.equal(v.message, "Für welchen Patienten ist der Plan?");
+});
+
+test("ohne Patient gefragt: was er davor über den Plan gesagt hat, gilt für den Aufruf mit dem Namen weiter", async () => {
+  const x = praxis({ finden: async (name) => (name ? { plaene: P.slice(0, 8), planrOk: true, zuletzt: "" } : { frage: "Für welchen Patienten sind die Pläne?" }) });
+  const f = await planMailAblauf(CID, { plan: "den Implantatplan", anMich: true }, x.d);
+  assert.equal(f.rueckfrage, "patient");
+  const v = await planMailAblauf(CID, { name: "Erika Beispiel" }, x.d);
+  assert.equal(v.vorschau, true);
+  assert.equal(x.gefragt.at(-1).beschreibung, "den Implantatplan");
+  assert.match(v.message, /michael@example\.org/, "an mich gilt weiter");
+  // gilt genau einmal; sagt er im neuen Aufruf selbst etwas zum Plan, gehen beide Sätze an die Planwahl
+  await planMailAblauf(CID, { plan: "den Zahnersatzplan" }, x.d);
+  await planMailAblauf(CID, { name: "Erika Beispiel", plan: "alle Pläne" }, x.d);
+  assert.equal(x.gefragt.at(-1).beschreibung, "den Zahnersatzplan (Auf die Rückfrage, für welchen Patienten, sagte er: „alle Pläne“)");
+  await planMailAblauf(CID, { name: "Erika Beispiel" }, x.d);
+  assert.equal(x.gefragt.at(-1).beschreibung, "");
+  // "mir" aus dem Satz davor gilt auch, wenn die Antwort den Plan noch einmal nennt
+  await planMailAblauf(CID, { plan: "den Implantatplan", anMich: true }, x.d);
+  const m = await planMailAblauf(CID, { name: "Erika Beispiel", plan: "den Implantatplan" }, x.d);
+  assert.match(m.message, /michael@example\.org/);
 });
 
 test("Ja ohne Vorschau schickt nichts; das Modell stumm: nichts geraten", async () => {

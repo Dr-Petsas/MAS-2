@@ -30,7 +30,7 @@ export function _setzen({ holen: h, engine: e, zug: z, waehlen: w } = {}) {
   engine = e || null;
   zug = z || null;
   planWahl = w || (h || e || z ? null : planWaehlen);
-  letzter.clear(); verlaeufe.clear(); merker.clear(); offenLoeschen.clear(); wahlOffen.clear();
+  letzter.clear(); verlaeufe.clear(); merker.clear(); offenLoeschen.clear(); wahlOffen.clear(); patientOffen.clear(); personenOffen.clear();
 }
 const S = async () => engine || (engine = await import("../vendor/plan-ki-engine.mjs"));
 const fragen = async (b) => (zug || (zug = (await import("./planKiZug.js")).planKiZug))(b);
@@ -92,6 +92,72 @@ const wahlOffenVon = (clientId) => {
   const o = wahlOffen.get(clientId);
   return o && Date.now() - o.at < WAHL_MS ? o : null;
 };
+// Offene Rückfrage "für welchen Patienten?" (je Praxis): der Satz, auf den sie kam. In der Probe vom 08.12.2026 kam auf
+// "Such mir den Implantatplan." – "Für welchen Patienten?" – "Von Herrn Meier." nur der Name an, und Clara fragte unter
+// drei Plänen, welcher gemeint ist. Die Beschreibung und der Auftrag von vorher gelten für den nächsten Aufruf weiter.
+const patientOffen = new Map();
+const patientGefragt = (clientId, satz) => {
+  const text = String(satz || "").trim();
+  if (text) patientOffen.set(clientId, { text, at: Date.now() });
+};
+const patientOffenVon = (clientId) => {
+  const o = patientOffen.get(clientId);
+  return o && Date.now() - o.at < WAHL_MS ? o : null;
+};
+/** Der Satz vor der Frage nach dem Patienten; gilt genau für den nächsten Aufruf. */
+const patientOffenNehmen = (clientId) => {
+  const o = patientOffen.get(clientId);
+  patientOffen.delete(clientId);
+  return o && Date.now() - o.at < WAHL_MS ? o.text : "";
+};
+// Offene Rückfrage "Wen meinen Sie?" unter Namensvettern (je Praxis): die genannten Personen. In der Probe vom
+// 08.12.2026 kam die Antwort "Sabine Meier." als Name und Hinweis an und lief in den alten Weg ("gibt es noch keinen
+// HKP"); nur "Sabine" oder "Thomas" passt auf keinen Nachnamen. Nennt die Antwort den Vornamen genau einer der
+// genannten Personen, ist sie gemeint.
+const personenOffen = new Map();
+const personenGefragt = (clientId, personen) => {
+  if (Array.isArray(personen) && personen.length > 1) personenOffen.set(clientId, { personen: [...personen], at: Date.now() });
+};
+const nameTeile = (s) => String(s || "").toLowerCase().split(/[^a-zäöüß]+/).filter(Boolean);
+const ANREDEN = new Set(["herr", "herrn", "frau", "patient", "patientin", "patienten", "den", "die", "der", "dem", "für", "fuer"]);
+function personGemeint(clientId, name, hinweis = "") {
+  const o = personenOffen.get(clientId);
+  if (!o || Date.now() - o.at >= WAHL_MS) return "";
+  const vomNamen = nameTeile(name).filter((w) => !ANREDEN.has(w));
+  const worte = [...vomNamen, ...nameTeile(hinweis)];
+  const treffer = o.personen.filter((p) => {
+    const teile = nameTeile(p);
+    // Ein anderer Patient ("Thomas Schmidt") ist keine Antwort auf die Frage nach Thomas oder Sabine Meier.
+    return worte.includes(teile[0]) && vomNamen.every((w) => teile.includes(w));
+  });
+  if (treffer.length !== 1) return "";
+  personenOffen.delete(clientId);
+  return treffer[0];
+}
+/**
+ * Der Patient, den der Satz selbst nennt, wenn es zu ihm Pläne gibt ("Zeig mir den KV für die Krone von Herrn Meier.").
+ * Vierter Probelauf 08.12.2026: dieser Satz kam ohne Namen im Aufruf an, und Clara fragte "für welchen Patienten?".
+ * Gezählt wird nur ein großgeschriebenes Wort hinter dem Satzanfang, das der Nachname eines Patienten mit Plan ist:
+ * "kurz", "lang" und "klein" im Satz sind keine Patienten. Tragen mehrere den Nachnamen und nennt der Satz keinen der
+ * Vornamen, gilt der Nachname (dann folgt "Wen meinen Sie?"). Nennt der Satz zwei verschiedene Patienten: "".
+ */
+export function patientImSatz(alle, satz) {
+  const gleich = (s) => String(s || "").toLowerCase().replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/ß/g, "ss");
+  const worte = String(satz || "").replace(/\b(Dr|Prof|med|dent|Hr|Fr)\.\s*/g, " ").split(/[.!?:;]+\s*/)
+    .flatMap((teil) => teil.split(/[^A-Za-zÄÖÜäöüß]+/).filter(Boolean).slice(1))
+    .filter((w) => /^[A-ZÄÖÜ]/.test(w)).map(gleich);
+  if (!worte.length) return "";
+  const nennt = (wort) => worte.some((w) => w === wort || w === `${wort}s`);
+  const personen = [...new Set((alle || []).map((z) => String(z.patient || "").trim()).filter(Boolean))].filter((p) => {
+    const nach = gleich(p.split(/\s+/).pop()).split(/[^a-z]+/).filter(Boolean);
+    return nach.join("").length >= 3 && nach.every(nennt);
+  });
+  if (personen.length <= 1) return personen[0] || "";
+  const mitVorname = personen.filter((p) => p.split(/\s+/).length > 1 && nennt(gleich(p.split(/\s+/)[0])));
+  if (mitVorname.length === 1) return mitVorname[0];
+  const nachnamen = [...new Set(personen.map((p) => p.split(/\s+/).pop()))];
+  return nachnamen.length === 1 ? nachnamen[0] : "";
+}
 const verlaeufe = new Map();
 const merker = new Map();
 const offenLoeschen = new Map();
@@ -205,7 +271,9 @@ export function planSaetze(kand, namen) {
  * zuletzt: Kennung des eben besprochenen Plans, wenn er unter den Plänen ist ("schick ihn dem Patienten" nach einer
  * Änderung braucht dann keine Rückfrage, Michael 08.12.2026). grund "nur_entwurf": es gibt nur Entwürfe ohne PDF.
  */
-export async function plaeneFuerAnhang(clientId, { name = "", letzteKennung = "", letzteAt = 0, mitInhalt = false } = {}, d = {}) {
+export async function plaeneFuerAnhang(clientId, { name: nameRoh = "", letzteKennung = "", letzteAt = 0, mitInhalt = false } = {}, d = {}) {
+  // Antwort auf "Wen meinen Sie?" unter Namensvettern: der Vorname reicht ("Thomas").
+  const name = personGemeint(clientId, nameRoh) || nameRoh;
   const s = await S();
   const namen = s.MODULE_NAMEN;
   const { liste: alle, planrOk, meldung } = await ziele(clientId, d);
@@ -233,7 +301,10 @@ export async function plaeneFuerAnhang(clientId, { name = "", letzteKennung = ""
     return { frage: `${planrOk ? "" : `${meldung || "PlanR ist gerade nicht erreichbar."} `}Für ${name || "diesen Patienten"} finde ich keinen Plan.` };
   }
   const personen = [...new Set(kand.map((z) => z.patient))];
-  if (personen.length > 1) return { frage: `Dazu finde ich Pläne für ${liste(personen.slice(0, 4))}. Wen meinen Sie?`, personen: personen.slice(0, 4) };
+  if (personen.length > 1) {
+    personenGefragt(clientId, personen.slice(0, 4));
+    return { frage: `Dazu finde ich Pläne für ${liste(personen.slice(0, 4))}. Wen meinen Sie?`, personen: personen.slice(0, 4) };
+  }
   const saetze = planSaetze(kand, namen);
   const plaene = kand.slice(0, 8).map((z, i) => ({
     kennung: kennung(z), modul: z.modul, nummer: z.nummer, patient: z.patient, satz: saetze[i],
@@ -297,7 +368,14 @@ export async function planPdfHolen(clientId, modul, nummer, { nurPruefen = false
  */
 async function waehlen(clientId, b, d, namen, s) {
   const { liste: alle, planrOk, meldung } = await ziele(clientId, d);
-  const name = String(b.name || "").trim();
+  // Was der Arzt in diesem Aufruf selbst zum Plan gesagt hat, und sein Satz vor der Frage nach dem Patienten.
+  const eigen = wahr(b.ohneBeschreibung) ? "" : String(b.text || "").trim();
+  // Antwort auf "Wen meinen Sie?" unter Namensvettern: der Vorname reicht, im Namen oder im Satz ("Sabine.").
+  const nameRoh = String(b.name || "").trim();
+  let name = personGemeint(clientId, nameRoh, nameRoh ? "" : eigen) || nameRoh;
+  const offenerSatz = patientOffenNehmen(clientId);
+  const davor = offenerSatz && offenerSatz !== eigen ? offenerSatz : "";
+  const mitDavor = (o) => (davor && name && !o.vorher ? { ...o, vorher: davor, frage: "patient" } : o);
   // Im Aufruf gilt das kurze Wort von /tools/plan-rechnen wie der Name des Planers ("kasse" wie "hkp").
   const art = planartModul(b.planart);
   const nummer = String(b.nummer || "").trim();
@@ -305,10 +383,14 @@ async function waehlen(clientId, b, d, namen, s) {
   const direkt = String(b.plan || "").trim();
   const genau = direkt ? alle.find((z) => kennung(z) === direkt) : null;
   if (genau) return { ziel: genau };
+  // Der Name fehlt im Aufruf, steht aber im Satz: dann gilt der Patient aus dem Satz, auch vor dem zuletzt besprochenen
+  // Plan. Nicht, solange "Welchen Plan meinen Sie?" offen ist: dann wählt die Antwort unter den genannten Plänen.
+  if (!name && !nummer && eigen && !wahlOffenVon(clientId)) name = patientImSatz(alle, eigen);
   let kand = alle;
   if (name) {
     kand = kand.filter((z) => d.namePasst(name, alsPatient(z.patient)) > 0);
     if (!kand.length) {
+      patientGefragt(clientId, davor || eigen);
       return { antwort: { ok: true, rueckfrage: "patient", message: `${planrOk ? "" : `${meldung || "PlanR ist gerade nicht erreichbar."} `}Für ${name} finde ich keinen Plan. Sagen Sie mir bitte den Namen noch einmal, oder soll ich einen Plan anlegen?` } };
     }
   }
@@ -338,6 +420,7 @@ async function waehlen(clientId, b, d, namen, s) {
       const l = letzter.get(clientId);
       const gemerkt = l && Date.now() - l.at < MERK_MS ? kand.find((z) => kennung(z) === l.kennung) : null;
       if (gemerkt) return { ziel: gemerkt };
+      patientGefragt(clientId, davor || eigen);
       return { antwort: { ok: true, rueckfrage: "patient", message: "Um welchen Plan geht es – für welchen Patienten?" } };
     }
   }
@@ -345,6 +428,9 @@ async function waehlen(clientId, b, d, namen, s) {
   if (kand.length > 1 || artFehlt) {
     const personen = [...new Set(kand.map((z) => z.patient))];
     if (personen.length > 1) {
+      // Die Antwort nennt oft nur die Person: wer zur Wahl stand und was er davor wollte, gilt für den nächsten Aufruf.
+      personenGefragt(clientId, personen.slice(0, 4));
+      patientGefragt(clientId, davor || eigen);
       return { antwort: {
         ok: true, rueckfrage: "patient",
         auswahl: [{ frage: "Wen meinen Sie?", punkte: personen.slice(0, 4), mehrere: false, feld: "name", werte: personen.slice(0, 4) }],
@@ -355,7 +441,8 @@ async function waehlen(clientId, b, d, namen, s) {
     const sicht = kand.slice(0, 8);
     const satz = String(b.text || "").trim();
     // ohneBeschreibung: der Aufrufer hat keinen Satz des Arztes zum Plan (nur den Namen); dann kommt jeder Plan in Frage.
-    const text = wahr(b.ohneBeschreibung) ? "" : satz;
+    // Kam der Name als Antwort auf "für welchen Patienten?", steht die Beschreibung im Satz davor.
+    const text = davor ? (eigen ? `${davor} (Auf die Rückfrage, für welchen Patienten, sagte er: „${eigen}“)` : davor) : eigen;
     let wahl = null;
     let plaene = [];
     if (planWahl && sicht.length > 1) {
@@ -372,7 +459,7 @@ async function waehlen(clientId, b, d, namen, s) {
       log.info?.(`[plan-sprache] Planwahl unter ${plaene.length} Plänen${zuletzt >= 0 ? `, zuletzt ${zuletzt + 1}` : ""}: ${wahl ? `${wahl.bezug ? `Bezug ${wahl.bezug}, ` : ""}passend ${wahl.passend.map((n) => n + 1).join(",") || "keiner"}, ${wahl.sicher ? "sicher" : "nicht sicher"}` : "Modell nicht lesbar"}`);
       if (wahl?.sicher && !wahl.mehrere && wahl.passend.length === 1) {
         const n = wahl.passend[0];
-        return { ziel: sicht[n], ...(offen && genannt.includes(n) ? { vorher: offen.text } : {}) };
+        return mitDavor({ ziel: sicht[n], ...(offen && genannt.includes(n) ? { vorher: offen.text } : {}) });
       }
     }
     // Rückfrage: eingegrenzt auf die Pläne, die passen, und mit dem Inhalt benannt, wenn das Modell sie gelesen hat.
@@ -381,7 +468,7 @@ async function waehlen(clientId, b, d, namen, s) {
     let zeigen = wahl ? idx.map((i) => planSprechen(plaene[i], wahl.versorgung[i])) : [];
     if (!zeigen.length || new Set(zeigen).size < zeigen.length) zeigen = planSaetze(gezeigt, namen);
     const gleicheFrage = offen && offen.kennungen.some((k) => gezeigt.some((z) => kennung(z) === k));
-    wahlOffen.set(clientId, { kennungen: gezeigt.map(kennung), text: (gleicheFrage ? offen.text : "") || satz, at: Date.now() });
+    wahlOffen.set(clientId, { kennungen: gezeigt.map(kennung), text: (gleicheFrage ? offen.text : "") || davor || satz, at: Date.now() });
     const keiner = !!wahl && !wahl.passend.length;
     return { antwort: {
       ok: true, rueckfrage: "plan_wahl", plaene: gezeigt.map(kennung),
@@ -393,7 +480,7 @@ async function waehlen(clientId, b, d, namen, s) {
           : `Für ${kand[0].patient} gibt es ${liste(zeigen)}. Welchen Plan meinen Sie?`,
     } };
   }
-  return { ziel: kand[0] };
+  return mitDavor({ ziel: kand[0] });
 }
 
 /** Der Überblick, wenn jemand einen Plan nur sehen will und nichts Bestimmtes fragt. */
@@ -404,17 +491,43 @@ const UEBERBLICK = "Fass den Plan kurz zusammen: was geplant ist, an welchen Zä
  * Privatplan Zahnersatz von Herrn XY"). Hat der Patient Pläne aus den Planern oder ist eine Plan-Rückfrage offen,
  * antwortet die Plan-KI, die alle Pläne kennt; geändert wird auf diesem Weg nichts. null: der alte Weg gilt.
  */
+// Die Antwort der Plan-KI ist fertig formuliert: Beträge und Rückfragen kommen vom Programm, der Inhalt aus dem Plan.
+// Fünfter Probelauf 08.12.2026 (mit Zeitmessung): Clara ließ sie von ihrem Modell noch einmal umformulieren, das
+// kostete je Antwort 0,5 bis 2,4 Sekunden. Mit dieser Tatsache spricht Clara sie wörtlich, wie bei plan-ki.
+const lesefertig = (r) => (r && typeof r === "object" && r.message ? { ...r, woertlich: true } : r);
+
 export async function planStattHkp(clientId, b = {}, d = {}) {
   if (!planSpracheAn()) return null;
-  const name = String(b.name || "").trim();
-  const hint = String(b.hint || "").trim();
+  let name = String(b.name || "").trim();
+  let hint = String(b.hint || "").trim();
   const frage = String(b.frage || "").trim();
   // Antwort auf "Welchen Plan meinen Sie?" ("der zweite", "der mit Zahn 46"): gewählt wird aus den eben genannten Plänen.
-  if (hint && wahlOffenVon(clientId)) return planSprache(clientId, { text: [frage, hint].filter(Boolean).join(" – "), nurLesen: true }, d);
-  if (!name || hint) return null;
+  if (hint && wahlOffenVon(clientId)) return lesefertig(await planSprache(clientId, { text: [frage, hint].filter(Boolean).join(" – "), nurLesen: true }, d));
+  // Antwort auf "Wen meinen Sie?" unter Namensvettern, auch wenn sie als Hinweis kommt (name "Meier", hinweis "Sabine").
+  const gemeint = personGemeint(clientId, name, hint);
+  if (gemeint) return lesefertig(await planSprache(clientId, { name: gemeint, text: frage || UEBERBLICK, nurLesen: true, ...(frage ? {} : { ohneBeschreibung: true }) }, d));
+  if (!name && hint && !wahlOffenVon(clientId) && patientOffenVon(clientId)) {
+    // Siebter Probelauf 08.12.2026: "Was kostet der Implantatplan?" – "Zu welchem Patienten?" – "Herr Meier." kam als
+    // Hinweis ohne Namen an, und der alte Weg fragte noch einmal nach dem Patienten. Ist genau diese Frage offen und
+    // sonst keine Auswahl, ist der Hinweis der Name, wenn er den Nachnamen eines Patienten mit Plänen genau nennt
+    // (kein ähnlicher Klang: "der erste" ist nicht Herr Ernst). Sonst bleibt alles beim alten Weg.
+    const { liste } = await ziele(clientId, d).catch(() => ({ liste: [] }));
+    const ausHinweis = patientImSatz(liste.filter((z) => z.modul !== "hkp"), `Von ${hint}`);
+    if (ausHinweis) { name = ausHinweis; hint = ""; }
+  }
+  if (!name && !hint && frage && !wahlOffenVon(clientId)) {
+    // Das Feld blieb leer, der Satz nennt den Patienten selbst ("Was kostet der Implantatplan von Herrn Meier?").
+    const { liste } = await ziele(clientId, d).catch(() => ({ liste: [] }));
+    name = patientImSatz(liste.filter((z) => z.modul !== "hkp"), frage);
+  }
+  if (!name || hint) {
+    // Ohne Namen fragt der alte Weg nach dem Patienten; die Beschreibung im Satz gilt für die Antwort weiter.
+    if (!name && !hint) patientGefragt(clientId, frage);
+    return null;
+  }
   const { liste: alle } = await ziele(clientId, d);
   if (!alle.some((z) => z.modul !== "hkp" && d.namePasst(name, alsPatient(z.patient)) > 0)) return null;
-  return planSprache(clientId, { name, text: frage || UEBERBLICK, nurLesen: true, ...(frage ? {} : { ohneBeschreibung: true }) }, d);
+  return lesefertig(await planSprache(clientId, { name, text: frage || UEBERBLICK, nurLesen: true, ...(frage ? {} : { ohneBeschreibung: true }) }, d));
 }
 
 /** Plan samt Einstellungen und Stand holen. */
@@ -517,6 +630,7 @@ export async function planSprache(clientId, b = {}, d = {}) {
   if (w.antwort) return w.antwort;
   const z = w.ziel;
   wahlOffen.delete(clientId);
+  personenOffen.delete(clientId);
   letzter.set(clientId, { kennung: kennung(z), at: Date.now() });
   // Auch die Werkzeuge des Kassen-HKP (Position prüfen, Ausführung ändern) wissen dann, welcher HKP eben besprochen wurde.
   if (z.modul === "hkp") d.hkpMerken?.(clientId, z.nummer);
@@ -563,9 +677,13 @@ export async function planSprache(clientId, b = {}, d = {}) {
   // zielbetrag des Planers wird ohne Modell gestellt; geht der Betrag nicht, sagt der Planer selbst, was möglich ist.
   const ziel = betragVon(b.zielbetrag);
   const zielGilt = Number.isFinite(ziel) && ziel > 0;
-  const satz = String(b.text || "").trim();
-  // Antwort auf die Rückfrage "Welchen Plan meinen Sie?": der Auftrag von vorher gilt weiter, die Antwort steht dabei.
-  const text = (w.vorher && satz && w.vorher !== satz ? `${w.vorher} (Auf die Rückfrage, welcher Plan gemeint ist, sagte er: „${satz}“)` : satz)
+  // ohneBeschreibung: der Aufrufer hat nur den Namen (text ist dann sein eigener Überblicks-Auftrag); gilt ein Auftrag
+  // von vorher, zählt der.
+  const satz = wahr(b.ohneBeschreibung) && w.vorher ? "" : String(b.text || "").trim();
+  // Antwort auf die Rückfrage "Welchen Plan meinen Sie?" oder "für welchen Patienten?": der Auftrag von vorher gilt
+  // weiter, die Antwort steht dabei.
+  const rueck = w.frage === "patient" ? "für welchen Patienten" : "welcher Plan gemeint ist";
+  const text = (w.vorher && satz && w.vorher !== satz ? `${w.vorher} (Auf die Rückfrage, ${rueck}, sagte er: „${satz}“)` : satz || w.vorher || "")
     || (zielGilt ? `Gesamtsumme auf ${ziel} Euro stellen` : "");
   if (!text) return { ok: true, rueckfrage: "auftrag", ...kopf, message: `Was soll ich am ${titel} tun oder nachsehen?` };
   if (!z.inhalt) return { ok: true, ...kopf, message: `Den Inhalt vom ${titel} kennt PlanR noch nicht. Bitte den Plan einmal im Planer öffnen, dann kann ich daran arbeiten.` };
