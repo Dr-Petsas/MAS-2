@@ -74,7 +74,8 @@ import { lueckenFinden, lueckenMitAusblick, tagGesprochen as lueckenTag, lueckeZ
 import { zeitraumPruefen, zeitraumVorschau } from "../clara/zeitraumFuellen.js";
 import { planen as zeitraumPlanen, starten as zeitraumStarten, stand as zeitraumStand, stoppenAlle as zeitraumStoppen } from "../clara/zeitraumLauf.js";
 import { auftragFuer, holen as lueckeGemerkt, kandidatenFuerLisa, merken as lueckeMerken, plattform as lueckePlattform, vergessen as lueckeVergessen, vorschauSatz as lueckeVorschauSatz } from "../clara/lueckeDelegieren.js";
-import { createCase, getCase, listCases, listActiveCasesByPatientIds, addUpdate, setStatus, linkEventToCase, assignCase, getCaseContext, setCaseAnhaenge, setCaseAbsender } from "../brain/caseStore.js";
+import { createCase, getCase, listCases, listActiveCasesByPatientIds, addUpdate, setStatus, linkEventToCase, assignCase, getCaseContext, setCaseAnhaenge, setCaseAbsender, saveCaseDraft } from "../brain/caseStore.js";
+import { getLetterSettings } from "../mail/letterSettings.js";
 import { kvaAnhangGewuenscht, plaeneWaehlen, vorgangAnhaenge } from "../mail/kvaAnhang.js";
 import { absenderAusAuftrag, absenderFuerVorgang, absenderKonten, absenderMerken, kontenFuerKarte, kontenSprechen, kontoName, letzterAbsender } from "../mail/absender.js";
 import { buildCaseBriefing, buildSpokenCaseBriefing } from "../brain/caseBriefing.js";
@@ -4588,163 +4589,42 @@ router.post("/tools/send-prepared-email", async (req, res) => {
 });
 
 
-// PLAN PER MAIL (Michael 07.12.2026): "Schick Herrn Meier seinen Knirscherschienen-Plan." Zwei Schritte wie jede
-// Nachricht: der erste Aufruf sucht Patient und Plan (das Sprachmodell liest den Inhalt, mail/planMail.js), legt den
-// Entwurf mit dem PDF an und sagt, was an wen ginge; gesendet wird erst mit senden=true nach dem Ja des Arztes.
-// Fehlt die Adresse oder soll der Plan an eine andere Adresse, traegt der Nutzer sie auf dem Handy ein.
-// Gemerkt je Vorgang (nur im Speicher; nach einem Neustart wird nichts aus einer alten Vorschau gesendet).
-const _planMailOffen = new Map();
-const _PLAN_MAIL_MS = 15 * 60 * 1000;
-const _du = (o) => ({ anrede: "du", ...o });
-
-async function planMailAdresse(clientId, c, eintrag, { op, acc }) {
-  const eingetragen = String(c?.draft?.to || "").trim();
-  if (_SEND_EMAIL_RE.test(eingetragen)) return eingetragen;
-  if (eintrag.andere) return ""; // nur die auf dem Handy eingetragene Adresse, nie die aus der Kartei
-  if (eintrag.anMich) {
-    const eigen = String(op?.email || "").trim();
-    if (_SEND_EMAIL_RE.test(eigen)) return eigen;
-    const praxis = String(acc?.email || "").trim();
-    return _SEND_EMAIL_RE.test(praxis) ? praxis : "";
-  }
-  return (await empfaengerAufloesen(clientId, c, { op, acc })).to || "";
-}
-
+// PLAN PER MAIL (Michael 07.12.2026): "Schick Herrn Meier seinen Knirscherschienen-Plan." Der Ablauf (Patient und Plan
+// finden, Vorschau, Adresse, Senden; seit 08.12.2026 auch mehrere Pläne in einer Mail und fester Mailtext) steht in
+// mail/planMailAblauf.js, ohne Express und Firestore, damit jeder Weg ohne Server nachgestellt werden kann. Hier
+// werden nur die echten Zugänge eingesetzt.
 router.post("/tools/plan-mailen", async (req, res) => {
   try {
     const clientId = resolveClientId(req);
     if (!(await assertAppEnabled(clientId, "clara"))) {
       return res.status(403).json({ error: "clara_not_entitled", clientId });
     }
-    const { planMailAn, planWaehlen, planSprechen, rueckfrage } = await import("../mail/planMail.js");
-    if (!planMailAn()) return res.json(_du({ ok: false, message: "Pläne per Mail sind gerade abgeschaltet. Geschickt habe ich nichts." }));
-    const op = await getOperator(clientId);
-    const by = op?.name || "Clara";
-    const konten = await absenderKonten(clientId, { scope: await operatorMailAccountIds(clientId).catch(() => undefined) }).catch(() => []);
-    for (const [k, e] of _planMailOffen) if (Date.now() - e.at > _PLAN_MAIL_MS) _planMailOffen.delete(k);
-
-    // --- Schritt 2: senden, nur die eben vorgelesene Vorschau ---
-    if (req.body?.senden === true) {
-      const caseId = String(req.body?.caseId || "").trim();
-      const eintrag = caseId ? _planMailOffen.get(`${clientId}|${caseId}`) : null;
-      if (!eintrag) return res.json(_du({ ok: false, sent: false, message: "Ich habe gerade keinen Plan zum Senden vorbereitet. Sag mir bitte noch einmal, welchen Plan ich wem schicken soll." }));
-      let c = await getCase(clientId, caseId);
-      if (!c) return res.json(_du({ ok: false, sent: false, message: "Den Entwurf finde ich nicht mehr. Geschickt habe ich nichts." }));
-      if (c.status === "resolved" || c.status === "closed") return res.json(_du({ ok: false, sent: false, message: "Diesen Plan habe ich schon geschickt." }));
-      if (!c.draft?.subject && !c.draft?.body) {
-        await prepareCaseDraft(clientId, caseId, { by: "Nadine" }).catch(() => {});
-        c = await getCase(clientId, caseId) || c;
-      }
-      if (!String(c.draft?.subject || "").trim() && !String(c.draft?.body || "").trim()) {
-        return res.json(_du({ ok: false, sent: false, message: "Nadine hat den Text noch nicht fertig. Sag gleich noch einmal „senden“." }));
-      }
-      const acc = absenderFuerVorgang(c, konten) || (konten.length === 1 ? konten[0] : null);
-      const to = await planMailAdresse(clientId, c, eintrag, { op, acc });
-      if (!to || !acc) {
-        const fragen = [];
-        if (!to) fragen.push(eintrag.andere ? "Trag bitte die Adresse auf dem Handy ein." : `Für ${eintrag.empfaenger} habe ich keine E-Mail-Adresse. Trag sie bitte auf dem Handy ein.`);
-        if (!acc) fragen.push(`Über welches Postfach soll sie gehen: ${aufzaehlenOder(kontenSprechen(konten))}? Bitte auf dem Handy antippen.`);
-        return res.json(_du({
-          ok: false, sent: false, ...(to ? {} : { needRecipient: true }), ...(acc ? {} : { needSender: true }),
-          card: planMailKarte(caseId, eintrag, { brauchtAdresse: !to, konten, kontoId: acc?.id }),
-          message: `${fragen.join(" ")} Dann schicke ich ihn.`,
-        }));
-      }
-      // Hat sich die Adresse seit der Vorschau geaendert (eingetragen), sagt Clara sie vor dem Senden noch einmal.
-      if (eintrag.to && to !== eintrag.to && req.body?.adresseBestaetigt !== true) {
-        eintrag.to = to;
-        return res.json(_du({ ok: false, sent: false, needsConfirm: true, caseId, message: `Er geht dann an ${to}. Soll ich ihn so schicken?` }));
-      }
-      const anh = await vorgangAnhaenge(clientId, c);
-      if (!anh.ok) return res.json(_du({ ok: false, sent: false, message: anh.message.replace("Es wurde nichts gesendet.", "Geschickt habe ich nichts.") }));
-      if (!anh.attachments.length) return res.json(_du({ ok: false, sent: false, message: "Am Entwurf hängt kein Plan. Geschickt habe ich nichts." }));
-      const sent = await sendMail(clientId, acc.id, { to: [to], subject: String(c.draft?.subject || "Ihr Behandlungsplan"), text: String(c.draft?.body || ""), attachments: anh.attachments });
-      if (!sent.ok) {
-        return res.json(_du({ ok: true, sent: false, reason: sent.reason || "send_failed", message: `Das Senden hat nicht geklappt (${sent.reason || "unbekannt"}). Geschickt ist nichts, der Entwurf liegt bei Nadine.` }));
-      }
-      _planMailOffen.delete(`${clientId}|${caseId}`);
-      await addUpdate(clientId, caseId, { by, kind: "note", text: `Plan per Sprache freigegeben und gesendet von ${by} an ${to}, Anhang: ${anh.namen.join(", ")}${sent.dryRun ? " [Testmodus]" : ""}.` }).catch(() => {});
-      await setStatus(clientId, caseId, "resolved", { by, note: "Plan per E-Mail geschickt (Clara)" }).catch(() => {});
-      log.info?.(`[plan-mail] ${clientId} Vorgang ${caseId} gesendet (${anh.namen.length} PDF${sent.dryRun ? ", Testmodus" : ""})`);
-      return res.json(_du({
-        ok: true, sent: true, to, dryRun: !!sent.dryRun, anhaenge: anh.namen,
-        message: `Erledigt. ${eintrag.planSatz} ist an ${to} geschickt${sent.dryRun ? " (Testmodus, nichts ist rausgegangen)" : ""}.`,
-        ...mitUndo("endgueltig", { label: "die E-Mail mit dem Plan" }),
-      }));
-    }
-
-    // --- Schritt 1: Patient, Plan, Adresse; Entwurf anlegen, nichts senden ---
-    const name = String(req.body?.name || req.body?.patient || "").trim();
-    const beschreibung = String(req.body?.plan || req.body?.beschreibung || "").trim();
-    const anMich = req.body?.anMich === true;
-    const andere = req.body?.andereAdresse === true && !anMich;
+    const { planMailAblauf } = await import("../mail/planMailAblauf.js");
     const { kvaPlaeneFinden } = await import("./hkp.js");
-    const r = await kvaPlaeneFinden(clientId, { name, mitInhalt: true });
-    if (r.frage) {
-      const message = r.personen?.length
-        ? `Ich finde Pläne für ${aufzaehlenOder(r.personen)}. Welchen Patienten meinst du? Geschickt habe ich nichts.`
-        : !name ? "Für welchen Patienten ist der Plan?" : `${r.frage} Geschickt habe ich nichts.`;
-      return res.json(_du({ ok: false, rueckfrage: "patient", message }));
-    }
-    const plaene = r.plaene;
-    const patient = plaene[0].patient;
-    const wahl = await planWaehlen(beschreibung, plaene);
-    if (!wahl) return res.json(_du({ ok: false, message: "Die Pläne konnte ich gerade nicht auswerten. Geschickt habe ich nichts. Versuch es bitte gleich noch einmal." }));
-    // Nur ein Plan und keine Beschreibung: das ist er. Sonst muss das Modell sicher sein, sonst fragt Clara.
-    const eindeutig = wahl.sicher || (plaene.length === 1 && !beschreibung && wahl.passend.length === 1);
-    if (!eindeutig) {
-      log.info?.(`[plan-mail] ${clientId} Rueckfrage: ${plaene.length} Plaene, passend ${wahl.passend.length}`);
-      return res.json(_du({ ok: false, rueckfrage: "plan_wahl", message: rueckfrage(patient, plaene, wahl) }));
-    }
-    const i = wahl.passend[0];
-    const p = plaene[i];
-    const planSatz = planSprechen(p, wahl.versorgung[i]);
-    if (p.modul !== "hkp") {
-      const { planPdfHolen } = await import("../hkp/planSprache.js");
-      const da = await planPdfHolen(clientId, p.modul, p.nummer, { nurPruefen: true });
-      if (!da.ok) return res.json(_du({ ok: false, message: `Gefunden habe ich ${planSatz} für ${patient}. Als PDF kann ich ihn noch nicht anhängen: ${da.meldung} Geschickt habe ich nichts.` }));
-    }
-
-    // Eigener Vorgang je Plan-Mail: Anhang, Adresse und Entwurf gehoeren nur zu diesem Auftrag.
-    let subject = { name: patient, matchStatus: "unmatched", matchMethod: null };
-    const s = await resolvePatientSubject(clientId, patient).catch(() => null);
-    if (s?.patientId) subject = { patientId: s.patientId, name: s.name || patient, matchStatus: "matched", matchMethod: s.matchMethod || "name" };
-    const empfaenger = anMich ? (op?.name || "dich") : subject.name;
-    const c0 = await createCase(clientId, {
-      subject, topic: "other", title: `Plan per E-Mail an ${anMich ? by : subject.name}`, createdBy: by, status: "open",
-      updates: [{ by, kind: "note", text: `Plan per Mail: ${planSatz}${beschreibung ? ` (gesagt: „${beschreibung}“)` : ""}` }],
-    });
-    const caseId = c0.id;
-    const auftrag = anMich
-      ? `Schreib eine kurze E-Mail an ${by} aus der Praxis: Im Anhang liegt als PDF ${planSatz} von ${subject.name}. Nenne keine Beträge und keine Leistungen, die nicht im Auftrag stehen.`
-      : `Schreib ${subject.name} eine kurze, freundliche E-Mail der Praxis: Im Anhang liegt als PDF ${planSatz}. Bitte um kurze Rückmeldung bei Fragen. Nenne keine Beträge und keine Leistungen, die nicht im Auftrag stehen.`;
-    await assignCase(clientId, caseId, { assignee: "Nadine", instruction: auftrag, by });
-    await setCaseAnhaenge(clientId, caseId, [p.modul === "hkp"
-      ? { art: "hkp", hkpId: p.nummer, titel: planSatz }
-      : { art: "planr", modul: p.modul, nummer: p.nummer, titel: planSatz }], { by }).catch(() => {});
-    prepareCaseDraft(clientId, caseId, { by: "Nadine" }).catch(() => { /* best-effort */ });
-    await setActiveCase(clientId, { id: caseId, subject: { name: subject.name } }).catch(() => {});
-
-    const vorgang = await getCase(clientId, caseId).catch(() => null);
-    const acc = absenderFuerVorgang(vorgang, konten) || (konten.length > 1 ? await letzterAbsender(clientId, op?.id, konten) : konten[0] || null);
-    if (acc) await setCaseAbsender(clientId, caseId, acc, { by }).catch(() => {});
-    const eintrag = { at: Date.now(), anMich, andere, empfaenger, patient: subject.name, planSatz, kennung: p.kennung, to: "" };
-    const to = await planMailAdresse(clientId, vorgang, eintrag, { op, acc });
-    eintrag.to = to;
-    _planMailOffen.set(`${clientId}|${caseId}`, eintrag);
-    log.info?.(`[plan-mail] ${clientId} Vorgang ${caseId}: ${p.kennung}${to ? "" : ", Adresse fehlt"}${andere ? ", andere Adresse" : ""}`);
-
-    const an = anMich ? "dir" : subject.name;
-    const fehlt = !to || (!acc && konten.length > 1);
-    const karte = fehlt || konten.length > 1 ? planMailKarte(caseId, eintrag, { brauchtAdresse: !to, konten, kontoId: acc?.id }) : null;
-    let message;
-    if (!to && andere) message = `Ich schicke ${an} ${planSatz}. Trag bitte die Adresse auf dem Handy ein, dann sag „senden“.`;
-    else if (!to) message = `Für ${anMich ? "dich" : an} habe ich keine E-Mail-Adresse. Trag sie bitte auf dem Handy ein, dann schicke ich ${planSatz}.`;
-    else message = `Ich würde ${an} ${planSatz}${anMich ? ` von ${subject.name}` : ""} schicken, an ${to}. Soll ich?`;
-    if (!acc && konten.length > 1) message += ` Über welches Postfach soll die Mail gehen: ${aufzaehlenOder(kontenSprechen(konten))}? Bitte auf dem Handy antippen.`;
-    return res.json(_du({
-      ok: true, caseId, vorschau: true, plan: p.kennung, ...(to ? { to } : { needRecipient: true }),
-      ...(karte ? { card: karte } : {}), message,
+    const { planPdfHolen } = await import("../hkp/planSprache.js");
+    const op = await getOperator(clientId);
+    const konten = await absenderKonten(clientId, { scope: await operatorMailAccountIds(clientId).catch(() => undefined) }).catch(() => []);
+    return res.json(await planMailAblauf(clientId, req.body || {}, {
+      op, konten,
+      plaeneFinden: (name) => kvaPlaeneFinden(clientId, { name, mitInhalt: true }),
+      pdfPruefen: (modul, nummer) => planPdfHolen(clientId, modul, nummer, { nurPruefen: true }),
+      patientFinden: (name) => resolvePatientSubject(clientId, name),
+      getCase: (id) => getCase(clientId, id),
+      createCase: (o) => createCase(clientId, o),
+      assignCase: (id, o) => assignCase(clientId, id, o),
+      setCaseAnhaenge: (id, liste, o) => setCaseAnhaenge(clientId, id, liste, o),
+      setActiveCase: (o) => setActiveCase(clientId, o),
+      setCaseAbsender: (id, acc, o) => setCaseAbsender(clientId, id, acc, o),
+      saveCaseDraft: (id, entwurf, o) => saveCaseDraft(clientId, id, entwurf, o),
+      setStatus: (id, status, o) => setStatus(clientId, id, status, o),
+      addUpdate: (id, o) => addUpdate(clientId, id, o),
+      absenderFuerVorgang,
+      letzterAbsender: (opId, k) => letzterAbsender(clientId, opId, k),
+      empfaenger: (c, o) => empfaengerAufloesen(clientId, c, o),
+      anhaenge: (c) => vorgangAnhaenge(clientId, c),
+      senden: (kontoId, mail) => sendMail(clientId, kontoId, mail),
+      brief: () => getLetterSettings(clientId),
+      karte: planMailKarte, kontenSprechen, mitUndo,
     }));
   } catch (e) {
     log.error?.(`[plan-mail] ${e?.stack || e}`);

@@ -181,25 +181,34 @@ export function planSaetze(kand, namen) {
 /**
  * Alle Pläne eines Patienten für den E-Mail-Anhang (Kassen-HKP im MAS und alle Planer in PlanR), neueste zuerst.
  * Ohne Namen: der Patient des zuletzt besprochenen Plans (letzteKennung, sonst das Gedächtnis dieses Moduls).
- * Liefert { plaene: [{ kennung, modul, nummer, patient, satz, versorgung }], planrOk } oder { frage }.
+ * Liefert { plaene: [{ kennung, modul, nummer, patient, satz, versorgung }], planrOk, zuletzt } oder { frage }.
+ * zuletzt: Kennung des eben besprochenen Plans, wenn er unter den Plänen ist ("schick ihn dem Patienten" nach einer
+ * Änderung braucht dann keine Rückfrage, Michael 08.12.2026). grund "nur_entwurf": es gibt nur Entwürfe ohne PDF.
  */
 export async function plaeneFuerAnhang(clientId, { name = "", letzteKennung = "", letzteAt = 0, mitInhalt = false } = {}, d = {}) {
   const s = await S();
   const namen = s.MODULE_NAMEN;
   const { liste: alle, planrOk, meldung } = await ziele(clientId, d);
   let kand;
+  const l = letzter.get(clientId);
+  const eigen = l && Date.now() - l.at < MERK_MS ? l : null;
+  const k = eigen && (!letzteKennung || eigen.at >= letzteAt) ? eigen.kennung : letzteKennung;
   if (String(name).trim()) {
     kand = alle.filter((z) => d.namePasst(name, alsPatient(z.patient)) > 0);
   } else {
-    const l = letzter.get(clientId);
-    const eigen = l && Date.now() - l.at < MERK_MS ? l : null;
-    const k = eigen && (!letzteKennung || eigen.at >= letzteAt) ? eigen.kennung : letzteKennung;
     const ziel = k ? alle.find((z) => kennung(z) === k) : null;
     kand = ziel ? alle.filter((z) => z.patient === ziel.patient) : [];
     if (!ziel) return { frage: "Für welchen Patienten sind die Pläne?" };
   }
   // Entwürfe im Eingang haben noch kein PDF in PlanR; als Anhang zählen nur Pläne, die PlanR führt.
-  kand = kand.filter((z) => z.status !== "verworfen" && z.status !== "abgelehnt" && !istEntwurf(z));
+  kand = kand.filter((z) => z.status !== "verworfen" && z.status !== "abgelehnt");
+  const entwuerfe = kand.filter(istEntwurf);
+  kand = kand.filter((z) => !istEntwurf(z));
+  if (!kand.length && entwuerfe.length) {
+    // Ehrlich sagen, woran es liegt, statt "finde ich keinen Plan" oder noch einmal nach dem Patienten zu fragen.
+    const e = entwuerfe[0];
+    return { grund: "nur_entwurf", frage: `${namen[e.modul] || "Der Plan"} für ${e.patient} ist noch ein Entwurf im Eingang von PlanR. Ein PDF gibt es erst, wenn er in PlanR einmal geöffnet wurde.` };
+  }
   if (!kand.length) {
     return { frage: `${planrOk ? "" : `${meldung || "PlanR ist gerade nicht erreichbar."} `}Für ${name || "diesen Patienten"} finde ich keinen Plan.` };
   }
@@ -218,7 +227,8 @@ export async function plaeneFuerAnhang(clientId, { name = "", letzteKennung = ""
       Object.assign(p, { planart: namen[z.modul] || z.modul, geaendert: z.geaendert, betrag: z.betrag, inhalt: inhalte[i] });
     });
   }
-  return { planrOk, plaene };
+  const entwurfOffen = entwuerfe.some((z) => z.patient === kand[0].patient);
+  return { planrOk, plaene, zuletzt: plaene.some((p) => p.kennung === k) ? k : "", ...(entwurfOffen ? { entwurfOffen: true } : {}) };
 }
 
 /**

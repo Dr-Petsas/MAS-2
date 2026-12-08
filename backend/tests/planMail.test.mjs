@@ -77,3 +77,87 @@ test("ohne Beschreibung und ohne Treffer: alle Pläne zur Auswahl, kein 'finde i
   const w2 = await planWaehlen("Implantatplan", plaene, { chatFn });
   assert.deepEqual(w2.passend, []);
 });
+
+// --- Michael 08.12.2026: mehrere Pläne in einer Mail, der Faden vom Bearbeiten zum Verschicken, fester Mailtext ---
+const drei = [
+  { planart: "Kostenvoranschlag Implantologie", geaendert: "2026-12-08T15:15:00Z", betrag: 1697, status: "entwurf", satz: "Kostenvoranschlag Implantologie IMPL-9", inhalt: "Positionen: 9010 Implantat (Zahn 37)" },
+  { planart: "Kostenvoranschlag Zahnersatz", geaendert: "2026-12-01T10:00:00Z", betrag: 2400, status: "entwurf", satz: "Kostenvoranschlag Zahnersatz ZE-4", inhalt: "Positionen: 2210 Krone (Zahn 36)" },
+  { planart: "Heil- und Kostenplan", geaendert: "2026-11-29T19:35:00Z", betrag: 800, status: "wartet_auf_freigabe", satz: "Heil- und Kostenplan", inhalt: "Positionen: 20a Krone (Zahn 46)" },
+];
+
+test("mehrere Pläne: nur wenn das Modell sagt, dass der Arzt es ausdrücklich will", () => {
+  const alle = wahlLesen('{"versorgung":["a","b","c"],"passend":[1,2,3],"mehrere":true,"sicher":true}', 3);
+  assert.deepEqual(alle.passend, [0, 1, 2]);
+  assert.equal(alle.mehrere, true);
+  assert.equal(alle.sicher, true);
+  const zweifel = wahlLesen('{"versorgung":["a","b","c"],"passend":[1,2],"mehrere":false,"sicher":true}', 3);
+  assert.equal(zweifel.mehrere, false);
+  assert.equal(zweifel.sicher, false, "zwei passende ohne 'mehrere' bleiben eine Rückfrage");
+  const einer = wahlLesen('{"versorgung":["a"],"passend":[1],"mehrere":true,"sicher":true}', 1);
+  assert.equal(einer.mehrere, false, "'alle Pläne' bei einem einzigen Plan ist ein Plan");
+  assert.equal(einer.sicher, true);
+});
+
+test("Faden: ohne ein Wort zum Plan gilt der eben besprochene, auch wenn das Modell anders oder gar nicht antwortet", async () => {
+  const anders = async () => ({ ok: true, text: '{"versorgung":["Implantat an 37","Krone an 36","Krone an 46"],"passend":[1,2,3],"mehrere":false,"sicher":false}' });
+  const w = await planWaehlen("", drei, { chatFn: anders, zuletzt: 1 });
+  assert.deepEqual(w.passend, [1]);
+  assert.equal(w.sicher, true);
+  assert.equal(w.versorgung[1], "Krone an 36", "die Versorgung zum Vorlesen kommt weiter vom Modell");
+  const stumm = await planWaehlen("", drei, { chatFn: async () => ({ ok: false, reason: "timeout" }), zuletzt: 2 });
+  assert.deepEqual(stumm.passend, [2]);
+  assert.equal(stumm.sicher, true);
+});
+
+test("Faden: nennt der Arzt einen Plan, entscheidet weiter das Modell; der letzte Plan und Claras Liste stehen in der Anfrage", async () => {
+  let gesehen = "";
+  const chatFn = async (m) => { gesehen = m[1].content; return { ok: true, text: '{"versorgung":["a","b","c"],"passend":[1,2],"mehrere":true,"sicher":true}' }; };
+  const w = await planWaehlen("die ersten beiden", drei, { chatFn, zuletzt: 2, genannt: [0, 1, 2] });
+  assert.deepEqual(w.passend, [0, 1]);
+  assert.equal(w.mehrere, true);
+  assert.match(gesehen, /Zuletzt besprochen: Plan 3\./);
+  assert.match(gesehen, /Clara hat eben diese Pläne genannt, in dieser Reihenfolge: Plan 1, Plan 2, Plan 3\./);
+});
+
+test("Rückfrage bei mehreren Plänen bietet 'alle zusammen in einer Mail' an", async () => {
+  const { rueckfrageGenannt } = await import("../src/mail/planMail.js");
+  const wahl = { passend: [0, 1, 2], sicher: false, versorgung: ["", "", ""] };
+  assert.match(rueckfrage("Erika Beispiel", drei, wahl), /oder alle zusammen in einer Mail\?$/);
+  assert.deepEqual(rueckfrageGenannt(drei, wahl), [0, 1, 2]);
+  assert.deepEqual(rueckfrageGenannt(drei, { passend: [], versorgung: [] }), [0, 1, 2]);
+});
+
+test("Mailtext an den Patienten: Dank, 'anbei übersenden wir', Plan mit Datum, kein Betrag", async () => {
+  const { planMailText } = await import("../src/mail/planMail.js");
+  const t = planMailText({ patient: "Erika Beispiel", plaene: [drei[0]], gruss: "Zahnarztpraxis Beispiel" });
+  assert.equal(t.subject, "Ihr Kostenvoranschlag Implantologie");
+  assert.match(t.body, /^Guten Tag Erika Beispiel,\n\nvielen Dank für Ihr Vertrauen in unsere Praxis\./);
+  assert.match(t.body, /Anbei übersenden wir Ihnen Ihren Kostenvoranschlag Implantologie vom 8\.12\.2026\./);
+  assert.match(t.body, /Mit freundlichen Grüßen\nZahnarztpraxis Beispiel$/);
+  assert.doesNotMatch(t.body, /Euro|€|1697|9010|Implantat an/);
+});
+
+test("Mailtext mit mehreren Plänen: eine Mail, alle Pläne aufgezählt", async () => {
+  const { planMailText, vorschauSatz } = await import("../src/mail/planMail.js");
+  const kv = planMailText({ patient: "Erika Beispiel", plaene: [drei[0], drei[1]] });
+  assert.equal(kv.subject, "Ihre Kostenvoranschläge");
+  assert.match(kv.body, /Anbei übersenden wir Ihnen Ihre Kostenvoranschläge:\n\n- Kostenvoranschlag Implantologie vom 8\.12\.2026\n- Kostenvoranschlag Zahnersatz vom 1\.12\.2026\n/);
+  assert.match(kv.body, /Mit freundlichen Grüßen$/, "ohne Namen darunter, wenn das Postfach seine Signatur anhängt");
+  const gemischt = planMailText({ patient: "Erika Beispiel", plaene: drei });
+  assert.equal(gemischt.subject, "Ihre Behandlungspläne");
+  assert.equal(vorschauSatz(["A", "B", "C"]), "3 Pläne in einer Mail: A, B und C");
+  assert.equal(vorschauSatz(["A"]), "A");
+});
+
+test("Mailtext an eine fremde Adresse und an den Arzt selbst", async () => {
+  const { planMailText } = await import("../src/mail/planMail.js");
+  const fremd = planMailText({ patient: "Erika Beispiel", plaene: [drei[2]], an: "andere" });
+  assert.equal(fremd.subject, "Heil- und Kostenplan für Erika Beispiel");
+  assert.match(fremd.body, /^Guten Tag,\n\nanbei übersenden wir Ihnen den Heil- und Kostenplan vom 29\.11\.2026 für Erika Beispiel\./);
+  assert.doesNotMatch(fremd.body, /Vertrauen/);
+  const ich = planMailText({ patient: "Erika Beispiel", plaene: [drei[0], drei[1]], an: "mich", sprecher: "Michael" });
+  assert.match(ich.body, /^Hallo Michael,\n\nim Anhang liegen die Kostenvoranschläge von Erika Beispiel:/);
+  const mkv = planMailText({ patient: "Erika Beispiel", plaene: [{ planart: "Füllungs-Mehrkostenvereinbarung", geaendert: "2026-12-02T08:00:00Z" }] });
+  assert.equal(mkv.subject, "Ihre Füllungs-Mehrkostenvereinbarung");
+  assert.match(mkv.body, /Ihnen Ihre Füllungs-Mehrkostenvereinbarung vom 2\.12\.2026\./);
+});
