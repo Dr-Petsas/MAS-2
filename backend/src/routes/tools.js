@@ -853,6 +853,26 @@ router.post("/tools/abrechnung-optimieren", async (req, res) => {
   }
 });
 
+// Pruefgespraech (Michael 09.12.2026, 23:14): die Fakten zu allen Plaenen eines Patienten, ueber die Clara und Sophie
+// reden duerfen. Nur lesen: Plan aus PlanR, Betrag, Varianten der Tutor-Engine mit Quellen. Kein Sprachmodell.
+router.post("/tools/plan-pruefen", async (req, res) => {
+  try {
+    const clientId = resolveClientId(req);
+    if (!(await assertAppEnabled(clientId, "clara"))) return res.status(403).json({ error: "clara_not_entitled", clientId });
+    const name = String(req.body?.patient || "").trim();
+    if (!name) return res.json({ ok: false, status: "rueckfrage", message: "Für welchen Patienten soll ich die Pläne prüfen?" });
+    const { kvaPlaeneFinden } = await import("./hkp.js");
+    const { planPruefen } = await import("../hkp/planPruefen.js");
+    const f = await kvaPlaeneFinden(clientId, { name, mitInhalt: true });
+    if (!f?.plaene?.length) return res.json({ ok: false, status: "rueckfrage", message: f?.frage || `Für ${name} finde ich keinen Plan.` });
+    const plaene = planPruefen(f.plaene, { optimieren });
+    res.json({ ok: true, status: "ok", patient: f.plaene[0]?.patient || name, plaene, anrede: "du" });
+  } catch (e) {
+    log.error?.("plan-pruefen", { err: String(e?.message || e) });
+    res.status(500).json({ ok: false, message: "Die Pläne konnte ich gerade nicht lesen." });
+  }
+});
+
 // Kuerzung von PKV, Beihilfe oder Zahnzusatz kontern, aus dem ReplyR-Wissen (Michael 04.12.2026). Nur lesen, kein Sprachmodell.
 router.post("/tools/replyr-konter", async (req, res) => {
   try {
