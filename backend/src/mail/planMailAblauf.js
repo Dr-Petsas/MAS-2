@@ -273,6 +273,7 @@ export async function planMailAblauf(clientId, b = {}, d = {}) {
   const text = planMailText({
     patient: subject.name, plaene: teile.map((t) => t.p), an: anMich ? "mich" : andere ? "andere" : "patient", sprecher: by === "Clara" ? "" : by,
     gruss: mitSignatur ? "" : [brief?.signatureName, brief?.senderName].map((x) => String(x || "").trim()).filter(Boolean).join("\n"),
+    zusatz: typeof b.zusatz === "string" ? b.zusatz : "",
   });
   await d.saveCaseDraft(caseId, { channel: "email", ...text }, { by: "Nadine" }).catch(() => {});
   vorgang = await d.getCase(caseId).catch(() => vorgang);

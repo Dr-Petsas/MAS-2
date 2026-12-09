@@ -303,7 +303,11 @@ const sammelwort = (plaene) => (plaene.every((p) => /^Kostenvoranschlag/i.test(p
  * Patient wird genannt) oder "mich" (der Arzt selbst). gruss: Zeilen unter "Mit freundlichen Grüßen" (Name der Praxis),
  * leer, wenn das Postfach eine eigene Signatur anhängt.
  */
-export function planMailText({ patient = "", plaene = [], an = "patient", sprecher = "", gruss = "" } = {}) {
+export function planMailText({ patient = "", plaene = [], an = "patient", sprecher = "", gruss = "", zusatz = "" } = {}) {
+  // Pruefgespraech (Michael 09.12.2026, 23:30): Nadine fragt, was noch ins Anschreiben soll, und uebernimmt seine Worte
+  // woertlich als eigenen Absatz. Ohne Zusatz bleibt der Text wie bisher.
+  const extra = String(zusatz || "").trim().slice(0, 1000);
+  const mitExtra = (teile) => (extra ? [...teile.slice(0, -4), "", extra, ...teile.slice(-4)] : teile);
   const viele = plaene.length > 1;
   const liste = plaene.map((p) => `- ${planZeile(p)}`).join("\n");
   const ende = ["Mit freundlichen Grüßen", String(gruss || "").trim()].filter(Boolean).join("\n");
@@ -312,6 +316,7 @@ export function planMailText({ patient = "", plaene = [], an = "patient", sprech
       subject: viele ? `${sammelwort(plaene)} von ${patient}` : `${planName(plaene[0])} von ${patient}`,
       body: [`Hallo${sprecher ? ` ${sprecher}` : ""},`, "",
         viele ? `im Anhang liegen die ${sammelwort(plaene)} von ${patient}:\n\n${liste}` : `im Anhang liegt ${weiblich(plaene[0]) ? "die" : "der"} ${planZeile(plaene[0])} von ${patient}.`,
+        ...(extra ? ["", extra] : []),
       ].join("\n"),
     };
   }
@@ -320,19 +325,19 @@ export function planMailText({ patient = "", plaene = [], an = "patient", sprech
   if (an === "andere") {
     return {
       subject: `${viele ? sammelwort(plaene) : planName(plaene[0])} für ${patient}`,
-      body: ["Guten Tag,", "",
+      body: mitExtra(["Guten Tag,", "",
         viele ? `anbei übersenden wir Ihnen die ${sammelwort(plaene)} für ${patient}:\n\n${liste}`
           : `anbei übersenden wir Ihnen ${weiblich(plaene[0]) ? "die" : "den"} ${planZeile(plaene[0])} für ${patient}.`,
-        "", fragen, "", ende].join("\n"),
+        "", fragen, "", ende]).join("\n"),
     };
   }
   return {
     subject: viele ? `Ihre ${sammelwort(plaene)}` : `${weiblich(plaene[0]) ? "Ihre" : "Ihr"} ${planName(plaene[0])}`,
-    body: [`Guten Tag${patient ? ` ${patient}` : ""},`, "",
+    body: mitExtra([`Guten Tag${patient ? ` ${patient}` : ""},`, "",
       "vielen Dank für Ihr Vertrauen in unsere Praxis.", "",
       viele ? `Anbei übersenden wir Ihnen Ihre ${sammelwort(plaene)}:\n\n${liste}`
         : `Anbei übersenden wir Ihnen ${weiblich(plaene[0]) ? "Ihre" : "Ihren"} ${planZeile(plaene[0])}.`,
-      "", fragen, "", ende].join("\n"),
+      "", fragen, "", ende]).join("\n"),
   };
 }
 
