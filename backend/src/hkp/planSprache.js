@@ -360,9 +360,25 @@ export async function planPdfHolen(clientId, modul, nummer, { nurPruefen = false
   // nachfragen, statt "bitte in einem Moment noch einmal" zu sagen.
   if (!r.ok && r.laeuft === true) r = await holenPdf();
   if (r.status === 404 && !r.meldung) return { ok: false, meldung: "PlanR kann noch keine PDFs an Clara geben." };
+  // Variante A (Michael 09.12.2026): Das Blatt rechnet mit den heutigen Preisen eine andere Summe als der Plan. PlanR
+  // meldet beide Beträge; Clara nennt sie und setzt den Plan erst auf das Ja des Arztes auf die heutigen Preise.
+  const sm = r.summe;
+  if (!r.ok && sm && Number.isFinite(Number(sm.pdf)) && Number.isFinite(Number(sm.plan)) && typeof sm.stand === "string") {
+    return { ok: false, meldung: r.meldung || "Im PDF steht eine andere Summe als im Plan.", summe: { pdf: Number(sm.pdf), plan: Number(sm.plan), stand: sm.stand } };
+  }
   if (!r.ok) return { ok: false, meldung: r.meldung || "PlanR ist gerade nicht erreichbar." };
   if (r.aktuell === false) return { ok: false, meldung: "Das PDF in PlanR ist älter als der Plan. Bitte den Plan einmal in PlanR öffnen." };
   return { ok: true, dateiname: String(r.dateiname || `${modul}-${nummer}.pdf`), base64: nurPruefen ? "" : String(r.base64 || "") };
+}
+
+/**
+ * Plan auf die heutigen Preise setzen (Variante A, nur nach dem Ja des Arztes): PlanR nimmt genau die Summe des Blatts,
+ * das es eben für diesen Stand gebaut hat, und baut das PDF neu. Liefert { ok, meldung? }.
+ */
+export async function planPreiseHeute(clientId, modul, nummer, { betrag, stand }) {
+  const r = await planr(clientId, "/api/intern/plan/preise", { body: { modul, nummer, betrag, basis: stand }, ms: 15000 });
+  if (r.status === 404 && !r.meldung) return { ok: false, meldung: "PlanR kann Pläne noch nicht auf die heutigen Preise setzen." };
+  return r.ok ? { ok: true } : { ok: false, meldung: r.meldung || "PlanR ist gerade nicht erreichbar." };
 }
 
 /**

@@ -211,6 +211,37 @@ test("ein Plan von mehreren hat kein aktuelles PDF: Clara nennt ihn mit Grund un
   assert.equal(x.gesendet[0].attachments.length, 2);
 });
 
+test("Variante A: PDF mit heutigen Preisen hat eine andere Summe: Clara nennt beide, das Ja setzt die Preise, dann geht alles (09.12.2026)", async () => {
+  const x = praxis({ wahl: { passend: [0, 1, 2], mehrere: true, sicher: true } });
+  const gesetzt = [];
+  let fertig = false;
+  x.d.pdfPruefen = async (modul, nummer) => (nummer === "IMPL-9" && !fertig
+    ? { ok: false, meldung: "Im PDF steht eine andere Summe als im Plan.", summe: { pdf: 2175.61, plan: 2197.44, stand: "s1" } }
+    : { ok: true });
+  x.d.preiseHeute = async (modul, nummer, o) => { gesetzt.push({ modul, nummer, ...o }); fertig = true; return { ok: true }; };
+  const v = await planMailAblauf(CID, { name: "Erika Beispiel", plan: "alle drei" }, x.d);
+  assert.equal(v.vorschau, true);
+  assert.deepEqual(v.plaene, ["privat-impl|IMPL-9", "privat-kv|ZE-4", "hkp|H-41"], "der Plan bleibt in der Mail");
+  assert.match(v.message, /^Bei Kostenvoranschlag Implantologie .*stimmt die Summe nicht mehr: Im Plan stehen 2\.197,44 Euro, mit den heutigen Preisen sind es 2\.175,61 Euro\. Wenn du ja sagst, setze ich ihn auf die heutigen Preise und schicke alle\. Ich würde Erika Beispiel 3 Pläne/);
+  assert.equal(gesetzt.length, 0, "die Vorschau ändert keinen Plan");
+  const s = await planMailAblauf(CID, { senden: true, caseId: v.caseId }, x.d);
+  assert.equal(s.sent, true);
+  assert.deepEqual(gesetzt, [{ modul: "privat-impl", nummer: "IMPL-9", betrag: 2175.61, stand: "s1" }]);
+  assert.equal(x.gesendet[0].attachments.length, 3);
+});
+
+test("Variante A: lehnt PlanR die heutigen Preise ab, geht nichts raus", async () => {
+  const x = praxis();
+  x.d.pdfPruefen = async () => ({ ok: false, meldung: "x", summe: { pdf: 10, plan: 12, stand: "s1" } });
+  x.d.preiseHeute = async () => ({ ok: false, meldung: "Der Plan wurde inzwischen an anderer Stelle geändert." });
+  const v = await planMailAblauf(CID, { name: "Erika Beispiel", plan: "den Implantatplan" }, x.d);
+  assert.equal(v.vorschau, true);
+  const s = await planMailAblauf(CID, { senden: true, caseId: v.caseId }, x.d);
+  assert.equal(s.sent, false);
+  assert.match(s.message, /konnte ich nicht auf die heutigen Preise setzen\. Der Plan wurde inzwischen an anderer Stelle geändert\. Geschickt habe ich nichts\.$/);
+  assert.equal(x.gesendet.length, 0);
+});
+
 test("hat keiner der gewählten Pläne ein PDF: ehrlich sagen, nichts anlegen, nichts schicken", async () => {
   const x = praxis({ wahl: { passend: [0, 1], mehrere: true, sicher: true }, ohnePdf: ["ZE-4", "IMPL-9"] });
   const v = await planMailAblauf(CID, { name: "Erika Beispiel", plan: "beide Kostenvoranschläge" }, x.d);
