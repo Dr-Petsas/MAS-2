@@ -226,8 +226,8 @@ const aufzaehlen = (xs) => (xs.length <= 1 ? xs.join("") : `${xs.slice(0, -1).jo
 // kürzere Bezüge, die relativ sind. Der Implantat-Plan ..."). Aus der Planart, die PlanR vergibt, nicht aus dem Satz des Arztes.
 const KURZ = [
   [/implant/i, "Implantatplan"], [/zahnersatz/i, "Zahnersatzplan"], [/schiene|aufbiss/i, "Schienenplan"],
-  [/parodont|par/i, "PAR-Plan"], [/heil- und kostenplan|hkp/i, "HKP"], [/kieferorth|kfo/i, "KFO-Plan"],
-  [/kons/i, "Kons-Plan"],
+  [/parodont|\bpar\b/i, "PAR-Plan"], [/heil- und kostenplan|\bhkp\b/i, "HKP"], [/kieferorth|\bkfo\b/i, "KFO-Plan"],
+  [/\bkons\b/i, "Kons-Plan"],
 ];
 export function kurzName(p) {
   const art = String(p?.planart || p?.satz || "");
