@@ -9,6 +9,8 @@
 import { planMailAn, planWaehlen, planSprechen, planNennen, kurzName, _gesprochenLeeren, rueckfrage, rueckfrageGenannt, planMailText, vorschauSatz, benennung, _benennungLeeren, MAX_PLAENE_JE_MAIL } from "./planMail.js";
 import { log } from "../log.js";
 
+// Betrag zum Sprechen: 2.197,44 Euro
+const geld = (n) => `${new Intl.NumberFormat("de-DE", { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(Number(n) || 0)} Euro`;
 // Gemerkt je Vorgang (nur im Speicher; nach einem Neustart wird nichts aus einer alten Vorschau gesendet).
 const _offen = new Map();
 const _MS = 15 * 60 * 1000;
@@ -89,6 +91,17 @@ export async function planMailAblauf(clientId, b = {}, d = {}) {
     if (eintrag.to && to !== eintrag.to && b.adresseBestaetigt !== true) {
       eintrag.to = to;
       return _du({ ok: false, sent: false, needsConfirm: true, caseId, message: `${eintrag.anzahl > 1 ? "Sie gehen" : "Er geht"} dann an ${to}. Soll ich ${eintrag.anzahl > 1 ? "sie" : "ihn"} so schicken?` });
+    }
+    // Variante A (Michael 09.12.2026): Die Vorschau hat gesagt, dass ein Plan mit den heutigen Preisen eine andere Summe
+    // hat, und gefragt. Sein Ja zum Senden ist das Ja dazu: erst jetzt setzt PlanR den Plan auf die heutigen Preise und
+    // baut das PDF neu; dann hängt es mit an.
+    for (const pr of eintrag.preise || []) {
+      if (pr.gesetzt) continue;
+      const g = d.preiseHeute ? await d.preiseHeute(pr.modul, pr.nummer, { betrag: pr.pdf, stand: pr.stand }) : { ok: false, meldung: "" };
+      if (!g.ok) return _du({ ok: false, sent: false, message: `${pr.gesagt.charAt(0).toUpperCase()}${pr.gesagt.slice(1)} konnte ich nicht auf die heutigen Preise setzen. ${g.meldung || ""} Geschickt habe ich nichts.`.replace(/\s+/g, " ") });
+      pr.gesetzt = true;
+      await d.addUpdate(caseId, { by, kind: "note", text: `${pr.satz}: auf die heutigen Preise gesetzt (${geld(pr.plan)} -> ${geld(pr.pdf)}), Ja von ${by}.` }).catch(() => {});
+      log.info?.(`[plan-mail] ${clientId} Vorgang ${caseId}: ${pr.modul} ${pr.nummer} auf heutige Preise ${pr.plan} -> ${pr.pdf}`);
     }
     const anh = await d.anhaenge(c);
     // Wurde der Plan seit der Vorschau geändert ("mach ihn vorher fünfzig Euro teurer"), ist das PDF in PlanR älter als
@@ -178,10 +191,14 @@ export async function planMailAblauf(clientId, b = {}, d = {}) {
   const gesagt = planNennen(clientId, gewaehlt.map((n) => ({ p: plaene[n], versorgung: wahl.versorgung[n] })), plaene);
   const alleTeile = gewaehlt.map((n, i) => ({ p: plaene[n], satz: planSprechen(plaene[n], wahl.versorgung[n]), gesagt: gesagt[i] }));
   const ohneDatei = [];
+  // Variante A: Pläne, deren PDF mit den heutigen Preisen eine andere Summe ergibt. Sie bleiben in der Mail; Clara nennt
+  // beide Beträge, und erst das Ja zum Senden setzt sie auf die heutigen Preise.
+  const preise = [];
   for (const t of alleTeile) {
     if (t.p.modul === "hkp") continue;
     const da = await d.pdfPruefen(t.p.modul, t.p.nummer);
-    if (!da.ok) ohneDatei.push({ ...t, meldung: da.meldung });
+    if (!da.ok && da.summe && d.preiseHeute) preise.push({ modul: t.p.modul, nummer: t.p.nummer, ...da.summe, gesagt: t.gesagt, satz: t.satz });
+    else if (!da.ok) ohneDatei.push({ ...t, meldung: da.meldung });
   }
   if (ohneDatei.length && ohneDatei.length === alleTeile.length) {
     const satz = vorschauSatz(alleTeile.map((t) => t.gesagt));
@@ -233,7 +250,7 @@ export async function planMailAblauf(clientId, b = {}, d = {}) {
   });
   await d.saveCaseDraft(caseId, { channel: "email", ...text }, { by: "Nadine" }).catch(() => {});
   vorgang = await d.getCase(caseId).catch(() => vorgang);
-  const eintrag = { at: Date.now(), anMich, andere, empfaenger, patient: subject.name, planSatz, anzahl: teile.length, kennung: teile[0].p.kennung, kennungen: teile.map((t) => t.p.kennung), saetze: teile.map((t) => t.satz), gesagt: teile.map((t) => t.gesagt), kurz: teile.map((t) => kurzName(t.p)), sprechSatz, text, to: "" };
+  const eintrag = { at: Date.now(), anMich, andere, empfaenger, patient: subject.name, planSatz, anzahl: teile.length, kennung: teile[0].p.kennung, kennungen: teile.map((t) => t.p.kennung), saetze: teile.map((t) => t.satz), gesagt: teile.map((t) => t.gesagt), kurz: teile.map((t) => kurzName(t.p)), sprechSatz, text, to: "", preise };
   const to = await adresse(vorgang, eintrag, { op, acc }, d);
   eintrag.to = to;
   _offen.set(`${clientId}|${caseId}`, eintrag);
@@ -257,6 +274,10 @@ export async function planMailAblauf(clientId, b = {}, d = {}) {
     message = viele
       ? `Ich würde ${an} ${teile.length} Pläne${anMich ? ` von ${subject.name}` : ""} in einer Mail schicken, an ${to}: ${liste}. ${sollIch}`
       : `Ich würde ${an} ${sprechSatz}${anMich ? ` von ${subject.name}` : ""} schicken, an ${to}. ${sollIch}`;
+  }
+  if (preise.length) {
+    const preisSatz = preise.map((pr) => `${/^den /.test(pr.gesagt) ? pr.gesagt.replace(/^den /, "Beim ") : `Bei ${pr.gesagt}`} stimmt die Summe nicht mehr: Im Plan stehen ${geld(pr.plan)}, mit den heutigen Preisen sind es ${geld(pr.pdf)}.`).join(" ");
+    message = `${preisSatz} Wenn du ja sagst, setze ich ${preise.length > 1 ? "sie" : "ihn"} auf die heutigen Preise und schicke ${teile.length > 1 ? "alle" : "ihn"}. ${message}`;
   }
   if (ohnePdf) message = `${ohnePdf}${teile.length > 1 ? "Die anderen" : "Den anderen"} kann ich schon schicken. ${message}`;
   if (!acc && konten.length > 1) message += ` Über welches Postfach soll die Mail gehen: ${aufzaehlenOder(d.kontenSprechen(konten))}? Bitte auf dem Handy antippen.`;
