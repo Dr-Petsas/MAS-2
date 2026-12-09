@@ -124,7 +124,7 @@ test("nicht eindeutig: Rückfrage nur mit den passenden Plänen, am Inhalt benan
   assert.match(r.message, /Parodontitisbehandlung/);
   assert.match(r.message, /Implantat an 36/);
   assert.doesNotMatch(r.message, /Knirscherschiene/);
-  assert.match(r.message, /Welchen Plan meinen Sie\?$/);
+  assert.match(r.message, /Welchen Plan meinst du\?$/);
   assert.equal(gefragt.length, 0);
 });
 
@@ -224,7 +224,7 @@ test("Namensvetter: die Antwort auf 'Wen meinen Sie?' als Name und Hinweis triff
   neu();
   const frage = await planStattHkp(CID, { name: "Frau Meier", frage: "Was kostet der Plan von Frau Meier?" }, d);
   assert.equal(frage.rueckfrage, "patient");
-  assert.match(frage.message, /Thomas Meier und Sabine Meier\. Wen meinen Sie\?$/);
+  assert.match(frage.message, /Thomas Meier und Sabine Meier\. Wen meinst du\?$/);
   const r = await planStattHkp(CID, { name: "Sabine Meier", hint: "Sabine Meier", frage: "Sabine Meier." }, d);
   assert.equal(r.plan, SABINE);
   assert.match(gefragt.at(-1).text, /^Was kostet der Plan von Frau Meier\? \(Auf die Rückfrage, für welchen Patienten, sagte er: „Sabine Meier\.“\)$/);
@@ -341,7 +341,7 @@ test("Name fehlt im Aufruf: ist 'Welchen Plan meinen Sie?' offen, wählt die Ant
   neu();
   wahl = () => ({ passend: [IMPL, PAR], sicher: false });
   const frage = await planSprache(CID, { name: "Herr Meier", text: "Zeig mir den Plan." }, d);
-  assert.match(frage.message, /Welchen Plan meinen Sie\?$/);
+  assert.match(frage.message, /Welchen Plan meinst du\?$/);
   wahl = () => ({ passend: [PAR], sicher: true });
   const r = await planSprache(CID, { text: "Den von Herrn Meier mit der Parodontitis." }, d);
   assert.equal(r.plan, PAR);
@@ -354,11 +354,11 @@ test("Lesepfad: die Antwort der Plan-KI ist als fertig formuliert gemeldet (Clar
   const r = await planStattHkp(CID, { name: "Herr Meier", frage: "Was kostet der Implantatplan von Herrn Meier?" }, d);
   assert.equal(r.plan, IMPL);
   assert.equal(r.woertlich, true);
-  // auch die Rückfrage "Welchen Plan meinen Sie?" ist fertig formuliert
+  // auch die Rückfrage "Welchen Plan meinst du?" ist fertig formuliert
   neu();
   wahl = () => ({ passend: [IMPL, PAR], sicher: false });
   const frage = await planStattHkp(CID, { name: "Herr Meier", frage: "Zeig mir den Plan." }, d);
-  assert.match(frage.message, /Welchen Plan meinen Sie\?$/);
+  assert.match(frage.message, /Welchen Plan meinst du\?$/);
   assert.equal(frage.woertlich, true);
   // ohne Patient bleibt es beim alten Weg (null), und plan-ki selbst meldet nichts Neues
   neu();
@@ -490,7 +490,7 @@ test("planWaehlen (Arbeit am Plan): das Modell ordnet den Satz ein, der Faden ko
   assert.match(merk[0][0].content, /"merkmal"/);
   assert.doesNotMatch(merk[0][0].content, /per E-Mail schicken/);
   assert.match(merk[0][1].content, /Der Arzt sagt: "Was sind die wichtigsten Punkte\?"\nZuletzt besprochen: Plan 2\./);
-  // Claras Frage "Welchen Plan meinen Sie?" ist offen: dann gilt der Faden nicht von selbst
+  // Claras Frage "Welchen Plan meinst du?" ist offen: dann gilt der Faden nicht von selbst
   const o = await planWaehlen("Mach ihn teurer", drei, { chatFn: modell(keiner), zuletzt: 1, genannt: [0, 1], zweck: "plan" });
   assert.deepEqual([o.passend, o.sicher], [[0, 1, 2], false]);
   // "Welche Pläne hat er?": alle nennen

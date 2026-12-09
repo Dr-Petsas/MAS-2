@@ -110,7 +110,7 @@ const patientOffenNehmen = (clientId) => {
   patientOffen.delete(clientId);
   return o && Date.now() - o.at < WAHL_MS ? o.text : "";
 };
-// Offene Rückfrage "Wen meinen Sie?" unter Namensvettern (je Praxis): die genannten Personen. In der Probe vom
+// Offene Rückfrage "Wen meinst du?" unter Namensvettern (je Praxis): die genannten Personen. In der Probe vom
 // 08.12.2026 kam die Antwort "Sabine Meier." als Name und Hinweis an und lief in den alten Weg ("gibt es noch keinen
 // HKP"); nur "Sabine" oder "Thomas" passt auf keinen Nachnamen. Nennt die Antwort den Vornamen genau einer der
 // genannten Personen, ist sie gemeint.
@@ -139,7 +139,7 @@ function personGemeint(clientId, name, hinweis = "") {
  * Vierter Probelauf 08.12.2026: dieser Satz kam ohne Namen im Aufruf an, und Clara fragte "für welchen Patienten?".
  * Gezählt wird nur ein großgeschriebenes Wort hinter dem Satzanfang, das der Nachname eines Patienten mit Plan ist:
  * "kurz", "lang" und "klein" im Satz sind keine Patienten. Tragen mehrere den Nachnamen und nennt der Satz keinen der
- * Vornamen, gilt der Nachname (dann folgt "Wen meinen Sie?"). Nennt der Satz zwei verschiedene Patienten: "".
+ * Vornamen, gilt der Nachname (dann folgt "Wen meinst du?"). Nennt der Satz zwei verschiedene Patienten: "".
  */
 export function patientImSatz(alle, satz) {
   const gleich = (s) => String(s || "").toLowerCase().replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/ß/g, "ss");
@@ -272,7 +272,7 @@ export function planSaetze(kand, namen) {
  * Änderung braucht dann keine Rückfrage, Michael 08.12.2026). grund "nur_entwurf": es gibt nur Entwürfe ohne PDF.
  */
 export async function plaeneFuerAnhang(clientId, { name: nameRoh = "", letzteKennung = "", letzteAt = 0, mitInhalt = false } = {}, d = {}) {
-  // Antwort auf "Wen meinen Sie?" unter Namensvettern: der Vorname reicht ("Thomas").
+  // Antwort auf "Wen meinst du?" unter Namensvettern: der Vorname reicht ("Thomas").
   const name = personGemeint(clientId, nameRoh) || nameRoh;
   const s = await S();
   const namen = s.MODULE_NAMEN;
@@ -303,7 +303,7 @@ export async function plaeneFuerAnhang(clientId, { name: nameRoh = "", letzteKen
   const personen = [...new Set(kand.map((z) => z.patient))];
   if (personen.length > 1) {
     personenGefragt(clientId, personen.slice(0, 4));
-    return { frage: `Dazu finde ich Pläne für ${liste(personen.slice(0, 4))}. Wen meinen Sie?`, personen: personen.slice(0, 4) };
+    return { frage: `Dazu finde ich Pläne für ${liste(personen.slice(0, 4))}. Wen meinst du?`, personen: personen.slice(0, 4) };
   }
   const saetze = planSaetze(kand, namen);
   const plaene = kand.slice(0, 8).map((z, i) => ({
@@ -370,7 +370,7 @@ async function waehlen(clientId, b, d, namen, s) {
   const { liste: alle, planrOk, meldung } = await ziele(clientId, d);
   // Was der Arzt in diesem Aufruf selbst zum Plan gesagt hat, und sein Satz vor der Frage nach dem Patienten.
   const eigen = wahr(b.ohneBeschreibung) ? "" : String(b.text || "").trim();
-  // Antwort auf "Wen meinen Sie?" unter Namensvettern: der Vorname reicht, im Namen oder im Satz ("Sabine.").
+  // Antwort auf "Wen meinst du?" unter Namensvettern: der Vorname reicht, im Namen oder im Satz ("Sabine.").
   const nameRoh = String(b.name || "").trim();
   let name = personGemeint(clientId, nameRoh, nameRoh ? "" : eigen) || nameRoh;
   const offenerSatz = patientOffenNehmen(clientId);
@@ -391,7 +391,7 @@ async function waehlen(clientId, b, d, namen, s) {
     kand = kand.filter((z) => d.namePasst(name, alsPatient(z.patient)) > 0);
     if (!kand.length) {
       patientGefragt(clientId, davor || eigen);
-      return { antwort: { ok: true, rueckfrage: "patient", message: `${planrOk ? "" : `${meldung || "PlanR ist gerade nicht erreichbar."} `}Für ${name} finde ich keinen Plan. Sagen Sie mir bitte den Namen noch einmal, oder soll ich einen Plan anlegen?` } };
+      return { antwort: { ok: true, rueckfrage: "patient", message: `${planrOk ? "" : `${meldung || "PlanR ist gerade nicht erreichbar."} `}Für ${name} finde ich keinen Plan. Sag mir bitte den Namen noch einmal, oder soll ich einen Plan anlegen?` } };
     }
   }
   // Passt die genannte Planart auf keinen Plan des Patienten, stehen seine Pläne zur Wahl (statt "finde ich nicht").
@@ -433,8 +433,8 @@ async function waehlen(clientId, b, d, namen, s) {
       patientGefragt(clientId, davor || eigen);
       return { antwort: {
         ok: true, rueckfrage: "patient",
-        auswahl: [{ frage: "Wen meinen Sie?", punkte: personen.slice(0, 4), mehrere: false, feld: "name", werte: personen.slice(0, 4) }],
-        message: `Dazu finde ich Pläne für ${liste(personen.slice(0, 4))}. Wen meinen Sie?`,
+        auswahl: [{ frage: "Wen meinst du?", punkte: personen.slice(0, 4), mehrere: false, feld: "name", werte: personen.slice(0, 4) }],
+        message: `Dazu finde ich Pläne für ${liste(personen.slice(0, 4))}. Wen meinst du?`,
       } };
     }
     // Mehrere Pläne desselben Patienten: das Sprachmodell liest die Inhalte und entscheidet am Satz des Arztes.
@@ -472,12 +472,12 @@ async function waehlen(clientId, b, d, namen, s) {
     const keiner = !!wahl && !wahl.passend.length;
     return { antwort: {
       ok: true, rueckfrage: "plan_wahl", plaene: gezeigt.map(kennung),
-      auswahl: [{ frage: "Welchen Plan meinen Sie?", punkte: zeigen.map(inSchrift), mehrere: false, feld: "plan", werte: gezeigt.map(kennung) }],
+      auswahl: [{ frage: "Welchen Plan meinst du?", punkte: zeigen.map(inSchrift), mehrere: false, feld: "plan", werte: gezeigt.map(kennung) }],
       message: artFehlt
-        ? `${artFehlt}: einen solchen Plan finde ich für ${kand[0].patient} nicht. Es gibt ${liste(zeigen)}. ${kand.length > 1 ? "Welchen Plan meinen Sie?" : "Meinen Sie den?"}`
+        ? `${artFehlt}: einen solchen Plan finde ich für ${kand[0].patient} nicht. Es gibt ${liste(zeigen)}. ${kand.length > 1 ? "Welchen Plan meinst du?" : "Meinst du den?"}`
         : keiner
-          ? `Einen solchen Plan finde ich für ${kand[0].patient} nicht. Es gibt ${liste(zeigen)}. Welchen Plan meinen Sie?`
-          : `Für ${kand[0].patient} gibt es ${liste(zeigen)}. Welchen Plan meinen Sie?`,
+          ? `Einen solchen Plan finde ich für ${kand[0].patient} nicht. Es gibt ${liste(zeigen)}. Welchen Plan meinst du?`
+          : `Für ${kand[0].patient} gibt es ${liste(zeigen)}. Welchen Plan meinst du?`,
     } };
   }
   return mitDavor({ ziel: kand[0] });
@@ -503,7 +503,7 @@ export async function planStattHkp(clientId, b = {}, d = {}) {
   const frage = String(b.frage || "").trim();
   // Antwort auf "Welchen Plan meinen Sie?" ("der zweite", "der mit Zahn 46"): gewählt wird aus den eben genannten Plänen.
   if (hint && wahlOffenVon(clientId)) return lesefertig(await planSprache(clientId, { text: [frage, hint].filter(Boolean).join(" – "), nurLesen: true }, d));
-  // Antwort auf "Wen meinen Sie?" unter Namensvettern, auch wenn sie als Hinweis kommt (name "Meier", hinweis "Sabine").
+  // Antwort auf "Wen meinst du?" unter Namensvettern, auch wenn sie als Hinweis kommt (name "Meier", hinweis "Sabine").
   const gemeint = personGemeint(clientId, name, hint);
   if (gemeint) return lesefertig(await planSprache(clientId, { name: gemeint, text: frage || UEBERBLICK, nurLesen: true, ...(frage ? {} : { ohneBeschreibung: true }) }, d));
   if (!name && hint && !wahlOffenVon(clientId) && patientOffenVon(clientId)) {
@@ -586,10 +586,10 @@ async function schreiben(clientId, z, plan, basisStand, d, { betrag, pvs, was })
     if (r.ok) return { ok: true, stand: r.stand };
     return { ok: false, meldung: r.grund === "abgeholt"
       ? `PlanR hat den Entwurf gerade übernommen${r.nummer ? ` als ${r.nummer}` : ""}, geändert habe ich nichts. Bitte den Planer einmal öffnen, dann mache ich es dort.`
-      : r.grund === "veraltet" ? "Der Entwurf wurde gerade geändert. Bitte sagen Sie es noch einmal." : "Den Entwurf konnte ich nicht ändern. Er ist unverändert." };
+      : r.grund === "veraltet" ? "Der Entwurf wurde gerade geändert. Bitte sag es noch einmal." : "Den Entwurf konnte ich nicht ändern. Er ist unverändert." };
   }
   const r = await planr(clientId, "/api/intern/plan", { body: { modul: z.modul, nummer: z.nummer, plan, betrag, ...(pvs ? { pvs } : {}), basis: basisStand }, ms: 15000 });
-  if (!r.ok) return { ok: false, meldung: r.veraltet ? "Der Plan wurde gerade in PlanR geändert. Bitte sagen Sie es noch einmal." : r.meldung || "Speichern in PlanR hat nicht geklappt. Der Plan ist unverändert." };
+  if (!r.ok) return { ok: false, meldung: r.veraltet ? "Der Plan wurde gerade in PlanR geändert. Bitte sag es noch einmal." : r.meldung || "Speichern in PlanR hat nicht geklappt. Der Plan ist unverändert." };
   return { ok: true, stand: r.stand };
 }
 

@@ -103,7 +103,7 @@ test("Planart ohne passenden Plan: die Pläne des Patienten stehen zur Wahl, kei
     assert.deepEqual([...r.plaene].sort(), ["privat-kb|KB-2026-0032", "privat-par|PAR-2026-0031"]);
     assert.deepEqual(r.auswahl[0].werte, r.plaene);
     assert.equal(r.auswahl[0].feld, "plan");
-    assert.match(r.message, /einen solchen Plan finde ich für Petra Privattest nicht\. Es gibt .+ Welchen Plan meinen Sie\?$/);
+    assert.match(r.message, /einen solchen Plan finde ich für Petra Privattest nicht\. Es gibt .+ Welchen Plan meinst du\?$/);
   }
   assert.equal(gefragt.length, vorher, "ohne gewählten Plan läuft kein Zug");
   // Ein einziger Plan anderer Art wird ebenfalls nur angeboten.
@@ -112,7 +112,7 @@ test("Planart ohne passenden Plan: die Pläne des Patienten stehen zur Wahl, kei
     const einer = await planSprache(CID, { name: "Privattest", planart: "hkp", text: "Was kostet das?" }, d);
     assert.equal(einer.rueckfrage, "plan_wahl", einer.message);
     assert.deepEqual(einer.plaene, ["privat-par|PAR-2026-0031"]);
-    assert.match(einer.message, /Meinen Sie den\?$/);
+    assert.match(einer.message, /Meinst du den\?$/);
     assert.equal(gefragt.length, vorher);
   } finally {
     lager.get("privat-kb|KB-2026-0032").weg = false;

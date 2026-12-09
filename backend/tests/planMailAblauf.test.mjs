@@ -199,12 +199,35 @@ test("nach der Vorschau geändert, dann Ja: das PDF ist älter als der Plan; Cla
   assert.equal(x.gesendet.length, 0);
 });
 
-test("ein Plan von mehreren hat kein aktuelles PDF: ehrlich sagen, nichts anlegen, nichts schicken", async () => {
-  const x = praxis({ wahl: { passend: [0, 1], mehrere: true, sicher: true }, ohnePdf: ["ZE-4"] });
+test("ein Plan von mehreren hat kein aktuelles PDF: Clara nennt ihn mit Grund und bietet die anderen an (09.12.2026)", async () => {
+  const x = praxis({ wahl: { passend: [0, 1, 2], mehrere: true, sicher: true }, ohnePdf: ["ZE-4"] });
+  const v = await planMailAblauf(CID, { name: "Erika Beispiel", plan: "alle drei Kostenvoranschläge" }, x.d);
+  assert.equal(v.vorschau, true);
+  assert.deepEqual(v.plaene, ["privat-impl|IMPL-9", "hkp|H-41"]);
+  assert.match(v.message, /^Kostenvoranschlag Zahnersatz vom 1\.12\. \(Krone an 36\) kann ich noch nicht als PDF anhängen: Das PDF in PlanR ist älter als der Plan\. Bitte den Plan einmal in PlanR öffnen\. Die anderen kann ich schon schicken\. Ich würde Erika Beispiel 2 Pläne in einer Mail schicken/);
+  assert.equal(x.gesendet.length, 0, "die Vorschau schickt nichts");
+  const s = await planMailAblauf(CID, { senden: true, caseId: v.caseId }, x.d);
+  assert.equal(s.sent, true);
+  assert.equal(x.gesendet[0].attachments.length, 2);
+});
+
+test("hat keiner der gewählten Pläne ein PDF: ehrlich sagen, nichts anlegen, nichts schicken", async () => {
+  const x = praxis({ wahl: { passend: [0, 1], mehrere: true, sicher: true }, ohnePdf: ["ZE-4", "IMPL-9"] });
   const v = await planMailAblauf(CID, { name: "Erika Beispiel", plan: "beide Kostenvoranschläge" }, x.d);
   assert.notEqual(v.vorschau, true);
-  assert.match(v.message, /Kostenvoranschlag Zahnersatz vom 1\.12\. \(Krone an 36\) kann ich noch nicht als PDF anhängen: .* Geschickt habe ich nichts\.$/);
+  assert.match(v.message, /Als PDF kann ich sie noch nicht anhängen\. .*Kostenvoranschlag Zahnersatz vom 1\.12\. \(Krone an 36\): Das PDF .* Geschickt habe ich nichts\.$/);
   assert.equal(x.faelle.size, 0);
+});
+
+test("Antwort auf Claras Rückfrage, welcher Plan: sie geht mit der Beschreibung an die Planwahl (09.12.2026)", async () => {
+  const x = praxis({ wahl: (b) => (/alle zusammen/i.test(b) ? { passend: [0, 1], mehrere: true, sicher: true } : { passend: [0, 1], sicher: false }) });
+  const r = await planMailAblauf(CID, { name: "Erika Beispiel", plan: "alle Kostenvoranschläge" }, x.d);
+  assert.equal(r.rueckfrage, "plan_wahl");
+  const v = await planMailAblauf(CID, { name: "Erika Beispiel", plan: "alle Kostenvoranschläge", antwort: "Alle zusammen in einer Mail, bitte." }, x.d);
+  assert.equal(x.gefragt.at(-1).beschreibung, "alle Kostenvoranschläge (Auf Claras Rückfrage, welchen Plan sie schicken soll, sagte er: „Alle zusammen in einer Mail, bitte.“)");
+  assert.deepEqual(x.gefragt.at(-1).genannt, [0, 1]);
+  assert.equal(v.vorschau, true);
+  assert.equal(v.plaene.length, 2);
 });
 
 test("nur der frische Entwurf im Eingang: Clara sagt, woran es liegt, und fragt nicht nach dem Patienten", async () => {

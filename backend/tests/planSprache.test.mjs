@@ -62,7 +62,7 @@ const faktor = () => S.blick("privat-par", lager.get("privat-par|PAR-2026-0007")
 
 test("mehrere Pläne desselben Patienten: Clara fragt, welcher gemeint ist", async () => {
   const r = await planSprache(CID, { name: "Frau Privattest", text: "Was kostet das?" }, d);
-  assert.match(r.message, /Welchen Plan meinen Sie/);
+  assert.match(r.message, /Welchen Plan meinst du/);
   assert.match(r.message, /Parodontologie/);
   assert.match(r.message, /Schiene/);
 });

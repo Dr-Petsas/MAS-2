@@ -291,8 +291,8 @@ const LUECKE = "Alle übrigen nehme ich als vorhanden auf, nicht genannte Weishe
 export function neuFrage(kiefer, pvsName, vorweg = "") {
   const wo = kiefer.length === 1 ? `im ${KIEFER_NAME[kiefer[0]]}` : "im Ober- und Unterkiefer";
   const danach = pvsName
-    ? `Bevor ich ihn nach ${pvsName} übertrage, lese ich ihn Ihnen zur Freigabe vor.`
-    : "Ich lese Ihnen danach alles zur Kontrolle vor.";
+    ? `Bevor ich ihn nach ${pvsName} übertrage, lese ich ihn dir zur Freigabe vor.`
+    : "Ich lese dir danach alles zur Kontrolle vor.";
   return `${vorweg}Dann nehme ich den Befund jetzt neu auf: Welche Zähne fehlen ${wo}, welche sind überkront, welche brauchen eine Krone `
     + `und welche sind nicht erhaltungswürdig? ${LUECKE} ${danach}`;
 }
@@ -306,7 +306,7 @@ export function quelleFrage(patient, { p, l, gesagt = false }) {
   if (p?.ok) wahl.push(`den aktuellen aus ${p.pvs}${pvsDatum(p)}`);
   if (l) wahl.push(`den aus Lenas Erstuntersuchung vom ${datumDe(l.datum)}`);
   const vorweg = p && !p.ok ? pvsFehler(p) : "";
-  if (gesagt) return `${vorweg}Sie haben Zähne genannt. Soll ich damit ${wahl.join(" oder ")} ergänzen – oder ist das ein neuer, vollständiger Befund?`;
+  if (gesagt) return `${vorweg}Du hast Zähne genannt. Soll ich damit ${wahl.join(" oder ")} ergänzen – oder ist das ein neuer, vollständiger Befund?`;
   return `${vorweg}Welchen Befund nehme ich für ${patient.label}: ${wahl.join(" oder ")} – oder nehmen wir einen neuen Befund auf?`;
 }
 
@@ -356,7 +356,7 @@ export async function befundErmitteln(clientId, patient, {
     if (alter > BEFUND_MAX_ALTER_TAGE && !bestaetigt && !hat(spoken)) {
       return {
         ok: false, grund: "befund_alt", datum: l.datum, pvsName: pvsName || "", ...stand,
-        frage: `Der letzte Befund von ${patient.label} ist vom ${datumDe(l.datum)}. Gilt der noch, oder nennen Sie mir den aktuellen Befund?`,
+        frage: `Der letzte Befund von ${patient.label} ist vom ${datumDe(l.datum)}. Gilt der noch, oder nennst du mir den aktuellen Befund?`,
       };
     }
     const r = befundAusLena01(l.teeth);

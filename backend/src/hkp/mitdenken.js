@@ -77,7 +77,7 @@ export function planartKorrigieren(planart, versorgung, befund) {
       hinweis: "Im genannten Kiefer steht kein Implantat. Sollen sie erst gesetzt werden: hkp_fall_rechnen. Stehen sie schon: Zähne per hkp_befund eintragen, dann Zahnersatz mit planart kasse oder privat.",
       antwort: {
         ok: true, rueckfrage: "fall", stimme: "daten",
-        message: "Im Befund stehen dort noch keine Implantate. Sollen sie erst gesetzt werden, rechne ich Chirurgie und Versorgung zusammen. Stehen sie schon, nennen Sie mir die Zähne.",
+        message: "Im Befund stehen dort noch keine Implantate. Sollen sie erst gesetzt werden, rechne ich Chirurgie und Versorgung zusammen. Stehen sie schon, nenn mir die Zähne.",
       },
     };
   }

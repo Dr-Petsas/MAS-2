@@ -151,10 +151,10 @@ export function vetternFrage(kandidaten, { erneut = false } = {}) {
   const pool = kandidaten.slice(0, ORDINAL.length);
   const aufzaehlung = pool.map((p, i) => `${ORDINAL[i]} ${vetterLabel(p, pool)}`).join("; ");
   if (erneut) {
-    return `Die Namen klingen gleich, deshalb brauche ich den Unterschied: ${aufzaehlung}. Welchen meinen Sie – den ersten oder den zweiten, oder nennen Sie den Jahrgang?`;
+    return `Die Namen klingen gleich, deshalb brauche ich den Unterschied: ${aufzaehlung}. Welchen meinst du – den ersten oder den zweiten, oder nennst du mir den Jahrgang?`;
   }
   const anzahl = pool.length === 2 ? "zwei" : zahlWort(pool.length);
-  return `Vorsicht, in der Kartei gibt es ${anzahl} gleich klingende Einträge: ${aufzaehlung}. Welchen meinen Sie?`;
+  return `Vorsicht, in der Kartei gibt es ${anzahl} gleich klingende Einträge: ${aufzaehlung}. Welchen meinst du?`;
 }
 
 /** Wahl per Jahrgang ("der von 1972") oder "ohne Geburtsdatum" */

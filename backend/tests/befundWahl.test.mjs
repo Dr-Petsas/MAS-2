@@ -88,7 +88,7 @@ test("neu: erst die Frage mit Freigabe-Hinweis, dann der ganze Kiefer fuer Damps
   const frage = await befundErmitteln("x", PATIENT, { kiefer: "OK", quelle: "neu", pvs: pvsOk, lena: keiner, ausAuftrag: "15 fehlt" });
   assert.equal(frage.grund, "befund_fehlt");
   assert.match(frage.frage, /im Oberkiefer/);
-  assert.match(frage.frage, /nach Dampsoft übertrage, lese ich ihn Ihnen zur Freigabe vor/);
+  assert.match(frage.frage, /nach Dampsoft übertrage, lese ich ihn dir zur Freigabe vor/);
   const r = await befundErmitteln("x", PATIENT, {
     kiefer: "OK", kieferListe: ["OK"], quelle: "neu", gesprochen: "es fehlen 16 und 17 und 15 ist überkront", pvsName: "Dampsoft", lena: keiner, pvs: keiner,
   });

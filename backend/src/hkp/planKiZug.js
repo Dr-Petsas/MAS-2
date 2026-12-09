@@ -122,7 +122,7 @@ export async function planKiZug(b = {}) {
   // Hat der Korrekturlauf nur Unzulaessiges vorgeschlagen, gilt die Ankuendigung des Modells nicht.
   const leer = ergebnis.pruefung && !ergebnis.frage && !ergebnis.schritte.length && ergebnis.verworfen.length > 0;
   const antwortText = angekuendigt(ergebnis)
-    ? "Das habe ich nicht in einen zulässigen Schritt für diesen Plan umsetzen können. Am Plan ist nichts geändert. Bitte sagen Sie es noch einmal mit Zahn und gewünschter Versorgung."
+    ? "Das habe ich nicht in einen zulässigen Schritt für diesen Plan umsetzen können. Am Plan ist nichts geändert. Bitte sag es noch einmal mit Zahn und gewünschter Versorgung."
     : ohneSchritt(ergebnis)
     ? `${ergebnis.antwort} Am Plan ist damit nichts geändert.`
     : leer ? "Dafür habe ich keinen zulässigen Schritt gefunden. Am Plan habe ich nichts geändert." : ergebnis.antwort;

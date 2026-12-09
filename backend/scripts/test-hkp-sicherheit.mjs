@@ -44,7 +44,7 @@ check("Wahl verfaellt nach 10 min", !vetterSchonGewaehlt(wahl, PETSAS, Date.now(
 
 const frage = vetternFrage([PETSAS, PETZAS]);
 check("Rueckfrage nennt Jahrgang und fehlendes Geburtsdatum",
-  frage.includes("Jahrgang neunzehnhundertachtundsechzig") && frage.includes("ohne Geburtsdatum") && frage.includes("Welchen meinen Sie?"), frage);
+  frage.includes("Jahrgang neunzehnhundertachtundsechzig") && frage.includes("ohne Geburtsdatum") && frage.includes("Welchen meinst du?"), frage);
 
 // --- Vorlesen ---
 const zaehne = Object.fromEntries(["14", "15", "16", "17", "18", "24", "25", "26", "27", "28"].map((z) => [z, { B: "f" }]));

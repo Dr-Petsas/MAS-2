@@ -64,7 +64,7 @@ test("/tools/plan-ki: drei HKPs eines Tages kommen als drei verschiedene Punkte,
   assert.equal(zu["hkp|a"], "Heil- und Kostenplan vom 29.11., Krone 16, 18:09 Uhr");
   assert.equal(zu["hkp|b"], "Heil- und Kostenplan vom 29.11., Krone 16, 19:12 Uhr, Eigenanteil 194,18 €");
   assert.equal(zu["hkp|c"], "Heil- und Kostenplan vom 29.11., Krone 16, 19:12 Uhr, Eigenanteil 195,18 €");
-  assert.match(r.message, /Welchen Plan meinen Sie\?$/);
+  assert.match(r.message, /Welchen Plan meinst du\?$/);
   assert.match(r.message, /18:09 Uhr/);
   _setzen();
 });

@@ -440,7 +440,7 @@ test("Live 05.11.2026: Diktat ohne Modell wird nicht geraten, Korrektur ohne Aen
 
   const langsam = await ruf(DIKTAT_ZU_LANGSAM);
   assert.equal(langsam.rueckfrage, "befund_fehlt", langsam.message);
-  assert.match(langsam.message, /nicht sicher verstanden\. Können Sie ihn mir bitte noch einmal sagen\?$/);
+  assert.match(langsam.message, /nicht sicher verstanden\. Kannst du ihn mir bitte noch einmal sagen\?$/);
   await kurz();
   assert.equal(aenderungen.length, 0, "kein geratener Befund im Zahnschema");
 

@@ -120,9 +120,16 @@ export async function planMailAblauf(clientId, b = {}, d = {}) {
   // Die Antwort auf "für welchen Patienten?" nennt oft nur den Namen: was er davor über den Plan gesagt hat, gilt weiter.
   // Nennt die Antwort selbst etwas zum Plan ("An Herrn Meier, alle drei."), gelten beide Sätze zusammen; welcher zählt,
   // entscheidet die Planwahl am Wortlaut.
-  const beschreibung = eigen && davor?.beschreibung && eigen !== davor.beschreibung
+  const grund = eigen && davor?.beschreibung && eigen !== davor.beschreibung
     ? `${davor.beschreibung} (Auf die Rückfrage, für welchen Patienten, sagte er: „${eigen}“)`
     : eigen || davor?.beschreibung || "";
+  // Seine Antwort auf Claras Rückfrage, welcher Plan (Gespräch 09.12.2026, 17:45: "Alle zusammen in einer Mail, bitte."
+  // kam nie an, Clara fragte viermal dasselbe). Sie gilt zusammen mit dem, was er davor gesagt hat; welche Pläne
+  // gemeint sind, entscheidet die Planwahl an den eben genannten Plänen.
+  const antwort = String(b.antwort || "").trim();
+  const beschreibung = antwort && antwort !== grund
+    ? `${grund ? `${grund} ` : ""}(Auf Claras Rückfrage, welchen Plan sie schicken soll, sagte er: „${antwort.slice(0, 300)}“)`
+    : grund;
   // An wen es geht, hat er im Satz davor gesagt ("Schick mir mal den Schienenplan." – "Für welchen Patienten?" – "Den von
   // Herrn Meier."); das gilt weiter, auch wenn die Antwort den Plan noch einmal nennt. Die Vorschau nennt die Adresse.
   const anMich = b.anMich === true || (davor?.anMich === true && b.andereAdresse !== true);
@@ -166,15 +173,25 @@ export async function planMailAblauf(clientId, b = {}, d = {}) {
   // Der Faden in die andere Richtung: nach der Vorschau für genau einen Plan ist er der eben besprochene
   // ("mach ihn vorher noch hundert Euro teurer" braucht dann weder Patient noch Plan).
   if (gewaehlt.length === 1) d.planMerken?.(plaene[gewaehlt[0]].kennung);
-  const teile = gewaehlt.map((n) => ({ p: plaene[n], satz: planSprechen(plaene[n], wahl.versorgung[n]) }));
-  const planSatz = vorschauSatz(teile.map((t) => t.satz));
-  for (const t of teile) {
+  const alleTeile = gewaehlt.map((n) => ({ p: plaene[n], satz: planSprechen(plaene[n], wahl.versorgung[n]) }));
+  const ohneDatei = [];
+  for (const t of alleTeile) {
     if (t.p.modul === "hkp") continue;
     const da = await d.pdfPruefen(t.p.modul, t.p.nummer);
-    if (!da.ok) {
-      return _du({ ok: false, message: `Gefunden habe ich ${planSatz} für ${patient}. ${teile.length > 1 ? `${t.satz} kann ich` : "Als PDF kann ich ihn"} noch nicht ${teile.length > 1 ? "als PDF " : ""}anhängen: ${da.meldung} Geschickt habe ich nichts.` });
-    }
+    if (!da.ok) ohneDatei.push({ ...t, meldung: da.meldung });
   }
+  if (ohneDatei.length && ohneDatei.length === alleTeile.length) {
+    const satz = vorschauSatz(alleTeile.map((t) => t.satz));
+    const gruende = ohneDatei.length > 1 ? ohneDatei.map((t) => `${t.satz}: ${t.meldung}`).join(" ") : ohneDatei[0].meldung;
+    return _du({ ok: false, message: `Gefunden habe ich ${satz} für ${patient}. ${ohneDatei.length > 1 ? "Als PDF kann ich sie noch nicht anhängen." : "Als PDF kann ich ihn noch nicht anhängen:"} ${gruende} Geschickt habe ich nichts.` });
+  }
+  // Gespräch 09.12.2026, 17:46: drei Pläne in einer Mail, einer hatte kein passendes PDF. Clara schickte keinen und sagte
+  // jedes Mal nur, woran es beim einen liegt. Jetzt nennt sie den einen mit Grund und bietet die anderen schon an.
+  const teile = alleTeile.filter((t) => !ohneDatei.some((f) => f.p === t.p));
+  const planSatz = vorschauSatz(teile.map((t) => t.satz));
+  const ohnePdf = ohneDatei.length
+    ? `${aufzaehlen(ohneDatei.map((t) => t.satz))} kann ich noch nicht als PDF anhängen: ${ohneDatei.map((t) => t.meldung).join(" ")} `
+    : "";
 
   // Eigener Vorgang je Plan-Mail: Anhang, Adresse und Entwurf gehoeren nur zu diesem Auftrag.
   let subject = { name: patient, matchStatus: "unmatched", matchMethod: null };
@@ -237,6 +254,7 @@ export async function planMailAblauf(clientId, b = {}, d = {}) {
       ? `Ich würde ${an} ${teile.length} Pläne${anMich ? ` von ${subject.name}` : ""} in einer Mail schicken, an ${to}: ${liste}. ${sollIch}`
       : `Ich würde ${an} ${planSatz}${anMich ? ` von ${subject.name}` : ""} schicken, an ${to}. ${sollIch}`;
   }
+  if (ohnePdf) message = `${ohnePdf}${teile.length > 1 ? "Die anderen" : "Den anderen"} kann ich schon schicken. ${message}`;
   if (!acc && konten.length > 1) message += ` Über welches Postfach soll die Mail gehen: ${aufzaehlenOder(d.kontenSprechen(konten))}? Bitte auf dem Handy antippen.`;
   return _du({
     ok: true, caseId, vorschau: true, plan: eintrag.kennung, plaene: eintrag.kennungen, ...(to ? { to } : { needRecipient: true }),

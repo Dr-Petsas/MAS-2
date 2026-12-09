@@ -78,16 +78,21 @@ const SYSTEM_TEILE = [
   + "Schreib zuerst jedes Merkmal einzeln in merkmal, mit seinen Worten; ein Plan passt nur, wenn JEDES Merkmal auf ihn "
   + "zutrifft. Nennt er eine Planart beim Namen (Zahnersatzplan, Implantatplan, Schienenplan, Kassenplan, Privatplan), zählt "
   + "zuerst die Planart in der Kopfzeile: gibt es Pläne dieser Planart, passen nur sie (ein Implantatplan ist kein "
-  + "Zahnersatzplan, auch wenn eine Krone darin steht).",
+  + "Zahnersatzplan, auch wenn eine Krone darin steht). Jede Schiene (Knirscherschiene, Schnarchschiene, Protrusionsschiene, "
+  + "UKPS) ist ein Schienenplan.",
   "3. mehrere ist true nur, wenn der Arzt ausdrücklich mehr als einen Plan in dieser einen E-Mail will (\"alle Pläne\", "
   + "\"beide\", \"alle drei\", \"die Kostenvoranschläge\", \"den Implantatplan und den Zahnersatzplan\", \"alle zusammen\"). "
-  + "Dann stehen in passend genau die gemeinten Pläne. Sonst ist mehrere false.",
+  + "Dann stehen in passend genau die gemeinten Pläne. Zählt er mehrere Pläne auf (\"Implantat 37, Krone 37 und die "
+  + "Schiene\"), beschreibt jedes Merkmal EINEN der Pläne: passend sind die Pläne, die er so aufzählt, nicht nur Pläne, auf "
+  + "die alle Merkmale zugleich zutreffen. Sonst ist mehrere false.",
   "4. sicher ist true nur, wenn kein Zweifel bleibt, welche Pläne gemeint sind: bei mehrere=false genau ein Plan, bei "
   + "mehrere=true genau die genannten. Bei jedem Zweifel false: lieber nachfragen, als einem Patienten den falschen Plan "
   + "zu schicken.",
   "5. Steht unten \"Zuletzt besprochen\" und der Arzt beschreibt keinen Plan oder sagt nur \"der Plan\", \"ihn\", \"den\" oder "
   + "\"diesen\", ist dieser Plan gemeint: passend ist nur er, sicher ist true. Steht unten, welche Pläne Clara eben genannt "
-  + "hat, beziehen sich \"der erste\", \"der zweite\", \"die ersten beiden\", \"der letzte\" auf diese Reihenfolge.",
+  + "hat, beziehen sich \"der erste\", \"der zweite\", \"die ersten beiden\", \"der letzte\" auf diese Reihenfolge. Antwortet er auf "
+  + "Claras Rückfrage mit \"alle\", \"beide\" oder \"alle zusammen\", sind die eben genannten Pläne gemeint, mehrere ist true, "
+  + "dazu jeder weitere Plan, den er davor selbst genannt hat; sicher ist dann true.",
   "Antworte nur mit JSON: {\"versorgung\": [\"...\" für jeden Plan in der Reihenfolge der Liste], \"merkmal\": [\"...\"], "
   + "\"passend\": [Nummern], \"mehrere\": true oder false, \"sicher\": true oder false}",
 ];
