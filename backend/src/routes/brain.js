@@ -33,6 +33,7 @@ import { enqueueBrainWrite } from "../brain/outbox.js";
 import { sendMail } from "../mail/mailbox.js";
 import { prepareCaseDraft } from "../mail/nadineAuto.js";
 import { auftragAngenommen, ladeAuftraege, meldeAuftrag } from "../brain/claraAuftraege.js";
+import { erledigeErinnerung, ladeErinnerungen, legeErinnerungAn } from "../brain/claraErinnerungen.js";
 import { buildLetterPdf, letterFilename, archiveLetter } from "../mail/letter.js";
 import { PUBLIC_BASE_URL, actorName, fmtDay, nurAngemeldet, renderArgs, resolveAnsweredEvent, resolveClientId } from "./_shared.js";
 
@@ -786,6 +787,51 @@ router.post("/brain/clara-auftraege/:id/melden", async (req, res) => {
   }
 });
 
+
+// Eigene Erinnerungen (Michael 09.12.2026, Handy /notiz, Reiter "Für mich"). Additiv, eigenes Format.
+// GET ?wer=Name: die offenen Erinnerungen dieser Person (ohne wer: keine).
+router.get("/brain/erinnerungen", async (req, res) => {
+  try {
+    const clientId = resolveClientId(req);
+    if (!(await assertAppEnabled(clientId, "clara"))) {
+      return res.status(403).json({ error: "clara_not_entitled", clientId });
+    }
+    const erinnerungen = await ladeErinnerungen(clientId, { wer: String(req.query?.wer || "") });
+    res.json({ ok: true, clientId, erinnerungen });
+  } catch (e) {
+    res.status(400).json({ error: String(e?.message || e) });
+  }
+});
+
+// Neue Erinnerung. Body: { text, von }.
+router.post("/brain/erinnerungen", async (req, res) => {
+  try {
+    const clientId = resolveClientId(req);
+    if (!(await assertAppEnabled(clientId, "clara"))) {
+      return res.status(403).json({ error: "clara_not_entitled", clientId });
+    }
+    const out = await legeErinnerungAn(clientId, { text: req.body?.text, von: req.body?.von });
+    if (!out.ok) return res.status(400).json({ ok: false, ...out });
+    res.status(201).json({ ok: true, clientId, ...out });
+  } catch (e) {
+    res.status(400).json({ error: String(e?.message || e) });
+  }
+});
+
+// Abhaken (Handy: Löschen; Clara: erledigt). Body: { by, fuer? } – fuer = die Person, mit der Clara spricht.
+router.post("/brain/erinnerungen/:id/erledigt", async (req, res) => {
+  try {
+    const clientId = resolveClientId(req);
+    if (!(await assertAppEnabled(clientId, "clara"))) {
+      return res.status(403).json({ error: "clara_not_entitled", clientId });
+    }
+    const out = await erledigeErinnerung(clientId, req.params.id, { by: req.body?.by, fuer: req.body?.fuer });
+    if (!out.ok) return res.status(out.reason === "not_found" ? 404 : 400).json({ ok: false, ...out });
+    res.json({ ok: true, clientId, ...out });
+  } catch (e) {
+    res.status(400).json({ error: String(e?.message || e) });
+  }
+});
 
 // Open a case manually. Body: { subject?, topic?, title?, priority?, createdBy?, text? }.
 router.post("/brain/cases", async (req, res) => {
