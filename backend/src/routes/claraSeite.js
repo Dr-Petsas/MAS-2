@@ -12,6 +12,9 @@ import { ladeVorgaben, ladeVorlagen, setzeVorlage } from "../brain/notizVorlagen
 import { aktiveMandanten } from "../tenants.js";
 import { ladeLisaIdentitaet } from "../lisa/identitaet.js";
 import { resolveClientId } from "./_shared.js";
+import { behandlerErgaenzen } from "../brain/behandlerZuordnung.js";
+import { loadBooking, resolveCalendar } from "../clara/booking.js";
+import { getOperator } from "../clara/sessions.js";
 
 const router = express.Router();
 
@@ -44,6 +47,23 @@ router.get("/brain/tagesliste", async (req, res) => {
     const nowMs = Date.now();
     const endOfDayMs = endeDesTagesBerlin(date);
     const liste = await ladeTagesliste(clientId, { nowMs, endOfDayMs, startOfDayMs: endOfDayMs - 24 * 3_600_000 + 1, heute: date, mitQm: req.query?.qm === "1" });
+    // ?behandler=1 (Clara am Handy, Michael 09.12.2026): jede Patienten-Zeile sagt, fuer welchen Behandler der Anruf
+    // war (genannt, Patient, Telefonnummer -> Kartei -> Termine) und ob er dem Sprechenden gilt. Ohne den Parameter
+    // bleibt die Antwort wie bisher. Hoechstens 2,5 Sekunden; sonst kommt die Liste ohne Zuordnung.
+    if (req.query?.behandler === "1") {
+      const zuordnung = await Promise.race([
+        (async () => {
+          const booking = await loadBooking(clientId).catch(() => null);
+          const op = await getOperator(clientId).catch(() => null);
+          const opName = String(op?.doctorName || op?.name || "").trim();
+          const eigen = booking && opName ? resolveCalendar(booking, opName) : null;
+          const r = await behandlerErgaenzen(clientId, [liste.patienten || []], { booking, eigenerKalender: eigen?.id || "" });
+          return r ? { patienten: r[0], eigenerKalender: eigen?.name || null } : null;
+        })(),
+        new Promise((ok) => setTimeout(() => ok(null), 2500)),
+      ]).catch(() => null);
+      if (zuordnung) Object.assign(liste, { patienten: zuordnung.patienten, eigenerBehandler: zuordnung.eigenerKalender, behandlerZugeordnet: true });
+    }
     // Aufnahme und Wortlaut eines Anrufs liegen im CallR der Plattform; die Seite verweist nur dorthin.
     const callrUrl = `${(process.env.PLATFORM_WEB_URL || "https://docgenda.web.app").trim().replace(/\/+$/, "")}/phoneCalls`;
     res.json({ ok: true, clientId, date, ...liste, callrUrl });
