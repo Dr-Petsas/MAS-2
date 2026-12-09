@@ -2098,6 +2098,25 @@
     els.enableBtn.addEventListener("click", tryPlayAudio);
     els.chatEnableBtn?.addEventListener("click", tryPlayAudio);
 
+    // Direkt verbinden (Michael 09.12.2026: "Die App muss ohne Antippen funktionieren"):
+    // Gekoppeltes Handy, App sichtbar, Sprachmodus -> beim Oeffnen, beim Oeffnen aus einer
+    // Mitteilung und beim Zurueckkommen aus dem Hintergrund sofort mit Clara verbinden.
+    // Nach dem Auflegen bleibt es still, bis die App wieder in den Vordergrund kommt.
+    // ?tippen=1 schaltet es fuer einen Aufruf ab. Laesst das Handy den Ton nicht von selbst
+    // zu, erscheint wie bisher der Knopf zum Einschalten des Tons.
+    const AUTO_VERBINDEN = qs.get("tippen") !== "1";
+    function autoVerbinden() {
+      if (!AUTO_VERBINDEN || !clientId || !device || device.clientId !== clientId) return;
+      if (document.visibilityState !== "visible") return;
+      if (connecting || connected || phase === "connecting" || phase === "live") return;
+      if (chatUi.getMode() === "chat") return;
+      connect();
+    }
+    setTimeout(autoVerbinden, 300);
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible") setTimeout(autoVerbinden, 300);
+    });
+
     if (proofFromUrl && clientId) {
       fetch(`/clara/proof/${encodeURIComponent(clientId)}/${encodeURIComponent(proofFromUrl)}.svg`)
         .then((r) => r.ok ? r.text() : null)
