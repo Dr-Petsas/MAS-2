@@ -60,6 +60,26 @@ export async function planMailAblauf(clientId, b = {}, d = {}) {
   const waehlen = d.waehlen || planWaehlen;
   for (const [k, e] of _offen) if (Date.now() - e.at > _MS) _offen.delete(k);
 
+  // Postfach per Sprache (Gespraech 09.12.2026, 22:47): der Arzt nennt es ("ueber das Postfach Dr. Petsas"), statt auf dem
+  // Handy zu tippen. Es gilt dem offenen Vorgang; ohne caseId oder ohne Wahl bleibt alles wie bisher (rein zusaetzlich).
+  const gesagtesPostfach = async () => {
+    if (!String(b.postfach || "").trim() || konten.length < 2 || !d.absenderAusAuftrag) return null;
+    const acc = await d.absenderAusAuftrag(`Die Mail soll über das Postfach ${String(b.postfach).slice(0, 120)} gehen.`, konten).catch(() => null);
+    if (acc && d.absenderMerken) await d.absenderMerken(op?.id, acc).catch(() => {});
+    return acc;
+  };
+  if (b.senden !== true && b.postfach && b.caseId) {
+    const caseId = String(b.caseId).trim();
+    const eintrag = _offen.get(`${clientId}|${caseId}`);
+    if (!eintrag) return _du({ ok: false, message: "Ich habe gerade keinen Plan zum Senden vorbereitet. Sag mir bitte noch einmal, welchen Plan ich wem schicken soll." });
+    const acc = await gesagtesPostfach();
+    if (!acc) return _du({ ok: false, vorschau: true, caseId, needSender: true, message: `Das Postfach habe ich nicht erkannt. Zur Wahl stehen ${aufzaehlenOder(d.kontenSprechen(konten))}.` });
+    await d.setCaseAbsender(caseId, acc, { by }).catch(() => {});
+    eintrag.at = Date.now();
+    const sie = eintrag.anzahl > 1 ? "sie" : "ihn";
+    return _du({ ok: true, vorschau: true, caseId, message: `Gut, über ${d.kontenSprechen([acc])[0]}. Soll ich ${sie} jetzt ${eintrag.to ? `an ${eintrag.to} ` : ""}schicken?` });
+  }
+
   // --- Schritt 2: senden, nur die eben vorgelesene Vorschau ---
   if (b.senden === true) {
     const caseId = String(b.caseId || "").trim();
@@ -67,6 +87,11 @@ export async function planMailAblauf(clientId, b = {}, d = {}) {
     if (!eintrag) return _du({ ok: false, sent: false, message: "Ich habe gerade keinen Plan zum Senden vorbereitet. Sag mir bitte noch einmal, welchen Plan ich wem schicken soll." });
     let c = await d.getCase(caseId);
     if (!c) return _du({ ok: false, sent: false, message: "Den Entwurf finde ich nicht mehr. Geschickt habe ich nichts." });
+    const gewaehlt = await gesagtesPostfach();
+    if (gewaehlt) {
+      await d.setCaseAbsender(caseId, gewaehlt, { by }).catch(() => {});
+      c = { ...c, absenderKontoId: gewaehlt.id };
+    }
     if (c.status === "resolved" || c.status === "closed") return _du({ ok: false, sent: false, message: "Diesen Plan habe ich schon geschickt." });
     if (!c.draft?.subject && !c.draft?.body && eintrag.text) {
       await d.saveCaseDraft(caseId, { channel: "email", ...eintrag.text }, { by: "Nadine" }).catch(() => {});

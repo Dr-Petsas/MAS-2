@@ -4621,6 +4621,8 @@ router.post("/tools/plan-mailen", async (req, res) => {
       setStatus: (id, status, o) => setStatus(clientId, id, status, o),
       addUpdate: (id, o) => addUpdate(clientId, id, o),
       absenderFuerVorgang,
+      absenderAusAuftrag: (auftrag, k) => absenderAusAuftrag(auftrag, k),
+      absenderMerken: (opId, konto) => absenderMerken(clientId, opId, konto),
       letzterAbsender: (opId, k) => letzterAbsender(clientId, opId, k),
       empfaenger: (c, o) => empfaengerAufloesen(clientId, c, o),
       anhaenge: (c) => vorgangAnhaenge(clientId, c),

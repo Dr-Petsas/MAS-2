@@ -343,3 +343,43 @@ test("derselbe Plan heißt im ganzen Gespräch gleich, auch wenn die Planwahl ih
   const n = await planMailAblauf(CID, { name: "Erika Beispiel", plan: "den Zahnersatzplan" }, x.d);
   assert.match(n.message, /\(Keramikkrone an 36\)/, n.message);
 });
+
+test("Postfach per Sprache an die offene Vorschau: drei Pläne bleiben, kein neuer Vorgang, das Ja schickt über das genannte (09.12.2026, 22:47)", async () => {
+  const konten = [{ id: "k1", email: "praxis@example.org", label: "Praxis Haupt" }, { id: "k2", email: "chef@example.org", label: "Dr.Petsas" }];
+  const x = praxis({ wahl: { passend: [0, 1, 2], mehrere: true, sicher: true }, konten });
+  const gemerkt = [];
+  x.d.absenderAusAuftrag = async (auftrag, k) => (/petsas/i.test(auftrag) ? k[1] : /praxis/i.test(auftrag) ? k[0] : null);
+  x.d.absenderMerken = async (opId, konto) => { gemerkt.push(konto.id); };
+  const v = await planMailAblauf(CID, { name: "Erika Beispiel", plan: "alle drei" }, x.d);
+  assert.match(v.message, /Über welches Postfach soll die Mail gehen: Praxis Haupt oder Dr\.Petsas\?/);
+  const f = await planMailAblauf(CID, { caseId: v.caseId, postfach: "Doktor Petsas med-dent Klinik" }, x.d);
+  assert.equal(f.ok, true, f.message);
+  assert.equal(f.message, "Gut, über Dr.Petsas. Soll ich sie jetzt an erika@example.org schicken?");
+  assert.equal(x.faelle.size, 1, "kein neuer Vorgang");
+  assert.equal(x.gesendet.length, 0, "das Postfach allein schickt nichts");
+  const s = await planMailAblauf(CID, { senden: true, caseId: v.caseId }, x.d);
+  assert.equal(s.sent, true, s.message);
+  assert.deepEqual(x.gesendet.map((m) => [m.kontoId, m.attachments.length]), [["k2", 3]]);
+  assert.deepEqual(gemerkt, ["k2"]);
+});
+
+test("Postfach im Ja selbst ('ja, über die Praxis'): geht über das genannte", async () => {
+  const konten = [{ id: "k1", email: "praxis@example.org", label: "Praxis Haupt" }, { id: "k2", email: "chef@example.org", label: "Dr.Petsas" }];
+  const x = praxis({ konten });
+  x.d.absenderAusAuftrag = async (auftrag, k) => (/praxis/i.test(auftrag) ? k[0] : null);
+  const v = await planMailAblauf(CID, { name: "Erika Beispiel", plan: "den Implantatplan" }, x.d);
+  const s = await planMailAblauf(CID, { senden: true, caseId: v.caseId, postfach: "die Praxis" }, x.d);
+  assert.equal(s.sent, true, s.message);
+  assert.equal(x.gesendet[0].kontoId, "k1");
+});
+
+test("Postfach nicht erkannt: nichts geändert, die Wahl wird genannt", async () => {
+  const konten = [{ id: "k1", email: "praxis@example.org", label: "Praxis Haupt" }, { id: "k2", email: "chef@example.org", label: "Dr.Petsas" }];
+  const x = praxis({ konten });
+  x.d.absenderAusAuftrag = async () => null;
+  const v = await planMailAblauf(CID, { name: "Erika Beispiel", plan: "den Implantatplan" }, x.d);
+  const f = await planMailAblauf(CID, { caseId: v.caseId, postfach: "irgendwas" }, x.d);
+  assert.equal(f.needSender, true);
+  assert.match(f.message, /Zur Wahl stehen Praxis Haupt oder Dr\.Petsas/);
+  assert.equal(x.gesendet.length, 0);
+});
