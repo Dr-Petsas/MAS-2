@@ -222,9 +222,48 @@ export function planSprechen(p, versorgung) {
 
 const aufzaehlen = (xs) => (xs.length <= 1 ? xs.join("") : `${xs.slice(0, -1).join(", ")} und ${xs[xs.length - 1]}`);
 
-/** Rückfrage, wenn nicht genau ein Plan sicher passt (Du-Form, Clara duzt). */
-export function rueckfrage(patient, plaene, wahl) {
-  const zeigen = (idx) => idx.slice(0, 4).map((i) => planSprechen(plaene[i], wahl.versorgung[i]));
+// Kurze Namen (Michael 09.12.2026: "7 oder 8 mal die kompletten Titel mit Erstellungsdatum vorgelesen. Da nutzt man
+// kürzere Bezüge, die relativ sind. Der Implantat-Plan ..."). Aus der Planart, die PlanR vergibt, nicht aus dem Satz des Arztes.
+const KURZ = [
+  [/implant/i, "Implantatplan"], [/zahnersatz/i, "Zahnersatzplan"], [/schiene|aufbiss/i, "Schienenplan"],
+  [/parodont|par/i, "PAR-Plan"], [/heil- und kostenplan|hkp/i, "HKP"], [/kieferorth|kfo/i, "KFO-Plan"],
+  [/kons/i, "Kons-Plan"],
+];
+export function kurzName(p) {
+  const art = String(p?.planart || p?.satz || "");
+  return KURZ.find(([m]) => m.test(art))?.[1] || "";
+}
+// Welche Pläne Clara schon mit vollem Namen genannt hat (je Praxis, Plan und Stand). Danach heißen sie kurz; ein
+// geänderter Plan wird wieder ganz genannt.
+const _gesprochen = new Map();
+const _GESPROCHEN_MS = 20 * 60 * 1000;
+/** Nur für Tests. */
+export const _gesprochenLeeren = () => _gesprochen.clear();
+
+/**
+ * Wie Clara Pläne nennt: beim ersten Mal ganz ("Kostenvoranschlag Implantologie vom 8.12. (Implantat an 37)"), danach
+ * kurz ("den Implantatplan"), solange der kurze Name unter den Plänen des Patienten (alle) nur einmal vorkommt.
+ * liste: [{ p, versorgung }]. Die Namen stehen im Akkusativ ("Für ihn gibt es ...", "Ich würde ihm ... schicken").
+ */
+export function planNennen(clientId, liste, alle = liste.map((x) => x.p)) {
+  const jetzt = Date.now();
+  const kurzAlle = alle.map(kurzName);
+  const namen = liste.map(({ p, versorgung }) => {
+    const k = kurzName(p);
+    const t = _gesprochen.get(`${clientId}|${p.kennung}|${p.geaendert || ""}`);
+    const eindeutig = k && kurzAlle.filter((x) => x === k).length <= 1;
+    return t && jetzt - t < _GESPROCHEN_MS && eindeutig ? `den ${k}` : planSprechen(p, versorgung);
+  });
+  if (_gesprochen.size > 500) _gesprochen.clear();
+  for (const { p } of liste) if (p?.kennung) _gesprochen.set(`${clientId}|${p.kennung}|${p.geaendert || ""}`, jetzt);
+  return namen;
+}
+
+/** Rückfrage, wenn nicht genau ein Plan sicher passt (Du-Form, Clara duzt). clientId: dann kurze Namen für schon Genanntes. */
+export function rueckfrage(patient, plaene, wahl, clientId = "") {
+  const zeigen = (idx) => (clientId
+    ? planNennen(clientId, idx.slice(0, 4).map((i) => ({ p: plaene[i], versorgung: wahl.versorgung[i] })), plaene)
+    : idx.slice(0, 4).map((i) => planSprechen(plaene[i], wahl.versorgung[i])));
   if (!wahl.passend.length) {
     const alle = plaene.map((_, i) => i);
     return `Einen solchen Plan finde ich für ${patient} nicht. Es gibt ${aufzaehlen(zeigen(alle))}${plaene.length > 4 ? " und weitere" : ""}. Welchen meinst du? Geschickt habe ich noch nichts.`;
@@ -233,9 +272,9 @@ export function rueckfrage(patient, plaene, wahl) {
     return `Für ${patient} habe ich ${zeigen(wahl.passend)[0]}. Meinst du den? Geschickt habe ich noch nichts.`;
   }
   if (wahl.passend.length > 4) {
-    return `Für ${patient} kommen ${wahl.passend.length} Pläne in Frage, zum Beispiel ${aufzaehlen(zeigen(wahl.passend))}. Welchen soll ich schicken?`;
+    return `Für ${patient} habe ich ${wahl.passend.length} Pläne, zum Beispiel ${aufzaehlen(zeigen(wahl.passend))}. Welchen soll ich schicken?`;
   }
-  return `Für ${patient} kommen ${wahl.passend.length} Pläne in Frage: ${aufzaehlen(zeigen(wahl.passend))}. Welchen soll ich schicken, oder alle zusammen in einer Mail?`;
+  return `Für ${patient} habe ich ${wahl.passend.length} Pläne: ${aufzaehlen(zeigen(wahl.passend))}. Welchen soll ich schicken, oder alle zusammen in einer Mail?`;
 }
 
 /** Welche Pläne die Rückfrage nennt, in der Reihenfolge, in der Clara sie vorliest (für "der erste", "die ersten beiden"). */

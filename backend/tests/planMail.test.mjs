@@ -58,7 +58,7 @@ test("Rueckfragen nennen die Plaene nach Inhalt und sagen, dass nichts geschickt
   assert.match(keiner, /Teleskopprothese im Unterkiefer/);
   assert.match(keiner, /Geschickt habe ich noch nichts/);
   const zwei = rueckfrage("Michael Petsas", plaene, { passend: [0, 1], sicher: false, versorgung: v });
-  assert.match(zwei, /2 Pläne in Frage/);
+  assert.match(zwei, /habe ich 2 Pläne: /);
   const einer = rueckfrage("Michael Petsas", plaene, { passend: [1], sicher: false, versorgung: v });
   assert.match(einer, /Meinst du den\?/);
   assert.doesNotMatch(keiner + zwei + einer, /\bSie\b/);
@@ -160,4 +160,20 @@ test("Mailtext an eine fremde Adresse und an den Arzt selbst", async () => {
   const mkv = planMailText({ patient: "Erika Beispiel", plaene: [{ planart: "Füllungs-Mehrkostenvereinbarung", geaendert: "2026-12-02T08:00:00Z" }] });
   assert.equal(mkv.subject, "Ihre Füllungs-Mehrkostenvereinbarung");
   assert.match(mkv.body, /Ihnen Ihre Füllungs-Mehrkostenvereinbarung vom 2\.12\.2026\./);
+});
+
+test("kurze Namen: beim ersten Mal ganz, danach 'den Implantatplan'; gleiche Planart zweimal bleibt ganz (Michael 09.12.2026)", async () => {
+  const { planNennen, kurzName, _gesprochenLeeren } = await import("../src/mail/planMail.js");
+  _gesprochenLeeren();
+  const impl = { kennung: "privat-impl|I-1", planart: "Kostenvoranschlag Implantologie", geaendert: "2026-12-08T10:00:00Z" };
+  const ze1 = { kennung: "privat-kv|Z-1", planart: "Kostenvoranschlag Zahnersatz", geaendert: "2026-12-08T10:00:00Z" };
+  const ze2 = { kennung: "privat-kv|Z-2", planart: "Kostenvoranschlag Zahnersatz", geaendert: "2026-12-01T10:00:00Z" };
+  const kb = { kennung: "privat-kb|K-1", planart: "Kostenvoranschlag Schiene", geaendert: "2026-12-08T10:00:00Z" };
+  assert.equal(kurzName(kb), "Schienenplan");
+  const alle = [impl, ze1, ze2, kb];
+  const erst = planNennen("c", [{ p: impl, versorgung: "Implantat an 37" }, { p: ze1, versorgung: "Krone an 37" }], alle);
+  assert.deepEqual(erst, ["Kostenvoranschlag Implantologie vom 8.12. (Implantat an 37)", "Kostenvoranschlag Zahnersatz vom 8.12. (Krone an 37)"]);
+  const dann = planNennen("c", [{ p: impl, versorgung: "Implantat an 37" }, { p: ze1, versorgung: "Krone an 37" }], alle);
+  assert.deepEqual(dann, ["den Implantatplan", "Kostenvoranschlag Zahnersatz vom 8.12. (Krone an 37)"]);
+  assert.deepEqual(planNennen("andere-praxis", [{ p: impl, versorgung: "" }], alle), ["Kostenvoranschlag Implantologie vom 8.12."]);
 });

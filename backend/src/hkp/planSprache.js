@@ -9,7 +9,7 @@ import { log } from "../log.js";
 import { euroSprech, liste } from "./sprech.js";
 import { blickSaeubern, meldungenZahl, mitAusschluessen } from "./planKi.js";
 import { inSchrift, planartModul } from "./werkzeugAntwort.js";
-import { planWaehlen, planSprechen, benennung } from "../mail/planMail.js";
+import { planWaehlen, planSprechen, planNennen, benennung } from "../mail/planMail.js";
 
 const basis = () => String(process.env.PLANR_URL || "https://planr.pickadoc.de").trim().replace(/\/+$/, "");
 const schluessel = () => String(process.env.PLANR_HKP_KEY || "").trim();
@@ -472,6 +472,9 @@ async function waehlen(clientId, b, d, namen, s) {
     const gezeigt = idx.map((i) => sicht[i]);
     let zeigen = wahl ? idx.map((i) => planSprechen(plaene[i], wahl.versorgung[i])) : [];
     if (!zeigen.length || new Set(zeigen).size < zeigen.length) zeigen = planSaetze(gezeigt, namen);
+    // Gesprochen: nach der ersten Nennung kurz ("den Implantatplan", Michael 09.12.2026); auf dem Handy der volle Name.
+    const gesagt = wahl && zeigen.length === idx.length && new Set(zeigen).size === zeigen.length
+      ? planNennen(clientId, idx.map((i) => ({ p: plaene[i], versorgung: wahl.versorgung[i] })), plaene) : zeigen;
     const gleicheFrage = offen && offen.kennungen.some((k) => gezeigt.some((z) => kennung(z) === k));
     wahlOffen.set(clientId, { kennungen: gezeigt.map(kennung), text: (gleicheFrage ? offen.text : "") || davor || satz, at: Date.now() });
     const keiner = !!wahl && !wahl.passend.length;
@@ -479,10 +482,10 @@ async function waehlen(clientId, b, d, namen, s) {
       ok: true, rueckfrage: "plan_wahl", plaene: gezeigt.map(kennung),
       auswahl: [{ frage: "Welchen Plan meinst du?", punkte: zeigen.map(inSchrift), mehrere: false, feld: "plan", werte: gezeigt.map(kennung) }],
       message: artFehlt
-        ? `${artFehlt}: einen solchen Plan finde ich für ${kand[0].patient} nicht. Es gibt ${liste(zeigen)}. ${kand.length > 1 ? "Welchen Plan meinst du?" : "Meinst du den?"}`
+        ? `${artFehlt}: einen solchen Plan finde ich für ${kand[0].patient} nicht. Es gibt ${liste(gesagt)}. ${kand.length > 1 ? "Welchen Plan meinst du?" : "Meinst du den?"}`
         : keiner
-          ? `Einen solchen Plan finde ich für ${kand[0].patient} nicht. Es gibt ${liste(zeigen)}. Welchen Plan meinst du?`
-          : `Für ${kand[0].patient} gibt es ${liste(zeigen)}. Welchen Plan meinst du?`,
+          ? `Einen solchen Plan finde ich für ${kand[0].patient} nicht. Es gibt ${liste(gesagt)}. Welchen Plan meinst du?`
+          : `Für ${kand[0].patient} gibt es ${liste(gesagt)}. Welchen Plan meinst du?`,
     } };
   }
   return mitDavor({ ziel: kand[0] });

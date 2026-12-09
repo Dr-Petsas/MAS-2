@@ -65,7 +65,7 @@ test("ein Plan an den Patienten: Vorschau, fester Text, Ja, gesendet vom Praxisk
   assert.equal(c.assignee, "Nadine");
   const s = await planMailAblauf(CID, { senden: true, caseId: v.caseId }, x.d);
   assert.equal(s.sent, true, s.message);
-  assert.equal(s.message, "Erledigt. Kostenvoranschlag Implantologie vom 8.12. (Implantat an 37) ist an erika@example.org geschickt.");
+  assert.equal(s.message, "Erledigt. Ich habe den Implantatplan an erika@example.org geschickt.");
   assert.deepEqual(x.gesendet.map((m) => [m.kontoId, m.to[0], m.subject, m.attachments.length]), [["k1", "erika@example.org", "Ihr Kostenvoranschlag Implantologie", 1]]);
   assert.equal(c.status, "resolved");
   const nochmal = await planMailAblauf(CID, { senden: true, caseId: v.caseId }, x.d);
@@ -84,7 +84,7 @@ test("mehrere Pläne in einer Mail: eine Vorschau, eine Mail, alle PDFs", async 
   assert.equal(c.title, "3 Pläne per E-Mail an Erika Beispiel");
   const s = await planMailAblauf(CID, { senden: true, caseId: v.caseId }, x.d);
   assert.equal(s.sent, true, s.message);
-  assert.match(s.message, /^Erledigt\. Die 3 Pläne sind in einer Mail an erika@example\.org geschickt: /);
+  assert.equal(s.message, "Erledigt. Ich habe die 3 Pläne in einer Mail an erika@example.org geschickt.");
   assert.equal(x.gesendet.length, 1);
   assert.equal(x.gesendet[0].attachments.length, 3);
 });
@@ -94,7 +94,7 @@ test("zwei passen, er will aber nicht ausdrücklich mehrere: Rückfrage; die Ant
   const x = praxis({ wahl: () => (++schritt === 1 ? { passend: [0, 1, 2], sicher: false } : { passend: [0, 1], mehrere: true, sicher: true }) });
   const f = await planMailAblauf(CID, { name: "Erika Beispiel", plan: "seine Pläne" }, x.d);
   assert.equal(f.rueckfrage, "plan_wahl");
-  assert.match(f.message, /kommen 3 Pläne in Frage: .* Welchen soll ich schicken, oder alle zusammen in einer Mail\?$/);
+  assert.match(f.message, /habe ich 3 Pläne: .* Welchen soll ich schicken, oder alle zusammen in einer Mail\?$/);
   assert.equal(x.faelle.size, 0, "die Rückfrage legt keinen Vorgang an");
   const v = await planMailAblauf(CID, { name: "Erika Beispiel", plan: "die ersten beiden" }, x.d);
   assert.deepEqual(x.gefragt[1].genannt, [0, 1, 2]);
@@ -303,8 +303,9 @@ test("derselbe Plan heißt im ganzen Gespräch gleich, auch wenn die Planwahl ih
   const v = await planMailAblauf(CID, { name: "Erika Beispiel", plan: "den Zahnersatzplan" }, x.d);
   assert.match(v.message, /Kostenvoranschlag Zahnersatz vom 1\.12\. \(Vollkrone an 36\)/);
   const a = await planMailAblauf(CID, { name: "Erika Beispiel", plan: "den Zahnersatzplan", andereAdresse: true }, x.d);
-  assert.match(a.message, /\(Vollkrone an 36\)/, a.message);
-  assert.doesNotMatch(a.message, /Keramikkrone/);
+  // Michael 09.12.2026: nach der ersten Nennung kurz ("den Zahnersatzplan"), nicht wieder der ganze Titel.
+  assert.match(a.message, /Ich schicke den Zahnersatzplan von Erika Beispiel/, a.message);
+  assert.doesNotMatch(a.message, /Keramikkrone|vom 1\.12\./);
   // Ein geänderter Plan (neuer Stand) wird neu beschrieben.
   const geaendert = P.map((p, i) => (i === 1 ? { ...p, geaendert: "2026-12-08T16:00:00Z" } : p));
   x.d.plaeneFinden = async () => ({ plaene: geaendert, planrOk: true, zuletzt: "" });

@@ -6,7 +6,7 @@
 //
 // Der Ablauf steht hier ohne Express und ohne Firestore: alle Zugänge kommen über d herein (routes/tools.js setzt die
 // echten ein, Tests und Proben eigene). So lässt sich jeder Weg durch das Gespräch ohne Server nachstellen.
-import { planMailAn, planWaehlen, planSprechen, rueckfrage, rueckfrageGenannt, planMailText, vorschauSatz, benennung, _benennungLeeren, MAX_PLAENE_JE_MAIL } from "./planMail.js";
+import { planMailAn, planWaehlen, planSprechen, planNennen, kurzName, _gesprochenLeeren, rueckfrage, rueckfrageGenannt, planMailText, vorschauSatz, benennung, _benennungLeeren, MAX_PLAENE_JE_MAIL } from "./planMail.js";
 import { log } from "../log.js";
 
 // Gemerkt je Vorgang (nur im Speicher; nach einem Neustart wird nichts aus einer alten Vorschau gesendet).
@@ -29,6 +29,7 @@ export function _leeren() {
   _genannt.clear();
   _patientOffen.clear();
   _benennungLeeren();
+  _gesprochenLeeren();
 }
 
 async function adresse(c, eintrag, { op, acc }, d) {
@@ -105,8 +106,8 @@ export async function planMailAblauf(clientId, b = {}, d = {}) {
     return _du({
       ok: true, sent: true, to, dryRun: !!sent.dryRun, anhaenge: anh.namen,
       message: eintrag.anzahl > 1
-        ? `Erledigt. Die ${eintrag.anzahl} Pläne sind in einer Mail an ${to} geschickt${sent.dryRun ? " (Testmodus, nichts ist rausgegangen)" : ""}: ${aufzaehlen(eintrag.saetze)}.`
-        : `Erledigt. ${eintrag.planSatz} ist an ${to} geschickt${sent.dryRun ? " (Testmodus, nichts ist rausgegangen)" : ""}.`,
+        ? `Erledigt. Ich habe die ${eintrag.anzahl} Pläne in einer Mail an ${to} geschickt${sent.dryRun ? " (Testmodus, nichts ist rausgegangen)" : ""}.`
+        : `Erledigt. Ich habe ${eintrag.kurz?.[0] ? `den ${eintrag.kurz[0]}` : eintrag.gesagt?.[0] || eintrag.planSatz} an ${to} geschickt${sent.dryRun ? " (Testmodus, nichts ist rausgegangen)" : ""}.`,
       ...d.mitUndo("endgueltig", { label: eintrag.anzahl > 1 ? "die E-Mail mit den Plänen" : "die E-Mail mit dem Plan" }),
     });
   }
@@ -162,7 +163,7 @@ export async function planMailAblauf(clientId, b = {}, d = {}) {
   if (!eindeutig) {
     log.info?.(`[plan-mail] ${clientId} Rueckfrage: ${plaene.length} Plaene, passend ${wahl.passend.length}`);
     _genannt.set(merkGenannt, { at: Date.now(), kennungen: rueckfrageGenannt(plaene, wahl).map((n) => plaene[n].kennung) });
-    return _du({ ok: false, rueckfrage: "plan_wahl", message: `${r.entwurfOffen ? "Der Entwurf im Eingang von PlanR hat noch kein PDF. " : ""}${rueckfrage(patient, plaene, wahl)}` });
+    return _du({ ok: false, rueckfrage: "plan_wahl", message: `${r.entwurfOffen ? "Der Entwurf im Eingang von PlanR hat noch kein PDF. " : ""}${rueckfrage(patient, plaene, wahl, clientId)}` });
   }
   // Mehrere Pläne in einer Mail (Michael 08.12.2026), wenn er es ausdrücklich so will; sonst genau einer.
   const gewaehlt = wahl.mehrere ? wahl.passend : [wahl.passend[0]];
@@ -173,7 +174,9 @@ export async function planMailAblauf(clientId, b = {}, d = {}) {
   // Der Faden in die andere Richtung: nach der Vorschau für genau einen Plan ist er der eben besprochene
   // ("mach ihn vorher noch hundert Euro teurer" braucht dann weder Patient noch Plan).
   if (gewaehlt.length === 1) d.planMerken?.(plaene[gewaehlt[0]].kennung);
-  const alleTeile = gewaehlt.map((n) => ({ p: plaene[n], satz: planSprechen(plaene[n], wahl.versorgung[n]) }));
+  // satz: der volle Name (Vorgang, Anhang, Nadine); gesagt: wie Clara ihn spricht (nach der ersten Nennung kurz).
+  const gesagt = planNennen(clientId, gewaehlt.map((n) => ({ p: plaene[n], versorgung: wahl.versorgung[n] })), plaene);
+  const alleTeile = gewaehlt.map((n, i) => ({ p: plaene[n], satz: planSprechen(plaene[n], wahl.versorgung[n]), gesagt: gesagt[i] }));
   const ohneDatei = [];
   for (const t of alleTeile) {
     if (t.p.modul === "hkp") continue;
@@ -181,16 +184,17 @@ export async function planMailAblauf(clientId, b = {}, d = {}) {
     if (!da.ok) ohneDatei.push({ ...t, meldung: da.meldung });
   }
   if (ohneDatei.length && ohneDatei.length === alleTeile.length) {
-    const satz = vorschauSatz(alleTeile.map((t) => t.satz));
-    const gruende = ohneDatei.length > 1 ? ohneDatei.map((t) => `${t.satz}: ${t.meldung}`).join(" ") : ohneDatei[0].meldung;
+    const satz = vorschauSatz(alleTeile.map((t) => t.gesagt));
+    const gruende = ohneDatei.length > 1 ? ohneDatei.map((t) => `${t.gesagt}: ${t.meldung}`).join(" ") : ohneDatei[0].meldung;
     return _du({ ok: false, message: `Gefunden habe ich ${satz} für ${patient}. ${ohneDatei.length > 1 ? "Als PDF kann ich sie noch nicht anhängen." : "Als PDF kann ich ihn noch nicht anhängen:"} ${gruende} Geschickt habe ich nichts.` });
   }
   // Gespräch 09.12.2026, 17:46: drei Pläne in einer Mail, einer hatte kein passendes PDF. Clara schickte keinen und sagte
   // jedes Mal nur, woran es beim einen liegt. Jetzt nennt sie den einen mit Grund und bietet die anderen schon an.
   const teile = alleTeile.filter((t) => !ohneDatei.some((f) => f.p === t.p));
   const planSatz = vorschauSatz(teile.map((t) => t.satz));
+  const sprechSatz = vorschauSatz(teile.map((t) => t.gesagt));
   const ohnePdf = ohneDatei.length
-    ? `${aufzaehlen(ohneDatei.map((t) => t.satz))} kann ich noch nicht als PDF anhängen: ${ohneDatei.map((t) => t.meldung).join(" ")} `
+    ? `${aufzaehlen(ohneDatei.map((t) => t.gesagt))} kann ich noch nicht als PDF anhängen: ${ohneDatei.map((t) => t.meldung).join(" ")} `
     : "";
 
   // Eigener Vorgang je Plan-Mail: Anhang, Adresse und Entwurf gehoeren nur zu diesem Auftrag.
@@ -229,7 +233,7 @@ export async function planMailAblauf(clientId, b = {}, d = {}) {
   });
   await d.saveCaseDraft(caseId, { channel: "email", ...text }, { by: "Nadine" }).catch(() => {});
   vorgang = await d.getCase(caseId).catch(() => vorgang);
-  const eintrag = { at: Date.now(), anMich, andere, empfaenger, patient: subject.name, planSatz, anzahl: teile.length, kennung: teile[0].p.kennung, kennungen: teile.map((t) => t.p.kennung), saetze: teile.map((t) => t.satz), text, to: "" };
+  const eintrag = { at: Date.now(), anMich, andere, empfaenger, patient: subject.name, planSatz, anzahl: teile.length, kennung: teile[0].p.kennung, kennungen: teile.map((t) => t.p.kennung), saetze: teile.map((t) => t.satz), gesagt: teile.map((t) => t.gesagt), kurz: teile.map((t) => kurzName(t.p)), sprechSatz, text, to: "" };
   const to = await adresse(vorgang, eintrag, { op, acc }, d);
   eintrag.to = to;
   _offen.set(`${clientId}|${caseId}`, eintrag);
@@ -240,19 +244,19 @@ export async function planMailAblauf(clientId, b = {}, d = {}) {
   const karte = fehlt || konten.length > 1 ? d.karte(caseId, eintrag, { brauchtAdresse: !to, konten, kontoId: acc?.id }) : null;
   // Mehrere Pläne: erst sagen, dass es eine Mail ist und an wen, dann die Pläne (so liest es sich beim Zuhören leichter).
   const viele = teile.length > 1;
-  const liste = aufzaehlen(eintrag.saetze);
+  const liste = aufzaehlen(eintrag.gesagt);
   const sollIch = `Soll ich${anMich ? "" : ", oder an eine andere Adresse"}?`;
   let message;
   if (!to && andere) {
     message = viele
       ? `Ich schicke ${teile.length} Pläne von ${subject.name} in einer Mail an eine andere Adresse: ${liste}. Trag die Adresse bitte auf dem Handy ein, dann sag „senden“.`
-      : `Ich schicke ${planSatz} von ${subject.name} an eine andere Adresse. Trag sie bitte auf dem Handy ein, dann sag „senden“.`;
+      : `Ich schicke ${sprechSatz} von ${subject.name} an eine andere Adresse. Trag sie bitte auf dem Handy ein, dann sag „senden“.`;
   } else if (!to) {
-    message = `Für ${anMich ? "dich" : an} habe ich keine E-Mail-Adresse. Trag sie bitte auf dem Handy ein, dann schicke ich ${planSatz}.`;
+    message = `Für ${anMich ? "dich" : an} habe ich keine E-Mail-Adresse. Trag sie bitte auf dem Handy ein, dann schicke ich ${sprechSatz}.`;
   } else {
     message = viele
       ? `Ich würde ${an} ${teile.length} Pläne${anMich ? ` von ${subject.name}` : ""} in einer Mail schicken, an ${to}: ${liste}. ${sollIch}`
-      : `Ich würde ${an} ${planSatz}${anMich ? ` von ${subject.name}` : ""} schicken, an ${to}. ${sollIch}`;
+      : `Ich würde ${an} ${sprechSatz}${anMich ? ` von ${subject.name}` : ""} schicken, an ${to}. ${sollIch}`;
   }
   if (ohnePdf) message = `${ohnePdf}${teile.length > 1 ? "Die anderen" : "Den anderen"} kann ich schon schicken. ${message}`;
   if (!acc && konten.length > 1) message += ` Über welches Postfach soll die Mail gehen: ${aufzaehlenOder(d.kontenSprechen(konten))}? Bitte auf dem Handy antippen.`;
