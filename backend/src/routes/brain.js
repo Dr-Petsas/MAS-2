@@ -803,14 +803,14 @@ router.get("/brain/erinnerungen", async (req, res) => {
   }
 });
 
-// Neue Erinnerung. Body: { text, von }.
+// Neue Erinnerung. Body: { text, von, faellig? } (faellig: "JJJJ-MM-TT" oder "JJJJ-MM-TTTHH:MM", Praxiszeit).
 router.post("/brain/erinnerungen", async (req, res) => {
   try {
     const clientId = resolveClientId(req);
     if (!(await assertAppEnabled(clientId, "clara"))) {
       return res.status(403).json({ error: "clara_not_entitled", clientId });
     }
-    const out = await legeErinnerungAn(clientId, { text: req.body?.text, von: req.body?.von });
+    const out = await legeErinnerungAn(clientId, { text: req.body?.text, von: req.body?.von, faellig: req.body?.faellig });
     if (!out.ok) return res.status(400).json({ ok: false, ...out });
     res.status(201).json({ ok: true, clientId, ...out });
   } catch (e) {
