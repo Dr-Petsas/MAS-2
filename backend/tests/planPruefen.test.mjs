@@ -32,3 +32,14 @@ test("kurzName: PAR, HKP, KFO und Kons erkannt (Wortgrenze war ein Steuerzeichen
   assert.equal(kurzName({ planart: "KFO" }), "KFO-Plan");
   assert.equal(kurzName({ planart: "Kostenvoranschlag Implantologie" }), "Implantatplan");
 });
+
+test("Anschreiben: Zusatz des Arztes woertlich als eigener Absatz vor dem Fragen-Satz", async () => {
+  const { planMailText } = await import("../src/mail/planMail.js");
+  const p = { planart: "Kostenvoranschlag Implantologie", geaendert: "2026-12-08" };
+  const ohne = planMailText({ patient: "Erika Beispiel", plaene: [p] });
+  const mit = planMailText({ patient: "Erika Beispiel", plaene: [p], zusatz: "Bitte bringen Sie die Unterlagen zum Termin mit." });
+  assert.ok(!ohne.body.includes("Unterlagen zum Termin"));
+  assert.ok(mit.body.includes("\n\nBitte bringen Sie die Unterlagen zum Termin mit.\n\nBitte sehen Sie sich"), mit.body);
+  const mich = planMailText({ patient: "Erika Beispiel", plaene: [p], an: "mich", zusatz: "Notiz" });
+  assert.ok(mich.body.endsWith("\n\nNotiz"), mich.body);
+});
