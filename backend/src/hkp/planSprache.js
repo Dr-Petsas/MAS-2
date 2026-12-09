@@ -353,7 +353,12 @@ export async function planInhaltText(clientId, z, d, s) {
 
 /** PDF eines Plans aus PlanR (dasselbe Blatt wie beim Versenden aus dem Planer). nurPruefen: ohne Datei, nur ob es eins gibt. */
 export async function planPdfHolen(clientId, modul, nummer, { nurPruefen = false } = {}) {
-  const r = await planr(clientId, "/api/intern/plan/pdf", { query: { modul, nummer, ...(nurPruefen ? { nur: "stand" } : {}) }, ms: 20000 });
+  const holenPdf = () => planr(clientId, "/api/intern/plan/pdf", { query: { modul, nummer, ...(nurPruefen ? { nur: "stand" } : {}) }, ms: 20000 });
+  let r = await holenPdf();
+  // Fehlt das PDF oder ist es älter als der Plan, baut PlanR es selbst (Michael 09.12.2026: "Wenn ein pdf fehlt soll
+  // Clara das erstellen um es zu versenden"). Dauert der Bau länger als PlanR wartet, meldet es laeuft: dann einmal
+  // nachfragen, statt "bitte in einem Moment noch einmal" zu sagen.
+  if (!r.ok && r.laeuft === true) r = await holenPdf();
   if (r.status === 404 && !r.meldung) return { ok: false, meldung: "PlanR kann noch keine PDFs an Clara geben." };
   if (!r.ok) return { ok: false, meldung: r.meldung || "PlanR ist gerade nicht erreichbar." };
   if (r.aktuell === false) return { ok: false, meldung: "Das PDF in PlanR ist älter als der Plan. Bitte den Plan einmal in PlanR öffnen." };

@@ -106,6 +106,27 @@ test("Plaene eines Patienten: Kassen-HKP und PlanR-Plaene, verworfene fallen weg
   _setzen({});
 });
 
+test("PDF fehlt: PlanR baut es; meldet PlanR, dass der Bau noch läuft, fragt MAS einmal nach (Michael 09.12.2026)", async () => {
+  process.env.PLANR_HKP_KEY ||= "k";
+  const { _setzen, planPdfHolen } = await import("../src/hkp/planSprache.js");
+  let n = 0;
+  _setzen({
+    holen: async () => {
+      n += 1;
+      return n === 1
+        ? { ok: false, status: 409, json: async () => ({ ok: false, laeuft: true, meldung: "Das PDF wird gerade erstellt. Bitte in einem Moment noch einmal." }) }
+        : { ok: true, status: 200, json: async () => ({ ok: true, dateiname: "IMPL-7.pdf", base64: "JVBERi0=", aktuell: true }) };
+    },
+  });
+  assert.deepEqual(await planPdfHolen("c1", "privat-impl", "IMPL-7"), { ok: true, dateiname: "IMPL-7.pdf", base64: "JVBERi0=" });
+  assert.equal(n, 2);
+  n = 10;
+  _setzen({ holen: async () => { n += 1; return { ok: false, status: 409, json: async () => ({ ok: false, meldung: "Im PDF steht eine andere Summe als im Plan." }) }; } });
+  assert.equal((await planPdfHolen("c1", "privat-impl", "IMPL-7")).ok, false);
+  assert.equal(n, 11, "ohne laeuft kein zweiter Versuch");
+  _setzen({});
+});
+
 test("Plan per Mail: Inhalt jedes Plans aus der Sicht der KI-Zeile (Positionen zusammengefasst)", async () => {
   process.env.PLANR_HKP_KEY ||= "k";
   const { _setzen, plaeneFuerAnhang } = await import("../src/hkp/planSprache.js");
