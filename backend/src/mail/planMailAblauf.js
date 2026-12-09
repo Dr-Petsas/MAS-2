@@ -14,6 +14,7 @@ const geld = (n) => `${new Intl.NumberFormat("de-DE", { minimumFractionDigits: 2
 // Gemerkt je Vorgang (nur im Speicher; nach einem Neustart wird nichts aus einer alten Vorschau gesendet).
 const _offen = new Map();
 const _MS = 15 * 60 * 1000;
+const gross = (s) => (s ? `${s.charAt(0).toUpperCase()}${s.slice(1)}` : s);
 // Welche Pläne Clara in ihrer letzten Rückfrage genannt hat (je Praxis und Patient): "die ersten beiden" bezieht sich darauf.
 const _genannt = new Map();
 // Offene Rückfrage "Für welchen Patienten ist der Plan?" (je Praxis): was der Arzt davor über den Plan gesagt hat
@@ -227,7 +228,7 @@ export async function planMailAblauf(clientId, b = {}, d = {}) {
   }
   if (ohneDatei.length && ohneDatei.length === alleTeile.length) {
     const satz = vorschauSatz(alleTeile.map((t) => t.gesagt));
-    const gruende = ohneDatei.length > 1 ? ohneDatei.map((t) => `${t.gesagt}: ${t.meldung}`).join(" ") : ohneDatei[0].meldung;
+    const gruende = ohneDatei.length > 1 ? ohneDatei.map((t) => `${gross(t.gesagt)}: ${t.meldung}`).join(" ") : ohneDatei[0].meldung;
     return _du({ ok: false, message: `Gefunden habe ich ${satz} für ${patient}. ${ohneDatei.length > 1 ? "Als PDF kann ich sie noch nicht anhängen." : "Als PDF kann ich ihn noch nicht anhängen:"} ${gruende} Geschickt habe ich nichts.` });
   }
   // Gespräch 09.12.2026, 17:46: drei Pläne in einer Mail, einer hatte kein passendes PDF. Clara schickte keinen und sagte
@@ -236,7 +237,7 @@ export async function planMailAblauf(clientId, b = {}, d = {}) {
   const planSatz = vorschauSatz(teile.map((t) => t.satz));
   const sprechSatz = vorschauSatz(teile.map((t) => t.gesagt));
   const ohnePdf = ohneDatei.length
-    ? `${aufzaehlen(ohneDatei.map((t) => t.gesagt))} kann ich noch nicht als PDF anhängen: ${ohneDatei.map((t) => t.meldung).join(" ")} `
+    ? `${gross(aufzaehlen(ohneDatei.map((t) => t.gesagt)))} kann ich noch nicht als PDF anhängen: ${ohneDatei.map((t) => t.meldung).join(" ")} `
     : "";
 
   // Eigener Vorgang je Plan-Mail: Anhang, Adresse und Entwurf gehoeren nur zu diesem Auftrag.

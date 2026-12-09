@@ -162,7 +162,7 @@ test("Mailtext an eine fremde Adresse und an den Arzt selbst", async () => {
   assert.match(mkv.body, /Ihnen Ihre Füllungs-Mehrkostenvereinbarung vom 2\.12\.2026\./);
 });
 
-test("kurze Namen: beim ersten Mal ganz, danach 'den Implantatplan'; gleiche Planart zweimal bleibt ganz (Michael 09.12.2026)", async () => {
+test("kurze Namen: beim ersten Mal Art und Inhalt ohne Datum, danach 'den Implantatplan'; gleiche Planart zweimal bleibt ganz (Michael 09.12.2026, 23:08)", async () => {
   const { planNennen, kurzName, _gesprochenLeeren } = await import("../src/mail/planMail.js");
   _gesprochenLeeren();
   const impl = { kennung: "privat-impl|I-1", planart: "Kostenvoranschlag Implantologie", geaendert: "2026-12-08T10:00:00Z" };
@@ -172,8 +172,8 @@ test("kurze Namen: beim ersten Mal ganz, danach 'den Implantatplan'; gleiche Pla
   assert.equal(kurzName(kb), "Schienenplan");
   const alle = [impl, ze1, ze2, kb];
   const erst = planNennen("c", [{ p: impl, versorgung: "Implantat an 37" }, { p: ze1, versorgung: "Krone an 37" }], alle);
-  assert.deepEqual(erst, ["Kostenvoranschlag Implantologie vom 8.12. (Implantat an 37)", "Kostenvoranschlag Zahnersatz vom 8.12. (Krone an 37)"]);
+  assert.deepEqual(erst, ["den Implantatplan (Implantat an 37)", "Kostenvoranschlag Zahnersatz vom 8.12. (Krone an 37)"]);
   const dann = planNennen("c", [{ p: impl, versorgung: "Implantat an 37" }, { p: ze1, versorgung: "Krone an 37" }], alle);
   assert.deepEqual(dann, ["den Implantatplan", "Kostenvoranschlag Zahnersatz vom 8.12. (Krone an 37)"]);
-  assert.deepEqual(planNennen("andere-praxis", [{ p: impl, versorgung: "" }], alle), ["Kostenvoranschlag Implantologie vom 8.12."]);
+  assert.deepEqual(planNennen("andere-praxis", [{ p: impl, versorgung: "" }], alle), ["den Implantatplan"]);
 });

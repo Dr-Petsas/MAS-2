@@ -56,7 +56,7 @@ test("ein Plan an den Patienten: Vorschau, fester Text, Ja, gesendet vom Praxisk
   const x = praxis();
   const v = await planMailAblauf(CID, { name: "Erika Beispiel", plan: "den Implantatplan" }, x.d);
   assert.equal(v.vorschau, true);
-  assert.equal(v.message, "Ich würde Erika Beispiel Kostenvoranschlag Implantologie vom 8.12. (Implantat an 37) schicken, an erika@example.org. Soll ich, oder an eine andere Adresse?");
+  assert.equal(v.message, "Ich würde Erika Beispiel den Implantatplan (Implantat an 37) schicken, an erika@example.org. Soll ich, oder an eine andere Adresse?");
   assert.equal(x.gesendet.length, 0, "die Vorschau schickt nichts");
   const c = x.faelle.get(v.caseId);
   assert.equal(c.draft.subject, "Ihr Kostenvoranschlag Implantologie");
@@ -76,7 +76,7 @@ test("ein Plan an den Patienten: Vorschau, fester Text, Ja, gesendet vom Praxisk
 test("mehrere Pläne in einer Mail: eine Vorschau, eine Mail, alle PDFs", async () => {
   const x = praxis({ wahl: { passend: [0, 1, 2], mehrere: true, sicher: true } });
   const v = await planMailAblauf(CID, { name: "Erika Beispiel", plan: "alle Pläne" }, x.d);
-  assert.equal(v.message, "Ich würde Erika Beispiel 3 Pläne in einer Mail schicken, an erika@example.org: Kostenvoranschlag Implantologie vom 8.12. (Implantat an 37), Kostenvoranschlag Zahnersatz vom 1.12. (Krone an 36) und Heil- und Kostenplan vom 29.11. (Krone an 46). Soll ich, oder an eine andere Adresse?");
+  assert.equal(v.message, "Ich würde Erika Beispiel 3 Pläne in einer Mail schicken, an erika@example.org: den Implantatplan (Implantat an 37), den Zahnersatzplan (Krone an 36) und den HKP (Krone an 46). Soll ich, oder an eine andere Adresse?");
   assert.deepEqual(v.plaene, ["privat-impl|IMPL-9", "privat-kv|ZE-4", "hkp|H-41"]);
   const c = x.faelle.get(v.caseId);
   assert.equal(c.draft.subject, "Ihre Behandlungspläne");
@@ -126,7 +126,7 @@ test("Faden: 'schick ihn dem Patienten' nach einer Änderung meint den eben besp
   const v = await planMailAblauf(CID, { name: "", plan: "" }, x.d);
   assert.equal(x.gefragt[0].zuletzt, 1);
   assert.equal(v.plan, "privat-kv|ZE-4");
-  assert.match(v.message, /Kostenvoranschlag Zahnersatz vom 1\.12\./);
+  assert.match(v.message, /den Zahnersatzplan \(Krone an 36\)/);
 });
 
 test("nach der Vorschau 'an eine andere Adresse': alte Vorschau ersetzt, Adresse am Handy, neutraler Text, dann gesendet", async () => {
@@ -204,7 +204,7 @@ test("ein Plan von mehreren hat kein aktuelles PDF: Clara nennt ihn mit Grund un
   const v = await planMailAblauf(CID, { name: "Erika Beispiel", plan: "alle drei Kostenvoranschläge" }, x.d);
   assert.equal(v.vorschau, true);
   assert.deepEqual(v.plaene, ["privat-impl|IMPL-9", "hkp|H-41"]);
-  assert.match(v.message, /^Kostenvoranschlag Zahnersatz vom 1\.12\. \(Krone an 36\) kann ich noch nicht als PDF anhängen: Das PDF in PlanR ist älter als der Plan\. Bitte den Plan einmal in PlanR öffnen\. Die anderen kann ich schon schicken\. Ich würde Erika Beispiel 2 Pläne in einer Mail schicken/);
+  assert.match(v.message, /^Den Zahnersatzplan \(Krone an 36\) kann ich noch nicht als PDF anhängen: Das PDF in PlanR ist älter als der Plan\. Bitte den Plan einmal in PlanR öffnen\. Die anderen kann ich schon schicken\. Ich würde Erika Beispiel 2 Pläne in einer Mail schicken/);
   assert.equal(x.gesendet.length, 0, "die Vorschau schickt nichts");
   const s = await planMailAblauf(CID, { senden: true, caseId: v.caseId }, x.d);
   assert.equal(s.sent, true);
@@ -222,7 +222,7 @@ test("Variante A: PDF mit heutigen Preisen hat eine andere Summe: Clara nennt be
   const v = await planMailAblauf(CID, { name: "Erika Beispiel", plan: "alle drei" }, x.d);
   assert.equal(v.vorschau, true);
   assert.deepEqual(v.plaene, ["privat-impl|IMPL-9", "privat-kv|ZE-4", "hkp|H-41"], "der Plan bleibt in der Mail");
-  assert.match(v.message, /^Bei Kostenvoranschlag Implantologie .*stimmt die Summe nicht mehr: Im Plan stehen 2\.197,44 Euro, mit den heutigen Preisen sind es 2\.175,61 Euro\. Wenn du ja sagst, setze ich ihn auf die heutigen Preise und schicke alle\. Ich würde Erika Beispiel 3 Pläne/);
+  assert.match(v.message, /^Beim Implantatplan \(Implantat an 37\) stimmt die Summe nicht mehr: Im Plan stehen 2\.197,44 Euro, mit den heutigen Preisen sind es 2\.175,61 Euro\. Wenn du ja sagst, setze ich ihn auf die heutigen Preise und schicke alle\. Ich würde Erika Beispiel 3 Pläne/);
   assert.equal(gesetzt.length, 0, "die Vorschau ändert keinen Plan");
   const s = await planMailAblauf(CID, { senden: true, caseId: v.caseId }, x.d);
   assert.equal(s.sent, true);
@@ -246,7 +246,7 @@ test("hat keiner der gewählten Pläne ein PDF: ehrlich sagen, nichts anlegen, n
   const x = praxis({ wahl: { passend: [0, 1], mehrere: true, sicher: true }, ohnePdf: ["ZE-4", "IMPL-9"] });
   const v = await planMailAblauf(CID, { name: "Erika Beispiel", plan: "beide Kostenvoranschläge" }, x.d);
   assert.notEqual(v.vorschau, true);
-  assert.match(v.message, /Als PDF kann ich sie noch nicht anhängen\. .*Kostenvoranschlag Zahnersatz vom 1\.12\. \(Krone an 36\): Das PDF .* Geschickt habe ich nichts\.$/);
+  assert.match(v.message, /Als PDF kann ich sie noch nicht anhängen\. .*Den Zahnersatzplan \(Krone an 36\): Das PDF .* Geschickt habe ich nichts\.$/);
   assert.equal(x.faelle.size, 0);
 });
 
@@ -332,7 +332,7 @@ test("derselbe Plan heißt im ganzen Gespräch gleich, auch wenn die Planwahl ih
     ? { passend: [1], sicher: true, versorgung: ["Implantat an 37", "Vollkrone an 36", "Krone an 46"] }
     : { passend: [1], sicher: true, versorgung: ["Implantat an 37", "Keramikkrone an 36", "Krone an 46"] }) });
   const v = await planMailAblauf(CID, { name: "Erika Beispiel", plan: "den Zahnersatzplan" }, x.d);
-  assert.match(v.message, /Kostenvoranschlag Zahnersatz vom 1\.12\. \(Vollkrone an 36\)/);
+  assert.match(v.message, /den Zahnersatzplan \(Vollkrone an 36\)/);
   const a = await planMailAblauf(CID, { name: "Erika Beispiel", plan: "den Zahnersatzplan", andereAdresse: true }, x.d);
   // Michael 09.12.2026: nach der ersten Nennung kurz ("den Zahnersatzplan"), nicht wieder der ganze Titel.
   assert.match(a.message, /Ich schicke den Zahnersatzplan von Erika Beispiel/, a.message);
@@ -382,4 +382,14 @@ test("Postfach nicht erkannt: nichts geändert, die Wahl wird genannt", async ()
   assert.equal(f.needSender, true);
   assert.match(f.message, /Zur Wahl stehen Praxis Haupt oder Dr\.Petsas/);
   assert.equal(x.gesendet.length, 0);
+});
+
+test("Gespräch 09.12.2026 22:46: Pläne ohne Datum, beim zweiten Mal nur noch der kurze Name (Michael 23:08: 'das nervt')", async () => {
+  const { _gesprochenLeeren } = await import("../src/mail/planMail.js");
+  _gesprochenLeeren();
+  const x = praxis({ wahl: { passend: [0, 1, 2], mehrere: true, sicher: true } });
+  const v1 = await planMailAblauf(CID, { name: "Erika Beispiel", plan: "alle drei" }, x.d);
+  assert.doesNotMatch(v1.message, /vom \d+\.\d+\.|Kostenvoranschlag/, "kein Titel, kein Datum");
+  const v2 = await planMailAblauf(CID, { name: "Erika Beispiel", plan: "alle drei" }, x.d);
+  assert.match(v2.message, /: den Implantatplan, den Zahnersatzplan und den HKP\. /);
 });

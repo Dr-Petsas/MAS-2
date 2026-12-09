@@ -252,7 +252,11 @@ export function planNennen(clientId, liste, alle = liste.map((x) => x.p)) {
     const k = kurzName(p);
     const t = _gesprochen.get(`${clientId}|${p.kennung}|${p.geaendert || ""}`);
     const eindeutig = k && kurzAlle.filter((x) => x === k).length <= 1;
-    return t && jetzt - t < _GESPROCHEN_MS && eindeutig ? `den ${k}` : planSprechen(p, versorgung);
+    if (!eindeutig) return planSprechen(p, versorgung);
+    // Michael 09.12.2026, 23:08: "Wenn wir über Pläne reden, brauchen wir nicht alle Details immer wieder." Auch beim
+    // ersten Mal kein Titel mit Datum, nur die Art und was drin ist ("den Implantatplan (Implantat an 37)"); danach nur
+    // noch "den Implantatplan". Das Datum bleibt, wo zwei Pläne derselben Art sonst verwechselt würden.
+    return t && jetzt - t < _GESPROCHEN_MS ? `den ${k}` : `den ${k}${versorgung ? ` (${versorgung})` : ""}`;
   });
   if (_gesprochen.size > 500) _gesprochen.clear();
   for (const { p } of liste) if (p?.kennung) _gesprochen.set(`${clientId}|${p.kennung}|${p.geaendert || ""}`, jetzt);
