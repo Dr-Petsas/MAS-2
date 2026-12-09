@@ -48,6 +48,7 @@ import claraSwitchRouter from "./routes/claraSwitch.js";
 import pvsRouter from "./routes/pvs.js";
 import hkpRouter from "./routes/hkp.js";
 import zusageRouter from "./routes/zusage.js";
+import kolleginToolsRouter from "./routes/kolleginTools.js";
 import demoRouter from "./routes/demo.js";
 import claraRouter from "./routes/clara.js";
 import portalCreateRouter from "./routes/portalCreate.js";
@@ -296,6 +297,8 @@ app.use(hkpRouter);
 // Online-Zusage aus Recall-SMS (oeffentlich, token-gesichert) — vor dem
 // Clara-Catch-all mounten.
 app.use(zusageRouter);
+// KI-Kolleginnen (09.12.2026): Blatt, Diana-Lage, Vera-Videos - nur neue /tools/*-Pfade.
+app.use(kolleginToolsRouter);
 // Erlebnis-Demo, interaktiver Weg (oeffentlich, ticket-gesichert) — ebenfalls
 // vor dem Clara-Catch-all.
 // Weiche (Chef 19.08.2026, docs/DEMO_TRENNUNG.md): Standard AUS — die Demo
