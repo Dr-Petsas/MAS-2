@@ -136,3 +136,35 @@ test("Brave Orte ohne Treffer: OpenStreetMap wie bisher", async () => {
   assert.match(r.sagen, /^Dentallabor Ersatz: Laborweg 5, 41460 Neuss\./);
   assert.equal(r.card.subtitle, "Quelle: OpenStreetMap");
 });
+
+// Brave Answers (Michael 10.12.2026): fertige Antwort fuer Faktenfragen; fehlt Answers im Tarif, die bisherige Suche
+test("Brave Answers: fertige Antwort als Kontext, eigener Zaehler", async () => {
+  braveSperreLoesen();
+  const aufrufe = [];
+  const az = zaehlerNeu();
+  const f = async (u, o) => {
+    aufrufe.push([u, o?.method || "GET"]);
+    return antwort({ choices: [{ message: { content: "Bayern verlor **3:5** gegen Slavia Prag." } }] })();
+  };
+  const r = await webSuche({ frage: "Bayern letztes Spiel", art: "antwort" }, { fetcher: f, brave: { key: "test-key", zaehler: zaehlerNeu(), antwortZaehler: az } });
+  assert.deepEqual(aufrufe, [["https://api.search.brave.com/res/v1/chat/completions", "POST"]]);
+  assert.equal(az.n, 1);
+  assert.equal(r.sagen, "Bayern verlor 3:5 gegen Slavia Prag.");
+  assert.match(r.context, /Brave Answers/);
+});
+
+test("Brave Answers nicht im Tarif (400): bisherige Suche (LLM-Kontext), danach eine Stunde nicht mehr gefragt", async () => {
+  braveSperreLoesen();
+  const urls = [];
+  const f = async (u) => {
+    urls.push(u);
+    if (u.endsWith("/chat/completions")) return { ok: false, status: 400, json: async () => ({}) };
+    return antwort({ grounding: { generic: [{ url: "https://kicker.de/x", title: "Bayern", snippets: ["Bayern verlor gegen Slavia Prag mit drei zu fünf Toren, ein bitterer Abend."] }] } })();
+  };
+  const opt = { fetcher: f, brave: { key: "test-key", zaehler: zaehlerNeu(), antwortZaehler: zaehlerNeu() } };
+  const r = await webSuche({ frage: "Bayern Spiel Tarif", art: "antwort" }, opt);
+  assert.match(urls[1], /llm\/context/);
+  assert.match(r.sagen, /^Laut kicker\.de/);
+  await webSuche({ frage: "Bayern Spiel Tarif zwei", art: "antwort" }, opt);
+  assert.equal(urls.filter((u) => u.endsWith("/chat/completions")).length, 1);
+});

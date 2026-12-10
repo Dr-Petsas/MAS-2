@@ -111,7 +111,7 @@ const dateiZaehler = {
   },
 };
 let braveZuBis = 0;
-export const braveSperreLoesen = () => { braveZuBis = 0; };
+export const braveSperreLoesen = () => { braveZuBis = 0; antwortZuBis = 0; };
 export function braveStand(jetzt = Date.now()) {
   const monat = new Date(jetzt).toISOString().slice(0, 7);
   return { monat, anfragen: dateiZaehler.lesen(monat), grenze: Number(process.env.BRAVE_MONATS_GRENZE || 950), gesperrt: jetzt < braveZuBis };
@@ -145,7 +145,7 @@ const hostVon = (u) => { try { return new URL(u).hostname.replace(/^www\./, "");
 const ohneAuszeichnung = (t) => s(t).replace(/\*\*|__|`/g, "").replace(/\[([^\]]+)\]\([^)]+\)/g, "$1");
 
 async function braveWissen(q, opt) {
-  const j = await braveHolen("/llm/context", { q, country: "DE", search_lang: "de", maximum_number_of_tokens: "2048", context_threshold_mode: "balanced" }, opt);
+  const j = await braveHolen("/llm/context", { q, country: "DE", search_lang: "de", maximum_number_of_tokens: "4096", context_threshold_mode: "balanced" }, opt);
   const liste = (j?.grounding?.generic || []).filter((x) => x?.url && Array.isArray(x.snippets) && x.snippets.length).slice(0, 5);
   if (!liste.length) return null;
   let context = "";
@@ -167,6 +167,52 @@ async function braveWissen(q, opt) {
     card: { kind: "websuche", tag: "Websuche", title: q, subtitle: "Quelle: Internet (Brave Search)",
       items: liste.slice(0, 3).map((x) => ({ text: `${ohneAuszeichnung(x.title)} (${hostVon(x.url)})`, level: "info", href: x.url })) },
   };
+}
+
+// Brave Answers (Michael 10.12.2026): fertige Antwort mit Quellen fuer Faktenfragen (Ergebnis, Tabelle, Gegner), damit
+// die Kolleginnen im Pruefgespraech keine Suchauszuege verwechseln. Eigener Zaehler (teurer als die Suche); fehlt
+// Answers im Tarif, eine Stunde gar nicht fragen, dann die bisherige Suche.
+const ANTWORT_ZAEHLER_DATEI = new URL("../../data/brave-antworten-zaehler.json", import.meta.url);
+let antwortZaehlerStand = null;
+const antwortZaehler = {
+  lesen(monat) {
+    if (!antwortZaehlerStand) { try { antwortZaehlerStand = JSON.parse(fs.readFileSync(ANTWORT_ZAEHLER_DATEI, "utf8")); } catch { antwortZaehlerStand = {}; } }
+    return antwortZaehlerStand.monat === monat ? Number(antwortZaehlerStand.n) || 0 : 0;
+  },
+  hoch(monat) {
+    antwortZaehlerStand = { monat, n: this.lesen(monat) + 1 };
+    try { fs.mkdirSync(new URL("./", ANTWORT_ZAEHLER_DATEI), { recursive: true }); fs.writeFileSync(ANTWORT_ZAEHLER_DATEI, JSON.stringify(antwortZaehlerStand)); } catch { /* im Speicher */ }
+  },
+};
+let antwortZuBis = 0;
+
+async function braveAntwort(q, { fetcher, jetzt, brave = {} }) {
+  const key = s(brave.key ?? process.env.BRAVE_SEARCH_API_KEY);
+  if (!key || jetzt < antwortZuBis) return null;
+  const zaehler = brave.antwortZaehler || antwortZaehler;
+  const monat = new Date(jetzt).toISOString().slice(0, 7);
+  if (zaehler.lesen(monat) >= Number(brave.antwortGrenze ?? process.env.BRAVE_ANTWORTEN_GRENZE ?? 600)) return null;
+  zaehler.hoch(monat);
+  try {
+    const antwort = await fetcher(`${BRAVE}/chat/completions`, {
+      method: "POST",
+      headers: { "X-Subscription-Token": key, "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify({ model: "brave", stream: false, country: "DE", language: "de",
+        messages: [{ role: "user", content: `${q}\n\nAntworte auf Deutsch, knapp, nur mit belegten Fakten.` }] }),
+      signal: AbortSignal.timeout(20000),
+    });
+    if (!antwort.ok) {
+      if ([400, 401, 402, 403, 429].includes(antwort.status)) antwortZuBis = jetzt + 60 * 60 * 1000;
+      return null;
+    }
+    const j = await antwort.json();
+    const text = ohneAuszeichnung(j?.choices?.[0]?.message?.content).replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
+    if (!text) return null;
+    return {
+      ok: true, status: "ok", sagen: text.slice(0, 600), context: `Quelle: Brave Answers (Websuche)\n${text.slice(0, 3000)}`, formulieren: true,
+      card: { kind: "websuche", tag: "Websuche", title: q, subtitle: "Quelle: Internet (Brave Answers)", items: [{ text: text.slice(0, 200), level: "info" }] },
+    };
+  } catch { return null; }
 }
 
 const uhrSagen = (hhmm) => { const [h, m] = (s(hhmm) === "00:00" ? "24:00" : s(hhmm)).split(":"); return m === "00" || m == null ? `${Number(h)}` : `${Number(h)}:${m}`; };
@@ -209,6 +255,12 @@ export async function webSuche({ frage, art = "ort", naehe = false, ort = "", cl
   const q = s(frage);
   if (!q) return { ok: false, status: "rueckfrage", sagen: "Wonach soll ich suchen?" };
   const braveOpt = { fetcher, jetzt, brave };
+
+  if (art === "antwort") {
+    const fertig = await braveAntwort([q, s(ort)].filter(Boolean).join(" "), braveOpt);
+    if (fertig) return fertig;
+    art = "wissen"; // Answers nicht im Tarif oder Grenze erreicht: die bisherige Suche
+  }
 
   if (art === "wissen") {
     const ausBrave = await braveWissen([q, s(ort)].filter(Boolean).join(" "), braveOpt);
