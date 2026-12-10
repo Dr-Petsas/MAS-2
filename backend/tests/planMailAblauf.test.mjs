@@ -56,7 +56,7 @@ test("ein Plan an den Patienten: Vorschau, fester Text, Ja, gesendet vom Praxisk
   const x = praxis();
   const v = await planMailAblauf(CID, { name: "Erika Beispiel", plan: "den Implantatplan" }, x.d);
   assert.equal(v.vorschau, true);
-  assert.equal(v.message, "Ich würde Erika Beispiel den Implantatplan (Implantat an 37) schicken, an erika@example.org. Soll ich, oder an eine andere Adresse?");
+  assert.equal(v.message, "Ich würde Erika Beispiel den Implantatplan (Implantat an 37) schicken, an erika@example.org. Nadine hat das Anschreiben fertig: Dank für das Vertrauen, der Plan im Anhang, bei Fragen gern melden. Soll noch etwas rein, oder soll Nadine sie so schicken?");
   assert.equal(x.gesendet.length, 0, "die Vorschau schickt nichts");
   const c = x.faelle.get(v.caseId);
   assert.equal(c.draft.subject, "Ihr Kostenvoranschlag Implantologie");
@@ -76,7 +76,7 @@ test("ein Plan an den Patienten: Vorschau, fester Text, Ja, gesendet vom Praxisk
 test("mehrere Pläne in einer Mail: eine Vorschau, eine Mail, alle PDFs", async () => {
   const x = praxis({ wahl: { passend: [0, 1, 2], mehrere: true, sicher: true } });
   const v = await planMailAblauf(CID, { name: "Erika Beispiel", plan: "alle Pläne" }, x.d);
-  assert.equal(v.message, "Ich würde Erika Beispiel 3 Pläne in einer Mail schicken, an erika@example.org: den Implantatplan (Implantat an 37), den Zahnersatzplan (Krone an 36) und den HKP (Krone an 46). Soll ich, oder an eine andere Adresse?");
+  assert.equal(v.message, "Ich würde Erika Beispiel 3 Pläne in einer Mail schicken, an erika@example.org: den Implantatplan (Implantat an 37), den Zahnersatzplan (Krone an 36) und den HKP (Krone an 46). Nadine hat das Anschreiben fertig: Dank für das Vertrauen, die Pläne im Anhang, bei Fragen gern melden. Soll noch etwas rein, oder soll Nadine sie so schicken?");
   assert.deepEqual(v.plaene, ["privat-impl|IMPL-9", "privat-kv|ZE-4", "hkp|H-41"]);
   const c = x.faelle.get(v.caseId);
   assert.equal(c.draft.subject, "Ihre Behandlungspläne");
@@ -419,4 +419,16 @@ test("Entwürfe: lehnt PlanR die Freigabe ab, geht nichts raus", async () => {
   assert.equal(s.sent, false);
   assert.match(s.message, /konnte ich nicht freigeben\. Der Plan wurde inzwischen an anderer Stelle geändert\. Geschickt habe ich nichts\.$/);
   assert.equal(x.gesendet.length, 0);
+});
+
+test("Anschreiben (Michael 10.12.2026): seine Worte kommen als eigener Absatz hinein, Clara sagt, was jetzt drinsteht", async () => {
+  const x = praxis();
+  const satz = "Den Termin für die Beratung machen wir am Telefon aus.";
+  const v = await planMailAblauf(CID, { name: "Erika Beispiel", plan: "den Implantatplan", zusatz: satz }, x.d);
+  assert.ok(v.message.endsWith(`Im Anschreiben steht jetzt zusätzlich: „${satz}“. Soll Nadine sie so schicken?`), v.message);
+  const c = x.faelle.get(v.caseId);
+  assert.ok(c.draft.body.includes(`\n\n${satz}\n`), c.draft.body);
+  const s = await planMailAblauf(CID, { senden: true, caseId: v.caseId }, x.d);
+  assert.equal(s.sent, true, s.message);
+  assert.ok(JSON.stringify(x.gesendet[0]).includes("Beratung machen wir am Telefon"));
 });

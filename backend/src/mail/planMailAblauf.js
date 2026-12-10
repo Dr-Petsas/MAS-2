@@ -303,7 +303,14 @@ export async function planMailAblauf(clientId, b = {}, d = {}) {
   // Mehrere Pläne: erst sagen, dass es eine Mail ist und an wen, dann die Pläne (so liest es sich beim Zuhören leichter).
   const viele = teile.length > 1;
   const liste = aufzaehlen(eintrag.gesagt);
-  const sollIch = `Soll ich${anMich ? "" : ", oder an eine andere Adresse"}?`;
+  // Das Anschreiben (Michael 10.12.2026: "ob die Anschreiben sitzen, Nadine vorlesen bzw. fragen, ob noch was rein
+  // soll"): Clara sagt in einem Satz, was drinsteht, und fragt, ob noch etwas hinein soll. Seine Worte kommen als
+  // eigener Absatz hinein (zusatz), dann sagt sie, was jetzt zusätzlich drinsteht.
+  const extra = typeof b.zusatz === "string" ? b.zusatz.trim().slice(0, 1000) : "";
+  const anschreiben = anMich ? "" : extra
+    ? ` Im Anschreiben steht jetzt zusätzlich: „${extra}“.`
+    : ` Nadine hat das Anschreiben fertig: Dank für das Vertrauen, ${viele ? "die Pläne" : "der Plan"} im Anhang, bei Fragen gern melden.`;
+  const sollIch = anMich ? "Soll ich?" : extra ? "Soll Nadine sie so schicken?" : "Soll noch etwas rein, oder soll Nadine sie so schicken?";
   let message;
   if (!to && andere) {
     message = viele
@@ -313,8 +320,8 @@ export async function planMailAblauf(clientId, b = {}, d = {}) {
     message = `Für ${anMich ? "dich" : an} habe ich keine E-Mail-Adresse. Trag sie bitte auf dem Handy ein, dann schicke ich ${sprechSatz}.`;
   } else {
     message = viele
-      ? `Ich würde ${an} ${teile.length} Pläne${anMich ? ` von ${subject.name}` : ""} in einer Mail schicken, an ${to}: ${liste}. ${sollIch}`
-      : `Ich würde ${an} ${sprechSatz}${anMich ? ` von ${subject.name}` : ""} schicken, an ${to}. ${sollIch}`;
+      ? `Ich würde ${an} ${teile.length} Pläne${anMich ? ` von ${subject.name}` : ""} in einer Mail schicken, an ${to}: ${liste}.${anschreiben} ${sollIch}`
+      : `Ich würde ${an} ${sprechSatz}${anMich ? ` von ${subject.name}` : ""} schicken, an ${to}.${anschreiben} ${sollIch}`;
   }
   if (preise.length) {
     const preisSatz = preise.map((pr) => `${/^den /.test(pr.gesagt) ? pr.gesagt.replace(/^den /, "Beim ") : `Bei ${pr.gesagt}`} stimmt die Summe nicht mehr: Im Plan stehen ${geld(pr.plan)}, mit den heutigen Preisen sind es ${geld(pr.pdf)}.`).join(" ");
