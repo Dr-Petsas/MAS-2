@@ -230,6 +230,15 @@
                    color: var(--accent); transition: color .45s ease; text-align: center; }
     .hint { color: var(--ink-soft); font-size: 13px; min-height: 18px; text-align: center; }
 
+    /* Wer gerade spricht (Clara, Sophie, Lisa, Nadine): gross unter dem Orb, weich ein- und ausgeblendet. */
+    .sprecher { font-size: 44px; font-weight: 800; letter-spacing: -.02em; line-height: 1.1; min-height: 50px;
+                text-align: center; color: #fff; opacity: 0; transform: scale(.92);
+                transition: opacity .25s ease, transform .25s ease, color .25s ease; }
+    .sprecher.an { opacity: 1; transform: none; }
+    .sprecher[data-wer="Sophie"] { color: #7fb2ff; }
+    .sprecher[data-wer="Lisa"] { color: #ffd166; }
+    .sprecher[data-wer="Nadine"] { color: #ff9ecb; }
+
     /* Agenten-Chips wie cp-agents im Hero: leuchten beim Denken/Antworten. */
     .agents { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; padding: 0 8px; }
     .agents span {
@@ -603,9 +612,8 @@
               <div class="state-label" id="stateLabel"></div>
               <div class="hint" id="hint"></div>
             </div>
-            <div class="agents" id="agents" aria-hidden="true">
-              <span>Bianca</span><span>Lisa</span><span>Nadine</span><span>Marie</span><span>Sophie</span><span>Julia</span><span>Lena</span>
-            </div>
+            <!-- Wer gerade spricht, gross in der Mitte (Michael 10.12.2026: Abzeichen weg, Name gross) -->
+            <div class="sprecher" id="sprecher" aria-live="polite"></div>
           </div>
 
           <div class="proof-strip hidden" data-clara-proof-strip></div>
@@ -910,6 +918,7 @@
       cardBadge: document.querySelector("[data-clara-card-badge]"),
       cardsStateLabel: document.getElementById("cardsStateLabel"),
       agents: document.getElementById("agents"),
+      sprecher: document.getElementById("sprecher"),
     };
 
     function setStatus(s) {
@@ -1584,6 +1593,24 @@
     // listening/user als eigener gelber Ruhezustand, bis "Clara start" kommt.
     const ALL_ST = ["st-idle","st-ringing","st-connecting","st-listening","st-user","st-thinking","st-clara","st-standby","st-ended"];
 
+    // Wer gerade spricht: kommt als Ereignis "sprecher" von Clara; ohne Meldung spricht Clara selbst.
+    let sprecherJetzt = "";
+    let sprecherAus = 0;
+    function sprecherZeigen(name) {
+      clearTimeout(sprecherAus);
+      if (!els.sprecher) return;
+      if (!name) {
+        sprecherJetzt = "";
+        sprecherAus = setTimeout(() => { els.sprecher.classList.remove("an"); }, 350);
+        return;
+      }
+      sprecherJetzt = name;
+      els.sprecher.textContent = name;
+      els.sprecher.dataset.wer = name;
+      els.sprecher.classList.add("an");
+      if (phase === "live" && voice === "clara") els.stateLabel.textContent = `${name} spricht`;
+    }
+
     const labels = () => ({
       idle:       ["", `Tippe auf den pulsierenden Orb, um mit ${aName} zu sprechen`],
       ringing:    [`${aName} ruft an`, "Tippen zum Annehmen"],
@@ -1591,7 +1618,7 @@
       listening:  ["Ich höre zu", "Tippen zum Auflegen"],
       user:       ["Du sprichst", ""],
       thinking:   [`${aName} denkt nach …`, ""],
-      clara:      [`${aName} spricht`, ""],
+      clara:      [`${sprecherJetzt || aName} spricht`, ""],
       standby:    ["Pausiert", `Sag „${aName} Start“`],
       ended:      ["Anruf beendet", "Tippen für neue Verbindung"],
     });
@@ -1996,10 +2023,15 @@
             if (obj.type === "audio_state") {
               if (obj.state === "speaking") {
                 markClaraLive();
-                phase = "live"; voice = "clara"; render();
-              } else if (phase === "live" && voice === "clara") {
-                voice = "listening"; render();
+                phase = "live"; voice = "clara";
+                if (!sprecherJetzt) sprecherZeigen(aName);
+                render();
+              } else {
+                sprecherZeigen("");
+                if (phase === "live" && voice === "clara") { voice = "listening"; render(); }
               }
+            } else if (obj.type === "sprecher") {
+              if (phase === "live") sprecherZeigen(String(obj.name || aName));
             } else if (obj.type === "crew") {
               noteCrew(obj);
             } else if (obj.type === "final_transcript" && phase === "live" && !wakeStandby) {
