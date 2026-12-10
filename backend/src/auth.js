@@ -72,6 +72,9 @@ function isPublic(req) {
   // prueft das gekoppelte Handy selbst (identifyByDevice). Ohne diese Zeile wies der Tunnel das Speichern ab (401,
   // "Speichern hat nicht geklappt", Gespraech 10.12. 08:14 Bronckhorst).
   if (p === "/clara/devices/email-eintragen" && req.method === "POST") return true;
+  // deviceKey-gesichert (10.12.2026): Kalender fuellen live auf der Flipscreen (kalender-live.js). Ohne diese Zeile wies
+  // der Tunnel jede Abfrage ab (401), die Telefonliste blieb leer.
+  if (p === "/clara/devices/kalender-live" && req.method === "POST") return true;
   // deviceKey-gesichert: Lisa-Live-Ansicht + Übernehmen auf Handy/iPad.
   if (p === "/clara/devices/lisa-live" || p === "/clara/devices/lisa-takeover") return true;
   if (p === "/clara/devices/lisa-sms-send") return true;

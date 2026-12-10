@@ -73,7 +73,7 @@ import { resolvePatientSubject } from "../brain/identity.js";
 import { lueckenFinden, lueckenMitAusblick, tagGesprochen as lueckenTag, lueckeZurUhrzeit, passendFuerLuecke, lueckenSatz, passendSatz, uhrzeitMinuten, NICHTS_ANGELEGT, START_GESPERRT, NICHTS_ANGELEGT_LISA, lisaStartAn, lueckeOrt } from "../clara/lueckeFuellen.js";
 import { zeitraumPruefen, zeitraumVorschau } from "../clara/zeitraumFuellen.js";
 import { planen as zeitraumPlanen, starten as zeitraumStarten, stand as zeitraumStand, stoppenAlle as zeitraumStoppen } from "../clara/zeitraumLauf.js";
-import { auftragFuer, holen as lueckeGemerkt, kandidatenFuerLisa, merken as lueckeMerken, plattform as lueckePlattform, vergessen as lueckeVergessen, vorschauSatz as lueckeVorschauSatz } from "../clara/lueckeDelegieren.js";
+import { auftragFuer, holen as lueckeGemerkt, kandidatenFuerLisa, merken as lueckeMerken, ohneAusgenommene, plattform as lueckePlattform, vergessen as lueckeVergessen, vorschauKarte as lueckeVorschauKarte, vorschauSatz as lueckeVorschauSatz } from "../clara/lueckeDelegieren.js";
 import { createCase, getCase, listCases, listActiveCasesByPatientIds, addUpdate, setStatus, linkEventToCase, assignCase, getCaseContext, setCaseAnhaenge, setCaseAbsender, saveCaseDraft } from "../brain/caseStore.js";
 import { getLetterSettings } from "../mail/letterSettings.js";
 import { kvaAnhangGewuenscht, plaeneWaehlen, vorgangAnhaenge } from "../mail/kvaAnhang.js";
@@ -3174,10 +3174,27 @@ router.post("/tools/luecke-fuellen", async (req, res) => {
     const nichtsAngelegt = lisaStartAn() ? NICHTS_ANGELEGT_LISA : NICHTS_ANGELEGT;
     // Clara beauftragt Lisa (Michael 07.12.2026). Das Ja startet genau den Vorschlag, den Clara vorgelesen hat.
     const ja = req.body?.confirm === true || req.body?.confirm === "true";
+    const ohne = [].concat(req.body?.ohne || []).map(String).filter((x) => x.trim()).slice(0, 10);
     if (start && ja) {
       const vorschlag = lueckeGemerkt(clientId);
       if (!vorschlag) {
         return res.json({ ok: true, gestartet: false, message: "Ich habe gerade keinen Vorschlag für Lisa vorliegen. Angelegt ist nichts. Für welche Lücke soll ich ihn noch einmal zusammenstellen?" });
+      }
+      if (ohne.length) {
+        // "Ja, aber nicht X" (Michael 10.12.2026): X faellt heraus, gestartet wird erst auf das naechste Ja zur neuen Liste.
+        const { patienten: rest, raus } = ohneAusgenommene(vorschlag.auftrag.patienten, ohne);
+        if (!raus.length) {
+          return res.json({ ok: true, gestartet: false, vorschau: true, card: lueckeVorschauKarte(vorschlag.wo, rest),
+            message: `${ohne.join(", ")} ist in Lisas Liste nicht dabei, es bleibt bei ${rest.length === 1 ? "einem Patienten" : `${rest.length} Patienten`}. Soll Lisa loslegen?` });
+        }
+        if (!rest.length) {
+          lueckeVergessen(clientId);
+          return res.json({ ok: true, gestartet: false, message: `Ohne ${raus.map((p) => p.name).join(" und ")} bleibt niemand übrig, den Lisa anrufen kann. Angelegt ist nichts.` });
+        }
+        lueckeMerken(clientId, { ...vorschlag, auftrag: { ...vorschlag.auftrag, patienten: rest } });
+        const vorn = rest.slice(0, 3).map((p) => p.name).join(", ");
+        return res.json({ ok: true, gestartet: false, vorschau: true, card: lueckeVorschauKarte(vorschlag.wo, rest),
+          message: `Gut, ${raus.map((p) => p.name).join(" und ")} ruft Lisa nicht an. Dann der Reihe nach ${vorn}${rest.length > 3 ? ` und ${rest.length - 3} weitere` : ""}. Soll Lisa loslegen?` });
       }
       try {
         const wer = (await operatorZielFuer(clientId).catch(() => null))?.name || "";
@@ -3242,10 +3259,14 @@ router.post("/tools/luecke-fuellen", async (req, res) => {
         log.warn("luecke.lisa_pruefen_fehler", { clientId, error: String(e?.message || e).slice(0, 200) });
         return res.json({ ok: true, gestartet: false, message: e?.abgelehnt ? `Lisa kann nicht anrufen: ${String(e.message)} Angelegt ist nichts.` : "Ich erreiche Lisa gerade nicht. Angelegt ist nichts." });
       }
-      const satz = lueckeVorschauSatz(wo, patienten, pruefung);
+      // "aber nicht X" schon in der Vorschau: X faellt vor dem Vorlesen heraus.
+      const ausgenommen = ohneAusgenommene(patienten, ohne);
+      const satz = lueckeVorschauSatz(wo, ausgenommen.patienten, pruefung);
       if (satz.start) lueckeMerken(clientId, { wo, auftrag: { ...auftrag, patienten: satz.anrufbar } });
       else lueckeVergessen(clientId);
-      return res.json({ ok: true, gestartet: false, vorschau: satz.start, message: satz.text });
+      const hinweis = ausgenommen.raus.length ? `${ausgenommen.raus.map((p) => p.name).join(" und ")} ruft Lisa nicht an. ` : "";
+      return res.json({ ok: true, gestartet: false, vorschau: satz.start, ...(satz.start ? { card: lueckeVorschauKarte(wo, satz.anrufbar) } : {}),
+        message: hinweis + satz.text });
     }
     res.json({ ok: true, message: passendSatz(passend, { namenJeGrund: req.body?.visitMotiveName || req.body?.onlyMissed ? 8 : 3 }), context: nichtsAngelegt, luecke: passend.luecke, gruppen: passend.gruppen, gesamt: passend.gesamt });
   } catch (e) {

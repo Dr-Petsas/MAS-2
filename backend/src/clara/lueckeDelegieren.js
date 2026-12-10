@@ -119,6 +119,49 @@ export function zuBerichten(aktionen, wer = "") {
   });
 }
 
+const namenNorm = (x) => s(x).toLowerCase().replace(/ß/g, "ss").normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+  .replace(/[^a-z ]+/g, " ").split(/\s+/).filter((w) => w.length > 2);
+/** Gleich klingend genug ("Sigiani" zu "Sigianni", "Johannes" zu "Ioannis"): gleicher Anfang und kaum Abstand. */
+function aehnlich(a, b) {
+  if (a === b) return true;
+  if (a.slice(0, 3) !== b.slice(0, 3) && a.slice(-3) !== b.slice(-3)) return false;
+  const m = a.length, n = b.length;
+  if (Math.abs(m - n) > 2) return false;
+  let vor = Array.from({ length: n + 1 }, (_, j) => j);
+  for (let i = 1; i <= m; i++) {
+    const jetzt = [i];
+    for (let j = 1; j <= n; j++) jetzt[j] = Math.min(vor[j] + 1, jetzt[j - 1] + 1, vor[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    vor = jetzt;
+  }
+  return vor[n] <= Math.max(1, Math.floor(Math.max(m, n) / 4));
+}
+
+/**
+ * Pure: Patienten ohne die, die der Arzt ausgenommen hat ("Ja, aber nicht Johannes Sigiani", Michael 10.12.2026).
+ * Ein Name trifft, wenn sein Nachname (letztes Wort) zu einem Wort des Patientennamens passt. raus = die Ausgenommenen.
+ */
+export function ohneAusgenommene(patienten, ohne) {
+  const liste = (Array.isArray(ohne) ? ohne : [ohne]).map(namenNorm).filter((w) => w.length);
+  if (!liste.length) return { patienten, raus: [] };
+  const raus = [];
+  const bleiben = patienten.filter((p) => {
+    const woerter = namenNorm(p.name);
+    const treffer = liste.some((n) => woerter.some((w) => aehnlich(w, n[n.length - 1])));
+    if (treffer) raus.push(p);
+    return !treffer;
+  });
+  return { patienten: bleiben, raus };
+}
+
+/** Karte fuer die Flipscreen: wen Lisa der Reihe nach anrufen wuerde (Michael 10.12.2026: "Patienten auf der Flipscreen"). */
+export function vorschauKarte(wo, patienten) {
+  return {
+    kind: "luecke_vorschau", tag: "Lisa · Vorschlag", title: `Lücke ${s(wo)}`, heading: "Lisa ruft der Reihe nach an",
+    items: patienten.slice(0, 12).map((p, i) => ({ icon: "person", level: "info", text: `${i + 1}. ${s(p.name)}${p.grundName ? ` · ${s(p.grundName)}` : ""}` })),
+    footer: "Jemand soll nicht angerufen werden? Sagen Sie Clara: „ohne …“",
+  };
+}
+
 /** Pure: ein Satz je Aktion, ohne Wertung, nur was die Aktion sagt. */
 export function berichtSatz(a) {
   const wann = tagZeit(Number(a.startMs) || 0);
