@@ -1131,7 +1131,8 @@
       // (Kehrt die Badge-nur-Sonderregel fuer recall_kandidaten vom 28.07. um.)
       setFlipped(true);
       if (card?.kind === "hkp" || card?.kind === "befund") hkpOeffnen(card);
-      else hkpSchliessen(false);
+      // Das Planblatt (Clara, jede Planungs-Antwort) laesst die offene Regler-Ansicht stehen (Michael 10.12.2026).
+      else if (card?.kind !== "planblatt") hkpSchliessen(false);
       if (card?.kind === "email_eingabe" && card.offen !== false) mailOeffnen(card);
       if (["profil_foto", "clonr_foto", "clonr_stimme", "unterschrift", "bestellung_unterschrift"].includes(card?.kind) && card.offen !== false) pfOeffnen(card);
       if (card?.kind === "lisa_live" || card?.kind === "lisa_sms") lisaLive.start(card);

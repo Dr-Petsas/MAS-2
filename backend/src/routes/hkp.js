@@ -461,6 +461,18 @@ export function hkpMobilLink(id, clientId = "") {
   return t && f ? `${planrBasis()}/?hkp=${encodeURIComponent(id)}&t=${t}&f=${f}${clientParam(clientId)}&ansicht=mobil` : "";
 }
 
+/**
+ * Die Plan-KI hat einen Kassen-HKP gelesen oder geändert: dieselbe Regler-Karte wie beim alten Weg (Michael 10.12.2026:
+ * "ich muss die Flipscreen mit den Schiebereglern wieder haben"; seit fe9f9e8 lief "zeig mir den HKP" über die Plan-KI,
+ * die keine Karte schickte). Private Pläne haben in PlanR keine Regler-Ansicht.
+ */
+async function mitHkpKarte(clientId, r) {
+  if (!r || typeof r !== "object" || r.card || r.planart !== "hkp" || !r.nummer || r.geloescht) return r;
+  const h = await hkpLesen(clientId, String(r.nummer)).catch(() => null);
+  const card = h ? hkpKarte(h, clientId) : null;
+  return card ? { ...r, card } : r;
+}
+
 /** Karte fuers Handy: Clara flippt nach dem Anlegen/Vorlesen auf die Regler-Ansicht. Notaus MAS_HKP_KARTE=0. */
 export function hkpKarte(h, clientId = "") {
   if (process.env.MAS_HKP_KARTE === "0" || !h?.id) return null;
@@ -3061,14 +3073,14 @@ router.post("/tools/hkp-details", async (req, res) => {
     // hat der Patient Pläne aus den Planern, antwortet die Plan-KI. Notaus MAS_PLAN_LESEN=0.
     if (process.env.MAS_PLAN_LESEN !== "0") {
       const p = await planStattHkp(clientId, b, planSpracheZugang()).catch((e) => { log.warn?.(`[hkp] details über Plan-KI: ${String(e?.message || e).slice(0, 200)}`); return null; });
-      if (p) return res.json(p);
+      if (p) return res.json(await mitHkpKarte(clientId, p));
     }
     const r = await hkpAufloesen(clientId, b, "Zu welchem Patienten soll ich den HKP vorlesen?");
     if (r.keinHkp && process.env.MAS_PLAN_LESEN !== "0") {
       // Erst die Rückfrage hat geklärt, wer gemeint ist ("welcher Meier?"), und er hat keinen Kassen-HKP: seine anderen Pläne.
       const voll = [r.patient?.firstName, r.patient?.lastName].filter(Boolean).join(" ").trim();
       const p = voll ? await planStattHkp(clientId, { name: voll, frage: b.frage }, planSpracheZugang()).catch(() => null) : null;
-      if (p) return res.json(p);
+      if (p) return res.json(await mitHkpKarte(clientId, p));
     }
     if (r.antwort) return res.json(r.antwort);
     letzterMerken(clientId, r.hkp);
@@ -3214,7 +3226,7 @@ router.post("/tools/plan-ki", async (req, res) => {
         return res.json(entwurfNeuRechnen(clientId, f, String(b.text).trim(), praxis));
       }
     }
-    res.json(r);
+    res.json(await mitHkpKarte(clientId, r));
   } catch (e) {
     if (e instanceof KonfliktFehler) return res.json({ ok: false, message: "Der Plan wurde gerade in PlanR geändert. Bitte noch einmal versuchen." });
     log.warn?.(`[plan-sprache] ${String(e?.message || e)}`);
