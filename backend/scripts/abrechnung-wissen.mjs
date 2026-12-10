@@ -31,7 +31,9 @@ const ziffern = [];
 const zifferIndex = new Map();
 function add(k, n, t, h) {
   n = String(n || "").trim();
-  t = kuerzen(t);
+  // GOZ-Leistungstexte ganz (10.12.2026): "Mit einer Leistung nach der Nummer 9120 sind folgende Leistungen abgegolten:
+  // Schaffung…" las das Modell als "9100 neben 9120 abgegolten". Der Wortlaut der Abgeltung gehoert vollstaendig rein.
+  t = kuerzen(t, k === "GOZ" ? 1200 : 180);
   if (!n || !t) return;
   const key = `${k}|${n.toLowerCase().replace(/\s/g, "")}`;
   const neu = ohneBetraege(String(h || "").replace(/\s+/g, " "));
