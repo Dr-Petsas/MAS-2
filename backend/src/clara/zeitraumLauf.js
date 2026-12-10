@@ -190,16 +190,63 @@ export async function gemeldet(clientId, ids) {
 
 /** Live-Ansicht des juengsten Zeitraums fuer den Flipscreen: laufend, oder fertig seit hoechstens 2 Stunden. */
 export async function live(clientId) {
-  const snap = await sammlung(clientId).orderBy("erstelltMs", "desc").limit(1).get();
-  if (snap.empty) return liveAnsicht(null);
-  const z = { ...snap.docs[0].data(), id: snap.docs[0].id };
-  if (z.status !== "laeuft" && Date.now() - (Number(z.geaendertMs) || 0) > 2 * 3_600_000) return liveAnsicht(null);
+  const [snap, probe] = await Promise.all([
+    sammlung(clientId).orderBy("erstelltMs", "desc").limit(1).get(),
+    probeLive(clientId).catch(() => null),
+  ]);
+  let z = snap.empty ? null : { ...snap.docs[0].data(), id: snap.docs[0].id };
+  if (z && z.status !== "laeuft" && Date.now() - (Number(z.geaendertMs) || 0) > 2 * 3_600_000) z = null;
   let aktion = null;
-  if (z.aktionId && z.locationId) {
+  if (z?.aktionId && z.locationId) {
     const a = await aktionRef(clientId, z.locationId, z.aktionId).get().catch(() => null);
     if (a?.exists) aktion = a.data();
   }
-  return liveAnsicht(z, aktion);
+  const ansicht = liveAnsicht(z, aktion);
+  // Das laufende Gespraech im Wortlaut (Michael 10.12.2026: "dass man die Transkripte in real-time mitlesen kann").
+  const jetzt = (aktion?.patienten || []).find((p) => p.status === "wird_angerufen" && p.anrufId);
+  if (ansicht.zeitraum?.aktuell && jetzt) {
+    const st = await anrufLive(clientId, z.locationId, s(jetzt.anrufId), s(z.aktionId)).catch(() => null);
+    if (st) ansicht.zeitraum.aktuell.gespraech = { name: s(jetzt.name), zustand: s(st.zustand), dauer: Number(st.dauer_s) || 0, zuege: (st.zuege || []).slice(-12) };
+  }
+  // Der Probeanruf an den Arzt: Wortlaut, erarbeitete Absprachen, Freigabe. Nur solange kein neuerer Lauf begonnen hat.
+  if (probe && (!z || (Number(z.erstelltMs) || 0) < probe.ms)) ansicht.probe = probe;
+  return ansicht;
+}
+
+// --- Probeanruf und Live-Wortlaut ------------------------------------------------------------------------------
+const probeDoc = (clientId) => masCollection(clientId, "mas_luecken_probe").doc("aktuell");
+const PROBE_ZEIGEN_MS = 45 * 60_000;
+const LIVE_CACHE_MS = 2000;
+const liveCache = new Map();
+
+/** Merkt den Probeanruf, den Clara gestartet hat: der Flipscreen zeigt ihn live, auch nach Neustart. */
+export async function probeMerken(clientId, { anrufId, locationId, calendarId, beispiel }) {
+  await probeDoc(clientId).set({ anrufId: s(anrufId), locationId: s(locationId), calendarId: s(calendarId), beispiel: s(beispiel), ms: Date.now() });
+}
+
+/** Stand eines Anrufs bei der Plattform (Wortlaut, Ergebnis; im Probeanruf Absprachen und Freigabe), kurz gepuffert. */
+export async function anrufLive(clientId, locationId, anrufId, aktionId = "") {
+  const k = `${clientId}|${anrufId}`;
+  const alt = liveCache.get(k);
+  if (alt && Date.now() - alt.ms < LIVE_CACHE_MS) return alt.st;
+  const st = await plattform({ aktion: "anrufstand", clientId, locationId, anrufId, ...(aktionId ? { aktionId } : {}) }, { zeitlimitMs: 8000 });
+  liveCache.set(k, { ms: Date.now(), st });
+  if (liveCache.size > 200) liveCache.delete(liveCache.keys().next().value);
+  return st;
+}
+
+/** Der juengste Probeanruf fuer den Flipscreen (null: keiner in den letzten 45 Minuten). */
+export async function probeLive(clientId) {
+  const d = await probeDoc(clientId).get();
+  const p = d.exists ? d.data() : null;
+  if (!p?.anrufId || Date.now() - (Number(p.ms) || 0) > PROBE_ZEIGEN_MS) return null;
+  const st = await anrufLive(clientId, p.locationId, p.anrufId).catch(() => null);
+  return {
+    anrufId: s(p.anrufId), beispiel: s(p.beispiel), ms: Number(p.ms) || 0,
+    zustand: s(st?.zustand), dauer: Number(st?.dauer_s) || 0, zuege: (st?.zuege || []).slice(-14),
+    absprachen: Array.isArray(st?.absprachen) ? st.absprachen : [], freigegeben: st?.freigegeben === true,
+    neubeginn: Number(st?.neubeginn) || 0, gespeichert: st?.gespeichert === true,
+  };
 }
 
 /**

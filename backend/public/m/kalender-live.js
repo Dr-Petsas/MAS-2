@@ -52,6 +52,16 @@ function injectCss() {
     .kal-live .kl-zeile.zu .s { color:#34d399; }
     .kal-live .kl-warte { font-size:12px; color:#ffb347; }
     .kal-live .kl-bericht { font-size:14px; line-height:1.45; }
+    /* Wortlaut live (Michael 10.12.2026: "Transkripte in real-time mitlesen") */
+    .kal-live .kl-gespraech { display:flex; flex-direction:column; gap:6px; padding:8px 10px; border-radius:12px;
+      background:rgba(255,255,255,.03); border:1px solid rgba(46,230,200,.25); }
+    .kal-live .kl-zug { max-width:88%; padding:6px 10px; border-radius:12px; font-size:14px; line-height:1.4; }
+    .kal-live .kl-zug small { display:block; font-size:10.5px; font-weight:800; letter-spacing:.04em; text-transform:uppercase; opacity:.65; margin-bottom:1px; }
+    .kal-live .kl-zug.lisa { align-self:flex-start; background:rgba(46,230,200,.14); }
+    .kal-live .kl-zug.du { align-self:flex-end; background:rgba(255,255,255,.08); }
+    .kal-live .kl-absprachen { margin:0; padding-left:20px; font-size:14px; line-height:1.45; }
+    .kal-live .kl-absprachen li { margin:3px 0; }
+    .kal-live .kl-frei { padding:8px 10px; border-radius:10px; background:rgba(52,211,153,.14); color:#34d399; font-weight:800; font-size:14px; }
   `;
   document.head.appendChild(st);
 }
@@ -87,8 +97,38 @@ export function mountKalenderLive(host, { getAuth, onShow } = {}) {
     planen();
   }
 
+  function wortlaut(zuege, gegenueber) {
+    return (zuege || []).map((z) => `<div class="kl-zug ${z.wer === "lisa" ? "lisa" : "du"}"><small>${z.wer === "lisa" ? "Lisa" : esc(gegenueber)}</small>${esc(z.text)}</div>`).join("");
+  }
+
+  // Probeanruf an den Arzt: das Skript entsteht im Gespraech (Michael 10.12.2026). Wortlaut live, Absprachen
+  // nummeriert, nach seiner Freigabe das Skript schriftlich, bevor Lisa die Patienten anruft.
+  function zeichnenProbe(p) {
+    const sig = JSON.stringify(["probe", p]);
+    if (sig === letzteSig) return;
+    letzteSig = sig;
+    const laeuft = ["angenommen", "waehlt", "klingelt", "laeuft"].includes(p.zustand);
+    host.classList.toggle("is-fertig", !laeuft);
+    host.querySelector(".kl-tag").lastChild.textContent = laeuft ? "Probeanruf: Lisa spricht mit Ihnen" : "Probeanruf beendet";
+    els.titel.textContent = "Skript für die Patientenanrufe";
+    els.zahl.innerHTML = `${p.neubeginn ? `${p.neubeginn}× von vorne · ` : ""}${p.absprachen.length} ${p.absprachen.length === 1 ? "Absprache" : "Absprachen"}`
+      + (p.freigegeben ? " · <b>freigegeben</b>" : "");
+    const teile = [];
+    if (p.freigegeben) teile.push(`<div class="kl-frei">Freigegeben${p.gespeichert ? " und gespeichert" : ""}. Bitte das Skript unten lesen. Passt es, sagen Sie Clara „passt, leg los“.</div>`);
+    teile.push(`<div class="kl-h">Ihre Absprachen mit Lisa</div>`);
+    teile.push(p.absprachen.length
+      ? `<ol class="kl-absprachen">${p.absprachen.map((a) => `<li>${esc(a)}</li>`).join("")}</ol>`
+      : `<div class="kl-zahl">Noch keine. Unterbrechen Sie Lisa, wo etwas nicht passt: sie übernimmt es und fängt von vorne an.</div>`);
+    if (p.zuege.length) {
+      teile.push(`<div class="kl-h">${laeuft ? "Gespräch live" : "Gespräch"}</div>`);
+      teile.push(`<div class="kl-gespraech">${wortlaut(p.zuege, `Sie (als ${p.beispiel || "Patient"})`)}</div>`);
+    }
+    els.body.innerHTML = teile.join("");
+    els.body.scrollTop = els.body.scrollHeight;
+  }
+
   function zeichnen(z) {
-    const sig = JSON.stringify([z.status, z.luecken, z.aktuell, z.andereTage, z.warteGrund]);
+    const sig = JSON.stringify([z.status, z.luecken, z.aktuell, z.andereTage, z.warteGrund]);  // aktuell enthaelt den Wortlaut
     if (sig === letzteSig) return;
     letzteSig = sig;
     host.classList.toggle("is-fertig", z.status !== "laeuft");
@@ -114,6 +154,10 @@ export function mountKalenderLive(host, { getAuth, onShow } = {}) {
         const art = p.status === "wird_angerufen" ? "ruft" : GUT.has(p.status) ? "gut" : NEIN.has(p.status) ? "nein" : "";
         const unten = [p.grund, GUT.has(p.status) ? p.hinweis : ""].filter(Boolean).join(" · ");
         teile.push(`<div class="kl-zeile ${art}"><span class="n">${esc(p.name)}${unten ? `<span class="g">${esc(unten)}</span>` : ""}</span><span class="s">${esc(p.wort)}</span></div>`);
+        // Unter dem, den Lisa gerade anruft: das Gespraech live.
+        if (p.status === "wird_angerufen" && z.aktuell.gespraech?.zuege?.length) {
+          teile.push(`<div class="kl-gespraech">${wortlaut(z.aktuell.gespraech.zuege, z.aktuell.gespraech.name || p.name)}</div>`);
+        }
       }
     }
     if (z.luecken?.length) {
@@ -140,6 +184,15 @@ export function mountKalenderLive(host, { getAuth, onShow } = {}) {
       if (!resp.ok) return;
       const d = await resp.json();
       const z = d?.zeitraum;
+      if (d?.probe) {
+        aktuelleId = `probe-${d.probe.anrufId}`;
+        zeichnenProbe(d.probe);
+        if (!sichtbar && ausgeblendet !== aktuelleId) {
+          zeigen(true);
+          if (typeof onShow === "function") onShow();
+        }
+        return;
+      }
       if (!z) { if (sichtbar) zeigen(false); return; }
       aktuelleId = z.id;
       zeichnen(z);
