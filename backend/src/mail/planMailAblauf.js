@@ -118,6 +118,16 @@ export async function planMailAblauf(clientId, b = {}, d = {}) {
       eintrag.to = to;
       return _du({ ok: false, sent: false, needsConfirm: true, caseId, message: `${eintrag.anzahl > 1 ? "Sie gehen" : "Er geht"} dann an ${to}. Soll ich ${eintrag.anzahl > 1 ? "sie" : "ihn"} so schicken?` });
     }
+    // Entwürfe (Michael 10.12.2026): Die Vorschau hat gesagt, dass sie nur Entwürfe sind, und gefragt. Sein Ja zum
+    // Senden ist das Ja zur Freigabe: erst jetzt gibt PlanR sie frei, dann schickt Nadine.
+    for (const e of eintrag.entwuerfe || []) {
+      if (e.frei) continue;
+      const g = d.freigeben ? await d.freigeben(e.modul, e.nummer, { stand: e.stand }) : { ok: false, meldung: "" };
+      if (!g.ok) return _du({ ok: false, sent: false, message: `${gross(e.gesagt)} konnte ich nicht freigeben. ${g.meldung || ""} Geschickt habe ich nichts.`.replace(/\s+/g, " ") });
+      e.frei = true;
+      await d.addUpdate(caseId, { by, kind: "note", text: `${e.satz}: in PlanR freigegeben, Ja von ${by}.` }).catch(() => {});
+      log.info?.(`[plan-mail] ${clientId} Vorgang ${caseId}: ${e.modul} ${e.nummer} freigegeben`);
+    }
     // Variante A (Michael 09.12.2026): Die Vorschau hat gesagt, dass ein Plan mit den heutigen Preisen eine andere Summe
     // hat, und gefragt. Sein Ja zum Senden ist das Ja dazu: erst jetzt setzt PlanR den Plan auf die heutigen Preise und
     // baut das PDF neu; dann hängt es mit an.
@@ -145,8 +155,8 @@ export async function planMailAblauf(clientId, b = {}, d = {}) {
     return _du({
       ok: true, sent: true, to, dryRun: !!sent.dryRun, anhaenge: anh.namen,
       message: eintrag.anzahl > 1
-        ? `Erledigt. Ich habe die ${eintrag.anzahl} Pläne in einer Mail an ${to} geschickt${sent.dryRun ? " (Testmodus, nichts ist rausgegangen)" : ""}.`
-        : `Erledigt. Ich habe ${eintrag.kurz?.[0] ? `den ${eintrag.kurz[0]}` : eintrag.gesagt?.[0] || eintrag.planSatz} an ${to} geschickt${sent.dryRun ? " (Testmodus, nichts ist rausgegangen)" : ""}.`,
+        ? `Erledigt. Nadine hat die ${eintrag.anzahl} Pläne in einer Mail an ${to} geschickt${sent.dryRun ? " (Testmodus, nichts ist rausgegangen)" : ""}.`
+        : `Erledigt. Nadine hat ${eintrag.kurz?.[0] ? `den ${eintrag.kurz[0]}` : eintrag.gesagt?.[0] || eintrag.planSatz} an ${to} geschickt${sent.dryRun ? " (Testmodus, nichts ist rausgegangen)" : ""}.`,
       ...d.mitUndo("endgueltig", { label: eintrag.anzahl > 1 ? "die E-Mail mit den Plänen" : "die E-Mail mit dem Plan" }),
     });
   }
@@ -220,11 +230,15 @@ export async function planMailAblauf(clientId, b = {}, d = {}) {
   // Variante A: Pläne, deren PDF mit den heutigen Preisen eine andere Summe ergibt. Sie bleiben in der Mail; Clara nennt
   // beide Beträge, und erst das Ja zum Senden setzt sie auf die heutigen Preise.
   const preise = [];
+  const entwuerfe = [];  // Michael 10.12.2026: nur Entwürfe -> Clara sagt es und gibt sie erst auf sein Ja frei
   for (const t of alleTeile) {
     if (t.p.modul === "hkp") continue;
     const da = await d.pdfPruefen(t.p.modul, t.p.nummer);
     if (!da.ok && da.summe && d.preiseHeute) preise.push({ modul: t.p.modul, nummer: t.p.nummer, ...da.summe, gesagt: t.gesagt, satz: t.satz });
     else if (!da.ok) ohneDatei.push({ ...t, meldung: da.meldung });
+    if (String(t.p.status || "") === "entwurf" && d.freigeben && !ohneDatei.some((f) => f.p === t.p)) {
+      entwuerfe.push({ modul: t.p.modul, nummer: t.p.nummer, stand: String(da.summe?.stand || da.stand || ""), gesagt: t.gesagt, satz: t.satz });
+    }
   }
   if (ohneDatei.length && ohneDatei.length === alleTeile.length) {
     const satz = vorschauSatz(alleTeile.map((t) => t.gesagt));
@@ -277,7 +291,7 @@ export async function planMailAblauf(clientId, b = {}, d = {}) {
   });
   await d.saveCaseDraft(caseId, { channel: "email", ...text }, { by: "Nadine" }).catch(() => {});
   vorgang = await d.getCase(caseId).catch(() => vorgang);
-  const eintrag = { at: Date.now(), anMich, andere, empfaenger, patient: subject.name, planSatz, anzahl: teile.length, kennung: teile[0].p.kennung, kennungen: teile.map((t) => t.p.kennung), saetze: teile.map((t) => t.satz), gesagt: teile.map((t) => t.gesagt), kurz: teile.map((t) => kurzName(t.p)), sprechSatz, text, to: "", preise };
+  const eintrag = { at: Date.now(), anMich, andere, empfaenger, patient: subject.name, planSatz, anzahl: teile.length, kennung: teile[0].p.kennung, kennungen: teile.map((t) => t.p.kennung), saetze: teile.map((t) => t.satz), gesagt: teile.map((t) => t.gesagt), kurz: teile.map((t) => kurzName(t.p)), sprechSatz, text, to: "", preise, entwuerfe };
   const to = await adresse(vorgang, eintrag, { op, acc }, d);
   eintrag.to = to;
   _offen.set(`${clientId}|${caseId}`, eintrag);
@@ -305,6 +319,11 @@ export async function planMailAblauf(clientId, b = {}, d = {}) {
   if (preise.length) {
     const preisSatz = preise.map((pr) => `${/^den /.test(pr.gesagt) ? pr.gesagt.replace(/^den /, "Beim ") : `Bei ${pr.gesagt}`} stimmt die Summe nicht mehr: Im Plan stehen ${geld(pr.plan)}, mit den heutigen Preisen sind es ${geld(pr.pdf)}.`).join(" ");
     message = `${preisSatz} Wenn du ja sagst, setze ich ${preise.length > 1 ? "sie" : "ihn"} auf die heutigen Preise und schicke ${teile.length > 1 ? "alle" : "ihn"}. ${message}`;
+  }
+  if (entwuerfe.length) {
+    const n = entwuerfe.length;
+    const alle = n === teile.length;
+    message = `Achtung: ${alle && n > 1 ? "Alle sind" : `${gross(aufzaehlen(entwuerfe.map((e) => e.gesagt.replace(/^den /, "der "))))} ${n > 1 ? "sind" : "ist"}`} nur ${n > 1 ? "Entwürfe" : "ein Entwurf"}. Wenn du ja sagst, gebe ich ${n > 1 ? "sie" : "ihn"} frei, und Nadine schickt ${teile.length > 1 ? "alles" : "ihn"} raus. ${message}`;
   }
   if (ohnePdf) message = `${ohnePdf}${teile.length > 1 ? "Die anderen" : "Den anderen"} kann ich schon schicken. ${message}`;
   if (!acc && konten.length > 1) message += ` Über welches Postfach soll die Mail gehen: ${aufzaehlenOder(d.kontenSprechen(konten))}? Bitte auf dem Handy antippen.`;

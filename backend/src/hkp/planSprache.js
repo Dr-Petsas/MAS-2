@@ -368,7 +368,17 @@ export async function planPdfHolen(clientId, modul, nummer, { nurPruefen = false
   }
   if (!r.ok) return { ok: false, meldung: r.meldung || "PlanR ist gerade nicht erreichbar." };
   if (r.aktuell === false) return { ok: false, meldung: "Das PDF in PlanR ist älter als der Plan. Bitte den Plan einmal in PlanR öffnen." };
-  return { ok: true, dateiname: String(r.dateiname || `${modul}-${nummer}.pdf`), base64: nurPruefen ? "" : String(r.base64 || "") };
+  return { ok: true, dateiname: String(r.dateiname || `${modul}-${nummer}.pdf`), base64: nurPruefen ? "" : String(r.base64 || ""), stand: String(r.stand || "") };
+}
+
+/**
+ * Entwurf freigeben (Michael 10.12.2026), nur nach dem Ja des Arztes und nur auf dem Stand, den Clara vorgelesen hat.
+ * Liefert { ok, meldung? }.
+ */
+export async function planFreigeben(clientId, modul, nummer, { stand }) {
+  const r = await planr(clientId, "/api/intern/plan/freigeben", { body: { modul, nummer, basis: stand }, ms: 15000 });
+  if (r.status === 404 && !r.meldung) return { ok: false, meldung: "PlanR kann Entwürfe noch nicht freigeben." };
+  return r.ok ? { ok: true } : { ok: false, meldung: r.meldung || "PlanR ist gerade nicht erreichbar." };
 }
 
 /**

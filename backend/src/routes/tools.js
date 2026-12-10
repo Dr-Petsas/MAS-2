@@ -4621,7 +4621,7 @@ router.post("/tools/plan-mailen", async (req, res) => {
     }
     const { planMailAblauf } = await import("../mail/planMailAblauf.js");
     const { kvaPlaeneFinden } = await import("./hkp.js");
-    const { planPdfHolen, planMerken, planPreiseHeute } = await import("../hkp/planSprache.js");
+    const { planPdfHolen, planMerken, planPreiseHeute, planFreigeben } = await import("../hkp/planSprache.js");
     const op = await getOperator(clientId);
     const konten = await absenderKonten(clientId, { scope: await operatorMailAccountIds(clientId).catch(() => undefined) }).catch(() => []);
     return res.json(await planMailAblauf(clientId, req.body || {}, {
@@ -4629,6 +4629,7 @@ router.post("/tools/plan-mailen", async (req, res) => {
       plaeneFinden: (name) => kvaPlaeneFinden(clientId, { name, mitInhalt: true }),
       pdfPruefen: (modul, nummer) => planPdfHolen(clientId, modul, nummer, { nurPruefen: true }),
       preiseHeute: (modul, nummer, o) => planPreiseHeute(clientId, modul, nummer, o),
+      freigeben: (modul, nummer, o) => planFreigeben(clientId, modul, nummer, o),
       planMerken: (kennung) => planMerken(clientId, kennung),
       patientFinden: (name) => resolvePatientSubject(clientId, name),
       getCase: (id) => getCase(clientId, id),

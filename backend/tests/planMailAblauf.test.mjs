@@ -65,7 +65,7 @@ test("ein Plan an den Patienten: Vorschau, fester Text, Ja, gesendet vom Praxisk
   assert.equal(c.assignee, "Nadine");
   const s = await planMailAblauf(CID, { senden: true, caseId: v.caseId }, x.d);
   assert.equal(s.sent, true, s.message);
-  assert.equal(s.message, "Erledigt. Ich habe den Implantatplan an erika@example.org geschickt.");
+  assert.equal(s.message, "Erledigt. Nadine hat den Implantatplan an erika@example.org geschickt.");
   assert.deepEqual(x.gesendet.map((m) => [m.kontoId, m.to[0], m.subject, m.attachments.length]), [["k1", "erika@example.org", "Ihr Kostenvoranschlag Implantologie", 1]]);
   assert.equal(c.status, "resolved");
   const nochmal = await planMailAblauf(CID, { senden: true, caseId: v.caseId }, x.d);
@@ -84,7 +84,7 @@ test("mehrere Pläne in einer Mail: eine Vorschau, eine Mail, alle PDFs", async 
   assert.equal(c.title, "3 Pläne per E-Mail an Erika Beispiel");
   const s = await planMailAblauf(CID, { senden: true, caseId: v.caseId }, x.d);
   assert.equal(s.sent, true, s.message);
-  assert.equal(s.message, "Erledigt. Ich habe die 3 Pläne in einer Mail an erika@example.org geschickt.");
+  assert.equal(s.message, "Erledigt. Nadine hat die 3 Pläne in einer Mail an erika@example.org geschickt.");
   assert.equal(x.gesendet.length, 1);
   assert.equal(x.gesendet[0].attachments.length, 3);
 });
@@ -392,4 +392,31 @@ test("Gespräch 09.12.2026 22:46: Pläne ohne Datum, beim zweiten Mal nur noch d
   assert.doesNotMatch(v1.message, /vom \d+\.\d+\.|Kostenvoranschlag/, "kein Titel, kein Datum");
   const v2 = await planMailAblauf(CID, { name: "Erika Beispiel", plan: "alle drei" }, x.d);
   assert.match(v2.message, /: den Implantatplan, den Zahnersatzplan und den HKP\. /);
+});
+
+test("Entwürfe (Michael 10.12.2026): Clara sagt es in der Vorschau, das Ja gibt sie frei, dann schickt Nadine", async () => {
+  const x = praxis({ wahl: { passend: [0, 1, 2], mehrere: true, sicher: true } });
+  const frei = [];
+  x.d.pdfPruefen = async () => ({ ok: true, stand: "s7" });
+  x.d.freigeben = async (modul, nummer, o) => { frei.push({ modul, nummer, ...o }); return { ok: true }; };
+  const v = await planMailAblauf(CID, { name: "Erika Beispiel", plan: "alle drei" }, x.d);
+  assert.equal(v.vorschau, true);
+  assert.match(v.message, /^Achtung: Der Implantatplan \(Implantat an 37\) und der Zahnersatzplan \(Krone an 36\) sind nur Entwürfe\. Wenn du ja sagst, gebe ich sie frei, und Nadine schickt alles raus\. Ich würde /);
+  assert.equal(frei.length, 0, "die Vorschau gibt nichts frei");
+  const s = await planMailAblauf(CID, { senden: true, caseId: v.caseId }, x.d);
+  assert.equal(s.sent, true, s.message);
+  assert.deepEqual(frei, [{ modul: "privat-impl", nummer: "IMPL-9", stand: "s7" }, { modul: "privat-kv", nummer: "ZE-4", stand: "s7" }]);
+  assert.equal(s.message, "Erledigt. Nadine hat die 3 Pläne in einer Mail an erika@example.org geschickt.");
+});
+
+test("Entwürfe: lehnt PlanR die Freigabe ab, geht nichts raus", async () => {
+  const x = praxis();
+  x.d.pdfPruefen = async () => ({ ok: true, stand: "s7" });
+  x.d.freigeben = async () => ({ ok: false, meldung: "Der Plan wurde inzwischen an anderer Stelle geändert." });
+  const v = await planMailAblauf(CID, { name: "Erika Beispiel", plan: "den Implantatplan" }, x.d);
+  assert.match(v.message, /^Achtung: Der Implantatplan \(Implantat an 37\) ist nur ein Entwurf\. Wenn du ja sagst, gebe ich ihn frei, und Nadine schickt ihn raus\./);
+  const s = await planMailAblauf(CID, { senden: true, caseId: v.caseId }, x.d);
+  assert.equal(s.sent, false);
+  assert.match(s.message, /konnte ich nicht freigeben\. Der Plan wurde inzwischen an anderer Stelle geändert\. Geschickt habe ich nichts\.$/);
+  assert.equal(x.gesendet.length, 0);
 });
