@@ -92,9 +92,16 @@ export function mountKalenderLive(host, { getAuth, onShow } = {}) {
     if (sig === letzteSig) return;
     letzteSig = sig;
     host.classList.toggle("is-fertig", z.status !== "laeuft");
-    host.querySelector(".kl-tag").lastChild.textContent = z.status === "laeuft" ? "Lisa füllt den Kalender" : "Kalender füllen: fertig";
+    // Eine einzelne Luecke laeuft seit 10.12.2026 auf demselben Weg (Michael: "Ich will ein Feedback haben zu den
+    // laufenden Telefonaten. Auf der Flipscreen."): dann von der Luecke sprechen, nicht vom Kalender.
+    const wartend = (z.aktuell?.patienten || []).filter((p) => p.status === "wartet").length;
+    host.querySelector(".kl-tag").lastChild.textContent = z.einzeln
+      ? (z.status === "laeuft" ? "Lisa telefoniert für die Lücke" : "Lücke füllen: fertig")
+      : (z.status === "laeuft" ? "Lisa füllt den Kalender" : "Kalender füllen: fertig");
     els.titel.textContent = z.titel || "Kalender füllen";
-    els.zahl.innerHTML = `<b>${z.zuZahl}</b> von ${z.lueckenZahl} Lücken gefüllt · ${z.angerufen} angerufen`
+    els.zahl.innerHTML = (z.einzeln
+      ? `${z.zuZahl ? "<b>Lücke gefüllt</b>" : "Lücke noch offen"} · ${z.angerufen} angerufen${z.status === "laeuft" && wartend ? ` · ${wartend} warten in dieser Runde` : ""}`
+      : `<b>${z.zuZahl}</b> von ${z.lueckenZahl} Lücken gefüllt · ${z.angerufen} angerufen`)
       + ((z.trocken || z.aktuell?.trocken) ? ` · <span class="kl-probe">Probelauf, niemand wird wirklich angerufen</span>` : "");
     const teile = [];
     if (z.status !== "laeuft" && z.bericht) teile.push(`<div class="kl-bericht">${esc(z.bericht)}</div>`);
