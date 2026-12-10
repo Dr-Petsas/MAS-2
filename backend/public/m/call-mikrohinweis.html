@@ -910,7 +910,7 @@
       // schadet aber nicht; im Audio-Modus wird sofort umgeblaettert.
       // (Kehrt die Badge-nur-Sonderregel fuer recall_kandidaten vom 28.07. um.)
       setFlipped(true);
-      if (card?.kind === "hkp" || card?.kind === "befund") hkpOeffnen(card);
+      if (card?.kind === "hkp" || card?.kind === "befund" || card?.kind === "privatplan") hkpOeffnen(card);
       // Das Planblatt (Clara, jede Planungs-Antwort) laesst die offene Regler-Ansicht stehen (Michael 10.12.2026).
       else if (card?.kind !== "planblatt") hkpSchliessen(false);
       if (card?.kind === "lisa_live" || card?.kind === "lisa_sms") lisaLive.start(card);
@@ -930,7 +930,7 @@
     function hkpUrl(u) {
       try {
         const x = new URL(String(u || ""));
-        return x.protocol === "https:" && (x.searchParams.get("hkp") || x.searchParams.get("befund")) ? x.href : "";
+        return x.protocol === "https:" && (x.searchParams.get("hkp") || x.searchParams.get("befund") || x.searchParams.get("plan")) ? x.href : "";
       } catch { return ""; }
     }
     function hkpOeffnen(card) {

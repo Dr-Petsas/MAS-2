@@ -462,12 +462,17 @@ export function hkpMobilLink(id, clientId = "") {
 }
 
 /**
- * Die Plan-KI hat einen Kassen-HKP gelesen oder geändert: dieselbe Regler-Karte wie beim alten Weg (Michael 10.12.2026:
- * "ich muss die Flipscreen mit den Schiebereglern wieder haben"; seit fe9f9e8 lief "zeig mir den HKP" über die Plan-KI,
- * die keine Karte schickte). Private Pläne haben in PlanR keine Regler-Ansicht.
+ * Die Plan-KI hat einen Plan gelesen oder geändert: die Regler-Karte geht mit (Michael 10.12.2026: "ich muss die
+ * Flipscreen mit den Schiebereglern wieder haben"; seit fe9f9e8 lief "zeig mir den HKP" über die Plan-KI, die keine
+ * Karte schickte). Kassen-HKP: Handy-Ansicht des Registers; Privatplan: sein Planer in PlanR ("Privatpläne kriegen
+ * Regler jetzt"), mit einem Schlüssel nur für diesen Plan.
  */
 async function mitHkpKarte(clientId, r) {
-  if (!r || typeof r !== "object" || r.card || r.planart !== "hkp" || !r.nummer || r.geloescht) return r;
+  if (!r || typeof r !== "object" || r.card || !r.planart || !r.nummer || r.geloescht) return r;
+  if (r.planart !== "hkp") {
+    const card = privatplanKarte(clientId, r);
+    return card ? { ...r, card } : r;
+  }
   const h = await hkpLesen(clientId, String(r.nummer)).catch(() => null);
   const card = h ? hkpKarte(h, clientId) : null;
   return card ? { ...r, card } : r;
@@ -539,6 +544,35 @@ export const ohnePvs = (patient, pvs) => ({
   geburt: String(patient?.birthDate || "").slice(0, 10), pvs,
   meldung: `Befund aus ${pvs} nicht lesbar – Befund aus dem Gespräch`,
 });
+
+// Privatplan mit Reglern (Michael 10.12.2026): PlanR /plan-handy prueft `plan-flip:<clientId>/<modul>/<nummer>:<exp>`
+// (planHandy.ts) und oeffnet den Planer dieses Moduls; der Schluessel gilt nur fuer diesen Plan, 12 Stunden.
+const PLAN_FLIP_STUNDEN = 12;
+export function planFlipToken(clientId, modul, nummer, jetztMs = Date.now()) {
+  if (!String(process.env.PLANR_HKP_KEY || "").trim() || !clientId || !/^[a-z0-9-]{1,40}$/.test(String(modul || ""))
+    || modul === "hkp" || !/^[A-Za-z0-9._-]{1,80}$/.test(String(nummer || ""))) return "";
+  const exp = Math.floor(jetztMs / 1000) + PLAN_FLIP_STUNDEN * 3600;
+  return `${exp}.${signatur("plan-flip", `${clientId}/${modul}/${nummer}`, exp)}`;
+}
+
+/** Karte "Plan mit Reglern": Clara flippt auf den Planer des Privatplans. Notaus MAS_PLAN_KARTE=0. */
+export function privatplanKarte(clientId, r) {
+  if (process.env.MAS_PLAN_KARTE === "0" || !r) return null;
+  const modul = String(r.planart || ""), nummer = String(r.nummer || "");
+  // Ein Entwurf, der noch nicht in PlanR liegt (entwurf-…), hat keinen Planer-Stand
+  const t = nummer.startsWith("entwurf-") ? "" : planFlipToken(clientId, modul, nummer);
+  if (!t) return null;
+  const euro = (x) => `${(Number(x) || 0).toLocaleString("de-DE", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} €`;
+  const betrag = Number(r.betrag ?? r.nachher?.betrag);
+  return {
+    kind: "privatplan", nummer, modul,
+    url: `${planrServer()}/plan-handy?${new URLSearchParams({ c: clientId, m: modul, plan: nummer, t })}`,
+    tag: `Plan · ${r.status === "freigegeben" ? "freigegeben" : "Entwurf"}`,
+    title: String(r.patient || r.plan || "Plan"), subtitle: nummer,
+    ...(Number.isFinite(betrag) && betrag > 0 ? { heading: "Kosten", items: [{ icon: "euro", level: "info", text: `Gesamt ${euro(betrag)}` }] } : {}),
+    footer: "Regler ansehen: Karte antippen",
+  };
+}
 
 export function befundKarte(clientId, nummer, patient) {
   if (process.env.MAS_HKP_BEFUND_KARTE === "0") return null;
