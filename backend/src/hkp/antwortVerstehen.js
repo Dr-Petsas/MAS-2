@@ -562,6 +562,11 @@ Der Ausschnitt hat Abschnitte:
   Bestimmungen anderer Nummern, die sie ausdrücklich betreffen.
 - Nenne die Quelle richtig: "Bestimmung zur GOZ 9050" nur für einen Kommentar dieser Nummer, "Leistungstext" für den
   Text, "Abrechnungsbeispiel" für ein Beispiel. Schreib eine Regel nie einer anderen Nummer zu.
+- Vorrang: Die Bestimmung (Kommentar) einer gefragten Nummer geht vor dem Leistungstext einer anderen Nummer. Ein
+  Leistungstext "Mit einer Leistung nach der Nummer X sind folgende Leistungen abgegolten: ..." zählt nur Tätigkeiten auf,
+  die in X enthalten sind; daraus folgt kein Ausschluss einer anderen Gebührennummer. Regelt eine Bestimmung das
+  Nebeneinander der gefragten Nummern (zum Beispiel "ist ein Drittel der Gebühr der Nummer 9100 berechnungsfähig"), gibst
+  du genau diese Regel wieder.
 - Fragt er, ob zwei Nummern nebeneinander gehen, und keine Bestimmung der beiden verbindet sie: "In den Bestimmungen zu
   ... steht kein Ausschluss."
 - Gehören die gefragten Nummern zu verschiedenen Gebührenordnungen (BEMA ist die Kasse, GOZ privat), sag das kurz.
@@ -575,6 +580,29 @@ Antworte nur mit dem Satz für den Zahnarzt.`;
 
 let abrechnungFragen = null;
 export function _setAbrechnung(fn) { abrechnungFragen = fn; }
+
+// Zweite Pruefung (Gespraech 10.12.2026: einmal "9100 neben 9120 abgegolten" statt "ein Drittel der 9100", obwohl die
+// Bestimmung der 9100 im Ausschnitt stand). Ein kurzer Modellaufruf vergleicht die Antwort mit dem Ausschnitt; widerspricht
+// sie ihm, spricht die Bestimmung im Wortlaut. Ohne lesbares Urteil (Modell aus, Zeit um) bleibt die Antwort.
+const ABRECHNUNG_PRUEFEN = `Du prüfst eine Antwort zur Zahnarzt-Abrechnung gegen den Ausschnitt aus der Wissensbasis.
+Lies die Bestimmungen (Kommentare) der gefragten Nummern genau. Die Antwort ist falsch, wenn sie einer Bestimmung
+widerspricht (etwa "abgegolten" oder "nicht berechnungsfähig", wo die Bestimmung eine anteilige Gebühr nennt, oder
+umgekehrt) oder wenn sie eine Regel behauptet, die nicht im Ausschnitt steht. Ein Leistungstext, der aufzählt, was mit
+einer Nummer abgegolten ist, schließt keine andere Gebührennummer aus. Antworte nur mit JSON:
+{"passt": true oder false, "grund": "ein kurzer Satz"}`;
+let abrechnungPruefer = null;
+export function _setAbrechnungPruefer(fn) { abrechnungPruefer = fn; }
+
+async function abrechnungGeprueft({ frage, wissen, satz, base, model }) {
+  if (process.env.MAS_ABRECHNUNG_PRUEFEN === "0") return null;
+  const res = await (abrechnungPruefer || abrechnungFragen || fragen)([
+    { role: "system", content: ABRECHNUNG_PRUEFEN },
+    { role: "user", content: `Frage des Zahnarztes: «${frage}»\n\nAntwort: «${satz}»\n\n${wissen}` },
+  ], { temperature: 0, maxTokens: 120, model, baseUrl: base, timeoutMs: Number(process.env.MAS_ABRECHNUNG_PRUEF_MS || 8000) })
+    .catch(() => null);
+  const urteil = res?.ok ? jsonAus(String(res.text || "").replace(/<think>[\s\S]*?<\/think>/g, "")) : null;
+  return typeof urteil?.passt === "boolean" ? urteil : null;
+}
 
 const nummernIn = (s) => [...nummernZusammen(s).matchAll(/\b\d{2,4}[a-z]?\b/gi)].map((m) => m[0].toLowerCase());
 
@@ -598,7 +626,14 @@ export function abrechnungAusWissen(frage, wissen) {
     return m && gefragt.has(m[2].toLowerCase());
   });
   if (!zeilen.length) return "";
-  return zeilen.slice(0, 3).map((z) => z.replace(/^(\S+) (\S+): /, "$1 $2: ").replace(/\. Kommentar: /, ". Bestimmung: ")).join(" ").slice(0, 600);
+  // Bestimmungen zuerst (10.12.2026): seit die GOZ-Leistungstexte vollstaendig drin sind, schob der lange Text der 9100
+  // ihre Bestimmung ("ein Drittel neben 9120") hinter die Grenze. Ohne Bestimmung spricht der Leistungstext.
+  const teile = zeilen.slice(0, 3).map((z) => {
+    const [kopf, kommentar] = z.split(". Kommentar: ");
+    const nummer = kopf.slice(0, kopf.indexOf(":"));
+    return kommentar ? { erst: true, text: `Bestimmung zur ${nummer}: ${kommentar}` } : { erst: false, text: kopf };
+  });
+  return [...teile.filter((t) => t.erst), ...teile.filter((t) => !t.erst)].map((t) => t.text).join(" ").slice(0, 900);
 }
 
 /** -> { ok, message, quelle: "wissen" | "modell" | "leer" } */
@@ -623,6 +658,13 @@ export async function abrechnungAntwort({ frage = "", praxis = null, fachbegriff
   // Die Tabelle schliesst aus; eine Antwort ohne "nicht" widerspricht ihr
   const widerspruch = tabelleSatz && satz && !/\bnicht\b/i.test(satz);
   if (widerspruch) log.warn?.(`[hkp] abrechnung-frage: Modell widerspricht der Ausschluss-Tabelle - Tabelle gilt`);
-  if (satz && !fremd.length && !widerspruch) return { ok: true, quelle: "modell", message: satz };
+  if (satz && !fremd.length && !widerspruch) {
+    const urteil = await abrechnungGeprueft({ frage: f, wissen, satz, base, model });
+    if (urteil?.passt === false && roh) {
+      log.warn?.(`[hkp] abrechnung-frage: Pruefung verwirft die Antwort (${urteil.grund || "Widerspruch"}) - Bestimmung im Wortlaut`);
+      return { ok: true, quelle: tabelleSatz ? "tabelle" : "wissen", message: roh };
+    }
+    return { ok: true, quelle: "modell", message: satz };
+  }
   return { ok: true, quelle: tabelleSatz ? "tabelle" : "wissen", message: roh || "Dazu steht in meiner Abrechnungs-Wissensbasis nichts. Das müsste ich offenlassen." };
 }
