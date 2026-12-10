@@ -182,8 +182,40 @@ export async function planWaehlen(beschreibung, plaene, { heute = new Date(), ch
   }
   // Ohne Beschreibung kommt jeder Plan in Frage: dann nie "einen solchen Plan finde ich nicht", sondern die Auswahl.
   if (wahl && ohne && !wahl.passend.length) wahl.passend = plaene.map((_, i) => i);
+  // Gespräch 10.12.2026, 07:14 (Bronckhorst, drei Pläne): "Implantatplan, Zahnersatzplan und Schienenplan" und "Du sollst
+  // alle drei schicken" – das Modell wählte nur zwei, weil eben ein Plan besprochen war, und Clara fragte wieder. Nennt
+  // der Arzt die Planarten beim Namen oder "alle (drei)", entscheidet das Programm; gesendet wird weiter erst nach der
+  // vorgelesenen Vorschau und dem Ja.
+  if (!amPlan) {
+    const fest = festeWahl(beschreibung, plaene, genannt);
+    if (fest) wahl = { ...(wahl || { versorgung: plaene.map(() => "") }), ...fest };
+  }
   if (!wahl) log.warn?.(`[plan-mail] Planwahl nicht lesbar (${r?.reason || "keine Antwort"})`);
   return wahl;
+}
+
+const ARTEN_IM_SATZ = [
+  ["Implantatplan", /implantat/i], ["Zahnersatzplan", /zahnersatz|krone|brücke|bruecke|prothese/i], ["Schienenplan", /schiene|\bukps\b|aufbiss|knirsch/i],
+  ["PAR-Plan", /parodont|\bpar\b/i], ["KFO-Plan", /kieferorth|\bkfo\b/i],
+];
+const ZAHL = { zwei: 2, beide: 2, beiden: 2, drei: 3, vier: 4, fünf: 5 };
+
+/** Eindeutige Wahl ohne Modell: Planarten beim Namen (je Art genau ein Plan) oder "alle (drei)". Sonst null. */
+export function festeWahl(beschreibung, plaene, genannt = []) {
+  const satz = String(beschreibung || "").toLowerCase();
+  if (!satz || plaene.length < 2) return null;
+  const arten = ARTEN_IM_SATZ.filter(([, m]) => m.test(satz)).map(([n]) => n);
+  if (arten.length >= 2 && /,|und|sowie/.test(satz)) {  // eine Aufzählung, nicht "Implantat mit Krone"
+    const je = arten.map((n) => plaene.map((p, i) => (kurzName(p) === n ? i : -1)).filter((i) => i >= 0));
+    if (je.every((x) => x.length === 1)) return { passend: je.map((x) => x[0]), mehrere: true, sicher: true };
+  }
+  const alle = /\b(alle|beide|beiden|sämtliche|saemtliche)\b/.test(satz);
+  if (!alle) return null;
+  const zahl = (satz.match(/\b(?:alle|die)\s+(zwei|drei|vier|fünf)\b/) || [])[1] || (/\bbeide/.test(satz) ? "beide" : "");
+  const n = zahl ? ZAHL[zahl] : 0;
+  if (genannt.length > 1 && (!n || n === genannt.length)) return { passend: [...genannt], mehrere: true, sicher: true };
+  if (!n || n === plaene.length) return { passend: plaene.map((_, i) => i), mehrere: true, sicher: true };
+  return null;
 }
 
 /**

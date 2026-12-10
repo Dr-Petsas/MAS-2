@@ -177,3 +177,15 @@ test("kurze Namen: beim ersten Mal Art und Inhalt ohne Datum, danach 'den Implan
   assert.deepEqual(dann, ["den Implantatplan", "Kostenvoranschlag Zahnersatz vom 8.12. (Krone an 37)"]);
   assert.deepEqual(planNennen("andere-praxis", [{ p: impl, versorgung: "" }], alle), ["den Implantatplan"]);
 });
+
+test("feste Wahl: Planarten beim Namen oder 'alle drei' entscheiden ohne Modell (Gespräch 10.12.2026, 07:14 Bronckhorst)", async () => {
+  const { festeWahl } = await import("../src/mail/planMail.js");
+  const P = [{ planart: "Kostenvoranschlag Schiene" }, { planart: "Kostenvoranschlag Zahnersatz" }, { planart: "Kostenvoranschlag Implantologie" }];
+  assert.deepEqual(festeWahl("Implantatplan, Zahnersatzplan und Schienenplan", P)?.passend, [2, 1, 0]);
+  assert.deepEqual(festeWahl("Kostenvoranschläge für Implantat 37, Krone 37 und UKPS", P)?.passend, [2, 1, 0]);
+  assert.deepEqual(festeWahl("Du sollst alle drei schicken.", P)?.passend, [0, 1, 2]);
+  assert.deepEqual(festeWahl("beide", P, [2, 1])?.passend, [2, 1]);
+  assert.equal(festeWahl("Implantat mit Krone an 37", P), null);
+  assert.equal(festeWahl("den Schienenplan", P), null);
+  assert.equal(festeWahl("alle zwei", P), null);
+});
