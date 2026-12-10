@@ -85,6 +85,11 @@ export async function starten(clientId, plan, wer) {
   const z = {
     id: ref.id, clientId, locationId: plan.locationId, von: plan.von, bis: plan.bis, calendarId: plan.calendarId || "",
     luecken: plan.luecken, angerufen: [], andereTage: [], aktionId: "", status: "laeuft", wer: s(wer),
+    // Einzelne Luecke (Clara "fuell die Luecke um 10:15"): dieselbe Runde wie der Zeitraum, also ohne feste Grenze,
+    // mit Nachladen, bis die Luecke voll ist (Michael 10.12.2026: "Wieso begrenzt du das auf 10 oder 20?").
+    // `ausser`: wen der Arzt ausgenommen hat ("ja, aber nicht X"); wird nie angerufen.
+    ...(plan.einzeln ? { einzeln: true, fenster: { startMs: plan.luecken[0]?.startMs || 0, endMs: plan.luecken[0]?.endMs || 0 } } : {}),
+    ausser: (plan.ausser || []).map(s).filter(Boolean),
     erstelltMs: Date.now(), geaendertMs: Date.now(), berichtetMs: 0, trocken: false, warteGrund: "",
   };
   await ref.set(z);
@@ -100,7 +105,7 @@ async function runde(z) {
     const l = naechsteLuecke(z.luecken, jetzt);
     if (!l) { z.status = "fertig"; z.aktionId = ""; return; }
     const pool = await poolFuer(z.clientId, l, {
-      angerufen: z.angerufen, frueher: await frueherAngerufen(z.clientId), belegt: await inLaufendenAktionen(z.clientId, z.locationId),
+      angerufen: [...(z.angerufen || []), ...(z.ausser || [])], frueher: await frueherAngerufen(z.clientId), belegt: await inLaufendenAktionen(z.clientId, z.locationId),
     });
     if (!pool.length) { l.status = "pool_leer"; continue; }
     try {

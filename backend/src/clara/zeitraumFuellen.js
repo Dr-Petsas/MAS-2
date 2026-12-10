@@ -136,7 +136,10 @@ export function zeitraumBericht(z) {
   const L = z.luecken || [];
   const zu = L.filter((l) => l.status === "zu");
   const offen = L.filter((l) => l.status !== "zu");
-  const kopf = `Zum Zeitraum ${tagKurz(z.von)} bis ${tagKurz(z.bis)}: ${zu.length} von ${L.length} ${L.length === 1 ? "Lücke ist" : "Lücken sind"} zu.`;
+  // Eine einzelne Luecke laeuft seit 10.12.2026 auf demselben Weg (Nachladen bis voll, Flipscreen, Stand).
+  const kopf = z.einzeln && L.length
+    ? `Zur Lücke ${tagZeit(L[0].startMs)}: ${zu.length ? "sie ist zu." : z.status === "laeuft" ? "Lisa ruft gerade an." : "sie ist offen geblieben."}`
+    : `Zum Zeitraum ${tagKurz(z.von)} bis ${tagKurz(z.bis)}: ${zu.length} von ${L.length} ${L.length === 1 ? "Lücke ist" : "Lücken sind"} zu.`;
   const kommen = zu.filter((l) => l.wer).map((l) => `${l.wer} am ${tagZeit(l.startMs)}`);
   const teile = [kopf];
   if (kommen.length) teile.push(`Es ${kommen.length === 1 ? "kommt" : "kommen"} ${liste(kommen)}.`);
@@ -188,7 +191,8 @@ export function liveAnsicht(z, aktion, jetzt = Date.now()) {
     ok: true,
     zeitraum: {
       id: s(z.id), von: s(z.von), bis: s(z.bis), status: s(z.status), trocken: !!z.trocken,
-      titel: `Kalender füllen ${tagKurz(z.von)} bis ${tagKurz(z.bis)}`,
+      titel: z.einzeln && L.length ? `Lücke füllen ${ZEIT_KURZ(L[0].startMs)}` : `Kalender füllen ${tagKurz(z.von)} bis ${tagKurz(z.bis)}`,
+      einzeln: !!z.einzeln,
       zuZahl: L.filter((l) => l.status === "zu").length, lueckenZahl: L.length, angerufen: (z.angerufen || []).length,
       warteGrund: s(z.warteGrund),
       luecken: L.map((l) => ({
@@ -218,6 +222,9 @@ export function liveAnsicht(z, aktion, jetzt = Date.now()) {
  * Gibt die Zahl der neuen Luecken zurueck und aendert `z.luecken`.
  */
 export function lueckenErgaenzen(z, frisch) {
+  // Einzelne Luecke: nur der Rest derselben Luecke kommt dazu, nicht die anderen Luecken des Tages.
+  const f = z.einzeln && z.fenster ? { von: Number(z.fenster.startMs) || 0, bis: Number(z.fenster.endMs) || 0 } : null;
+  if (f) frisch = (frisch || []).filter((l) => s(l.calendarId) === s(z.calendarId) && l.startMs >= f.von && l.startMs < f.bis);
   const bekannt = new Set((z.luecken || []).map((l) => `${s(l.calendarId)}|${l.startMs}`));
   const neu = (frisch || []).filter((l) => !bekannt.has(`${s(l.calendarId)}|${l.startMs}`));
   if (neu.length) z.luecken = [...(z.luecken || []), ...neu].sort((a, b) => a.startMs - b.startMs);

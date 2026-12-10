@@ -36,7 +36,9 @@ export function zielPfad(methode, pfad) {
   const m = String(methode || "").toUpperCase();
   const p = String(pfad || "");
   if (m === "GET" && p === "/gesund") return p;
-  if (m === "POST" && (p === "/anruf" || p === "/api/outbound/dial")) return p;
+  // /anruf/vorschau: der Prompt fuer den Auftrag ohne Anruf (Plattform lueckeFuellenPruefen). Fehlte bis 10.12.2026,
+  // jede Vorschau lief auf 404 und wartete bis zur Zeitgrenze (Gespraech 16:52: 21 s).
+  if (m === "POST" && (p === "/anruf" || p === "/anruf/vorschau" || p === "/api/outbound/dial")) return p;
   if (m === "GET" && p.startsWith("/anruf/")) {
     const id = p.slice("/anruf/".length);
     return kennungOk(id) ? `/anruf/${id}` : "";

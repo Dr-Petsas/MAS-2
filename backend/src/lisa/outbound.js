@@ -554,6 +554,15 @@ async function lisaOutboundAgent(clientId) {
   }
 }
 
+/** Pure: Absendernummer eines Anrufs. Die Praxisnummer zuerst, dann LISA_FROM_DID, dann der Outbound-Agent. */
+export function absenderFuer({ praxisTelefon = "", festeNummer = "", agentNummer = "" } = {}) {
+  for (const n of [praxisTelefon, festeNummer, agentNummer]) {
+    const e164 = normalizePhoneE164(String(n || ""));
+    if (e164) return e164;
+  }
+  return "";
+}
+
 /** Auftrag an die TelefonKI-Lisa (Asterisk/Zaluma). Rein bis auf fetch. */
 // `quelle: "clara"`: Clara hat diesen Anruf im Auftrag eines Menschen der Praxis bestellt. Lisa V8 waehlt samstags
 // nur solche Anrufe (oder wenn die Praxis samstags geoeffnet hat). Recall-Coach, Abwesenheitsplaner und Anruflisten
@@ -611,10 +620,13 @@ export function telefonkiBundle({ clientId, locationId, taskId, to, fromDid, auf
 
 async function telefonkiOutboundCall(clientId, { taskId, to, auftrag, name, bookingContext, vorab, quelle }) {
   const agent = await lisaOutboundAgent(clientId);
-  const fromDid = normalizePhoneE164(env("LISA_FROM_DID") || agent?.phoneNumber || "");
-  if (!fromDid) return { ok: false, error: "keine Absender-Nummer (LISA_FROM_DID / Outbound-Agent)" };
   const booking = await loadBooking(clientId).catch(() => null);
   const ident = await ladeLisaIdentitaet(clientId).catch(() => null);
+  // Lisa ruft mit der Kennung der Praxis an (Michael 10.12.2026: "Sie muss mit der Kennung der Praxis anrufen"):
+  // die Praxisnummer aus den Einstellungen (mas_config/booking practicePhone, sonst clients phoneNumber), wie beim
+  // Lueckenfuellen der Plattform. Bis dahin gingen Claras Einzelanrufe mit LISA_FROM_DID (0211 86942833) hinaus.
+  const fromDid = absenderFuer({ praxisTelefon: ident?.telefon, festeNummer: env("LISA_FROM_DID"), agentNummer: agent?.phoneNumber });
+  if (!fromDid) return { ok: false, error: "keine Absender-Nummer (Praxisnummer / LISA_FROM_DID / Outbound-Agent)" };
   const body = telefonkiBundle({
     clientId, locationId: booking?.locationId, taskId, to, fromDid, auftrag, name, agent, bookingContext, vorab, quelle,
     praxisName: ident?.praxisName || "", praxisTelefon: ident?.telefon || "",

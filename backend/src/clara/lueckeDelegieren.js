@@ -15,7 +15,9 @@
 import { berlinMs } from "../brain/zurueckstellen.js";
 
 export const LUECKE_MAS_ZIEL = "https://europe-west3-docgenda.cloudfunctions.net/lueckeFuellenMas";
-export const HOECHSTENS_ANRUFE = 10;
+// Keine feste Grenze mehr (Michael 10.12.2026: "Wieso begrenzt du das auf 10 oder 20?", 07.12.: "Anrufen bis
+// erledigt"). Lisa arbeitet in Runden (zeitraumFuellen RUNDE_HOECHSTENS) und laedt nach, bis die Luecke voll ist.
+export const HOECHSTENS_ANRUFE = Infinity;
 const MERKEN_MS = 15 * 60_000;
 const s = (v) => (v == null ? "" : String(v).trim());
 
@@ -77,11 +79,12 @@ export function vorschauSatz(wo, patienten, pruefung) {
   const rest = anrufbar.length - vorn.length;
   const fenster = !lisa.imFenster && lisa.fenster ? ` ${s(lisa.fenster)}` : "";
   const probe = lisa.trocken ? " Lisa ist im Probebetrieb: es wird niemand wirklich angerufen." : "";
+  const zahl = anrufbar.length === 1 ? "Ein Patient passt" : `${anrufbar.length} Patienten passen`;
   return {
     start: true,
     anrufbar,
-    text: `Lisa würde für ${wo} anrufen${thema ? `, Thema: ${thema}` : "."} Der Reihe nach ${rest > 0 ? `${vorn.join(", ")} und ${rest} weitere` : namenListe(vorn)}. `
-      + `Wer schon einen Termin vor sich hat, ist nicht dabei. Sobald einer zusagt, hört sie auf.${fenster}${probe} Soll Lisa loslegen?`,
+    text: `Lisa würde für ${wo} anrufen${thema ? `, Thema: ${thema}` : "."} ${zahl}, wer am längsten nicht da war, zuerst: ${rest > 0 ? `${vorn.join(", ")} und ${rest} weitere` : namenListe(vorn)}. `
+      + `Wer schon einen Termin vor sich hat, ist nicht dabei, und niemand wird zweimal angerufen. Sie ruft an, bis einer zusagt.${fenster}${probe} Soll Lisa loslegen?`,
   };
 }
 
@@ -158,7 +161,7 @@ export function vorschauKarte(wo, patienten) {
   return {
     kind: "luecke_vorschau", tag: "Lisa · Vorschlag", title: `Lücke ${s(wo)}`, heading: "Lisa ruft der Reihe nach an",
     items: patienten.slice(0, 12).map((p, i) => ({ icon: "person", level: "info", text: `${i + 1}. ${s(p.name)}${p.grundName ? ` · ${s(p.grundName)}` : ""}` })),
-    footer: "Jemand soll nicht angerufen werden? Sagen Sie Clara: „ohne …“",
+    footer: `${patienten.length > 12 ? `… und ${patienten.length - 12} weitere, insgesamt ${patienten.length}. ` : ""}Jemand soll nicht angerufen werden? Sagen Sie Clara: „ohne …“`,
   };
 }
 

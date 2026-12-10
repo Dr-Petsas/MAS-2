@@ -47,7 +47,8 @@ t("Vorschau: Thema, drei Namen, Rest gezaehlt, Frage am Ende", () => {
   const v = vorschauSatz("die Lücke morgen", patienten, { lisa: { imFenster: true }, erreichbar: {}, lisaVorschau: { thema: "Kurzfristig frei gewordener Termin." } });
   assert.equal(v.start, true);
   assert.match(v.text, /Thema: Kurzfristig frei gewordener Termin\./);
-  assert.match(v.text, /Der Reihe nach Anna, Eva, Frank und 1 weitere\./);
+  // Seit 10.12.2026 nennt die Vorschau die Gesamtzahl (keine feste Grenze mehr).
+  assert.match(v.text, /4 Patienten passen, wer am längsten nicht da war, zuerst: Anna, Eva, Frank und 1 weitere\./);
   assert.match(v.text, /Soll Lisa loslegen\?$/);
 });
 
