@@ -161,6 +161,7 @@ export function patientImSatz(alle, satz) {
 const verlaeufe = new Map();
 const merker = new Map();
 const offenLoeschen = new Map();
+const offenFreigabe = new Map();  // Michael 10.12.2026: Entwurf per Sprache freigeben, erst auf sein Ja
 const kennung = (z) => `${z.modul}|${z.nummer}`;
 
 // Der Verlauf gilt nur für den Stand, zu dem er entstand: wurde der Plan seither an anderer Stelle geändert, nennt das
@@ -672,6 +673,43 @@ export async function planSprache(clientId, b = {}, d = {}) {
   const undo = (art, id, label) => (d.mitUndo ? d.mitUndo(art, { id, label }) : {});
   // Tatsachen an jeder Antwort zu diesem Plan: Kennung (so nimmt das Werkzeug sie im Feld plan wieder an), Planart, Nummer.
   const kopf = { plan: kennung(z), planart: z.modul, nummer: z.nummer };
+
+  // Michael 10.12.2026: "Entwürfe müssen freigegeben werden können per Sprache und PDF erzeugt werden können."
+  if (wahr(b.freigeben)) {
+    if (z.modul === "hkp") {
+      return { ok: true, ...kopf, message: z.status === "wartet_auf_freigabe"
+        ? `Den ${titel} gibst du auf dem Handy frei: in der Ansicht mit den Reglern unten auf Freigeben.`
+        : `Der ${titel} ist schon freigegeben.` };
+    }
+    if (z.status === "freigegeben") return { ok: true, ...kopf, schonFrei: true, message: `Der ${titel} ist schon freigegeben.` };
+    if (istEntwurf(z)) return { ok: true, ...kopf, message: `Der ${titel} liegt noch im Eingang von PlanR. Freigeben kann ich ihn, sobald PlanR ihn übernommen hat: einmal in PlanR öffnen.` };
+    const offen = offenFreigabe.get(clientId);
+    const genannt = String(b.aenderung_id || "").trim();
+    const passt = offen && offen.kennung === kennung(z) && Date.now() - offen.at <= 5 * 60 * 1000 && (!genannt || genannt === offen.id);
+    if (!wahr(b.bestaetigt) || !passt) {
+      const da = await planPdfHolen(clientId, z.modul, z.nummer, { nurPruefen: true }).catch(() => ({ ok: false }));
+      const stand = String(da.stand || da.summe?.stand || "");
+      if (!stand) return { ok: false, ...kopf, message: `Den ${titel} kann ich gerade nicht freigeben: ${da.meldung || "PlanR antwortet nicht."} Geändert habe ich nichts.` };
+      const id = randomUUID().slice(0, 8);
+      offenFreigabe.set(clientId, { kennung: kennung(z), id, at: Date.now(), stand });
+      return { ok: true, needsConfirm: true, aenderungId: id, rueckfrage: "freigeben", ...kopf,
+        message: `Der ${titel} über ${euroSprech(z.betrag)} ist ein Entwurf. Soll ich ihn freigeben? Danach ist er gesperrt und kann verschickt werden.` };
+    }
+    offenFreigabe.delete(clientId);
+    const r = await planFreigeben(clientId, z.modul, z.nummer, { stand: offen.stand });
+    if (!r.ok) return { ok: false, ...kopf, message: `Freigeben hat nicht geklappt. ${r.meldung || ""} Der Plan ist weiter ein Entwurf.`.replace(/\s+/g, " ").trim() };
+    log.info?.(`[plan-sprache] ${kennung(z)} freigegeben`);
+    const pdf = await planPdfHolen(clientId, z.modul, z.nummer, { nurPruefen: true }).catch(() => ({ ok: false }));
+    return { ok: true, freigegeben: true, ...kopf,
+      message: `Erledigt: Der ${titel} ist freigegeben.${pdf.ok ? " Das PDF ist fertig." : ""} Soll Nadine ihn dem Patienten schicken?` };
+  }
+  if (wahr(b.pdf)) {
+    if (z.modul === "hkp") return { ok: true, ...kopf, message: `Den ${titel} zeige ich dir auf dem Handy; das PDF für den HKP macht PlanR beim Versand.` };
+    const pdf = await planPdfHolen(clientId, z.modul, z.nummer, { nurPruefen: true }).catch((e) => ({ ok: false, meldung: String(e?.message || "") }));
+    if (pdf.ok) return { ok: true, ...kopf, pdfFertig: true, message: `Das PDF vom ${titel} ist fertig. Soll Nadine es dem Patienten schicken?` };
+    if (pdf.summe) return { ok: true, ...kopf, message: `Das PDF vom ${titel} ergibt mit den heutigen Preisen ${euroSprech(pdf.summe.pdf)}, im Plan stehen ${euroSprech(pdf.summe.plan)}. Beim Verschicken frage ich dich, ob ich ihn auf die heutigen Preise setze.` };
+    return { ok: false, ...kopf, message: `Das PDF vom ${titel} kann ich gerade nicht erstellen. ${pdf.meldung || ""}`.trim() };
+  }
 
   if (wahr(b.loeschen)) {
     const offen = offenLoeschen.get(clientId);

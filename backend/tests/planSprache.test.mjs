@@ -28,9 +28,17 @@ const planr = http.createServer(async (req, res) => {
     const e = lager.get(`${u.searchParams.get("modul")}|${u.searchParams.get("nummer")}`);
     return e ? senden(200, { ok: true, karte: e.karte, plan: e.plan, stand: e.stand, einst: preise.get(e.karte.modul) ?? null }) : senden(404, { ok: false });
   }
+  if (u.pathname === "/api/intern/plan/pdf") {
+    const e = lager.get(`${u.searchParams.get("modul")}|${u.searchParams.get("nummer")}`);
+    return e ? senden(200, { ok: true, aktuell: true, stand: e.stand, dateiname: "x.pdf" }) : senden(404, { ok: false });
+  }
   const b = JSON.parse(roh || "{}");
   const e = lager.get(`${b.modul}|${b.nummer}`);
   if (!e) return senden(404, { ok: false });
+  if (u.pathname === "/api/intern/plan/freigeben") {
+    if (b.basis !== e.stand) return senden(409, { ok: false, veraltet: true, meldung: "Der Plan wurde inzwischen an anderer Stelle geändert." });
+    e.karte.status = "freigegeben"; return senden(200, { ok: true, stand: e.stand });
+  }
   if (u.pathname === "/api/intern/plan/loeschen") { e.weg = true; return senden(200, { ok: true }); }
   if (u.pathname === "/api/intern/plan/zurueck") { e.weg = false; return senden(200, { ok: true }); }
   if (u.pathname === "/api/intern/plan") {
@@ -157,4 +165,34 @@ test("Summe weicht ab, Praxispreise liegen vor: Änderung wird gespeichert und d
   assert.match(r.message, /Vorher stand er in PlanR mit/);
   assert.equal(e.karte.betrag, S.bewerten("privat-par", e.plan, {}).betrag);
   preise.clear();
+});
+
+test("Entwurf per Sprache freigeben (Michael 10.12.2026): erst fragen, auf das Ja freigeben, dann PDF fertig", async () => {
+  const e = lager.get("privat-par|PAR-2026-0007");
+  e.karte.status = "entwurf"; e.weg = false;
+  const v = await planSprache(CID, { name: "Privattest", planart: "privat-par", text: "Gib den Plan frei", freigeben: true }, d);
+  assert.equal(v.needsConfirm, true, v.message);
+  assert.match(v.message, /ist ein Entwurf\. Soll ich ihn freigeben\?/);
+  assert.equal(e.karte.status, "entwurf", "die Frage gibt nichts frei");
+  const j = await planSprache(CID, { name: "Privattest", planart: "privat-par", text: "Ja", freigeben: true, bestaetigt: true, aenderung_id: v.aenderungId }, d);
+  assert.equal(j.freigegeben, true, j.message);
+  assert.equal(e.karte.status, "freigegeben");
+  assert.match(j.message, /^Erledigt: .* ist freigegeben\. Das PDF ist fertig\. Soll Nadine ihn dem Patienten schicken\?$/);
+  const n = await planSprache(CID, { name: "Privattest", planart: "privat-par", text: "Gib ihn frei", freigeben: true }, d);
+  assert.match(n.message, /ist schon freigegeben/);
+  e.karte.status = "entwurf";
+});
+
+test("Ja ohne vorherige Frage gibt nichts frei", async () => {
+  const e = lager.get("privat-par|PAR-2026-0007");
+  e.karte.status = "entwurf";
+  const j = await planSprache(CID, { name: "Privattest", planart: "privat-par", text: "Ja", freigeben: true, bestaetigt: true, aenderung_id: "falsch" }, d);
+  assert.equal(j.needsConfirm, true);
+  assert.equal(e.karte.status, "entwurf");
+});
+
+test("PDF per Sprache: PlanR baut es, Clara sagt es und bietet den Versand an", async () => {
+  const r = await planSprache(CID, { name: "Privattest", planart: "privat-par", text: "Mach mir das PDF", pdf: true }, d);
+  assert.equal(r.pdfFertig, true, r.message);
+  assert.match(r.message, /^Das PDF vom .* ist fertig\. Soll Nadine es dem Patienten schicken\?$/);
 });
