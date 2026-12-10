@@ -558,7 +558,7 @@ async function lisaOutboundAgent(clientId) {
 // `quelle: "clara"`: Clara hat diesen Anruf im Auftrag eines Menschen der Praxis bestellt. Lisa V8 waehlt samstags
 // nur solche Anrufe (oder wenn die Praxis samstags geoeffnet hat). Recall-Coach, Abwesenheitsplaner und Anruflisten
 // tragen das Feld nicht.
-export function telefonkiBundle({ clientId, locationId, taskId, to, fromDid, auftrag, name, agent, bookingContext, vorab, quelle }) {
+export function telefonkiBundle({ clientId, locationId, taskId, to, fromDid, auftrag, name, agent, bookingContext, vorab, quelle, praxisName, praxisTelefon }) {
   const [vor, ...rest] = String(name || "").trim().split(/\s+/);
   const extra = vorab?.slots?.length
     ? { freeTimeSlots: vorab.slots.map((iso) => ({ iso, spoken: terminSprech(iso) })) }
@@ -571,6 +571,10 @@ export function telefonkiBundle({ clientId, locationId, taskId, to, fromDid, auf
     locationId: locationId || agent?.locationId || "",
     fromDid,
     toE164: to,
+    // Name und Telefon der Praxis (Michael 10.12.2026): auf der Mailbox nannte Lisa die Absendernummer der Leitung als
+    // Rueckrufnummer statt der Praxisnummer, und "der Praxis" statt des Namens.
+    ...(praxisName ? { locationName: praxisName } : {}),
+    ...(praxisTelefon ? { practicePhone: praxisTelefon } : {}),
     auftrag,
     prompt: auftrag,
     agent: agent ? {
@@ -610,8 +614,10 @@ async function telefonkiOutboundCall(clientId, { taskId, to, auftrag, name, book
   const fromDid = normalizePhoneE164(env("LISA_FROM_DID") || agent?.phoneNumber || "");
   if (!fromDid) return { ok: false, error: "keine Absender-Nummer (LISA_FROM_DID / Outbound-Agent)" };
   const booking = await loadBooking(clientId).catch(() => null);
+  const ident = await ladeLisaIdentitaet(clientId).catch(() => null);
   const body = telefonkiBundle({
     clientId, locationId: booking?.locationId, taskId, to, fromDid, auftrag, name, agent, bookingContext, vorab, quelle,
+    praxisName: ident?.praxisName || "", praxisTelefon: ident?.telefon || "",
   });
   const headers = { "Content-Type": "application/json" };
   const token = env("LISA_OUTBOUND_API_TOKEN");
