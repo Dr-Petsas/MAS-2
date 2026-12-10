@@ -445,6 +445,14 @@ async function renderChartPatient(clientId, patientName, tagesTermine = []) {
     }
     if (subj.matchStatus === "ambiguous") {
         const kandidaten = (subj.candidates || []).filter(Boolean);
+        // Genau EIN aehnlicher Name (Gespraech 10.12.2026 10:38: "Michael Petzas" verhoert, die Kartei bot nur
+        // "Michael Petsas" und Clara fragte trotzdem "mehrere Patienten: Michael Petsas. Wen meinen Sie?"): dann ist er es.
+        if (kandidaten.length === 1) {
+            const voll = `${kandidaten[0].firstName || ""} ${kandidaten[0].lastName || ""}`.trim();
+            if (voll && voll.toLowerCase() !== String(patientName || "").trim().toLowerCase()) {
+                return renderChartPatient(clientId, voll, tagesTermine);
+            }
+        }
         // -------------------------------------------------------------------
         // TAGESBEZUG SCHLAEGT RUECKFRAGE (Vorfall 17.08.2026, 09:17)
         // -------------------------------------------------------------------
