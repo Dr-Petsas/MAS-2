@@ -3118,8 +3118,18 @@ router.post("/tools/luecke-fuellen", async (req, res) => {
     // "Wie weit ist Lisa mit dem Kalender?"
     if (req.body?.action === "stand") {
       const st = await zeitraumStand(clientId).catch(() => null);
+      // Fuer Claras Wache im Gespraech (Michael 10.12.2026: "Clara ueberwacht Lisa beim Anrufen, bis der Tag voll
+      // ist"): der Stand auch als Zahlen, damit Clara neue Buchungen von selbst meldet.
+      const L = st?.z?.luecken || [];
+      const zu = L.filter((l) => l.status === "zu");
       return res.json({ ok: true, message: st ? st.text : "Lisa füllt gerade keinen Zeitraum für Sie.",
-        ...(st ? { card: { kind: "lisa_kalender", zeitraumId: st.z.id, title: "Kalender füllen" } } : {}) });
+        ...(st ? {
+          card: { kind: "lisa_kalender", zeitraumId: st.z.id, title: "Kalender füllen" },
+          zeitraum: { id: st.z.id, status: st.z.status || "", luecken: L.length, zu: zu.length,
+            offen: L.filter((l) => l.status === "offen").length, angerufen: st.z.angerufen?.length || 0,
+            gebucht: zu.filter((l) => l.wer).map((l) => ({ wer: String(l.wer), ms: Number(l.startMs) || 0 })),
+            trocken: !!st.z.trocken },
+        } : {}) });
     }
     // "Clara, fuell mir meinen Kalender vom ... bis ..." (Michael 07.12.2026). Erst Vorschau, mit confirm der Start.
     if (req.body?.action === "zeitraum") {
