@@ -68,6 +68,10 @@ function isPublic(req) {
   // Die Route prueft das gekoppelte Handy selbst (identifyByDevice) und speichert nur bei dessen Nutzer. Ohne diese
   // Zeile wies der Tunnel das Speichern ab (401), weil das Handy keine Plattform-Anmeldung mitschickt.
   if (p === "/clara/devices/profil" && req.method === "POST") return true;
+  // deviceKey-gesichert (10.12.2026): Absender-Postfach bzw. Adresse fuer Nadines Mail aus dem Handy-Popup. Die Route
+  // prueft das gekoppelte Handy selbst (identifyByDevice). Ohne diese Zeile wies der Tunnel das Speichern ab (401,
+  // "Speichern hat nicht geklappt", Gespraech 10.12. 08:14 Bronckhorst).
+  if (p === "/clara/devices/email-eintragen" && req.method === "POST") return true;
   // deviceKey-gesichert: Lisa-Live-Ansicht + Übernehmen auf Handy/iPad.
   if (p === "/clara/devices/lisa-live" || p === "/clara/devices/lisa-takeover") return true;
   if (p === "/clara/devices/lisa-sms-send") return true;
