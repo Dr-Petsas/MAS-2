@@ -3206,6 +3206,31 @@ router.post("/tools/luecke-fuellen", async (req, res) => {
         return res.json({ ok: true, gestartet: false, vorschau: true, card: lueckeVorschauKarte(vorschlag.wo, rest),
           message: `Gut, ${raus.map((p) => p.name).join(" und ")} ruft Lisa nicht an. Dann der Reihe nach ${vorn}${rest.length > 3 ? ` und ${rest.length - 3} weitere` : ""}. Soll Lisa loslegen?` });
       }
+      // Erst ein Probeanruf an den Arzt (Michael 10.12.2026: "Das erste Telefonat MUSS immer an den User gehen, damit
+      // sichergestellt wird, dass der Prompt sitzt"): Lisa ruft ihn mit genau dem Gespraech des ersten Patienten an,
+      // ohne zu buchen. Erst sein naechstes Ja ("passt, leg los") startet die Patienten. Im Probebetrieb entfaellt das.
+      if (!vorschlag.probe && !vorschlag.trocken) {
+        const ich = await operatorZielFuer(clientId).catch(() => null);
+        if (!ich?.phone) {
+          return res.json({ ok: true, gestartet: false, message: "Bevor Lisa die Patienten anruft, ruft sie zuerst Sie an, damit Sie das Gespräch hören. Ihre Handynummer finde ich aber nicht im Praxisverzeichnis. Tragen Sie sie dort ein oder starten Sie über die FillR-Maske im Kalender. Angelegt ist nichts." });
+        }
+        try {
+          const r = await lueckePlattform({ ...vorschlag.auftrag, aktion: "probeanruf", an: ich.phone });
+          lueckeMerken(clientId, { ...vorschlag, probe: { anrufId: String(r?.anrufId || ""), ms: Date.now() } });
+          if (r?.trocken) {
+            return res.json({ ok: true, gestartet: false, vorschau: true, message: "Lisa ist im Probebetrieb, auch der Probeanruf klingelt nicht wirklich. Soll Lisa trotzdem loslegen?" });
+          }
+          return res.json({
+            ok: true, gestartet: false, vorschau: true, probeanruf: true,
+            message: `Bevor Lisa die Patienten anruft, ruft sie jetzt Sie an, mit genau dem Gespräch, das ${r?.beispiel || "der erste Patient"} bekäme. Sie bucht dabei nichts. `
+              + "Hören Sie es sich an. Passt es, sagen Sie mir „passt, leg los“, dann ruft sie die Patienten an.",
+            naechster_schritt: "Noch nichts gestartet. Erst wenn er nach dem Probeanruf zustimmt ('passt', 'leg los'), dieselbe aktion start mit bestaetigt=true.",
+          });
+        } catch (e) {
+          log.warn("luecke.probeanruf_fehler", { clientId, error: String(e?.message || e).slice(0, 200) });
+          return res.json({ ok: true, gestartet: false, message: e?.abgelehnt ? `Den Probeanruf kann Lisa gerade nicht machen: ${String(e.message)} Angelegt ist nichts, niemand wird angerufen.` : "Ich erreiche Lisa für den Probeanruf gerade nicht. Angelegt ist nichts, niemand wird angerufen." });
+        }
+      }
       try {
         const wer = (await operatorZielFuer(clientId).catch(() => null))?.name || "";
         // Die einzelne Luecke laeuft wie der Zeitraum (Michael 10.12.2026): ohne feste Grenze, Lisa laedt nach, bis die
@@ -3287,7 +3312,7 @@ router.post("/tools/luecke-fuellen", async (req, res) => {
       // "aber nicht X" schon in der Vorschau: X faellt vor dem Vorlesen heraus.
       const ausgenommen = ohneAusgenommene(patienten, ohne);
       const satz = lueckeVorschauSatz(wo, ausgenommen.patienten, pruefung);
-      if (satz.start) lueckeMerken(clientId, { wo, luecke: passend.luecke, ausser: ausgenommen.raus.map((p) => p.patientId), auftrag: { ...auftrag, patienten: satz.anrufbar } });
+      if (satz.start) lueckeMerken(clientId, { wo, trocken: !!pruefung?.lisa?.trocken, luecke: passend.luecke, ausser: ausgenommen.raus.map((p) => p.patientId), auftrag: { ...auftrag, patienten: satz.anrufbar } });
       else lueckeVergessen(clientId);
       const hinweis = ausgenommen.raus.length ? `${ausgenommen.raus.map((p) => p.name).join(" und ")} ruft Lisa nicht an. ` : "";
       return res.json({ ok: true, gestartet: false, vorschau: satz.start, ...(satz.start ? { card: lueckeVorschauKarte(wo, satz.anrufbar) } : {}),
