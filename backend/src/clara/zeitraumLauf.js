@@ -11,7 +11,7 @@ import { loadBooking } from "./booking.js";
 import { lueckenFinden, passendFuerLuecke } from "./lueckeFuellen.js";
 import { auftragFuer, kandidatenFuerLisa, plattform } from "./lueckeDelegieren.js";
 import {
-  RUNDE_HOECHSTENS, VORLAUF_MS, aktionUebernehmen, alternativenFuer, liveAnsicht, lueckenAus, lueckenErgaenzen, tageVon, naechsteLuecke, poolFuerRunde, zeitraumBericht,
+  RUNDE_HOECHSTENS, VORLAUF_MS, aktionUebernehmen, maskenZeitraum, alternativenFuer, liveAnsicht, lueckenAus, lueckenErgaenzen, tageVon, naechsteLuecke, poolFuerRunde, zeitraumBericht,
 } from "./zeitraumFuellen.js";
 import { log } from "../log.js";
 
@@ -47,17 +47,18 @@ async function inLaufendenAktionen(clientId, locationId) {
 }
 
 /** Pool fuer eine Luecke, frisch gelesen. */
-export async function poolFuer(clientId, luecke, { angerufen = [], frueher = [], belegt = [] } = {}) {
+export async function poolFuer(clientId, luecke, { angerufen = [], frueher = [], belegt = [], ganzHinten = [] } = {}) {
   const passend = await passendFuerLuecke(clientId, {
     date: luecke.date, calendarId: luecke.calendarId, startMin: luecke.startMin, minutes: luecke.minutes, ausser: angerufen, aeltesteZuerst: true,
   });
   if (!passend.ok) return [];
-  return poolFuerRunde(kandidatenFuerLisa(passend.gruppen, Infinity), { angerufen, frueher, belegt });
+  return poolFuerRunde(kandidatenFuerLisa(passend.gruppen, Infinity), { angerufen, frueher, belegt, ganzHinten });
 }
 
 function rundenAuftrag(z, luecke, patienten, jetzt) {
   const a = auftragFuer({ ...luecke }, patienten, { clientId: z.clientId, locationId: z.locationId });
-  return { ...a, alternativen: alternativenFuer(z.luecken, luecke, jetzt), zeitraumId: z.id };
+  // Aus der FillR-Maske: der Zusatz, den die Praxis fuer Lisa geschrieben hat, gilt fuer jede Runde.
+  return { ...a, ...(s(z.text) ? { text: s(z.text) } : {}), alternativen: alternativenFuer(z.luecken, luecke, jetzt), zeitraumId: z.id };
 }
 
 /** Plant einen Zeitraum, startet nichts. */
@@ -90,12 +91,54 @@ export async function starten(clientId, plan, wer) {
     // `ausser`: wen der Arzt ausgenommen hat ("ja, aber nicht X"); wird nie angerufen.
     ...(plan.einzeln ? { einzeln: true, fenster: { startMs: plan.luecken[0]?.startMs || 0, endMs: plan.luecken[0]?.endMs || 0 } } : {}),
     ausser: (plan.ausser || []).map(s).filter(Boolean),
+    // Abgewaehlte (Michael 11.12.2026): kommen ganz nach hinten, Lisa ruft sie erst an, wenn alle anderen durch sind.
+    hinten: (plan.hinten || []).map(s).filter(Boolean),
     erstelltMs: Date.now(), geaendertMs: Date.now(), berichtetMs: 0, trocken: false, warteGrund: "",
   };
   await ref.set(z);
   await runde(z);
   await ref.set(z, { merge: true });
   return z;
+}
+
+/** Die FillR-Maske hat die erste Runde gestartet: ab jetzt laedt das MAS nach wie beim Sprachweg (Takt jede Minute). */
+export async function ausMaske(clientId, daten) {
+  const ref = sammlung(clientId).doc();
+  const z = maskenZeitraum({ ...daten, id: ref.id, clientId });
+  if (!z) return null;
+  await ref.set(z);
+  return z;
+}
+
+/** Fuer die Maske: der Zeitraum zu einer Luecke (per id oder Kalender und Beginn), mit den Aktionen aller Runden. */
+export async function fuerMaske(clientId, { id = "", calendarId = "", startMs = 0 } = {}) {
+  if (s(id)) {
+    const d = await sammlung(clientId).doc(s(id)).get();
+    return d.exists ? { ...d.data(), id: d.id } : null;
+  }
+  const snap = await sammlung(clientId).orderBy("erstelltMs", "desc").limit(30).get();
+  const d = snap.docs.find((x) => x.data().einzeln && s(x.data().calendarId) === s(calendarId) && Number(x.data().fenster?.startMs) === Number(startMs));
+  return d ? { ...d.data(), id: d.id } : null;
+}
+
+/** Stopp aus der Maske: dieser eine Zeitraum ist zu, ein laufender Anruf seiner Runde wird aufgelegt. */
+export async function stoppenEiner(clientId, id) {
+  for (let i = 0; i < 60 && laeuft.has(clientId); i += 1) await new Promise((r) => setTimeout(r, 500));
+  laeuft.add(clientId);
+  try {
+    const ref = sammlung(clientId).doc(s(id));
+    const d = await ref.get();
+    if (!d.exists) return null;
+    const z = { ...d.data(), id: d.id };
+    if (z.status === "laeuft") await ref.set({ status: "gestoppt", gestopptMs: Date.now(), geaendertMs: Date.now() }, { merge: true });
+    if (z.aktionId) {
+      await plattform({ aktion: "stoppen", clientId, locationId: z.locationId, aktionId: z.aktionId })
+        .catch((e) => log.warn("zeitraum.stopp_fehler", { clientId, aktionId: z.aktionId, error: s(e?.message).slice(0, 200) }));
+    }
+    return { ...z, status: z.status === "laeuft" ? "gestoppt" : z.status };
+  } finally {
+    laeuft.delete(clientId);
+  }
 }
 
 /** Naechste Runde: frueheste offene Luecke, frischer Pool, eine Aktion. Aendert `z`. */
@@ -105,12 +148,13 @@ async function runde(z) {
     const l = naechsteLuecke(z.luecken, jetzt);
     if (!l) { z.status = "fertig"; z.aktionId = ""; return; }
     const pool = await poolFuer(z.clientId, l, {
-      angerufen: [...(z.angerufen || []), ...(z.ausser || [])], frueher: await frueherAngerufen(z.clientId), belegt: await inLaufendenAktionen(z.clientId, z.locationId),
+      angerufen: [...(z.angerufen || []), ...(z.ausser || [])], frueher: await frueherAngerufen(z.clientId), ganzHinten: z.hinten || [], belegt: await inLaufendenAktionen(z.clientId, z.locationId),
     });
     if (!pool.length) { l.status = "pool_leer"; continue; }
     try {
       const r = await plattform({ ...rundenAuftrag(z, l, pool.slice(0, RUNDE_HOECHSTENS), jetzt), aktion: "starten", wer: z.wer });
       z.aktionId = s(r?.aktion?.id);
+      if (z.aktionId) z.aktionen = [...(z.aktionen || []), z.aktionId];
       z.trocken = z.trocken || !!r?.aktion?.trocken;
       z.warteGrund = "";
       return;

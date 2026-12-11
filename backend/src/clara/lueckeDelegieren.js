@@ -156,12 +156,69 @@ export function ohneAusgenommene(patienten, ohne) {
   return { patienten: bleiben, raus };
 }
 
-/** Karte fuer die Flipscreen: wen Lisa der Reihe nach anrufen wuerde (Michael 10.12.2026: "Patienten auf der Flipscreen"). */
-export function vorschauKarte(wo, patienten) {
+/**
+ * Karte fuer die Flipscreen: wen Lisa der Reihe nach anrufen wuerde (Michael 10.12.2026: "Patienten auf der Flipscreen").
+ * Die ganze Liste steht live und antippbar im Kalender-Feld (kalender-live.js); die Karte nennt nur den Anfang.
+ */
+export function vorschauKarte(wo, patienten, hinten = []) {
+  const h = new Set(hinten.map(s));
   return {
     kind: "luecke_vorschau", tag: "Lisa · Vorschlag", title: `Lücke ${s(wo)}`, heading: "Lisa ruft der Reihe nach an",
-    items: patienten.slice(0, 12).map((p, i) => ({ icon: "person", level: "info", text: `${i + 1}. ${s(p.name)}${p.grundName ? ` · ${s(p.grundName)}` : ""}` })),
-    footer: `${patienten.length > 12 ? `… und ${patienten.length - 12} weitere, insgesamt ${patienten.length}. ` : ""}Jemand soll nicht angerufen werden? Sagen Sie Clara: „ohne …“`,
+    items: patienten.slice(0, 12).map((p, i) => ({ icon: "person", level: h.has(s(p.patientId)) ? "muted" : "info",
+      text: `${i + 1}. ${s(p.name)}${p.grundName ? ` · ${s(p.grundName)}` : ""}${h.has(s(p.patientId)) ? " · hinten angestellt" : ""}` })),
+    footer: `${patienten.length > 12 ? `… und ${patienten.length - 12} weitere, insgesamt ${patienten.length}. ` : ""}Antippen stellt jemanden nach hinten. Oder sagen Sie Clara: „ohne …“`,
+  };
+}
+
+// --- Auswahl wie in der FillR-Maske (Michael 11.12.2026: "abwaehlen statt anwaehlen, die abgewaehlten kommen ganz nach
+// hinten"). Alle Passenden sind gewaehlt, aelteste zuerst. Abgewaehlt heisst: Lisa ruft erst an, wenn alle anderen
+// durch sind. Nur wer ausdruecklich gar nicht angerufen werden soll, ist ausgenommen. Gleiche Regeln fuer Sprache,
+// Flipscreen und Maske.
+
+/** Pure: die Anrufreihe. Erst die Gewaehlten in ihrer Reihenfolge, dann die nach hinten Gestellten; Ausgenommene fehlen. */
+export function anrufReihe(alle, { hinten = [], ausser = [] } = {}) {
+  const h = new Set(hinten.map(s));
+  const a = new Set(ausser.map(s));
+  const rest = (alle || []).filter((p) => !a.has(s(p.patientId)));
+  return [...rest.filter((p) => !h.has(s(p.patientId))), ...rest.filter((p) => h.has(s(p.patientId)))];
+}
+
+/**
+ * Pure: einen Vorschlag aendern. nachHinten/garNicht: Namen, wie der Arzt sie Clara sagt; umschalten: eine patientId
+ * vom Flipscreen (nach hinten, oder wieder nach vorn). Gibt den neuen Vorschlag und wer sich dabei geaendert hat.
+ */
+export function vorschlagAendern(v, { nachHinten = [], garNicht = [], umschalten = "" } = {}) {
+  const alle = v?.alle || v?.auftrag?.patienten || [];
+  let ausser = [...new Set((v?.ausser || []).map(s))];
+  let hinten = (v?.hinten || []).map(s).filter((id) => !ausser.includes(id));
+  const neuRaus = ohneAusgenommene(alle.filter((p) => !ausser.includes(s(p.patientId))), garNicht).raus;
+  ausser = [...ausser, ...neuRaus.map((p) => s(p.patientId))];
+  hinten = hinten.filter((id) => !ausser.includes(id));
+  const neuHinten = ohneAusgenommene(alle.filter((p) => !ausser.includes(s(p.patientId)) && !hinten.includes(s(p.patientId))), nachHinten).raus;
+  hinten = [...hinten, ...neuHinten.map((p) => s(p.patientId))];
+  let nachVorn = null;
+  const id = s(umschalten);
+  if (id && alle.some((p) => s(p.patientId) === id) && !ausser.includes(id)) {
+    if (hinten.includes(id)) { hinten = hinten.filter((x) => x !== id); nachVorn = alle.find((p) => s(p.patientId) === id); }
+    else { hinten = [...hinten, id]; neuHinten.push(alle.find((p) => s(p.patientId) === id)); }
+  }
+  const patienten = anrufReihe(alle, { hinten, ausser });
+  return {
+    vorschlag: { ...v, alle, hinten, ausser, auftrag: { ...(v?.auftrag || {}), patienten } },
+    neuHinten, neuRaus, nachVorn,
+  };
+}
+
+/** Pure: eine Seite der Liste fuer den Flipscreen (Endlosliste: der Bildschirm laedt beim Scrollen nach). */
+export function vorschlagSeite(v, { ab = 0, anzahl = 40 } = {}) {
+  const reihe = v?.auftrag?.patienten || [];
+  const h = new Set((v?.hinten || []).map(s));
+  const von = Math.max(0, Number(ab) || 0);
+  return {
+    wo: s(v?.wo), gesamt: reihe.length, ab: von, hintenZahl: h.size, ausgenommen: (v?.ausser || []).length,
+    patienten: reihe.slice(von, von + Math.max(1, Math.min(200, Number(anzahl) || 40))).map((p, i) => ({
+      patientId: s(p.patientId), name: s(p.name), grund: s(p.grundName), nr: von + i + 1, hinten: h.has(s(p.patientId)),
+    })),
   };
 }
 
@@ -202,4 +259,12 @@ export async function plattform(auftrag, { zeitlimitMs = 60_000 } = {}) {
     throw fehler;
   }
   return j;
+}
+
+/** Pure: die Nummer, die der Arzt Clara fuer den Probeanruf genannt hat (Ziffern, fuehrendes +). Leer, wenn keine taugt. */
+export function probeNummerAus(wert) {
+  const roh = s(wert).replace(/^00/, "+");
+  const ziffern = roh.replace(/[^\d]/g, "");
+  if (ziffern.length < 6 || ziffern.length > 16) return "";
+  return `${roh.startsWith("+") ? "+" : ""}${ziffern}`;
 }

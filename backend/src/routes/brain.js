@@ -9,6 +9,8 @@ import { listLessons, proposeLesson, decideLesson, retireLesson } from "../brain
 import { getActivePrompt, publishPromptVersion, rollbackPrompt, listPromptVersions, promptVersionMetrics, PROMPT_AGENTS } from "../brain/livingPrompt.js";
 import { reflectOnce } from "../brain/reflect.js";
 import { passendFuerLuecke } from "../clara/lueckeFuellen.js";
+import { ausMaske as zeitraumAusMaske, fuerMaske as zeitraumFuerMaske, stoppenEiner as zeitraumStoppenEiner } from "../clara/zeitraumLauf.js";
+import { maskenSicht } from "../clara/zeitraumFuellen.js";
 import { runGapFill, gapFillOverview, approveCallList, removeCandidateFromList, listRecallBuckets, setListBucket } from "../clara/gapFill.js";
 import { dailyInitiativeScan } from "../clara/recallCoach.js";
 import { listLisaTasks } from "../lisa/outbound.js";
@@ -1129,8 +1131,59 @@ router.post("/brain/luecke-fuellen", async (req, res) => {
       startMin: Number(req.body?.startMin),
       minutes: Number(req.body?.minutes),
       anlassFuer: Array.isArray(req.body?.anlassFuer) ? req.body.anlassFuer.slice(0, 20).map((x) => String(x || "")) : [],
+      // Endlosliste (Michael 11.12.2026): alle Passenden wie bei Clara, ohne Kappung je Besuchsgrund.
+      ...(req.body?.alle === true ? { aeltesteZuerst: true } : {}),
     });
     res.json({ clientId, ...out });
+  } catch (e) {
+    res.status(400).json({ error: String(e?.message || e) });
+  }
+});
+
+// Maske "Luecke fuellen": nach dem Start der ersten Runde laedt das MAS nach wie beim Sprachweg (Michael 10.12.2026),
+// ohne Grenze, aelteste zuerst, frueher Angerufene hinten, niemand zweimal, Abgewaehlte bleiben ausgenommen.
+router.post("/brain/luecke-fuellen/nachladen", async (req, res) => {
+  try {
+    const clientId = resolveClientId(req);
+    if (!(await assertAppEnabled(clientId, "clara"))) {
+      return res.status(403).json({ error: "clara_not_entitled", clientId });
+    }
+    const b = req.body || {};
+    const liste = (x) => (Array.isArray(x) ? x.slice(0, 2000).map((v) => String(v || "")) : []);
+    const z = await zeitraumAusMaske(clientId, {
+      locationId: String(b.locationId || ""), aktionId: String(b.aktionId || ""),
+      luecke: { date: b.date, startMin: Number(b.startMin), minutes: Number(b.minutes), calendarId: b.calendarId, calendarName: b.behandler },
+      angerufen: liste(b.angerufen), ausser: liste(b.ausser), hinten: liste(b.hinten), text: String(b.text || ""), wer: String(b.wer || "Maske"),
+    });
+    if (!z) return res.status(400).json({ error: "luecke_unvollstaendig" });
+    res.json({ ok: true, zeitraum: maskenSicht(z) });
+  } catch (e) {
+    res.status(400).json({ error: String(e?.message || e) });
+  }
+});
+
+router.post("/brain/luecke-fuellen/zeitraum", async (req, res) => {
+  try {
+    const clientId = resolveClientId(req);
+    if (!(await assertAppEnabled(clientId, "clara"))) {
+      return res.status(403).json({ error: "clara_not_entitled", clientId });
+    }
+    const b = req.body || {};
+    const z = await zeitraumFuerMaske(clientId, { id: String(b.id || ""), calendarId: String(b.calendarId || ""), startMs: Number(b.startMs) || 0 });
+    res.json({ ok: true, zeitraum: z ? maskenSicht(z) : null });
+  } catch (e) {
+    res.status(400).json({ error: String(e?.message || e) });
+  }
+});
+
+router.post("/brain/luecke-fuellen/zeitraum/stoppen", async (req, res) => {
+  try {
+    const clientId = resolveClientId(req);
+    if (!(await assertAppEnabled(clientId, "clara"))) {
+      return res.status(403).json({ error: "clara_not_entitled", clientId });
+    }
+    const z = await zeitraumStoppenEiner(clientId, String(req.body?.id || ""));
+    res.json({ ok: true, zeitraum: z ? maskenSicht(z) : null });
   } catch (e) {
     res.status(400).json({ error: String(e?.message || e) });
   }

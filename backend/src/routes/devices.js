@@ -362,7 +362,43 @@ router.post("/clara/devices/kalender-live", async (req, res) => {
     const who = await identifyByDevice(clientId, req.body?.deviceId, req.body?.deviceKey);
     if (!who) return res.status(401).json({ ok: false, error: "device_auth_failed" });
     const { live } = await import("../clara/zeitraumLauf.js");
-    res.json(await live(clientId));
+    const ansicht = await live(clientId);
+    // Lisas Vorschlag fuer eine Luecke, solange er auf das Ja wartet: dieselbe Auswahl wie bei Clara, zum Antippen
+    // (Michael 11.12.2026: "Endlosliste auf dem Flipscreen", abwaehlen heisst nach hinten).
+    const { holen, vorschlagSeite } = await import("../clara/lueckeDelegieren.js");
+    const v = holen(clientId);
+    if (v) ansicht.vorschlag = { ...vorschlagSeite(v, { ab: 0, anzahl: 40 }), probe: !!v.probe, trocken: !!v.trocken };
+    res.json(ansicht);
+  } catch (e) {
+    res.status(400).json({ ok: false, error: String(e?.message || e).slice(0, 200) });
+  }
+});
+
+// Vorschlag auf dem Flipscreen: weiter scrollen, antippen (nach hinten / wieder nach vorn), Probeanruf bzw. Los.
+// "ja" ist genau das Ja, das Clara per Sprache gibt (lueckeJa in tools.js): erst Probeanruf, nach ihm der Start.
+router.post("/clara/devices/luecke-vorschlag", async (req, res) => {
+  try {
+    const clientId = (req.body?.clientId || "").trim();
+    if (!clientId) return res.status(400).json({ ok: false, error: "client_required" });
+    const who = await identifyByDevice(clientId, req.body?.deviceId, req.body?.deviceKey);
+    if (!who) return res.status(401).json({ ok: false, error: "device_auth_failed" });
+    const D = await import("../clara/lueckeDelegieren.js");
+    const aktion = String(req.body?.aktion || "liste");
+    if (aktion === "ja") {
+      const { lueckeJa } = await import("./tools.js");
+      const r = await lueckeJa(clientId, {});
+      log.info("luecke.flipscreen_ja", { clientId, gestartet: !!r.gestartet, probeanruf: !!r.probeanruf });
+      return res.json({ ok: true, gestartet: !!r.gestartet, probeanruf: !!r.probeanruf, message: String(r.message || "") });
+    }
+    const v = D.holen(clientId);
+    if (!v) return res.json({ ok: true, vorschlag: null, message: "Der Vorschlag ist abgelaufen. Sagen Sie Clara, für welche Lücke Lisa anrufen soll." });
+    const anzahl = Math.max(40, Math.min(400, Number(req.body?.anzahl) || 40));
+    if (aktion === "umschalten") {
+      const aend = D.vorschlagAendern(v, { umschalten: String(req.body?.patientId || "") });
+      D.merken(clientId, aend.vorschlag);
+      return res.json({ ok: true, vorschlag: { ...D.vorschlagSeite(aend.vorschlag, { ab: 0, anzahl }), probe: !!v.probe, trocken: !!v.trocken } });
+    }
+    res.json({ ok: true, vorschlag: { ...D.vorschlagSeite(v, { ab: Number(req.body?.ab) || 0, anzahl }), probe: !!v.probe, trocken: !!v.trocken } });
   } catch (e) {
     res.status(400).json({ ok: false, error: String(e?.message || e).slice(0, 200) });
   }

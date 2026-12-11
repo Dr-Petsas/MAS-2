@@ -67,12 +67,15 @@ export function naechsteLuecke(luecken, jetzt) {
 
 /** Pure: Pool fuer eine Runde. Ohne die in diesem Zeitraum schon Angerufenen und die in laufenden Aktionen;
  * wer in frueheren Zeitraeumen angerufen wurde, hinten; sonst am laengsten nicht da zuerst. */
-export function poolFuerRunde(kandidaten, { angerufen = [], belegt = [], frueher = [] } = {}, max = RUNDE_HOECHSTENS) {
+export function poolFuerRunde(kandidaten, { angerufen = [], belegt = [], frueher = [], ganzHinten = [] } = {}, max = RUNDE_HOECHSTENS) {
   const raus = new Set([...angerufen, ...belegt].map(s));
   const hinten = new Set(frueher.map(s));
+  // Abgewaehlte (Michael 11.12.2026: "die abgewaehlten kommen ganz nach hinten"): nach allen anderen, auch nach den
+  // frueher Angerufenen.
+  const zuletzt = new Set(ganzHinten.map(s));
   return (kandidaten || [])
     .filter((p) => !raus.has(s(p.patientId)))
-    .map((p, i) => ({ p, i, hinten: hinten.has(s(p.patientId)) || p.kuerzlichAngerufen ? 1 : 0 }))
+    .map((p, i) => ({ p, i, hinten: zuletzt.has(s(p.patientId)) ? 2 : hinten.has(s(p.patientId)) || p.kuerzlichAngerufen ? 1 : 0 }))
     .sort((a, b) => a.hinten - b.hinten || (Number(b.p.overdueDays) || 0) - (Number(a.p.overdueDays) || 0) || a.i - b.i)
     .slice(0, max)
     .map((x) => x.p);
@@ -234,4 +237,31 @@ export function lueckenErgaenzen(z, frisch) {
 /** Pure: Zahl der Tage von `von` bis `bis` einschliesslich. */
 export function tageVon(von, bis) {
   return Math.max(1, Math.round((berlinMs(bis, 12 * 60) - berlinMs(von, 12 * 60)) / 86_400_000) + 1);
+}
+
+/** Pure: was die FillR-Maske vom Zeitraum einer Luecke braucht (Stand, laufende Runde, Aktionen aller Runden). */
+export function maskenSicht(z) {
+  return {
+    id: s(z?.id), status: s(z?.status), aktionId: s(z?.aktionId), aktionen: (z?.aktionen || []).map(s).filter(Boolean),
+    angerufen: (z?.angerufen || []).length, ausgenommen: (z?.ausser || []).length, hinten: (z?.hinten || []).length, warteGrund: s(z?.warteGrund),
+    lueckeStatus: s(z?.luecken?.[0]?.status), quelle: s(z?.quelle),
+  };
+}
+
+/**
+ * Pure: der Zeitraum fuer eine Luecke, deren erste Runde die FillR-Maske gestartet hat (Michael 10.12.2026: die Maske
+ * laedt wie der Sprachweg nach, bis die Luecke voll ist). Die laufende Aktion der Maske ist die erste Runde; wer darin
+ * steht, gilt als angerufen (niemand zweimal), wen die Praxis abgewaehlt hat, ist ausgenommen.
+ */
+export function maskenZeitraum({ id, clientId, locationId, luecke, aktionId, angerufen = [], ausser = [], hinten = [], text = "", wer = "" }, jetzt = Date.now()) {
+  const luecken = lueckenAus([luecke], { von: s(luecke?.date), bis: s(luecke?.date) });
+  if (!luecken.length || !s(aktionId) || !s(locationId)) return null;
+  const l = luecken[0];
+  return {
+    id, clientId, locationId: s(locationId), von: l.date, bis: l.date, calendarId: l.calendarId, luecken,
+    angerufen: [...new Set(angerufen.map(s).filter(Boolean))], andereTage: [], aktionId: s(aktionId), aktionen: [s(aktionId)],
+    status: "laeuft", wer: s(wer).slice(0, 60), einzeln: true, fenster: { startMs: l.startMs, endMs: l.endMs }, quelle: "maske",
+    ausser: [...new Set(ausser.map(s).filter(Boolean))], hinten: [...new Set(hinten.map(s).filter(Boolean))], text: s(text).slice(0, 600),
+    erstelltMs: jetzt, geaendertMs: jetzt, berichtetMs: 0, trocken: false, warteGrund: "",
+  };
 }

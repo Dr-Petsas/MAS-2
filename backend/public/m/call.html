@@ -795,7 +795,7 @@
     // ?v= bustet den HTTP-Cache installierter PWAs beim Modul-Update.
     import { mountClaraChat, renderOverviewCard } from "/m/clara-chat.js?v=karten-23";
     import { mountLisaLive } from "/m/lisa-live.js?v=9";
-    import { mountKalenderLive } from "/m/kalender-live.js?v=3";
+    import { mountKalenderLive } from "/m/kalender-live.js?v=4";
     import { bindCrewChips } from "/m/crew.js?v=1";
     import { feierZeigen } from "/m/feier.js?v=1";
 
@@ -1108,6 +1108,8 @@
 
     function addCardToDeck(card) {
       if (card?.kind === "lisa_kalender") { kalenderLive.start(card); setFlipped(true); return; }
+      // Lisas Vorschlag: die ganze Reihe zum Antippen steht im Kalender-Feld (Michael 11.12.2026), nicht als Karte.
+      if (card?.kind === "luecke_vorschau") { kalenderLive.start(card); setFlipped(true); return; }
       if (card?.kind === "standort_anfrage") standortSenden(true);
       const when = new Date().toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" });
       // Gleiche Karte (Art + Titel) ersetzen statt stapeln — beim Diktieren

@@ -62,6 +62,25 @@ function injectCss() {
     .kal-live .kl-absprachen { margin:0; padding-left:20px; font-size:14px; line-height:1.45; }
     .kal-live .kl-absprachen li { margin:3px 0; }
     .kal-live .kl-frei { padding:8px 10px; border-radius:10px; background:rgba(52,211,153,.14); color:#34d399; font-weight:800; font-size:14px; }
+    /* Lisas Vorschlag zum Antippen (Michael 11.12.2026): alle gewaehlt, antippen stellt nach hinten */
+    .kal-live .kl-wahl { display:flex; align-items:center; gap:10px; width:100%; text-align:left; cursor:pointer;
+      padding:9px 10px; min-height:48px; border-radius:10px; border:1px solid transparent; background:rgba(255,255,255,.05);
+      color:inherit; font:inherit; font-size:14px; line-height:1.3; -webkit-tap-highlight-color:transparent; }
+    .kal-live .kl-wahl:active { transform:scale(.99); }
+    .kal-live .kl-wahl .h { flex:none; width:22px; height:22px; border-radius:6px; display:grid; place-items:center;
+      background:#2ee6c8; color:#06231e; font-weight:900; font-size:14px; }
+    .kal-live .kl-wahl .nr { flex:none; width:2.2em; color:#8fa3bd; font-size:12px; font-variant-numeric:tabular-nums; }
+    .kal-live .kl-wahl .n { flex:1; min-width:0; font-weight:700; }
+    .kal-live .kl-wahl .g { display:block; font-size:12px; color:#8fa3bd; font-weight:500; }
+    .kal-live .kl-wahl.hinten { opacity:.6; background:rgba(255,255,255,.025); border-style:dashed; border-color:rgba(255,255,255,.14); }
+    .kal-live .kl-wahl.hinten .h { background:transparent; border:2px solid #8fa3bd; color:transparent; }
+    .kal-live .kl-wahl .m { flex:none; font-size:11px; font-weight:800; color:#ffb347; white-space:nowrap; }
+    .kal-live .kl-mehr { font-size:12px; color:#8fa3bd; text-align:center; padding:6px; }
+    .kal-live .kl-fuss { display:flex; flex-wrap:wrap; align-items:center; gap:10px; }
+    .kal-live .kl-knopf { min-height:48px; padding:0 18px; border-radius:12px; border:0; cursor:pointer;
+      background:#2ee6c8; color:#06231e; font:inherit; font-size:15px; font-weight:800; }
+    .kal-live .kl-knopf[disabled] { opacity:.5; cursor:default; }
+    .kal-live .kl-meldung { font-size:13px; line-height:1.4; color:#e7edf6; }
   `;
   document.head.appendChild(st);
 }
@@ -78,18 +97,77 @@ export function mountKalenderLive(host, { getAuth, onShow } = {}) {
       <button type="button" class="kl-close" data-kl-close>Ausblenden</button></div>
     <div class="kl-titel" data-kl-titel></div>
     <div class="kl-zahl" data-kl-zahl></div>
-    <div class="kl-scroll" data-kl-body></div>`;
+    <div class="kl-scroll" data-kl-body></div>
+    <div class="kl-fuss" data-kl-fuss></div>`;
   const els = {
     titel: host.querySelector("[data-kl-titel]"),
     zahl: host.querySelector("[data-kl-zahl]"),
     body: host.querySelector("[data-kl-body]"),
     close: host.querySelector("[data-kl-close]"),
+    fuss: host.querySelector("[data-kl-fuss]"),
   };
   let timer = 0;
   let sichtbar = false;
   let ausgeblendet = ""; // Zeitraum-Kennung, die der Chef weggeklickt hat
   let letzteSig = "";
   let aktuelleId = "";
+  let wahl = null;      // Vorschlag auf dem Bildschirm: { wo, gesamt, hintenZahl, probe, zeilen: [...] }
+  let wahlLaedt = false;
+  let meldung = "";
+  let fussSig = "";
+  let letzteArt = "";
+
+  function fussZeigen(knopf) {
+    const sig = JSON.stringify([knopf, meldung]);
+    if (sig === fussSig) return;
+    fussSig = sig;
+    els.fuss.innerHTML = (knopf ? `<button type="button" class="kl-knopf" data-kl-ja>${esc(knopf)}</button>` : "")
+      + (meldung ? `<span class="kl-meldung">${esc(meldung)}</span>` : "");
+  }
+
+  async function vorschlagRufen(body) {
+    const auth = typeof getAuth === "function" ? getAuth() : null;
+    if (!auth) return null;
+    const resp = await fetch("/clara/devices/luecke-vorschlag", {
+      method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...auth, ...body }),
+    });
+    return resp.ok ? resp.json() : null;
+  }
+
+  // Lisas Vorschlag: die ganze Reihe, aelteste zuerst, alle gewaehlt. Antippen stellt nach hinten (oder holt zurueck).
+  // Endlosliste: beim Scrollen kommen weitere Zeilen dazu.
+  function zeichnenVorschlag(v, { anhaengen = false } = {}) {
+    const zeilen = anhaengen ? [...(wahl?.zeilen || []), ...v.patienten] : v.patienten;
+    const neu = { wo: v.wo, gesamt: v.gesamt, hintenZahl: v.hintenZahl, probe: !!v.probe, trocken: !!v.trocken, zeilen };
+    const sig = JSON.stringify(["wahl", neu]);
+    wahl = neu;
+    if (sig !== letzteSig) {
+      letzteSig = sig;
+      host.classList.remove("is-fertig");
+      host.querySelector(".kl-tag").lastChild.textContent = "Lisas Vorschlag";
+      els.titel.textContent = `Lücke ${v.wo}`;
+      els.zahl.innerHTML = `${v.gesamt} in der Reihe, älteste zuerst`
+        + (v.hintenZahl ? ` · ${v.hintenZahl} hinten angestellt` : "")
+        + (v.trocken ? ` · <span class="kl-probe">Probebetrieb</span>` : "");
+      const oben = els.body.scrollTop;
+      els.body.innerHTML = `<div class="kl-zahl">Alle sind gewählt, wer am längsten nicht da war, zuerst. Tippen Sie jemanden an, kommt er ganz nach hinten: Lisa ruft ihn erst an, wenn alle anderen durch sind. Nochmal tippen holt ihn zurück.</div>`
+        + zeilen.map((p) => `<button type="button" class="kl-wahl${p.hinten ? " hinten" : ""}" data-pid="${esc(p.patientId)}" aria-pressed="${p.hinten ? "false" : "true"}">`
+          + `<span class="h">✓</span><span class="nr">${p.nr}.</span><span class="n">${esc(p.name)}${p.grund ? `<span class="g">${esc(p.grund)}</span>` : ""}</span>`
+          + `${p.hinten ? `<span class="m">hinten angestellt</span>` : ""}</button>`).join("")
+        + (zeilen.length < v.gesamt ? `<div class="kl-mehr">weitere werden geladen …</div>` : "");
+      els.body.scrollTop = oben;
+    }
+    fussZeigen(v.probe ? "" : "Probeanruf an mich");
+  }
+
+  async function mehrLaden() {
+    if (!wahl || wahlLaedt || wahl.zeilen.length >= wahl.gesamt) return;
+    wahlLaedt = true;
+    try {
+      const r = await vorschlagRufen({ aktion: "liste", ab: wahl.zeilen.length, anzahl: 40 });
+      if (r?.vorschlag) zeichnenVorschlag(r.vorschlag, { anhaengen: true });
+    } catch { /* naechstes Scrollen */ } finally { wahlLaedt = false; }
+  }
 
   function zeigen(an) {
     sichtbar = !!an;
@@ -114,7 +192,7 @@ export function mountKalenderLive(host, { getAuth, onShow } = {}) {
     els.zahl.innerHTML = `${p.neubeginn ? `${p.neubeginn}× von vorne · ` : ""}${p.absprachen.length} ${p.absprachen.length === 1 ? "Absprache" : "Absprachen"}`
       + (p.freigegeben ? " · <b>freigegeben</b>" : "");
     const teile = [];
-    if (p.freigegeben) teile.push(`<div class="kl-frei">Freigegeben${p.gespeichert ? " und gespeichert" : ""}. Bitte das Skript unten lesen. Passt es, sagen Sie Clara „passt, leg los“.</div>`);
+    if (p.freigegeben) teile.push(`<div class="kl-frei">Freigegeben${p.gespeichert ? " und gespeichert" : ""}. Bitte das Skript unten lesen. Passt es, sagen Sie Clara „passt, leg los“ oder tippen Sie unten auf „Passt, los“.</div>`);
     teile.push(`<div class="kl-h">Ihre Absprachen mit Lisa</div>`);
     teile.push(p.absprachen.length
       ? `<ol class="kl-absprachen">${p.absprachen.map((a) => `<li>${esc(a)}</li>`).join("")}</ol>`
@@ -125,6 +203,11 @@ export function mountKalenderLive(host, { getAuth, onShow } = {}) {
     }
     els.body.innerHTML = teile.join("");
     els.body.scrollTop = els.body.scrollHeight;
+  }
+
+  function probeFuss(p, wartet) {
+    const laeuft = ["angenommen", "waehlt", "klingelt", "laeuft"].includes(p.zustand);
+    fussZeigen(wartet && !laeuft ? "Passt, los: Lisa ruft die Patienten an" : "");
   }
 
   function zeichnen(z) {
@@ -184,15 +267,34 @@ export function mountKalenderLive(host, { getAuth, onShow } = {}) {
       if (!resp.ok) return;
       const d = await resp.json();
       const z = d?.zeitraum;
-      if (d?.probe) {
-        aktuelleId = `probe-${d.probe.anrufId}`;
-        zeichnenProbe(d.probe);
+      // Eine Meldung gilt fuer die Ansicht, in der getippt wurde: wechselt sie (Vorschlag, Probeanruf, Telefonliste), geht sie.
+      const art = d?.vorschlag && !d.vorschlag.probe ? "wahl" : d?.probe ? "probe" : z ? `z-${z.id}` : "";
+      if (art !== letzteArt) { letzteArt = art; meldung = ""; fussSig = ""; }
+      // Ein Vorschlag, der auf das Ja wartet und noch keinen Probeanruf hatte: die Reihe zum Antippen.
+      if (d?.vorschlag && !d.vorschlag.probe) {
+        aktuelleId = `wahl-${d.vorschlag.wo}`;
+        if (wahl && wahl.wo === d.vorschlag.wo && wahl.zeilen.length > d.vorschlag.patienten.length) {
+          const r = await vorschlagRufen({ aktion: "liste", ab: 0, anzahl: wahl.zeilen.length }).catch(() => null);
+          if (r?.vorschlag) zeichnenVorschlag(r.vorschlag);
+        } else zeichnenVorschlag(d.vorschlag);
         if (!sichtbar && ausgeblendet !== aktuelleId) {
           zeigen(true);
           if (typeof onShow === "function") onShow();
         }
         return;
       }
+      wahl = null;
+      if (d?.probe) {
+        aktuelleId = `probe-${d.probe.anrufId}`;
+        zeichnenProbe(d.probe);
+        probeFuss(d.probe, !!d.vorschlag?.probe);
+        if (!sichtbar && ausgeblendet !== aktuelleId) {
+          zeigen(true);
+          if (typeof onShow === "function") onShow();
+        }
+        return;
+      }
+      fussZeigen("");
       if (!z) { if (sichtbar) zeigen(false); return; }
       aktuelleId = z.id;
       zeichnen(z);
@@ -210,6 +312,39 @@ export function mountKalenderLive(host, { getAuth, onShow } = {}) {
 
   // "Ausblenden" gilt nur fuer diesen Lauf; ein neuer Lauf erscheint wieder von selbst.
   els.close.addEventListener("click", () => { ausgeblendet = aktuelleId; zeigen(false); });
+
+  // Antippen: nach hinten / zurueck. Sofort sichtbar, der Server bestaetigt.
+  els.body.addEventListener("click", async (ev) => {
+    const knopf = ev.target.closest?.("[data-pid]");
+    if (!knopf || !wahl) return;
+    knopf.classList.toggle("hinten");
+    try {
+      const r = await vorschlagRufen({ aktion: "umschalten", patientId: knopf.dataset.pid, anzahl: wahl.zeilen.length });
+      meldung = r?.message || "";
+      if (r?.vorschlag) zeichnenVorschlag(r.vorschlag);
+      else { wahl = null; fussZeigen(""); }
+    } catch { knopf.classList.toggle("hinten"); }
+  });
+  els.body.addEventListener("scroll", () => {
+    if (wahl && els.body.scrollTop + els.body.clientHeight > els.body.scrollHeight - 300) mehrLaden();
+  }, { passive: true });
+
+  // Probeanruf an mich / Los: dasselbe Ja wie per Sprache bei Clara.
+  els.fuss.addEventListener("click", async (ev) => {
+    const knopf = ev.target.closest?.("[data-kl-ja]");
+    if (!knopf) return;
+    knopf.disabled = true;
+    meldung = "Einen Moment …";
+    fussSig = "";
+    try {
+      const r = await vorschlagRufen({ aktion: "ja" });
+      meldung = r?.message || "Das hat gerade nicht geklappt.";
+    } catch { meldung = "Das hat gerade nicht geklappt. Bitte noch einmal tippen."; }
+    fussSig = "";
+    fussZeigen("");
+    letzteSig = "";
+    abfragen();
+  });
 
   planen();
   setTimeout(abfragen, 1500);
