@@ -83,8 +83,18 @@ function zerlegen(list) {
   return out;
 }
 
+// Worksheet (11.12.2026): neue Befunde in KB und SLM (STOP-BANG), ohne Zahn.
+const WS = [
+  { t: "Schliffmarken an 13 und 23.", e: [F([13], "schliffmarken"), F([23], "schliffmarken")] },
+  { t: "Deutliche Zungenimpressionen.", e: [F([], "zungenimpression")] },
+  { t: "Wangenimpressionen beidseits, sie knirscht nachts.", e: [F([], "wangenimpression"), F([], "bruxismus")] },
+  { t: "Patient schnarcht laut und ist tagsüber oft müde.", e: [F([], "sb_schnarchen"), F([], "sb_muede")] },
+  { t: "Die Frau hat beobachtet, dass er nachts Atemaussetzer hat. Bluthochdruck bekannt.", e: [F([], "sb_atemaussetzer"), F([], "sb_blutdruck")] },
+  { t: "Halsumfang 43 Zentimeter.", e: [F([], "sb_hals40")] },
+  { t: "36 Karies okklusal, außerdem presst sie tagsüber.", e: [F([36], "karies", ["okklusal"]), F([], "bruxismus")] },
+];
 const args = process.argv.slice(2);
-const SET = args.includes("--neu") ? NEU : FAELLE;
+const SET = args.includes("--ws") ? WS : args.includes("--neu") ? NEU : FAELLE;
 const nur = args.includes("--nur") ? Number(args[args.indexOf("--nur") + 1]) : SET.length;
 const legend = loadLegend();
 let erwartet = 0; let treffer = 0; let fehlgriffe = 0; let reiterOk = 0;
