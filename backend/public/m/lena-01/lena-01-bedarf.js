@@ -272,7 +272,7 @@
       // Gingivitis / Blutung = PZR (Michael 11.12.2026); PAR nur bei Taschen > 3 mm.
       if (mark(t, "plaque") || mark(t, "zahnstein") || mark(t, "konkremente") || mark(t, "verfaerbung")
           || mark(t, "gingivitis") || mark(t, "bop")) pro += 1;
-      if (mark(t, "abrasion") || mark(t, "kg_knacken") || mark(t, "kg_schmerz")) kb += 1;
+      if (mark(t, "abrasion") || mark(t, "kg_knacken") || mark(t, "kg_schmerz") || mark(t, "schliffmarken")) kb += 1;
       if (mark(t, "retiniert") || mark(t, "impaktiert")) {
         items.push({
           id: "ost-" + fdi, fach: "Chir",
@@ -292,7 +292,9 @@
       if (mark(mm, "furkation") || mark(mm, "periimplantitis")) paro += 1;
       if (mark(mm, "plaque") || mark(mm, "zahnstein") || mark(mm, "konkremente") || mark(mm, "verfaerbung")
           || mark(mm, "gingivitis") || mark(mm, "bop")) pro += 1;
-      if (mark(mm, "abrasion") || mark(mm, "kg_knacken") || mark(mm, "kg_schmerz")) kb += 1;
+      if (mark(mm, "abrasion") || mark(mm, "kg_knacken") || mark(mm, "kg_schmerz")
+          || mark(mm, "schliffmarken") || mark(mm, "wangenimpression") || mark(mm, "zungenimpression")
+          || mark(mm, "bruxismus")) kb += 1;
       ["leukoplakie", "erythroplakie", "ulcus", "tumorverdacht"].forEach(function (id) {
         if (mark(mm, id)) mucosa.push(id + (mund.region && mund.region[id] ? " " + mund.region[id] : ""));
       });
@@ -319,6 +321,25 @@
         title: "Funktionsanalyse / Schiene",
         hint: "Abrasion oder Kiefergelenk",
         antraege: ["funktion"],
+      });
+    }
+    // Schlafmedizin (Michael 11.12.2026): STOP-BANG ab 3x Ja -> Ueberweisung
+    // zum Schlafmediziner/Lungenarzt; die UKPS kommt erst mit dessen Anordnung.
+    var sb = 0;
+    if (mund) Object.keys(mund.mark).forEach(function (k) { if (/^sb_/.test(k) && mund.mark[k]) sb += 1; });
+    if (sb >= 3) {
+      items.push({
+        id: "slm-ueberweisung", fach: "SLM",
+        title: "Überweisung Schlafmedizin",
+        hint: "STOP-BANG " + sb + " von 8 · UKPS erst mit Anordnung",
+        antraege: [],
+      });
+    } else if (kb && !sb) {
+      items.push({
+        id: "slm-stopbang", fach: "SLM",
+        title: "STOP-BANG fragen",
+        hint: "wegen Knirschen / Funktionsbefund",
+        antraege: [],
       });
     }
     if (mucosa.length) {

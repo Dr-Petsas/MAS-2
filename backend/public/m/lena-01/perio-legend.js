@@ -16,6 +16,8 @@
     { id: "IMP", label: "IMP", title: "Implantologie" },
     { id: "KFO", label: "KFO", title: "Kieferorthopädische Befunde" },
     { id: "Schleimhaeute", label: "Schleimhäute", title: "Schleimhaut" },
+    // Michael 11.12.2026: Schlafmedizin fuer die UKPS, Screening STOP-BANG.
+    { id: "SLM", label: "SLM", title: "Schlafmedizin (STOP-BANG)" },
   ];
 
   /** @type {Record<string, {id:string,label:string,icon:string,arch?:string}[]>} */
@@ -91,6 +93,11 @@
       { id: "schienung", label: "direkte Schienung", icon: "direct-splint" },
       { id: "kg_knacken", label: "KG - Knacken", icon: "tmj" },
       { id: "kg_schmerz", label: "KG - Schmerz", icon: "tmj" },
+      // Michael 11.12.2026: Bruxismus-Zeichen im Reiter KB.
+      { id: "schliffmarken", label: "Schliffmarken", icon: "abrasion" },
+      { id: "wangenimpression", label: "Wangenimpressionen", icon: "soft-tissue", mund: true },
+      { id: "zungenimpression", label: "Zungenimpressionen", icon: "soft-tissue", mund: true },
+      { id: "bruxismus", label: "Bruxismus (Knirschen/Pressen)", icon: "tmj", mund: true },
     ],
     KFO: [
       { id: "brackets", label: "brackets", icon: "brackets" },
@@ -119,6 +126,17 @@
       { id: "abszess", label: "Abszess", icon: "abscess" },
       { id: "fistel", label: "Fistel", icon: "fistula" },
       { id: "tumorverdacht", label: "Tumorverdacht", icon: "alert" },
+    ],
+    // STOP-BANG: 8 Ja/Nein-Fragen, ab 3x Ja erhoehtes Risiko. Ohne Zahn.
+    SLM: [
+      { id: "sb_schnarchen", label: "Schnarchen laut", icon: "alert", mund: true },
+      { id: "sb_muede", label: "Tagesmüdigkeit", icon: "alert", mund: true },
+      { id: "sb_atemaussetzer", label: "Atemaussetzer beobachtet", icon: "alert", mund: true },
+      { id: "sb_blutdruck", label: "Bluthochdruck", icon: "alert", mund: true },
+      { id: "sb_bmi35", label: "BMI über 35", icon: "alert", mund: true },
+      { id: "sb_alter50", label: "Alter über 50", icon: "alert", mund: true },
+      { id: "sb_hals40", label: "Halsumfang über 40 cm", icon: "alert", mund: true },
+      { id: "sb_maennlich", label: "männlich", icon: "alert", mund: true },
     ],
   };
 

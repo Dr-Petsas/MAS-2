@@ -23,7 +23,9 @@
   // Weitere Reiter der aufgefaecherten 01 (Michael 11.12.2026: fehlende
   // Befunde abfragen). Je Reiter EINE Frage, nur wenn dort noch nichts steht.
   // Die Beispiele kommen aus der Legende selbst (perio-legend.js).
-  var TAB_ORDER = ["general", "Pro", "ZE", "IMP", "Par", "Chir", "KB", "Schleimhaeute", "KFO"];
+  var TAB_ORDER = ["general", "Pro", "ZE", "IMP", "Par", "Chir", "KB", "Schleimhaeute", "KFO", "SLM"];
+  // Worksheet (Michael 11.12.2026): nur die Reiter des laufenden Abschnitts.
+  var onlyTabs = null;
   function tabQuestions() {
     var PL = g.PerioLegend;
     if (!PL || !PL.TABS || !PL.LEGENDS) return [];
@@ -43,7 +45,10 @@
   }
   var QUESTIONS = null;
   function questions() {
-    if (!QUESTIONS) QUESTIONS = KONS.concat(tabQuestions());
+    if (!QUESTIONS) {
+      QUESTIONS = KONS.concat(tabQuestions());
+      if (onlyTabs) QUESTIONS = QUESTIONS.filter(function (q) { return onlyTabs.indexOf(q.tab) >= 0; });
+    }
     return QUESTIONS;
   }
   function tabHasFindings(q) {
@@ -110,7 +115,9 @@
     if (typeof onDone === "function") onDone();
     return false;
   }
-  function start(cb) {
+  function start(cb, opts) {
+    onlyTabs = opts && Array.isArray(opts.tabs) && opts.tabs.length ? opts.tabs.slice() : null;
+    QUESTIONS = null;
     active = true;
     onDone = cb || null;
     idx = -1;

@@ -3679,11 +3679,14 @@
     render();
   }
 
+  let tabFilter = null;   // null = alle Reiter; sonst Liste der Reiter-Ids
   function buildTabs() {
     const nav = document.getElementById("befundTabs");
     if (!nav || !window.PerioLegend) return;
     nav.textContent = "";
     PerioLegend.TABS.forEach((tab) => {
+      // Worksheet (Michael 11.12.2026): je Abschnitt nur dessen Reiter.
+      if (tabFilter && tabFilter.indexOf(tab.id) < 0) return;
       const b = document.createElement("button");
       b.type = "button";
       b.dataset.tab = tab.id;
@@ -3702,6 +3705,20 @@
     });
   }
 
+  // Legende: aktiver Reiter; "all" = alle Befunde, die schon eingetragen sind.
+  function legendItems01() {
+    if (activeTab !== "all") return PerioLegend.itemsForTab(activeTab);
+    const used = new Set();
+    try {
+      snapshot01().teeth.forEach((t) => (t.ids || []).forEach((id) => used.add(id)));
+    } catch (_) {}
+    Object.keys(mund.mark).forEach((id) => { if (mund.mark[id]) used.add(id); });
+    const out = [];
+    PerioLegend.TABS.forEach((t) => PerioLegend.itemsForTab(t.id).forEach((it) => {
+      if (used.has(it.id)) out.push(it);
+    }));
+    return out;
+  }
   function buildLegend() {
     const host = document.getElementById("legendItems");
     const head = document.querySelector("#legendPro .legend-head h3");
@@ -3715,7 +3732,9 @@
         : "Icon wählen, Zahn tippen. Nochmal derselbe Zahn = weg.";
     }
     host.textContent = "";
-    PerioLegend.itemsForTab(activeTab).forEach((it) => {
+    if (activeTab === "all" && head) head.textContent = "Alle Befunde";
+    if (activeTab === "all" && sub) sub.textContent = "Alle bekannten Befunde aus allen Reitern.";
+    legendItems01().forEach((it) => {
       const b = document.createElement("button");
       b.type = "button";
       b.className = "legend-item" + (armedFinding === it.id ? " armed" : "");
@@ -3725,6 +3744,15 @@
         `<span class="li-text"><span class="li-label">${it.label}</span>` +
         `<span class="li-teeth" data-count="${it.id}">&ndash;</span></span>`;
       b.addEventListener("click", () => {
+        if (it.mund) {
+          // Befund ohne Zahn (z. B. STOP-BANG, Impressionen): direkt umschalten.
+          if (mund.mark[it.id]) { delete mund.mark[it.id]; delete mund.region[it.id]; }
+          else mund.mark[it.id] = true;
+          paintMund();
+          buildLegend();
+          render();
+          return;
+        }
         if (it.arch) {
           applyArchFinding(it.id);
           armedFinding = null;
@@ -3756,9 +3784,10 @@
 
   function updateLegendCounts() {
     if (!window.PerioLegend) return;
-    PerioLegend.itemsForTab(activeTab).forEach((it) => {
+    legendItems01().forEach((it) => {
       const el = document.querySelector(`[data-count="${it.id}"]`);
       if (!el) return;
+      if (it.mund) { el.textContent = mund.mark[it.id] ? "ja" : "\u2013"; return; }
       const teeth = COLS.cols
         .filter((c) => {
           const s = st(c.fdi);
@@ -3767,7 +3796,8 @@
           return hasMark(s, it.id);
         })
         .map((c) => c.fdi);
-      el.textContent = teeth.length ? teeth.join(" ") : "\u2013";
+      el.textContent = teeth.length ? teeth.join(" ")
+        : (mund.mark[it.id] ? (mund.region[it.id] || "ohne Zahn") : "\u2013");
       el.classList.toggle("has", !!teeth.length);
     });
   }
@@ -3878,7 +3908,8 @@
     if (!el) return;
     const q = new URLSearchParams(location.search);
     const name = (q.get("patient") || q.get("name") || "").trim();
-    el.textContent = name ? ("01 - " + name) : "01-Modus";
+    const ws = q.get("ws") === "1";
+    el.textContent = ws ? ("Worksheet" + (name ? " · " + name : "")) : (name ? ("01 - " + name) : "01-Modus");
     if (name) document.title = "Lena · 01 · " + name;
   }
 
@@ -4234,7 +4265,7 @@
     return !!armedFinding;
   }
   function setTab01(tabId) {
-    if (!window.PerioLegend || !PerioLegend.TABS.some((t) => t.id === tabId)) return false;
+    if (!window.PerioLegend || (tabId !== "all" && !PerioLegend.TABS.some((t) => t.id === tabId))) return false;
     activeTab = tabId;
     armedFinding = null;
     document.body.classList.remove("finding-armed", "surface-armed");
@@ -4264,5 +4295,19 @@
     findingsById: findingsById01,
     fachCounts: fachCounts01,
     toPvsText: toPvsText01,
+    // Worksheet: Reiter je Abschnitt einschraenken (null = alle).
+    setTabFilter: (list) => {
+      tabFilter = Array.isArray(list) && list.length ? list.slice() : null;
+      buildTabs();
+      return true;
+    },
+    activeTab: () => activeTab,
+    setMund: (id, on) => {
+      if (on) mund.mark[id] = true; else { delete mund.mark[id]; delete mund.region[id]; }
+      paintMund();
+      if (COLS && svgEl) { buildLegend(); render(); }
+    },
+    mundMarks: () => Object.assign({}, mund.mark),
+    refreshLegend: () => { if (COLS && svgEl) { buildLegend(); } },
   };
 })();
