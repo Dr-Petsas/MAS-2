@@ -99,6 +99,7 @@
     try {
       sessionStorage.setItem("lena01.snap", JSON.stringify(Lena01.snapshot()));
       if (Lena01.teethRaw) sessionStorage.setItem("lena01.teeth", JSON.stringify(Lena01.teethRaw()));
+      sessionStorage.setItem("lena01.teethTermin", new URLSearchParams(location.search).get("appointmentId") || "");
     } catch (_) {}
   }
 

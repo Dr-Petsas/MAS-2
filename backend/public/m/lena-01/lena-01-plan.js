@@ -1,7 +1,9 @@
 /**
  * Lena 01 · Worksheet + Antraege (Stub, Chef 16.08.2026).
  * Eine Plan-Liste, daraus nur die passenden Antraege.
- * PAR zieht API + SBI mit. OSAS ist eigener Kassenantrag (UKPS).
+ * Regeln korrigiert (Konzept 11.12.2026): API/SBI sind keine Beilage zum
+ * PAR-Antrag, Implantat braucht HKP UND privaten Plan, MKV nur auf Wunsch,
+ * Schiene (Kasse) und Funktionsanalyse (privat) getrennt, UKPS kein Antrag.
  */
 (function (w) {
   "use strict";
@@ -15,33 +17,22 @@
     par: {
       id: "par", badge: "PAR", title: "PAR-Antrag",
       hint: "Kasse · Parodontitis-Strecke (AIT / CPT / UPT-Start).",
-      zieht: ["api", "sbi"],
-    },
-    api: {
-      id: "api", badge: "API", title: "API · Approximalraum-Plaque-Index",
-      hint: "Pflicht-Beilage zum PAR-Antrag — Plaque an den Approximalflächen.",
-      beilageVon: "par",
-    },
-    sbi: {
-      id: "sbi", badge: "SBI", title: "SBI · Sulcus-Blutungs-Index",
-      hint: "Pflicht-Beilage zum PAR-Antrag — Blutung nach Sondierung.",
-      beilageVon: "par",
     },
     kva: {
       id: "kva", badge: "KVA", title: "Kostenvoranschlag",
-      hint: "Privat / Implantat / außervertraglich.",
+      hint: "Privat · Implantat und Chirurgie, zusätzlich zum HKP.",
     },
     mkv: {
       id: "mkv", badge: "MKV", title: "Mehrkostenvereinbarung",
-      hint: "Füllung oder Leistung über BEMA hinaus.",
+      hint: "Nur wenn der Patient eine aufwendigere Füllung wünscht.",
+    },
+    schiene: {
+      id: "schiene", badge: "KB", title: "Behandlungsplan Schiene",
+      hint: "Kasse · Kiefergelenk / Aufbissbehelf.",
     },
     funktion: {
-      id: "funktion", badge: "Funktion", title: "Funktionsanalyse / -plan",
-      hint: "CMD, Schiene, Funktionstherapie.",
-    },
-    osas: {
-      id: "osas", badge: "OSAS", title: "OSAS / Protrusionsschiene",
-      hint: "Kasse · UKPS-Antrag, oft mit Schlaflabor / HNO.",
+      id: "funktion", badge: "Funktion", title: "Plan Funktionsanalyse",
+      hint: "Privat · GOZ.",
     },
     kfo: {
       id: "kfo", badge: "KFO", title: "KFO-Antrag / HKP Kieferorthopädie",
@@ -54,9 +45,6 @@
     IMP: ["hkp", "kva"],
     Par: ["par"],
     PAR: ["par"],
-    Kons: ["mkv"],
-    KB: ["funktion"],
-    OSAS: ["osas"],
     KFO: ["kfo"],
   };
 
@@ -90,8 +78,6 @@
       idsForItem(it).forEach(function (id) { raw.push(id); });
     });
     var ids = expandIds(raw);
-    // KVA steckt im HKP-Feld als Privat-Variante, nicht extra.
-    if (ids.indexOf("hkp") >= 0) ids = ids.filter(function (id) { return id !== "kva"; });
     return ids.map(function (id) {
       var row = Object.assign({ from: [] }, ANTRAEGE[id]);
       row.from = (items || []).filter(function (it) {

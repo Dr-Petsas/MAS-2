@@ -6,17 +6,18 @@
   "use strict";
 
   const TABS = [
+    // Reihenfolge = Stufen des Worksheets (Michael 11.12.2026): 1 bis Schleimhaeute,
+    // 2 Par, 3 KFO/IMP/ZE, 4 KB/SLM (Schlafmedizin fuer die UKPS, STOP-BANG).
     { id: "general", label: "Allgemein", title: "Allgemeine orale Befunde" },
     { id: "Pro", label: "Pro", title: "Prophylaxe" },
     { id: "Kons", label: "Kons", title: "Konservierende Befunde" },
     { id: "Chir", label: "Chir", title: "Chirurgische Befunde" },
-    { id: "ZE", label: "ZE", title: "Zahnersatz" },
-    { id: "Par", label: "Par", title: "Parodontale Befunde" },
-    { id: "KB", label: "KB", title: "Kiefer- und Funktionsbefunde" },
-    { id: "IMP", label: "IMP", title: "Implantologie" },
-    { id: "KFO", label: "KFO", title: "Kieferorthopädische Befunde" },
     { id: "Schleimhaeute", label: "Schleimhäute", title: "Schleimhaut" },
-    // Michael 11.12.2026: Schlafmedizin fuer die UKPS, Screening STOP-BANG.
+    { id: "Par", label: "Par", title: "Parodontale Befunde" },
+    { id: "KFO", label: "KFO", title: "Kieferorthopädische Befunde" },
+    { id: "IMP", label: "IMP", title: "Implantologie" },
+    { id: "ZE", label: "ZE", title: "Zahnersatz" },
+    { id: "KB", label: "KB", title: "Kiefer- und Funktionsbefunde" },
     { id: "SLM", label: "SLM", title: "Schlafmedizin (STOP-BANG)" },
   ];
 

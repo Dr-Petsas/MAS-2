@@ -1,0 +1,95 @@
+// Lenas Worksheet (11.12.2026): Speicher am Patienten, Bedarfsregeln, Weg.
+// Ohne Netz und ohne Firestore: die Datenbank ist nachgebaut.
+import test from "node:test";
+import assert from "node:assert/strict";
+import vm from "node:vm";
+import { readFileSync } from "node:fs";
+import { worksheetBereinigen, worksheetLaden, worksheetSpeichern } from "../src/lena/worksheetStore.js";
+
+function falscheDb(docs) {
+  const ref = (pfad) => ({
+    pfad,
+    collection: (n) => ({ doc: (id) => ref(`${pfad}/${n}/${id}`) }),
+    get: async () => ({ exists: pfad in docs, data: () => docs[pfad] }),
+  });
+  return {
+    collection: (n) => ({ doc: (id) => ref(`${n}/${id}`) }),
+    runTransaction: (f) => f({ get: (r) => r.get(), set: (r, d) => { docs[r.pfad] = structuredClone(d); } }),
+  };
+}
+const k = (appointmentId) => ({ clientId: "c1", locationId: "l1", appointmentId });
+const termin = (id, d) => ({ [`clients/c1/locations/l1/appointments/${id}`]: d });
+const posten = { pzr: { title: "PZR", sec: 1, fach: "Pro" } };
+
+test("Plan haengt am Patienten: zweiter Termin sieht denselben Plan, anderer Patient nicht", async () => {
+  const db = falscheDb({ ...termin("a1", { patientId: "p1" }), ...termin("a2", { patient: { id: "p1" } }), ...termin("a3", { patientId: "p2" }) });
+  const r = await worksheetSpeichern(db, k("a1"), { rev: 0, stand: { posten } });
+  assert.equal(r.rev, 1);
+  assert.equal((await worksheetLaden(db, k("a2"))).stand.posten.pzr.title, "PZR");
+  assert.equal((await worksheetLaden(db, k("a3"))).stand, null);
+});
+test("ohne Patientennummer: eigenes Blatt je Termin", async () => {
+  const db = falscheDb({ ...termin("a1", {}), ...termin("a2", {}) });
+  await worksheetSpeichern(db, k("a1"), { rev: 0, stand: { posten } });
+  assert.equal((await worksheetLaden(db, k("a2"))).stand, null);
+});
+test("veraltete Fassung ueberschreibt nichts; abgewaehlter Posten ist weg", async () => {
+  const db = falscheDb(termin("a1", { patientId: "p1" }));
+  await worksheetSpeichern(db, k("a1"), { rev: 0, stand: { posten } });
+  const alt = await worksheetSpeichern(db, k("a1"), { rev: 0, stand: { posten: {} } });
+  assert.equal(alt.error, "veraltet");
+  assert.ok(alt.stand.posten.pzr);
+  await worksheetSpeichern(db, k("a1"), { rev: 1, stand: { posten: {} } });
+  assert.deepEqual((await worksheetLaden(db, k("a1"))).stand.posten, {});
+});
+test("unbekannter Termin und unsaubere Eingaben", async () => {
+  assert.equal((await worksheetLaden(falscheDb({}), k("x"))).error, "appointment_not_found");
+  const s = worksheetBereinigen({ posten: { "a/b": { title: "x", sec: 1 }, ok: { title: "T", sec: 9 } }, termine: { t: "morgen" }, fertig: { 1: "2026-12-11", 7: "2026-12-11" }, fremd: 1 });
+  assert.deepEqual(s.posten, {});
+  assert.deepEqual(s.termine, {});
+  assert.deepEqual(s.fertig, { 1: "2026-12-11" });
+  assert.ok(!("fremd" in s));
+});
+
+// ── Bedarf ────────────────────────────────────────────────────────────────
+const ctx = {};
+ctx.window = ctx;
+vm.createContext(ctx);
+for (const f of ["lena-01-bedarf", "lena-01-plan", "lena-01-weg"]) {
+  vm.runInContext(readFileSync(new URL(`../public/m/lena-01/${f}.js`, import.meta.url), "utf8"), ctx);
+}
+const z = (o = {}) => ({ missing: false, mark: {}, surfaces: {}, rootMarkers: [], pocket: { m: 1, d: 1 }, ...o });
+const bedarf = (t) => JSON.parse(JSON.stringify(ctx.Lena01Bedarf.propose(t)));
+const finde = (l, id) => l.find((x) => x.id === id);
+
+test("Gingivitis und Blutung: Zahnreinigung, keine PAR; PAR erst ab 4 mm", () => {
+  const g = bedarf({ 11: z({ mark: { gingivitis: true, bop: true } }) });
+  assert.ok(finde(g, "pzr") && !finde(g, "par-strecke"));
+  assert.ok(!finde(bedarf({ 16: z({ pocket: { m: 3, d: 3 } }) }), "par-strecke"));
+  assert.ok(finde(bedarf({ 16: z({ pocket: { m: 4, d: 1 } }) }), "par-strecke"));
+});
+test("Luecke: zahnbegrenzt Bruecke, Freiend Teilprothese, keine Pfeilerformel", () => {
+  const fehlt = z({ missing: true });
+  const b = finde(bedarf({ 25: fehlt }), "br-25");
+  assert.match(b.hint, /zwischen 24 und 26/);
+  const frei = bedarf({ 36: fehlt, 37: fehlt, 38: fehlt });
+  assert.ok(finde(frei, "tp-36-37") && !frei.some((x) => x.id.startsWith("br-")));
+  assert.deepEqual(bedarf({ 18: fehlt }), []);
+});
+test("MKV nie automatisch; Implantat braucht HKP und privaten Plan; PAR ohne API/SBI", () => {
+  const f = bedarf({ 36: z({ surfaces: { mesial: ["karies"], okklusal: ["karies"] } }) });
+  assert.deepEqual(finde(f, "fu-36").antraege, []);
+  const ids = (l) => JSON.parse(JSON.stringify(ctx.Lena01Plan.antraegeFor(l))).map((a) => a.id);
+  assert.deepEqual(ids(f), []);
+  assert.deepEqual(ids([{ id: "imp-25", fach: "IMP", title: "x" }]), ["hkp", "kva"]);
+  assert.deepEqual(ids([{ id: "par-strecke", fach: "Par", title: "x" }]), ["par"]);
+});
+test("zerstoerter Weisheitszahn: nur Extraktion", () => {
+  assert.deepEqual(bedarf({ 18: z({ mark: { zahn_zerstoert: true } }) }).map((x) => x.id), ["ext-18"]);
+});
+test("Weg: Prophylaxe vor Fuellungen vor Chirurgie, je Quadrant ein Termin", () => {
+  const p = (id, fach) => ({ id, fach, sec: 1, title: id });
+  const t = JSON.parse(JSON.stringify(ctx.Lena01Weg.termine([p("ext-18", "Chir"), p("fu-36", "Kons"), p("fu-37", "Kons"), p("fu-46", "Kons"), p("pzr", "Pro")])));
+  assert.deepEqual(t.map((x) => x.key), ["1-prophylaxe", "1-kons-3", "1-kons-4", "1-chir-1"]);
+  assert.equal(t[1].posten.length, 2);
+});

@@ -5,8 +5,10 @@
  * erscheint der Vorschlag. Varianten (Implantat UND Bruecke) stehen
  * nebeneinander — der Arzt waehlt, nicht die KI.
  *
- * Pfeilerregel (Chef): pro fehlendem Zahn 2 Pfeiler. Freiend im
- * Seitenzahnbereich: die Pfeiler liegen mesial der Luecke.
+ * Luecken (Konzept 11.12.2026): keine Pfeiler-Formel, die Pfeiler waehlt der
+ * Arzt. Zahnbegrenzte Luecke bis 4 Zaehne (4 nur Schneidezaehne) = Befund-
+ * klasse 2 (Bruecke). Freiend oder groesser = Klasse 3 (Teilprothese).
+ * MKV nur auf Wunsch des Patienten, nie aus der Flaechenzahl.
  * Zahn 8 allein fehlend = kein Bedarf. Vorhandener ZE (Brueckenglied /
  * Implantat / Prothesenzahn / Lueckenschluss) gilt als versorgt.
  *
@@ -84,28 +86,10 @@
     return runs;
   }
 
-  function sideOf(fdi, row) {
-    var i = row.indexOf(fdi);
-    return i < 0 ? null : { row: row, i: i };
-  }
-  function collectPfeiler(row, startIdx, endIdx, need, teeth) {
-    var out = [];
-    var left = startIdx - 1;
-    var right = endIdx + 1;
-    while (out.length < need && (left >= 0 || right < row.length)) {
-      if (left >= 0) {
-        var L = row[left];
-        if (present(teeth, L) && out.indexOf(L) < 0) out.push(L);
-        left -= 1;
-      }
-      if (out.length >= need) break;
-      if (right < row.length) {
-        var R = row[right];
-        if (present(teeth, R) && out.indexOf(R) < 0) out.push(R);
-        right += 1;
-      }
-    }
-    return out;
+  // Naechster brauchbarer Zahn ab Index i in Richtung d (-1/+1), sonst 0.
+  function nachbar(row, i, d, teeth) {
+    for (var k = i + d; k >= 0 && k < row.length; k += d) if (present(teeth, row[k])) return row[k];
+    return 0;
   }
 
   function zeFromGaps(teeth) {
@@ -113,44 +97,36 @@
     [OK, UK].forEach(function (row) {
       gapRuns(row, teeth).forEach(function (run) {
         var n = run.length;
-        var need = n * 2;
-        var a = sideOf(run[0], row);
-        var b = sideOf(run[run.length - 1], row);
-        var pfeiler = collectPfeiler(row, a.i, b.i, need, teeth);
-        var freiend = (a.i === 0 || !present(teeth, row[a.i - 1])) ||
-          (b.i === row.length - 1 || !present(teeth, row[b.i + 1]));
         var runKey = run.slice().sort(function (x, y) { return x - y; }).join("-");
         var gapId = "luecke-" + runKey;
+        var zone = n === 1 ? String(run[0]) : run[0] + "–" + run[n - 1];
+        var a = nachbar(row, row.indexOf(run[0]), -1, teeth);
+        var b = nachbar(row, row.indexOf(run[n - 1]), 1, teeth);
+        var schneide = run.every(function (f) { return f % 10 <= 2; });
+        var klasse2 = !!(a && b) && (n <= 3 || (n === 4 && schneide));
         run.forEach(function (fdi) {
           items.push({
-            id: "imp-" + fdi,
-            fach: "IMP",
+            id: "imp-" + fdi, fach: "IMP", group: gapId,
             title: "Implantat " + fdi,
-            hint: "Zahn fehlt · Alternative zur Brücke",
+            hint: "Zahn fehlt · privat, dazu HKP für die Krone",
             antraege: ["kva", "hkp"],
-            group: gapId,
           });
         });
-        var title = (n === 1 ? "Brücke " : (n + "-gliedrige Brücke ")) +
-          (pfeiler.length ? pfeiler.slice().sort(function (x, y) { return x - y; })[0] + "–" +
-            pfeiler.slice().sort(function (x, y) { return x - y; })[pfeiler.length - 1] : run.join("/"));
-        if (n === 1 && pfeiler.length >= 2) {
-          var sortedP = pfeiler.slice().sort(function (x, y) { return x - y; });
-          title = "Brücke " + sortedP[0] + "–" + run[0] + "–" + sortedP[sortedP.length - 1];
-        } else if (n >= 1 && pfeiler.length) {
-          title = (n + 2 <= 9 ? (n + pfeiler.length) + "-gliedrige " : "") +
-            "Brücke " + run[0] + "–" + run[run.length - 1] +
-            " (Pfeiler " + pfeiler.join(", ") + ")";
+        if (klasse2) {
+          items.push({
+            id: "br-" + runKey, fach: "ZE", group: gapId,
+            title: "Brücke für " + zone,
+            hint: "Lücke zwischen " + a + " und " + b + " · Befundklasse 2 · Pfeiler wählt der Arzt",
+            antraege: ["hkp"],
+          });
+        } else {
+          items.push({
+            id: "tp-" + runKey, fach: "ZE", group: gapId,
+            title: (a || b ? "Teilprothese für " : "Prothese für ") + zone,
+            hint: a || b ? (a && b ? "große Lücke" : "Freiend") + " · Befundklasse 3" : "Kiefer ohne brauchbare Zähne",
+            antraege: ["hkp"],
+          });
         }
-        items.push({
-          id: "br-" + runKey,
-          fach: "ZE",
-          title: title,
-          hint: (freiend ? "Freiend · " : "") + "2 Pfeiler je fehlendem Zahn" +
-            (pfeiler.length < need ? " · Pfeiler knapp (" + pfeiler.length + "/" + need + ")" : ""),
-          antraege: ["hkp"],
-          group: gapId,
-        });
       });
     });
     return items;
@@ -178,7 +154,7 @@
 
       if (dest || rest) {
         items.push({
-          id: "ext-" + fdi, fach: "Chir",
+          id: "ext-" + fdi, fach: "Chir", group: "rest-" + fdi,
           title: "Extraktion " + fdi,
           hint: dest ? "Zahn zerstört" : "Wurzelrest / Fraktur",
           antraege: [],
@@ -210,31 +186,33 @@
         items.push({
           id: "wk-" + fdi, fach: "Kons",
           title: "Wurzelkanalbehandlung " + fdi,
-          hint: "CAP ohne Wurzelfüllung",
+          hint: "CAP ohne Wurzelfüllung" + (fdi % 10 >= 6 ? " · Molar: Kasse nur unter Bedingungen" : ""),
           antraege: [],
         });
       }
 
+      // Zerstoerter Zahn 8 / Wurzelrest: nur Extraktion, keine Krone.
+      if (rest || (dest && fdi % 10 === 8)) return;
       var wantCrown = zeBad || dest || nSurf >= 3 || (wf && POST[fdi] && !crownNow);
-      if (wantCrown && !crownNow) {
+      if (wantCrown && (!crownNow || zeBad)) {
         items.push({
           id: "kr-" + fdi, fach: "ZE", group: "rest-" + fdi,
           title: (zeBad ? "Krone erneuern " : "Krone ") + fdi,
-          hint: zeBad ? "ZE insuffizient" : (nSurf >= 3 ? "große Restauration (≥3 Flächen) · 1. Vorschlag" : "WF Seitenzahn · 1. Vorschlag"),
+          hint: zeBad ? "ZE insuffizient" : dest ? "Zahn zerstört, falls erhaltbar" : (nSurf >= 3 ? "große Restauration (≥3 Flächen) · 1. Vorschlag" : "WF Seitenzahn · 1. Vorschlag"),
           antraege: ["hkp"],
         });
-        items.push({
+        if (!zeBad) items.push({
           id: "fu-alt-" + fdi, fach: "Kons", group: "rest-" + fdi,
           title: "Füllung " + fdi,
           hint: "2. Vorschlag statt Krone",
-          antraege: ["mkv"],
+          antraege: [],
         });
       } else if (ins.length) {
         items.push({
           id: "fu-ern-" + fdi, fach: "Kons",
           title: "Füllung erneuern " + fdi + " " + ins.join("/"),
           hint: "insuffiziente Füllung",
-          antraege: ["mkv"],
+          antraege: [],
         });
       } else if (wf && FRONT[fdi] && !iwf && !cap) {
         items.push({
@@ -249,7 +227,7 @@
           id: "fu-" + fdi, fach: "Kons",
           title: "Füllung " + fdi + " " + where,
           hint: kar.length ? "Karies" : (keil ? "Keildefekt" : "Schmelzfraktur"),
-          antraege: kar.length >= 2 ? ["mkv"] : [],
+          antraege: [],
         });
       }
     });
@@ -263,16 +241,23 @@
     var pro = 0;
     var kb = 0;
     var mucosa = [];
+    var messen = 0;
+    var peri = [];
+    var kg = 0;
     fdis.forEach(function (fdi) {
       var t = tooth(teeth, fdi);
       if (!t) return;
       var pm = t.pocket ? +t.pocket.m || 0 : 0;
       var pd = t.pocket ? +t.pocket.d || 0 : 0;
-      if (pm > 3 || pd > 3 || mark(t, "furkation") || mark(t, "periimplantitis")) paro += 1;
+      // PAR erst ab 4 mm Sondierungstiefe (PAR-Richtlinie); Furkation ohne Messung = messen.
+      if (pm >= 4 || pd >= 4) paro += 1;
+      else if (mark(t, "furkation")) messen += 1;
+      if (mark(t, "periimplantitis")) peri.push(fdi);
       // Gingivitis / Blutung = PZR (Michael 11.12.2026); PAR nur bei Taschen > 3 mm.
       if (mark(t, "plaque") || mark(t, "zahnstein") || mark(t, "konkremente") || mark(t, "verfaerbung")
           || mark(t, "gingivitis") || mark(t, "bop")) pro += 1;
       if (mark(t, "abrasion") || mark(t, "kg_knacken") || mark(t, "kg_schmerz") || mark(t, "schliffmarken")) kb += 1;
+      if (mark(t, "kg_knacken") || mark(t, "kg_schmerz")) kg += 1;
       if (mark(t, "retiniert") || mark(t, "impaktiert")) {
         items.push({
           id: "ost-" + fdi, fach: "Chir",
@@ -289,7 +274,9 @@
     var mund = teeth && teeth.mund && teeth.mund.mark ? teeth.mund : null;
     if (mund) {
       var mm = { mark: mund.mark };
-      if (mark(mm, "furkation") || mark(mm, "periimplantitis")) paro += 1;
+      if (mark(mm, "furkation")) messen += 1;
+      if (mark(mm, "periimplantitis")) peri.push(mund.region && mund.region.periimplantitis || "");
+      if (mark(mm, "kg_knacken") || mark(mm, "kg_schmerz")) kg += 1;
       if (mark(mm, "plaque") || mark(mm, "zahnstein") || mark(mm, "konkremente") || mark(mm, "verfaerbung")
           || mark(mm, "gingivitis") || mark(mm, "bop")) pro += 1;
       if (mark(mm, "abrasion") || mark(mm, "kg_knacken") || mark(mm, "kg_schmerz")
@@ -302,24 +289,47 @@
     if (paro) {
       items.push({
         id: "par-strecke", fach: "Par",
-        title: "PAR-Therapie (AIT / CPT)",
-        hint: paro + " Zähne mit Tasche >3 mm oder Entzündung · API/SBI mit Antrag",
+        title: "PAR-Therapie prüfen",
+        hint: paro + (paro === 1 ? " Zahn" : " Zähne") + " mit Tasche ab 4 mm · Antrag bei Diagnose Parodontitis",
         antraege: ["par"],
+      });
+    } else if (messen) {
+      items.push({
+        id: "par-messen", fach: "Par",
+        title: "Taschen messen",
+        hint: "Furkation ohne Taschentiefe",
+        antraege: [],
+      });
+    }
+    if (peri.length) {
+      items.push({
+        id: "periimpl", fach: "Par",
+        title: "Periimplantitis behandeln" + (peri.join("") ? " " + peri.filter(Boolean).join(", ") : ""),
+        hint: "Entzündung am Implantat",
+        antraege: [],
       });
     }
     if (pro) {
       items.push({
         id: "pzr", fach: "Pro",
-        title: "PZR / Professionelle Reinigung",
-        hint: "Plaque / Zahnstein / Verfärbung / Gingivitis / Blutung",
+        title: "Professionelle Zahnreinigung",
+        hint: "Beläge oder Zahnfleischbluten · PZR privat, Zahnstein 1× im Jahr Kasse",
         antraege: [],
       });
     }
     if (kb) {
       items.push({
+        id: "kb-schiene", fach: "KB",
+        title: "Schiene",
+        hint: "Knirschen oder Kiefergelenk · Behandlungsplan Kasse",
+        antraege: ["schiene"],
+      });
+    }
+    if (kg) {
+      items.push({
         id: "kb-fa", fach: "KB",
-        title: "Funktionsanalyse / Schiene",
-        hint: "Abrasion oder Kiefergelenk",
+        title: "Funktionsanalyse",
+        hint: "Kiefergelenk · privat",
         antraege: ["funktion"],
       });
     }
@@ -344,9 +354,9 @@
     }
     if (mucosa.length) {
       items.push({
-        id: "muko", fach: "Schleimhaeute",
+        id: "muko", fach: "Schleimhaeute", warn: true,
         title: "Schleimhaut abklären",
-        hint: mucosa.join(" · "),
+        hint: mucosa.map(function (m) { return m.charAt(0).toUpperCase() + m.slice(1); }).join(" · "),
         antraege: [],
       });
     }

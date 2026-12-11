@@ -23,7 +23,7 @@
   // Weitere Reiter der aufgefaecherten 01 (Michael 11.12.2026: fehlende
   // Befunde abfragen). Je Reiter EINE Frage, nur wenn dort noch nichts steht.
   // Die Beispiele kommen aus der Legende selbst (perio-legend.js).
-  var TAB_ORDER = ["general", "Pro", "ZE", "IMP", "Par", "Chir", "KB", "Schleimhaeute", "KFO", "SLM"];
+  var TAB_ORDER = ["general", "Pro", "Chir", "Schleimhaeute", "Par", "KFO", "IMP", "ZE", "KB", "SLM"];
   // Worksheet (Michael 11.12.2026): nur die Reiter des laufenden Abschnitts.
   var onlyTabs = null;
   function tabQuestions() {
@@ -87,6 +87,10 @@
     lastSpoken = text;
     try {
       if (!g.speechSynthesis) return;
+      // Laut nur am iPad (Headset). Am Rechner hoert das Raummikro mit, sonst
+      // landet Lenas Frage als Diktat in der 01 (wie perio-voice.js).
+      var c = JSON.parse(localStorage.getItem("pickadoc.ipad.v1") || "null") || {};
+      if (!c.deviceKey) return;
       g.speechSynthesis.cancel();
       var u = new SpeechSynthesisUtterance(text);
       u.lang = "de-DE";
@@ -139,6 +143,11 @@
     }
     return false;
   }
+  function befundName(id) {
+    var L = (g.PerioLegend && PerioLegend.LEGENDS) || {};
+    for (var t in L) for (var i = 0; i < L[t].length; i++) if (L[t][i].id === id) return L[t][i].label;
+    return id;
+  }
   function paint(host) {
     if (!host) return false;
     var q = current();
@@ -146,7 +155,7 @@
     var where = q.id ? recap(q.id) : "";
     host.innerHTML =
       '<div class="l01-ask">' +
-      '<div class="l01-step-title">' + (q.tabLabel || "Kons") + " · " + (idx + 1) + "/" + questions().length + (q.id ? " · " + q.id : "") + "</div>" +
+      '<div class="l01-step-title">' + (q.tabLabel || "Kons") + " · " + (idx + 1) + "/" + questions().length + (q.id ? " · " + befundName(q.id) : "") + "</div>" +
       '<div class="l01-step-hint">' + questionText(q) + "</div>" +
       (where ? '<div class="l01-ask-have">schon da: ' + where + "</div>" : "") +
       '<div class="l01-ask-btns">' +

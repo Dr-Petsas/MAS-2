@@ -22,6 +22,7 @@ import express from "express";
 import admin from "./../firebase.js";
 import { AUTH_ENFORCED } from "../auth.js";
 import { parseBefund01Diktat } from "../lena/befund01Diktat.js";
+import { worksheetLaden, worksheetSpeichern } from "../lena/worksheetStore.js";
 import {
   structureTreatment,
   billTreatment,
@@ -116,6 +117,26 @@ async function structureBillingActor(req) {
     return { ok: true, updatedBy: String(req.auth?.name || req.auth?.email || req.auth?.userId || "mas-lena").slice(0, 60) };
   }
   return { ok: false, error: "forbidden" };
+}
+
+/**
+ * 01-Diktat und Worksheet: gekoppeltes iPad ODER Anmeldung der Web-App. Eine
+ * Anmeldung gilt nur fuer die eigene Praxis (Superuser ausgenommen).
+ */
+async function lenaActor(req, clientId) {
+  const hdr = /^Bearer\s+(.+)$/i.exec(req.header("Authorization") || "");
+  if (hdr) {
+    try {
+      const dec = await admin.auth().verifyIdToken(hdr[1]);
+      const eigene = String(dec.clientId || "").trim();
+      if (String(dec.role || "").toLowerCase() !== "superuser" && eigene !== clientId) return { ok: false, error: "forbidden" };
+      return { ok: true, updatedBy: String(dec.name || dec.email || dec.uid || "mas-lena").slice(0, 60) };
+    } catch {
+      return { ok: false, error: "invalid_token" };
+    }
+  }
+  if (req.zugang?.geraetNoetig && !(await companionDeviceOk(req))) return { ok: false, error: "forbidden" };
+  return structureBillingActor(req);
 }
 
 const tsToMs = (v) => {
@@ -1330,6 +1351,8 @@ router.post("/treatment/befund01-parse", async (req, res) => {
     }
     const k = readIds(req);
     if (!k) return res.status(400).json({ ok: false, error: "bad_ids" });
+    const actor = await lenaActor(req, k.clientId);
+    if (!actor.ok) return res.status(actor.error === "invalid_token" ? 401 : 403).json({ ok: false, error: actor.error });
     const text = String(req.body?.text || "").slice(0, 1200);
     if (!text.trim()) return res.status(400).json({ ok: false, error: "no_text" });
     const snap = await apptRef(k.clientId, k.locationId, k.appointmentId).get();
@@ -1353,6 +1376,29 @@ router.post("/treatment/befund01-parse", async (req, res) => {
     res.json(r);
   } catch (e) {
     res.status(500).json({ ok: false, error: String(e?.message || e) });
+  }
+});
+
+// POST /treatment/lena-worksheet/laden | /speichern (Michael 11.12.2026) —
+// Lenas Worksheet am Patienten des Termins (lena/worksheetStore.js).
+// Speichern mit veralteter Fassung -> 409 samt aktuellem Stand.
+router.post("/treatment/lena-worksheet/:was", async (req, res) => {
+  try {
+    const was = req.params.was;
+    if (was !== "laden" && was !== "speichern") return res.status(404).json({ ok: false, error: "not_found" });
+    const k = readIds(req);
+    if (!k) return res.status(400).json({ ok: false, error: "bad_ids" });
+    const actor = await lenaActor(req, k.clientId);
+    if (!actor.ok) return res.status(actor.error === "invalid_token" ? 401 : 403).json({ ok: false, error: actor.error });
+    const db = admin.firestore();
+    const r = was === "laden"
+      ? await worksheetLaden(db, k)
+      : await worksheetSpeichern(db, k, { rev: req.body?.rev, stand: req.body?.stand, updatedBy: actor.updatedBy });
+    res.set("Cache-Control", "no-store");
+    res.status(r.ok ? 200 : r.error === "veraltet" ? 409 : 404).json(r);
+  } catch (e) {
+    const gross = e?.message === "befund_zu_gross";
+    res.status(gross ? 413 : 500).json({ ok: false, error: String(e?.message || e) });
   }
 });
 

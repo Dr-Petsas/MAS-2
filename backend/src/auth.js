@@ -171,6 +171,10 @@ function isPublic(req) {
   // routes/treatment.js) und antwortet sonst mit 403. Sie fehlten hier; ohne erzwungene Anmeldung fiel das nicht auf.
   // GET /treatment/room-capture-state gehoert NICHT dazu: die Route prueft nur, wenn LENA_STT_PUBLISH_TOKEN gesetzt ist.
   if (req.method === "POST" && (p === "/treatment/room-capture" || p === "/treatment/lena-suggest" || p === "/treatment/lena-consolidate-01")) return true;
+  // 01-Diktat und Lenas Worksheet (11.12.2026): gekoppeltes iPad (Geraetekennung) oder Anmeldung, geprueft in der
+  // Route (lenaActor). Von aussen ohne beides lehnt die Route ab (req.zugang.geraetNoetig).
+  if (req.method === "POST" && (p === "/treatment/befund01-parse" || p === "/treatment/lena-worksheet/laden"
+    || p === "/treatment/lena-worksheet/speichern")) return MIT_GERAET;
   // Meldungen der Plattform zum Kontaktverlauf (Cloud Functions, kein Nutzer-Login): beide Pfade pruefen
   // selbst ihren eigenen Schluessel im Kopf X-Service-Token (brain/kontaktVerlaufZugang.js, timing-safe).
   // Die Auskunft (GET /brain/kontakt-verlauf) gehoert nicht dazu.
@@ -187,7 +191,7 @@ function isPublic(req) {
 // Freistellungen, die ueber den Tunnel nicht tragen (isPublic liefert sie statt true):
 // CLARA_ALLGEMEIN  das Muster /clara/<ein Abschnitt>, gedacht fuer die Koppelseite
 // NUR_LOKAL        Routen, die sich auf "nur dieser Rechner" verlassen
-// MIT_GERAET       POST /pvs/outbox: die Route prueft die Geraetekennung, lehnt aber nur bei erzwungener
+// MIT_GERAET       POST /pvs/outbox, 01-Diktat und Lenas Worksheet: die Route prueft die Geraetekennung, lehnt aber nur bei erzwungener
 //                  Anmeldung ab; von aussen ohne Anmeldung verlangt sie das Geraet (req.zugang.geraetNoetig)
 const CLARA_ALLGEMEIN = "clara_allgemein";
 const NUR_LOKAL = "nur_lokal";

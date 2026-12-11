@@ -156,6 +156,30 @@ test("PVS-Ablage und Karteitext: von aussen nur mit Nachweis, Ablegen nur mit ge
   }
 });
 
+test("01-Diktat und Lenas Worksheet: von aussen nur mit Geraet oder echter Anmeldung", async () => {
+  const { default: treatmentRouter } = await import("../src/routes/treatment.js");
+  const echt = express();
+  echt.use(express.json());
+  echt.use(authMiddleware());
+  echt.use(treatmentRouter);
+  const s3 = await new Promise((r) => { const s = echt.listen(0, "127.0.0.1", () => r(s)); });
+  try {
+    for (const pfad of ["/treatment/befund01-parse", "/treatment/lena-worksheet/laden", "/treatment/lena-worksheet/speichern"]) {
+      const ruf = async (kopf) => {
+        const r = await fetch(`http://127.0.0.1:${s3.address().port}${pfad}`, {
+          method: "POST", headers: { "Content-Type": "application/json", ...TUNNEL, ...kopf },
+          body: JSON.stringify({ clientId: "zzz-mas2-zugang", locationId: "l", appointmentId: "a", text: "x", stand: {} }),
+        });
+        return [r.status, (await r.json()).error];
+      };
+      assert.deepEqual(await ruf({}), [403, "forbidden"], pfad);
+      assert.deepEqual(await ruf({ Authorization: "Bearer nicht-echt" }), [401, "invalid_token"], pfad);
+    }
+  } finally {
+    s3.close();
+  }
+});
+
 test("dieser Rechner bleibt, wie er ist", async () => {
   for (const [method, pfad] of [["GET", "/brain/search"], ["POST", "/tools/send-sms"], ["GET", "/mail/accounts"], ["POST", "/mail/sync"], ["GET", "/brain/tagesliste"]]) {
     const a = await rufe(pfad, { method, body: method === "POST" ? {} : undefined });

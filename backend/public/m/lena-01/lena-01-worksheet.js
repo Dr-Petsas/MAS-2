@@ -2,13 +2,13 @@
  * Lena 01 · Worksheet (Michael 11.12.2026, Dental).
  *
  * Nur aktiv mit ?ws=1. Legt sich um die vorhandene 01 (perio.js):
- *   links fest die Behandlungsplaner untereinander: Allgemein, Abschnitte
- *   1 bis 4 und unten gruen das Ziel „Gesund bleiben“ (Recall);
- *   Mitte die echte 01-Grafik, je Abschnitt nur dessen Reiter + Legenden;
- *   rechts Lenas Vorschlaege (Lena01Bedarf) je Abschnitt, vollflaechig.
- * Jeder Abschnitt erhebt zuerst seine 01 (Interview = Lena01Ask nur fuer
- * diese Reiter, Zuhoeren = Diktat ueber Qwen wie bisher, Hinweis was fehlt).
- * Gruentoene aus PlanR (--akzent #2f7f8f), Recall am gruensten.
+ *   oben eine Zeile: Allgemein, Stufen 1 bis 4 mit ihren 01-Reitern unter
+ *   einer farbigen Klammer, am Ende gruen das Ziel (Recall);
+ *   Ansicht „Befund“: echte 01-Grafik, rechts Lenas Vorschlaege je Stufe;
+ *   Ansicht „Worksheet“: Termine, Dokumente, Uebergabe an die naechste Stufe;
+ *   Ansicht „Patient“: derselbe Plan in Patientensprache, ohne Kosten.
+ * Ins Worksheet kommt nur, was der Arzt anklickt. Gespeichert wird am
+ * Patienten (lena-01-ws-store.js). ?demo=1 = Beispielpatient, ohne Speichern.
  */
 (function (g) {
   "use strict";
@@ -18,39 +18,45 @@
   document.documentElement.classList.add("ws-on");
 
   var SECTIONS = [
-    { n: 1, name: "Gesunde Zähne", tabs: ["general", "Pro", "Kons", "Chir", "Schleimhaeute"], color: "#7d9fa7" },
-    { n: 2, name: "Gesundes Zahnfleisch", tabs: ["Par"], color: "#4f8d96" },
-    { n: 3, name: "Neue Zähne", tabs: ["KFO", "IMP", "ZE"], color: "#2f7f8f" },
-    { n: 4, name: "Funktion und Schlaf", tabs: ["KB", "SLM"], color: "#2a8571" },
+    { n: 1, name: "Gesunde Zähne", tabs: ["general", "Pro", "Kons", "Chir", "Schleimhaeute"], color: "#587f8a" },
+    { n: 2, name: "Gesundes Zahnfleisch", tabs: ["Par"], color: "#427f88" },
+    { n: 3, name: "Neue Zähne", tabs: ["KFO", "IMP", "ZE"], color: "#2a7585" },
+    { n: 4, name: "Funktion und Schlaf", tabs: ["KB", "SLM"], color: "#27806b" },
   ];
-  var GOAL = { n: 5, name: "Gesund bleiben", sub: "Recall · das Ziel", color: "#1e9450" };
-  var TAB_LABEL = { general: "Allgemein", Pro: "Pro", Kons: "Kons", Chir: "Chir", Schleimhaeute: "Schleimhäute",
+  var GOAL = { n: 5, name: "Gesund bleiben", sub: "Für einen gesunden Körper", color: "#1b8044" };
+  var TAB_LABEL = { general: "Zahnstatus", Pro: "Pro", Kons: "Kons", Chir: "Chir", Schleimhaeute: "Schleimh.",
     Par: "Par", KFO: "KFO", IMP: "IMP", ZE: "ZE", KB: "KB", SLM: "SLM" };
+  var Speicher = g.Lena01Speicher;
+  var Weg = g.Lena01Weg;
 
-  var KEY = "lena01.ws." + (qs.get("appointmentId") || qs.get("a") || "x");
-  var store = load();
-  function load() {
-    try { return JSON.parse(sessionStorage.getItem(KEY) || "null") || { cur: "all", done: {}, taken: {}, mode: "hoeren" }; }
-    catch (_) { return { cur: "all", done: {}, taken: {}, mode: "hoeren" }; }
-  }
-  function save() { try { sessionStorage.setItem(KEY, JSON.stringify(store)); } catch (_) {} }
+  // ui = nur Anzeige (dieses Fenster); stand = der Plan des Patienten.
+  var ui = { cur: "all", view: "befund", mode: "hoeren" };
+  var stand = leer();
+  function leer() { return { posten: {}, termine: {}, dokumente: {}, uebergabe: {}, fertig: {}, befundAm: "" }; }
 
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) {
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
     });
   }
+  function iso(d) { return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
+  function heute() { return iso(new Date()); }
+  function tag(s) { var p = String(s || "").split("-"); return p.length === 3 ? p[2] + "." + p[1] + "." + p[0] : ""; }
+  function tageZwischen(a, b) { return Math.round((Date.parse(b + "T12:00:00Z") - Date.parse(a + "T12:00:00Z")) / 86400000); }
+  function sectionByN(n) { return SECTIONS.filter(function (s) { return s.n === n; })[0] || null; }
   function sectionOfTab(tab) {
-    for (var i = 0; i < SECTIONS.length; i++) if (SECTIONS[i].tabs.indexOf(tab) >= 0) return SECTIONS[i];
-    return SECTIONS[0];
+    return SECTIONS.filter(function (s) { return s.tabs.indexOf(tab) >= 0; })[0] || SECTIONS[0];
   }
-  function sectionByN(n) {
-    for (var i = 0; i < SECTIONS.length; i++) if (SECTIONS[i].n === n) return SECTIONS[i];
-    return null;
+  function raw() { try { return Lena01.teethRaw(); } catch (_) { return {}; } }
+  function posten() { return Object.keys(stand.posten).map(function (k) { return stand.posten[k]; }); }
+  function postenVon(n) { return posten().filter(function (p) { return n === "all" || p.sec === n; }); }
+  function offen(p) { return !p.erledigt; }
+  function erledigtVon(ps) { return ps.filter(function (p) { return !offen(p); }).length; }
+  function laufend() {
+    var s = SECTIONS.filter(function (x) { return postenVon(x.n).some(offen); })[0];
+    return s ? s.n : 5;
   }
-  function raw() {
-    try { return g.Lena01 && Lena01.teethRaw ? Lena01.teethRaw() : {}; } catch (_) { return {}; }
-  }
+
   // Befunde je Reiter zaehlen (Zaehne + „ohne Zahn“).
   function tabCounts() {
     var out = {};
@@ -64,197 +70,218 @@
         });
       });
     } catch (_) {}
-    var m = Lena01.mundMarks ? Lena01.mundMarks() : {};
-    Object.keys(m).forEach(function (id) {
-      var tab = tabOf[id];
-      if (m[id] && tab) out[tab] = (out[tab] || 0) + 1;
-    });
+    var m = Lena01.mundMarks();
+    Object.keys(m).forEach(function (id) { if (m[id] && tabOf[id]) out[tabOf[id]] = (out[tabOf[id]] || 0) + 1; });
     return out;
   }
-  function proposals() {
-    if (!g.Lena01Bedarf) return [];
+  function proposals(n) {
     var list = [];
-    try { list = Lena01Bedarf.propose(raw()) || []; } catch (_) { list = []; }
+    try { list = Lena01Bedarf.propose(raw()) || []; } catch (_) {}
     return list.map(function (it) {
-      var tab = it.fach === "Endo" ? "Kons" : it.fach;
-      return Object.assign({}, it, { sec: sectionOfTab(tab).n });
+      return Object.assign({}, it, { sec: sectionOfTab(it.fach).n });
+    }).filter(function (p) { return n === undefined || n === "all" || p.sec === n; });
+  }
+
+  function sichern() {
+    Speicher.speichern(function () { return Object.assign({}, stand, { zaehne: raw() }); });
+  }
+
+  // Varianten (Krone ODER Fuellung) schliessen sich aus; gleiche Art (zwei
+  // Implantate in einer Luecke) bleibt nebeneinander.
+  function uebernehmen(p) {
+    Object.keys(stand.posten).forEach(function (id) {
+      var x = stand.posten[id];
+      if (p.group && x.group === p.group && Weg.art(id) !== Weg.art(p.id) && offen(x)) delete stand.posten[id];
     });
+    stand.posten[p.id] = { id: p.id, sec: p.sec, fach: p.fach, title: p.title, hint: p.hint || "", group: p.group || "",
+      seit: new Date().toISOString(), erledigt: "" };
+  }
+  function gruppeBelegt(p) {
+    return !!p.group && posten().some(function (x) { return x.group === p.group && Weg.art(x.id) !== Weg.art(p.id); });
   }
 
   // ── Grundgeruest ────────────────────────────────────────────────────────
-  var nav, head, askBox, sug, slm, goalPanel;
+  var nav, head, askBox, sug, slm, weg, viewSw, statusEl;
+  function el(tagName, id) { var e = document.createElement(tagName); e.id = id; return e; }
   function build() {
     document.body.classList.add("ws");
-    var eb = document.querySelector("body > header .eyebrow");
-    if (eb) eb.textContent = "LENA · WORKSHEET";
-    var name = qs.get("patient") || qs.get("name") || "";
-    var h1 = document.getElementById("pageTitle");
-    if (h1) h1.textContent = "Worksheet" + (name ? " · " + name : "");
-    nav = document.createElement("aside");
-    nav.id = "wsNav";
-    // Michael 11.12. 20:05: Planer als schmale Zeile oben statt Spalte links (mehr Platz).
     var hdr = document.querySelector("body > header");
-    if (hdr && hdr.parentNode) hdr.parentNode.insertBefore(nav, hdr.nextSibling);
-    else document.body.insertBefore(nav, document.body.firstChild);
+    var eb = hdr.querySelector(".eyebrow");
+    if (eb) eb.textContent = "LENA · WORKSHEET";
+    nav = el("nav", "wsNav");
+    nav.setAttribute("aria-label", "Stufen");
+    hdr.parentNode.insertBefore(nav, hdr.nextSibling);
+
+    viewSw = el("div", "wsView");
+    viewSw.setAttribute("role", "group");
+    viewSw.setAttribute("aria-label", "Ansicht");
+    statusEl = el("span", "wsStatus");
+    statusEl.setAttribute("role", "status");
+    var skin = document.getElementById("skinSwitch");
+    skin.parentNode.insertBefore(statusEl, skin);
+    skin.parentNode.insertBefore(viewSw, skin);
 
     var left = document.querySelector(".half-schema .left-befund");
-    head = document.createElement("div");
-    head.id = "wsHead";
-    askBox = document.createElement("div");
-    askBox.id = "wsAsk";
-    if (left) { left.insertBefore(askBox, left.firstChild); left.insertBefore(head, askBox); }
-
-    var row = document.querySelector(".half-schema .schema-row");
-    sug = document.createElement("aside");
-    sug.id = "wsSug";
-    if (row) row.appendChild(sug);
-
-    slm = document.createElement("div");
-    slm.id = "wsSlm";
+    head = el("div", "wsHead");
+    askBox = el("div", "wsAsk");
+    left.insertBefore(askBox, left.firstChild);
+    left.insertBefore(head, askBox);
+    sug = el("aside", "wsSug");
+    document.querySelector(".half-schema .schema-row").appendChild(sug);
+    slm = el("div", "wsSlm");
     slm.hidden = true;
-    var wrap = document.querySelector(".half-schema .stage-wrap");
-    if (wrap) wrap.appendChild(slm);
+    document.querySelector(".half-schema .stage-wrap").appendChild(slm);
+    weg = el("div", "wsWeg");
+    document.querySelector(".half-schema").appendChild(weg);
 
-    goalPanel = document.createElement("div");
-    goalPanel.id = "wsGoal";
-    goalPanel.hidden = true;
-    if (left) left.appendChild(goalPanel);
-
-    nav.addEventListener("click", function (e) {
-      var b = e.target.closest("[data-sec]");
-      if (!b) return;
-      var v = b.getAttribute("data-sec");
-      select(v === "all" ? "all" : Number(v));
-    });
-    head.addEventListener("click", function (e) {
-      var b = e.target.closest("[data-act]");
-      if (!b) return;
-      var act = b.getAttribute("data-act");
-      if (act === "interview" || act === "hoeren") {
-        store.mode = act; save();
-        if (act === "interview") startInterview(); else if (g.Lena01Ask) Lena01Ask.stop();
-        paint();
-      } else if (act === "fertig") {
-        if (typeof store.cur === "number") {
-          store.done[store.cur] = true; save();
-          if (g.Lena01Ask) Lena01Ask.stop();
-          var nx = store.cur < 4 ? store.cur + 1 : 5;
-          select(nx);
-        }
-      } else if (act === "offen") {
-        if (typeof store.cur === "number") { delete store.done[store.cur]; save(); paint(); }
-      }
-    });
-    sug.addEventListener("click", function (e) {
-      var b = e.target.closest("[data-take]");
-      if (!b) return;
-      var id = b.getAttribute("data-take");
-      if (store.taken[id]) delete store.taken[id]; else store.taken[id] = true;
-      save();
-      paintSug();
-      paintNav();
-    });
-    slm.addEventListener("click", function (e) {
-      var b = e.target.closest("[data-sb]");
-      if (!b || !g.Lena01 || !Lena01.setMund) return;
-      var id = b.getAttribute("data-sb");
-      var m = Lena01.mundMarks();
-      Lena01.setMund(id, !m[id]);
-      paintSlm();
-    });
+    document.body.addEventListener("click", onClick);
+    document.body.addEventListener("change", onChange);
     if (g.Lena01Ask) Lena01Ask.onPaint = function () { paintAsk(); };
   }
 
-  function startInterview() {
-    var s = typeof store.cur === "number" ? sectionByN(store.cur) : null;
-    if (!s || !g.Lena01Ask) return;
-    Lena01Ask.start(function () { paintAsk(); }, { tabs: s.tabs });
+  function onClick(e) {
+    var b = e.target.closest("[data-ws]");
+    if (!b) return;
+    var act = b.getAttribute("data-ws"), v = b.getAttribute("data-v");
+    if (act === "sec") select(v === "all" ? "all" : Number(v));
+    else if (act === "tab") { ui.view = "befund"; select(sectionOfTab(v).n, v); }
+    else if (act === "view") { ui.view = v; select(v === "befund" && ui.cur === 5 ? "all" : ui.cur); }
+    else if (act === "mode") {
+      ui.mode = v;
+      if (v === "interview") startInterview(); else if (g.Lena01Ask) Lena01Ask.stop();
+      paint();
+    } else if (act === "fertig") {
+      stand.fertig[ui.cur] = heute();
+      sichern();
+      ui.view = "weg";
+      select(ui.cur);
+    } else if (act === "offen") {
+      delete stand.fertig[ui.cur];
+      sichern(); paint();
+    } else if (act === "take") {
+      var p = proposals().filter(function (x) { return x.id === v; })[0];
+      if (stand.posten[v]) delete stand.posten[v]; else if (p) uebernehmen(p);
+      sichern(); paint();
+    } else if (act === "alle") {
+      proposals(ui.cur).forEach(function (x) {
+        // Je Gruppe nur die erste Variante; die Wahl bleibt beim Arzt.
+        if (!stand.posten[x.id] && !gruppeBelegt(x)) uebernehmen(x);
+      });
+      sichern(); paint();
+    } else if (act === "raus") {
+      delete stand.posten[v];
+      sichern(); paint();
+    } else if (act === "sb") {
+      Lena01.setMund(v, !Lena01.mundMarks()[v]);
+      tick();
+    } else if (act === "demo") demoLaden(v === "plan");
+  }
+  function onChange(e) {
+    var b = e.target.closest("[data-wsc]");
+    if (!b) return;
+    var act = b.getAttribute("data-wsc"), v = b.getAttribute("data-v");
+    var ziel = { termin: stand.termine, dok: stand.dokumente, ueb: stand.uebergabe }[act];
+    if (act === "erledigt") { if (stand.posten[v]) stand.posten[v].erledigt = b.checked ? heute() : ""; }
+    else {
+      var wert = act === "termin" ? b.value : (b.checked ? heute() : "");
+      if (wert) ziel[v] = wert; else delete ziel[v];
+    }
+    sichern();
+    paint();
+    // Neu gemalt: Fokus fuer die Tastatur zurueckgeben.
+    var wieder = weg.querySelector('[data-wsc="' + act + '"][data-v="' + v + '"]');
+    if (wieder) wieder.focus({ preventScroll: true });
   }
 
-  function select(v) {
-    store.cur = v; save();
+  function startInterview() {
+    var s = sectionByN(ui.cur);
+    if (s && g.Lena01Ask) Lena01Ask.start(function () { paintAsk(); }, { tabs: s.tabs });
+  }
+
+  function select(v, tab) {
+    ui.cur = v;
+    if (v === 5 && ui.view === "befund") ui.view = "weg";
     if (g.Lena01Ask) Lena01Ask.stop();
-    var s = typeof v === "number" ? sectionByN(v) : null;
-    if (g.Lena01 && Lena01.setTabFilter) {
-      if (v === "all") { Lena01.setTabFilter(null); Lena01.setTab("all"); }
-      else if (s) { Lena01.setTabFilter(s.tabs); Lena01.setTab(s.tabs[0]); }
-    }
-    if (s && store.mode === "interview") startInterview();
+    var s = sectionByN(v);
+    Lena01.setTabFilter(s ? s.tabs : null);
+    Lena01.setTab(s ? (tab || s.tabs[0]) : "all");
+    if (s && ui.view === "befund" && ui.mode === "interview" && !tab) startInterview();
     paint();
   }
 
   // ── Malen ───────────────────────────────────────────────────────────────
   function paint() {
-    var isGoal = store.cur === 5;
-    document.body.classList.toggle("ws-goal", isGoal);
-    document.body.classList.toggle("ws-allg", store.cur === "all");
-    paintNav(); paintHead(); paintAsk(); paintSug(); paintSlm(); paintGoal();
+    var c = document.body.classList;
+    c.toggle("ws-allg", ui.cur === "all");
+    c.toggle("ws-ohne-befund", ui.view !== "befund");
+    lastTab = Lena01.activeTab();
+    paintView();
+    paintNav();
+    weg.hidden = ui.view === "befund";
+    if (ui.view === "befund") { paintHead(); paintAsk(); paintSug(); paintSlm(); }
+    else if (ui.view === "weg") paintWeg();
+    else paintPatient();
+  }
+  function knoepfe(act, liste, wahl) {
+    return liste.map(function (x) {
+      return '<button type="button" data-ws="' + act + '" data-v="' + x[0] + '" aria-pressed="' + (wahl === x[0]) + '">' + x[1] + "</button>";
+    }).join("");
+  }
+  function paintView() {
+    viewSw.innerHTML = knoepfe("view", [["befund", "Befund"], ["weg", "Worksheet"], ["patient", "Patient"]], ui.view);
   }
 
-  function progress() {
-    var all = proposals();
-    var taken = all.filter(function (p) { return store.taken[p.id]; }).length;
-    var done = SECTIONS.filter(function (s) { return store.done[s.n]; }).length;
-    return { all: all, taken: taken, done: done };
+  function stufenStand(s, cnt) {
+    var ps = postenVon(s.n);
+    if (ps.length) return erledigtVon(ps) + " von " + ps.length + " erledigt";
+    if (stand.fertig[s.n]) return "01 fertig";
+    var f = s.tabs.reduce(function (a, t) { return a + (cnt[t] || 0); }, 0);
+    return f ? f + (f === 1 ? " Befund" : " Befunde") : "01 offen";
   }
-
+  function stufenKnopf(v, titel, unter, mehr) {
+    return '<button type="button" class="ws-t" data-ws="sec" data-v="' + v + '"' + (ui.cur === v ? ' aria-current="true"' : "") +
+      "><b>" + titel + "</b><small>" + unter + "</small>" + (mehr || "") + "</button>";
+  }
   function paintNav() {
     var cnt = tabCounts();
-    var pr = progress();
-    var perSec = {};
-    pr.all.forEach(function (p) { perSec[p.sec] = (perSec[p.sec] || 0) + 1; });
-    var html = '';
-    html += '<button type="button" class="ws-ni ws-all' + (store.cur === "all" ? " on" : "") + '" data-sec="all">' +
-      '<span class="d"></span><span class="t"><b>Allgemein</b><small>alle Befunde, alle Behandlungen</small></span>' +
-      '<span class="c">' + pr.all.length + "</span></button>";
-    SECTIONS.forEach(function (s) {
-      var f = s.tabs.reduce(function (a, t) { return a + (cnt[t] || 0); }, 0);
-      var st = store.done[s.n] ? "01 fertig" : (f ? f + (f === 1 ? " Befund" : " Befunde") : "01 offen");
-      html += '<button type="button" class="ws-ni' + (store.cur === s.n ? " on" : "") + (store.done[s.n] ? " done" : "") +
-        '" data-sec="' + s.n + '" style="--c:' + s.color + '"><span class="d"></span><span class="t"><b>' + s.n + " · " + esc(s.name) +
-        "</b><small>" + s.tabs.map(function (t) { return TAB_LABEL[t]; }).join(" · ") + " · " + st + "</small></span>" +
-        '<span class="c">' + (perSec[s.n] || "") + "</span></button>";
-    });
-    var pct = pr.all.length ? Math.round(100 * pr.done / 4) : Math.round(100 * pr.done / 4);
-    html += '<button type="button" class="ws-goalbox' + (store.cur === 5 ? " on" : "") + '" data-sec="5">' +
-      "<b>5 · " + GOAL.name + "</b><small>" + GOAL.sub + "</small>" +
-      '<span class="bar"><i style="width:' + pct + '%"></i></span>' +
-      "<small>" + pr.done + " von 4 Abschnitten erhoben · " + pr.taken + " Behandlungen übernommen</small></button>";
-    nav.innerHTML = html;
+    var aktiv = ui.view === "befund" ? Lena01.activeTab() : "";
+    var ps = posten(), er = erledigtVon(ps);
+    nav.innerHTML = '<div class="ws-st ws-all' + (ui.cur === "all" ? " on" : "") + '">' + stufenKnopf("all", "Allgemein", "alle Stufen") + "</div>" +
+      SECTIONS.map(function (s) {
+        return '<div class="ws-st' + (ui.cur === s.n ? " on" : "") + '" style="--c:' + s.color + ";--k:" + s.tabs.length + '">' +
+          stufenKnopf(s.n, s.n + " · " + esc(s.name), stufenStand(s, cnt)) + '<span class="ws-kl"></span><span class="ws-tabs">' +
+          s.tabs.map(function (t) {
+            return '<button type="button" data-ws="tab" data-v="' + t + '" class="' + (cnt[t] ? "hat" : "") + '" aria-pressed="' + (aktiv === t) + '">' +
+              TAB_LABEL[t] + "</button>";
+          }).join("") + "</span></div>";
+      }).join("") +
+      '<div class="ws-st ws-ziel' + (ui.cur === 5 ? " on" : "") + '">' + stufenKnopf(5, "5 · " + GOAL.name, GOAL.sub,
+        '<span class="bar"><i style="width:' + (ps.length ? Math.round(100 * er / ps.length) : 0) + '%"></i></span><small>' +
+        (ps.length ? er + " von " + ps.length + " erledigt" : "noch kein Plan") + "</small>") + "</div>";
   }
 
   function paintHead() {
-    if (store.cur === "all") {
-      head.innerHTML = '<div class="ws-h"><h2>Allgemein</h2><span>Alle bekannten Befunde in einer Grafik, rechts alle Behandlungen nach Abschnitt</span></div>';
+    var s = sectionByN(ui.cur);
+    if (!s) {
+      head.innerHTML = '<div class="ws-h"><h2>Allgemein</h2><span>Alle Befunde in einer Grafik, rechts alle Vorschläge nach Stufe</span></div>';
       head.style.removeProperty("--c");
       return;
     }
-    if (store.cur === 5) {
-      head.innerHTML = '<div class="ws-h"><h2>5 · Gesund bleiben</h2><span>Recall · das Ziel</span></div>';
-      head.style.setProperty("--c", GOAL.color);
-      return;
-    }
-    var s = sectionByN(store.cur);
-    if (!s) return;
     head.style.setProperty("--c", s.color);
-    var done = !!store.done[s.n];
-    head.innerHTML =
-      '<div class="ws-h"><h2>' + s.n + " · " + esc(s.name) + "</h2><span>Erst die 01 dieses Abschnitts, dann Bedarf, Plan, Termine</span>" +
-      '<div class="ws-mode"><button type="button" data-act="interview"' + (store.mode === "interview" ? ' class="on"' : "") + ">Interview</button>" +
-      '<button type="button" data-act="hoeren"' + (store.mode !== "interview" ? ' class="on"' : "") + ">Zuhören</button></div>" +
-      (done
-        ? '<button type="button" class="ws-btn ghost" data-act="offen">01 wieder öffnen</button>'
-        : '<button type="button" class="ws-btn" data-act="fertig">01 fertig → ' + (s.n < 4 ? (s.n + 1) + " · " + esc(sectionByN(s.n + 1).name) : "Gesund bleiben") + "</button>") +
-      "</div>";
+    head.innerHTML = '<div class="ws-h"><h2>' + s.n + " · " + esc(s.name) + "</h2>" +
+      '<div class="ws-mode" role="group" aria-label="Wie Lena die 01 erhebt">' +
+      knoepfe("mode", [["interview", "Interview"], ["hoeren", "Zuhören"]], ui.mode) + "</div>" +
+      (stand.fertig[s.n]
+        ? '<button type="button" class="ws-btn ghost" data-ws="offen">01 wieder öffnen</button>'
+        : '<button type="button" class="ws-btn" data-ws="fertig">01 fertig, zum Worksheet</button>') + "</div>";
   }
 
   function paintAsk() {
-    if (!askBox) return;
-    var s = typeof store.cur === "number" ? sectionByN(store.cur) : null;
-    if (!s) { askBox.hidden = true; askBox.innerHTML = ""; return; }
-    askBox.hidden = false;
+    var s = sectionByN(ui.cur);
+    askBox.hidden = !s;
+    if (!s) return;
     askBox.style.setProperty("--c", s.color);
-    if (store.mode === "interview" && g.Lena01Ask && Lena01Ask.isActive()) {
+    if (ui.mode === "interview" && g.Lena01Ask && Lena01Ask.isActive()) {
       var holder = document.createElement("div");
       if (Lena01Ask.paint(holder)) {
         askBox.innerHTML = '<span class="ws-who">Lena fragt</span>';
@@ -263,96 +290,253 @@
       }
     }
     var cnt = tabCounts();
-    var leer = s.tabs.filter(function (t) { return !cnt[t]; }).map(function (t) { return TAB_LABEL[t]; });
-    askBox.innerHTML = '<span class="ws-who">Lena hört zu</span>' +
-      (leer.length
-        ? "<span>Noch nichts eingetragen: <b>" + leer.join(", ") + "</b>. Diktieren oder auf „Interview“ tippen, dann frage ich ab.</span>"
-        : "<span>Alle Reiter dieses Abschnitts haben Befunde. Wenn nichts mehr fehlt: „01 fertig“.</span>");
+    var leere = s.tabs.filter(function (t) { return !cnt[t]; }).map(function (t) { return TAB_LABEL[t]; });
+    askBox.innerHTML = '<span class="ws-who">' + (ui.mode === "interview" ? "Lena ist durch" : "Lena hört zu") + "</span>" +
+      (leere.length ? "<span>Noch ohne Befund: <b>" + leere.join(", ") + "</b></span>"
+        : "<span>Alle Reiter dieser Stufe haben Befunde.</span>");
   }
 
   function card(p) {
-    var s = sectionByN(p.sec) || SECTIONS[0];
-    var on = !!store.taken[p.id];
-    return '<div class="ws-card' + (on ? " on" : "") + '" style="--c:' + s.color + '">' +
-      '<div class="l">' + esc(TAB_LABEL[p.fach] || p.fach) + '<button type="button" class="b" data-take="' + esc(p.id) + '">' +
-      (on ? "übernommen ✓" : "Übernehmen") + "</button></div>" +
+    var on = !!stand.posten[p.id];
+    return '<div class="ws-card' + (on ? " on" : "") + (p.warn ? " warn" : "") + '" style="--c:' + sectionByN(p.sec).color + '">' +
+      '<div class="l">' + esc(TAB_LABEL[p.fach] || p.fach) +
+      '<button type="button" class="b" data-ws="take" data-v="' + esc(p.id) + '" aria-pressed="' + on + '" aria-label="' +
+      esc(p.title) + (on ? " ist übernommen" : " übernehmen") + '">' + (on ? "übernommen ✓" : "Übernehmen") + "</button></div>" +
       '<div class="v">' + esc(p.title) + "</div>" + (p.hint ? '<div class="w">' + esc(p.hint) + "</div>" : "") + "</div>";
   }
   function paintSug() {
-    var all = proposals();
-    var html = '<div class="ws-sh">Lena schlägt vor</div>';
-    var secs = store.cur === "all" || store.cur === 5 ? SECTIONS : [sectionByN(store.cur)];
-    var any = false;
-    secs.forEach(function (s) {
-      if (!s) return;
-      var list = all.filter(function (p) { return p.sec === s.n; });
-      if (store.cur === "all" || store.cur === 5) {
-        if (!list.length) return;
-        html += '<div class="ws-g" style="--c:' + s.color + '">' + s.n + " · " + esc(s.name) + "</div>";
-      }
-      list.forEach(function (p) { html += card(p); any = true; });
+    var list = proposals(ui.cur), top = sug.scrollTop;
+    var neu = list.some(function (p) { return !stand.posten[p.id] && !gruppeBelegt(p); });
+    var html = '<div class="ws-sh"><span>Lena schlägt vor</span>' +
+      (neu ? '<button type="button" data-ws="alle">Alle übernehmen</button>' : "") + "</div>";
+    SECTIONS.forEach(function (s) {
+      var l = list.filter(function (p) { return p.sec === s.n; })
+        .sort(function (a, b) { return Weg.rang(a) - Weg.rang(b); });
+      if (!l.length) return;
+      if (ui.cur === "all") html += '<div class="ws-g" style="--c:' + s.color + '">' + s.n + " · " + esc(s.name) + "</div>";
+      html += l.map(card).join("");
     });
-    if (!any) {
-      html += '<div class="ws-empty">' + (store.cur === "all"
-        ? "Noch keine Vorschläge. Sie entstehen aus der 01."
-        : "Noch keine Vorschläge für diesen Abschnitt. Sie entstehen, während die 01 wächst.") + "</div>";
-    }
-    html += '<div class="ws-goalcard">5 · Gesund bleiben · Recall<small>Abstand festlegen, wenn 1 bis 4 durch sind</small></div>';
+    if (!list.length) html += '<div class="ws-empty">Noch keine Vorschläge. Sie entstehen, sobald ein Befund eingetragen ist.</div>';
     sug.innerHTML = html;
+    sug.scrollTop = top;
   }
 
   function paintSlm() {
-    var on = g.Lena01 && Lena01.activeTab && Lena01.activeTab() === "SLM";
-    document.body.classList.toggle("ws-slm", !!on);
+    var on = Lena01.activeTab() === "SLM";
+    document.body.classList.toggle("ws-slm", on);
     slm.hidden = !on;
     if (!on) return;
-    var items = (g.PerioLegend && PerioLegend.LEGENDS.SLM) || [];
-    var m = Lena01.mundMarks ? Lena01.mundMarks() : {};
+    var items = PerioLegend.LEGENDS.SLM, m = Lena01.mundMarks();
     var ja = items.filter(function (it) { return m[it.id]; }).length;
     slm.innerHTML = '<img src="/m/lena-01/slm-apnoe.jpg" alt="Atemweg im Schlaf, Verengung im Rachen">' +
       '<div class="q"><h3>STOP-BANG</h3><p>Antippen = Ja. Ab 3 × Ja ist das Risiko erhöht.</p><div class="qs">' +
       items.map(function (it) {
-        return '<button type="button" data-sb="' + it.id + '" class="' + (m[it.id] ? "ja" : "") + '"><span>' + esc(it.label) +
+        return '<button type="button" data-ws="sb" data-v="' + it.id + '" aria-pressed="' + !!m[it.id] + '"><span>' + esc(it.label) +
           "</span><i>" + (m[it.id] ? "Ja" : "–") + "</i></button>";
       }).join("") + "</div>" +
       '<div class="score' + (ja >= 3 ? " hoch" : "") + '">' + ja + " von 8 Ja" + (ja >= 3 ? " · Risiko erhöht" : "") + "</div></div>";
   }
 
-  function paintGoal() {
-    var isGoal = store.cur === 5;
-    goalPanel.hidden = !isGoal;
-    if (!isGoal) return;
-    var pr = progress();
-    goalPanel.innerHTML = '<div class="ws-goalbig"><b>Gesund bleiben</b><span>Das Ziel: alles gemacht, der Patient bleibt gesund.</span>' +
-      '<span class="bar"><i style="width:' + Math.round(100 * pr.done / 4) + '%"></i></span>' +
-      "<span>" + pr.done + " von 4 Abschnitten erhoben · " + pr.taken + " von " + pr.all.length + " Behandlungen übernommen</span></div>" +
-      '<div class="ws-goalrows">' + SECTIONS.map(function (s) {
-        return '<div style="--c:' + s.color + '"><span class="d"></span>' + s.n + " · " + esc(s.name) +
-          "<em>" + (store.done[s.n] ? "01 fertig" : "01 offen") + "</em></div>";
-      }).join("") + "</div>";
+  // ── Worksheet (Arzt) ────────────────────────────────────────────────────
+  function haken(act, id, am, label, sub) {
+    return '<label class="ws-hk' + (am ? " on" : "") + '"><input type="checkbox" data-wsc="' + act + '" data-v="' + esc(id) + '"' +
+      (am ? " checked" : "") + "><span>" + esc(label) + (sub ? "<small>" + esc(sub) + "</small>" : "") + "</span></label>";
+  }
+  function box(titel, inhalt) { return '<section class="ws-box"><h3>' + titel + "</h3>" + inhalt + "</section>"; }
+  function stufenTitel(s) { return '<div class="ws-g" style="--c:' + s.color + '">' + s.n + " · " + esc(s.name) + "</div>"; }
+
+  function terminKarte(x) {
+    var alle = !x.posten.some(offen), d = stand.termine[x.key] || "";
+    return '<section class="ws-termin' + (alle ? " fertig" : "") + '" style="--c:' + sectionByN(x.sec).color + '"><header><b>' + esc(x.title) +
+      '</b><span class="ws-z ' + (alle ? "ok" : d ? "da" : "") + '">' + (alle ? "erledigt" : d ? "Termin " + tag(d) : "Termin offen") +
+      '</span><label>Datum <input type="date" data-wsc="termin" data-v="' + esc(x.key) + '" value="' + d + '"></label></header>' +
+      x.posten.map(function (p) {
+        return '<div class="ws-zeile">' + haken("erledigt", p.id, p.erledigt, p.title, p.erledigt ? "erledigt am " + tag(p.erledigt) : p.hint) +
+          (offen(p) ? '<button type="button" class="ws-x" data-ws="raus" data-v="' + esc(p.id) + '" aria-label="' + esc(p.title) +
+            ' aus dem Worksheet nehmen">×</button>' : "") + "</div>";
+      }).join("") + "</section>";
+  }
+
+  function paintWeg() {
+    var s = sectionByN(ui.cur), zielSicht = ui.cur === 5;
+    var html = '<div class="ws-wh" style="--c:' + (zielSicht ? GOAL.color : s ? s.color : "#1f2a30") + '"><h2>' +
+      (zielSicht ? "5 · " + GOAL.name : s ? s.n + " · " + esc(s.name) : "Alle Stufen") + '</h2><span class="ws-kz">' + kennzahl() + "</span>" +
+      (s ? '<button type="button" class="ws-btn ghost" data-ws="sec" data-v="' + (s.n + 1) + '">Weiter: ' + (s.n + 1) + " · " +
+        esc((sectionByN(s.n + 1) || GOAL).name) + "</button>" : "") + "</div>";
+    if (zielSicht) { weg.innerHTML = html + zielInhalt(); return; }
+
+    var ps = postenVon(ui.cur);
+    var rest = proposals(ui.cur).filter(function (p) { return !stand.posten[p.id] && !gruppeBelegt(p); });
+    var t = Weg.termine(ps), letzte = 0;
+    var termine = t.map(function (x) {
+      var kopf = ui.cur === "all" && x.sec !== letzte ? stufenTitel(sectionByN(x.sec)) : "";
+      letzte = x.sec;
+      return kopf + terminKarte(x);
+    }).join("") || '<div class="ws-leer"><b>Noch nichts übernommen</b><span>' +
+      (rest.length ? "Lena hat aus der 01 " + rest.length + (rest.length === 1 ? " Vorschlag." : " Vorschläge.") : "Für diese Stufe gibt es keinen Vorschlag.") + "</span><p>" +
+      (rest.length ? '<button type="button" class="ws-btn" data-ws="alle">Alle übernehmen</button>' : "") +
+      '<button type="button" class="ws-btn ghost" data-ws="view" data-v="befund">Zum Befund</button></p></div>';
+
+    var docs = Weg.dokumente(ps).map(function (d) {
+      var am = stand.dokumente[d.id];
+      return haken("dok", d.id, am, d.title, am ? "liegt vor seit " + tag(am) : d.hint);
+    }).join("") || '<p class="ws-empty">Nichts vorzubereiten.</p>';
+    var seite = box("Dokumente", docs);
+    if (s) {
+      var sb = Object.keys(Lena01.mundMarks()).some(function (k) { return /^sb_/.test(k); });
+      seite += box("Nebenbei für " + (s.n < 4 ? "Stufe " + (s.n + 1) : "den Recall"), Weg.UEBERGABE[s.n].map(function (u) {
+        var k = s.n + "-" + u[0], am = stand.uebergabe[k];
+        if (u[0] === "sb" && sb) return '<div class="ws-hk on auto"><span>' + esc(u[1]) + "<small>schon im Reiter SLM beantwortet</small></span></div>";
+        return haken("ueb", k, am, u[1], am ? "erledigt am " + tag(am) : "");
+      }).join(""));
+    }
+    if (rest.length && t.length) {
+      seite += box("Noch nicht übernommen", rest.map(function (p) {
+        return '<div class="ws-zeile"><span class="ws-off">' + esc(p.title) + '</span><button type="button" class="ws-mini" data-ws="take" data-v="' +
+          esc(p.id) + '" aria-label="' + esc(p.title) + ' übernehmen">Übernehmen</button></div>';
+      }).join(""));
+    }
+    weg.innerHTML = html + '<div class="ws-cols"><div class="ws-c1"><h3>Termine in dieser Reihenfolge</h3>' + termine + '</div><div class="ws-c2">' + seite + "</div></div>";
+  }
+
+  // Michaels Kennzahl: Tage vom Befund bis zur HKP-Zusage. Nur echte Daten.
+  function kennzahl() {
+    if (!stand.befundAm) return "";
+    var txt = "Befund vom " + tag(stand.befundAm), hkp = stand.dokumente.hkp;
+    var tage = function (n) { return n + (n === 1 ? " Tag" : " Tagen"); };
+    if (hkp) return txt + " · HKP-Zusage nach " + tage(Math.max(0, tageZwischen(stand.befundAm, hkp)));
+    if (Weg.dokumente(posten()).some(function (d) { return d.id === "hkp"; })) return txt + " · HKP-Zusage offen";
+    return txt;
+  }
+  function zielInhalt() {
+    var ps = posten(), durch = ps.length && !ps.some(offen);
+    return '<div class="ws-goalbig"><b>' + (durch ? "Geschafft. Ab jetzt gesund bleiben." : GOAL.sub) + "</b><span>" +
+      (durch ? "Alle übernommenen Behandlungen sind erledigt." : "Die Nachsorge beginnt, wenn die Stufen davor erledigt sind.") +
+      '</span></div><div class="ws-goalrows">' + SECTIONS.map(function (s) {
+        var eig = postenVon(s.n);
+        return '<button type="button" data-ws="sec" data-v="' + s.n + '" style="--c:' + s.color + '"><b>' + s.n + " · " + esc(s.name) + "</b><span>" +
+          (eig.length ? erledigtVon(eig) + " von " + eig.length + " erledigt" : stand.fertig[s.n] ? "nichts übernommen" : "01 offen") + "</span></button>";
+      }).join("") + "</div>" + box("Nachsorge", [["recall", "Recall-Abstand festgelegt"], ["upt", "UPT-Termine nach Zahnfleischbehandlung"],
+        ["schiene", "Schienenkontrolle"]].map(function (u) {
+        var k = "5-" + u[0], am = stand.uebergabe[k];
+        return haken("ueb", k, am, u[1], am ? "seit " + tag(am) : "");
+      }).join(""));
+  }
+
+  // ── Patient ─────────────────────────────────────────────────────────────
+  function paintPatient() {
+    var ps = posten(), jetzt = laufend(), er = erledigtVon(ps), rest = ps.length - er;
+    var stufen = SECTIONS.filter(function (s) { return postenVon(s.n).length; }).map(function (s) {
+      var eig = postenVon(s.n), ok = !eig.some(offen);
+      var schritte = s.n !== jetzt ? "" : "<ul>" + Weg.termine(eig).map(function (t) {
+        var tOk = !t.posten.some(offen), d = stand.termine[t.key];
+        return Weg.patient(t).map(function (x) {
+          return '<li class="' + (tOk ? "ok" : "") + '"><b>' + esc(x.title) + (x.zaehne > 1 ? " an " + x.zaehne + " Zähnen" : "") + "</b><span>" + esc(x.text) +
+            "</span><em>" + (tOk ? "Erledigt" : d ? "Ihr Termin: " + tag(d) : "Termin folgt") + "</em></li>";
+        }).join("");
+      }).join("") + "</ul>";
+      return '<div class="ph-st' + (ok ? " ok" : s.n === jetzt ? " jetzt" : "") + '" style="--c:' + s.color + '"><b>' + esc(s.name) + "</b><small>" +
+        (ok ? "geschafft" : s.n === jetzt ? "läuft gerade" : "kommt danach") + "</small>" + schritte + "</div>";
+    }).join("");
+    weg.innerHTML = '<div class="ws-pat"><div class="ws-ph"><div class="ph-hd"><small>Ihr Behandlungsweg</small><b>' +
+      (!ps.length ? "Ihr Plan entsteht gerade" : !rest ? "Geschafft!" : "Noch " + rest + (rest === 1 ? " Behandlung" : " Behandlungen")) +
+      '</b><span class="bar"><i style="width:' + (ps.length ? Math.round(100 * er / ps.length) : 0) + '%"></i></span></div><div class="ph-b">' + stufen +
+      '<div class="ph-st ziel' + (ps.length && !rest ? " ok" : "") + '" style="--c:' + GOAL.color + '"><b>' + GOAL.name + "</b><small>" + GOAL.sub + "</small></div></div></div>" +
+      '<div class="ws-pt"><h2>So sieht es der Patient</h2><p>Nur was Sie übernommen haben, in einfachen Worten und ohne Kosten. Die laufende Stufe steht im Detail, die nächsten nur mit Namen.</p>' +
+      "<p>Das ist eine Vorschau. Es wird nichts an den Patienten geschickt.</p>" +
+      '<button type="button" class="ws-btn ghost" data-ws="view" data-v="weg">Zurück zum Worksheet</button></div></div>';
   }
 
   // ── Takt: Aenderungen an der 01 (Diktat, Klick) nachziehen ─────────────
-  var last = "";
+  var lastZ = null, lastTab = "";
   function tick() {
-    var sig = "";
-    try { sig = JSON.stringify(raw()) + "|" + (Lena01.activeTab ? Lena01.activeTab() : ""); } catch (_) {}
-    if (sig !== last) {
-      last = sig;
-      paintNav(); paintAsk(); paintSug(); paintSlm();
-      if (store.cur === "all" && Lena01.refreshLegend) Lena01.refreshLegend();
+    var z = JSON.stringify(raw()), t = Lena01.activeTab();
+    if (z === lastZ && t === lastTab) return;
+    if (z !== lastZ) {
+      lastZ = z;
+      if (!stand.befundAm && (Lena01.snapshot().count || Object.keys(Lena01.mundMarks()).length)) stand.befundAm = heute();
+      sichern();
+      if (ui.cur === "all") Lena01.refreshLegend();
     }
+    lastTab = t;
+    // Im Worksheet nicht neu malen, waehrend jemand ein Datum eingibt.
+    if (ui.view !== "befund" && weg.contains(document.activeElement)) { paintNav(); return; }
+    paint();
   }
+
+  function einspielen(s) {
+    stand = leer();
+    Object.keys(stand).forEach(function (k) { if (s && s[k]) stand[k] = s[k]; });
+    Lena01.loadTeeth(Object.assign({ mund: { mark: {}, region: {} } }, JSON.parse(gesund), (s && s.zaehne) || {}));
+    lastZ = JSON.stringify(raw());
+  }
+
+  // ── Demo: erfundener Beispielpatient, wird nie gespeichert ─────────────
+  var gesund = "{}";
+  function demoLaden(mitPlan) {
+    einspielen({ befundAm: heute() });
+    Lena01.applyBefund01([
+      { zaehne: [36], befund: "karies", flaechen: ["mesial", "okklusal"] },
+      { zaehne: [37], befund: "karies", flaechen: ["okklusal"] },
+      { zaehne: [46], befund: "insuffizient", flaechen: ["okklusal", "distal"] },
+      { zaehne: [18], befund: "zahn_zerstoert" },
+      { zaehne: [25], befund: "zahn_fehlt" },
+      { zaehne: [31, 32, 41, 42], befund: "zahnstein" },
+      { zaehne: [13, 23], befund: "schliffmarken" },
+      { zaehne: [], befund: "gingivitis", region: "generalisiert" },
+      { zaehne: [], befund: "sb_schnarchen" }, { zaehne: [], befund: "sb_muede" }, { zaehne: [], befund: "sb_blutdruck" },
+    ]);
+    if (mitPlan) {
+      var wahl = ["pzr", "fu-36", "fu-37", "fu-ern-46", "ext-18", "br-25", "kb-schiene", "slm-ueberweisung"];
+      proposals().forEach(function (p) { if (wahl.indexOf(p.id) >= 0) uebernehmen(p); });
+      var d = new Date();
+      d.setDate(d.getDate() + 7);
+      stand.posten.pzr.erledigt = heute();
+      stand.dokumente.pzr = heute();
+      stand.fertig[1] = heute();
+      stand.termine["1-prophylaxe"] = heute();
+      stand.termine["1-kons-3"] = iso(d);
+    }
+    lastZ = JSON.stringify(raw());
+    ui.view = mitPlan ? "weg" : "befund";
+    ui.mode = "hoeren";
+    select(mitPlan ? 1 : "all");
+  }
+
+  Speicher.melden = function (was, wann) {
+    if (!statusEl) return;
+    statusEl.className = was;
+    if (was === "demo") {
+      statusEl.innerHTML = '<span>Demo, erfundener Patient</span><button type="button" data-ws="demo" data-v="neu">Von vorn</button>' +
+        '<button type="button" data-ws="demo" data-v="plan">Mit Plan</button>';
+      return;
+    }
+    var uhr = wann ? " " + new Date(wann).toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" }) : "";
+    statusEl.textContent = { gespeichert: "Gespeichert" + uhr, speichert: "Speichert …", ohne: "Kein Termin, wird nicht gespeichert",
+      ladefehler: "Keine Verbindung. Änderungen werden nicht gespeichert, bitte neu laden.",
+      fehler: "Noch nicht gespeichert, neuer Versuch läuft. Fenster offen lassen.",
+      veraltet: "In einem anderen Fenster geändert, neuer Stand geladen" }[was] || "";
+  };
+  Speicher.veraltet = function (s) { einspielen(s); paint(); };
 
   function boot() {
-    if (!g.Lena01 || !Lena01.setTabFilter) { setTimeout(boot, 150); return; }
+    // perio.js laedt die Grafik asynchron; erst danach gibt es Zaehne.
+    if (!g.Lena01 || !Lena01.setTabFilter || !Lena01.selectTooth(Lena01.getSelected() || 11)) { setTimeout(boot, 120); return; }
     build();
-    // perio.js bootet asynchron (Grafik laden) — Auswahl kurz danach setzen.
-    setTimeout(function () { select(store.cur || "all"); }, 400);
-    setInterval(tick, 1200);
+    gesund = JSON.stringify(raw());
+    Speicher.laden().then(function (s) {
+      if (Speicher.demo) demoLaden(false);
+      else {
+        einspielen(s);
+        // Wer mit laufendem Plan kommt, landet dort, wo es weitergeht.
+        if (posten().length) ui.view = "weg";
+        select(posten().length ? laufend() : "all");
+      }
+      setInterval(tick, 1000);
+    });
   }
-  if (document.readyState === "loading") window.addEventListener("DOMContentLoaded", boot);
+  if (document.readyState === "loading") g.addEventListener("DOMContentLoaded", boot);
   else boot();
 
-  g.Lena01Worksheet = { select: select, sections: SECTIONS };
+  g.Lena01Worksheet = { select: select, sections: SECTIONS, stand: function () { return stand; } };
 })(typeof globalThis !== "undefined" ? globalThis : window);

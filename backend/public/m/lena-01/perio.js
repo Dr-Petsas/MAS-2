@@ -3962,7 +3962,11 @@
     }
     COLS.cols.forEach((c) => { state[c.fdi] = emptyTooth(); });
     try {
-      const raw = JSON.parse(sessionStorage.getItem("lena01.teeth") || "null");
+      // Nur fuer denselben Termin (11.12.2026): sonst stuende der Befund des
+      // vorigen Patienten im naechsten. Das Worksheet laedt selbst (Server).
+      const qp = new URLSearchParams(location.search);
+      const gleich = sessionStorage.getItem("lena01.teethTermin") === (qp.get("appointmentId") || "");
+      const raw = gleich && qp.get("ws") !== "1" ? JSON.parse(sessionStorage.getItem("lena01.teeth") || "null") : null;
       if (raw && typeof raw === "object") loadTeeth01(raw, true);
     } catch (_) {}
     buildTabs();

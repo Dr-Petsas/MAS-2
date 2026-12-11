@@ -106,7 +106,7 @@
     try {
       const resp = await fetch("/treatment/befund01-parse", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: window.Lena01Zugang ? await Lena01Zugang.kopf() : { "Content-Type": "application/json" },
         cache: "no-store",
         body: JSON.stringify({
           clientId: ctx.clientId, locationId: ctx.locationId, appointmentId: ctx.appointmentId,
