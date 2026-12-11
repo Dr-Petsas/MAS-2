@@ -45,7 +45,7 @@
   const onlyNew = new URLSearchParams(location.search).get("neu") === "1";
   const recent = [];
 
-  function showRueckfrage(list, prefix) {
+  function showRueckfrage(list, prefix, ok, sprich) {
     const msg = (list || []).filter(Boolean).join(" ");
     if (!msg) return;
     let el = document.getElementById("l01Rueckfrage");
@@ -59,16 +59,45 @@
       document.body.appendChild(el);
     }
     el.textContent = (prefix || "Lena fragt: ") + msg;
+    el.style.background = ok ? "#e8f6ee" : "#fff8e1";
+    el.style.borderColor = ok ? "#7cc49a" : "#e6c35a";
+    el.style.color = ok ? "#1f5a37" : "#5a4300";
     el.hidden = false;
     clearTimeout(el._t);
     el._t = setTimeout(() => { el.hidden = true; }, 9000);
+    // Laut nur am iPad (Headset). Am Rechner hört das Raummikro mit, dort nur
+    // die Anzeige, sonst landet Lenas Stimme im Transkript.
+    const amIpad = !!(creds() || {}).deviceKey;
     try {
-      if (window.speechSynthesis) {
-        const u = new SpeechSynthesisUtterance(msg);
+      if (amIpad && window.speechSynthesis) {
+        const u = new SpeechSynthesisUtterance(sprich || msg);
         u.lang = "de-DE";
         window.speechSynthesis.speak(u);
       }
     } catch (_) {}
+  }
+
+  // Vorlesen (Michael 11.12.2026): jeder erkannte Befund wird kurz bestätigt,
+  // damit ein falscher Zahn sofort auffällt. Zahnnummern Ziffer für Ziffer
+  // („drei sechs“), wie Zahnärzte sie sagen.
+  const FL_KURZ = { okklusal: "okklusal", mesial: "mesial", distal: "distal", vestibulaer: "vestibulär", lingual_palatinal: "lingual" };
+  function befundLabel(id) {
+    const L = window.PerioLegend && PerioLegend.LEGENDS;
+    if (L) for (const tab of Object.keys(L)) for (const it of L[tab]) if (it.id === id) return it.label;
+    return id;
+  }
+  function vorlesen(list) {
+    const anzeige = [];
+    const sprache = [];
+    list.forEach((b) => {
+      const lab = befundLabel(b.befund);
+      const fl = (b.flaechen || []).map((f) => FL_KURZ[f] || f).join(" ");
+      const zs = (b.zaehne || []);
+      anzeige.push((zs.length ? zs.join(", ") + " " : "") + lab + (fl ? " " + fl : ""));
+      sprache.push((zs.length ? zs.map((z) => String(z).split("").join(" ")).join(", ") + ": " : "") + lab + (fl ? " " + fl : ""));
+    });
+    if (!anzeige.length) return;
+    showRueckfrage([anzeige.join(" · ")], "Eingetragen: ", true, sprache.join(". ") + ".");
   }
 
   async function handleText(ctx, text) {
@@ -94,6 +123,7 @@
         }
         if (list.length && window.Lena01.applyBefund01) window.Lena01.applyBefund01(list);
         if (Array.isArray(data.unklar) && data.unklar.length) showRueckfrage(data.unklar);
+        else if (list.length) vorlesen(list);
         // Abfrage-Modus: „keine / weiter“ versteht das Sprachmodell, nicht ein Muster.
         if (data.steuer === "weiter" && !list.length && window.Lena01Ask && Lena01Ask.isActive()) Lena01Ask.next();
         return;

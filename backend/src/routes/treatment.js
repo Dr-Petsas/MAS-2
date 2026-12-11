@@ -1337,6 +1337,17 @@ router.post("/treatment/befund01-parse", async (req, res) => {
     const ctx = (Array.isArray(req.body?.context) ? req.body.context : [])
       .map((x) => String(x || "").slice(0, 400)).slice(-4);
     const r = await parseBefund01Diktat(text, ctx);
+    // Mitschrift fuer die Messung mit echten Diktaten (Michael 11.12.2026):
+    // Satz + Ergebnis am Termin. Best-effort, blockt die Antwort nicht.
+    apptRef(k.clientId, k.locationId, k.appointmentId).collection("befund01Diktat").add({
+      text,
+      ok: !!r.ok,
+      befunde: r.befunde || [],
+      unklar: r.unklar || [],
+      steuer: r.steuer || "",
+      reason: r.reason || "",
+      createdAt: admin.firestore.FieldValue.serverTimestamp(),
+    }).catch(() => {});
     res.set("Cache-Control", "no-store");
     if (!r.ok) return res.status(502).json(r);
     res.json(r);
