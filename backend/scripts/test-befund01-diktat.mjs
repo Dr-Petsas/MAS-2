@@ -46,6 +46,31 @@ const FAELLE = [
   { t: "Teleskopkronen auf 33 und 43.", e: [F([33], "teleskop"), F([43], "teleskop")] },
 ];
 
+// Zweite Runde (nach der Prompt-Nachbesserung neu geschrieben, vorher nie
+// gegen Qwen gelaufen) — prüft, ob die Nachbesserung nur auswendig gelernt ist.
+const NEU = [
+  { t: "vier sieben okklusal Karies, vier sechs fehlt.", e: [F([47], "karies", ["okklusal"]), F([46], "zahn_fehlt")] },
+  { t: "Fünfzehn hat eine OD Füllung.", e: [F([15], "fuellung", ["okklusal", "distal"])] },
+  { t: "Zwölf Veneer.", e: [F([12], "veneer")] },
+  { t: "34 und 44 sind x.", e: [F([34], "zahn_zerstoert"), F([44], "zahn_zerstoert")] },
+  { t: "An 22 eine Schmelzfraktur.", e: [F([22], "schmelzfraktur")] },
+  { t: "Plaque an allen Unterkiefer-Frontzähnen, also 33 bis 43.", e: [33, 32, 31, 41, 42, 43].map((z) => F([z], "plaque")) },
+  { t: "Implantat regio 46 locker.", e: [F([46], "implantat"), F([46], "imp_lockerung")] },
+  { t: "Bei 16 Furkation, Lockerung zwei.", e: [F([16], "furkation"), F([16], "lockerung")] },
+  { t: "Wurzelstift in 25.", e: [F([25], "wurzelstift")] },
+  { t: "Die Krone auf 36 ist erneuerungsbedürftig.", e: [F([36], "krone"), F([36], "ze_insuffizient")] },
+  { t: "Leukoplakie am Zungenrand.", e: [], hinweis: "ohne Zahn -> Rückfrage" },
+  { t: "Gingivitis generalisiert im Oberkiefer.", e: [], hinweis: "ohne Zahn -> Rückfrage" },
+  { t: "17 Keramikinlay MO.", e: [F([17], "keramikinlay", ["mesial", "okklusal"])] },
+  { t: "21 ist ein Milchzahn, nein Quatsch, 61 ist noch da.", e: [F([61], "milchzahn")] },
+  { t: "Perkussion positiv an 37.", e: [F([37], "perk_plus")] },
+  { t: "Zahn 45 sensibel.", e: [F([45], "sensibilitaet")] },
+  { t: "Im Unterkiefer sind alle Zähne ersetzt.", e: [F([], "alle_ersetzt_uk")] },
+  { t: "Und bei 26 noch mesial Karies.", e: [F([26], "karies", ["mesial"])] },
+  { t: "Das war's mit Kons, keine weiteren.", e: [] },
+  { t: "Abszess vestibulär regio 36.", e: [F([36], "abszess")] },
+];
+
 const sameSet = (a = [], b = []) => a.length === b.length && [...a].sort().join() === [...b].sort().join();
 
 function zerlegen(list) {
@@ -59,11 +84,12 @@ function zerlegen(list) {
 }
 
 const args = process.argv.slice(2);
-const nur = args.includes("--nur") ? Number(args[args.indexOf("--nur") + 1]) : FAELLE.length;
+const SET = args.includes("--neu") ? NEU : FAELLE;
+const nur = args.includes("--nur") ? Number(args[args.indexOf("--nur") + 1]) : SET.length;
 const legend = loadLegend();
 let erwartet = 0; let treffer = 0; let fehlgriffe = 0; let reiterOk = 0;
 const zeilen = [];
-for (const f of FAELLE.slice(0, nur)) {
+for (const f of SET.slice(0, nur)) {
   const t0 = Date.now();
   const r = await parseBefund01Diktat(f.t, []);
   const ms = Date.now() - t0;
