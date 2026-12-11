@@ -1,0 +1,6431 @@
+{
+  "specialtyKey": "dermatologie",
+  "specialtyNameDe": "Dermatologie",
+  "version": 1,
+  "stand": "2026-12-09",
+  "hinweis": "Erster Stand. Einträge aus den genannten Quellen zusammengestellt (je Eintrag die Seite, auf der der Begriff steht); Handelsnamen und Patientenausdrücke ergänzend aus Praxissprache. Fachliche Durchsicht durch eine Dermatologin/einen Dermatologen steht aus. Keine Gebühren, keine Abrechnungsziffern, keine Dosierungen.",
+  "quellen": {
+    "katalog": {
+      "titel": "Pickadoc Fachkatalog Dermatologie (Besuchsgründe)",
+      "url": "docgendaweb/functions/src/data/landingpages-catalog/dermatologie.json"
+    },
+    "dc_5_aminolavulinsaure": {
+      "titel": "DocCheck Flexikon, δ-Aminolävulinsäure",
+      "url": "https://flexikon.doccheck.com/de/5-Aminol%C3%A4vulins%C3%A4ure"
+    },
+    "dc_abcde_regel": {
+      "titel": "DocCheck Flexikon, ABCDE-Regel",
+      "url": "https://flexikon.doccheck.com/de/ABCDE-Regel"
+    },
+    "dc_abrocitinib": {
+      "titel": "DocCheck Flexikon, Abrocitinib",
+      "url": "https://flexikon.doccheck.com/de/Abrocitinib"
+    },
+    "dc_abstrich": {
+      "titel": "DocCheck Flexikon, Abstrich",
+      "url": "https://flexikon.doccheck.com/de/Abstrich"
+    },
+    "dc_abszess": {
+      "titel": "DocCheck Flexikon, Abszess",
+      "url": "https://flexikon.doccheck.com/de/Abszess"
+    },
+    "dc_aciclovir": {
+      "titel": "DocCheck Flexikon, Aciclovir",
+      "url": "https://flexikon.doccheck.com/de/Aciclovir"
+    },
+    "dc_acne_comedonica": {
+      "titel": "DocCheck Flexikon, Acne comedonica",
+      "url": "https://flexikon.doccheck.com/de/Acne_comedonica"
+    },
+    "dc_acne_conglobata": {
+      "titel": "DocCheck Flexikon, Acne conglobata",
+      "url": "https://flexikon.doccheck.com/de/Acne_conglobata"
+    },
+    "dc_acne_inversa": {
+      "titel": "DocCheck Flexikon, Hidradenitis suppurativa",
+      "url": "https://flexikon.doccheck.com/de/Acne_inversa"
+    },
+    "dc_acne_papulopustulosa": {
+      "titel": "DocCheck Flexikon, Acne papulopustulosa",
+      "url": "https://flexikon.doccheck.com/de/Acne_papulopustulosa"
+    },
+    "dc_acne_tarda": {
+      "titel": "DocCheck Flexikon, Acne tarda",
+      "url": "https://flexikon.doccheck.com/de/Acne_tarda"
+    },
+    "dc_acne_vulgaris": {
+      "titel": "DocCheck Flexikon, Acne vulgaris",
+      "url": "https://flexikon.doccheck.com/de/Acne_vulgaris"
+    },
+    "dc_adalimumab": {
+      "titel": "DocCheck Flexikon, Adalimumab",
+      "url": "https://flexikon.doccheck.com/de/Adalimumab"
+    },
+    "dc_adapalen": {
+      "titel": "DocCheck Flexikon, Adapalen",
+      "url": "https://flexikon.doccheck.com/de/Adapalen"
+    },
+    "dc_adrenalin": {
+      "titel": "DocCheck Flexikon, Adrenalin",
+      "url": "https://flexikon.doccheck.com/de/Adrenalin"
+    },
+    "dc_akrolentiginoses_melanom": {
+      "titel": "DocCheck Flexikon, Akrolentiginöses Melanom",
+      "url": "https://flexikon.doccheck.com/de/Akrolentigin%C3%B6ses_Melanom"
+    },
+    "dc_aktinische_keratose": {
+      "titel": "DocCheck Flexikon, Aktinische Keratose",
+      "url": "https://flexikon.doccheck.com/de/Aktinische_Keratose"
+    },
+    "dc_allergie": {
+      "titel": "DocCheck Flexikon, Allergie",
+      "url": "https://flexikon.doccheck.com/de/Allergie"
+    },
+    "dc_alopecia_areata": {
+      "titel": "DocCheck Flexikon, Alopecia areata",
+      "url": "https://flexikon.doccheck.com/de/Alopecia_areata"
+    },
+    "dc_alopezie": {
+      "titel": "DocCheck Flexikon, Alopezie",
+      "url": "https://flexikon.doccheck.com/de/Alopezie"
+    },
+    "dc_aluminiumchlorid": {
+      "titel": "DocCheck Flexikon, Aluminiumchlorid",
+      "url": "https://flexikon.doccheck.com/de/Aluminiumchlorid"
+    },
+    "dc_amorolfin": {
+      "titel": "DocCheck Flexikon, Amorolfin",
+      "url": "https://flexikon.doccheck.com/de/Amorolfin"
+    },
+    "dc_anamnese": {
+      "titel": "DocCheck Flexikon, Anamnese",
+      "url": "https://flexikon.doccheck.com/de/Anamnese"
+    },
+    "dc_androgenetische_alopezie": {
+      "titel": "DocCheck Flexikon, Androgenetische Alopezie",
+      "url": "https://flexikon.doccheck.com/de/Androgenetische_Alopezie"
+    },
+    "dc_angioodem": {
+      "titel": "DocCheck Flexikon, Angioödem",
+      "url": "https://flexikon.doccheck.com/de/Angio%C3%B6dem"
+    },
+    "dc_antiandrogen": {
+      "titel": "DocCheck Flexikon, Antiandrogen",
+      "url": "https://flexikon.doccheck.com/de/Antiandrogen"
+    },
+    "dc_apremilast": {
+      "titel": "DocCheck Flexikon, Apremilast",
+      "url": "https://flexikon.doccheck.com/de/Apremilast"
+    },
+    "dc_arzneimittelexanthem": {
+      "titel": "DocCheck Flexikon, Arzneimittelexanthem",
+      "url": "https://flexikon.doccheck.com/de/Arzneimittelexanthem"
+    },
+    "dc_atopische_dermatitis": {
+      "titel": "DocCheck Flexikon, Neurodermitis",
+      "url": "https://flexikon.doccheck.com/de/Atopische_Dermatitis"
+    },
+    "dc_atrophie": {
+      "titel": "DocCheck Flexikon, Atrophie",
+      "url": "https://flexikon.doccheck.com/de/Atrophie"
+    },
+    "dc_attest": {
+      "titel": "DocCheck Flexikon, Ärztliches Attest",
+      "url": "https://flexikon.doccheck.com/de/Attest"
+    },
+    "dc_auspitz_phanomen": {
+      "titel": "DocCheck Flexikon, Auspitz-Phänomen",
+      "url": "https://flexikon.doccheck.com/de/Auspitz-Ph%C3%A4nomen"
+    },
+    "dc_azelainsaure": {
+      "titel": "DocCheck Flexikon, Azelainsäure",
+      "url": "https://flexikon.doccheck.com/de/Azelains%C3%A4ure"
+    },
+    "dc_braf_inhibitor": {
+      "titel": "DocCheck Flexikon, BRAF-Inhibitor",
+      "url": "https://flexikon.doccheck.com/de/BRAF-Inhibitor"
+    },
+    "dc_balneophototherapie": {
+      "titel": "DocCheck Flexikon, Balneophototherapie",
+      "url": "https://flexikon.doccheck.com/de/Balneophototherapie"
+    },
+    "dc_baricitinib": {
+      "titel": "DocCheck Flexikon, Baricitinib",
+      "url": "https://flexikon.doccheck.com/de/Baricitinib"
+    },
+    "dc_basalzellkarzinom": {
+      "titel": "DocCheck Flexikon, Basalzellkarzinom",
+      "url": "https://flexikon.doccheck.com/de/Basalzellkarzinom"
+    },
+    "dc_benzoylperoxid": {
+      "titel": "DocCheck Flexikon, Benzoylperoxid",
+      "url": "https://flexikon.doccheck.com/de/Benzoylperoxid"
+    },
+    "dc_besenreiservarizen": {
+      "titel": "DocCheck Flexikon, Besenreiservarizen",
+      "url": "https://flexikon.doccheck.com/de/Besenreiservarizen"
+    },
+    "dc_betamethason": {
+      "titel": "DocCheck Flexikon, Betamethason",
+      "url": "https://flexikon.doccheck.com/de/Betamethason"
+    },
+    "dc_bilastin": {
+      "titel": "DocCheck Flexikon, Bilastin",
+      "url": "https://flexikon.doccheck.com/de/Bilastin"
+    },
+    "dc_bimekizumab": {
+      "titel": "DocCheck Flexikon, Bimekizumab",
+      "url": "https://flexikon.doccheck.com/de/Bimekizumab"
+    },
+    "dc_botulinumtoxin": {
+      "titel": "DocCheck Flexikon, Botulinumtoxin",
+      "url": "https://flexikon.doccheck.com/de/Botulinumtoxin"
+    },
+    "dc_brimonidin": {
+      "titel": "DocCheck Flexikon, Brimonidin",
+      "url": "https://flexikon.doccheck.com/de/Brimonidin"
+    },
+    "dc_brivudin": {
+      "titel": "DocCheck Flexikon, Brivudin",
+      "url": "https://flexikon.doccheck.com/de/Brivudin"
+    },
+    "dc_bulla": {
+      "titel": "DocCheck Flexikon, Bulla",
+      "url": "https://flexikon.doccheck.com/de/Bulla"
+    },
+    "dc_bulloses_pemphigoid": {
+      "titel": "DocCheck Flexikon, Bullöses Pemphigoid",
+      "url": "https://flexikon.doccheck.com/de/Bull%C3%B6ses_Pemphigoid"
+    },
+    "dc_co2_laser": {
+      "titel": "DocCheck Flexikon, CO2-Laser",
+      "url": "https://flexikon.doccheck.com/de/CO2-Laser"
+    },
+    "dc_calcipotriol": {
+      "titel": "DocCheck Flexikon, Calcipotriol",
+      "url": "https://flexikon.doccheck.com/de/Calcipotriol"
+    },
+    "dc_candidose": {
+      "titel": "DocCheck Flexikon, Candidiasis",
+      "url": "https://flexikon.doccheck.com/de/Candidose"
+    },
+    "dc_capillitium": {
+      "titel": "DocCheck Flexikon, Capillitium",
+      "url": "https://flexikon.doccheck.com/de/Capillitium"
+    },
+    "dc_cetirizin": {
+      "titel": "DocCheck Flexikon, Cetirizin",
+      "url": "https://flexikon.doccheck.com/de/Cetirizin"
+    },
+    "dc_chronisch_venose_insuffizienz": {
+      "titel": "DocCheck Flexikon, Chronisch-venöse Insuffizienz",
+      "url": "https://flexikon.doccheck.com/de/Chronisch_ven%C3%B6se_Insuffizienz"
+    },
+    "dc_ciclopirox": {
+      "titel": "DocCheck Flexikon, Ciclopirox",
+      "url": "https://flexikon.doccheck.com/de/Ciclopirox"
+    },
+    "dc_ciclosporin": {
+      "titel": "DocCheck Flexikon, Ciclosporin",
+      "url": "https://flexikon.doccheck.com/de/Ciclosporin"
+    },
+    "dc_clark_level": {
+      "titel": "DocCheck Flexikon, Clark-Level",
+      "url": "https://flexikon.doccheck.com/de/Clark-Level"
+    },
+    "dc_clindamycin": {
+      "titel": "DocCheck Flexikon, Clindamycin",
+      "url": "https://flexikon.doccheck.com/de/Clindamycin"
+    },
+    "dc_clobetasol": {
+      "titel": "DocCheck Flexikon, Clobetasol",
+      "url": "https://flexikon.doccheck.com/de/Clobetasol"
+    },
+    "dc_clotrimazol": {
+      "titel": "DocCheck Flexikon, Clotrimazol",
+      "url": "https://flexikon.doccheck.com/de/Clotrimazol"
+    },
+    "dc_condylomata_acuminata": {
+      "titel": "DocCheck Flexikon, Condylomata acuminata",
+      "url": "https://flexikon.doccheck.com/de/Condylomata_acuminata"
+    },
+    "dc_dabrafenib": {
+      "titel": "DocCheck Flexikon, Dabrafenib",
+      "url": "https://flexikon.doccheck.com/de/Dabrafenib"
+    },
+    "dc_depigmentierung": {
+      "titel": "DocCheck Flexikon, Hypopigmentierung",
+      "url": "https://flexikon.doccheck.com/de/Depigmentierung"
+    },
+    "dc_dermatofibrom": {
+      "titel": "DocCheck Flexikon, Dermatofibrom",
+      "url": "https://flexikon.doccheck.com/de/Dermatofibrom"
+    },
+    "dc_dermatology_life_quality_index": {
+      "titel": "DocCheck Flexikon, Dermatology Life Quality Index",
+      "url": "https://flexikon.doccheck.com/de/Dermatology_Life_Quality_Index"
+    },
+    "dc_dermatoskop": {
+      "titel": "DocCheck Flexikon, Dermatoskopie",
+      "url": "https://flexikon.doccheck.com/de/Dermatoskop"
+    },
+    "dc_dermatoskopie": {
+      "titel": "DocCheck Flexikon, Dermatoskopie",
+      "url": "https://flexikon.doccheck.com/de/Dermatoskopie"
+    },
+    "dc_dermis": {
+      "titel": "DocCheck Flexikon, Dermis",
+      "url": "https://flexikon.doccheck.com/de/Dermis"
+    },
+    "dc_desloratadin": {
+      "titel": "DocCheck Flexikon, Desloratadin",
+      "url": "https://flexikon.doccheck.com/de/Desloratadin"
+    },
+    "dc_deucravacitinib": {
+      "titel": "DocCheck Flexikon, Deucravacitinib",
+      "url": "https://flexikon.doccheck.com/de/Deucravacitinib"
+    },
+    "dc_diclofenac": {
+      "titel": "DocCheck Flexikon, Diclofenac",
+      "url": "https://flexikon.doccheck.com/de/Diclofenac"
+    },
+    "dc_dienogest": {
+      "titel": "DocCheck Flexikon, Dienogest",
+      "url": "https://flexikon.doccheck.com/de/Dienogest"
+    },
+    "dc_differentialdiagnose": {
+      "titel": "DocCheck Flexikon, Differentialdiagnose",
+      "url": "https://flexikon.doccheck.com/de/Differentialdiagnose"
+    },
+    "dc_dimetinden": {
+      "titel": "DocCheck Flexikon, Dimetinden",
+      "url": "https://flexikon.doccheck.com/de/Dimetinden"
+    },
+    "dc_dithranol": {
+      "titel": "DocCheck Flexikon, Dithranol",
+      "url": "https://flexikon.doccheck.com/de/Dithranol"
+    },
+    "dc_doxycyclin": {
+      "titel": "DocCheck Flexikon, Doxycyclin",
+      "url": "https://flexikon.doccheck.com/de/Doxycyclin"
+    },
+    "dc_dupilumab": {
+      "titel": "DocCheck Flexikon, Dupilumab",
+      "url": "https://flexikon.doccheck.com/de/Dupilumab"
+    },
+    "dc_dyshidrose": {
+      "titel": "DocCheck Flexikon, Dyshidrotisches Ekzem",
+      "url": "https://flexikon.doccheck.com/de/Dyshidrose"
+    },
+    "dc_dysplastischer_navus": {
+      "titel": "DocCheck Flexikon, Dysplastischer Nävus",
+      "url": "https://flexikon.doccheck.com/de/Dysplastischer_N%C3%A4vus"
+    },
+    "dc_effloreszenz": {
+      "titel": "DocCheck Flexikon, Effloreszenz",
+      "url": "https://flexikon.doccheck.com/de/Effloreszenz"
+    },
+    "dc_ekzem": {
+      "titel": "DocCheck Flexikon, Ekzem",
+      "url": "https://flexikon.doccheck.com/de/Ekzem"
+    },
+    "dc_elektrokauterisation": {
+      "titel": "DocCheck Flexikon, Kauterisation",
+      "url": "https://flexikon.doccheck.com/de/Elektrokauterisation"
+    },
+    "dc_emolliens": {
+      "titel": "DocCheck Flexikon, Emolliens",
+      "url": "https://flexikon.doccheck.com/de/Emolliens"
+    },
+    "dc_epidermis": {
+      "titel": "DocCheck Flexikon, Epidermis",
+      "url": "https://flexikon.doccheck.com/de/Epidermis"
+    },
+    "dc_epidermoidzyste": {
+      "titel": "DocCheck Flexikon, Epidermoidzyste",
+      "url": "https://flexikon.doccheck.com/de/Epidermoidzyste"
+    },
+    "dc_epikutantest": {
+      "titel": "DocCheck Flexikon, Epikutantest",
+      "url": "https://flexikon.doccheck.com/de/Epikutantest"
+    },
+    "dc_erosion": {
+      "titel": "DocCheck Flexikon, Erosion",
+      "url": "https://flexikon.doccheck.com/de/Erosion"
+    },
+    "dc_erysipel": {
+      "titel": "DocCheck Flexikon, Erysipel",
+      "url": "https://flexikon.doccheck.com/de/Erysipel"
+    },
+    "dc_erythem": {
+      "titel": "DocCheck Flexikon, Erythem",
+      "url": "https://flexikon.doccheck.com/de/Erythem"
+    },
+    "dc_erythema_migrans": {
+      "titel": "DocCheck Flexikon, Erythema migrans",
+      "url": "https://flexikon.doccheck.com/de/Erythema_migrans"
+    },
+    "dc_etanercept": {
+      "titel": "DocCheck Flexikon, Etanercept",
+      "url": "https://flexikon.doccheck.com/de/Etanercept"
+    },
+    "dc_exkoriation": {
+      "titel": "DocCheck Flexikon, Exkoriation",
+      "url": "https://flexikon.doccheck.com/de/Exkoriation"
+    },
+    "dc_exzision": {
+      "titel": "DocCheck Flexikon, Exzision",
+      "url": "https://flexikon.doccheck.com/de/Exzision"
+    },
+    "dc_fadenzug": {
+      "titel": "DocCheck Flexikon, Fadenzug",
+      "url": "https://flexikon.doccheck.com/de/Fadenzug"
+    },
+    "dc_falte": {
+      "titel": "DocCheck Flexikon, Falte",
+      "url": "https://flexikon.doccheck.com/de/Falte"
+    },
+    "dc_farbkodierte_duplexsonographie": {
+      "titel": "DocCheck Flexikon, Farbduplexsonographie",
+      "url": "https://flexikon.doccheck.com/de/Farbkodierte_Duplexsonographie"
+    },
+    "dc_feldkanzerisierung": {
+      "titel": "DocCheck Flexikon, Feldkanzerisierung",
+      "url": "https://flexikon.doccheck.com/de/Feldkanzerisierung"
+    },
+    "dc_fexofenadin": {
+      "titel": "DocCheck Flexikon, Fexofenadin",
+      "url": "https://flexikon.doccheck.com/de/Fexofenadin"
+    },
+    "dc_fibroma_pendulans": {
+      "titel": "DocCheck Flexikon, Fibroma molle",
+      "url": "https://flexikon.doccheck.com/de/Fibroma_pendulans"
+    },
+    "dc_finasterid": {
+      "titel": "DocCheck Flexikon, Finasterid",
+      "url": "https://flexikon.doccheck.com/de/Finasterid"
+    },
+    "dc_fluconazol": {
+      "titel": "DocCheck Flexikon, Fluconazol",
+      "url": "https://flexikon.doccheck.com/de/Fluconazol"
+    },
+    "dc_fluorouracil": {
+      "titel": "DocCheck Flexikon, 5-Fluorouracil",
+      "url": "https://flexikon.doccheck.com/de/Fluorouracil"
+    },
+    "dc_follikulitis": {
+      "titel": "DocCheck Flexikon, Follikulitis",
+      "url": "https://flexikon.doccheck.com/de/Follikulitis"
+    },
+    "dc_fumarsaureester": {
+      "titel": "DocCheck Flexikon, Fumarsäure",
+      "url": "https://flexikon.doccheck.com/de/Fumars%C3%A4ureester"
+    },
+    "dc_furunkel": {
+      "titel": "DocCheck Flexikon, Furunkel",
+      "url": "https://flexikon.doccheck.com/de/Furunkel"
+    },
+    "dc_fusidinsaure": {
+      "titel": "DocCheck Flexikon, Fusidinsäure",
+      "url": "https://flexikon.doccheck.com/de/Fusidins%C3%A4ure"
+    },
+    "dc_glukokortikoid": {
+      "titel": "DocCheck Flexikon, Glukokortikoid",
+      "url": "https://flexikon.doccheck.com/de/Glukokortikoid"
+    },
+    "dc_granuloma_anulare": {
+      "titel": "DocCheck Flexikon, Granuloma anulare",
+      "url": "https://flexikon.doccheck.com/de/Granuloma_anulare"
+    },
+    "dc_guselkumab": {
+      "titel": "DocCheck Flexikon, Guselkumab",
+      "url": "https://flexikon.doccheck.com/de/Guselkumab"
+    },
+    "dc_hpv_impfung": {
+      "titel": "DocCheck Flexikon, HPV-Impfstoff",
+      "url": "https://flexikon.doccheck.com/de/HPV-Impfung"
+    },
+    "dc_haarfollikel": {
+      "titel": "DocCheck Flexikon, Haarfollikel",
+      "url": "https://flexikon.doccheck.com/de/Haarfollikel"
+    },
+    "dc_haarzyklus": {
+      "titel": "DocCheck Flexikon, Haarzyklus",
+      "url": "https://flexikon.doccheck.com/de/Haarzyklus"
+    },
+    "dc_harnstoff": {
+      "titel": "DocCheck Flexikon, Harnstoff",
+      "url": "https://flexikon.doccheck.com/de/Harnstoff"
+    },
+    "dc_haut": {
+      "titel": "DocCheck Flexikon, Haut",
+      "url": "https://flexikon.doccheck.com/de/Haut"
+    },
+    "dc_hautanhangsgebilde": {
+      "titel": "DocCheck Flexikon, Hautanhangsgebilde",
+      "url": "https://flexikon.doccheck.com/de/Hautanhangsgebilde"
+    },
+    "dc_hautkrebsscreening": {
+      "titel": "DocCheck Flexikon, Hautkrebsscreening",
+      "url": "https://flexikon.doccheck.com/de/Hautkrebsscreening"
+    },
+    "dc_hautnaht": {
+      "titel": "DocCheck Flexikon, Hautnaht",
+      "url": "https://flexikon.doccheck.com/de/Hautnaht"
+    },
+    "dc_hauttransplantation": {
+      "titel": "DocCheck Flexikon, Hauttransplantation",
+      "url": "https://flexikon.doccheck.com/de/Hauttransplantation"
+    },
+    "dc_hauttyp": {
+      "titel": "DocCheck Flexikon, Hauttyp",
+      "url": "https://flexikon.doccheck.com/de/Hauttyp"
+    },
+    "dc_heparin": {
+      "titel": "DocCheck Flexikon, Heparin",
+      "url": "https://flexikon.doccheck.com/de/Heparin"
+    },
+    "dc_herpes_genitalis": {
+      "titel": "DocCheck Flexikon, Herpes genitalis",
+      "url": "https://flexikon.doccheck.com/de/Herpes_genitalis"
+    },
+    "dc_herpes_simplex": {
+      "titel": "DocCheck Flexikon, Herpes-simplex-Virusinfektion",
+      "url": "https://flexikon.doccheck.com/de/Herpes_simplex"
+    },
+    "dc_herpes_zoster": {
+      "titel": "DocCheck Flexikon, Herpes zoster",
+      "url": "https://flexikon.doccheck.com/de/Herpes_zoster"
+    },
+    "dc_hirsutismus": {
+      "titel": "DocCheck Flexikon, Hirsutismus",
+      "url": "https://flexikon.doccheck.com/de/Hirsutismus"
+    },
+    "dc_histologie": {
+      "titel": "DocCheck Flexikon, Histologie",
+      "url": "https://flexikon.doccheck.com/de/Histologie"
+    },
+    "dc_humanes_papillomavirus": {
+      "titel": "DocCheck Flexikon, Humanes Papillomvirus",
+      "url": "https://flexikon.doccheck.com/de/Humanes_Papillomavirus"
+    },
+    "dc_hyaluronsaure": {
+      "titel": "DocCheck Flexikon, Hyaluronsäure",
+      "url": "https://flexikon.doccheck.com/de/Hyalurons%C3%A4ure"
+    },
+    "dc_hydrocortison": {
+      "titel": "DocCheck Flexikon, Cortisol",
+      "url": "https://flexikon.doccheck.com/de/Hydrocortison"
+    },
+    "dc_hyperhidrose": {
+      "titel": "DocCheck Flexikon, Hyperhidrose",
+      "url": "https://flexikon.doccheck.com/de/Hyperhidrose"
+    },
+    "dc_hyperpigmentierung": {
+      "titel": "DocCheck Flexikon, Hyperpigmentierung",
+      "url": "https://flexikon.doccheck.com/de/Hyperpigmentierung"
+    },
+    "dc_hamangiom": {
+      "titel": "DocCheck Flexikon, Hämangiom",
+      "url": "https://flexikon.doccheck.com/de/H%C3%A4mangiom"
+    },
+    "dc_imiquimod": {
+      "titel": "DocCheck Flexikon, Imiquimod",
+      "url": "https://flexikon.doccheck.com/de/Imiquimod"
+    },
+    "dc_immunglobulin_e": {
+      "titel": "DocCheck Flexikon, Immunglobulin E",
+      "url": "https://flexikon.doccheck.com/de/Immunglobulin_E"
+    },
+    "dc_impetigo_contagiosa": {
+      "titel": "DocCheck Flexikon, Impetigo contagiosa",
+      "url": "https://flexikon.doccheck.com/de/Impetigo_contagiosa"
+    },
+    "dc_insektengiftallergie": {
+      "titel": "DocCheck Flexikon, Insektengiftallergie",
+      "url": "https://flexikon.doccheck.com/de/Insektengiftallergie"
+    },
+    "dc_intertriginos": {
+      "titel": "DocCheck Flexikon, Intertriginös",
+      "url": "https://flexikon.doccheck.com/de/Intertrigin%C3%B6s"
+    },
+    "dc_intertrigo": {
+      "titel": "DocCheck Flexikon, Intertrigo",
+      "url": "https://flexikon.doccheck.com/de/Intertrigo"
+    },
+    "dc_intrakutantest": {
+      "titel": "DocCheck Flexikon, Intrakutantest",
+      "url": "https://flexikon.doccheck.com/de/Intrakutantest"
+    },
+    "dc_ipilimumab": {
+      "titel": "DocCheck Flexikon, Ipilimumab",
+      "url": "https://flexikon.doccheck.com/de/Ipilimumab"
+    },
+    "dc_isotretinoin": {
+      "titel": "DocCheck Flexikon, Isotretinoin",
+      "url": "https://flexikon.doccheck.com/de/Isotretinoin"
+    },
+    "dc_itraconazol": {
+      "titel": "DocCheck Flexikon, Itraconazol",
+      "url": "https://flexikon.doccheck.com/de/Itraconazol"
+    },
+    "dc_ivermectin": {
+      "titel": "DocCheck Flexikon, Ivermectin",
+      "url": "https://flexikon.doccheck.com/de/Ivermectin"
+    },
+    "dc_ixekizumab": {
+      "titel": "DocCheck Flexikon, Ixekizumab",
+      "url": "https://flexikon.doccheck.com/de/Ixekizumab"
+    },
+    "dc_keratinozyt": {
+      "titel": "DocCheck Flexikon, Keratinozyt",
+      "url": "https://flexikon.doccheck.com/de/Keratinozyt"
+    },
+    "dc_keratoakanthom": {
+      "titel": "DocCheck Flexikon, Keratoakanthom",
+      "url": "https://flexikon.doccheck.com/de/Keratoakanthom"
+    },
+    "dc_komedo": {
+      "titel": "DocCheck Flexikon, Komedo",
+      "url": "https://flexikon.doccheck.com/de/Komedo"
+    },
+    "dc_kompressionsstrumpf": {
+      "titel": "DocCheck Flexikon, Kompressionsstrumpf",
+      "url": "https://flexikon.doccheck.com/de/Kompressionsstrumpf"
+    },
+    "dc_kompressionstherapie": {
+      "titel": "DocCheck Flexikon, Kompressionstherapie",
+      "url": "https://flexikon.doccheck.com/de/Kompressionstherapie"
+    },
+    "dc_kontaktekzem": {
+      "titel": "DocCheck Flexikon, Kontaktdermatitis",
+      "url": "https://flexikon.doccheck.com/de/Kontaktekzem"
+    },
+    "dc_kruste": {
+      "titel": "DocCheck Flexikon, Crusta",
+      "url": "https://flexikon.doccheck.com/de/Kruste"
+    },
+    "dc_kryochirurgie": {
+      "titel": "DocCheck Flexikon, Kryochirurgie",
+      "url": "https://flexikon.doccheck.com/de/Kryochirurgie"
+    },
+    "dc_kryotherapie": {
+      "titel": "DocCheck Flexikon, Kryotherapie",
+      "url": "https://flexikon.doccheck.com/de/Kryotherapie"
+    },
+    "dc_krahenfusse": {
+      "titel": "DocCheck Flexikon, Krähenfüße",
+      "url": "https://flexikon.doccheck.com/de/Kr%C3%A4henf%C3%BC%C3%9Fe"
+    },
+    "dc_kumulativ_toxisches_kontaktekzem": {
+      "titel": "DocCheck Flexikon, Chronisches irritatives Kontaktekzem",
+      "url": "https://flexikon.doccheck.com/de/Kumulativ-toxisches_Kontaktekzem"
+    },
+    "dc_kutaner_lupus_erythematodes": {
+      "titel": "DocCheck Flexikon, Kutaner Lupus erythematodes",
+      "url": "https://flexikon.doccheck.com/de/Kutaner_Lupus_erythematodes"
+    },
+    "dc_kutanes_t_zell_lymphom": {
+      "titel": "DocCheck Flexikon, Kutanes T-Zell-Lymphom",
+      "url": "https://flexikon.doccheck.com/de/Kutanes_T-Zell-Lymphom"
+    },
+    "dc_kobner_phanomen": {
+      "titel": "DocCheck Flexikon, Köbner-Phänomen",
+      "url": "https://flexikon.doccheck.com/de/K%C3%B6bner-Ph%C3%A4nomen"
+    },
+    "dc_kurettage": {
+      "titel": "DocCheck Flexikon, Kürettage",
+      "url": "https://flexikon.doccheck.com/de/K%C3%BCrettage"
+    },
+    "dc_kurette": {
+      "titel": "DocCheck Flexikon, Kürette",
+      "url": "https://flexikon.doccheck.com/de/K%C3%BCrette"
+    },
+    "dc_lappenplastik": {
+      "titel": "DocCheck Flexikon, Lappenplastik",
+      "url": "https://flexikon.doccheck.com/de/Lappenplastik"
+    },
+    "dc_laser": {
+      "titel": "DocCheck Flexikon, Laser",
+      "url": "https://flexikon.doccheck.com/de/Laser"
+    },
+    "dc_lasertherapie": {
+      "titel": "DocCheck Flexikon, Lasertherapie",
+      "url": "https://flexikon.doccheck.com/de/Lasertherapie"
+    },
+    "dc_lebrikizumab": {
+      "titel": "DocCheck Flexikon, Lebrikizumab",
+      "url": "https://flexikon.doccheck.com/de/Lebrikizumab"
+    },
+    "dc_lentigo_maligna_melanom": {
+      "titel": "DocCheck Flexikon, Lentigo-maligna-Melanom",
+      "url": "https://flexikon.doccheck.com/de/Lentigo-maligna-Melanom"
+    },
+    "dc_lentigo_maligna": {
+      "titel": "DocCheck Flexikon, Lentigo maligna",
+      "url": "https://flexikon.doccheck.com/de/Lentigo_maligna"
+    },
+    "dc_lentigo_solaris": {
+      "titel": "DocCheck Flexikon, Lentigo senilis",
+      "url": "https://flexikon.doccheck.com/de/Lentigo_solaris"
+    },
+    "dc_levocetirizin": {
+      "titel": "DocCheck Flexikon, Levocetirizin",
+      "url": "https://flexikon.doccheck.com/de/Levocetirizin"
+    },
+    "dc_lichen_planopilaris": {
+      "titel": "DocCheck Flexikon, Lichen planopilaris",
+      "url": "https://flexikon.doccheck.com/de/Lichen_planopilaris"
+    },
+    "dc_lichen_ruber_planus": {
+      "titel": "DocCheck Flexikon, Lichen ruber planus",
+      "url": "https://flexikon.doccheck.com/de/Lichen_ruber_planus"
+    },
+    "dc_lichen_sclerosus": {
+      "titel": "DocCheck Flexikon, Lichen sclerosus",
+      "url": "https://flexikon.doccheck.com/de/Lichen_sclerosus"
+    },
+    "dc_lichenifikation": {
+      "titel": "DocCheck Flexikon, Lichenifikation",
+      "url": "https://flexikon.doccheck.com/de/Lichenifikation"
+    },
+    "dc_lichtreflexionsrheographie": {
+      "titel": "DocCheck Flexikon, Lichtreflexrheographie",
+      "url": "https://flexikon.doccheck.com/de/Lichtreflexionsrheographie"
+    },
+    "dc_lichtschutzfaktor": {
+      "titel": "DocCheck Flexikon, Lichtschutzfaktor",
+      "url": "https://flexikon.doccheck.com/de/Lichtschutzfaktor"
+    },
+    "dc_lichttherapie": {
+      "titel": "DocCheck Flexikon, Lichttherapie",
+      "url": "https://flexikon.doccheck.com/de/Lichttherapie"
+    },
+    "dc_lipom": {
+      "titel": "DocCheck Flexikon, Lipom",
+      "url": "https://flexikon.doccheck.com/de/Lipom"
+    },
+    "dc_lipodem": {
+      "titel": "DocCheck Flexikon, Lipödem",
+      "url": "https://flexikon.doccheck.com/de/Lip%C3%B6dem"
+    },
+    "dc_lokalanasthesie": {
+      "titel": "DocCheck Flexikon, Lokalanästhesie",
+      "url": "https://flexikon.doccheck.com/de/Lokalan%C3%A4sthesie"
+    },
+    "dc_lymphodem": {
+      "titel": "DocCheck Flexikon, Lymphödem",
+      "url": "https://flexikon.doccheck.com/de/Lymph%C3%B6dem"
+    },
+    "dc_macula": {
+      "titel": "DocCheck Flexikon, Macula",
+      "url": "https://flexikon.doccheck.com/de/Macula"
+    },
+    "dc_malignes_melanom": {
+      "titel": "DocCheck Flexikon, Malignes Melanom",
+      "url": "https://flexikon.doccheck.com/de/Malignes_Melanom"
+    },
+    "dc_melanin": {
+      "titel": "DocCheck Flexikon, Melanin",
+      "url": "https://flexikon.doccheck.com/de/Melanin"
+    },
+    "dc_melanozyt": {
+      "titel": "DocCheck Flexikon, Melanozyt",
+      "url": "https://flexikon.doccheck.com/de/Melanozyt"
+    },
+    "dc_melanozytarer_navus": {
+      "titel": "DocCheck Flexikon, Melanozytärer Nävus",
+      "url": "https://flexikon.doccheck.com/de/Melanozyt%C3%A4rer_N%C3%A4vus"
+    },
+    "dc_melasma": {
+      "titel": "DocCheck Flexikon, Hyperpigmentierung",
+      "url": "https://flexikon.doccheck.com/de/Melasma"
+    },
+    "dc_merkelzellkarzinom": {
+      "titel": "DocCheck Flexikon, Merkelzellkarzinom",
+      "url": "https://flexikon.doccheck.com/de/Merkelzellkarzinom"
+    },
+    "dc_methotrexat": {
+      "titel": "DocCheck Flexikon, Methotrexat",
+      "url": "https://flexikon.doccheck.com/de/Methotrexat"
+    },
+    "dc_metronidazol": {
+      "titel": "DocCheck Flexikon, Metronidazol",
+      "url": "https://flexikon.doccheck.com/de/Metronidazol"
+    },
+    "dc_microneedling": {
+      "titel": "DocCheck Flexikon, Microneedling",
+      "url": "https://flexikon.doccheck.com/de/Microneedling"
+    },
+    "dc_minocyclin": {
+      "titel": "DocCheck Flexikon, Minocyclin",
+      "url": "https://flexikon.doccheck.com/de/Minocyclin"
+    },
+    "dc_minoxidil": {
+      "titel": "DocCheck Flexikon, Minoxidil",
+      "url": "https://flexikon.doccheck.com/de/Minoxidil"
+    },
+    "dc_mohs_chirurgie": {
+      "titel": "DocCheck Flexikon, Mohs-Chirurgie",
+      "url": "https://flexikon.doccheck.com/de/Mohs-Chirurgie"
+    },
+    "dc_molluscum_contagiosum": {
+      "titel": "DocCheck Flexikon, Molluscum contagiosum",
+      "url": "https://flexikon.doccheck.com/de/Molluscum_contagiosum"
+    },
+    "dc_mometason": {
+      "titel": "DocCheck Flexikon, Mometason",
+      "url": "https://flexikon.doccheck.com/de/Mometason"
+    },
+    "dc_morbus_bowen": {
+      "titel": "DocCheck Flexikon, Morbus Bowen",
+      "url": "https://flexikon.doccheck.com/de/Morbus_Bowen"
+    },
+    "dc_mupirocin": {
+      "titel": "DocCheck Flexikon, Mupirocin",
+      "url": "https://flexikon.doccheck.com/de/Mupirocin"
+    },
+    "dc_naevus": {
+      "titel": "DocCheck Flexikon, Nävus",
+      "url": "https://flexikon.doccheck.com/de/Naevus"
+    },
+    "dc_nagel": {
+      "titel": "DocCheck Flexikon, Nagel",
+      "url": "https://flexikon.doccheck.com/de/Nagel"
+    },
+    "dc_nagelfalz": {
+      "titel": "DocCheck Flexikon, Nagelfalz",
+      "url": "https://flexikon.doccheck.com/de/Nagelfalz"
+    },
+    "dc_nagelmatrix": {
+      "titel": "DocCheck Flexikon, Nagelmatrix",
+      "url": "https://flexikon.doccheck.com/de/Nagelmatrix"
+    },
+    "dc_nagelplatte": {
+      "titel": "DocCheck Flexikon, Nagelplatte",
+      "url": "https://flexikon.doccheck.com/de/Nagelplatte"
+    },
+    "dc_nagelpsoriasis": {
+      "titel": "DocCheck Flexikon, Nagelpsoriasis",
+      "url": "https://flexikon.doccheck.com/de/Nagelpsoriasis"
+    },
+    "dc_nahrungsmittelallergie": {
+      "titel": "DocCheck Flexikon, Nahrungsmittelallergie",
+      "url": "https://flexikon.doccheck.com/de/Nahrungsmittelallergie"
+    },
+    "dc_nahtmaterial": {
+      "titel": "DocCheck Flexikon, Nahtmaterial",
+      "url": "https://flexikon.doccheck.com/de/Nahtmaterial"
+    },
+    "dc_narbe": {
+      "titel": "DocCheck Flexikon, Narbe",
+      "url": "https://flexikon.doccheck.com/de/Narbe"
+    },
+    "dc_nativpraparat": {
+      "titel": "DocCheck Flexikon, Nativpräparat",
+      "url": "https://flexikon.doccheck.com/de/Nativpr%C3%A4parat"
+    },
+    "dc_nikolski_phanomen": {
+      "titel": "DocCheck Flexikon, Nikolski-Phänomen",
+      "url": "https://flexikon.doccheck.com/de/Nikolski-Ph%C3%A4nomen"
+    },
+    "dc_nivolumab": {
+      "titel": "DocCheck Flexikon, Nivolumab",
+      "url": "https://flexikon.doccheck.com/de/Nivolumab"
+    },
+    "dc_nodulares_melanom": {
+      "titel": "DocCheck Flexikon, Noduläres malignes Melanom",
+      "url": "https://flexikon.doccheck.com/de/Nodul%C3%A4res_Melanom"
+    },
+    "dc_nodus": {
+      "titel": "DocCheck Flexikon, Nodus",
+      "url": "https://flexikon.doccheck.com/de/Nodus"
+    },
+    "dc_ohne_befund": {
+      "titel": "DocCheck Flexikon, O.B.",
+      "url": "https://flexikon.doccheck.com/de/Ohne_Befund"
+    },
+    "dc_omalizumab": {
+      "titel": "DocCheck Flexikon, Omalizumab",
+      "url": "https://flexikon.doccheck.com/de/Omalizumab"
+    },
+    "dc_onycholyse": {
+      "titel": "DocCheck Flexikon, Onycholyse",
+      "url": "https://flexikon.doccheck.com/de/Onycholyse"
+    },
+    "dc_onychomykose": {
+      "titel": "DocCheck Flexikon, Onychomykose",
+      "url": "https://flexikon.doccheck.com/de/Onychomykose"
+    },
+    "dc_orales_kontrazeptivum": {
+      "titel": "DocCheck Flexikon, Orales Kontrazeptivum",
+      "url": "https://flexikon.doccheck.com/de/Orales_Kontrazeptivum"
+    },
+    "dc_puva": {
+      "titel": "DocCheck Flexikon, PUVA",
+      "url": "https://flexikon.doccheck.com/de/PUVA"
+    },
+    "dc_papel": {
+      "titel": "DocCheck Flexikon, Papel",
+      "url": "https://flexikon.doccheck.com/de/Papel"
+    },
+    "dc_paronychie": {
+      "titel": "DocCheck Flexikon, Paronychie",
+      "url": "https://flexikon.doccheck.com/de/Paronychie"
+    },
+    "dc_pediculosis": {
+      "titel": "DocCheck Flexikon, Pedikulose",
+      "url": "https://flexikon.doccheck.com/de/Pediculosis"
+    },
+    "dc_peeling": {
+      "titel": "DocCheck Flexikon, Peeling",
+      "url": "https://flexikon.doccheck.com/de/Peeling"
+    },
+    "dc_pembrolizumab": {
+      "titel": "DocCheck Flexikon, Pembrolizumab",
+      "url": "https://flexikon.doccheck.com/de/Pembrolizumab"
+    },
+    "dc_pemphigus_vulgaris": {
+      "titel": "DocCheck Flexikon, Pemphigus vulgaris",
+      "url": "https://flexikon.doccheck.com/de/Pemphigus_vulgaris"
+    },
+    "dc_periorale_dermatitis": {
+      "titel": "DocCheck Flexikon, Periorale Dermatitis",
+      "url": "https://flexikon.doccheck.com/de/Periorale_Dermatitis"
+    },
+    "dc_permethrin": {
+      "titel": "DocCheck Flexikon, Permethrin",
+      "url": "https://flexikon.doccheck.com/de/Permethrin"
+    },
+    "dc_photodynamische_therapie": {
+      "titel": "DocCheck Flexikon, Photodynamische Therapie",
+      "url": "https://flexikon.doccheck.com/de/Photodynamische_Therapie"
+    },
+    "dc_pilzkultur": {
+      "titel": "DocCheck Flexikon, Pilzkultur",
+      "url": "https://flexikon.doccheck.com/de/Pilzkultur"
+    },
+    "dc_pimecrolimus": {
+      "titel": "DocCheck Flexikon, Pimecrolimus",
+      "url": "https://flexikon.doccheck.com/de/Pimecrolimus"
+    },
+    "dc_pityriasis_versicolor": {
+      "titel": "DocCheck Flexikon, Pityriasis versicolor",
+      "url": "https://flexikon.doccheck.com/de/Pityriasis_versicolor"
+    },
+    "dc_plaque": {
+      "titel": "DocCheck Flexikon, Plaque",
+      "url": "https://flexikon.doccheck.com/de/Plaque"
+    },
+    "dc_plattenepithelkarzinom_der_haut": {
+      "titel": "DocCheck Flexikon, Kutanes Plattenepithelkarzinom",
+      "url": "https://flexikon.doccheck.com/de/Plattenepithelkarzinom_der_Haut"
+    },
+    "dc_polidocanol": {
+      "titel": "DocCheck Flexikon, Polidocanol",
+      "url": "https://flexikon.doccheck.com/de/Polidocanol"
+    },
+    "dc_postherpetische_neuralgie": {
+      "titel": "DocCheck Flexikon, Post-Zoster-Neuralgie",
+      "url": "https://flexikon.doccheck.com/de/Postherpetische_Neuralgie"
+    },
+    "dc_prednicarbat": {
+      "titel": "DocCheck Flexikon, Prednicarbat",
+      "url": "https://flexikon.doccheck.com/de/Prednicarbat"
+    },
+    "dc_prednisolon": {
+      "titel": "DocCheck Flexikon, Prednisolon",
+      "url": "https://flexikon.doccheck.com/de/Prednisolon"
+    },
+    "dc_pricktest": {
+      "titel": "DocCheck Flexikon, Prick-Test",
+      "url": "https://flexikon.doccheck.com/de/Pricktest"
+    },
+    "dc_probeexzision": {
+      "titel": "DocCheck Flexikon, Probeexzision",
+      "url": "https://flexikon.doccheck.com/de/Probeexzision"
+    },
+    "dc_provokationstest": {
+      "titel": "DocCheck Flexikon, Provokationstest",
+      "url": "https://flexikon.doccheck.com/de/Provokationstest"
+    },
+    "dc_pruritus": {
+      "titel": "DocCheck Flexikon, Pruritus",
+      "url": "https://flexikon.doccheck.com/de/Pruritus"
+    },
+    "dc_pradilektionsstelle": {
+      "titel": "DocCheck Flexikon, Prädilektionsstelle",
+      "url": "https://flexikon.doccheck.com/de/Pr%C3%A4dilektionsstelle"
+    },
+    "dc_psoriasis_area_and_severity_index": {
+      "titel": "DocCheck Flexikon, Psoriasis Area and Severity Index",
+      "url": "https://flexikon.doccheck.com/de/Psoriasis_Area_and_Severity_Index"
+    },
+    "dc_psoriasis_vulgaris": {
+      "titel": "DocCheck Flexikon, Psoriasis vulgaris",
+      "url": "https://flexikon.doccheck.com/de/Psoriasis_vulgaris"
+    },
+    "dc_psoriasisarthritis": {
+      "titel": "DocCheck Flexikon, Psoriasisarthritis",
+      "url": "https://flexikon.doccheck.com/de/Psoriasisarthritis"
+    },
+    "dc_pustel": {
+      "titel": "DocCheck Flexikon, Pustel",
+      "url": "https://flexikon.doccheck.com/de/Pustel"
+    },
+    "dc_quaddel": {
+      "titel": "DocCheck Flexikon, Quaddel",
+      "url": "https://flexikon.doccheck.com/de/Quaddel"
+    },
+    "dc_r_klassifikation": {
+      "titel": "DocCheck Flexikon, R-Klassifikation",
+      "url": "https://flexikon.doccheck.com/de/R-Klassifikation"
+    },
+    "dc_radio_allergo_sorbent_test": {
+      "titel": "DocCheck Flexikon, Radio-Allergo-Sorbent-Test",
+      "url": "https://flexikon.doccheck.com/de/Radio-Allergo-Sorbent-Test"
+    },
+    "dc_radiofrequenzablation": {
+      "titel": "DocCheck Flexikon, Radiofrequenzablation",
+      "url": "https://flexikon.doccheck.com/de/Radiofrequenzablation"
+    },
+    "dc_rezept": {
+      "titel": "DocCheck Flexikon, Rezept",
+      "url": "https://flexikon.doccheck.com/de/Rezept"
+    },
+    "dc_rezidiv": {
+      "titel": "DocCheck Flexikon, Rezidiv",
+      "url": "https://flexikon.doccheck.com/de/Rezidiv"
+    },
+    "dc_rhagade": {
+      "titel": "DocCheck Flexikon, Rhagade",
+      "url": "https://flexikon.doccheck.com/de/Rhagade"
+    },
+    "dc_rhinokonjunktivitis": {
+      "titel": "DocCheck Flexikon, Rhinokonjunktivitis",
+      "url": "https://flexikon.doccheck.com/de/Rhinokonjunktivitis"
+    },
+    "dc_rhinophym": {
+      "titel": "DocCheck Flexikon, Rhinophym",
+      "url": "https://flexikon.doccheck.com/de/Rhinophym"
+    },
+    "dc_risankizumab": {
+      "titel": "DocCheck Flexikon, Risankizumab",
+      "url": "https://flexikon.doccheck.com/de/Risankizumab"
+    },
+    "dc_ritlecitinib": {
+      "titel": "DocCheck Flexikon, Ritlecitinib",
+      "url": "https://flexikon.doccheck.com/de/Ritlecitinib"
+    },
+    "dc_rosazea": {
+      "titel": "DocCheck Flexikon, Rosazea",
+      "url": "https://flexikon.doccheck.com/de/Rosazea"
+    },
+    "dc_rupatadin": {
+      "titel": "DocCheck Flexikon, Rupatadin",
+      "url": "https://flexikon.doccheck.com/de/Rupatadin"
+    },
+    "dc_s100": {
+      "titel": "DocCheck Flexikon, S-100-Protein",
+      "url": "https://flexikon.doccheck.com/de/S100"
+    },
+    "dc_scorad": {
+      "titel": "DocCheck Flexikon, SCORAD",
+      "url": "https://flexikon.doccheck.com/de/SCORAD"
+    },
+    "dc_salicylsaure": {
+      "titel": "DocCheck Flexikon, Salicylsäure",
+      "url": "https://flexikon.doccheck.com/de/Salicyls%C3%A4ure"
+    },
+    "dc_schweissdruse": {
+      "titel": "DocCheck Flexikon, Schweißdrüse",
+      "url": "https://flexikon.doccheck.com/de/Schwei%C3%9Fdr%C3%BCse"
+    },
+    "dc_scratchtest": {
+      "titel": "DocCheck Flexikon, Scratch-Test",
+      "url": "https://flexikon.doccheck.com/de/Scratchtest"
+    },
+    "dc_seborrhoische_keratose": {
+      "titel": "DocCheck Flexikon, Seborrhoische Keratose",
+      "url": "https://flexikon.doccheck.com/de/Seborrhoische_Keratose"
+    },
+    "dc_seborrhoisches_ekzem": {
+      "titel": "DocCheck Flexikon, Seborrhoisches Ekzem",
+      "url": "https://flexikon.doccheck.com/de/Seborrhoisches_Ekzem"
+    },
+    "dc_secukinumab": {
+      "titel": "DocCheck Flexikon, Secukinumab",
+      "url": "https://flexikon.doccheck.com/de/Secukinumab"
+    },
+    "dc_sentinel_lymphonodektomie": {
+      "titel": "DocCheck Flexikon, Sentinel-Lymphonodektomie",
+      "url": "https://flexikon.doccheck.com/de/Sentinel-Lymphonodektomie"
+    },
+    "dc_shave_exzision": {
+      "titel": "DocCheck Flexikon, Horizontalexzision",
+      "url": "https://flexikon.doccheck.com/de/Shave-Exzision"
+    },
+    "dc_sicherheitsabstand": {
+      "titel": "DocCheck Flexikon, Sicherheitsabstand",
+      "url": "https://flexikon.doccheck.com/de/Sicherheitsabstand"
+    },
+    "dc_skabies": {
+      "titel": "DocCheck Flexikon, Skabies",
+      "url": "https://flexikon.doccheck.com/de/Skabies"
+    },
+    "dc_skalpell": {
+      "titel": "DocCheck Flexikon, Skalpell",
+      "url": "https://flexikon.doccheck.com/de/Skalpell"
+    },
+    "dc_sklerodermie": {
+      "titel": "DocCheck Flexikon, Sklerodermie",
+      "url": "https://flexikon.doccheck.com/de/Sklerodermie"
+    },
+    "dc_sklerotherapie": {
+      "titel": "DocCheck Flexikon, Sklerotherapie",
+      "url": "https://flexikon.doccheck.com/de/Sklerotherapie"
+    },
+    "dc_sonnenschutzmittel": {
+      "titel": "DocCheck Flexikon, Sonnenschutzmittel",
+      "url": "https://flexikon.doccheck.com/de/Sonnenschutzmittel"
+    },
+    "dc_sonografie": {
+      "titel": "DocCheck Flexikon, Sonografie",
+      "url": "https://flexikon.doccheck.com/de/Sonografie"
+    },
+    "dc_spalthauttransplantat": {
+      "titel": "DocCheck Flexikon, Spalthaut",
+      "url": "https://flexikon.doccheck.com/de/Spalthauttransplantat"
+    },
+    "dc_spironolacton": {
+      "titel": "DocCheck Flexikon, Spironolacton",
+      "url": "https://flexikon.doccheck.com/de/Spironolacton"
+    },
+    "dc_squama": {
+      "titel": "DocCheck Flexikon, Squama",
+      "url": "https://flexikon.doccheck.com/de/Squama"
+    },
+    "dc_stanzbiopsie": {
+      "titel": "DocCheck Flexikon, Stanzbiopsie",
+      "url": "https://flexikon.doccheck.com/de/Stanzbiopsie"
+    },
+    "dc_stauungsdermatitis": {
+      "titel": "DocCheck Flexikon, Stauungsdermatitis",
+      "url": "https://flexikon.doccheck.com/de/Stauungsdermatitis"
+    },
+    "dc_stratum_basale": {
+      "titel": "DocCheck Flexikon, Stratum basale",
+      "url": "https://flexikon.doccheck.com/de/Stratum_basale"
+    },
+    "dc_stratum_corneum": {
+      "titel": "DocCheck Flexikon, Stratum corneum",
+      "url": "https://flexikon.doccheck.com/de/Stratum_corneum"
+    },
+    "dc_subkutis": {
+      "titel": "DocCheck Flexikon, Subcutis",
+      "url": "https://flexikon.doccheck.com/de/Subkutis"
+    },
+    "dc_subunguales_hamatom": {
+      "titel": "DocCheck Flexikon, Subunguales Hämatom",
+      "url": "https://flexikon.doccheck.com/de/Subunguales_H%C3%A4matom"
+    },
+    "dc_superfiziell_spreitendes_melanom": {
+      "titel": "DocCheck Flexikon, Superfiziell spreitendes Melanom",
+      "url": "https://flexikon.doccheck.com/de/Superfiziell_spreitendes_Melanom"
+    },
+    "dc_saureschutzmantel": {
+      "titel": "DocCheck Flexikon, Säureschutzmantel",
+      "url": "https://flexikon.doccheck.com/de/S%C3%A4ureschutzmantel"
+    },
+    "dc_tnm_klassifikation": {
+      "titel": "DocCheck Flexikon, TNM-Klassifikation",
+      "url": "https://flexikon.doccheck.com/de/TNM-Klassifikation"
+    },
+    "dc_tacrolimus": {
+      "titel": "DocCheck Flexikon, Tacrolimus",
+      "url": "https://flexikon.doccheck.com/de/Tacrolimus"
+    },
+    "dc_talg": {
+      "titel": "DocCheck Flexikon, Talg",
+      "url": "https://flexikon.doccheck.com/de/Talg"
+    },
+    "dc_talgdruse": {
+      "titel": "DocCheck Flexikon, Talgdrüse",
+      "url": "https://flexikon.doccheck.com/de/Talgdr%C3%BCse"
+    },
+    "dc_teleangiektasie": {
+      "titel": "DocCheck Flexikon, Teleangiektasie",
+      "url": "https://flexikon.doccheck.com/de/Teleangiektasie"
+    },
+    "dc_telogenes_effluvium": {
+      "titel": "DocCheck Flexikon, Telogenes Effluvium",
+      "url": "https://flexikon.doccheck.com/de/Telogenes_Effluvium"
+    },
+    "dc_terbinafin": {
+      "titel": "DocCheck Flexikon, Terbinafin",
+      "url": "https://flexikon.doccheck.com/de/Terbinafin"
+    },
+    "dc_thrombophlebitis": {
+      "titel": "DocCheck Flexikon, Thrombophlebitis",
+      "url": "https://flexikon.doccheck.com/de/Thrombophlebitis"
+    },
+    "dc_thrombozytenreiches_plasma": {
+      "titel": "DocCheck Flexikon, Thrombozytenreiches Plasma",
+      "url": "https://flexikon.doccheck.com/de/Thrombozytenreiches_Plasma"
+    },
+    "dc_tiefe_venenthrombose": {
+      "titel": "DocCheck Flexikon, Tiefe Venenthrombose",
+      "url": "https://flexikon.doccheck.com/de/Tiefe_Venenthrombose"
+    },
+    "dc_tildrakizumab": {
+      "titel": "DocCheck Flexikon, Tildrakizumab",
+      "url": "https://flexikon.doccheck.com/de/Tildrakizumab"
+    },
+    "dc_tinea": {
+      "titel": "DocCheck Flexikon, Tinea",
+      "url": "https://flexikon.doccheck.com/de/Tinea"
+    },
+    "dc_tinea_capitis": {
+      "titel": "DocCheck Flexikon, Tinea capitis",
+      "url": "https://flexikon.doccheck.com/de/Tinea_capitis"
+    },
+    "dc_tinea_corporis": {
+      "titel": "DocCheck Flexikon, Tinea corporis",
+      "url": "https://flexikon.doccheck.com/de/Tinea_corporis"
+    },
+    "dc_tinea_pedis": {
+      "titel": "DocCheck Flexikon, Tinea pedis",
+      "url": "https://flexikon.doccheck.com/de/Tinea_pedis"
+    },
+    "dc_tirbanibulin": {
+      "titel": "DocCheck Flexikon, Tirbanibulin",
+      "url": "https://flexikon.doccheck.com/de/Tirbanibulin"
+    },
+    "dc_tralokinumab": {
+      "titel": "DocCheck Flexikon, Tralokinumab",
+      "url": "https://flexikon.doccheck.com/de/Tralokinumab"
+    },
+    "dc_tretinoin": {
+      "titel": "DocCheck Flexikon, Tretinoin",
+      "url": "https://flexikon.doccheck.com/de/Tretinoin"
+    },
+    "dc_trichogramm": {
+      "titel": "DocCheck Flexikon, Trichogramm",
+      "url": "https://flexikon.doccheck.com/de/Trichogramm"
+    },
+    "dc_trichoskopie": {
+      "titel": "DocCheck Flexikon, Trichoskopie",
+      "url": "https://flexikon.doccheck.com/de/Trichoskopie"
+    },
+    "dc_tryptase": {
+      "titel": "DocCheck Flexikon, Tryptase",
+      "url": "https://flexikon.doccheck.com/de/Tryptase"
+    },
+    "dc_tumordicke_nach_breslow": {
+      "titel": "DocCheck Flexikon, Breslow-Level",
+      "url": "https://flexikon.doccheck.com/de/Tumordicke_nach_Breslow"
+    },
+    "dc_typ_i_allergie": {
+      "titel": "DocCheck Flexikon, Typ-I-Allergie",
+      "url": "https://flexikon.doccheck.com/de/Typ-I-Allergie"
+    },
+    "dc_typ_iv_allergie": {
+      "titel": "DocCheck Flexikon, Typ-IV-Allergie",
+      "url": "https://flexikon.doccheck.com/de/Typ-IV-Allergie"
+    },
+    "dc_ulcus": {
+      "titel": "DocCheck Flexikon, Ulkus",
+      "url": "https://flexikon.doccheck.com/de/Ulcus"
+    },
+    "dc_ulcus_cruris": {
+      "titel": "DocCheck Flexikon, Ulcus cruris",
+      "url": "https://flexikon.doccheck.com/de/Ulcus_cruris"
+    },
+    "dc_unguis_incarnatus": {
+      "titel": "DocCheck Flexikon, Unguis incarnatus",
+      "url": "https://flexikon.doccheck.com/de/Unguis_incarnatus"
+    },
+    "dc_upadacitinib": {
+      "titel": "DocCheck Flexikon, Upadacitinib",
+      "url": "https://flexikon.doccheck.com/de/Upadacitinib"
+    },
+    "dc_urtikaria": {
+      "titel": "DocCheck Flexikon, Urtikaria",
+      "url": "https://flexikon.doccheck.com/de/Urtikaria"
+    },
+    "dc_ustekinumab": {
+      "titel": "DocCheck Flexikon, Ustekinumab",
+      "url": "https://flexikon.doccheck.com/de/Ustekinumab"
+    },
+    "dc_valaciclovir": {
+      "titel": "DocCheck Flexikon, Valaciclovir",
+      "url": "https://flexikon.doccheck.com/de/Valaciclovir"
+    },
+    "dc_varikose": {
+      "titel": "DocCheck Flexikon, Varikosis",
+      "url": "https://flexikon.doccheck.com/de/Varikose"
+    },
+    "dc_varizellen": {
+      "titel": "DocCheck Flexikon, Varizellen",
+      "url": "https://flexikon.doccheck.com/de/Varizellen"
+    },
+    "dc_vemurafenib": {
+      "titel": "DocCheck Flexikon, Vemurafenib",
+      "url": "https://flexikon.doccheck.com/de/Vemurafenib"
+    },
+    "dc_venenstripping": {
+      "titel": "DocCheck Flexikon, Venenstripping",
+      "url": "https://flexikon.doccheck.com/de/Venenstripping"
+    },
+    "dc_verdacht_auf": {
+      "titel": "DocCheck Flexikon, Verdacht auf",
+      "url": "https://flexikon.doccheck.com/de/Verdacht_auf"
+    },
+    "dc_vernarbende_alopezie": {
+      "titel": "DocCheck Flexikon, Narbenalopezie",
+      "url": "https://flexikon.doccheck.com/de/Vernarbende_Alopezie"
+    },
+    "dc_verruca_plantaris": {
+      "titel": "DocCheck Flexikon, Plantarwarze",
+      "url": "https://flexikon.doccheck.com/de/Verruca_plantaris"
+    },
+    "dc_verruca_vulgaris": {
+      "titel": "DocCheck Flexikon, Verruca vulgaris",
+      "url": "https://flexikon.doccheck.com/de/Verruca_vulgaris"
+    },
+    "dc_vesikel": {
+      "titel": "DocCheck Flexikon, Vesikel",
+      "url": "https://flexikon.doccheck.com/de/Vesikel"
+    },
+    "dc_vismodegib": {
+      "titel": "DocCheck Flexikon, Vismodegib",
+      "url": "https://flexikon.doccheck.com/de/Vismodegib"
+    },
+    "dc_vitiligo": {
+      "titel": "DocCheck Flexikon, Vitiligo",
+      "url": "https://flexikon.doccheck.com/de/Vitiligo"
+    },
+    "dc_wood_lampe": {
+      "titel": "DocCheck Flexikon, Wood-Lampe",
+      "url": "https://flexikon.doccheck.com/de/Wood-Lampe"
+    },
+    "dc_wundnaht": {
+      "titel": "DocCheck Flexikon, Wundnaht",
+      "url": "https://flexikon.doccheck.com/de/Wundnaht"
+    },
+    "dc_wundnahtstreifen": {
+      "titel": "DocCheck Flexikon, Wundnahtstreifen",
+      "url": "https://flexikon.doccheck.com/de/Wundnahtstreifen"
+    },
+    "dc_wundversorgung": {
+      "titel": "DocCheck Flexikon, Wundversorgung",
+      "url": "https://flexikon.doccheck.com/de/Wundversorgung"
+    },
+    "dc_wachterlymphknoten": {
+      "titel": "DocCheck Flexikon, Wächterlymphknoten",
+      "url": "https://flexikon.doccheck.com/de/W%C3%A4chterlymphknoten"
+    },
+    "dc_xerosis_cutis": {
+      "titel": "DocCheck Flexikon, Xerodermie",
+      "url": "https://flexikon.doccheck.com/de/Xerosis_cutis"
+    },
+    "dc_zornesfalte": {
+      "titel": "DocCheck Flexikon, Zornesfalte",
+      "url": "https://flexikon.doccheck.com/de/Zornesfalte"
+    },
+    "dc_zustand_nach": {
+      "titel": "DocCheck Flexikon, Zustand nach",
+      "url": "https://flexikon.doccheck.com/de/Zustand_nach"
+    },
+    "dc_zweitmeinung": {
+      "titel": "DocCheck Flexikon, Zweitmeinung",
+      "url": "https://flexikon.doccheck.com/de/Zweitmeinung"
+    },
+    "dc_odem": {
+      "titel": "DocCheck Flexikon, Ödem",
+      "url": "https://flexikon.doccheck.com/de/%C3%96dem"
+    },
+    "dc_uberweisung": {
+      "titel": "DocCheck Flexikon, Überweisung",
+      "url": "https://flexikon.doccheck.com/de/%C3%9Cberweisung"
+    },
+    "wp_reibtest": {
+      "titel": "Wikipedia, Reibempfindlichkeit",
+      "url": "https://de.wikipedia.org/wiki/Reibempfindlichkeit"
+    }
+  },
+  "bereiche": {
+    "vorsorge": "Hautkrebsvorsorge",
+    "akne": "Akne / Rosazea",
+    "allergie": "Allergologie / Ekzem",
+    "infekt": "Infektionen",
+    "haar": "Haar / Nagel",
+    "op": "Operative Dermatologie",
+    "aesth": "Ästhetische Dermatologie",
+    "phlebo": "Phlebologie",
+    "igel": "IGeL",
+    "erst": "Erstberatung",
+    "entz": "Schuppenflechte und weitere entzündliche Hautkrankheiten",
+    "allg": "Allgemein, Hautaufbau und Befund"
+  },
+  "eintraege": [
+    {
+      "b": "Haut",
+      "k": "anatomie",
+      "r": [
+        "allg"
+      ],
+      "a": [
+        "Cutis"
+      ],
+      "q": [
+        "dc_haut"
+      ]
+    },
+    {
+      "b": "Epidermis",
+      "k": "anatomie",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "Oberhaut"
+      ],
+      "a": [
+        "Epidermis"
+      ],
+      "q": [
+        "dc_epidermis"
+      ]
+    },
+    {
+      "b": "Dermis",
+      "k": "anatomie",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "Lederhaut"
+      ],
+      "a": [
+        "Corium"
+      ],
+      "q": [
+        "dc_dermis"
+      ]
+    },
+    {
+      "b": "Subkutis",
+      "k": "anatomie",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "Unterhaut",
+        "Unterhautfettgewebe"
+      ],
+      "a": [
+        "Subcutis"
+      ],
+      "q": [
+        "dc_subkutis"
+      ]
+    },
+    {
+      "b": "Hornschicht",
+      "k": "anatomie",
+      "r": [
+        "allg"
+      ],
+      "a": [
+        "Stratum corneum"
+      ],
+      "q": [
+        "dc_stratum_corneum"
+      ]
+    },
+    {
+      "b": "Basalzellschicht",
+      "k": "anatomie",
+      "r": [
+        "allg"
+      ],
+      "a": [
+        "Stratum basale"
+      ],
+      "q": [
+        "dc_stratum_basale"
+      ]
+    },
+    {
+      "b": "Melanozyt",
+      "k": "anatomie",
+      "r": [
+        "allg"
+      ],
+      "a": [
+        "Melanozyten"
+      ],
+      "q": [
+        "dc_melanozyt"
+      ]
+    },
+    {
+      "b": "Keratinozyt",
+      "k": "anatomie",
+      "r": [
+        "allg"
+      ],
+      "a": [
+        "Keratinozyten"
+      ],
+      "q": [
+        "dc_keratinozyt"
+      ]
+    },
+    {
+      "b": "Talgdrüse",
+      "k": "anatomie",
+      "r": [
+        "akne"
+      ],
+      "u": [
+        "Talgdrüsen"
+      ],
+      "q": [
+        "dc_talgdruse"
+      ]
+    },
+    {
+      "b": "Schweißdrüse",
+      "k": "anatomie",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "Schweißdrüsen"
+      ],
+      "q": [
+        "dc_schweissdruse"
+      ]
+    },
+    {
+      "b": "Haarfollikel",
+      "k": "anatomie",
+      "r": [
+        "haar"
+      ],
+      "u": [
+        "Haarwurzel",
+        "Haarbalg"
+      ],
+      "q": [
+        "dc_haarfollikel"
+      ]
+    },
+    {
+      "b": "Nagelmatrix",
+      "k": "anatomie",
+      "r": [
+        "haar"
+      ],
+      "q": [
+        "dc_nagelmatrix"
+      ]
+    },
+    {
+      "b": "Nagelplatte",
+      "k": "anatomie",
+      "r": [
+        "haar"
+      ],
+      "u": [
+        "Nagel"
+      ],
+      "q": [
+        "dc_nagelplatte"
+      ]
+    },
+    {
+      "b": "Nagelfalz",
+      "k": "anatomie",
+      "r": [
+        "haar"
+      ],
+      "u": [
+        "Nagelhaut"
+      ],
+      "q": [
+        "dc_nagelfalz"
+      ]
+    },
+    {
+      "b": "Hautanhangsgebilde",
+      "k": "anatomie",
+      "r": [
+        "allg"
+      ],
+      "q": [
+        "dc_hautanhangsgebilde"
+      ]
+    },
+    {
+      "b": "Hautbarriere",
+      "k": "physiologie",
+      "r": [
+        "allergie"
+      ],
+      "u": [
+        "Säureschutzmantel"
+      ],
+      "q": [
+        "dc_saureschutzmantel"
+      ]
+    },
+    {
+      "b": "Melanin",
+      "k": "physiologie",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "Pigment"
+      ],
+      "q": [
+        "dc_melanin"
+      ]
+    },
+    {
+      "b": "Haarzyklus",
+      "k": "physiologie",
+      "r": [
+        "haar"
+      ],
+      "a": [
+        "Anagen",
+        "Katagen",
+        "Telogen"
+      ],
+      "q": [
+        "dc_haarzyklus"
+      ]
+    },
+    {
+      "b": "Talg",
+      "k": "physiologie",
+      "r": [
+        "akne"
+      ],
+      "a": [
+        "Sebum"
+      ],
+      "q": [
+        "dc_talg"
+      ]
+    },
+    {
+      "b": "Hauttyp",
+      "k": "physiologie",
+      "r": [
+        "vorsorge"
+      ],
+      "u": [
+        "Hauttyp nach Fitzpatrick"
+      ],
+      "a": [
+        "Fitzpatrick I–VI"
+      ],
+      "q": [
+        "dc_hauttyp"
+      ]
+    },
+    {
+      "b": "Effloreszenz",
+      "k": "befund",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "Hautausschlag",
+        "Hautveränderung"
+      ],
+      "a": [
+        "Primäreffloreszenz",
+        "Sekundäreffloreszenz"
+      ],
+      "q": [
+        "dc_effloreszenz"
+      ]
+    },
+    {
+      "b": "Makula",
+      "k": "befund",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "Fleck"
+      ],
+      "q": [
+        "dc_macula"
+      ]
+    },
+    {
+      "b": "Papel",
+      "k": "befund",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "Knötchen",
+        "Pickel"
+      ],
+      "q": [
+        "dc_papel"
+      ]
+    },
+    {
+      "b": "Pustel",
+      "k": "befund",
+      "r": [
+        "akne"
+      ],
+      "u": [
+        "Eiterpickel"
+      ],
+      "q": [
+        "dc_pustel"
+      ]
+    },
+    {
+      "b": "Vesikel",
+      "k": "befund",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "Bläschen"
+      ],
+      "q": [
+        "dc_vesikel"
+      ]
+    },
+    {
+      "b": "Bulla",
+      "k": "befund",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "Blase",
+        "Brandblase"
+      ],
+      "q": [
+        "dc_bulla"
+      ]
+    },
+    {
+      "b": "Quaddel",
+      "k": "befund",
+      "r": [
+        "allergie"
+      ],
+      "u": [
+        "Nesselausschlag"
+      ],
+      "q": [
+        "dc_quaddel"
+      ]
+    },
+    {
+      "b": "Nodus",
+      "k": "befund",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "Knoten"
+      ],
+      "q": [
+        "dc_nodus"
+      ]
+    },
+    {
+      "b": "Plaque",
+      "k": "befund",
+      "r": [
+        "entz"
+      ],
+      "q": [
+        "dc_plaque"
+      ]
+    },
+    {
+      "b": "Erythem",
+      "k": "befund",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "Rötung",
+        "rote Haut"
+      ],
+      "q": [
+        "dc_erythem"
+      ]
+    },
+    {
+      "b": "Squama",
+      "k": "befund",
+      "r": [
+        "entz"
+      ],
+      "u": [
+        "Schuppe",
+        "Schuppen"
+      ],
+      "q": [
+        "dc_squama"
+      ]
+    },
+    {
+      "b": "Kruste",
+      "k": "befund",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "Kruste",
+        "Borke",
+        "Schorf"
+      ],
+      "q": [
+        "dc_kruste"
+      ]
+    },
+    {
+      "b": "Erosion",
+      "k": "befund",
+      "r": [
+        "allg"
+      ],
+      "q": [
+        "dc_erosion"
+      ]
+    },
+    {
+      "b": "Ulkus",
+      "k": "befund",
+      "r": [
+        "phlebo"
+      ],
+      "u": [
+        "offene Stelle",
+        "offenes Bein"
+      ],
+      "a": [
+        "Ulcus"
+      ],
+      "q": [
+        "dc_ulcus"
+      ]
+    },
+    {
+      "b": "Rhagade",
+      "k": "befund",
+      "r": [
+        "allergie"
+      ],
+      "u": [
+        "eingerissene Haut",
+        "Schrunde"
+      ],
+      "q": [
+        "dc_rhagade"
+      ]
+    },
+    {
+      "b": "Lichenifikation",
+      "k": "befund",
+      "r": [
+        "allergie"
+      ],
+      "q": [
+        "dc_lichenifikation"
+      ]
+    },
+    {
+      "b": "Exkoriation",
+      "k": "befund",
+      "r": [
+        "allergie"
+      ],
+      "u": [
+        "aufgekratzte Haut"
+      ],
+      "q": [
+        "dc_exkoriation"
+      ]
+    },
+    {
+      "b": "Narbe",
+      "k": "befund",
+      "r": [
+        "op"
+      ],
+      "u": [
+        "Narbe"
+      ],
+      "a": [
+        "Cicatrix"
+      ],
+      "q": [
+        "dc_narbe"
+      ]
+    },
+    {
+      "b": "Atrophie",
+      "k": "befund",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "dünne Haut",
+        "Pergamenthaut"
+      ],
+      "q": [
+        "dc_atrophie"
+      ]
+    },
+    {
+      "b": "Komedo",
+      "k": "befund",
+      "r": [
+        "akne"
+      ],
+      "u": [
+        "Mitesser",
+        "Whitehead"
+      ],
+      "a": [
+        "Komedonen"
+      ],
+      "q": [
+        "dc_komedo"
+      ]
+    },
+    {
+      "b": "Teleangiektasie",
+      "k": "befund",
+      "r": [
+        "aesth"
+      ],
+      "u": [
+        "Äderchen",
+        "geplatzte Äderchen",
+        "Couperose"
+      ],
+      "a": [
+        "Teleangiektasien"
+      ],
+      "q": [
+        "dc_teleangiektasie"
+      ]
+    },
+    {
+      "b": "Hyperpigmentierung",
+      "k": "befund",
+      "r": [
+        "aesth"
+      ],
+      "u": [
+        "Pigmentflecken",
+        "dunkle Flecken"
+      ],
+      "q": [
+        "dc_hyperpigmentierung"
+      ]
+    },
+    {
+      "b": "Depigmentierung",
+      "k": "befund",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "weiße Flecken"
+      ],
+      "q": [
+        "dc_depigmentierung"
+      ]
+    },
+    {
+      "b": "Ekzem",
+      "k": "erkrankung",
+      "r": [
+        "allergie"
+      ],
+      "u": [
+        "Ausschlag",
+        "Hautausschlag",
+        "Ekzeme"
+      ],
+      "q": [
+        "dc_ekzem"
+      ]
+    },
+    {
+      "b": "Atopische Dermatitis",
+      "k": "erkrankung",
+      "r": [
+        "allergie"
+      ],
+      "u": [
+        "Neurodermitis",
+        "atopisches Ekzem",
+        "endogenes Ekzem"
+      ],
+      "a": [
+        "AD",
+        "AE"
+      ],
+      "q": [
+        "katalog",
+        "dc_atopische_dermatitis"
+      ]
+    },
+    {
+      "b": "Kontaktekzem",
+      "k": "erkrankung",
+      "r": [
+        "allergie"
+      ],
+      "u": [
+        "Kontaktallergie",
+        "allergisches Kontaktekzem",
+        "Nickelallergie"
+      ],
+      "q": [
+        "dc_kontaktekzem"
+      ]
+    },
+    {
+      "b": "Handekzem",
+      "k": "erkrankung",
+      "r": [
+        "allergie"
+      ],
+      "u": [
+        "Handekzem",
+        "Abnutzungsekzem",
+        "Hausfrauenekzem"
+      ],
+      "q": [
+        "dc_kumulativ_toxisches_kontaktekzem"
+      ]
+    },
+    {
+      "b": "Seborrhoisches Ekzem",
+      "k": "erkrankung",
+      "r": [
+        "allergie"
+      ],
+      "u": [
+        "seborrhoische Dermatitis"
+      ],
+      "q": [
+        "dc_seborrhoisches_ekzem"
+      ]
+    },
+    {
+      "b": "Dyshidrotisches Ekzem",
+      "k": "erkrankung",
+      "r": [
+        "allergie"
+      ],
+      "u": [
+        "Dyshidrose"
+      ],
+      "q": [
+        "dc_dyshidrose"
+      ]
+    },
+    {
+      "b": "Urtikaria",
+      "k": "erkrankung",
+      "r": [
+        "allergie"
+      ],
+      "u": [
+        "Nesselsucht",
+        "Nesselausschlag",
+        "Quaddeln"
+      ],
+      "a": [
+        "CSU"
+      ],
+      "q": [
+        "katalog",
+        "dc_urtikaria"
+      ]
+    },
+    {
+      "b": "Chronische spontane Urtikaria",
+      "k": "erkrankung",
+      "r": [
+        "allergie"
+      ],
+      "u": [
+        "chronische Nesselsucht"
+      ],
+      "a": [
+        "CSU"
+      ],
+      "q": [
+        "dc_urtikaria"
+      ]
+    },
+    {
+      "b": "Angioödem",
+      "k": "erkrankung",
+      "r": [
+        "allergie"
+      ],
+      "u": [
+        "Quincke-Ödem"
+      ],
+      "q": [
+        "dc_angioodem"
+      ]
+    },
+    {
+      "b": "Arzneimittelexanthem",
+      "k": "erkrankung",
+      "r": [
+        "allergie"
+      ],
+      "u": [
+        "Arzneimittelallergie"
+      ],
+      "q": [
+        "dc_arzneimittelexanthem"
+      ]
+    },
+    {
+      "b": "Allergische Rhinokonjunktivitis",
+      "k": "erkrankung",
+      "r": [
+        "allergie"
+      ],
+      "u": [
+        "Heuschnupfen",
+        "Pollenallergie"
+      ],
+      "q": [
+        "dc_rhinokonjunktivitis"
+      ]
+    },
+    {
+      "b": "Insektengiftallergie",
+      "k": "erkrankung",
+      "r": [
+        "allergie"
+      ],
+      "u": [
+        "Bienenallergie",
+        "Wespenallergie",
+        "Wespenstichallergie"
+      ],
+      "q": [
+        "dc_insektengiftallergie"
+      ]
+    },
+    {
+      "b": "Nahrungsmittelallergie",
+      "k": "erkrankung",
+      "r": [
+        "allergie"
+      ],
+      "u": [
+        "Lebensmittelallergie"
+      ],
+      "q": [
+        "dc_nahrungsmittelallergie"
+      ]
+    },
+    {
+      "b": "Typ-IV-Allergie",
+      "k": "physiologie",
+      "r": [
+        "allergie"
+      ],
+      "u": [
+        "Spättyp-Allergie",
+        "Kontaktallergie"
+      ],
+      "q": [
+        "dc_typ_iv_allergie"
+      ]
+    },
+    {
+      "b": "Typ-I-Allergie",
+      "k": "physiologie",
+      "r": [
+        "allergie"
+      ],
+      "u": [
+        "Soforttyp-Allergie"
+      ],
+      "q": [
+        "dc_typ_i_allergie"
+      ]
+    },
+    {
+      "b": "Psoriasis vulgaris",
+      "k": "erkrankung",
+      "r": [
+        "entz"
+      ],
+      "u": [
+        "Schuppenflechte"
+      ],
+      "a": [
+        "PsO"
+      ],
+      "q": [
+        "dc_psoriasis_vulgaris"
+      ]
+    },
+    {
+      "b": "Psoriasis-Arthritis",
+      "k": "erkrankung",
+      "r": [
+        "entz"
+      ],
+      "a": [
+        "PsA"
+      ],
+      "q": [
+        "dc_psoriasisarthritis"
+      ]
+    },
+    {
+      "b": "Nagelpsoriasis",
+      "k": "erkrankung",
+      "r": [
+        "haar"
+      ],
+      "u": [
+        "Tüpfelnägel",
+        "Ölflecken am Nagel"
+      ],
+      "q": [
+        "dc_nagelpsoriasis"
+      ]
+    },
+    {
+      "b": "Lichen ruber planus",
+      "k": "erkrankung",
+      "r": [
+        "entz"
+      ],
+      "u": [
+        "Knötchenflechte"
+      ],
+      "q": [
+        "dc_lichen_ruber_planus"
+      ]
+    },
+    {
+      "b": "Lichen sclerosus",
+      "k": "erkrankung",
+      "r": [
+        "entz"
+      ],
+      "q": [
+        "dc_lichen_sclerosus"
+      ]
+    },
+    {
+      "b": "Vitiligo",
+      "k": "erkrankung",
+      "r": [
+        "entz"
+      ],
+      "u": [
+        "Weißfleckenkrankheit"
+      ],
+      "q": [
+        "dc_vitiligo"
+      ]
+    },
+    {
+      "b": "Hidradenitis suppurativa",
+      "k": "erkrankung",
+      "r": [
+        "entz"
+      ],
+      "u": [
+        "Acne inversa",
+        "Schweißdrüsenabszesse"
+      ],
+      "a": [
+        "HS"
+      ],
+      "q": [
+        "dc_acne_inversa"
+      ]
+    },
+    {
+      "b": "Bullöses Pemphigoid",
+      "k": "erkrankung",
+      "r": [
+        "entz"
+      ],
+      "q": [
+        "dc_bulloses_pemphigoid"
+      ]
+    },
+    {
+      "b": "Pemphigus vulgaris",
+      "k": "erkrankung",
+      "r": [
+        "entz"
+      ],
+      "u": [
+        "Blasensucht"
+      ],
+      "q": [
+        "dc_pemphigus_vulgaris"
+      ]
+    },
+    {
+      "b": "Kutaner Lupus erythematodes",
+      "k": "erkrankung",
+      "r": [
+        "entz"
+      ],
+      "u": [
+        "Lupus"
+      ],
+      "q": [
+        "dc_kutaner_lupus_erythematodes"
+      ]
+    },
+    {
+      "b": "Sklerodermie",
+      "k": "erkrankung",
+      "r": [
+        "entz"
+      ],
+      "u": [
+        "zirkumskripte Sklerodermie",
+        "Morphea"
+      ],
+      "q": [
+        "dc_sklerodermie"
+      ]
+    },
+    {
+      "b": "Granuloma anulare",
+      "k": "erkrankung",
+      "r": [
+        "entz"
+      ],
+      "q": [
+        "dc_granuloma_anulare"
+      ]
+    },
+    {
+      "b": "Hyperhidrose",
+      "k": "erkrankung",
+      "r": [
+        "aesth"
+      ],
+      "u": [
+        "übermäßiges Schwitzen",
+        "Schwitzen",
+        "Schweißhände"
+      ],
+      "q": [
+        "dc_hyperhidrose"
+      ]
+    },
+    {
+      "b": "Pruritus",
+      "k": "symptom",
+      "r": [
+        "allergie"
+      ],
+      "u": [
+        "Juckreiz",
+        "es juckt",
+        "Jucken"
+      ],
+      "q": [
+        "dc_pruritus"
+      ]
+    },
+    {
+      "b": "Brennen der Haut",
+      "k": "symptom",
+      "r": [
+        "allergie"
+      ],
+      "u": [
+        "brennt"
+      ],
+      "q": [
+        "dc_pruritus"
+      ]
+    },
+    {
+      "b": "Trockene Haut",
+      "k": "symptom",
+      "r": [
+        "allergie"
+      ],
+      "u": [
+        "Xerosis",
+        "rissige Haut",
+        "spröde Haut"
+      ],
+      "a": [
+        "Xerosis cutis"
+      ],
+      "q": [
+        "dc_xerosis_cutis"
+      ]
+    },
+    {
+      "b": "Schuppung",
+      "k": "symptom",
+      "r": [
+        "entz"
+      ],
+      "u": [
+        "schuppt",
+        "Schuppen"
+      ],
+      "q": [
+        "dc_squama"
+      ]
+    },
+    {
+      "b": "Hautrötung",
+      "k": "symptom",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "gerötet",
+        "rote Flecken"
+      ],
+      "q": [
+        "dc_erythem"
+      ]
+    },
+    {
+      "b": "Schwellung",
+      "k": "symptom",
+      "r": [
+        "allergie"
+      ],
+      "u": [
+        "geschwollen"
+      ],
+      "q": [
+        "dc_odem"
+      ]
+    },
+    {
+      "b": "Nävus",
+      "k": "befund",
+      "r": [
+        "vorsorge"
+      ],
+      "u": [
+        "Muttermal",
+        "Leberfleck",
+        "Pigmentmal"
+      ],
+      "a": [
+        "Nävus"
+      ],
+      "q": [
+        "katalog",
+        "dc_naevus"
+      ]
+    },
+    {
+      "b": "Melanozytärer Nävus",
+      "k": "befund",
+      "r": [
+        "vorsorge"
+      ],
+      "u": [
+        "Leberfleck",
+        "Muttermal"
+      ],
+      "a": [
+        "NZN"
+      ],
+      "q": [
+        "dc_melanozytarer_navus"
+      ]
+    },
+    {
+      "b": "Dysplastischer Nävus",
+      "k": "befund",
+      "r": [
+        "vorsorge"
+      ],
+      "u": [
+        "auffälliges Muttermal",
+        "atypisches Muttermal"
+      ],
+      "a": [
+        "atypischer Nävus"
+      ],
+      "q": [
+        "katalog",
+        "dc_dysplastischer_navus"
+      ]
+    },
+    {
+      "b": "Seborrhoische Keratose",
+      "k": "erkrankung",
+      "r": [
+        "vorsorge"
+      ],
+      "u": [
+        "Alterswarze",
+        "Alterswarzen",
+        "Verruca seborrhoica"
+      ],
+      "q": [
+        "dc_seborrhoische_keratose"
+      ]
+    },
+    {
+      "b": "Fibrom",
+      "k": "erkrankung",
+      "r": [
+        "op"
+      ],
+      "u": [
+        "Stielwarze",
+        "Fibroma pendulans"
+      ],
+      "q": [
+        "dc_fibroma_pendulans"
+      ]
+    },
+    {
+      "b": "Dermatofibrom",
+      "k": "erkrankung",
+      "r": [
+        "op"
+      ],
+      "u": [
+        "Hautknötchen",
+        "Histiozytom"
+      ],
+      "q": [
+        "dc_dermatofibrom"
+      ]
+    },
+    {
+      "b": "Lipom",
+      "k": "erkrankung",
+      "r": [
+        "op"
+      ],
+      "u": [
+        "Fettgeschwulst"
+      ],
+      "q": [
+        "dc_lipom"
+      ]
+    },
+    {
+      "b": "Epidermalzyste",
+      "k": "erkrankung",
+      "r": [
+        "op"
+      ],
+      "u": [
+        "Atherom",
+        "Grützbeutel",
+        "Talgzyste"
+      ],
+      "q": [
+        "dc_epidermoidzyste"
+      ]
+    },
+    {
+      "b": "Hämangiom",
+      "k": "erkrankung",
+      "r": [
+        "aesth"
+      ],
+      "u": [
+        "Blutschwamm",
+        "Kirschangiom",
+        "Blutpünktchen"
+      ],
+      "a": [
+        "seniles Angiom"
+      ],
+      "q": [
+        "dc_hamangiom"
+      ]
+    },
+    {
+      "b": "Lentigo solaris",
+      "k": "erkrankung",
+      "r": [
+        "aesth"
+      ],
+      "u": [
+        "Altersflecken",
+        "Sonnenflecken"
+      ],
+      "q": [
+        "dc_lentigo_solaris"
+      ]
+    },
+    {
+      "b": "Melasma",
+      "k": "erkrankung",
+      "r": [
+        "aesth"
+      ],
+      "u": [
+        "Schwangerschaftsflecken",
+        "Chloasma"
+      ],
+      "q": [
+        "dc_melasma"
+      ]
+    },
+    {
+      "b": "Malignes Melanom",
+      "k": "erkrankung",
+      "r": [
+        "vorsorge"
+      ],
+      "u": [
+        "schwarzer Hautkrebs",
+        "Melanom"
+      ],
+      "a": [
+        "MM"
+      ],
+      "q": [
+        "dc_malignes_melanom"
+      ]
+    },
+    {
+      "b": "Superfiziell spreitendes Melanom",
+      "k": "erkrankung",
+      "r": [
+        "vorsorge"
+      ],
+      "a": [
+        "SSM"
+      ],
+      "q": [
+        "dc_superfiziell_spreitendes_melanom"
+      ]
+    },
+    {
+      "b": "Noduläres Melanom",
+      "k": "erkrankung",
+      "r": [
+        "vorsorge"
+      ],
+      "a": [
+        "NM"
+      ],
+      "q": [
+        "dc_nodulares_melanom"
+      ]
+    },
+    {
+      "b": "Lentigo-maligna-Melanom",
+      "k": "erkrankung",
+      "r": [
+        "vorsorge"
+      ],
+      "a": [
+        "LMM"
+      ],
+      "q": [
+        "dc_lentigo_maligna_melanom"
+      ]
+    },
+    {
+      "b": "Akrolentiginöses Melanom",
+      "k": "erkrankung",
+      "r": [
+        "vorsorge"
+      ],
+      "a": [
+        "ALM"
+      ],
+      "q": [
+        "dc_akrolentiginoses_melanom"
+      ]
+    },
+    {
+      "b": "Melanoma in situ",
+      "k": "befund",
+      "r": [
+        "vorsorge"
+      ],
+      "a": [
+        "MIS"
+      ],
+      "q": [
+        "dc_malignes_melanom"
+      ]
+    },
+    {
+      "b": "Basalzellkarzinom",
+      "k": "erkrankung",
+      "r": [
+        "vorsorge"
+      ],
+      "u": [
+        "Basaliom",
+        "weißer Hautkrebs",
+        "heller Hautkrebs"
+      ],
+      "a": [
+        "BCC",
+        "BZK"
+      ],
+      "q": [
+        "dc_basalzellkarzinom"
+      ]
+    },
+    {
+      "b": "Plattenepithelkarzinom der Haut",
+      "k": "erkrankung",
+      "r": [
+        "vorsorge"
+      ],
+      "u": [
+        "Spinaliom",
+        "Stachelzellkrebs",
+        "weißer Hautkrebs",
+        "heller Hautkrebs"
+      ],
+      "a": [
+        "PEK",
+        "SCC"
+      ],
+      "q": [
+        "dc_plattenepithelkarzinom_der_haut"
+      ]
+    },
+    {
+      "b": "Aktinische Keratose",
+      "k": "erkrankung",
+      "r": [
+        "vorsorge"
+      ],
+      "u": [
+        "Lichtschwiele"
+      ],
+      "a": [
+        "AK"
+      ],
+      "q": [
+        "katalog",
+        "dc_aktinische_keratose"
+      ]
+    },
+    {
+      "b": "Feldkanzerisierung",
+      "k": "befund",
+      "r": [
+        "vorsorge"
+      ],
+      "q": [
+        "dc_feldkanzerisierung"
+      ]
+    },
+    {
+      "b": "Morbus Bowen",
+      "k": "erkrankung",
+      "r": [
+        "vorsorge"
+      ],
+      "u": [
+        "Carcinoma in situ der Haut"
+      ],
+      "q": [
+        "dc_morbus_bowen"
+      ]
+    },
+    {
+      "b": "Keratoakanthom",
+      "k": "erkrankung",
+      "r": [
+        "vorsorge"
+      ],
+      "q": [
+        "dc_keratoakanthom"
+      ]
+    },
+    {
+      "b": "Merkelzellkarzinom",
+      "k": "erkrankung",
+      "r": [
+        "vorsorge"
+      ],
+      "a": [
+        "MCC"
+      ],
+      "q": [
+        "dc_merkelzellkarzinom"
+      ]
+    },
+    {
+      "b": "Kutanes Lymphom",
+      "k": "erkrankung",
+      "r": [
+        "vorsorge"
+      ],
+      "u": [
+        "Hautlymphom",
+        "Mycosis fungoides"
+      ],
+      "a": [
+        "CTCL"
+      ],
+      "q": [
+        "dc_kutanes_t_zell_lymphom"
+      ]
+    },
+    {
+      "b": "Lentigo maligna",
+      "k": "erkrankung",
+      "r": [
+        "vorsorge"
+      ],
+      "q": [
+        "dc_lentigo_maligna"
+      ]
+    },
+    {
+      "b": "ABCDE-Regel",
+      "k": "diagnostik",
+      "r": [
+        "vorsorge"
+      ],
+      "u": [
+        "ABCD-Regel"
+      ],
+      "a": [
+        "ABCDE"
+      ],
+      "q": [
+        "dc_abcde_regel"
+      ]
+    },
+    {
+      "b": "Hautkrebs-Screening",
+      "k": "diagnostik",
+      "r": [
+        "vorsorge"
+      ],
+      "u": [
+        "Hautkrebsvorsorge",
+        "Hautcheck",
+        "Ganzkörperuntersuchung"
+      ],
+      "a": [
+        "HKS"
+      ],
+      "q": [
+        "katalog",
+        "dc_hautkrebsscreening"
+      ]
+    },
+    {
+      "b": "Erweiterte Hautkrebsvorsorge",
+      "k": "diagnostik",
+      "r": [
+        "igel"
+      ],
+      "u": [
+        "erweiterte Hautvorsorge"
+      ],
+      "q": [
+        "katalog",
+        "dc_hautkrebsscreening"
+      ]
+    },
+    {
+      "b": "Hautkrebs-Nachsorge",
+      "k": "diagnostik",
+      "r": [
+        "vorsorge"
+      ],
+      "u": [
+        "Melanomnachsorge",
+        "Nachsorgetermin"
+      ],
+      "q": [
+        "katalog",
+        "dc_malignes_melanom"
+      ]
+    },
+    {
+      "b": "Dermatoskopie",
+      "k": "diagnostik",
+      "r": [
+        "vorsorge"
+      ],
+      "u": [
+        "Auflichtmikroskopie",
+        "Lupe"
+      ],
+      "q": [
+        "katalog",
+        "dc_dermatoskopie"
+      ]
+    },
+    {
+      "b": "Videodermatoskopie",
+      "k": "diagnostik",
+      "r": [
+        "vorsorge"
+      ],
+      "u": [
+        "digitale Dermatoskopie",
+        "digitale Auflichtmikroskopie"
+      ],
+      "q": [
+        "katalog",
+        "dc_dermatoskopie"
+      ]
+    },
+    {
+      "b": "Dermatoskopie Kontrollbefund",
+      "k": "diagnostik",
+      "r": [
+        "vorsorge"
+      ],
+      "u": [
+        "Kontrolle Muttermal",
+        "Verlaufskontrolle"
+      ],
+      "q": [
+        "katalog",
+        "dc_dermatoskopie"
+      ]
+    },
+    {
+      "b": "Probeexzision",
+      "k": "diagnostik",
+      "r": [
+        "op"
+      ],
+      "u": [
+        "Probe",
+        "Gewebeprobe",
+        "Biopsie"
+      ],
+      "a": [
+        "PE"
+      ],
+      "q": [
+        "dc_probeexzision"
+      ]
+    },
+    {
+      "b": "Stanzbiopsie",
+      "k": "diagnostik",
+      "r": [
+        "op"
+      ],
+      "u": [
+        "Stanze",
+        "Stanzprobe"
+      ],
+      "q": [
+        "dc_stanzbiopsie"
+      ]
+    },
+    {
+      "b": "Histologie",
+      "k": "diagnostik",
+      "r": [
+        "op"
+      ],
+      "u": [
+        "feingewebliche Untersuchung"
+      ],
+      "a": [
+        "Histo"
+      ],
+      "q": [
+        "katalog",
+        "dc_histologie"
+      ]
+    },
+    {
+      "b": "Histologie-Besprechung",
+      "k": "diagnostik",
+      "r": [
+        "op"
+      ],
+      "u": [
+        "Befundbesprechung"
+      ],
+      "q": [
+        "katalog",
+        "dc_histologie"
+      ]
+    },
+    {
+      "b": "Tumordicke nach Breslow",
+      "k": "befund",
+      "r": [
+        "vorsorge"
+      ],
+      "u": [
+        "Eindringtiefe",
+        "Tumordicke"
+      ],
+      "a": [
+        "Breslow"
+      ],
+      "q": [
+        "dc_tumordicke_nach_breslow"
+      ]
+    },
+    {
+      "b": "Clark-Level",
+      "k": "befund",
+      "r": [
+        "vorsorge"
+      ],
+      "a": [
+        "Clark"
+      ],
+      "q": [
+        "dc_clark_level"
+      ]
+    },
+    {
+      "b": "Sicherheitsabstand",
+      "k": "befund",
+      "r": [
+        "op"
+      ],
+      "u": [
+        "Abstand",
+        "Sicherheitsrand",
+        "im Gesunden entfernt"
+      ],
+      "a": [
+        "R0"
+      ],
+      "q": [
+        "dc_sicherheitsabstand"
+      ]
+    },
+    {
+      "b": "R-Klassifikation",
+      "k": "befund",
+      "r": [
+        "op"
+      ],
+      "u": [
+        "im Gesunden",
+        "nicht im Gesunden",
+        "Nachresektion"
+      ],
+      "a": [
+        "R0",
+        "R1",
+        "R2"
+      ],
+      "q": [
+        "dc_r_klassifikation"
+      ]
+    },
+    {
+      "b": "Wächterlymphknotenbiopsie",
+      "k": "diagnostik",
+      "r": [
+        "vorsorge"
+      ],
+      "u": [
+        "Wächterlymphknoten",
+        "Sentinel"
+      ],
+      "a": [
+        "SLNB"
+      ],
+      "q": [
+        "dc_sentinel_lymphonodektomie",
+        "dc_wachterlymphknoten"
+      ]
+    },
+    {
+      "b": "TNM-Klassifikation",
+      "k": "befund",
+      "r": [
+        "vorsorge"
+      ],
+      "u": [
+        "Tumorstadium",
+        "Staging"
+      ],
+      "a": [
+        "TNM",
+        "pT",
+        "pN"
+      ],
+      "q": [
+        "dc_tnm_klassifikation"
+      ]
+    },
+    {
+      "b": "S100",
+      "k": "diagnostik",
+      "r": [
+        "vorsorge"
+      ],
+      "a": [
+        "S100B"
+      ],
+      "q": [
+        "dc_s100"
+      ]
+    },
+    {
+      "b": "Lymphknotensonografie",
+      "k": "diagnostik",
+      "r": [
+        "vorsorge"
+      ],
+      "u": [
+        "LK-Sono"
+      ],
+      "a": [
+        "LK-Sono"
+      ],
+      "q": [
+        "dc_sonografie"
+      ]
+    },
+    {
+      "b": "Pricktest",
+      "k": "diagnostik",
+      "r": [
+        "allergie"
+      ],
+      "u": [
+        "Allergietest",
+        "Hauttest"
+      ],
+      "q": [
+        "katalog",
+        "dc_pricktest"
+      ]
+    },
+    {
+      "b": "Epikutantest",
+      "k": "diagnostik",
+      "r": [
+        "allergie"
+      ],
+      "u": [
+        "Pflastertest",
+        "Patchtest",
+        "Kontaktallergietest"
+      ],
+      "a": [
+        "ECT"
+      ],
+      "q": [
+        "katalog",
+        "dc_epikutantest"
+      ]
+    },
+    {
+      "b": "Intrakutantest",
+      "k": "diagnostik",
+      "r": [
+        "allergie"
+      ],
+      "u": [
+        "Intradermaltest"
+      ],
+      "q": [
+        "dc_intrakutantest"
+      ]
+    },
+    {
+      "b": "Reibtest",
+      "k": "diagnostik",
+      "r": [
+        "allergie"
+      ],
+      "q": [
+        "wp_reibtest"
+      ]
+    },
+    {
+      "b": "Scratchtest",
+      "k": "diagnostik",
+      "r": [
+        "allergie"
+      ],
+      "u": [
+        "Kratztest"
+      ],
+      "q": [
+        "dc_scratchtest"
+      ]
+    },
+    {
+      "b": "Provokationstest",
+      "k": "diagnostik",
+      "r": [
+        "allergie"
+      ],
+      "u": [
+        "Provokation"
+      ],
+      "q": [
+        "dc_provokationstest"
+      ]
+    },
+    {
+      "b": "Gesamt-IgE",
+      "k": "diagnostik",
+      "r": [
+        "allergie"
+      ],
+      "u": [
+        "IgE-Wert"
+      ],
+      "a": [
+        "IgE"
+      ],
+      "q": [
+        "dc_immunglobulin_e"
+      ]
+    },
+    {
+      "b": "Spezifisches IgE",
+      "k": "diagnostik",
+      "r": [
+        "allergie"
+      ],
+      "u": [
+        "RAST"
+      ],
+      "a": [
+        "sIgE",
+        "RAST"
+      ],
+      "q": [
+        "dc_radio_allergo_sorbent_test"
+      ]
+    },
+    {
+      "b": "Allergiebefund",
+      "k": "diagnostik",
+      "r": [
+        "allergie"
+      ],
+      "u": [
+        "Allergiepass",
+        "Allergieausweis"
+      ],
+      "q": [
+        "katalog",
+        "dc_allergie"
+      ]
+    },
+    {
+      "b": "Tryptase",
+      "k": "diagnostik",
+      "r": [
+        "allergie"
+      ],
+      "q": [
+        "dc_tryptase"
+      ]
+    },
+    {
+      "b": "Pilzkultur",
+      "k": "diagnostik",
+      "r": [
+        "infekt"
+      ],
+      "u": [
+        "Pilzabstrich"
+      ],
+      "q": [
+        "dc_pilzkultur"
+      ]
+    },
+    {
+      "b": "Nativpräparat",
+      "k": "diagnostik",
+      "r": [
+        "infekt"
+      ],
+      "u": [
+        "KOH-Präparat"
+      ],
+      "a": [
+        "KOH"
+      ],
+      "q": [
+        "dc_nativpraparat"
+      ]
+    },
+    {
+      "b": "Wood-Licht",
+      "k": "diagnostik",
+      "r": [
+        "infekt"
+      ],
+      "u": [
+        "Schwarzlicht",
+        "Woodlampe"
+      ],
+      "q": [
+        "dc_wood_lampe"
+      ]
+    },
+    {
+      "b": "Trichoskopie",
+      "k": "diagnostik",
+      "r": [
+        "haar"
+      ],
+      "q": [
+        "katalog",
+        "dc_trichoskopie"
+      ]
+    },
+    {
+      "b": "Trichogramm",
+      "k": "diagnostik",
+      "r": [
+        "haar"
+      ],
+      "q": [
+        "dc_trichogramm"
+      ]
+    },
+    {
+      "b": "PASI",
+      "k": "diagnostik",
+      "r": [
+        "entz"
+      ],
+      "a": [
+        "PASI"
+      ],
+      "q": [
+        "dc_psoriasis_area_and_severity_index"
+      ]
+    },
+    {
+      "b": "SCORAD",
+      "k": "diagnostik",
+      "r": [
+        "allergie"
+      ],
+      "a": [
+        "SCORAD"
+      ],
+      "q": [
+        "dc_scorad"
+      ]
+    },
+    {
+      "b": "DLQI",
+      "k": "diagnostik",
+      "r": [
+        "entz"
+      ],
+      "a": [
+        "DLQI"
+      ],
+      "q": [
+        "dc_dermatology_life_quality_index"
+      ]
+    },
+    {
+      "b": "Hautabstrich",
+      "k": "diagnostik",
+      "r": [
+        "infekt"
+      ],
+      "u": [
+        "Abstrich",
+        "Wundabstrich"
+      ],
+      "q": [
+        "dc_abstrich"
+      ]
+    },
+    {
+      "b": "Akne vulgaris",
+      "k": "erkrankung",
+      "r": [
+        "akne"
+      ],
+      "u": [
+        "Akne",
+        "Pickel",
+        "Unreine Haut",
+        "Pubertätsakne"
+      ],
+      "q": [
+        "katalog",
+        "dc_acne_vulgaris"
+      ]
+    },
+    {
+      "b": "Acne comedonica",
+      "k": "erkrankung",
+      "r": [
+        "akne"
+      ],
+      "u": [
+        "Mitesserakne"
+      ],
+      "q": [
+        "dc_acne_comedonica"
+      ]
+    },
+    {
+      "b": "Acne papulopustulosa",
+      "k": "erkrankung",
+      "r": [
+        "akne"
+      ],
+      "u": [
+        "entzündliche Akne"
+      ],
+      "q": [
+        "dc_acne_papulopustulosa"
+      ]
+    },
+    {
+      "b": "Acne conglobata",
+      "k": "erkrankung",
+      "r": [
+        "akne"
+      ],
+      "u": [
+        "schwere Akne",
+        "Knotenakne"
+      ],
+      "q": [
+        "dc_acne_conglobata"
+      ]
+    },
+    {
+      "b": "Spätakne",
+      "k": "erkrankung",
+      "r": [
+        "akne"
+      ],
+      "u": [
+        "Erwachsenenakne",
+        "Acne tarda"
+      ],
+      "q": [
+        "dc_acne_tarda"
+      ]
+    },
+    {
+      "b": "Aknenarben",
+      "k": "befund",
+      "r": [
+        "akne"
+      ],
+      "u": [
+        "Narben von Pickeln",
+        "Eispickelnarben"
+      ],
+      "q": [
+        "dc_narbe",
+        "dc_acne_vulgaris"
+      ]
+    },
+    {
+      "b": "Rosazea",
+      "k": "erkrankung",
+      "r": [
+        "akne"
+      ],
+      "u": [
+        "Kupferrose",
+        "Couperose",
+        "Rosacea"
+      ],
+      "q": [
+        "katalog",
+        "dc_rosazea"
+      ]
+    },
+    {
+      "b": "Periorale Dermatitis",
+      "k": "erkrankung",
+      "r": [
+        "akne"
+      ],
+      "u": [
+        "Mundrose",
+        "Stewardessenkrankheit",
+        "Puderdermatitis"
+      ],
+      "q": [
+        "dc_periorale_dermatitis"
+      ]
+    },
+    {
+      "b": "Rhinophym",
+      "k": "erkrankung",
+      "r": [
+        "akne"
+      ],
+      "u": [
+        "Knollennase",
+        "Kartoffelnase"
+      ],
+      "q": [
+        "dc_rhinophym"
+      ]
+    },
+    {
+      "b": "Aknesprechstunde",
+      "k": "behandlung",
+      "r": [
+        "akne"
+      ],
+      "u": [
+        "Aknebehandlung",
+        "Akne-Termin",
+        "Akne Verlaufskontrolle"
+      ],
+      "q": [
+        "katalog",
+        "dc_acne_vulgaris"
+      ]
+    },
+    {
+      "b": "Isotretinoin-Kontrolle",
+      "k": "diagnostik",
+      "r": [
+        "akne"
+      ],
+      "u": [
+        "Leberwerte",
+        "Blutfette",
+        "Schwangerschaftstest unter Isotretinoin"
+      ],
+      "q": [
+        "katalog",
+        "dc_isotretinoin"
+      ]
+    },
+    {
+      "b": "Ausreinigung",
+      "k": "behandlung",
+      "r": [
+        "akne"
+      ],
+      "u": [
+        "Aknetoilette",
+        "Mitesser ausdrücken",
+        "Ausdrücken"
+      ],
+      "q": [
+        "dc_komedo",
+        "dc_acne_vulgaris"
+      ]
+    },
+    {
+      "b": "Tinea",
+      "k": "erkrankung",
+      "r": [
+        "infekt"
+      ],
+      "u": [
+        "Hautpilz",
+        "Pilz",
+        "Pilzinfektion"
+      ],
+      "q": [
+        "katalog",
+        "dc_tinea"
+      ]
+    },
+    {
+      "b": "Tinea pedis",
+      "k": "erkrankung",
+      "r": [
+        "infekt"
+      ],
+      "u": [
+        "Fußpilz",
+        "Sportlerfuß"
+      ],
+      "q": [
+        "dc_tinea_pedis"
+      ]
+    },
+    {
+      "b": "Tinea corporis",
+      "k": "erkrankung",
+      "r": [
+        "infekt"
+      ],
+      "u": [
+        "Hautpilz am Körper",
+        "Ringelflechte"
+      ],
+      "q": [
+        "dc_tinea_corporis"
+      ]
+    },
+    {
+      "b": "Tinea capitis",
+      "k": "erkrankung",
+      "r": [
+        "infekt"
+      ],
+      "u": [
+        "Kopfpilz"
+      ],
+      "q": [
+        "dc_tinea_capitis"
+      ]
+    },
+    {
+      "b": "Onychomykose",
+      "k": "erkrankung",
+      "r": [
+        "infekt"
+      ],
+      "u": [
+        "Nagelpilz"
+      ],
+      "q": [
+        "katalog",
+        "dc_onychomykose"
+      ]
+    },
+    {
+      "b": "Candidose",
+      "k": "erkrankung",
+      "r": [
+        "infekt"
+      ],
+      "u": [
+        "Hefepilz",
+        "Soor",
+        "Candida"
+      ],
+      "q": [
+        "dc_candidose"
+      ]
+    },
+    {
+      "b": "Intertrigo",
+      "k": "erkrankung",
+      "r": [
+        "infekt"
+      ],
+      "u": [
+        "Hautwolf"
+      ],
+      "q": [
+        "dc_intertrigo"
+      ]
+    },
+    {
+      "b": "Pityriasis versicolor",
+      "k": "erkrankung",
+      "r": [
+        "infekt"
+      ],
+      "u": [
+        "Kleienpilzflechte",
+        "Kleiepilz"
+      ],
+      "q": [
+        "dc_pityriasis_versicolor"
+      ]
+    },
+    {
+      "b": "Verruca vulgaris",
+      "k": "erkrankung",
+      "r": [
+        "infekt"
+      ],
+      "u": [
+        "Warze",
+        "Warzen",
+        "gewöhnliche Warze"
+      ],
+      "q": [
+        "katalog",
+        "dc_verruca_vulgaris"
+      ]
+    },
+    {
+      "b": "Verruca plantaris",
+      "k": "erkrankung",
+      "r": [
+        "infekt"
+      ],
+      "u": [
+        "Dornwarze",
+        "Fußwarze"
+      ],
+      "q": [
+        "dc_verruca_plantaris"
+      ]
+    },
+    {
+      "b": "Condylomata acuminata",
+      "k": "erkrankung",
+      "r": [
+        "infekt"
+      ],
+      "u": [
+        "Feigwarzen",
+        "Genitalwarzen"
+      ],
+      "q": [
+        "dc_condylomata_acuminata"
+      ]
+    },
+    {
+      "b": "Mollusca contagiosa",
+      "k": "erkrankung",
+      "r": [
+        "infekt"
+      ],
+      "u": [
+        "Dellwarzen"
+      ],
+      "q": [
+        "dc_molluscum_contagiosum"
+      ]
+    },
+    {
+      "b": "Humane Papillomviren",
+      "k": "erkrankung",
+      "r": [
+        "infekt"
+      ],
+      "u": [
+        "HP-Viren",
+        "Warzenviren"
+      ],
+      "a": [
+        "HPV"
+      ],
+      "q": [
+        "dc_humanes_papillomavirus"
+      ]
+    },
+    {
+      "b": "Herpes simplex",
+      "k": "erkrankung",
+      "r": [
+        "infekt"
+      ],
+      "u": [
+        "Lippenherpes",
+        "Fieberbläschen",
+        "Herpes"
+      ],
+      "a": [
+        "HSV"
+      ],
+      "q": [
+        "katalog",
+        "dc_herpes_simplex"
+      ]
+    },
+    {
+      "b": "Herpes genitalis",
+      "k": "erkrankung",
+      "r": [
+        "infekt"
+      ],
+      "u": [
+        "Genitalherpes"
+      ],
+      "q": [
+        "dc_herpes_genitalis"
+      ]
+    },
+    {
+      "b": "Herpes zoster",
+      "k": "erkrankung",
+      "r": [
+        "infekt"
+      ],
+      "u": [
+        "Gürtelrose",
+        "Zoster"
+      ],
+      "a": [
+        "HZ"
+      ],
+      "q": [
+        "katalog",
+        "dc_herpes_zoster"
+      ]
+    },
+    {
+      "b": "Postherpetische Neuralgie",
+      "k": "erkrankung",
+      "r": [
+        "infekt"
+      ],
+      "a": [
+        "PHN"
+      ],
+      "q": [
+        "dc_postherpetische_neuralgie"
+      ]
+    },
+    {
+      "b": "Varizellen",
+      "k": "erkrankung",
+      "r": [
+        "infekt"
+      ],
+      "u": [
+        "Windpocken"
+      ],
+      "q": [
+        "dc_varizellen"
+      ]
+    },
+    {
+      "b": "Impetigo contagiosa",
+      "k": "erkrankung",
+      "r": [
+        "infekt"
+      ],
+      "u": [
+        "Borkenflechte",
+        "Eiterflechte"
+      ],
+      "q": [
+        "dc_impetigo_contagiosa"
+      ]
+    },
+    {
+      "b": "Erysipel",
+      "k": "erkrankung",
+      "r": [
+        "infekt"
+      ],
+      "u": [
+        "Wundrose",
+        "Rotlauf"
+      ],
+      "q": [
+        "dc_erysipel"
+      ]
+    },
+    {
+      "b": "Follikulitis",
+      "k": "erkrankung",
+      "r": [
+        "infekt"
+      ],
+      "u": [
+        "Haarbalgentzündung"
+      ],
+      "q": [
+        "dc_follikulitis"
+      ]
+    },
+    {
+      "b": "Furunkel",
+      "k": "erkrankung",
+      "r": [
+        "infekt"
+      ],
+      "q": [
+        "dc_furunkel"
+      ]
+    },
+    {
+      "b": "Abszess",
+      "k": "erkrankung",
+      "r": [
+        "op"
+      ],
+      "u": [
+        "Eiteransammlung"
+      ],
+      "q": [
+        "dc_abszess"
+      ]
+    },
+    {
+      "b": "Skabies",
+      "k": "erkrankung",
+      "r": [
+        "infekt"
+      ],
+      "u": [
+        "Krätze"
+      ],
+      "q": [
+        "dc_skabies"
+      ]
+    },
+    {
+      "b": "Pedikulose",
+      "k": "erkrankung",
+      "r": [
+        "infekt"
+      ],
+      "u": [
+        "Läuse",
+        "Kopfläuse"
+      ],
+      "q": [
+        "dc_pediculosis"
+      ]
+    },
+    {
+      "b": "Erythema migrans",
+      "k": "erkrankung",
+      "r": [
+        "infekt"
+      ],
+      "u": [
+        "Wanderröte",
+        "Borreliose"
+      ],
+      "q": [
+        "dc_erythema_migrans"
+      ]
+    },
+    {
+      "b": "Kryotherapie",
+      "k": "behandlung",
+      "r": [
+        "infekt"
+      ],
+      "u": [
+        "Vereisung",
+        "Vereisen",
+        "Stickstoff",
+        "Warzen vereisen"
+      ],
+      "q": [
+        "dc_kryochirurgie",
+        "dc_kryotherapie"
+      ]
+    },
+    {
+      "b": "Kürettage",
+      "k": "behandlung",
+      "r": [
+        "op"
+      ],
+      "u": [
+        "Auskratzen",
+        "Abkratzen",
+        "Ausschaben"
+      ],
+      "q": [
+        "dc_kurettage"
+      ]
+    },
+    {
+      "b": "Alopezie",
+      "k": "erkrankung",
+      "r": [
+        "haar"
+      ],
+      "u": [
+        "Haarausfall",
+        "Haarverlust",
+        "dünne Haare"
+      ],
+      "q": [
+        "katalog",
+        "dc_alopezie"
+      ]
+    },
+    {
+      "b": "Androgenetische Alopezie",
+      "k": "erkrankung",
+      "r": [
+        "haar"
+      ],
+      "u": [
+        "erblich bedingter Haarausfall",
+        "Geheimratsecken",
+        "Glatze"
+      ],
+      "a": [
+        "AGA"
+      ],
+      "q": [
+        "dc_androgenetische_alopezie"
+      ]
+    },
+    {
+      "b": "Alopecia areata",
+      "k": "erkrankung",
+      "r": [
+        "haar"
+      ],
+      "u": [
+        "kreisrunder Haarausfall"
+      ],
+      "q": [
+        "dc_alopecia_areata"
+      ]
+    },
+    {
+      "b": "Telogenes Effluvium",
+      "k": "erkrankung",
+      "r": [
+        "haar"
+      ],
+      "u": [
+        "diffuser Haarausfall",
+        "Haarausfall nach Stress"
+      ],
+      "q": [
+        "dc_telogenes_effluvium"
+      ]
+    },
+    {
+      "b": "Vernarbende Alopezie",
+      "k": "erkrankung",
+      "r": [
+        "haar"
+      ],
+      "u": [
+        "narbiger Haarausfall"
+      ],
+      "q": [
+        "dc_vernarbende_alopezie",
+        "dc_lichen_planopilaris"
+      ]
+    },
+    {
+      "b": "Hirsutismus",
+      "k": "erkrankung",
+      "r": [
+        "haar"
+      ],
+      "u": [
+        "Damenbart"
+      ],
+      "q": [
+        "dc_hirsutismus"
+      ]
+    },
+    {
+      "b": "Nagelveränderung",
+      "k": "befund",
+      "r": [
+        "haar"
+      ],
+      "u": [
+        "Nagelverfärbung",
+        "brüchige Nägel",
+        "Rillen im Nagel"
+      ],
+      "q": [
+        "katalog",
+        "dc_nagel"
+      ]
+    },
+    {
+      "b": "Onycholyse",
+      "k": "befund",
+      "r": [
+        "haar"
+      ],
+      "q": [
+        "dc_onycholyse"
+      ]
+    },
+    {
+      "b": "Unguis incarnatus",
+      "k": "erkrankung",
+      "r": [
+        "haar"
+      ],
+      "u": [
+        "eingewachsener Nagel",
+        "eingewachsener Zehennagel"
+      ],
+      "q": [
+        "dc_unguis_incarnatus"
+      ]
+    },
+    {
+      "b": "Paronychie",
+      "k": "erkrankung",
+      "r": [
+        "haar"
+      ],
+      "u": [
+        "Nagelbettentzündung",
+        "Umlauf"
+      ],
+      "q": [
+        "dc_paronychie"
+      ]
+    },
+    {
+      "b": "Subunguales Hämatom",
+      "k": "befund",
+      "r": [
+        "haar"
+      ],
+      "u": [
+        "Bluterguss unter dem Nagel",
+        "blauer Nagel"
+      ],
+      "q": [
+        "dc_subunguales_hamatom"
+      ]
+    },
+    {
+      "b": "Exzision",
+      "k": "behandlung",
+      "r": [
+        "op"
+      ],
+      "u": [
+        "Herausschneiden",
+        "Entfernung",
+        "Muttermal entfernen",
+        "Schnitt"
+      ],
+      "q": [
+        "katalog",
+        "dc_exzision"
+      ]
+    },
+    {
+      "b": "Shave-Exzision",
+      "k": "behandlung",
+      "r": [
+        "op"
+      ],
+      "u": [
+        "Abtragen",
+        "Shave",
+        "Shaving"
+      ],
+      "q": [
+        "katalog",
+        "dc_shave_exzision"
+      ]
+    },
+    {
+      "b": "Mikrographisch kontrollierte Chirurgie",
+      "k": "behandlung",
+      "r": [
+        "op"
+      ],
+      "u": [
+        "Mohs-Chirurgie",
+        "3D-Histologie"
+      ],
+      "a": [
+        "MKC"
+      ],
+      "q": [
+        "dc_mohs_chirurgie"
+      ]
+    },
+    {
+      "b": "Lokalanästhesie",
+      "k": "behandlung",
+      "r": [
+        "op"
+      ],
+      "u": [
+        "örtliche Betäubung",
+        "Betäubungsspritze",
+        "Spritze"
+      ],
+      "q": [
+        "dc_lokalanasthesie"
+      ]
+    },
+    {
+      "b": "Hautnaht",
+      "k": "behandlung",
+      "r": [
+        "op"
+      ],
+      "u": [
+        "Naht",
+        "Nähen",
+        "Stiche",
+        "Fäden"
+      ],
+      "q": [
+        "dc_hautnaht",
+        "dc_wundnaht"
+      ]
+    },
+    {
+      "b": "Fadenzug",
+      "k": "behandlung",
+      "r": [
+        "op"
+      ],
+      "u": [
+        "Fäden ziehen"
+      ],
+      "q": [
+        "katalog",
+        "dc_fadenzug"
+      ]
+    },
+    {
+      "b": "Elektrokaustik",
+      "k": "behandlung",
+      "r": [
+        "op"
+      ],
+      "u": [
+        "Brennen",
+        "Kauter"
+      ],
+      "q": [
+        "dc_elektrokauterisation"
+      ]
+    },
+    {
+      "b": "Wundversorgung",
+      "k": "behandlung",
+      "r": [
+        "op"
+      ],
+      "u": [
+        "Verband",
+        "Pflaster",
+        "Wundpflege"
+      ],
+      "q": [
+        "dc_wundversorgung"
+      ]
+    },
+    {
+      "b": "Hauttransplantation",
+      "k": "behandlung",
+      "r": [
+        "op"
+      ],
+      "u": [
+        "Hautlappen",
+        "Hauttransplantat",
+        "Lappenplastik"
+      ],
+      "q": [
+        "dc_hauttransplantation",
+        "dc_spalthauttransplantat",
+        "dc_lappenplastik"
+      ]
+    },
+    {
+      "b": "Photodynamische Therapie",
+      "k": "behandlung",
+      "r": [
+        "vorsorge"
+      ],
+      "u": [
+        "Tageslicht-PDT"
+      ],
+      "a": [
+        "PDT"
+      ],
+      "q": [
+        "dc_photodynamische_therapie"
+      ]
+    },
+    {
+      "b": "Fototherapie",
+      "k": "behandlung",
+      "r": [
+        "entz"
+      ],
+      "u": [
+        "Lichttherapie",
+        "UV-Therapie",
+        "Bestrahlung"
+      ],
+      "q": [
+        "dc_psoriasis_vulgaris",
+        "dc_lichttherapie",
+        "dc_balneophototherapie"
+      ]
+    },
+    {
+      "b": "Schmalband-UVB",
+      "k": "behandlung",
+      "r": [
+        "entz"
+      ],
+      "u": [
+        "UVB-Bestrahlung",
+        "311 Nanometer"
+      ],
+      "a": [
+        "UVB 311",
+        "SUP"
+      ],
+      "q": [
+        "dc_psoriasis_vulgaris",
+        "dc_lichttherapie"
+      ]
+    },
+    {
+      "b": "PUVA",
+      "k": "behandlung",
+      "r": [
+        "entz"
+      ],
+      "u": [
+        "Bade-PUVA",
+        "Creme-PUVA"
+      ],
+      "a": [
+        "PUVA"
+      ],
+      "q": [
+        "dc_puva"
+      ]
+    },
+    {
+      "b": "Kompressionstherapie",
+      "k": "behandlung",
+      "r": [
+        "phlebo"
+      ],
+      "u": [
+        "Kompressionsstrümpfe",
+        "Stützstrümpfe",
+        "Gummistrümpfe",
+        "Wickeln"
+      ],
+      "a": [
+        "MKS"
+      ],
+      "q": [
+        "katalog",
+        "dc_kompressionstherapie"
+      ]
+    },
+    {
+      "b": "Medizinischer Kompressionsstrumpf",
+      "k": "material",
+      "r": [
+        "phlebo"
+      ],
+      "u": [
+        "Kompressionsstrumpf"
+      ],
+      "a": [
+        "MKS",
+        "KKL I–IV"
+      ],
+      "q": [
+        "dc_kompressionsstrumpf"
+      ]
+    },
+    {
+      "b": "Sklerotherapie",
+      "k": "behandlung",
+      "r": [
+        "phlebo"
+      ],
+      "u": [
+        "Verödung",
+        "Veröden",
+        "Schaumverödung"
+      ],
+      "q": [
+        "dc_sklerotherapie"
+      ]
+    },
+    {
+      "b": "Endovenöse Lasertherapie",
+      "k": "behandlung",
+      "r": [
+        "phlebo"
+      ],
+      "u": [
+        "Venenlaser"
+      ],
+      "a": [
+        "EVLT"
+      ],
+      "q": [
+        "dc_varikose",
+        "dc_lasertherapie"
+      ]
+    },
+    {
+      "b": "Radiofrequenzablation der Vene",
+      "k": "behandlung",
+      "r": [
+        "phlebo"
+      ],
+      "u": [
+        "VNUS"
+      ],
+      "q": [
+        "dc_radiofrequenzablation",
+        "dc_varikose"
+      ]
+    },
+    {
+      "b": "Stripping",
+      "k": "behandlung",
+      "r": [
+        "phlebo"
+      ],
+      "u": [
+        "Krampfader-OP",
+        "Venenstripping"
+      ],
+      "q": [
+        "dc_venenstripping"
+      ]
+    },
+    {
+      "b": "Varikosis",
+      "k": "erkrankung",
+      "r": [
+        "phlebo"
+      ],
+      "u": [
+        "Krampfadern",
+        "Venenleiden"
+      ],
+      "q": [
+        "katalog",
+        "dc_varikose"
+      ]
+    },
+    {
+      "b": "Besenreiser",
+      "k": "erkrankung",
+      "r": [
+        "phlebo"
+      ],
+      "u": [
+        "Besenreiservarizen",
+        "Äderchen an den Beinen"
+      ],
+      "q": [
+        "katalog",
+        "dc_besenreiservarizen"
+      ]
+    },
+    {
+      "b": "Retikuläre Varizen",
+      "k": "erkrankung",
+      "r": [
+        "phlebo"
+      ],
+      "u": [
+        "netzartige Krampfadern"
+      ],
+      "q": [
+        "dc_varikose"
+      ]
+    },
+    {
+      "b": "Chronisch venöse Insuffizienz",
+      "k": "erkrankung",
+      "r": [
+        "phlebo"
+      ],
+      "u": [
+        "Venenschwäche",
+        "schwere Beine",
+        "Wasser in den Beinen"
+      ],
+      "a": [
+        "CVI"
+      ],
+      "q": [
+        "dc_chronisch_venose_insuffizienz"
+      ]
+    },
+    {
+      "b": "Ulcus cruris",
+      "k": "erkrankung",
+      "r": [
+        "phlebo"
+      ],
+      "u": [
+        "offenes Bein"
+      ],
+      "q": [
+        "dc_ulcus_cruris"
+      ]
+    },
+    {
+      "b": "Thrombophlebitis",
+      "k": "erkrankung",
+      "r": [
+        "phlebo"
+      ],
+      "u": [
+        "Venenentzündung"
+      ],
+      "q": [
+        "dc_thrombophlebitis"
+      ]
+    },
+    {
+      "b": "Tiefe Venenthrombose",
+      "k": "erkrankung",
+      "r": [
+        "phlebo"
+      ],
+      "u": [
+        "Thrombose",
+        "Blutgerinnsel im Bein"
+      ],
+      "a": [
+        "TVT"
+      ],
+      "q": [
+        "dc_tiefe_venenthrombose"
+      ]
+    },
+    {
+      "b": "Stauungsdermatitis",
+      "k": "erkrankung",
+      "r": [
+        "phlebo"
+      ],
+      "u": [
+        "Stauungsekzem"
+      ],
+      "q": [
+        "dc_stauungsdermatitis"
+      ]
+    },
+    {
+      "b": "Lipödem",
+      "k": "erkrankung",
+      "r": [
+        "phlebo"
+      ],
+      "u": [
+        "Reiterhosen-Syndrom"
+      ],
+      "q": [
+        "dc_lipodem"
+      ]
+    },
+    {
+      "b": "Lymphödem",
+      "k": "erkrankung",
+      "r": [
+        "phlebo"
+      ],
+      "q": [
+        "dc_lymphodem"
+      ]
+    },
+    {
+      "b": "Beinödem",
+      "k": "symptom",
+      "r": [
+        "phlebo"
+      ],
+      "u": [
+        "geschwollene Beine",
+        "dicke Beine",
+        "Wasser in den Beinen"
+      ],
+      "q": [
+        "dc_odem"
+      ]
+    },
+    {
+      "b": "Duplexsonographie",
+      "k": "diagnostik",
+      "r": [
+        "phlebo"
+      ],
+      "u": [
+        "Venenultraschall",
+        "Farbduplex",
+        "Ultraschall der Venen"
+      ],
+      "a": [
+        "FKDS"
+      ],
+      "q": [
+        "katalog",
+        "dc_farbkodierte_duplexsonographie"
+      ]
+    },
+    {
+      "b": "Lichtreflexionsrheographie",
+      "k": "diagnostik",
+      "r": [
+        "phlebo"
+      ],
+      "a": [
+        "LRR"
+      ],
+      "q": [
+        "dc_lichtreflexionsrheographie"
+      ]
+    },
+    {
+      "b": "Venencheck",
+      "k": "diagnostik",
+      "r": [
+        "phlebo"
+      ],
+      "q": [
+        "katalog",
+        "dc_varikose"
+      ]
+    },
+    {
+      "b": "Botulinumtoxin",
+      "k": "medikament",
+      "r": [
+        "aesth"
+      ],
+      "u": [
+        "Botox",
+        "Faltenspritze",
+        "Bocouture",
+        "Azzalure",
+        "Vistabel"
+      ],
+      "a": [
+        "BTX"
+      ],
+      "q": [
+        "katalog",
+        "dc_botulinumtoxin"
+      ]
+    },
+    {
+      "b": "Hyaluronsäure-Filler",
+      "k": "material",
+      "r": [
+        "aesth"
+      ],
+      "u": [
+        "Filler",
+        "Hyaluron",
+        "Unterspritzung",
+        "Lippen aufspritzen"
+      ],
+      "q": [
+        "katalog",
+        "dc_hyaluronsaure"
+      ]
+    },
+    {
+      "b": "Chemisches Peeling",
+      "k": "behandlung",
+      "r": [
+        "aesth"
+      ],
+      "u": [
+        "Peeling",
+        "Fruchtsäurepeeling",
+        "TCA-Peeling"
+      ],
+      "q": [
+        "katalog",
+        "dc_peeling"
+      ]
+    },
+    {
+      "b": "Microneedling",
+      "k": "behandlung",
+      "r": [
+        "aesth"
+      ],
+      "u": [
+        "Kollageninduktion",
+        "Dermaroller"
+      ],
+      "q": [
+        "katalog",
+        "dc_microneedling"
+      ]
+    },
+    {
+      "b": "Lasertherapie",
+      "k": "behandlung",
+      "r": [
+        "aesth"
+      ],
+      "u": [
+        "Laser",
+        "Lasern"
+      ],
+      "q": [
+        "katalog",
+        "dc_lasertherapie"
+      ]
+    },
+    {
+      "b": "Gefäßlaser",
+      "k": "behandlung",
+      "r": [
+        "aesth"
+      ],
+      "u": [
+        "Farbstofflaser"
+      ],
+      "q": [
+        "dc_laser"
+      ]
+    },
+    {
+      "b": "Fraktionierter Laser",
+      "k": "behandlung",
+      "r": [
+        "aesth"
+      ],
+      "u": [
+        "CO2-Laser",
+        "Fraxel"
+      ],
+      "q": [
+        "dc_co2_laser"
+      ]
+    },
+    {
+      "b": "Platelet-Rich-Plasma",
+      "k": "behandlung",
+      "r": [
+        "igel"
+      ],
+      "u": [
+        "Eigenbluttherapie",
+        "Vampirlifting",
+        "PRP-Haarbehandlung"
+      ],
+      "a": [
+        "PRP"
+      ],
+      "q": [
+        "katalog",
+        "dc_thrombozytenreiches_plasma"
+      ]
+    },
+    {
+      "b": "Mimische Falten",
+      "k": "befund",
+      "r": [
+        "aesth"
+      ],
+      "u": [
+        "Zornesfalte",
+        "Krähenfüße",
+        "Stirnfalten",
+        "Lachfalten"
+      ],
+      "q": [
+        "dc_zornesfalte",
+        "dc_krahenfusse",
+        "dc_falte"
+      ]
+    },
+    {
+      "b": "HPV-Impfung",
+      "k": "behandlung",
+      "r": [
+        "igel"
+      ],
+      "u": [
+        "Impfung gegen Gebärmutterhalskrebs",
+        "Gardasil"
+      ],
+      "q": [
+        "katalog",
+        "dc_hpv_impfung"
+      ]
+    },
+    {
+      "b": "Glukokortikoid, topisch",
+      "k": "medikament",
+      "r": [
+        "allergie"
+      ],
+      "u": [
+        "Kortisoncreme",
+        "Cortison",
+        "Kortison"
+      ],
+      "q": [
+        "dc_glukokortikoid"
+      ]
+    },
+    {
+      "b": "Mometasonfuroat",
+      "k": "medikament",
+      "r": [
+        "allergie"
+      ],
+      "u": [
+        "Ecural",
+        "Monovo"
+      ],
+      "q": [
+        "dc_mometason"
+      ]
+    },
+    {
+      "b": "Prednicarbat",
+      "k": "medikament",
+      "r": [
+        "allergie"
+      ],
+      "u": [
+        "Dermatop"
+      ],
+      "q": [
+        "dc_prednicarbat"
+      ]
+    },
+    {
+      "b": "Clobetasolpropionat",
+      "k": "medikament",
+      "r": [
+        "entz"
+      ],
+      "u": [
+        "Dermoxin",
+        "Clarelux",
+        "Karison"
+      ],
+      "q": [
+        "dc_clobetasol"
+      ]
+    },
+    {
+      "b": "Betamethason",
+      "k": "medikament",
+      "r": [
+        "entz"
+      ],
+      "u": [
+        "Betnesol"
+      ],
+      "q": [
+        "dc_betamethason"
+      ]
+    },
+    {
+      "b": "Hydrocortison",
+      "k": "medikament",
+      "r": [
+        "allergie"
+      ],
+      "u": [
+        "Hydrocortisoncreme",
+        "Ebenol",
+        "Fenistil Hydrocort"
+      ],
+      "q": [
+        "dc_hydrocortison"
+      ]
+    },
+    {
+      "b": "Prednisolon",
+      "k": "medikament",
+      "r": [
+        "allergie"
+      ],
+      "u": [
+        "Kortisontabletten",
+        "Decortin H"
+      ],
+      "q": [
+        "dc_prednisolon"
+      ]
+    },
+    {
+      "b": "Tacrolimus",
+      "k": "medikament",
+      "r": [
+        "allergie"
+      ],
+      "u": [
+        "Protopic",
+        "Calcineurin-Hemmer"
+      ],
+      "q": [
+        "dc_tacrolimus"
+      ]
+    },
+    {
+      "b": "Pimecrolimus",
+      "k": "medikament",
+      "r": [
+        "allergie"
+      ],
+      "u": [
+        "Elidel"
+      ],
+      "q": [
+        "dc_pimecrolimus"
+      ]
+    },
+    {
+      "b": "Dupilumab",
+      "k": "medikament",
+      "r": [
+        "allergie"
+      ],
+      "u": [
+        "Dupixent"
+      ],
+      "a": [
+        "Biologikum"
+      ],
+      "q": [
+        "dc_dupilumab"
+      ]
+    },
+    {
+      "b": "Tralokinumab",
+      "k": "medikament",
+      "r": [
+        "allergie"
+      ],
+      "u": [
+        "Adtralza"
+      ],
+      "q": [
+        "dc_tralokinumab"
+      ]
+    },
+    {
+      "b": "Lebrikizumab",
+      "k": "medikament",
+      "r": [
+        "allergie"
+      ],
+      "u": [
+        "Ebglyss"
+      ],
+      "q": [
+        "dc_lebrikizumab"
+      ]
+    },
+    {
+      "b": "Upadacitinib",
+      "k": "medikament",
+      "r": [
+        "allergie"
+      ],
+      "u": [
+        "Rinvoq",
+        "JAK-Hemmer"
+      ],
+      "q": [
+        "dc_upadacitinib"
+      ]
+    },
+    {
+      "b": "Abrocitinib",
+      "k": "medikament",
+      "r": [
+        "allergie"
+      ],
+      "u": [
+        "Cibinqo",
+        "JAK-Hemmer"
+      ],
+      "q": [
+        "dc_abrocitinib"
+      ]
+    },
+    {
+      "b": "Baricitinib",
+      "k": "medikament",
+      "r": [
+        "haar"
+      ],
+      "u": [
+        "Olumiant",
+        "JAK-Hemmer"
+      ],
+      "q": [
+        "dc_baricitinib"
+      ]
+    },
+    {
+      "b": "Ritlecitinib",
+      "k": "medikament",
+      "r": [
+        "haar"
+      ],
+      "u": [
+        "Litfulo",
+        "JAK-Hemmer"
+      ],
+      "q": [
+        "dc_ritlecitinib"
+      ]
+    },
+    {
+      "b": "Omalizumab",
+      "k": "medikament",
+      "r": [
+        "allergie"
+      ],
+      "u": [
+        "Xolair"
+      ],
+      "q": [
+        "dc_omalizumab"
+      ]
+    },
+    {
+      "b": "Cetirizin",
+      "k": "medikament",
+      "r": [
+        "allergie"
+      ],
+      "u": [
+        "Antihistaminikum",
+        "Allergietablette",
+        "Zyrtec"
+      ],
+      "q": [
+        "dc_cetirizin"
+      ]
+    },
+    {
+      "b": "Levocetirizin",
+      "k": "medikament",
+      "r": [
+        "allergie"
+      ],
+      "u": [
+        "Xusal",
+        "Antihistaminikum"
+      ],
+      "q": [
+        "dc_levocetirizin"
+      ]
+    },
+    {
+      "b": "Desloratadin",
+      "k": "medikament",
+      "r": [
+        "allergie"
+      ],
+      "u": [
+        "Aerius",
+        "Antihistaminikum"
+      ],
+      "q": [
+        "dc_desloratadin"
+      ]
+    },
+    {
+      "b": "Fexofenadin",
+      "k": "medikament",
+      "r": [
+        "allergie"
+      ],
+      "u": [
+        "Telfast",
+        "Antihistaminikum"
+      ],
+      "q": [
+        "dc_fexofenadin"
+      ]
+    },
+    {
+      "b": "Bilastin",
+      "k": "medikament",
+      "r": [
+        "allergie"
+      ],
+      "u": [
+        "Bilaxten",
+        "Antihistaminikum"
+      ],
+      "q": [
+        "dc_bilastin"
+      ]
+    },
+    {
+      "b": "Rupatadin",
+      "k": "medikament",
+      "r": [
+        "allergie"
+      ],
+      "u": [
+        "Rupafin",
+        "Antihistaminikum"
+      ],
+      "q": [
+        "dc_rupatadin"
+      ]
+    },
+    {
+      "b": "Dimetinden",
+      "k": "medikament",
+      "r": [
+        "allergie"
+      ],
+      "u": [
+        "Fenistil",
+        "Fenistil Gel"
+      ],
+      "q": [
+        "dc_dimetinden"
+      ]
+    },
+    {
+      "b": "Adrenalin-Autoinjektor",
+      "k": "medikament",
+      "r": [
+        "allergie"
+      ],
+      "u": [
+        "Notfallset",
+        "Adrenalinpen",
+        "Epipen",
+        "Jext",
+        "Emerade",
+        "Anapen"
+      ],
+      "q": [
+        "dc_adrenalin"
+      ]
+    },
+    {
+      "b": "Harnstoff",
+      "k": "medikament",
+      "r": [
+        "allergie"
+      ],
+      "u": [
+        "Urea",
+        "Ureacreme",
+        "Eucerin Urea"
+      ],
+      "q": [
+        "dc_harnstoff"
+      ]
+    },
+    {
+      "b": "Basistherapie",
+      "k": "behandlung",
+      "r": [
+        "allergie"
+      ],
+      "u": [
+        "Pflegecreme",
+        "Basispflege",
+        "Emollienzien"
+      ],
+      "q": [
+        "dc_psoriasis_vulgaris",
+        "dc_emolliens"
+      ]
+    },
+    {
+      "b": "Methotrexat",
+      "k": "medikament",
+      "r": [
+        "entz"
+      ],
+      "u": [
+        "MTX",
+        "Metex",
+        "Lantarel"
+      ],
+      "a": [
+        "MTX"
+      ],
+      "q": [
+        "dc_methotrexat"
+      ]
+    },
+    {
+      "b": "Ciclosporin",
+      "k": "medikament",
+      "r": [
+        "entz"
+      ],
+      "u": [
+        "Sandimmun",
+        "Immunsuppressivum"
+      ],
+      "q": [
+        "dc_ciclosporin"
+      ]
+    },
+    {
+      "b": "Fumarsäureester",
+      "k": "medikament",
+      "r": [
+        "entz"
+      ],
+      "u": [
+        "Skilarence"
+      ],
+      "q": [
+        "dc_fumarsaureester"
+      ]
+    },
+    {
+      "b": "Apremilast",
+      "k": "medikament",
+      "r": [
+        "entz"
+      ],
+      "u": [
+        "Otezla"
+      ],
+      "q": [
+        "dc_apremilast"
+      ]
+    },
+    {
+      "b": "Deucravacitinib",
+      "k": "medikament",
+      "r": [
+        "entz"
+      ],
+      "u": [
+        "Sotyktu"
+      ],
+      "q": [
+        "dc_deucravacitinib"
+      ]
+    },
+    {
+      "b": "Adalimumab",
+      "k": "medikament",
+      "r": [
+        "entz"
+      ],
+      "u": [
+        "Humira",
+        "TNF-Blocker",
+        "Biosimilar"
+      ],
+      "q": [
+        "dc_adalimumab"
+      ]
+    },
+    {
+      "b": "Etanercept",
+      "k": "medikament",
+      "r": [
+        "entz"
+      ],
+      "u": [
+        "Enbrel",
+        "TNF-Blocker"
+      ],
+      "q": [
+        "dc_etanercept"
+      ]
+    },
+    {
+      "b": "Secukinumab",
+      "k": "medikament",
+      "r": [
+        "entz"
+      ],
+      "u": [
+        "Cosentyx",
+        "IL-17-Blocker"
+      ],
+      "q": [
+        "dc_secukinumab"
+      ]
+    },
+    {
+      "b": "Ixekizumab",
+      "k": "medikament",
+      "r": [
+        "entz"
+      ],
+      "u": [
+        "Taltz",
+        "IL-17-Blocker"
+      ],
+      "q": [
+        "dc_ixekizumab"
+      ]
+    },
+    {
+      "b": "Bimekizumab",
+      "k": "medikament",
+      "r": [
+        "entz"
+      ],
+      "u": [
+        "Bimzelx"
+      ],
+      "q": [
+        "dc_bimekizumab"
+      ]
+    },
+    {
+      "b": "Ustekinumab",
+      "k": "medikament",
+      "r": [
+        "entz"
+      ],
+      "u": [
+        "Stelara",
+        "IL-12/23-Blocker"
+      ],
+      "q": [
+        "dc_ustekinumab"
+      ]
+    },
+    {
+      "b": "Guselkumab",
+      "k": "medikament",
+      "r": [
+        "entz"
+      ],
+      "u": [
+        "Tremfya",
+        "IL-23-Blocker"
+      ],
+      "q": [
+        "dc_guselkumab"
+      ]
+    },
+    {
+      "b": "Risankizumab",
+      "k": "medikament",
+      "r": [
+        "entz"
+      ],
+      "u": [
+        "Skyrizi",
+        "IL-23-Blocker"
+      ],
+      "q": [
+        "dc_risankizumab"
+      ]
+    },
+    {
+      "b": "Tildrakizumab",
+      "k": "medikament",
+      "r": [
+        "entz"
+      ],
+      "u": [
+        "Ilumetri",
+        "IL-23-Blocker"
+      ],
+      "q": [
+        "dc_tildrakizumab"
+      ]
+    },
+    {
+      "b": "Calcipotriol",
+      "k": "medikament",
+      "r": [
+        "entz"
+      ],
+      "u": [
+        "Daivonex",
+        "Enstilar",
+        "Daivobet",
+        "Vitamin-D-Salbe"
+      ],
+      "q": [
+        "dc_calcipotriol"
+      ]
+    },
+    {
+      "b": "Dithranol",
+      "k": "medikament",
+      "r": [
+        "entz"
+      ],
+      "u": [
+        "Cignolin",
+        "Micanol"
+      ],
+      "q": [
+        "dc_dithranol"
+      ]
+    },
+    {
+      "b": "Salicylsäure",
+      "k": "medikament",
+      "r": [
+        "entz"
+      ],
+      "u": [
+        "Salicylvaseline",
+        "Schuppenlöser",
+        "Warzenpflaster"
+      ],
+      "q": [
+        "dc_salicylsaure"
+      ]
+    },
+    {
+      "b": "Isotretinoin",
+      "k": "medikament",
+      "r": [
+        "akne"
+      ],
+      "u": [
+        "Aknenormin",
+        "Isotret",
+        "Aknetabletten"
+      ],
+      "q": [
+        "katalog",
+        "dc_isotretinoin"
+      ]
+    },
+    {
+      "b": "Adapalen",
+      "k": "medikament",
+      "r": [
+        "akne"
+      ],
+      "u": [
+        "Differin",
+        "Epiduo"
+      ],
+      "q": [
+        "dc_adapalen"
+      ]
+    },
+    {
+      "b": "Tretinoin",
+      "k": "medikament",
+      "r": [
+        "akne"
+      ],
+      "u": [
+        "Vitamin-A-Säure"
+      ],
+      "q": [
+        "dc_tretinoin"
+      ]
+    },
+    {
+      "b": "Benzoylperoxid",
+      "k": "medikament",
+      "r": [
+        "akne"
+      ],
+      "u": [
+        "BPO",
+        "Benzaknen",
+        "PanOxyl"
+      ],
+      "a": [
+        "BPO"
+      ],
+      "q": [
+        "dc_benzoylperoxid"
+      ]
+    },
+    {
+      "b": "Azelainsäure",
+      "k": "medikament",
+      "r": [
+        "akne"
+      ],
+      "u": [
+        "Skinoren",
+        "Finacea"
+      ],
+      "q": [
+        "dc_azelainsaure"
+      ]
+    },
+    {
+      "b": "Clindamycin, topisch",
+      "k": "medikament",
+      "r": [
+        "akne"
+      ],
+      "u": [
+        "Zindaclin",
+        "Duac",
+        "Antibiotika-Gel"
+      ],
+      "q": [
+        "dc_clindamycin"
+      ]
+    },
+    {
+      "b": "Doxycyclin",
+      "k": "medikament",
+      "r": [
+        "akne"
+      ],
+      "u": [
+        "Oraycea"
+      ],
+      "q": [
+        "dc_doxycyclin"
+      ]
+    },
+    {
+      "b": "Minocyclin",
+      "k": "medikament",
+      "r": [
+        "akne"
+      ],
+      "u": [
+        "Skid",
+        "Antibiotikum"
+      ],
+      "q": [
+        "dc_minocyclin"
+      ]
+    },
+    {
+      "b": "Metronidazol, topisch",
+      "k": "medikament",
+      "r": [
+        "akne"
+      ],
+      "u": [
+        "Metrogel",
+        "Rosiced"
+      ],
+      "q": [
+        "dc_metronidazol"
+      ]
+    },
+    {
+      "b": "Ivermectin",
+      "k": "medikament",
+      "r": [
+        "akne"
+      ],
+      "u": [
+        "Soolantra",
+        "Driponin"
+      ],
+      "q": [
+        "dc_ivermectin"
+      ]
+    },
+    {
+      "b": "Brimonidin, topisch",
+      "k": "medikament",
+      "r": [
+        "akne"
+      ],
+      "u": [
+        "Mirvaso"
+      ],
+      "q": [
+        "dc_brimonidin"
+      ]
+    },
+    {
+      "b": "Permethrin",
+      "k": "medikament",
+      "r": [
+        "infekt"
+      ],
+      "u": [
+        "Infectoscab",
+        "Krätzecreme",
+        "Infectopedicul"
+      ],
+      "q": [
+        "dc_permethrin"
+      ]
+    },
+    {
+      "b": "Terbinafin",
+      "k": "medikament",
+      "r": [
+        "infekt"
+      ],
+      "u": [
+        "Lamisil",
+        "Pilztabletten",
+        "Pilzcreme"
+      ],
+      "q": [
+        "dc_terbinafin"
+      ]
+    },
+    {
+      "b": "Ciclopirox",
+      "k": "medikament",
+      "r": [
+        "infekt"
+      ],
+      "u": [
+        "Ciclopoli",
+        "Batrafen"
+      ],
+      "q": [
+        "dc_ciclopirox"
+      ]
+    },
+    {
+      "b": "Amorolfin",
+      "k": "medikament",
+      "r": [
+        "infekt"
+      ],
+      "u": [
+        "Loceryl",
+        "Nagelpilzlack"
+      ],
+      "q": [
+        "dc_amorolfin"
+      ]
+    },
+    {
+      "b": "Clotrimazol",
+      "k": "medikament",
+      "r": [
+        "infekt"
+      ],
+      "u": [
+        "Canesten",
+        "Pilzcreme"
+      ],
+      "q": [
+        "dc_clotrimazol"
+      ]
+    },
+    {
+      "b": "Itraconazol",
+      "k": "medikament",
+      "r": [
+        "infekt"
+      ],
+      "u": [
+        "Sempera",
+        "Pilztabletten"
+      ],
+      "q": [
+        "dc_itraconazol"
+      ]
+    },
+    {
+      "b": "Fluconazol",
+      "k": "medikament",
+      "r": [
+        "infekt"
+      ],
+      "u": [
+        "Diflucan"
+      ],
+      "q": [
+        "dc_fluconazol"
+      ]
+    },
+    {
+      "b": "Aciclovir",
+      "k": "medikament",
+      "r": [
+        "infekt"
+      ],
+      "u": [
+        "Zovirax",
+        "Herpescreme"
+      ],
+      "q": [
+        "dc_aciclovir"
+      ]
+    },
+    {
+      "b": "Valaciclovir",
+      "k": "medikament",
+      "r": [
+        "infekt"
+      ],
+      "u": [
+        "Valtrex"
+      ],
+      "q": [
+        "dc_valaciclovir"
+      ]
+    },
+    {
+      "b": "Brivudin",
+      "k": "medikament",
+      "r": [
+        "infekt"
+      ],
+      "u": [
+        "Zostex"
+      ],
+      "q": [
+        "dc_brivudin"
+      ]
+    },
+    {
+      "b": "Fusidinsäure",
+      "k": "medikament",
+      "r": [
+        "infekt"
+      ],
+      "u": [
+        "Fucidine",
+        "Antibiotika-Salbe"
+      ],
+      "q": [
+        "dc_fusidinsaure"
+      ]
+    },
+    {
+      "b": "Mupirocin",
+      "k": "medikament",
+      "r": [
+        "infekt"
+      ],
+      "u": [
+        "Turixin",
+        "InfectoPyoderm"
+      ],
+      "q": [
+        "dc_mupirocin"
+      ]
+    },
+    {
+      "b": "Imiquimod",
+      "k": "medikament",
+      "r": [
+        "vorsorge"
+      ],
+      "u": [
+        "Aldara",
+        "Zyclara"
+      ],
+      "q": [
+        "dc_imiquimod"
+      ]
+    },
+    {
+      "b": "5-Fluorouracil, topisch",
+      "k": "medikament",
+      "r": [
+        "vorsorge"
+      ],
+      "u": [
+        "Efudix",
+        "Actikerall"
+      ],
+      "a": [
+        "5-FU"
+      ],
+      "q": [
+        "dc_fluorouracil"
+      ]
+    },
+    {
+      "b": "Diclofenac-Hyaluronsäure-Gel",
+      "k": "medikament",
+      "r": [
+        "vorsorge"
+      ],
+      "u": [
+        "Solaraze"
+      ],
+      "q": [
+        "dc_diclofenac"
+      ]
+    },
+    {
+      "b": "Tirbanibulin",
+      "k": "medikament",
+      "r": [
+        "vorsorge"
+      ],
+      "u": [
+        "Klisyri"
+      ],
+      "q": [
+        "dc_tirbanibulin"
+      ]
+    },
+    {
+      "b": "5-Aminolävulinsäure",
+      "k": "medikament",
+      "r": [
+        "vorsorge"
+      ],
+      "u": [
+        "Ameluz",
+        "Metvix",
+        "Alacare"
+      ],
+      "a": [
+        "ALA",
+        "MAL"
+      ],
+      "q": [
+        "dc_5_aminolavulinsaure"
+      ]
+    },
+    {
+      "b": "Nivolumab",
+      "k": "medikament",
+      "r": [
+        "vorsorge"
+      ],
+      "u": [
+        "Opdivo",
+        "Immuntherapie",
+        "Checkpoint-Hemmer"
+      ],
+      "q": [
+        "dc_nivolumab"
+      ]
+    },
+    {
+      "b": "Pembrolizumab",
+      "k": "medikament",
+      "r": [
+        "vorsorge"
+      ],
+      "u": [
+        "Keytruda",
+        "Immuntherapie"
+      ],
+      "q": [
+        "dc_pembrolizumab"
+      ]
+    },
+    {
+      "b": "Ipilimumab",
+      "k": "medikament",
+      "r": [
+        "vorsorge"
+      ],
+      "u": [
+        "Yervoy",
+        "Immuntherapie"
+      ],
+      "q": [
+        "dc_ipilimumab"
+      ]
+    },
+    {
+      "b": "BRAF-Inhibitor",
+      "k": "medikament",
+      "r": [
+        "vorsorge"
+      ],
+      "u": [
+        "Dabrafenib",
+        "Vemurafenib",
+        "Encorafenib",
+        "zielgerichtete Therapie"
+      ],
+      "q": [
+        "dc_braf_inhibitor",
+        "dc_dabrafenib",
+        "dc_vemurafenib"
+      ]
+    },
+    {
+      "b": "Vismodegib",
+      "k": "medikament",
+      "r": [
+        "vorsorge"
+      ],
+      "u": [
+        "Erivedge",
+        "Hedgehog-Hemmer"
+      ],
+      "q": [
+        "dc_vismodegib"
+      ]
+    },
+    {
+      "b": "Minoxidil",
+      "k": "medikament",
+      "r": [
+        "haar"
+      ],
+      "u": [
+        "Regaine",
+        "Haarwasser",
+        "Minoxidil-Tabletten"
+      ],
+      "q": [
+        "dc_minoxidil"
+      ]
+    },
+    {
+      "b": "Finasterid",
+      "k": "medikament",
+      "r": [
+        "haar"
+      ],
+      "u": [
+        "Propecia"
+      ],
+      "q": [
+        "dc_finasterid"
+      ]
+    },
+    {
+      "b": "Spironolacton",
+      "k": "medikament",
+      "r": [
+        "akne"
+      ],
+      "u": [
+        "Aldactone"
+      ],
+      "q": [
+        "dc_spironolacton"
+      ]
+    },
+    {
+      "b": "Antiandrogene Pille",
+      "k": "medikament",
+      "r": [
+        "akne"
+      ],
+      "u": [
+        "Pille",
+        "Valette",
+        "Maxim"
+      ],
+      "q": [
+        "dc_antiandrogen",
+        "dc_orales_kontrazeptivum",
+        "dc_dienogest"
+      ]
+    },
+    {
+      "b": "Polidocanol",
+      "k": "medikament",
+      "r": [
+        "phlebo"
+      ],
+      "u": [
+        "Aethoxysklerol",
+        "Verödungsmittel"
+      ],
+      "q": [
+        "dc_polidocanol"
+      ]
+    },
+    {
+      "b": "Heparin, topisch",
+      "k": "medikament",
+      "r": [
+        "phlebo"
+      ],
+      "u": [
+        "Heparinsalbe",
+        "Heparingel",
+        "Venensalbe"
+      ],
+      "q": [
+        "dc_heparin"
+      ]
+    },
+    {
+      "b": "Aluminiumchlorid",
+      "k": "medikament",
+      "r": [
+        "aesth"
+      ],
+      "u": [
+        "Antitranspirant"
+      ],
+      "q": [
+        "dc_aluminiumchlorid"
+      ]
+    },
+    {
+      "b": "Lichtschutz",
+      "k": "material",
+      "r": [
+        "vorsorge"
+      ],
+      "u": [
+        "Sonnencreme",
+        "Sonnenschutz",
+        "LSF 50",
+        "UV-Schutz"
+      ],
+      "a": [
+        "LSF",
+        "SPF"
+      ],
+      "q": [
+        "dc_lichtschutzfaktor",
+        "dc_sonnenschutzmittel"
+      ]
+    },
+    {
+      "b": "Skalpell",
+      "k": "instrument",
+      "r": [
+        "op"
+      ],
+      "u": [
+        "Messer",
+        "Klinge"
+      ],
+      "q": [
+        "dc_skalpell"
+      ]
+    },
+    {
+      "b": "Biopsiestanze",
+      "k": "instrument",
+      "r": [
+        "op"
+      ],
+      "u": [
+        "Stanze",
+        "Punch"
+      ],
+      "q": [
+        "dc_stanzbiopsie"
+      ]
+    },
+    {
+      "b": "Dermatoskop",
+      "k": "instrument",
+      "r": [
+        "vorsorge"
+      ],
+      "u": [
+        "Auflichtmikroskop",
+        "Lupe",
+        "Hautlupe"
+      ],
+      "q": [
+        "dc_dermatoskop"
+      ]
+    },
+    {
+      "b": "Ringkürette",
+      "k": "instrument",
+      "r": [
+        "op"
+      ],
+      "u": [
+        "scharfer Löffel",
+        "Kürette"
+      ],
+      "q": [
+        "dc_kurette"
+      ]
+    },
+    {
+      "b": "Nahtmaterial",
+      "k": "material",
+      "r": [
+        "op"
+      ],
+      "u": [
+        "Fäden",
+        "resorbierbare Fäden",
+        "Faden 4-0"
+      ],
+      "q": [
+        "dc_nahtmaterial"
+      ]
+    },
+    {
+      "b": "Steri-Strip",
+      "k": "material",
+      "r": [
+        "op"
+      ],
+      "u": [
+        "Klammerpflaster",
+        "Wundnahtstreifen"
+      ],
+      "q": [
+        "dc_wundnahtstreifen"
+      ]
+    },
+    {
+      "b": "Flüssigstickstoff",
+      "k": "material",
+      "r": [
+        "infekt"
+      ],
+      "u": [
+        "Stickstoff",
+        "Kältespray"
+      ],
+      "q": [
+        "dc_kryochirurgie"
+      ]
+    },
+    {
+      "b": "Erstberatung Neupatient",
+      "k": "behandlung",
+      "r": [
+        "erst"
+      ],
+      "u": [
+        "Erstvorstellung",
+        "Neupatient",
+        "erster Termin"
+      ],
+      "q": [
+        "katalog"
+      ]
+    },
+    {
+      "b": "Zweitmeinung",
+      "k": "behandlung",
+      "r": [
+        "erst"
+      ],
+      "u": [
+        "zweite Meinung",
+        "Zweitmeinung Hautbefund"
+      ],
+      "q": [
+        "katalog",
+        "dc_zweitmeinung"
+      ]
+    },
+    {
+      "b": "Rezeptverlängerung",
+      "k": "behandlung",
+      "r": [
+        "erst"
+      ],
+      "u": [
+        "Folgerezept",
+        "Wiederholungsrezept",
+        "Rezept"
+      ],
+      "q": [
+        "katalog",
+        "dc_rezept"
+      ]
+    },
+    {
+      "b": "Attest",
+      "k": "behandlung",
+      "r": [
+        "erst"
+      ],
+      "u": [
+        "Bescheinigung",
+        "ärztliche Bescheinigung",
+        "Schulattest",
+        "AU"
+      ],
+      "a": [
+        "AU"
+      ],
+      "q": [
+        "katalog",
+        "dc_attest"
+      ]
+    },
+    {
+      "b": "Kapillitium",
+      "k": "anatomie",
+      "r": [
+        "haar"
+      ],
+      "u": [
+        "behaarte Kopfhaut",
+        "Kopfhaut"
+      ],
+      "q": [
+        "dc_capillitium"
+      ]
+    },
+    {
+      "b": "Intertriginöse Areale",
+      "k": "anatomie",
+      "r": [
+        "infekt"
+      ],
+      "u": [
+        "Hautfalten",
+        "Leiste",
+        "Achsel"
+      ],
+      "q": [
+        "dc_intertriginos"
+      ]
+    },
+    {
+      "b": "Prädilektionsstelle",
+      "k": "befund",
+      "r": [
+        "allg"
+      ],
+      "q": [
+        "dc_pradilektionsstelle"
+      ]
+    },
+    {
+      "b": "Köbner-Phänomen",
+      "k": "befund",
+      "r": [
+        "entz"
+      ],
+      "u": [
+        "isomorpher Reizeffekt"
+      ],
+      "q": [
+        "dc_kobner_phanomen"
+      ]
+    },
+    {
+      "b": "Nikolski-Zeichen",
+      "k": "befund",
+      "r": [
+        "entz"
+      ],
+      "q": [
+        "dc_nikolski_phanomen"
+      ]
+    },
+    {
+      "b": "Auspitz-Phänomen",
+      "k": "befund",
+      "r": [
+        "entz"
+      ],
+      "u": [
+        "Kerzenwachsphänomen",
+        "blutiger Tau"
+      ],
+      "q": [
+        "dc_auspitz_phanomen"
+      ]
+    },
+    {
+      "b": "ohne Befund",
+      "k": "abkuerzung",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "unauffällig",
+        "o. B."
+      ],
+      "a": [
+        "o.B."
+      ],
+      "q": [
+        "dc_ohne_befund"
+      ]
+    },
+    {
+      "b": "Zustand nach",
+      "k": "abkuerzung",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "Z. n."
+      ],
+      "a": [
+        "Z.n."
+      ],
+      "q": [
+        "dc_zustand_nach"
+      ]
+    },
+    {
+      "b": "Verdacht auf",
+      "k": "abkuerzung",
+      "r": [
+        "allg"
+      ],
+      "a": [
+        "V.a."
+      ],
+      "q": [
+        "dc_verdacht_auf"
+      ]
+    },
+    {
+      "b": "Differentialdiagnose",
+      "k": "abkuerzung",
+      "r": [
+        "allg"
+      ],
+      "a": [
+        "DD"
+      ],
+      "q": [
+        "dc_differentialdiagnose"
+      ]
+    },
+    {
+      "b": "Anamnese",
+      "k": "abkuerzung",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "Vorgeschichte"
+      ],
+      "q": [
+        "dc_anamnese"
+      ]
+    },
+    {
+      "b": "Rezidiv",
+      "k": "befund",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "wiedergekommen",
+        "Rückfall"
+      ],
+      "q": [
+        "dc_rezidiv"
+      ]
+    },
+    {
+      "b": "Überweisung",
+      "k": "abkuerzung",
+      "r": [
+        "erst"
+      ],
+      "u": [
+        "Überweisungsschein"
+      ],
+      "q": [
+        "dc_uberweisung"
+      ]
+    }
+  ],
+  "praxissprache": {
+    "hinweis": "So sprechen Dermatologinnen und Dermatologen im Gespräch und beim Diktat. Das Sprachmodell soll das verstehen und im Transkript den Fachbegriff setzen. Beispiele aus den Einträgen abgeleitet, Durchsicht durch die Praxis steht aus.",
+    "regeln": [
+      "Kürzel werden als Buchstaben gesprochen: „PE“ (Probeexzision), „HKS“ (Hautkrebs-Screening), „AK“ (aktinische Keratose), „BCC“ oder „Basaliom“ (Basalzellkarzinom), „MM“ (malignes Melanom), „NZN“ (melanozytärer Nävus), „ECT“ (Epikutantest), „PDT“ (photodynamische Therapie), „MTX“ (Methotrexat), „MKS“ (medizinischer Kompressionsstrumpf).",
+      "„Ex“ oder „exzidieren“ heißt herausschneiden (Exzision); „in toto“ heißt vollständig; „R0“ heißt im Gesunden entfernt, „R1“ nicht im Gesunden (Nachexzision nötig).",
+      "„Shave“ oder „abshaven“ meint die Shave-Exzision (flache Abtragung), „Stanze“ die Stanzbiopsie, „vereisen“ die Kryotherapie mit flüssigem Stickstoff.",
+      "Melanom-Befunde werden mit Tumordicke nach Breslow in Millimetern und mit TNM (pT1a usw.) gesprochen.",
+      "Ablesungen im Epikutantest werden nach Stunden genannt („48 und 72 Stunden“); Pricktest-Ergebnisse als „positiv auf …“ mit Allergen.",
+      "Handelsnamen stehen oft für den Wirkstoff („Advantan“, „Ecural“, „Dupixent“, „Aknenormin“); im Transkript Wirkstoff oder Handelsname so lassen, wie gesagt, aber richtig schreiben.",
+      "Lokalisationen kommen als Fachwörter: „Capillitium“ (behaarte Kopfhaut), „Stamm“ (Rumpf), „intertriginös“ (in Hautfalten), „Prädilektionsstellen“."
+    ],
+    "pruefaelle": [
+      {
+        "gesagt": "Ganzkörper-HKS, NZN alle unauffällig, Kontrolle in einem Jahr",
+        "gemeint": "Hautkrebs-Screening am ganzen Körper; melanozytäre Nävi unauffällig; nächste Kontrolle in 12 Monaten"
+      },
+      {
+        "gesagt": "das Muttermal am Rücken machen wir ne PE, ab in die Histo",
+        "gemeint": "Probeexzision des Nävus am Rücken, Gewebe zur histologischen Untersuchung"
+      },
+      {
+        "gesagt": "AKs an der Stirn, die vereisen wir heute",
+        "gemeint": "Aktinische Keratosen an der Stirn, Kryotherapie mit flüssigem Stickstoff"
+      },
+      {
+        "gesagt": "Feldkanzerisierung, da machen wir PDT mit Ameluz",
+        "gemeint": "Feldkanzerisierung (flächige aktinische Schädigung), photodynamische Therapie mit 5-Aminolävulinsäure"
+      },
+      {
+        "gesagt": "Basaliom an der Nase, histologisch nodulär, R1, wir müssen nachexzidieren",
+        "gemeint": "Basalzellkarzinom an der Nase, nodulärer Typ, nicht im Gesunden entfernt; Nachexzision geplant"
+      },
+      {
+        "gesagt": "MM pT1a, Breslow null Komma sechs, Nachsorge alle drei Monate",
+        "gemeint": "Malignes Melanom Stadium pT1a, Tumordicke nach Breslow 0,6 mm; Hautkrebs-Nachsorge vierteljährlich"
+      },
+      {
+        "gesagt": "die Alterswarze shaven wir einfach ab",
+        "gemeint": "Seborrhoische Keratose, Entfernung per Shave-Exzision"
+      },
+      {
+        "gesagt": "Fäden ex in zehn Tagen beim Hausarzt",
+        "gemeint": "Fadenzug nach 10 Tagen"
+      },
+      {
+        "gesagt": "ECT ablesen nach 48 und 72 Stunden, Nickel ist positiv",
+        "gemeint": "Epikutantest: Ablesung nach 48 und 72 Stunden, Kontaktallergie auf Nickel"
+      },
+      {
+        "gesagt": "Prick positiv auf Hausstaubmilbe und Gräser",
+        "gemeint": "Pricktest: Sensibilisierung gegen Hausstaubmilben und Gräserpollen"
+      },
+      {
+        "gesagt": "PASI über zehn, wir stellen auf MTX um, plus Folsäure",
+        "gemeint": "Psoriasis mit PASI über 10, Systemtherapie mit Methotrexat und Folsäure"
+      },
+      {
+        "gesagt": "Neurodermitis, SCORAD hoch, wir beantragen Dupixent",
+        "gemeint": "Atopische Dermatitis mit hohem SCORAD; Therapie mit Dupilumab geplant"
+      },
+      {
+        "gesagt": "unter Aknenormin Leberwerte und Blutfette kontrollieren, Schwangerschaftstest",
+        "gemeint": "Isotretinoin-Kontrolle: Transaminasen, Blutfette, Schwangerschaftstest"
+      },
+      {
+        "gesagt": "Tinea pedis, KOH positiv, Kultur läuft",
+        "gemeint": "Fußpilz; Nativpräparat mit Kalilauge zeigt Pilzfäden; Pilzkultur angelegt"
+      },
+      {
+        "gesagt": "CVI, MKS Klasse zwei verordnen, Duplex nächste Woche",
+        "gemeint": "Chronisch venöse Insuffizienz, medizinische Kompressionsstrümpfe Klasse 2, Duplexsonographie der Venen"
+      }
+    ]
+  }
+}

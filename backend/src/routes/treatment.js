@@ -829,12 +829,15 @@ router.post("/treatment/lena-segment", async (req, res) => {
             if (t) ctx.push(t);
           });
           ctx.reverse();
+          // Fachrichtung der Praxis: Humanmedizin bekommt eigene Prompts mit der
+          // Fachsprache aus der Wissensdatenbank (Michael 11.12.2026).
+          const spec = await clientSpecialty(k.clientId);
           const [corr, cls] = await Promise.all([
             String(process.env.LENA_LLM_CORRECT || "1") !== "0"
-              ? correctSegmentLive(text, ctx).catch(() => null)
+              ? correctSegmentLive(text, ctx, { spec }).catch(() => null)
               : null,
             classifiable && String(process.env.LENA_LLM_CLASSIFY || "1") !== "0"
-              ? classifySegmentLive(text, ctx).catch(() => null)
+              ? classifySegmentLive(text, ctx, { spec }).catch(() => null)
               : null,
           ]);
           const patch = {};

@@ -1,0 +1,6777 @@
+{
+  "specialtyKey": "gastroenterologie",
+  "specialtyNameDe": "Gastroenterologie",
+  "version": 1,
+  "stand": "2026-12-09",
+  "hinweis": "Erster Stand. Einträge aus den genannten Quellen zusammengestellt; fachliche Durchsicht durch eine Gastroenterologin/einen Gastroenterologen steht aus. Keine Gebühren, keine Abrechnungsziffern, keine Dosierungen.",
+  "quellen": {
+    "katalog": {
+      "titel": "Pickadoc Fachkatalog Gastroenterologie (Besuchsgründe)",
+      "url": "docgendaweb/functions/src/data/landingpages-catalog/gastroenterologie.json"
+    },
+    "dc_gastroskopie": {
+      "titel": "DocCheck Flexikon, Gastroskopie",
+      "url": "https://flexikon.doccheck.com/de/Gastroskopie"
+    },
+    "dc_oesophagogastroduodenoskopie": {
+      "titel": "DocCheck Flexikon, Ösophagogastroduodenoskopie",
+      "url": "https://flexikon.doccheck.com/de/%C3%96sophagogastroduodenoskopie"
+    },
+    "dc_koloskopie": {
+      "titel": "DocCheck Flexikon, Koloskopie",
+      "url": "https://flexikon.doccheck.com/de/Koloskopie"
+    },
+    "ukac_darm": {
+      "titel": "Uniklinik RWTH Aachen, Med. Klinik III, Patientenflyer Darmspiegelung",
+      "url": "https://www.ukaachen.de/fileadmin/files/klinik-med-klinik-iii/20250826_CH_Flyer_Darmspiegelung.pdf"
+    },
+    "gb_darmkrebs": {
+      "titel": "gesund.bund.de, Darmkrebs: Früherkennung, Diagnose, Therapie",
+      "url": "https://gesund.bund.de/darmkrebs"
+    },
+    "gb_krebsfrueherkennung": {
+      "titel": "gesund.bund.de, Informationen zu Krebsfrüherkennung",
+      "url": "https://gesund.bund.de/krebsfrueherkennung"
+    },
+    "dc_abdomensonographie": {
+      "titel": "DocCheck Flexikon, Abdomensonographie",
+      "url": "https://flexikon.doccheck.com/de/Abdomensonographie"
+    },
+    "dc_h2_atemtest": {
+      "titel": "DocCheck Flexikon, Wasserstoff-Atemtest",
+      "url": "https://flexikon.doccheck.com/de/H2-Atemtest"
+    },
+    "dc_zoeliakie": {
+      "titel": "DocCheck Flexikon, Zöliakie",
+      "url": "https://flexikon.doccheck.com/de/Z%C3%B6liakie"
+    },
+    "dc_haemorrhoiden": {
+      "titel": "DocCheck Flexikon, Hämorrhoiden",
+      "url": "https://flexikon.doccheck.com/de/H%C3%A4morrhoiden"
+    },
+    "dc_proktoskopie": {
+      "titel": "DocCheck Flexikon, Proktoskopie",
+      "url": "https://flexikon.doccheck.com/de/Proktoskopie"
+    },
+    "dc_rektoskopie": {
+      "titel": "DocCheck Flexikon, Rektoskopie",
+      "url": "https://flexikon.doccheck.com/de/Rektoskopie"
+    },
+    "krk_ll": {
+      "titel": "Leitlinienprogramm Onkologie, S3-Leitlinie Kolorektales Karzinom, Langversion 3.2",
+      "url": "https://www.leitlinienprogramm-onkologie.de/fileadmin/user_upload/Downloads/Leitlinien/Kolorektales_Karzinom/Version_3/LL_KRK_Langversion_3.2.pdf"
+    },
+    "dc_ileokoloskopie": {
+      "titel": "DocCheck Flexikon, Ileokoloskopie",
+      "url": "https://flexikon.doccheck.com/de/Ileokoloskopie"
+    },
+    "dc_endoskopische_retrograde_cholangiopankreatikographie": {
+      "titel": "DocCheck Flexikon, Endoskopische retrograde Cholangiopankreatikographie",
+      "url": "https://flexikon.doccheck.com/de/Endoskopische_retrograde_Cholangiopankreatikographie"
+    },
+    "dc_endosonographie": {
+      "titel": "DocCheck Flexikon, Endosonografie",
+      "url": "https://flexikon.doccheck.com/de/Endosonographie"
+    },
+    "dc_kapselendoskopie": {
+      "titel": "DocCheck Flexikon, Kapselendoskopie",
+      "url": "https://flexikon.doccheck.com/de/Kapselendoskopie"
+    },
+    "dc_enteroklysma": {
+      "titel": "DocCheck Flexikon, Enteroklysma",
+      "url": "https://flexikon.doccheck.com/de/Enteroklysma"
+    },
+    "dc_biopsie": {
+      "titel": "DocCheck Flexikon, Biopsie",
+      "url": "https://flexikon.doccheck.com/de/Biopsie"
+    },
+    "dc_probeexzision": {
+      "titel": "DocCheck Flexikon, Probeexzision",
+      "url": "https://flexikon.doccheck.com/de/Probeexzision"
+    },
+    "dc_polypektomie": {
+      "titel": "DocCheck Flexikon, Endoskopische Polypektomie",
+      "url": "https://flexikon.doccheck.com/de/Polypektomie"
+    },
+    "dc_endoskopische_submukosadissektion": {
+      "titel": "DocCheck Flexikon, Endoskopische Submukosadissektion",
+      "url": "https://flexikon.doccheck.com/de/Endoskopische_Submukosadissektion"
+    },
+    "dc_argon_plasma_koagulation": {
+      "titel": "DocCheck Flexikon, Argon-Plasma-Koagulation",
+      "url": "https://flexikon.doccheck.com/de/Argon-Plasma-Koagulation"
+    },
+    "dc_perkutane_endoskopische_gastrostomie": {
+      "titel": "DocCheck Flexikon, Perkutane endoskopische Gastrostomie",
+      "url": "https://flexikon.doccheck.com/de/Perkutane_endoskopische_Gastrostomie"
+    },
+    "dc_gummibandligatur": {
+      "titel": "DocCheck Flexikon, Gummibandligatur",
+      "url": "https://flexikon.doccheck.com/de/Gummibandligatur"
+    },
+    "dc_oesophagusvarizen": {
+      "titel": "DocCheck Flexikon, Ösophagusvarizen",
+      "url": "https://flexikon.doccheck.com/de/%C3%96sophagusvarizen"
+    },
+    "dc_obere_gastrointestinale_blutung": {
+      "titel": "DocCheck Flexikon, Obere gastrointestinale Blutung",
+      "url": "https://flexikon.doccheck.com/de/Obere_gastrointestinale_Blutung"
+    },
+    "dc_haemostase": {
+      "titel": "DocCheck Flexikon, Hämostase",
+      "url": "https://flexikon.doccheck.com/de/H%C3%A4mostase"
+    },
+    "dc_bougierung": {
+      "titel": "DocCheck Flexikon, Bougierung",
+      "url": "https://flexikon.doccheck.com/de/Bougierung"
+    },
+    "dc_ballondilatation": {
+      "titel": "DocCheck Flexikon, Ballondilatation",
+      "url": "https://flexikon.doccheck.com/de/Ballondilatation"
+    },
+    "dc_stent": {
+      "titel": "DocCheck Flexikon, Stent",
+      "url": "https://flexikon.doccheck.com/de/Stent"
+    },
+    "dc_papillotomie": {
+      "titel": "DocCheck Flexikon, Papillotomie",
+      "url": "https://flexikon.doccheck.com/de/Papillotomie"
+    },
+    "dc_chromoendoskopie": {
+      "titel": "DocCheck Flexikon, Chromoendoskopie",
+      "url": "https://flexikon.doccheck.com/de/Chromoendoskopie"
+    },
+    "dc_endoskop": {
+      "titel": "DocCheck Flexikon, Endoskop",
+      "url": "https://flexikon.doccheck.com/de/Endoskop"
+    },
+    "dc_koloskop": {
+      "titel": "DocCheck Flexikon, Koloskop",
+      "url": "https://flexikon.doccheck.com/de/Koloskop"
+    },
+    "dc_haemoclip": {
+      "titel": "DocCheck Flexikon, Gefäßclip",
+      "url": "https://flexikon.doccheck.com/de/H%C3%A4moclip"
+    },
+    "dc_sedierung": {
+      "titel": "DocCheck Flexikon, Sedierung",
+      "url": "https://flexikon.doccheck.com/de/Sedierung"
+    },
+    "dc_forrest_klassifikation": {
+      "titel": "DocCheck Flexikon, Forrest-Klassifikation",
+      "url": "https://flexikon.doccheck.com/de/Forrest-Klassifikation"
+    },
+    "dc_los_angeles_klassifikation": {
+      "titel": "DocCheck Flexikon, Los-Angeles-Klassifikation",
+      "url": "https://flexikon.doccheck.com/de/Los-Angeles-Klassifikation"
+    },
+    "dc_savary_miller_klassifikation": {
+      "titel": "DocCheck Flexikon, Savary-Miller-Klassifikation",
+      "url": "https://flexikon.doccheck.com/de/Savary-Miller-Klassifikation"
+    },
+    "dc_prag_klassifikation": {
+      "titel": "DocCheck Flexikon, Prag-Klassifikation",
+      "url": "https://flexikon.doccheck.com/de/Prag-Klassifikation"
+    },
+    "dc_adenom": {
+      "titel": "DocCheck Flexikon, Adenom",
+      "url": "https://flexikon.doccheck.com/de/Adenom"
+    },
+    "dc_kolonpolyp": {
+      "titel": "DocCheck Flexikon, Kolonpolyp",
+      "url": "https://flexikon.doccheck.com/de/Kolonpolyp"
+    },
+    "dc_polyp": {
+      "titel": "DocCheck Flexikon, Polyp",
+      "url": "https://flexikon.doccheck.com/de/Polyp"
+    },
+    "dc_sessiles_serratiertes_adenom": {
+      "titel": "DocCheck Flexikon, Sessile serratierte Läsion",
+      "url": "https://flexikon.doccheck.com/de/Sessiles_serratiertes_Adenom"
+    },
+    "dc_intraepitheliale_neoplasie": {
+      "titel": "DocCheck Flexikon, Intraepitheliale Neoplasie",
+      "url": "https://flexikon.doccheck.com/de/Intraepitheliale_Neoplasie"
+    },
+    "dc_histologie": {
+      "titel": "DocCheck Flexikon, Histologie",
+      "url": "https://flexikon.doccheck.com/de/Histologie"
+    },
+    "dc_faekaler_okkulter_bluttest": {
+      "titel": "DocCheck Flexikon, Fecal Occult Blood Test",
+      "url": "https://flexikon.doccheck.com/de/F%C3%A4kaler_okkulter_Bluttest"
+    },
+    "dc_kolorektales_karzinom": {
+      "titel": "DocCheck Flexikon, Kolorektales Karzinom",
+      "url": "https://flexikon.doccheck.com/de/Kolorektales_Karzinom"
+    },
+    "dc_adenom_karzinom_sequenz": {
+      "titel": "DocCheck Flexikon, Adenom-Karzinom-Sequenz",
+      "url": "https://flexikon.doccheck.com/de/Adenom-Karzinom-Sequenz"
+    },
+    "dc_familiaere_adenomatoese_polyposis": {
+      "titel": "DocCheck Flexikon, Familiäre adenomatöse Polyposis coli",
+      "url": "https://flexikon.doccheck.com/de/Famili%C3%A4re_adenomat%C3%B6se_Polyposis"
+    },
+    "dc_lynch_syndrom": {
+      "titel": "DocCheck Flexikon, Lynch-Syndrom",
+      "url": "https://flexikon.doccheck.com/de/Lynch-Syndrom"
+    },
+    "dc_gastrooesophageale_refluxkrankheit": {
+      "titel": "DocCheck Flexikon, Gastroösophageale Refluxkrankheit",
+      "url": "https://flexikon.doccheck.com/de/Gastro%C3%B6sophageale_Refluxkrankheit"
+    },
+    "gb_sodbrennen_refluxkrankheit": {
+      "titel": "gesund.bund.de, Sodbrennen, Refluxkrankheit: Symptome und Behandlung",
+      "url": "https://gesund.bund.de/sodbrennen-refluxkrankheit"
+    },
+    "dc_refluxoesophagitis": {
+      "titel": "DocCheck Flexikon, Refluxösophagitis",
+      "url": "https://flexikon.doccheck.com/de/Reflux%C3%B6sophagitis"
+    },
+    "dc_nicht_erosive_refluxkrankheit": {
+      "titel": "DocCheck Flexikon, NERD",
+      "url": "https://flexikon.doccheck.com/de/Nicht-erosive_Refluxkrankheit"
+    },
+    "dc_barrett_oesophagus": {
+      "titel": "DocCheck Flexikon, Barrett-Ösophagus",
+      "url": "https://flexikon.doccheck.com/de/Barrett-%C3%96sophagus"
+    },
+    "dc_hiatushernie": {
+      "titel": "DocCheck Flexikon, Hiatushernie",
+      "url": "https://flexikon.doccheck.com/de/Hiatushernie"
+    },
+    "dc_eosinophile_oesophagitis": {
+      "titel": "DocCheck Flexikon, Eosinophile Ösophagitis",
+      "url": "https://flexikon.doccheck.com/de/Eosinophile_%C3%96sophagitis"
+    },
+    "dc_achalasie": {
+      "titel": "DocCheck Flexikon, Achalasie",
+      "url": "https://flexikon.doccheck.com/de/Achalasie"
+    },
+    "dc_oesophaguskarzinom": {
+      "titel": "DocCheck Flexikon, Ösophaguskarzinom",
+      "url": "https://flexikon.doccheck.com/de/%C3%96sophaguskarzinom"
+    },
+    "dc_sooroesophagitis": {
+      "titel": "DocCheck Flexikon, Soorösophagitis",
+      "url": "https://flexikon.doccheck.com/de/Soor%C3%B6sophagitis"
+    },
+    "dc_gastritis": {
+      "titel": "DocCheck Flexikon, Gastritis",
+      "url": "https://flexikon.doccheck.com/de/Gastritis"
+    },
+    "gb_gastritis": {
+      "titel": "gesund.bund.de, Magenschleimhautentzündung (Gastritis)",
+      "url": "https://gesund.bund.de/gastritis"
+    },
+    "dc_helicobacter_pylori": {
+      "titel": "DocCheck Flexikon, Helicobacter pylori",
+      "url": "https://flexikon.doccheck.com/de/Helicobacter_pylori"
+    },
+    "dc_urease_schnelltest": {
+      "titel": "DocCheck Flexikon, Urease-Schnelltest",
+      "url": "https://flexikon.doccheck.com/de/Urease-Schnelltest"
+    },
+    "dc_13c_harnstoff_atemtest": {
+      "titel": "DocCheck Flexikon, 13C-Atemtest",
+      "url": "https://flexikon.doccheck.com/de/13C-Harnstoff-Atemtest"
+    },
+    "dc_eradikationstherapie": {
+      "titel": "DocCheck Flexikon, Eradikationstherapie",
+      "url": "https://flexikon.doccheck.com/de/Eradikationstherapie"
+    },
+    "dc_ulcus_ventriculi": {
+      "titel": "DocCheck Flexikon, Ulcus ventriculi",
+      "url": "https://flexikon.doccheck.com/de/Ulcus_ventriculi"
+    },
+    "dc_ulcus_duodeni": {
+      "titel": "DocCheck Flexikon, Ulcus duodeni",
+      "url": "https://flexikon.doccheck.com/de/Ulcus_duodeni"
+    },
+    "dc_gastroduodenale_ulkuskrankheit": {
+      "titel": "DocCheck Flexikon, Gastroduodenale Ulkuskrankheit",
+      "url": "https://flexikon.doccheck.com/de/Gastroduodenale_Ulkuskrankheit"
+    },
+    "dc_magenkarzinom": {
+      "titel": "DocCheck Flexikon, Magenkarzinom",
+      "url": "https://flexikon.doccheck.com/de/Magenkarzinom"
+    },
+    "dc_funktionelle_dyspepsie": {
+      "titel": "DocCheck Flexikon, Reizmagen",
+      "url": "https://flexikon.doccheck.com/de/Funktionelle_Dyspepsie"
+    },
+    "dc_gastroparese": {
+      "titel": "DocCheck Flexikon, Gastroparese",
+      "url": "https://flexikon.doccheck.com/de/Gastroparese"
+    },
+    "dc_untere_gastrointestinale_blutung": {
+      "titel": "DocCheck Flexikon, Untere gastrointestinale Blutung",
+      "url": "https://flexikon.doccheck.com/de/Untere_gastrointestinale_Blutung"
+    },
+    "dc_sodbrennen": {
+      "titel": "DocCheck Flexikon, Sodbrennen",
+      "url": "https://flexikon.doccheck.com/de/Sodbrennen"
+    },
+    "dc_regurgitation": {
+      "titel": "DocCheck Flexikon, Regurgitation",
+      "url": "https://flexikon.doccheck.com/de/Regurgitation"
+    },
+    "dc_dysphagie": {
+      "titel": "DocCheck Flexikon, Dysphagie",
+      "url": "https://flexikon.doccheck.com/de/Dysphagie"
+    },
+    "dc_odynophagie": {
+      "titel": "DocCheck Flexikon, Odynophagie",
+      "url": "https://flexikon.doccheck.com/de/Odynophagie"
+    },
+    "dc_globusgefuehl": {
+      "titel": "DocCheck Flexikon, Globusgefühl",
+      "url": "https://flexikon.doccheck.com/de/Globusgef%C3%BChl"
+    },
+    "dc_nausea": {
+      "titel": "DocCheck Flexikon, Nausea",
+      "url": "https://flexikon.doccheck.com/de/Nausea"
+    },
+    "dc_erbrechen": {
+      "titel": "DocCheck Flexikon, Erbrechen",
+      "url": "https://flexikon.doccheck.com/de/Erbrechen"
+    },
+    "dc_haematemesis": {
+      "titel": "DocCheck Flexikon, Hämatemesis",
+      "url": "https://flexikon.doccheck.com/de/H%C3%A4matemesis"
+    },
+    "dc_kaffeesatzerbrechen": {
+      "titel": "DocCheck Flexikon, Hämatemesis",
+      "url": "https://flexikon.doccheck.com/de/Kaffeesatzerbrechen"
+    },
+    "dc_epigastrium": {
+      "titel": "DocCheck Flexikon, Epigastrium",
+      "url": "https://flexikon.doccheck.com/de/Epigastrium"
+    },
+    "dc_oberbauchschmerzen": {
+      "titel": "DocCheck Flexikon, Oberbauchschmerz",
+      "url": "https://flexikon.doccheck.com/de/Oberbauchschmerzen"
+    },
+    "dc_voellegefuehl": {
+      "titel": "DocCheck Flexikon, Völlegefühl",
+      "url": "https://flexikon.doccheck.com/de/V%C3%B6llegef%C3%BChl"
+    },
+    "dc_eruktation": {
+      "titel": "DocCheck Flexikon, Aufstoßen",
+      "url": "https://flexikon.doccheck.com/de/Eruktation"
+    },
+    "dc_inappetenz": {
+      "titel": "DocCheck Flexikon, Inappetenz",
+      "url": "https://flexikon.doccheck.com/de/Inappetenz"
+    },
+    "dc_gewichtsverlust": {
+      "titel": "DocCheck Flexikon, Gewichtsabnahme",
+      "url": "https://flexikon.doccheck.com/de/Gewichtsverlust"
+    },
+    "dc_b_symptomatik": {
+      "titel": "DocCheck Flexikon, B-Symptomatik",
+      "url": "https://flexikon.doccheck.com/de/B-Symptomatik"
+    },
+    "dc_reizdarmsyndrom": {
+      "titel": "DocCheck Flexikon, Reizdarmsyndrom",
+      "url": "https://flexikon.doccheck.com/de/Reizdarmsyndrom"
+    },
+    "gb_reizdarmsyndrom": {
+      "titel": "gesund.bund.de, Reizdarmsyndrom: Symptome und Behandlung",
+      "url": "https://gesund.bund.de/reizdarmsyndrom"
+    },
+    "dc_rom_iv_kriterien": {
+      "titel": "DocCheck Flexikon, Rom-IV-Kriterien",
+      "url": "https://flexikon.doccheck.com/de/Rom-IV-Kriterien"
+    },
+    "dc_bristol_stuhlformen_skala": {
+      "titel": "DocCheck Flexikon, Bristol-Stuhlformen-Skala",
+      "url": "https://flexikon.doccheck.com/de/Bristol-Stuhlformen-Skala"
+    },
+    "dc_diarrhoe": {
+      "titel": "DocCheck Flexikon, Diarrhö",
+      "url": "https://flexikon.doccheck.com/de/Diarrh%C3%B6"
+    },
+    "gb_durchfall": {
+      "titel": "gesund.bund.de, Durchfallerkrankungen: Ursachen und Behandlung",
+      "url": "https://gesund.bund.de/durchfall"
+    },
+    "dc_obstipation": {
+      "titel": "DocCheck Flexikon, Obstipation",
+      "url": "https://flexikon.doccheck.com/de/Obstipation"
+    },
+    "gb_verstopfung_bei_erwachsenen": {
+      "titel": "gesund.bund.de, Verstopfung: Ursachen, Verlauf, Behandlung",
+      "url": "https://gesund.bund.de/verstopfung-bei-erwachsenen"
+    },
+    "dc_meteorismus": {
+      "titel": "DocCheck Flexikon, Meteorismus",
+      "url": "https://flexikon.doccheck.com/de/Meteorismus"
+    },
+    "dc_flatulenz": {
+      "titel": "DocCheck Flexikon, Flatulenz",
+      "url": "https://flexikon.doccheck.com/de/Flatulenz"
+    },
+    "dc_bauchschmerzen": {
+      "titel": "DocCheck Flexikon, Abdominalschmerz",
+      "url": "https://flexikon.doccheck.com/de/Bauchschmerzen"
+    },
+    "dc_tenesmus": {
+      "titel": "DocCheck Flexikon, Tenesmus",
+      "url": "https://flexikon.doccheck.com/de/Tenesmus"
+    },
+    "dc_stuhldrang": {
+      "titel": "DocCheck Flexikon, Stuhldrang",
+      "url": "https://flexikon.doccheck.com/de/Stuhldrang"
+    },
+    "dc_haematochezie": {
+      "titel": "DocCheck Flexikon, Hämatochezie",
+      "url": "https://flexikon.doccheck.com/de/H%C3%A4matochezie"
+    },
+    "dc_melaena": {
+      "titel": "DocCheck Flexikon, Meläna",
+      "url": "https://flexikon.doccheck.com/de/Mel%C3%A4na"
+    },
+    "dc_steatorrhoe": {
+      "titel": "DocCheck Flexikon, Steatorrhö",
+      "url": "https://flexikon.doccheck.com/de/Steatorrh%C3%B6"
+    },
+    "dc_stuhlinkontinenz": {
+      "titel": "DocCheck Flexikon, Stuhlinkontinenz",
+      "url": "https://flexikon.doccheck.com/de/Stuhlinkontinenz"
+    },
+    "dc_divertikulose": {
+      "titel": "DocCheck Flexikon, Divertikulose",
+      "url": "https://flexikon.doccheck.com/de/Divertikulose"
+    },
+    "gb_divertikulitis": {
+      "titel": "gesund.bund.de, Divertikulitis, Divertikelkrankheit: Symptome, Ursachen, Vorbeugung",
+      "url": "https://gesund.bund.de/divertikulitis"
+    },
+    "dc_divertikulitis": {
+      "titel": "DocCheck Flexikon, Divertikulitis",
+      "url": "https://flexikon.doccheck.com/de/Divertikulitis"
+    },
+    "dc_mikroskopische_kolitis": {
+      "titel": "DocCheck Flexikon, Mikroskopische Kolitis",
+      "url": "https://flexikon.doccheck.com/de/Mikroskopische_Kolitis"
+    },
+    "dc_gastroenteritis": {
+      "titel": "DocCheck Flexikon, Gastroenteritis",
+      "url": "https://flexikon.doccheck.com/de/Gastroenteritis"
+    },
+    "dc_clostridioides_difficile": {
+      "titel": "DocCheck Flexikon, Clostridioides difficile",
+      "url": "https://flexikon.doccheck.com/de/Clostridioides_difficile"
+    },
+    "dc_appendizitis": {
+      "titel": "DocCheck Flexikon, Appendizitis",
+      "url": "https://flexikon.doccheck.com/de/Appendizitis"
+    },
+    "dc_ileus": {
+      "titel": "DocCheck Flexikon, Ileus",
+      "url": "https://flexikon.doccheck.com/de/Ileus"
+    },
+    "dc_bakterielle_fehlbesiedlung_des_duenndarms": {
+      "titel": "DocCheck Flexikon, Bakterielle Dünndarmfehlbesiedlung",
+      "url": "https://flexikon.doccheck.com/de/Bakterielle_Fehlbesiedlung_des_D%C3%BCnndarms"
+    },
+    "dc_gallensaeureverlustsyndrom": {
+      "titel": "DocCheck Flexikon, Gallensäureverlust-Syndrom",
+      "url": "https://flexikon.doccheck.com/de/Gallens%C3%A4ureverlustsyndrom"
+    },
+    "dc_ischaemische_kolitis": {
+      "titel": "DocCheck Flexikon, Ischämische Kolitis",
+      "url": "https://flexikon.doccheck.com/de/Isch%C3%A4mische_Kolitis"
+    },
+    "dc_calprotectin": {
+      "titel": "DocCheck Flexikon, Calprotectin",
+      "url": "https://flexikon.doccheck.com/de/Calprotectin"
+    },
+    "dc_stuhlkultur": {
+      "titel": "DocCheck Flexikon, Stuhluntersuchung",
+      "url": "https://flexikon.doccheck.com/de/Stuhlkultur"
+    },
+    "dc_pankreaselastase": {
+      "titel": "DocCheck Flexikon, Pankreaselastase",
+      "url": "https://flexikon.doccheck.com/de/Pankreaselastase"
+    },
+    "dc_chronisch_entzuendliche_darmerkrankung": {
+      "titel": "DocCheck Flexikon, Chronisch-entzündliche Darmerkrankung",
+      "url": "https://flexikon.doccheck.com/de/Chronisch-entz%C3%BCndliche_Darmerkrankung"
+    },
+    "dc_morbus_crohn": {
+      "titel": "DocCheck Flexikon, Morbus Crohn",
+      "url": "https://flexikon.doccheck.com/de/Morbus_Crohn"
+    },
+    "gb_morbus_crohn": {
+      "titel": "gesund.bund.de, Morbus Crohn: Symptome, Risikofaktoren, Behandlung",
+      "url": "https://gesund.bund.de/morbus-crohn"
+    },
+    "dc_colitis_ulcerosa": {
+      "titel": "DocCheck Flexikon, Colitis ulcerosa",
+      "url": "https://flexikon.doccheck.com/de/Colitis_ulcerosa"
+    },
+    "gb_colitis_ulcerosa": {
+      "titel": "gesund.bund.de, Colitis ulcerosa: Symptome, Verlauf, Behandlung",
+      "url": "https://gesund.bund.de/colitis-ulcerosa"
+    },
+    "dc_proktitis": {
+      "titel": "DocCheck Flexikon, Proktitis",
+      "url": "https://flexikon.doccheck.com/de/Proktitis"
+    },
+    "dc_remission": {
+      "titel": "DocCheck Flexikon, Remission",
+      "url": "https://flexikon.doccheck.com/de/Remission"
+    },
+    "dc_fistel": {
+      "titel": "DocCheck Flexikon, Fistel",
+      "url": "https://flexikon.doccheck.com/de/Fistel"
+    },
+    "dc_stenose": {
+      "titel": "DocCheck Flexikon, Stenose",
+      "url": "https://flexikon.doccheck.com/de/Stenose"
+    },
+    "dc_abszess": {
+      "titel": "DocCheck Flexikon, Abszess",
+      "url": "https://flexikon.doccheck.com/de/Abszess"
+    },
+    "dc_aphthe": {
+      "titel": "DocCheck Flexikon, Aphthe",
+      "url": "https://flexikon.doccheck.com/de/Aphthe"
+    },
+    "dc_pflastersteinrelief": {
+      "titel": "DocCheck Flexikon, Pflastersteinrelief",
+      "url": "https://flexikon.doccheck.com/de/Pflastersteinrelief"
+    },
+    "dc_mayo_score": {
+      "titel": "DocCheck Flexikon, Mayo-Score",
+      "url": "https://flexikon.doccheck.com/de/Mayo-Score"
+    },
+    "dc_crohn_s_disease_activity_index": {
+      "titel": "DocCheck Flexikon, Crohn's Disease Activity Index",
+      "url": "https://flexikon.doccheck.com/de/Crohn's_Disease_Activity_Index"
+    },
+    "dc_primaer_sklerosierende_cholangitis": {
+      "titel": "DocCheck Flexikon, Primär sklerosierende Cholangitis",
+      "url": "https://flexikon.doccheck.com/de/Prim%C3%A4r_sklerosierende_Cholangitis"
+    },
+    "dc_therapeutisches_drug_monitoring": {
+      "titel": "DocCheck Flexikon, Therapeutisches Drug Monitoring",
+      "url": "https://flexikon.doccheck.com/de/Therapeutisches_Drug_Monitoring"
+    },
+    "dc_biologikum": {
+      "titel": "DocCheck Flexikon, Biologikum",
+      "url": "https://flexikon.doccheck.com/de/Biologikum"
+    },
+    "dc_biosimilar": {
+      "titel": "DocCheck Flexikon, Biosimilar",
+      "url": "https://flexikon.doccheck.com/de/Biosimilar"
+    },
+    "dc_tnf_alpha_blocker": {
+      "titel": "DocCheck Flexikon, TNF-Hemmer",
+      "url": "https://flexikon.doccheck.com/de/TNF-alpha-Blocker"
+    },
+    "dc_leber": {
+      "titel": "DocCheck Flexikon, Leber",
+      "url": "https://flexikon.doccheck.com/de/Leber"
+    },
+    "dc_gallenblase": {
+      "titel": "DocCheck Flexikon, Gallenblase",
+      "url": "https://flexikon.doccheck.com/de/Gallenblase"
+    },
+    "dc_ductus_choledochus": {
+      "titel": "DocCheck Flexikon, Ductus choledochus",
+      "url": "https://flexikon.doccheck.com/de/Ductus_choledochus"
+    },
+    "dc_pankreas": {
+      "titel": "DocCheck Flexikon, Pankreas",
+      "url": "https://flexikon.doccheck.com/de/Pankreas"
+    },
+    "dc_milz": {
+      "titel": "DocCheck Flexikon, Milz",
+      "url": "https://flexikon.doccheck.com/de/Milz"
+    },
+    "dc_vena_portae": {
+      "titel": "DocCheck Flexikon, Vena portae",
+      "url": "https://flexikon.doccheck.com/de/Vena_portae"
+    },
+    "dc_papilla_duodeni_major": {
+      "titel": "DocCheck Flexikon, Papilla vateri",
+      "url": "https://flexikon.doccheck.com/de/Papilla_duodeni_major"
+    },
+    "dc_nicht_alkoholische_fettlebererkrankung": {
+      "titel": "DocCheck Flexikon, Nichtalkoholische Fettlebererkrankung",
+      "url": "https://flexikon.doccheck.com/de/Nicht-alkoholische_Fettlebererkrankung"
+    },
+    "gb_nicht_alkoholische_fettleber": {
+      "titel": "gesund.bund.de, Nicht alkoholische Fettleber: Vorbeugung",
+      "url": "https://gesund.bund.de/nicht-alkoholische-fettleber"
+    },
+    "dc_nicht_alkoholische_steatohepatitis": {
+      "titel": "DocCheck Flexikon, Metabolische Dysfunktion-assoziierte Steatohepatitis",
+      "url": "https://flexikon.doccheck.com/de/Nicht-alkoholische_Steatohepatitis"
+    },
+    "dc_alkoholische_fettleber": {
+      "titel": "DocCheck Flexikon, Alkoholische Fettleber",
+      "url": "https://flexikon.doccheck.com/de/Alkoholische_Fettleber"
+    },
+    "dc_leberzirrhose": {
+      "titel": "DocCheck Flexikon, Leberzirrhose",
+      "url": "https://flexikon.doccheck.com/de/Leberzirrhose"
+    },
+    "gb_leberzirrhose": {
+      "titel": "gesund.bund.de, Leberzirrhose: Ursachen, Verlauf, Therapie",
+      "url": "https://gesund.bund.de/leberzirrhose"
+    },
+    "dc_child_pugh_score": {
+      "titel": "DocCheck Flexikon, Child-Pugh-Kriterien",
+      "url": "https://flexikon.doccheck.com/de/Child-Pugh-Score"
+    },
+    "dc_meld_score": {
+      "titel": "DocCheck Flexikon, MELD-Score",
+      "url": "https://flexikon.doccheck.com/de/MELD-Score"
+    },
+    "dc_leberfibrose": {
+      "titel": "DocCheck Flexikon, Leberfibrose",
+      "url": "https://flexikon.doccheck.com/de/Leberfibrose"
+    },
+    "dc_transiente_elastographie": {
+      "titel": "DocCheck Flexikon, Transiente Elastographie",
+      "url": "https://flexikon.doccheck.com/de/Transiente_Elastographie"
+    },
+    "dc_hepatitis_a": {
+      "titel": "DocCheck Flexikon, Hepatitis A",
+      "url": "https://flexikon.doccheck.com/de/Hepatitis_A"
+    },
+    "dc_hepatitis_b": {
+      "titel": "DocCheck Flexikon, Hepatitis B",
+      "url": "https://flexikon.doccheck.com/de/Hepatitis_B"
+    },
+    "dc_hepatitis_c": {
+      "titel": "DocCheck Flexikon, Hepatitis C",
+      "url": "https://flexikon.doccheck.com/de/Hepatitis_C"
+    },
+    "dc_hepatitis_e": {
+      "titel": "DocCheck Flexikon, Hepatitis E",
+      "url": "https://flexikon.doccheck.com/de/Hepatitis_E"
+    },
+    "dc_autoimmunhepatitis": {
+      "titel": "DocCheck Flexikon, Autoimmunhepatitis",
+      "url": "https://flexikon.doccheck.com/de/Autoimmunhepatitis"
+    },
+    "dc_primaer_biliaere_cholangitis": {
+      "titel": "DocCheck Flexikon, Primär biliäre Cholangitis",
+      "url": "https://flexikon.doccheck.com/de/Prim%C3%A4r_bili%C3%A4re_Cholangitis"
+    },
+    "dc_haemochromatose": {
+      "titel": "DocCheck Flexikon, Hämochromatose",
+      "url": "https://flexikon.doccheck.com/de/H%C3%A4mochromatose"
+    },
+    "dc_morbus_wilson": {
+      "titel": "DocCheck Flexikon, Morbus Wilson",
+      "url": "https://flexikon.doccheck.com/de/Morbus_Wilson"
+    },
+    "dc_morbus_meulengracht": {
+      "titel": "DocCheck Flexikon, Morbus Gilbert-Meulengracht",
+      "url": "https://flexikon.doccheck.com/de/Morbus_Meulengracht"
+    },
+    "dc_hepatozellulaeres_karzinom": {
+      "titel": "DocCheck Flexikon, Hepatozelluläres Karzinom",
+      "url": "https://flexikon.doccheck.com/de/Hepatozellul%C3%A4res_Karzinom"
+    },
+    "dc_leberzyste": {
+      "titel": "DocCheck Flexikon, Leberzyste",
+      "url": "https://flexikon.doccheck.com/de/Leberzyste"
+    },
+    "dc_leberhaemangiom": {
+      "titel": "DocCheck Flexikon, Leberhämangiom",
+      "url": "https://flexikon.doccheck.com/de/Leberh%C3%A4mangiom"
+    },
+    "dc_aszites": {
+      "titel": "DocCheck Flexikon, Aszites",
+      "url": "https://flexikon.doccheck.com/de/Aszites"
+    },
+    "dc_aszitespunktion": {
+      "titel": "DocCheck Flexikon, Peritonealpunktion",
+      "url": "https://flexikon.doccheck.com/de/Aszitespunktion"
+    },
+    "dc_hepatomegalie": {
+      "titel": "DocCheck Flexikon, Hepatomegalie",
+      "url": "https://flexikon.doccheck.com/de/Hepatomegalie"
+    },
+    "dc_splenomegalie": {
+      "titel": "DocCheck Flexikon, Splenomegalie",
+      "url": "https://flexikon.doccheck.com/de/Splenomegalie"
+    },
+    "dc_portale_hypertension": {
+      "titel": "DocCheck Flexikon, Portale Hypertension",
+      "url": "https://flexikon.doccheck.com/de/Portale_Hypertension"
+    },
+    "dc_hepatische_enzephalopathie": {
+      "titel": "DocCheck Flexikon, Hepatische Enzephalopathie",
+      "url": "https://flexikon.doccheck.com/de/Hepatische_Enzephalopathie"
+    },
+    "dc_tips": {
+      "titel": "DocCheck Flexikon, Transjugulärer intrahepatischer portosystemischer Stent-Shunt",
+      "url": "https://flexikon.doccheck.com/de/TIPS"
+    },
+    "dc_leberbiopsie": {
+      "titel": "DocCheck Flexikon, Leberbiopsie",
+      "url": "https://flexikon.doccheck.com/de/Leberbiopsie"
+    },
+    "dc_ikterus": {
+      "titel": "DocCheck Flexikon, Ikterus",
+      "url": "https://flexikon.doccheck.com/de/Ikterus"
+    },
+    "dc_pruritus": {
+      "titel": "DocCheck Flexikon, Pruritus",
+      "url": "https://flexikon.doccheck.com/de/Pruritus"
+    },
+    "dc_cholezystolithiasis": {
+      "titel": "DocCheck Flexikon, Cholezystolithiasis",
+      "url": "https://flexikon.doccheck.com/de/Cholezystolithiasis"
+    },
+    "gb_gallensteine": {
+      "titel": "gesund.bund.de, Gallensteine: Ursachen und Behandlung",
+      "url": "https://gesund.bund.de/gallensteine"
+    },
+    "dc_choledocholithiasis": {
+      "titel": "DocCheck Flexikon, Choledocholithiasis",
+      "url": "https://flexikon.doccheck.com/de/Choledocholithiasis"
+    },
+    "dc_gallenkolik": {
+      "titel": "DocCheck Flexikon, Gallenkolik",
+      "url": "https://flexikon.doccheck.com/de/Gallenkolik"
+    },
+    "dc_cholezystitis": {
+      "titel": "DocCheck Flexikon, Cholezystitis",
+      "url": "https://flexikon.doccheck.com/de/Cholezystitis"
+    },
+    "dc_cholangitis": {
+      "titel": "DocCheck Flexikon, Cholangitis",
+      "url": "https://flexikon.doccheck.com/de/Cholangitis"
+    },
+    "dc_gallenblasenpolyp": {
+      "titel": "DocCheck Flexikon, Gallenblasenpolyp",
+      "url": "https://flexikon.doccheck.com/de/Gallenblasenpolyp"
+    },
+    "dc_cholezystektomie": {
+      "titel": "DocCheck Flexikon, Cholezystektomie",
+      "url": "https://flexikon.doccheck.com/de/Cholezystektomie"
+    },
+    "dc_magnetresonanz_cholangiopankreatikographie": {
+      "titel": "DocCheck Flexikon, Magnetresonanz-Cholangiopankreatikographie",
+      "url": "https://flexikon.doccheck.com/de/Magnetresonanz-Cholangiopankreatikographie"
+    },
+    "dc_akute_pankreatitis": {
+      "titel": "DocCheck Flexikon, Akute Pankreatitis",
+      "url": "https://flexikon.doccheck.com/de/Akute_Pankreatitis"
+    },
+    "dc_chronische_pankreatitis": {
+      "titel": "DocCheck Flexikon, Chronische Pankreatitis",
+      "url": "https://flexikon.doccheck.com/de/Chronische_Pankreatitis"
+    },
+    "dc_exokrine_pankreasinsuffizienz": {
+      "titel": "DocCheck Flexikon, Exokrine Pankreasinsuffizienz",
+      "url": "https://flexikon.doccheck.com/de/Exokrine_Pankreasinsuffizienz"
+    },
+    "dc_pankreaskarzinom": {
+      "titel": "DocCheck Flexikon, Pankreaskarzinom",
+      "url": "https://flexikon.doccheck.com/de/Pankreaskarzinom"
+    },
+    "dc_pankreaszyste": {
+      "titel": "DocCheck Flexikon, Pankreaszyste",
+      "url": "https://flexikon.doccheck.com/de/Pankreaszyste"
+    },
+    "dc_aspartat_aminotransferase": {
+      "titel": "DocCheck Flexikon, Aspartat-Aminotransferase",
+      "url": "https://flexikon.doccheck.com/de/Aspartat-Aminotransferase"
+    },
+    "dc_alanin_aminotransferase": {
+      "titel": "DocCheck Flexikon, Alanin-Aminotransferase",
+      "url": "https://flexikon.doccheck.com/de/Alanin-Aminotransferase"
+    },
+    "dc_gamma_glutamyltransferase": {
+      "titel": "DocCheck Flexikon, Gamma-Glutamyltransferase",
+      "url": "https://flexikon.doccheck.com/de/Gamma-Glutamyltransferase"
+    },
+    "dc_alkalische_phosphatase": {
+      "titel": "DocCheck Flexikon, Alkalische Phosphatase",
+      "url": "https://flexikon.doccheck.com/de/Alkalische_Phosphatase"
+    },
+    "dc_bilirubin": {
+      "titel": "DocCheck Flexikon, Bilirubin",
+      "url": "https://flexikon.doccheck.com/de/Bilirubin"
+    },
+    "dc_lipase": {
+      "titel": "DocCheck Flexikon, Lipase",
+      "url": "https://flexikon.doccheck.com/de/Lipase"
+    },
+    "dc_c_reaktives_protein": {
+      "titel": "DocCheck Flexikon, C-reaktives Protein",
+      "url": "https://flexikon.doccheck.com/de/C-reaktives_Protein"
+    },
+    "dc_ferritin": {
+      "titel": "DocCheck Flexikon, Ferritin",
+      "url": "https://flexikon.doccheck.com/de/Ferritin"
+    },
+    "dc_haemoglobin": {
+      "titel": "DocCheck Flexikon, Hämoglobin",
+      "url": "https://flexikon.doccheck.com/de/H%C3%A4moglobin"
+    },
+    "dc_albumin": {
+      "titel": "DocCheck Flexikon, Albumin",
+      "url": "https://flexikon.doccheck.com/de/Albumin"
+    },
+    "dc_international_normalized_ratio": {
+      "titel": "DocCheck Flexikon, International Normalized Ratio",
+      "url": "https://flexikon.doccheck.com/de/International_Normalized_Ratio"
+    },
+    "dc_transglutaminase_antikoerper": {
+      "titel": "DocCheck Flexikon, Transglutaminase-Antikörper",
+      "url": "https://flexikon.doccheck.com/de/Transglutaminase-Antik%C3%B6rper"
+    },
+    "dc_endomysium_antikoerper": {
+      "titel": "DocCheck Flexikon, Endomysium-Antikörper",
+      "url": "https://flexikon.doccheck.com/de/Endomysium-Antik%C3%B6rper"
+    },
+    "dc_alpha_1_fetoprotein": {
+      "titel": "DocCheck Flexikon, Alpha-1-Fetoprotein",
+      "url": "https://flexikon.doccheck.com/de/Alpha-1-Fetoprotein"
+    },
+    "dc_carcinoembryonales_antigen": {
+      "titel": "DocCheck Flexikon, Carcinoembryonales Antigen",
+      "url": "https://flexikon.doccheck.com/de/Carcinoembryonales_Antigen"
+    },
+    "dc_ca_19_9": {
+      "titel": "DocCheck Flexikon, Carbohydrate-Antigen 19-9",
+      "url": "https://flexikon.doccheck.com/de/CA_19-9"
+    },
+    "dc_eisenmangelanaemie": {
+      "titel": "DocCheck Flexikon, Eisenmangelanämie",
+      "url": "https://flexikon.doccheck.com/de/Eisenmangelan%C3%A4mie"
+    },
+    "dc_marsh_klassifikation": {
+      "titel": "DocCheck Flexikon, Marsh-Klassifikation",
+      "url": "https://flexikon.doccheck.com/de/Marsh-Klassifikation"
+    },
+    "dc_zottenatrophie": {
+      "titel": "DocCheck Flexikon, Zottenatrophie",
+      "url": "https://flexikon.doccheck.com/de/Zottenatrophie"
+    },
+    "dc_laktoseintoleranz": {
+      "titel": "DocCheck Flexikon, Laktoseintoleranz",
+      "url": "https://flexikon.doccheck.com/de/Laktoseintoleranz"
+    },
+    "gb_laktoseintoleranz": {
+      "titel": "gesund.bund.de, Laktoseintoleranz: Symptome und Therapie",
+      "url": "https://gesund.bund.de/laktoseintoleranz"
+    },
+    "dc_fruktosemalabsorption": {
+      "titel": "DocCheck Flexikon, Fruktosemalabsorption",
+      "url": "https://flexikon.doccheck.com/de/Fruktosemalabsorption"
+    },
+    "dc_hereditaere_fruktoseintoleranz": {
+      "titel": "DocCheck Flexikon, Hereditäre Fruktoseintoleranz",
+      "url": "https://flexikon.doccheck.com/de/Heredit%C3%A4re_Fruktoseintoleranz"
+    },
+    "dc_histaminintoleranz": {
+      "titel": "DocCheck Flexikon, Histaminintoleranz",
+      "url": "https://flexikon.doccheck.com/de/Histaminintoleranz"
+    },
+    "dc_nahrungsmittelallergie": {
+      "titel": "DocCheck Flexikon, Nahrungsmittelallergie",
+      "url": "https://flexikon.doccheck.com/de/Nahrungsmittelallergie"
+    },
+    "dc_fodmap": {
+      "titel": "DocCheck Flexikon, FODMAP",
+      "url": "https://flexikon.doccheck.com/de/FODMAP"
+    },
+    "dc_laktase": {
+      "titel": "DocCheck Flexikon, Laktase",
+      "url": "https://flexikon.doccheck.com/de/Laktase"
+    },
+    "dc_sklerotherapie": {
+      "titel": "DocCheck Flexikon, Sklerotherapie",
+      "url": "https://flexikon.doccheck.com/de/Sklerotherapie"
+    },
+    "dc_analfissur": {
+      "titel": "DocCheck Flexikon, Analfissur",
+      "url": "https://flexikon.doccheck.com/de/Analfissur"
+    },
+    "dc_analfistel": {
+      "titel": "DocCheck Flexikon, Analfistel",
+      "url": "https://flexikon.doccheck.com/de/Analfistel"
+    },
+    "dc_analabszess": {
+      "titel": "DocCheck Flexikon, Analabszess",
+      "url": "https://flexikon.doccheck.com/de/Analabszess"
+    },
+    "dc_perianalvenenthrombose": {
+      "titel": "DocCheck Flexikon, Perianalthrombose",
+      "url": "https://flexikon.doccheck.com/de/Perianalvenenthrombose"
+    },
+    "dc_mariske": {
+      "titel": "DocCheck Flexikon, Mariske",
+      "url": "https://flexikon.doccheck.com/de/Mariske"
+    },
+    "dc_pruritus_ani": {
+      "titel": "DocCheck Flexikon, Pruritus ani",
+      "url": "https://flexikon.doccheck.com/de/Pruritus_ani"
+    },
+    "dc_analekzem": {
+      "titel": "DocCheck Flexikon, Analekzem",
+      "url": "https://flexikon.doccheck.com/de/Analekzem"
+    },
+    "dc_rektumprolaps": {
+      "titel": "DocCheck Flexikon, Rektumprolaps",
+      "url": "https://flexikon.doccheck.com/de/Rektumprolaps"
+    },
+    "dc_analkarzinom": {
+      "titel": "DocCheck Flexikon, Analkarzinom",
+      "url": "https://flexikon.doccheck.com/de/Analkarzinom"
+    },
+    "dc_digital_rektale_untersuchung": {
+      "titel": "DocCheck Flexikon, Digital-rektale Untersuchung",
+      "url": "https://flexikon.doccheck.com/de/Digital-rektale_Untersuchung"
+    },
+    "dc_analkanal": {
+      "titel": "DocCheck Flexikon, Analkanal",
+      "url": "https://flexikon.doccheck.com/de/Analkanal"
+    },
+    "dc_anus": {
+      "titel": "DocCheck Flexikon, Anus",
+      "url": "https://flexikon.doccheck.com/de/Anus"
+    },
+    "dc_musculus_sphincter_ani_externus": {
+      "titel": "DocCheck Flexikon, Musculus sphincter ani externus",
+      "url": "https://flexikon.doccheck.com/de/Musculus_sphincter_ani_externus"
+    },
+    "dc_oesophagus": {
+      "titel": "DocCheck Flexikon, Ösophagus",
+      "url": "https://flexikon.doccheck.com/de/%C3%96sophagus"
+    },
+    "dc_z_linie": {
+      "titel": "DocCheck Flexikon, Z-Linie",
+      "url": "https://flexikon.doccheck.com/de/Z-Linie"
+    },
+    "dc_unterer_oesophagussphinkter": {
+      "titel": "DocCheck Flexikon, Kardia",
+      "url": "https://flexikon.doccheck.com/de/Unterer_%C3%96sophagussphinkter"
+    },
+    "dc_magen": {
+      "titel": "DocCheck Flexikon, Magen",
+      "url": "https://flexikon.doccheck.com/de/Magen"
+    },
+    "dc_kardia": {
+      "titel": "DocCheck Flexikon, Kardia",
+      "url": "https://flexikon.doccheck.com/de/Kardia"
+    },
+    "dc_fundus_ventriculi": {
+      "titel": "DocCheck Flexikon, Fundus ventriculi",
+      "url": "https://flexikon.doccheck.com/de/Fundus_ventriculi"
+    },
+    "dc_corpus_ventriculi": {
+      "titel": "DocCheck Flexikon, Corpus ventriculi",
+      "url": "https://flexikon.doccheck.com/de/Corpus_ventriculi"
+    },
+    "dc_antrum_pyloricum": {
+      "titel": "DocCheck Flexikon, Antrum pyloricum",
+      "url": "https://flexikon.doccheck.com/de/Antrum_pyloricum"
+    },
+    "dc_pylorus": {
+      "titel": "DocCheck Flexikon, Pylorus",
+      "url": "https://flexikon.doccheck.com/de/Pylorus"
+    },
+    "dc_duodenum": {
+      "titel": "DocCheck Flexikon, Duodenum",
+      "url": "https://flexikon.doccheck.com/de/Duodenum"
+    },
+    "dc_bulbus_duodeni": {
+      "titel": "DocCheck Flexikon, Ampulla duodeni",
+      "url": "https://flexikon.doccheck.com/de/Bulbus_duodeni"
+    },
+    "dc_jejunum": {
+      "titel": "DocCheck Flexikon, Jejunum",
+      "url": "https://flexikon.doccheck.com/de/Jejunum"
+    },
+    "dc_ileum": {
+      "titel": "DocCheck Flexikon, Ileum",
+      "url": "https://flexikon.doccheck.com/de/Ileum"
+    },
+    "dc_duenndarm": {
+      "titel": "DocCheck Flexikon, Dünndarm",
+      "url": "https://flexikon.doccheck.com/de/D%C3%BCnndarm"
+    },
+    "dc_ileozaekalklappe": {
+      "titel": "DocCheck Flexikon, Bauhin-Klappe",
+      "url": "https://flexikon.doccheck.com/de/Ileoz%C3%A4kalklappe"
+    },
+    "dc_caecum": {
+      "titel": "DocCheck Flexikon, Caecum",
+      "url": "https://flexikon.doccheck.com/de/Caecum"
+    },
+    "dc_appendix_vermiformis": {
+      "titel": "DocCheck Flexikon, Appendix vermiformis",
+      "url": "https://flexikon.doccheck.com/de/Appendix_vermiformis"
+    },
+    "dc_kolon": {
+      "titel": "DocCheck Flexikon, Colon",
+      "url": "https://flexikon.doccheck.com/de/Kolon"
+    },
+    "dc_colon_ascendens": {
+      "titel": "DocCheck Flexikon, Colon ascendens",
+      "url": "https://flexikon.doccheck.com/de/Colon_ascendens"
+    },
+    "dc_colon_transversum": {
+      "titel": "DocCheck Flexikon, Colon transversum",
+      "url": "https://flexikon.doccheck.com/de/Colon_transversum"
+    },
+    "dc_colon_descendens": {
+      "titel": "DocCheck Flexikon, Colon descendens",
+      "url": "https://flexikon.doccheck.com/de/Colon_descendens"
+    },
+    "dc_colon_sigmoideum": {
+      "titel": "DocCheck Flexikon, Colon sigmoideum",
+      "url": "https://flexikon.doccheck.com/de/Colon_sigmoideum"
+    },
+    "dc_flexura_coli_dextra": {
+      "titel": "DocCheck Flexikon, Flexura coli dextra",
+      "url": "https://flexikon.doccheck.com/de/Flexura_coli_dextra"
+    },
+    "dc_flexura_coli_sinistra": {
+      "titel": "DocCheck Flexikon, Flexura coli sinistra",
+      "url": "https://flexikon.doccheck.com/de/Flexura_coli_sinistra"
+    },
+    "dc_rektum": {
+      "titel": "DocCheck Flexikon, Rektum",
+      "url": "https://flexikon.doccheck.com/de/Rektum"
+    },
+    "dc_duenndarmzotte": {
+      "titel": "DocCheck Flexikon, Villus intestinalis",
+      "url": "https://flexikon.doccheck.com/de/D%C3%BCnndarmzotte"
+    },
+    "dc_mukosa": {
+      "titel": "DocCheck Flexikon, Mukosa",
+      "url": "https://flexikon.doccheck.com/de/Mukosa"
+    },
+    "dc_zwerchfell": {
+      "titel": "DocCheck Flexikon, Zwerchfell",
+      "url": "https://flexikon.doccheck.com/de/Zwerchfell"
+    },
+    "dc_peristaltik": {
+      "titel": "DocCheck Flexikon, Peristaltik",
+      "url": "https://flexikon.doccheck.com/de/Peristaltik"
+    },
+    "dc_magensaeure": {
+      "titel": "DocCheck Flexikon, Magensäure",
+      "url": "https://flexikon.doccheck.com/de/Magens%C3%A4ure"
+    },
+    "dc_galle": {
+      "titel": "DocCheck Flexikon, Galle",
+      "url": "https://flexikon.doccheck.com/de/Galle"
+    },
+    "dc_darmflora": {
+      "titel": "DocCheck Flexikon, Darmflora",
+      "url": "https://flexikon.doccheck.com/de/Darmflora"
+    },
+    "dc_verdauung": {
+      "titel": "DocCheck Flexikon, Verdauung",
+      "url": "https://flexikon.doccheck.com/de/Verdauung"
+    },
+    "dc_malabsorption": {
+      "titel": "DocCheck Flexikon, Malabsorption",
+      "url": "https://flexikon.doccheck.com/de/Malabsorption"
+    },
+    "dc_sonographie": {
+      "titel": "DocCheck Flexikon, Sonografie",
+      "url": "https://flexikon.doccheck.com/de/Sonographie"
+    },
+    "dc_ceus": {
+      "titel": "DocCheck Flexikon, Kontrastmittelverstärkter Ultraschall",
+      "url": "https://flexikon.doccheck.com/de/CEUS"
+    },
+    "dc_computertomographie": {
+      "titel": "DocCheck Flexikon, Computertomographie",
+      "url": "https://flexikon.doccheck.com/de/Computertomographie"
+    },
+    "dc_magnetresonanztomographie": {
+      "titel": "DocCheck Flexikon, Kernspintomographie",
+      "url": "https://flexikon.doccheck.com/de/Magnetresonanztomographie"
+    },
+    "dc_protonenpumpeninhibitor": {
+      "titel": "DocCheck Flexikon, Protonenpumpenhemmer",
+      "url": "https://flexikon.doccheck.com/de/Protonenpumpeninhibitor"
+    },
+    "dc_omeprazol": {
+      "titel": "DocCheck Flexikon, Omeprazol",
+      "url": "https://flexikon.doccheck.com/de/Omeprazol"
+    },
+    "dc_pantoprazol": {
+      "titel": "DocCheck Flexikon, Pantoprazol",
+      "url": "https://flexikon.doccheck.com/de/Pantoprazol"
+    },
+    "dc_esomeprazol": {
+      "titel": "DocCheck Flexikon, Esomeprazol",
+      "url": "https://flexikon.doccheck.com/de/Esomeprazol"
+    },
+    "dc_lansoprazol": {
+      "titel": "DocCheck Flexikon, Lansoprazol",
+      "url": "https://flexikon.doccheck.com/de/Lansoprazol"
+    },
+    "dc_rabeprazol": {
+      "titel": "DocCheck Flexikon, Rabeprazol",
+      "url": "https://flexikon.doccheck.com/de/Rabeprazol"
+    },
+    "dc_famotidin": {
+      "titel": "DocCheck Flexikon, Famotidin",
+      "url": "https://flexikon.doccheck.com/de/Famotidin"
+    },
+    "dc_antazidum": {
+      "titel": "DocCheck Flexikon, Antazidum",
+      "url": "https://flexikon.doccheck.com/de/Antazidum"
+    },
+    "dc_hydrotalcit": {
+      "titel": "DocCheck Flexikon, Hydrotalcit",
+      "url": "https://flexikon.doccheck.com/de/Hydrotalcit"
+    },
+    "dc_magaldrat": {
+      "titel": "DocCheck Flexikon, Magaldrat",
+      "url": "https://flexikon.doccheck.com/de/Magaldrat"
+    },
+    "dc_alginat": {
+      "titel": "DocCheck Flexikon, Alginat",
+      "url": "https://flexikon.doccheck.com/de/Alginat"
+    },
+    "dc_metoclopramid": {
+      "titel": "DocCheck Flexikon, Metoclopramid",
+      "url": "https://flexikon.doccheck.com/de/Metoclopramid"
+    },
+    "dc_domperidon": {
+      "titel": "DocCheck Flexikon, Domperidon",
+      "url": "https://flexikon.doccheck.com/de/Domperidon"
+    },
+    "dc_butylscopolamin": {
+      "titel": "DocCheck Flexikon, Butylscopolamin",
+      "url": "https://flexikon.doccheck.com/de/Butylscopolamin"
+    },
+    "dc_mebeverin": {
+      "titel": "DocCheck Flexikon, Mebeverin",
+      "url": "https://flexikon.doccheck.com/de/Mebeverin"
+    },
+    "dc_simeticon": {
+      "titel": "DocCheck Flexikon, Simeticon",
+      "url": "https://flexikon.doccheck.com/de/Simeticon"
+    },
+    "dc_loperamid": {
+      "titel": "DocCheck Flexikon, Loperamid",
+      "url": "https://flexikon.doccheck.com/de/Loperamid"
+    },
+    "dc_macrogol": {
+      "titel": "DocCheck Flexikon, Polyethylenglykol",
+      "url": "https://flexikon.doccheck.com/de/Macrogol"
+    },
+    "dc_lactulose": {
+      "titel": "DocCheck Flexikon, Lactulose",
+      "url": "https://flexikon.doccheck.com/de/Lactulose"
+    },
+    "dc_natriumpicosulfat": {
+      "titel": "DocCheck Flexikon, Natriumpicosulfat",
+      "url": "https://flexikon.doccheck.com/de/Natriumpicosulfat"
+    },
+    "dc_bisacodyl": {
+      "titel": "DocCheck Flexikon, Bisacodyl",
+      "url": "https://flexikon.doccheck.com/de/Bisacodyl"
+    },
+    "dc_laxans": {
+      "titel": "DocCheck Flexikon, Laxans",
+      "url": "https://flexikon.doccheck.com/de/Laxans"
+    },
+    "dc_linaclotid": {
+      "titel": "DocCheck Flexikon, Linaclotid",
+      "url": "https://flexikon.doccheck.com/de/Linaclotid"
+    },
+    "dc_prucaloprid": {
+      "titel": "DocCheck Flexikon, Prucaloprid",
+      "url": "https://flexikon.doccheck.com/de/Prucaloprid"
+    },
+    "dc_rifaximin": {
+      "titel": "DocCheck Flexikon, Rifaximin",
+      "url": "https://flexikon.doccheck.com/de/Rifaximin"
+    },
+    "dc_mesalazin": {
+      "titel": "DocCheck Flexikon, Mesalazin",
+      "url": "https://flexikon.doccheck.com/de/Mesalazin"
+    },
+    "dc_sulfasalazin": {
+      "titel": "DocCheck Flexikon, Sulfasalazin",
+      "url": "https://flexikon.doccheck.com/de/Sulfasalazin"
+    },
+    "dc_budesonid": {
+      "titel": "DocCheck Flexikon, Budesonid",
+      "url": "https://flexikon.doccheck.com/de/Budesonid"
+    },
+    "dc_prednisolon": {
+      "titel": "DocCheck Flexikon, Prednisolon",
+      "url": "https://flexikon.doccheck.com/de/Prednisolon"
+    },
+    "dc_azathioprin": {
+      "titel": "DocCheck Flexikon, Azathioprin",
+      "url": "https://flexikon.doccheck.com/de/Azathioprin"
+    },
+    "dc_mercaptopurin": {
+      "titel": "DocCheck Flexikon, Mercaptopurin",
+      "url": "https://flexikon.doccheck.com/de/Mercaptopurin"
+    },
+    "dc_methotrexat": {
+      "titel": "DocCheck Flexikon, Methotrexat",
+      "url": "https://flexikon.doccheck.com/de/Methotrexat"
+    },
+    "dc_infliximab": {
+      "titel": "DocCheck Flexikon, Infliximab",
+      "url": "https://flexikon.doccheck.com/de/Infliximab"
+    },
+    "dc_adalimumab": {
+      "titel": "DocCheck Flexikon, Adalimumab",
+      "url": "https://flexikon.doccheck.com/de/Adalimumab"
+    },
+    "dc_golimumab": {
+      "titel": "DocCheck Flexikon, Golimumab",
+      "url": "https://flexikon.doccheck.com/de/Golimumab"
+    },
+    "dc_vedolizumab": {
+      "titel": "DocCheck Flexikon, Vedolizumab",
+      "url": "https://flexikon.doccheck.com/de/Vedolizumab"
+    },
+    "dc_ustekinumab": {
+      "titel": "DocCheck Flexikon, Ustekinumab",
+      "url": "https://flexikon.doccheck.com/de/Ustekinumab"
+    },
+    "dc_risankizumab": {
+      "titel": "DocCheck Flexikon, Risankizumab",
+      "url": "https://flexikon.doccheck.com/de/Risankizumab"
+    },
+    "dc_mirikizumab": {
+      "titel": "DocCheck Flexikon, Mirikizumab",
+      "url": "https://flexikon.doccheck.com/de/Mirikizumab"
+    },
+    "dc_guselkumab": {
+      "titel": "DocCheck Flexikon, Guselkumab",
+      "url": "https://flexikon.doccheck.com/de/Guselkumab"
+    },
+    "dc_tofacitinib": {
+      "titel": "DocCheck Flexikon, Tofacitinib",
+      "url": "https://flexikon.doccheck.com/de/Tofacitinib"
+    },
+    "dc_upadacitinib": {
+      "titel": "DocCheck Flexikon, Upadacitinib",
+      "url": "https://flexikon.doccheck.com/de/Upadacitinib"
+    },
+    "dc_filgotinib": {
+      "titel": "DocCheck Flexikon, Filgotinib",
+      "url": "https://flexikon.doccheck.com/de/Filgotinib"
+    },
+    "dc_ozanimod": {
+      "titel": "DocCheck Flexikon, Ozanimod",
+      "url": "https://flexikon.doccheck.com/de/Ozanimod"
+    },
+    "dc_etrasimod": {
+      "titel": "DocCheck Flexikon, Etrasimod",
+      "url": "https://flexikon.doccheck.com/de/Etrasimod"
+    },
+    "dc_ursodeoxycholsaeure": {
+      "titel": "DocCheck Flexikon, Ursodeoxycholsäure",
+      "url": "https://flexikon.doccheck.com/de/Ursodeoxychols%C3%A4ure"
+    },
+    "dc_obeticholsaeure": {
+      "titel": "DocCheck Flexikon, Obeticholsäure",
+      "url": "https://flexikon.doccheck.com/de/Obetichols%C3%A4ure"
+    },
+    "dc_pankreatin": {
+      "titel": "DocCheck Flexikon, Pankreatin",
+      "url": "https://flexikon.doccheck.com/de/Pankreatin"
+    },
+    "dc_colestyramin": {
+      "titel": "DocCheck Flexikon, Colestyramin",
+      "url": "https://flexikon.doccheck.com/de/Colestyramin"
+    },
+    "dc_clarithromycin": {
+      "titel": "DocCheck Flexikon, Clarithromycin",
+      "url": "https://flexikon.doccheck.com/de/Clarithromycin"
+    },
+    "dc_amoxicillin": {
+      "titel": "DocCheck Flexikon, Amoxicillin",
+      "url": "https://flexikon.doccheck.com/de/Amoxicillin"
+    },
+    "dc_metronidazol": {
+      "titel": "DocCheck Flexikon, Metronidazol",
+      "url": "https://flexikon.doccheck.com/de/Metronidazol"
+    },
+    "dc_bismut": {
+      "titel": "DocCheck Flexikon, Bismut",
+      "url": "https://flexikon.doccheck.com/de/Bismut"
+    },
+    "dc_vancomycin": {
+      "titel": "DocCheck Flexikon, Vancomycin",
+      "url": "https://flexikon.doccheck.com/de/Vancomycin"
+    },
+    "dc_fidaxomicin": {
+      "titel": "DocCheck Flexikon, Fidaxomicin",
+      "url": "https://flexikon.doccheck.com/de/Fidaxomicin"
+    },
+    "dc_propofol": {
+      "titel": "DocCheck Flexikon, Propofol",
+      "url": "https://flexikon.doccheck.com/de/Propofol"
+    },
+    "dc_midazolam": {
+      "titel": "DocCheck Flexikon, Midazolam",
+      "url": "https://flexikon.doccheck.com/de/Midazolam"
+    },
+    "dc_lidocain": {
+      "titel": "DocCheck Flexikon, Lidocain",
+      "url": "https://flexikon.doccheck.com/de/Lidocain"
+    },
+    "dc_entecavir": {
+      "titel": "DocCheck Flexikon, Entecavir",
+      "url": "https://flexikon.doccheck.com/de/Entecavir"
+    },
+    "dc_tenofovir": {
+      "titel": "DocCheck Flexikon, Tenofovir",
+      "url": "https://flexikon.doccheck.com/de/Tenofovir"
+    },
+    "dc_sofosbuvir": {
+      "titel": "DocCheck Flexikon, Sofosbuvir",
+      "url": "https://flexikon.doccheck.com/de/Sofosbuvir"
+    },
+    "dc_glecaprevir": {
+      "titel": "DocCheck Flexikon, Glecaprevir",
+      "url": "https://flexikon.doccheck.com/de/Glecaprevir"
+    },
+    "dc_propranolol": {
+      "titel": "DocCheck Flexikon, Propranolol",
+      "url": "https://flexikon.doccheck.com/de/Propranolol"
+    },
+    "dc_terlipressin": {
+      "titel": "DocCheck Flexikon, Terlipressin",
+      "url": "https://flexikon.doccheck.com/de/Terlipressin"
+    },
+    "dc_eisencarboxymaltose": {
+      "titel": "DocCheck Flexikon, Eisencarboxymaltose",
+      "url": "https://flexikon.doccheck.com/de/Eisencarboxymaltose"
+    },
+    "dc_endoskopie": {
+      "titel": "DocCheck Flexikon, Endoskopie",
+      "url": "https://flexikon.doccheck.com/de/Endoskopie"
+    },
+    "dc_gastrointestinaltrakt": {
+      "titel": "DocCheck Flexikon, Gastrointestinaltrakt",
+      "url": "https://flexikon.doccheck.com/de/Gastrointestinaltrakt"
+    },
+    "dc_abdomen": {
+      "titel": "DocCheck Flexikon, Abdomen",
+      "url": "https://flexikon.doccheck.com/de/Abdomen"
+    },
+    "dc_hepatitis": {
+      "titel": "DocCheck Flexikon, Hepatitis",
+      "url": "https://flexikon.doccheck.com/de/Hepatitis"
+    },
+    "dc_anamnese": {
+      "titel": "DocCheck Flexikon, Anamnese",
+      "url": "https://flexikon.doccheck.com/de/Anamnese"
+    },
+    "dc_differenzialdiagnose": {
+      "titel": "DocCheck Flexikon, Differentialdiagnose",
+      "url": "https://flexikon.doccheck.com/de/Differenzialdiagnose"
+    },
+    "dc_verdachtsdiagnose": {
+      "titel": "DocCheck Flexikon, Verdachtsdiagnose",
+      "url": "https://flexikon.doccheck.com/de/Verdachtsdiagnose"
+    },
+    "dc_zustand_nach": {
+      "titel": "DocCheck Flexikon, Zustand nach",
+      "url": "https://flexikon.doccheck.com/de/Zustand_nach"
+    },
+    "dc_nuechtern": {
+      "titel": "DocCheck Flexikon, Nüchtern",
+      "url": "https://flexikon.doccheck.com/de/N%C3%BCchtern"
+    }
+  },
+  "bereiche": {
+    "erst": "Erstvorstellung und Anamnese",
+    "endo": "Endoskopie",
+    "vorsorge": "Darmkrebsvorsorge",
+    "magen": "Speiseröhre, Magen und Reflux",
+    "darm": "Darmbeschwerden",
+    "ced": "CED (Crohn / Colitis)",
+    "leber": "Leber, Galle und Bauchspeicheldrüse",
+    "sono": "Sonographie und Bildgebung",
+    "unv": "Unverträglichkeiten",
+    "prokto": "Proktologie",
+    "nach": "Nachbesprechung und Labor",
+    "med": "Medikamente"
+  },
+  "eintraege": [
+    {
+      "b": "Gastroenterologische Erstvorstellung",
+      "k": "behandlung",
+      "r": [
+        "erst"
+      ],
+      "u": [
+        "Erstvorstellung Gastroenterologie"
+      ],
+      "q": [
+        "katalog"
+      ]
+    },
+    {
+      "b": "Gastroskopie",
+      "k": "diagnostik",
+      "r": [
+        "endo"
+      ],
+      "u": [
+        "Magenspiegelung (Gastroskopie)",
+        "Magenspiegelung",
+        "Gastro"
+      ],
+      "a": [
+        "ÖGD",
+        "Ösophagogastroduodenoskopie"
+      ],
+      "q": [
+        "dc_gastroskopie",
+        "dc_oesophagogastroduodenoskopie",
+        "katalog"
+      ]
+    },
+    {
+      "b": "Koloskopie",
+      "k": "diagnostik",
+      "r": [
+        "endo",
+        "vorsorge"
+      ],
+      "u": [
+        "Darmspiegelung (Koloskopie)",
+        "Darmspiegelung",
+        "Kolo",
+        "Dickdarmspiegelung"
+      ],
+      "q": [
+        "dc_koloskopie",
+        "ukac_darm",
+        "katalog"
+      ]
+    },
+    {
+      "b": "Gastro- und Koloskopie kombiniert",
+      "k": "diagnostik",
+      "r": [
+        "endo"
+      ],
+      "u": [
+        "Magen- und Darmspiegelung in einer Sitzung",
+        "Gastro und Kolo"
+      ],
+      "q": [
+        "katalog"
+      ]
+    },
+    {
+      "b": "Endoskopie-Aufklärung",
+      "k": "behandlung",
+      "r": [
+        "endo"
+      ],
+      "u": [
+        "Aufklärung"
+      ],
+      "q": [
+        "katalog"
+      ]
+    },
+    {
+      "b": "Vorsorgekoloskopie",
+      "k": "diagnostik",
+      "r": [
+        "vorsorge"
+      ],
+      "u": [
+        "Vorsorgekoloskopie Aufklärung",
+        "Vorsorge-Darmspiegelung",
+        "Darmkrebsvorsorge"
+      ],
+      "q": [
+        "gb_darmkrebs",
+        "gb_krebsfrueherkennung",
+        "katalog"
+      ]
+    },
+    {
+      "b": "Polypenkontrolle",
+      "k": "diagnostik",
+      "r": [
+        "vorsorge"
+      ],
+      "u": [
+        "Kontrollkoloskopie nach Polypen",
+        "Überwachungskoloskopie"
+      ],
+      "q": [
+        "katalog"
+      ]
+    },
+    {
+      "b": "Stuhltest-Besprechung",
+      "k": "behandlung",
+      "r": [
+        "vorsorge",
+        "nach"
+      ],
+      "u": [
+        "Test auf Blut im Stuhl"
+      ],
+      "q": [
+        "katalog"
+      ]
+    },
+    {
+      "b": "Reflux-Sprechstunde",
+      "k": "behandlung",
+      "r": [
+        "magen"
+      ],
+      "u": [
+        "Sodbrennen-Sprechstunde"
+      ],
+      "q": [
+        "katalog"
+      ]
+    },
+    {
+      "b": "Oberbauchschmerz abklären",
+      "k": "behandlung",
+      "r": [
+        "magen"
+      ],
+      "u": [
+        "Oberbauchschmerzen",
+        "Magenschmerzen"
+      ],
+      "q": [
+        "katalog"
+      ]
+    },
+    {
+      "b": "Helicobacter-Test",
+      "k": "diagnostik",
+      "r": [
+        "magen"
+      ],
+      "u": [
+        "Helicobacter-Atemtest"
+      ],
+      "q": [
+        "katalog"
+      ]
+    },
+    {
+      "b": "Reizdarm-Abklärung",
+      "k": "behandlung",
+      "r": [
+        "darm"
+      ],
+      "q": [
+        "katalog"
+      ]
+    },
+    {
+      "b": "Stuhl- und Laborbesprechung",
+      "k": "behandlung",
+      "r": [
+        "nach"
+      ],
+      "u": [
+        "Laborbesprechung",
+        "Befundbesprechung Stuhl"
+      ],
+      "q": [
+        "katalog"
+      ]
+    },
+    {
+      "b": "CED Erstvorstellung",
+      "k": "behandlung",
+      "r": [
+        "ced"
+      ],
+      "a": [
+        "CED"
+      ],
+      "q": [
+        "katalog"
+      ]
+    },
+    {
+      "b": "Colitis / Crohn Verlauf",
+      "k": "behandlung",
+      "r": [
+        "ced"
+      ],
+      "u": [
+        "Verlaufskontrolle CED"
+      ],
+      "q": [
+        "katalog"
+      ]
+    },
+    {
+      "b": "Biologika-Kontrolle CED",
+      "k": "behandlung",
+      "r": [
+        "ced",
+        "med"
+      ],
+      "u": [
+        "Biologika-Kontrolle"
+      ],
+      "q": [
+        "katalog"
+      ]
+    },
+    {
+      "b": "Leberwerte abklären",
+      "k": "behandlung",
+      "r": [
+        "leber"
+      ],
+      "u": [
+        "erhöhte Leberwerte",
+        "Leberwerte"
+      ],
+      "q": [
+        "katalog"
+      ]
+    },
+    {
+      "b": "Fettleber-Sprechstunde",
+      "k": "behandlung",
+      "r": [
+        "leber"
+      ],
+      "u": [
+        "Fettleber"
+      ],
+      "q": [
+        "katalog"
+      ]
+    },
+    {
+      "b": "Gallenbeschwerden",
+      "k": "symptom",
+      "r": [
+        "leber"
+      ],
+      "u": [
+        "Galle"
+      ],
+      "q": [
+        "katalog"
+      ]
+    },
+    {
+      "b": "Abdomen-Sonographie",
+      "k": "diagnostik",
+      "r": [
+        "sono"
+      ],
+      "u": [
+        "Ultraschall vom Bauch",
+        "Bauchultraschall",
+        "Sono Abdomen"
+      ],
+      "q": [
+        "dc_abdomensonographie",
+        "katalog"
+      ]
+    },
+    {
+      "b": "Verlaufssonographie",
+      "k": "diagnostik",
+      "r": [
+        "sono"
+      ],
+      "u": [
+        "Kontrollultraschall",
+        "Verlaufs-Sono"
+      ],
+      "q": [
+        "katalog"
+      ]
+    },
+    {
+      "b": "Laktose-Atemtest",
+      "k": "diagnostik",
+      "r": [
+        "unv"
+      ],
+      "u": [
+        "H2-Atemtest auf Laktose"
+      ],
+      "q": [
+        "dc_h2_atemtest",
+        "katalog"
+      ]
+    },
+    {
+      "b": "Fruktose-Atemtest",
+      "k": "diagnostik",
+      "r": [
+        "unv"
+      ],
+      "u": [
+        "H2-Atemtest auf Fruktose"
+      ],
+      "q": [
+        "dc_h2_atemtest",
+        "katalog"
+      ]
+    },
+    {
+      "b": "Zöliakie-Abklärung",
+      "k": "diagnostik",
+      "r": [
+        "unv"
+      ],
+      "u": [
+        "Glutenunverträglichkeit abklären"
+      ],
+      "q": [
+        "dc_zoeliakie",
+        "katalog"
+      ]
+    },
+    {
+      "b": "Hämorrhoiden-Sprechstunde",
+      "k": "behandlung",
+      "r": [
+        "prokto"
+      ],
+      "u": [
+        "Hämorrhoiden"
+      ],
+      "q": [
+        "dc_haemorrhoiden",
+        "katalog"
+      ]
+    },
+    {
+      "b": "Proktoskopie",
+      "k": "diagnostik",
+      "r": [
+        "prokto"
+      ],
+      "u": [
+        "Enddarmspiegelung"
+      ],
+      "q": [
+        "dc_proktoskopie",
+        "katalog"
+      ]
+    },
+    {
+      "b": "Endoskopie-Befundbesprechung",
+      "k": "behandlung",
+      "r": [
+        "nach"
+      ],
+      "u": [
+        "Histologie-Besprechung"
+      ],
+      "q": [
+        "katalog"
+      ]
+    },
+    {
+      "b": "Rektoskopie",
+      "k": "diagnostik",
+      "r": [
+        "prokto",
+        "endo"
+      ],
+      "u": [
+        "Mastdarmspiegelung",
+        "Rekto"
+      ],
+      "q": [
+        "dc_rektoskopie"
+      ]
+    },
+    {
+      "b": "Sigmoidoskopie",
+      "k": "diagnostik",
+      "r": [
+        "endo"
+      ],
+      "u": [
+        "Sigmaspiegelung",
+        "kleine Darmspiegelung"
+      ],
+      "q": [
+        "krk_ll"
+      ]
+    },
+    {
+      "b": "Ileokoloskopie",
+      "k": "diagnostik",
+      "r": [
+        "endo",
+        "ced"
+      ],
+      "u": [
+        "Koloskopie mit Ileumintubation"
+      ],
+      "q": [
+        "dc_ileokoloskopie"
+      ]
+    },
+    {
+      "b": "Endoskopische retrograde Cholangiopankreatikographie",
+      "k": "diagnostik",
+      "r": [
+        "endo",
+        "leber"
+      ],
+      "u": [
+        "Gallengangsspiegelung"
+      ],
+      "a": [
+        "ERCP"
+      ],
+      "q": [
+        "dc_endoskopische_retrograde_cholangiopankreatikographie"
+      ]
+    },
+    {
+      "b": "Endosonographie",
+      "k": "diagnostik",
+      "r": [
+        "endo",
+        "sono"
+      ],
+      "u": [
+        "Endosono"
+      ],
+      "a": [
+        "EUS"
+      ],
+      "q": [
+        "dc_endosonographie"
+      ]
+    },
+    {
+      "b": "Kapselendoskopie",
+      "k": "diagnostik",
+      "r": [
+        "endo"
+      ],
+      "u": [
+        "Videokapsel",
+        "Kamerakapsel"
+      ],
+      "q": [
+        "dc_kapselendoskopie"
+      ]
+    },
+    {
+      "b": "Ballonenteroskopie",
+      "k": "diagnostik",
+      "r": [
+        "endo"
+      ],
+      "u": [
+        "Dünndarmspiegelung",
+        "Doppelballonenteroskopie"
+      ],
+      "q": [
+        "dc_enteroklysma"
+      ]
+    },
+    {
+      "b": "Biopsie",
+      "k": "diagnostik",
+      "r": [
+        "endo"
+      ],
+      "u": [
+        "Gewebeprobe",
+        "PE"
+      ],
+      "a": [
+        "PE",
+        "Probeexzision"
+      ],
+      "q": [
+        "dc_biopsie",
+        "dc_probeexzision"
+      ]
+    },
+    {
+      "b": "Polypektomie",
+      "k": "behandlung",
+      "r": [
+        "endo",
+        "vorsorge"
+      ],
+      "u": [
+        "Polypenabtragung",
+        "Polyp abtragen",
+        "Schlinge"
+      ],
+      "q": [
+        "dc_polypektomie"
+      ]
+    },
+    {
+      "b": "Endoskopische Mukosaresektion",
+      "k": "behandlung",
+      "r": [
+        "endo"
+      ],
+      "u": [
+        "Mukosaresektion"
+      ],
+      "a": [
+        "EMR"
+      ],
+      "q": [
+        "krk_ll"
+      ]
+    },
+    {
+      "b": "Endoskopische Submukosadissektion",
+      "k": "behandlung",
+      "r": [
+        "endo"
+      ],
+      "a": [
+        "ESD"
+      ],
+      "q": [
+        "dc_endoskopische_submukosadissektion"
+      ]
+    },
+    {
+      "b": "Argon-Plasma-Koagulation",
+      "k": "behandlung",
+      "r": [
+        "endo"
+      ],
+      "u": [
+        "Argonbeamer"
+      ],
+      "a": [
+        "APC"
+      ],
+      "q": [
+        "dc_argon_plasma_koagulation"
+      ]
+    },
+    {
+      "b": "Perkutane endoskopische Gastrostomie",
+      "k": "behandlung",
+      "r": [
+        "endo"
+      ],
+      "u": [
+        "PEG-Sonde"
+      ],
+      "a": [
+        "PEG"
+      ],
+      "q": [
+        "dc_perkutane_endoskopische_gastrostomie"
+      ]
+    },
+    {
+      "b": "Gummibandligatur",
+      "k": "behandlung",
+      "r": [
+        "endo",
+        "prokto"
+      ],
+      "u": [
+        "Ligatur",
+        "Bandligatur"
+      ],
+      "q": [
+        "dc_gummibandligatur"
+      ]
+    },
+    {
+      "b": "Varizenligatur",
+      "k": "behandlung",
+      "r": [
+        "endo",
+        "leber"
+      ],
+      "q": [
+        "dc_oesophagusvarizen"
+      ]
+    },
+    {
+      "b": "Endoskopische Blutstillung",
+      "k": "behandlung",
+      "r": [
+        "endo"
+      ],
+      "u": [
+        "Clip",
+        "Unterspritzung"
+      ],
+      "q": [
+        "dc_obere_gastrointestinale_blutung",
+        "dc_haemostase"
+      ]
+    },
+    {
+      "b": "Bougierung",
+      "k": "behandlung",
+      "r": [
+        "endo"
+      ],
+      "u": [
+        "Dehnung",
+        "Aufdehnen"
+      ],
+      "q": [
+        "dc_bougierung"
+      ]
+    },
+    {
+      "b": "Ballondilatation",
+      "k": "behandlung",
+      "r": [
+        "endo"
+      ],
+      "u": [
+        "Ballondehnung"
+      ],
+      "q": [
+        "dc_ballondilatation"
+      ]
+    },
+    {
+      "b": "Stent",
+      "k": "material",
+      "r": [
+        "endo",
+        "leber"
+      ],
+      "u": [
+        "Gefäßstütze"
+      ],
+      "q": [
+        "dc_stent"
+      ]
+    },
+    {
+      "b": "Papillotomie",
+      "k": "behandlung",
+      "r": [
+        "endo",
+        "leber"
+      ],
+      "u": [
+        "Papillenschnitt",
+        "EPT"
+      ],
+      "a": [
+        "EPT"
+      ],
+      "q": [
+        "dc_papillotomie"
+      ]
+    },
+    {
+      "b": "Chromoendoskopie",
+      "k": "diagnostik",
+      "r": [
+        "endo"
+      ],
+      "q": [
+        "dc_chromoendoskopie"
+      ]
+    },
+    {
+      "b": "Endoskop",
+      "k": "instrument",
+      "r": [
+        "endo"
+      ],
+      "u": [
+        "Schlauch"
+      ],
+      "q": [
+        "dc_endoskop"
+      ]
+    },
+    {
+      "b": "Koloskop",
+      "k": "instrument",
+      "r": [
+        "endo"
+      ],
+      "q": [
+        "dc_koloskop"
+      ]
+    },
+    {
+      "b": "Biopsiezange",
+      "k": "instrument",
+      "r": [
+        "endo"
+      ],
+      "u": [
+        "Zange"
+      ],
+      "q": [
+        "dc_biopsie"
+      ]
+    },
+    {
+      "b": "Polypektomieschlinge",
+      "k": "instrument",
+      "r": [
+        "endo"
+      ],
+      "u": [
+        "Schlinge"
+      ],
+      "q": [
+        "dc_polypektomie"
+      ]
+    },
+    {
+      "b": "Hämoclip",
+      "k": "instrument",
+      "r": [
+        "endo"
+      ],
+      "u": [
+        "Clip"
+      ],
+      "q": [
+        "dc_haemoclip"
+      ]
+    },
+    {
+      "b": "Proktoskop",
+      "k": "instrument",
+      "r": [
+        "prokto"
+      ],
+      "q": [
+        "dc_proktoskopie"
+      ]
+    },
+    {
+      "b": "Sedierung",
+      "k": "behandlung",
+      "r": [
+        "endo"
+      ],
+      "u": [
+        "Schlafspritze",
+        "Dämmerschlaf"
+      ],
+      "q": [
+        "dc_sedierung",
+        "ukac_darm"
+      ]
+    },
+    {
+      "b": "Darmvorbereitung",
+      "k": "behandlung",
+      "r": [
+        "endo",
+        "vorsorge"
+      ],
+      "u": [
+        "Abführen",
+        "Darmreinigung"
+      ],
+      "q": [
+        "ukac_darm"
+      ]
+    },
+    {
+      "b": "Boston Bowel Preparation Scale",
+      "k": "befund",
+      "r": [
+        "endo"
+      ],
+      "a": [
+        "BBPS"
+      ],
+      "q": [
+        "krk_ll"
+      ]
+    },
+    {
+      "b": "Paris-Klassifikation",
+      "k": "befund",
+      "r": [
+        "endo"
+      ],
+      "a": [
+        "Paris 0-Is",
+        "0-Ip",
+        "0-IIa"
+      ],
+      "q": [
+        "krk_ll"
+      ]
+    },
+    {
+      "b": "Forrest-Klassifikation",
+      "k": "befund",
+      "r": [
+        "endo",
+        "magen"
+      ],
+      "u": [
+        "Forrest"
+      ],
+      "a": [
+        "Forrest Ia",
+        "Forrest Ib",
+        "Forrest IIa",
+        "Forrest III"
+      ],
+      "q": [
+        "dc_forrest_klassifikation"
+      ]
+    },
+    {
+      "b": "Los-Angeles-Klassifikation",
+      "k": "befund",
+      "r": [
+        "magen",
+        "endo"
+      ],
+      "u": [
+        "LA-Klassifikation"
+      ],
+      "a": [
+        "LA A",
+        "LA B",
+        "LA C",
+        "LA D"
+      ],
+      "q": [
+        "dc_los_angeles_klassifikation"
+      ]
+    },
+    {
+      "b": "Savary-Miller-Klassifikation",
+      "k": "befund",
+      "r": [
+        "magen",
+        "endo"
+      ],
+      "q": [
+        "dc_savary_miller_klassifikation"
+      ]
+    },
+    {
+      "b": "Prag-Klassifikation",
+      "k": "befund",
+      "r": [
+        "magen",
+        "endo"
+      ],
+      "a": [
+        "C",
+        "M"
+      ],
+      "q": [
+        "dc_prag_klassifikation"
+      ]
+    },
+    {
+      "b": "Adenom",
+      "k": "befund",
+      "r": [
+        "vorsorge",
+        "endo"
+      ],
+      "u": [
+        "Polyp",
+        "Vorstufe"
+      ],
+      "q": [
+        "dc_adenom",
+        "krk_ll"
+      ]
+    },
+    {
+      "b": "Kolonpolyp",
+      "k": "befund",
+      "r": [
+        "vorsorge",
+        "endo"
+      ],
+      "u": [
+        "Polyp",
+        "Darmpolyp"
+      ],
+      "q": [
+        "dc_kolonpolyp",
+        "dc_polyp",
+        "krk_ll"
+      ]
+    },
+    {
+      "b": "Sessil serratierte Läsion",
+      "k": "befund",
+      "r": [
+        "vorsorge",
+        "endo"
+      ],
+      "u": [
+        "serratierter Polyp"
+      ],
+      "a": [
+        "SSL"
+      ],
+      "q": [
+        "dc_sessiles_serratiertes_adenom"
+      ]
+    },
+    {
+      "b": "Hyperplastischer Polyp",
+      "k": "befund",
+      "r": [
+        "vorsorge",
+        "endo"
+      ],
+      "q": [
+        "dc_kolonpolyp",
+        "krk_ll"
+      ]
+    },
+    {
+      "b": "Intraepitheliale Neoplasie",
+      "k": "befund",
+      "r": [
+        "endo",
+        "nach"
+      ],
+      "u": [
+        "Dysplasie"
+      ],
+      "a": [
+        "IEN",
+        "LGIEN",
+        "HGIEN"
+      ],
+      "q": [
+        "dc_intraepitheliale_neoplasie"
+      ]
+    },
+    {
+      "b": "Histologie",
+      "k": "diagnostik",
+      "r": [
+        "nach"
+      ],
+      "u": [
+        "feingeweblicher Befund",
+        "Gewebeuntersuchung"
+      ],
+      "q": [
+        "dc_histologie"
+      ]
+    },
+    {
+      "b": "Immunologischer Stuhltest",
+      "k": "diagnostik",
+      "r": [
+        "vorsorge"
+      ],
+      "u": [
+        "Stuhltest",
+        "Test auf verstecktes Blut"
+      ],
+      "a": [
+        "iFOBT",
+        "FIT"
+      ],
+      "q": [
+        "dc_faekaler_okkulter_bluttest",
+        "krk_ll"
+      ]
+    },
+    {
+      "b": "Okkultes Blut",
+      "k": "befund",
+      "r": [
+        "vorsorge"
+      ],
+      "u": [
+        "verstecktes Blut im Stuhl"
+      ],
+      "q": [
+        "dc_faekaler_okkulter_bluttest"
+      ]
+    },
+    {
+      "b": "Hämoccult-Test",
+      "k": "diagnostik",
+      "r": [
+        "vorsorge"
+      ],
+      "u": [
+        "Guajak-Test"
+      ],
+      "a": [
+        "gFOBT"
+      ],
+      "q": [
+        "dc_faekaler_okkulter_bluttest"
+      ]
+    },
+    {
+      "b": "Kolorektales Karzinom",
+      "k": "erkrankung",
+      "r": [
+        "vorsorge"
+      ],
+      "u": [
+        "Darmkrebs",
+        "Dickdarmkrebs",
+        "Kolonkarzinom",
+        "Rektumkarzinom",
+        "Enddarmkrebs"
+      ],
+      "a": [
+        "CRC",
+        "KRK"
+      ],
+      "q": [
+        "dc_kolorektales_karzinom",
+        "gb_darmkrebs"
+      ]
+    },
+    {
+      "b": "Adenom-Karzinom-Sequenz",
+      "k": "physiologie",
+      "r": [
+        "vorsorge"
+      ],
+      "q": [
+        "dc_adenom_karzinom_sequenz"
+      ]
+    },
+    {
+      "b": "Familiäre adenomatöse Polyposis",
+      "k": "erkrankung",
+      "r": [
+        "vorsorge"
+      ],
+      "a": [
+        "FAP"
+      ],
+      "q": [
+        "dc_familiaere_adenomatoese_polyposis"
+      ]
+    },
+    {
+      "b": "Lynch-Syndrom",
+      "k": "erkrankung",
+      "r": [
+        "vorsorge"
+      ],
+      "a": [
+        "HNPCC"
+      ],
+      "q": [
+        "dc_lynch_syndrom"
+      ]
+    },
+    {
+      "b": "Darmkrebsrisiko",
+      "k": "befund",
+      "r": [
+        "vorsorge"
+      ],
+      "u": [
+        "Darmkrebs in der Familie"
+      ],
+      "q": [
+        "krk_ll",
+        "gb_darmkrebs"
+      ]
+    },
+    {
+      "b": "Gastroösophageale Refluxkrankheit",
+      "k": "erkrankung",
+      "r": [
+        "magen"
+      ],
+      "u": [
+        "Reflux",
+        "Refluxkrankheit",
+        "Sodbrennen"
+      ],
+      "a": [
+        "GERD"
+      ],
+      "q": [
+        "dc_gastrooesophageale_refluxkrankheit",
+        "gb_sodbrennen_refluxkrankheit"
+      ]
+    },
+    {
+      "b": "Refluxösophagitis",
+      "k": "erkrankung",
+      "r": [
+        "magen"
+      ],
+      "u": [
+        "Speiseröhrenentzündung"
+      ],
+      "q": [
+        "dc_refluxoesophagitis"
+      ]
+    },
+    {
+      "b": "Nicht-erosive Refluxkrankheit",
+      "k": "erkrankung",
+      "r": [
+        "magen"
+      ],
+      "a": [
+        "NERD"
+      ],
+      "q": [
+        "dc_nicht_erosive_refluxkrankheit"
+      ]
+    },
+    {
+      "b": "Barrett-Ösophagus",
+      "k": "erkrankung",
+      "r": [
+        "magen"
+      ],
+      "u": [
+        "Barrett",
+        "Barrett-Schleimhaut",
+        "Endobrachyösophagus"
+      ],
+      "q": [
+        "dc_barrett_oesophagus"
+      ]
+    },
+    {
+      "b": "Hiatushernie",
+      "k": "erkrankung",
+      "r": [
+        "magen"
+      ],
+      "u": [
+        "Zwerchfellbruch"
+      ],
+      "a": [
+        "axiale Hernie"
+      ],
+      "q": [
+        "dc_hiatushernie"
+      ]
+    },
+    {
+      "b": "Eosinophile Ösophagitis",
+      "k": "erkrankung",
+      "r": [
+        "magen"
+      ],
+      "a": [
+        "EoE"
+      ],
+      "q": [
+        "dc_eosinophile_oesophagitis"
+      ]
+    },
+    {
+      "b": "Achalasie",
+      "k": "erkrankung",
+      "r": [
+        "magen"
+      ],
+      "q": [
+        "dc_achalasie"
+      ]
+    },
+    {
+      "b": "Ösophagusvarizen",
+      "k": "erkrankung",
+      "r": [
+        "magen",
+        "leber"
+      ],
+      "u": [
+        "Krampfadern der Speiseröhre"
+      ],
+      "q": [
+        "dc_oesophagusvarizen"
+      ]
+    },
+    {
+      "b": "Ösophaguskarzinom",
+      "k": "erkrankung",
+      "r": [
+        "magen"
+      ],
+      "u": [
+        "Speiseröhrenkrebs"
+      ],
+      "q": [
+        "dc_oesophaguskarzinom"
+      ]
+    },
+    {
+      "b": "Soorösophagitis",
+      "k": "erkrankung",
+      "r": [
+        "magen"
+      ],
+      "q": [
+        "dc_sooroesophagitis"
+      ]
+    },
+    {
+      "b": "Gastritis",
+      "k": "erkrankung",
+      "r": [
+        "magen"
+      ],
+      "u": [
+        "Magenschleimhautentzündung"
+      ],
+      "a": [
+        "Typ-A-Gastritis",
+        "Typ-B-Gastritis",
+        "Typ-C-Gastritis"
+      ],
+      "q": [
+        "dc_gastritis",
+        "gb_gastritis"
+      ]
+    },
+    {
+      "b": "Helicobacter pylori",
+      "k": "erkrankung",
+      "r": [
+        "magen"
+      ],
+      "u": [
+        "Helicobacter",
+        "Magenkeim",
+        "Hp"
+      ],
+      "a": [
+        "HP"
+      ],
+      "q": [
+        "dc_helicobacter_pylori"
+      ]
+    },
+    {
+      "b": "Urease-Schnelltest",
+      "k": "diagnostik",
+      "r": [
+        "magen",
+        "endo"
+      ],
+      "u": [
+        "Helicobacter-Schnelltest"
+      ],
+      "a": [
+        "HUT",
+        "CLO-Test"
+      ],
+      "q": [
+        "dc_urease_schnelltest"
+      ]
+    },
+    {
+      "b": "13C-Harnstoff-Atemtest",
+      "k": "diagnostik",
+      "r": [
+        "magen"
+      ],
+      "u": [
+        "Atemtest",
+        "Helicobacter-Atemtest"
+      ],
+      "q": [
+        "dc_13c_harnstoff_atemtest"
+      ]
+    },
+    {
+      "b": "Helicobacter-Antigen im Stuhl",
+      "k": "diagnostik",
+      "r": [
+        "magen"
+      ],
+      "u": [
+        "Stuhltest auf Helicobacter"
+      ],
+      "q": [
+        "dc_helicobacter_pylori"
+      ]
+    },
+    {
+      "b": "Eradikationstherapie",
+      "k": "behandlung",
+      "r": [
+        "magen",
+        "med"
+      ],
+      "u": [
+        "Eradikation",
+        "Tripeltherapie",
+        "Quadrupeltherapie"
+      ],
+      "q": [
+        "dc_eradikationstherapie"
+      ]
+    },
+    {
+      "b": "Ulcus ventriculi",
+      "k": "erkrankung",
+      "r": [
+        "magen"
+      ],
+      "u": [
+        "Magengeschwür",
+        "Ulkus"
+      ],
+      "q": [
+        "dc_ulcus_ventriculi"
+      ]
+    },
+    {
+      "b": "Ulcus duodeni",
+      "k": "erkrankung",
+      "r": [
+        "magen"
+      ],
+      "u": [
+        "Zwölffingerdarmgeschwür"
+      ],
+      "q": [
+        "dc_ulcus_duodeni"
+      ]
+    },
+    {
+      "b": "Gastroduodenale Ulkuskrankheit",
+      "k": "erkrankung",
+      "r": [
+        "magen"
+      ],
+      "u": [
+        "Ulkuskrankheit"
+      ],
+      "q": [
+        "dc_gastroduodenale_ulkuskrankheit"
+      ]
+    },
+    {
+      "b": "Magenkarzinom",
+      "k": "erkrankung",
+      "r": [
+        "magen"
+      ],
+      "u": [
+        "Magenkrebs"
+      ],
+      "q": [
+        "dc_magenkarzinom"
+      ]
+    },
+    {
+      "b": "Funktionelle Dyspepsie",
+      "k": "erkrankung",
+      "r": [
+        "magen"
+      ],
+      "u": [
+        "Reizmagen"
+      ],
+      "q": [
+        "dc_funktionelle_dyspepsie"
+      ]
+    },
+    {
+      "b": "Gastroparese",
+      "k": "erkrankung",
+      "r": [
+        "magen"
+      ],
+      "u": [
+        "Magenlähmung"
+      ],
+      "q": [
+        "dc_gastroparese"
+      ]
+    },
+    {
+      "b": "Obere gastrointestinale Blutung",
+      "k": "erkrankung",
+      "r": [
+        "magen",
+        "endo"
+      ],
+      "u": [
+        "Magenblutung",
+        "obere GI-Blutung"
+      ],
+      "a": [
+        "OGIB"
+      ],
+      "q": [
+        "dc_obere_gastrointestinale_blutung"
+      ]
+    },
+    {
+      "b": "Untere gastrointestinale Blutung",
+      "k": "erkrankung",
+      "r": [
+        "darm",
+        "endo"
+      ],
+      "u": [
+        "Darmblutung",
+        "untere GI-Blutung"
+      ],
+      "a": [
+        "UGIB"
+      ],
+      "q": [
+        "dc_untere_gastrointestinale_blutung"
+      ]
+    },
+    {
+      "b": "Sodbrennen",
+      "k": "symptom",
+      "r": [
+        "magen"
+      ],
+      "u": [
+        "saures Aufstoßen",
+        "Brennen hinter dem Brustbein"
+      ],
+      "a": [
+        "Pyrosis"
+      ],
+      "q": [
+        "dc_sodbrennen",
+        "gb_sodbrennen_refluxkrankheit"
+      ]
+    },
+    {
+      "b": "Regurgitation",
+      "k": "symptom",
+      "r": [
+        "magen"
+      ],
+      "q": [
+        "dc_regurgitation"
+      ]
+    },
+    {
+      "b": "Dysphagie",
+      "k": "symptom",
+      "r": [
+        "magen"
+      ],
+      "u": [
+        "Schluckbeschwerden",
+        "Schluckstörung"
+      ],
+      "q": [
+        "dc_dysphagie"
+      ]
+    },
+    {
+      "b": "Odynophagie",
+      "k": "symptom",
+      "r": [
+        "magen"
+      ],
+      "u": [
+        "Schmerzen beim Schlucken"
+      ],
+      "q": [
+        "dc_odynophagie"
+      ]
+    },
+    {
+      "b": "Globusgefühl",
+      "k": "symptom",
+      "r": [
+        "magen"
+      ],
+      "u": [
+        "Kloßgefühl im Hals",
+        "Kloß im Hals"
+      ],
+      "q": [
+        "dc_globusgefuehl"
+      ]
+    },
+    {
+      "b": "Übelkeit",
+      "k": "symptom",
+      "r": [
+        "magen"
+      ],
+      "u": [
+        "mir ist schlecht"
+      ],
+      "a": [
+        "Nausea"
+      ],
+      "q": [
+        "dc_nausea"
+      ]
+    },
+    {
+      "b": "Erbrechen",
+      "k": "symptom",
+      "r": [
+        "magen"
+      ],
+      "u": [
+        "Brechen",
+        "Spucken",
+        "sich übergeben"
+      ],
+      "a": [
+        "Emesis"
+      ],
+      "q": [
+        "dc_erbrechen"
+      ]
+    },
+    {
+      "b": "Hämatemesis",
+      "k": "symptom",
+      "r": [
+        "magen"
+      ],
+      "u": [
+        "Bluterbrechen",
+        "Kaffeesatzerbrechen"
+      ],
+      "q": [
+        "dc_haematemesis",
+        "dc_kaffeesatzerbrechen"
+      ]
+    },
+    {
+      "b": "Epigastrische Schmerzen",
+      "k": "symptom",
+      "r": [
+        "magen"
+      ],
+      "u": [
+        "Oberbauchschmerzen",
+        "Schmerzen in der Magengrube"
+      ],
+      "q": [
+        "dc_epigastrium",
+        "dc_oberbauchschmerzen"
+      ]
+    },
+    {
+      "b": "Völlegefühl",
+      "k": "symptom",
+      "r": [
+        "magen"
+      ],
+      "u": [
+        "Druck im Magen"
+      ],
+      "q": [
+        "dc_voellegefuehl"
+      ]
+    },
+    {
+      "b": "Aufstoßen",
+      "k": "symptom",
+      "r": [
+        "magen"
+      ],
+      "u": [
+        "Rülpsen"
+      ],
+      "a": [
+        "Eruktation"
+      ],
+      "q": [
+        "dc_eruktation"
+      ]
+    },
+    {
+      "b": "Appetitlosigkeit",
+      "k": "symptom",
+      "r": [
+        "erst"
+      ],
+      "a": [
+        "Inappetenz"
+      ],
+      "q": [
+        "dc_inappetenz"
+      ]
+    },
+    {
+      "b": "Gewichtsverlust",
+      "k": "symptom",
+      "r": [
+        "erst"
+      ],
+      "u": [
+        "abgenommen",
+        "Gewichtsabnahme"
+      ],
+      "q": [
+        "dc_gewichtsverlust"
+      ]
+    },
+    {
+      "b": "B-Symptomatik",
+      "k": "symptom",
+      "r": [
+        "erst"
+      ],
+      "u": [
+        "Fieber, Nachtschweiß, Gewichtsverlust"
+      ],
+      "a": [
+        "B-Symptome"
+      ],
+      "q": [
+        "dc_b_symptomatik"
+      ]
+    },
+    {
+      "b": "Reizdarmsyndrom",
+      "k": "erkrankung",
+      "r": [
+        "darm"
+      ],
+      "u": [
+        "Reizdarm",
+        "nervöser Darm"
+      ],
+      "a": [
+        "RDS",
+        "IBS",
+        "RDS-D",
+        "RDS-O"
+      ],
+      "q": [
+        "dc_reizdarmsyndrom",
+        "gb_reizdarmsyndrom"
+      ]
+    },
+    {
+      "b": "Rom-IV-Kriterien",
+      "k": "befund",
+      "r": [
+        "darm"
+      ],
+      "u": [
+        "Rom-Kriterien"
+      ],
+      "a": [
+        "Rom IV"
+      ],
+      "q": [
+        "dc_rom_iv_kriterien"
+      ]
+    },
+    {
+      "b": "Bristol-Stuhlformen-Skala",
+      "k": "befund",
+      "r": [
+        "darm"
+      ],
+      "u": [
+        "Stuhlform"
+      ],
+      "a": [
+        "Bristol-Typ"
+      ],
+      "q": [
+        "dc_bristol_stuhlformen_skala"
+      ]
+    },
+    {
+      "b": "Diarrhö",
+      "k": "symptom",
+      "r": [
+        "darm"
+      ],
+      "u": [
+        "Durchfall",
+        "dünner Stuhl",
+        "wässriger Stuhl"
+      ],
+      "q": [
+        "dc_diarrhoe",
+        "gb_durchfall"
+      ]
+    },
+    {
+      "b": "Obstipation",
+      "k": "symptom",
+      "r": [
+        "darm"
+      ],
+      "u": [
+        "Verstopfung",
+        "harter Stuhl"
+      ],
+      "q": [
+        "dc_obstipation",
+        "gb_verstopfung_bei_erwachsenen"
+      ]
+    },
+    {
+      "b": "Meteorismus",
+      "k": "symptom",
+      "r": [
+        "darm"
+      ],
+      "u": [
+        "Blähungen",
+        "Blähbauch",
+        "aufgeblähter Bauch"
+      ],
+      "q": [
+        "dc_meteorismus"
+      ]
+    },
+    {
+      "b": "Flatulenz",
+      "k": "symptom",
+      "r": [
+        "darm"
+      ],
+      "u": [
+        "Winde",
+        "Pupsen"
+      ],
+      "q": [
+        "dc_flatulenz"
+      ]
+    },
+    {
+      "b": "Bauchschmerzen",
+      "k": "symptom",
+      "r": [
+        "darm",
+        "erst"
+      ],
+      "u": [
+        "Bauchweh",
+        "Bauchkrämpfe"
+      ],
+      "a": [
+        "Abdominalschmerz"
+      ],
+      "q": [
+        "dc_bauchschmerzen"
+      ]
+    },
+    {
+      "b": "Tenesmus",
+      "k": "symptom",
+      "r": [
+        "darm",
+        "prokto"
+      ],
+      "u": [
+        "schmerzhafter Stuhldrang"
+      ],
+      "a": [
+        "Tenesmen"
+      ],
+      "q": [
+        "dc_tenesmus"
+      ]
+    },
+    {
+      "b": "Stuhldrang",
+      "k": "symptom",
+      "r": [
+        "darm"
+      ],
+      "u": [
+        "imperativer Stuhldrang"
+      ],
+      "q": [
+        "dc_stuhldrang"
+      ]
+    },
+    {
+      "b": "Hämatochezie",
+      "k": "symptom",
+      "r": [
+        "darm",
+        "prokto"
+      ],
+      "u": [
+        "Blut im Stuhl",
+        "hellrotes Blut"
+      ],
+      "q": [
+        "dc_haematochezie"
+      ]
+    },
+    {
+      "b": "Meläna",
+      "k": "symptom",
+      "r": [
+        "magen",
+        "darm"
+      ],
+      "u": [
+        "Teerstuhl",
+        "schwarzer Stuhl"
+      ],
+      "q": [
+        "dc_melaena"
+      ]
+    },
+    {
+      "b": "Steatorrhö",
+      "k": "symptom",
+      "r": [
+        "darm",
+        "leber"
+      ],
+      "u": [
+        "Fettstuhl"
+      ],
+      "q": [
+        "dc_steatorrhoe"
+      ]
+    },
+    {
+      "b": "Stuhlinkontinenz",
+      "k": "symptom",
+      "r": [
+        "prokto"
+      ],
+      "q": [
+        "dc_stuhlinkontinenz"
+      ]
+    },
+    {
+      "b": "Divertikulose",
+      "k": "erkrankung",
+      "r": [
+        "darm"
+      ],
+      "u": [
+        "Divertikel"
+      ],
+      "q": [
+        "dc_divertikulose",
+        "gb_divertikulitis"
+      ]
+    },
+    {
+      "b": "Divertikulitis",
+      "k": "erkrankung",
+      "r": [
+        "darm"
+      ],
+      "u": [
+        "Linksappendizitis"
+      ],
+      "q": [
+        "dc_divertikulitis",
+        "gb_divertikulitis"
+      ]
+    },
+    {
+      "b": "Mikroskopische Kolitis",
+      "k": "erkrankung",
+      "r": [
+        "darm"
+      ],
+      "u": [
+        "kollagene Kolitis",
+        "lymphozytäre Kolitis"
+      ],
+      "q": [
+        "dc_mikroskopische_kolitis"
+      ]
+    },
+    {
+      "b": "Gastroenteritis",
+      "k": "erkrankung",
+      "r": [
+        "darm"
+      ],
+      "u": [
+        "Magen-Darm-Grippe",
+        "Magen-Darm-Infekt"
+      ],
+      "q": [
+        "dc_gastroenteritis"
+      ]
+    },
+    {
+      "b": "Clostridioides-difficile-Infektion",
+      "k": "erkrankung",
+      "r": [
+        "darm"
+      ],
+      "u": [
+        "Clostridien",
+        "C. diff"
+      ],
+      "a": [
+        "CDI"
+      ],
+      "q": [
+        "dc_clostridioides_difficile"
+      ]
+    },
+    {
+      "b": "Appendizitis",
+      "k": "erkrankung",
+      "r": [
+        "darm"
+      ],
+      "u": [
+        "Blinddarmentzündung"
+      ],
+      "q": [
+        "dc_appendizitis"
+      ]
+    },
+    {
+      "b": "Ileus",
+      "k": "erkrankung",
+      "r": [
+        "darm"
+      ],
+      "u": [
+        "Darmverschluss"
+      ],
+      "q": [
+        "dc_ileus"
+      ]
+    },
+    {
+      "b": "Dünndarmfehlbesiedlung",
+      "k": "erkrankung",
+      "r": [
+        "darm",
+        "unv"
+      ],
+      "u": [
+        "bakterielle Fehlbesiedlung"
+      ],
+      "a": [
+        "SIBO"
+      ],
+      "q": [
+        "dc_bakterielle_fehlbesiedlung_des_duenndarms"
+      ]
+    },
+    {
+      "b": "Gallensäureverlustsyndrom",
+      "k": "erkrankung",
+      "r": [
+        "darm"
+      ],
+      "u": [
+        "chologene Diarrhö"
+      ],
+      "q": [
+        "dc_gallensaeureverlustsyndrom"
+      ]
+    },
+    {
+      "b": "Ischämische Kolitis",
+      "k": "erkrankung",
+      "r": [
+        "darm"
+      ],
+      "q": [
+        "dc_ischaemische_kolitis"
+      ]
+    },
+    {
+      "b": "Fäkaler Calprotectin-Test",
+      "k": "diagnostik",
+      "r": [
+        "ced",
+        "nach"
+      ],
+      "u": [
+        "Calprotectin"
+      ],
+      "q": [
+        "dc_calprotectin"
+      ]
+    },
+    {
+      "b": "Stuhlkultur",
+      "k": "diagnostik",
+      "r": [
+        "nach"
+      ],
+      "u": [
+        "Stuhlprobe"
+      ],
+      "q": [
+        "dc_stuhlkultur"
+      ]
+    },
+    {
+      "b": "Pankreas-Elastase im Stuhl",
+      "k": "diagnostik",
+      "r": [
+        "leber",
+        "nach"
+      ],
+      "u": [
+        "Elastase"
+      ],
+      "q": [
+        "dc_pankreaselastase"
+      ]
+    },
+    {
+      "b": "Chronisch-entzündliche Darmerkrankung",
+      "k": "erkrankung",
+      "r": [
+        "ced"
+      ],
+      "u": [
+        "chronische Darmentzündung"
+      ],
+      "a": [
+        "CED",
+        "IBD"
+      ],
+      "q": [
+        "dc_chronisch_entzuendliche_darmerkrankung"
+      ]
+    },
+    {
+      "b": "Morbus Crohn",
+      "k": "erkrankung",
+      "r": [
+        "ced"
+      ],
+      "u": [
+        "Crohn",
+        "Crohnsche Krankheit",
+        "Enteritis regionalis"
+      ],
+      "a": [
+        "MC"
+      ],
+      "q": [
+        "dc_morbus_crohn",
+        "gb_morbus_crohn"
+      ]
+    },
+    {
+      "b": "Colitis ulcerosa",
+      "k": "erkrankung",
+      "r": [
+        "ced"
+      ],
+      "u": [
+        "Colitis",
+        "Kolitis"
+      ],
+      "a": [
+        "CU"
+      ],
+      "q": [
+        "dc_colitis_ulcerosa",
+        "gb_colitis_ulcerosa"
+      ]
+    },
+    {
+      "b": "Proktitis",
+      "k": "erkrankung",
+      "r": [
+        "ced",
+        "prokto"
+      ],
+      "u": [
+        "Enddarmentzündung"
+      ],
+      "q": [
+        "dc_proktitis"
+      ]
+    },
+    {
+      "b": "Pankolitis",
+      "k": "befund",
+      "r": [
+        "ced"
+      ],
+      "q": [
+        "dc_colitis_ulcerosa"
+      ]
+    },
+    {
+      "b": "Linksseitenkolitis",
+      "k": "befund",
+      "r": [
+        "ced"
+      ],
+      "q": [
+        "dc_colitis_ulcerosa"
+      ]
+    },
+    {
+      "b": "Schub",
+      "k": "befund",
+      "r": [
+        "ced"
+      ],
+      "u": [
+        "Schub",
+        "akuter Schub",
+        "Krankheitsschub"
+      ],
+      "q": [
+        "gb_morbus_crohn",
+        "gb_colitis_ulcerosa"
+      ]
+    },
+    {
+      "b": "Remission",
+      "k": "befund",
+      "r": [
+        "ced"
+      ],
+      "q": [
+        "dc_remission"
+      ]
+    },
+    {
+      "b": "Fistel",
+      "k": "befund",
+      "r": [
+        "ced",
+        "prokto"
+      ],
+      "u": [
+        "Fistelgang"
+      ],
+      "q": [
+        "dc_fistel"
+      ]
+    },
+    {
+      "b": "Stenose",
+      "k": "befund",
+      "r": [
+        "ced",
+        "endo"
+      ],
+      "u": [
+        "Engstelle",
+        "Verengung"
+      ],
+      "q": [
+        "dc_stenose"
+      ]
+    },
+    {
+      "b": "Abszess",
+      "k": "befund",
+      "r": [
+        "ced",
+        "prokto"
+      ],
+      "q": [
+        "dc_abszess"
+      ]
+    },
+    {
+      "b": "Aphthe",
+      "k": "befund",
+      "r": [
+        "ced",
+        "endo"
+      ],
+      "u": [
+        "Aphthen"
+      ],
+      "q": [
+        "dc_aphthe"
+      ]
+    },
+    {
+      "b": "Pflastersteinrelief",
+      "k": "befund",
+      "r": [
+        "ced",
+        "endo"
+      ],
+      "q": [
+        "dc_pflastersteinrelief"
+      ]
+    },
+    {
+      "b": "Mayo-Score",
+      "k": "befund",
+      "r": [
+        "ced"
+      ],
+      "u": [
+        "Mayo"
+      ],
+      "a": [
+        "Mayo 0",
+        "Mayo 1",
+        "Mayo 2",
+        "Mayo 3"
+      ],
+      "q": [
+        "dc_mayo_score"
+      ]
+    },
+    {
+      "b": "Crohn's Disease Activity Index",
+      "k": "befund",
+      "r": [
+        "ced"
+      ],
+      "a": [
+        "CDAI"
+      ],
+      "q": [
+        "dc_crohn_s_disease_activity_index"
+      ]
+    },
+    {
+      "b": "Montreal-Klassifikation",
+      "k": "befund",
+      "r": [
+        "ced"
+      ],
+      "q": [
+        "dc_morbus_crohn",
+        "dc_colitis_ulcerosa"
+      ]
+    },
+    {
+      "b": "Extraintestinale Manifestation",
+      "k": "befund",
+      "r": [
+        "ced"
+      ],
+      "a": [
+        "EIM"
+      ],
+      "q": [
+        "dc_morbus_crohn",
+        "dc_colitis_ulcerosa"
+      ]
+    },
+    {
+      "b": "Primär sklerosierende Cholangitis",
+      "k": "erkrankung",
+      "r": [
+        "leber",
+        "ced"
+      ],
+      "a": [
+        "PSC"
+      ],
+      "q": [
+        "dc_primaer_sklerosierende_cholangitis"
+      ]
+    },
+    {
+      "b": "Therapeutisches Drug Monitoring",
+      "k": "diagnostik",
+      "r": [
+        "ced",
+        "med"
+      ],
+      "u": [
+        "Talspiegel",
+        "Spiegelbestimmung"
+      ],
+      "a": [
+        "TDM"
+      ],
+      "q": [
+        "dc_therapeutisches_drug_monitoring"
+      ]
+    },
+    {
+      "b": "Biologikum",
+      "k": "medikament",
+      "r": [
+        "ced",
+        "med"
+      ],
+      "u": [
+        "Biologika",
+        "Biological"
+      ],
+      "q": [
+        "dc_biologikum"
+      ]
+    },
+    {
+      "b": "Biosimilar",
+      "k": "medikament",
+      "r": [
+        "ced",
+        "med"
+      ],
+      "u": [
+        "Nachahmerpräparat"
+      ],
+      "q": [
+        "dc_biosimilar"
+      ]
+    },
+    {
+      "b": "Tumornekrosefaktor-alpha-Inhibitor",
+      "k": "medikament",
+      "r": [
+        "ced",
+        "med"
+      ],
+      "u": [
+        "TNF-Blocker",
+        "Anti-TNF"
+      ],
+      "a": [
+        "TNF-alpha-Blocker"
+      ],
+      "q": [
+        "dc_tnf_alpha_blocker"
+      ]
+    },
+    {
+      "b": "Leber",
+      "k": "anatomie",
+      "r": [
+        "leber"
+      ],
+      "a": [
+        "Hepar"
+      ],
+      "q": [
+        "dc_leber"
+      ]
+    },
+    {
+      "b": "Gallenblase",
+      "k": "anatomie",
+      "r": [
+        "leber"
+      ],
+      "u": [
+        "Galle"
+      ],
+      "a": [
+        "Vesica biliaris"
+      ],
+      "q": [
+        "dc_gallenblase"
+      ]
+    },
+    {
+      "b": "Ductus choledochus",
+      "k": "anatomie",
+      "r": [
+        "leber"
+      ],
+      "u": [
+        "Hauptgallengang",
+        "Gallengang"
+      ],
+      "a": [
+        "DHC"
+      ],
+      "q": [
+        "dc_ductus_choledochus"
+      ]
+    },
+    {
+      "b": "Pankreas",
+      "k": "anatomie",
+      "r": [
+        "leber"
+      ],
+      "u": [
+        "Bauchspeicheldrüse"
+      ],
+      "q": [
+        "dc_pankreas"
+      ]
+    },
+    {
+      "b": "Milz",
+      "k": "anatomie",
+      "r": [
+        "sono"
+      ],
+      "a": [
+        "Lien",
+        "Splen"
+      ],
+      "q": [
+        "dc_milz"
+      ]
+    },
+    {
+      "b": "Pfortader",
+      "k": "anatomie",
+      "r": [
+        "leber",
+        "sono"
+      ],
+      "a": [
+        "Vena portae"
+      ],
+      "q": [
+        "dc_vena_portae"
+      ]
+    },
+    {
+      "b": "Papilla duodeni major",
+      "k": "anatomie",
+      "r": [
+        "leber",
+        "endo"
+      ],
+      "u": [
+        "Papille",
+        "Papilla Vateri"
+      ],
+      "q": [
+        "dc_papilla_duodeni_major"
+      ]
+    },
+    {
+      "b": "Nicht-alkoholische Fettlebererkrankung",
+      "k": "erkrankung",
+      "r": [
+        "leber"
+      ],
+      "u": [
+        "Fettleber"
+      ],
+      "a": [
+        "NAFLD",
+        "MASLD"
+      ],
+      "q": [
+        "dc_nicht_alkoholische_fettlebererkrankung",
+        "gb_nicht_alkoholische_fettleber"
+      ]
+    },
+    {
+      "b": "Steatohepatitis",
+      "k": "erkrankung",
+      "r": [
+        "leber"
+      ],
+      "u": [
+        "Fettleberentzündung"
+      ],
+      "a": [
+        "NASH",
+        "MASH"
+      ],
+      "q": [
+        "dc_nicht_alkoholische_steatohepatitis"
+      ]
+    },
+    {
+      "b": "Alkoholische Lebererkrankung",
+      "k": "erkrankung",
+      "r": [
+        "leber"
+      ],
+      "u": [
+        "alkoholische Fettleber"
+      ],
+      "a": [
+        "ALD"
+      ],
+      "q": [
+        "dc_alkoholische_fettleber"
+      ]
+    },
+    {
+      "b": "Leberzirrhose",
+      "k": "erkrankung",
+      "r": [
+        "leber"
+      ],
+      "u": [
+        "Schrumpfleber",
+        "Zirrhose"
+      ],
+      "q": [
+        "dc_leberzirrhose",
+        "gb_leberzirrhose"
+      ]
+    },
+    {
+      "b": "Child-Pugh-Score",
+      "k": "befund",
+      "r": [
+        "leber"
+      ],
+      "u": [
+        "Child-Stadium"
+      ],
+      "a": [
+        "Child A",
+        "Child B",
+        "Child C"
+      ],
+      "q": [
+        "dc_child_pugh_score"
+      ]
+    },
+    {
+      "b": "MELD-Score",
+      "k": "befund",
+      "r": [
+        "leber"
+      ],
+      "a": [
+        "MELD"
+      ],
+      "q": [
+        "dc_meld_score"
+      ]
+    },
+    {
+      "b": "Leberfibrose",
+      "k": "befund",
+      "r": [
+        "leber"
+      ],
+      "q": [
+        "dc_leberfibrose"
+      ]
+    },
+    {
+      "b": "Transiente Elastographie",
+      "k": "diagnostik",
+      "r": [
+        "leber",
+        "sono"
+      ],
+      "u": [
+        "FibroScan",
+        "Lebersteifigkeitsmessung"
+      ],
+      "q": [
+        "dc_transiente_elastographie"
+      ]
+    },
+    {
+      "b": "Hepatitis A",
+      "k": "erkrankung",
+      "r": [
+        "leber"
+      ],
+      "a": [
+        "HAV"
+      ],
+      "q": [
+        "dc_hepatitis_a"
+      ]
+    },
+    {
+      "b": "Hepatitis B",
+      "k": "erkrankung",
+      "r": [
+        "leber"
+      ],
+      "a": [
+        "HBV",
+        "HBsAg"
+      ],
+      "q": [
+        "dc_hepatitis_b"
+      ]
+    },
+    {
+      "b": "Hepatitis C",
+      "k": "erkrankung",
+      "r": [
+        "leber"
+      ],
+      "a": [
+        "HCV"
+      ],
+      "q": [
+        "dc_hepatitis_c"
+      ]
+    },
+    {
+      "b": "Hepatitis E",
+      "k": "erkrankung",
+      "r": [
+        "leber"
+      ],
+      "a": [
+        "HEV"
+      ],
+      "q": [
+        "dc_hepatitis_e"
+      ]
+    },
+    {
+      "b": "Autoimmunhepatitis",
+      "k": "erkrankung",
+      "r": [
+        "leber"
+      ],
+      "a": [
+        "AIH"
+      ],
+      "q": [
+        "dc_autoimmunhepatitis"
+      ]
+    },
+    {
+      "b": "Primär biliäre Cholangitis",
+      "k": "erkrankung",
+      "r": [
+        "leber"
+      ],
+      "u": [
+        "primär biliäre Zirrhose"
+      ],
+      "a": [
+        "PBC"
+      ],
+      "q": [
+        "dc_primaer_biliaere_cholangitis"
+      ]
+    },
+    {
+      "b": "Hämochromatose",
+      "k": "erkrankung",
+      "r": [
+        "leber"
+      ],
+      "u": [
+        "Eisenspeicherkrankheit"
+      ],
+      "q": [
+        "dc_haemochromatose"
+      ]
+    },
+    {
+      "b": "Morbus Wilson",
+      "k": "erkrankung",
+      "r": [
+        "leber"
+      ],
+      "u": [
+        "Kupferspeicherkrankheit"
+      ],
+      "q": [
+        "dc_morbus_wilson"
+      ]
+    },
+    {
+      "b": "Morbus Meulengracht",
+      "k": "erkrankung",
+      "r": [
+        "leber"
+      ],
+      "u": [
+        "Gilbert-Syndrom"
+      ],
+      "q": [
+        "dc_morbus_meulengracht"
+      ]
+    },
+    {
+      "b": "Hepatozelluläres Karzinom",
+      "k": "erkrankung",
+      "r": [
+        "leber"
+      ],
+      "u": [
+        "Leberkrebs",
+        "Leberzellkrebs"
+      ],
+      "a": [
+        "HCC"
+      ],
+      "q": [
+        "dc_hepatozellulaeres_karzinom"
+      ]
+    },
+    {
+      "b": "Leberzyste",
+      "k": "befund",
+      "r": [
+        "leber",
+        "sono"
+      ],
+      "q": [
+        "dc_leberzyste"
+      ]
+    },
+    {
+      "b": "Leberhämangiom",
+      "k": "befund",
+      "r": [
+        "leber",
+        "sono"
+      ],
+      "q": [
+        "dc_leberhaemangiom"
+      ]
+    },
+    {
+      "b": "Aszites",
+      "k": "befund",
+      "r": [
+        "leber",
+        "sono"
+      ],
+      "u": [
+        "Bauchwasser",
+        "Wasser im Bauch"
+      ],
+      "q": [
+        "dc_aszites"
+      ]
+    },
+    {
+      "b": "Aszitespunktion",
+      "k": "behandlung",
+      "r": [
+        "leber"
+      ],
+      "u": [
+        "Bauchwasser ablassen",
+        "Parazentese"
+      ],
+      "q": [
+        "dc_aszitespunktion"
+      ]
+    },
+    {
+      "b": "Hepatomegalie",
+      "k": "befund",
+      "r": [
+        "leber",
+        "sono"
+      ],
+      "u": [
+        "vergrößerte Leber"
+      ],
+      "q": [
+        "dc_hepatomegalie"
+      ]
+    },
+    {
+      "b": "Splenomegalie",
+      "k": "befund",
+      "r": [
+        "sono"
+      ],
+      "u": [
+        "vergrößerte Milz"
+      ],
+      "q": [
+        "dc_splenomegalie"
+      ]
+    },
+    {
+      "b": "Portale Hypertension",
+      "k": "erkrankung",
+      "r": [
+        "leber"
+      ],
+      "u": [
+        "Pfortaderhochdruck"
+      ],
+      "q": [
+        "dc_portale_hypertension"
+      ]
+    },
+    {
+      "b": "Hepatische Enzephalopathie",
+      "k": "erkrankung",
+      "r": [
+        "leber"
+      ],
+      "a": [
+        "HE"
+      ],
+      "q": [
+        "dc_hepatische_enzephalopathie"
+      ]
+    },
+    {
+      "b": "Transjugulärer intrahepatischer portosystemischer Shunt",
+      "k": "behandlung",
+      "r": [
+        "leber"
+      ],
+      "a": [
+        "TIPS"
+      ],
+      "q": [
+        "dc_tips"
+      ]
+    },
+    {
+      "b": "Leberbiopsie",
+      "k": "diagnostik",
+      "r": [
+        "leber"
+      ],
+      "u": [
+        "Leberpunktion"
+      ],
+      "q": [
+        "dc_leberbiopsie"
+      ]
+    },
+    {
+      "b": "Ikterus",
+      "k": "symptom",
+      "r": [
+        "leber"
+      ],
+      "u": [
+        "Gelbsucht",
+        "gelbe Augen"
+      ],
+      "q": [
+        "dc_ikterus"
+      ]
+    },
+    {
+      "b": "Pruritus",
+      "k": "symptom",
+      "r": [
+        "leber"
+      ],
+      "u": [
+        "Juckreiz"
+      ],
+      "q": [
+        "dc_pruritus"
+      ]
+    },
+    {
+      "b": "Cholezystolithiasis",
+      "k": "erkrankung",
+      "r": [
+        "leber"
+      ],
+      "u": [
+        "Gallensteine",
+        "Gallenstein"
+      ],
+      "q": [
+        "dc_cholezystolithiasis",
+        "gb_gallensteine"
+      ]
+    },
+    {
+      "b": "Choledocholithiasis",
+      "k": "erkrankung",
+      "r": [
+        "leber"
+      ],
+      "u": [
+        "Gallengangsstein"
+      ],
+      "q": [
+        "dc_choledocholithiasis"
+      ]
+    },
+    {
+      "b": "Gallenkolik",
+      "k": "symptom",
+      "r": [
+        "leber"
+      ],
+      "u": [
+        "Kolik"
+      ],
+      "q": [
+        "dc_gallenkolik"
+      ]
+    },
+    {
+      "b": "Cholezystitis",
+      "k": "erkrankung",
+      "r": [
+        "leber"
+      ],
+      "u": [
+        "Gallenblasenentzündung"
+      ],
+      "q": [
+        "dc_cholezystitis"
+      ]
+    },
+    {
+      "b": "Cholangitis",
+      "k": "erkrankung",
+      "r": [
+        "leber"
+      ],
+      "u": [
+        "Gallengangsentzündung"
+      ],
+      "q": [
+        "dc_cholangitis"
+      ]
+    },
+    {
+      "b": "Gallenblasenpolyp",
+      "k": "befund",
+      "r": [
+        "leber",
+        "sono"
+      ],
+      "q": [
+        "dc_gallenblasenpolyp"
+      ]
+    },
+    {
+      "b": "Cholezystektomie",
+      "k": "behandlung",
+      "r": [
+        "leber"
+      ],
+      "u": [
+        "Gallenblase entfernen",
+        "Gallen-OP"
+      ],
+      "q": [
+        "dc_cholezystektomie"
+      ]
+    },
+    {
+      "b": "Magnetresonanz-Cholangiopankreatikographie",
+      "k": "diagnostik",
+      "r": [
+        "leber",
+        "sono"
+      ],
+      "a": [
+        "MRCP"
+      ],
+      "q": [
+        "dc_magnetresonanz_cholangiopankreatikographie"
+      ]
+    },
+    {
+      "b": "Akute Pankreatitis",
+      "k": "erkrankung",
+      "r": [
+        "leber"
+      ],
+      "u": [
+        "Bauchspeicheldrüsenentzündung"
+      ],
+      "q": [
+        "dc_akute_pankreatitis"
+      ]
+    },
+    {
+      "b": "Chronische Pankreatitis",
+      "k": "erkrankung",
+      "r": [
+        "leber"
+      ],
+      "q": [
+        "dc_chronische_pankreatitis"
+      ]
+    },
+    {
+      "b": "Exokrine Pankreasinsuffizienz",
+      "k": "erkrankung",
+      "r": [
+        "leber"
+      ],
+      "a": [
+        "EPI"
+      ],
+      "q": [
+        "dc_exokrine_pankreasinsuffizienz"
+      ]
+    },
+    {
+      "b": "Pankreaskarzinom",
+      "k": "erkrankung",
+      "r": [
+        "leber"
+      ],
+      "u": [
+        "Bauchspeicheldrüsenkrebs"
+      ],
+      "q": [
+        "dc_pankreaskarzinom"
+      ]
+    },
+    {
+      "b": "Pankreaszyste",
+      "k": "befund",
+      "r": [
+        "leber",
+        "sono"
+      ],
+      "a": [
+        "IPMN"
+      ],
+      "q": [
+        "dc_pankreaszyste"
+      ]
+    },
+    {
+      "b": "Aspartat-Aminotransferase",
+      "k": "diagnostik",
+      "r": [
+        "nach",
+        "leber"
+      ],
+      "u": [
+        "Leberwert"
+      ],
+      "a": [
+        "GOT",
+        "AST"
+      ],
+      "q": [
+        "dc_aspartat_aminotransferase"
+      ]
+    },
+    {
+      "b": "Alanin-Aminotransferase",
+      "k": "diagnostik",
+      "r": [
+        "nach",
+        "leber"
+      ],
+      "u": [
+        "Leberwert"
+      ],
+      "a": [
+        "GPT",
+        "ALT"
+      ],
+      "q": [
+        "dc_alanin_aminotransferase"
+      ]
+    },
+    {
+      "b": "Gamma-Glutamyltransferase",
+      "k": "diagnostik",
+      "r": [
+        "nach",
+        "leber"
+      ],
+      "u": [
+        "Gamma-GT"
+      ],
+      "a": [
+        "GGT",
+        "γ-GT"
+      ],
+      "q": [
+        "dc_gamma_glutamyltransferase"
+      ]
+    },
+    {
+      "b": "Alkalische Phosphatase",
+      "k": "diagnostik",
+      "r": [
+        "nach",
+        "leber"
+      ],
+      "a": [
+        "AP"
+      ],
+      "q": [
+        "dc_alkalische_phosphatase"
+      ]
+    },
+    {
+      "b": "Bilirubin",
+      "k": "diagnostik",
+      "r": [
+        "nach",
+        "leber"
+      ],
+      "u": [
+        "Gallenfarbstoff",
+        "Bili"
+      ],
+      "q": [
+        "dc_bilirubin"
+      ]
+    },
+    {
+      "b": "Lipase",
+      "k": "diagnostik",
+      "r": [
+        "nach",
+        "leber"
+      ],
+      "q": [
+        "dc_lipase"
+      ]
+    },
+    {
+      "b": "C-reaktives Protein",
+      "k": "diagnostik",
+      "r": [
+        "nach"
+      ],
+      "u": [
+        "Entzündungswert"
+      ],
+      "a": [
+        "CRP"
+      ],
+      "q": [
+        "dc_c_reaktives_protein"
+      ]
+    },
+    {
+      "b": "Ferritin",
+      "k": "diagnostik",
+      "r": [
+        "nach"
+      ],
+      "u": [
+        "Eisenspeicher"
+      ],
+      "q": [
+        "dc_ferritin"
+      ]
+    },
+    {
+      "b": "Hämoglobin",
+      "k": "diagnostik",
+      "r": [
+        "nach"
+      ],
+      "u": [
+        "roter Blutfarbstoff"
+      ],
+      "a": [
+        "Hb"
+      ],
+      "q": [
+        "dc_haemoglobin"
+      ]
+    },
+    {
+      "b": "Albumin",
+      "k": "diagnostik",
+      "r": [
+        "nach",
+        "leber"
+      ],
+      "q": [
+        "dc_albumin"
+      ]
+    },
+    {
+      "b": "International Normalized Ratio",
+      "k": "diagnostik",
+      "r": [
+        "nach",
+        "leber"
+      ],
+      "u": [
+        "Gerinnungswert"
+      ],
+      "a": [
+        "INR"
+      ],
+      "q": [
+        "dc_international_normalized_ratio"
+      ]
+    },
+    {
+      "b": "Gewebs-Transglutaminase-Antikörper",
+      "k": "diagnostik",
+      "r": [
+        "unv"
+      ],
+      "a": [
+        "tTG-IgA",
+        "Anti-tTG"
+      ],
+      "q": [
+        "dc_transglutaminase_antikoerper"
+      ]
+    },
+    {
+      "b": "Endomysium-Antikörper",
+      "k": "diagnostik",
+      "r": [
+        "unv"
+      ],
+      "a": [
+        "EmA"
+      ],
+      "q": [
+        "dc_endomysium_antikoerper"
+      ]
+    },
+    {
+      "b": "Alpha-Fetoprotein",
+      "k": "diagnostik",
+      "r": [
+        "nach",
+        "leber"
+      ],
+      "u": [
+        "Tumormarker"
+      ],
+      "a": [
+        "AFP"
+      ],
+      "q": [
+        "dc_alpha_1_fetoprotein"
+      ]
+    },
+    {
+      "b": "Carcinoembryonales Antigen",
+      "k": "diagnostik",
+      "r": [
+        "nach",
+        "vorsorge"
+      ],
+      "u": [
+        "Tumormarker"
+      ],
+      "a": [
+        "CEA"
+      ],
+      "q": [
+        "dc_carcinoembryonales_antigen"
+      ]
+    },
+    {
+      "b": "CA 19-9",
+      "k": "diagnostik",
+      "r": [
+        "nach",
+        "leber"
+      ],
+      "u": [
+        "Tumormarker"
+      ],
+      "a": [
+        "CA19-9"
+      ],
+      "q": [
+        "dc_ca_19_9"
+      ]
+    },
+    {
+      "b": "Eisenmangelanämie",
+      "k": "erkrankung",
+      "r": [
+        "nach"
+      ],
+      "u": [
+        "Blutarmut",
+        "Eisenmangel"
+      ],
+      "q": [
+        "dc_eisenmangelanaemie"
+      ]
+    },
+    {
+      "b": "Zöliakie",
+      "k": "erkrankung",
+      "r": [
+        "unv"
+      ],
+      "u": [
+        "Glutenunverträglichkeit",
+        "Sprue",
+        "einheimische Sprue"
+      ],
+      "q": [
+        "dc_zoeliakie"
+      ]
+    },
+    {
+      "b": "Glutenfreie Diät",
+      "k": "behandlung",
+      "r": [
+        "unv"
+      ],
+      "q": [
+        "dc_zoeliakie"
+      ]
+    },
+    {
+      "b": "Marsh-Klassifikation",
+      "k": "befund",
+      "r": [
+        "unv"
+      ],
+      "a": [
+        "Marsh 0",
+        "Marsh 3"
+      ],
+      "q": [
+        "dc_marsh_klassifikation"
+      ]
+    },
+    {
+      "b": "Zottenatrophie",
+      "k": "befund",
+      "r": [
+        "unv"
+      ],
+      "q": [
+        "dc_zottenatrophie"
+      ]
+    },
+    {
+      "b": "Laktoseintoleranz",
+      "k": "erkrankung",
+      "r": [
+        "unv"
+      ],
+      "u": [
+        "Milchzuckerunverträglichkeit",
+        "Laktoseunverträglichkeit"
+      ],
+      "q": [
+        "dc_laktoseintoleranz",
+        "gb_laktoseintoleranz"
+      ]
+    },
+    {
+      "b": "Fruktosemalabsorption",
+      "k": "erkrankung",
+      "r": [
+        "unv"
+      ],
+      "u": [
+        "Fruchtzuckerunverträglichkeit",
+        "Fruktoseintoleranz"
+      ],
+      "q": [
+        "dc_fruktosemalabsorption"
+      ]
+    },
+    {
+      "b": "Hereditäre Fruktoseintoleranz",
+      "k": "erkrankung",
+      "r": [
+        "unv"
+      ],
+      "a": [
+        "HFI"
+      ],
+      "q": [
+        "dc_hereditaere_fruktoseintoleranz"
+      ]
+    },
+    {
+      "b": "Histaminintoleranz",
+      "k": "erkrankung",
+      "r": [
+        "unv"
+      ],
+      "q": [
+        "dc_histaminintoleranz"
+      ]
+    },
+    {
+      "b": "Nahrungsmittelallergie",
+      "k": "erkrankung",
+      "r": [
+        "unv"
+      ],
+      "u": [
+        "Lebensmittelallergie"
+      ],
+      "q": [
+        "dc_nahrungsmittelallergie"
+      ]
+    },
+    {
+      "b": "FODMAP-arme Ernährung",
+      "k": "behandlung",
+      "r": [
+        "darm",
+        "unv"
+      ],
+      "u": [
+        "Low-FODMAP"
+      ],
+      "a": [
+        "FODMAP"
+      ],
+      "q": [
+        "dc_fodmap"
+      ]
+    },
+    {
+      "b": "Wasserstoff-Atemtest",
+      "k": "diagnostik",
+      "r": [
+        "unv"
+      ],
+      "u": [
+        "Atemtest"
+      ],
+      "a": [
+        "H2-Atemtest"
+      ],
+      "q": [
+        "dc_h2_atemtest"
+      ]
+    },
+    {
+      "b": "Laktase",
+      "k": "physiologie",
+      "r": [
+        "unv"
+      ],
+      "q": [
+        "dc_laktase"
+      ]
+    },
+    {
+      "b": "Hämorrhoidalleiden",
+      "k": "erkrankung",
+      "r": [
+        "prokto"
+      ],
+      "u": [
+        "Hämorrhoiden",
+        "Hämos"
+      ],
+      "a": [
+        "Grad I",
+        "Grad II",
+        "Grad III",
+        "Grad IV"
+      ],
+      "q": [
+        "dc_haemorrhoiden"
+      ]
+    },
+    {
+      "b": "Sklerosierungstherapie",
+      "k": "behandlung",
+      "r": [
+        "prokto"
+      ],
+      "u": [
+        "Verödung",
+        "Veröden"
+      ],
+      "q": [
+        "dc_sklerotherapie"
+      ]
+    },
+    {
+      "b": "Analfissur",
+      "k": "erkrankung",
+      "r": [
+        "prokto"
+      ],
+      "u": [
+        "Einriss am After"
+      ],
+      "q": [
+        "dc_analfissur"
+      ]
+    },
+    {
+      "b": "Analfistel",
+      "k": "erkrankung",
+      "r": [
+        "prokto"
+      ],
+      "q": [
+        "dc_analfistel"
+      ]
+    },
+    {
+      "b": "Analabszess",
+      "k": "erkrankung",
+      "r": [
+        "prokto"
+      ],
+      "q": [
+        "dc_analabszess"
+      ]
+    },
+    {
+      "b": "Perianalvenenthrombose",
+      "k": "erkrankung",
+      "r": [
+        "prokto"
+      ],
+      "u": [
+        "Analvenenthrombose"
+      ],
+      "q": [
+        "dc_perianalvenenthrombose"
+      ]
+    },
+    {
+      "b": "Mariske",
+      "k": "befund",
+      "r": [
+        "prokto"
+      ],
+      "u": [
+        "Marisken"
+      ],
+      "q": [
+        "dc_mariske"
+      ]
+    },
+    {
+      "b": "Pruritus ani",
+      "k": "symptom",
+      "r": [
+        "prokto"
+      ],
+      "u": [
+        "Juckreiz am After"
+      ],
+      "q": [
+        "dc_pruritus_ani"
+      ]
+    },
+    {
+      "b": "Analekzem",
+      "k": "erkrankung",
+      "r": [
+        "prokto"
+      ],
+      "q": [
+        "dc_analekzem"
+      ]
+    },
+    {
+      "b": "Rektumprolaps",
+      "k": "erkrankung",
+      "r": [
+        "prokto"
+      ],
+      "u": [
+        "Mastdarmvorfall"
+      ],
+      "q": [
+        "dc_rektumprolaps"
+      ]
+    },
+    {
+      "b": "Analkarzinom",
+      "k": "erkrankung",
+      "r": [
+        "prokto"
+      ],
+      "u": [
+        "Analkrebs"
+      ],
+      "q": [
+        "dc_analkarzinom"
+      ]
+    },
+    {
+      "b": "Digital-rektale Untersuchung",
+      "k": "diagnostik",
+      "r": [
+        "prokto",
+        "erst"
+      ],
+      "u": [
+        "Tastuntersuchung"
+      ],
+      "a": [
+        "DRU"
+      ],
+      "q": [
+        "dc_digital_rektale_untersuchung"
+      ]
+    },
+    {
+      "b": "Analkanal",
+      "k": "anatomie",
+      "r": [
+        "prokto"
+      ],
+      "u": [
+        "After",
+        "Po"
+      ],
+      "a": [
+        "Anus"
+      ],
+      "q": [
+        "dc_analkanal",
+        "dc_anus"
+      ]
+    },
+    {
+      "b": "Musculus sphincter ani externus",
+      "k": "anatomie",
+      "r": [
+        "prokto"
+      ],
+      "u": [
+        "Schließmuskel"
+      ],
+      "q": [
+        "dc_musculus_sphincter_ani_externus"
+      ]
+    },
+    {
+      "b": "Ösophagus",
+      "k": "anatomie",
+      "r": [
+        "magen"
+      ],
+      "u": [
+        "Speiseröhre"
+      ],
+      "q": [
+        "dc_oesophagus"
+      ]
+    },
+    {
+      "b": "Z-Linie",
+      "k": "anatomie",
+      "r": [
+        "magen",
+        "endo"
+      ],
+      "q": [
+        "dc_z_linie"
+      ]
+    },
+    {
+      "b": "Unterer Ösophagussphinkter",
+      "k": "anatomie",
+      "r": [
+        "magen"
+      ],
+      "u": [
+        "Mageneingang"
+      ],
+      "a": [
+        "UÖS"
+      ],
+      "q": [
+        "dc_unterer_oesophagussphinkter"
+      ]
+    },
+    {
+      "b": "Magen",
+      "k": "anatomie",
+      "r": [
+        "magen"
+      ],
+      "a": [
+        "Gaster",
+        "Ventriculus"
+      ],
+      "q": [
+        "dc_magen"
+      ]
+    },
+    {
+      "b": "Kardia",
+      "k": "anatomie",
+      "r": [
+        "magen"
+      ],
+      "u": [
+        "Mageneingang"
+      ],
+      "q": [
+        "dc_kardia"
+      ]
+    },
+    {
+      "b": "Fundus ventriculi",
+      "k": "anatomie",
+      "r": [
+        "magen"
+      ],
+      "u": [
+        "Magenkuppel",
+        "Fundus"
+      ],
+      "q": [
+        "dc_fundus_ventriculi"
+      ]
+    },
+    {
+      "b": "Corpus ventriculi",
+      "k": "anatomie",
+      "r": [
+        "magen"
+      ],
+      "u": [
+        "Magenkörper",
+        "Korpus"
+      ],
+      "q": [
+        "dc_corpus_ventriculi"
+      ]
+    },
+    {
+      "b": "Antrum pyloricum",
+      "k": "anatomie",
+      "r": [
+        "magen"
+      ],
+      "u": [
+        "Antrum"
+      ],
+      "q": [
+        "dc_antrum_pyloricum"
+      ]
+    },
+    {
+      "b": "Pylorus",
+      "k": "anatomie",
+      "r": [
+        "magen"
+      ],
+      "u": [
+        "Magenpförtner",
+        "Magenausgang"
+      ],
+      "q": [
+        "dc_pylorus"
+      ]
+    },
+    {
+      "b": "Duodenum",
+      "k": "anatomie",
+      "r": [
+        "magen"
+      ],
+      "u": [
+        "Zwölffingerdarm"
+      ],
+      "q": [
+        "dc_duodenum"
+      ]
+    },
+    {
+      "b": "Bulbus duodeni",
+      "k": "anatomie",
+      "r": [
+        "magen",
+        "endo"
+      ],
+      "u": [
+        "Bulbus"
+      ],
+      "q": [
+        "dc_bulbus_duodeni"
+      ]
+    },
+    {
+      "b": "Jejunum",
+      "k": "anatomie",
+      "r": [
+        "darm"
+      ],
+      "u": [
+        "Leerdarm"
+      ],
+      "q": [
+        "dc_jejunum"
+      ]
+    },
+    {
+      "b": "Ileum",
+      "k": "anatomie",
+      "r": [
+        "darm",
+        "ced"
+      ],
+      "u": [
+        "Krummdarm"
+      ],
+      "a": [
+        "terminales Ileum"
+      ],
+      "q": [
+        "dc_ileum"
+      ]
+    },
+    {
+      "b": "Dünndarm",
+      "k": "anatomie",
+      "r": [
+        "darm"
+      ],
+      "q": [
+        "dc_duenndarm"
+      ]
+    },
+    {
+      "b": "Ileozäkalklappe",
+      "k": "anatomie",
+      "r": [
+        "darm",
+        "endo"
+      ],
+      "u": [
+        "Bauhin-Klappe"
+      ],
+      "q": [
+        "dc_ileozaekalklappe"
+      ]
+    },
+    {
+      "b": "Zäkum",
+      "k": "anatomie",
+      "r": [
+        "darm",
+        "endo"
+      ],
+      "u": [
+        "Blinddarm"
+      ],
+      "a": [
+        "Caecum"
+      ],
+      "q": [
+        "dc_caecum"
+      ]
+    },
+    {
+      "b": "Appendix vermiformis",
+      "k": "anatomie",
+      "r": [
+        "darm"
+      ],
+      "u": [
+        "Wurmfortsatz",
+        "Blinddarm"
+      ],
+      "q": [
+        "dc_appendix_vermiformis"
+      ]
+    },
+    {
+      "b": "Kolon",
+      "k": "anatomie",
+      "r": [
+        "darm"
+      ],
+      "u": [
+        "Dickdarm"
+      ],
+      "a": [
+        "Colon"
+      ],
+      "q": [
+        "dc_kolon"
+      ]
+    },
+    {
+      "b": "Colon ascendens",
+      "k": "anatomie",
+      "r": [
+        "darm",
+        "endo"
+      ],
+      "u": [
+        "aufsteigender Dickdarm",
+        "Aszendens"
+      ],
+      "q": [
+        "dc_colon_ascendens"
+      ]
+    },
+    {
+      "b": "Colon transversum",
+      "k": "anatomie",
+      "r": [
+        "darm",
+        "endo"
+      ],
+      "u": [
+        "Querkolon",
+        "Transversum"
+      ],
+      "q": [
+        "dc_colon_transversum"
+      ]
+    },
+    {
+      "b": "Colon descendens",
+      "k": "anatomie",
+      "r": [
+        "darm",
+        "endo"
+      ],
+      "u": [
+        "absteigender Dickdarm",
+        "Deszendens"
+      ],
+      "q": [
+        "dc_colon_descendens"
+      ]
+    },
+    {
+      "b": "Colon sigmoideum",
+      "k": "anatomie",
+      "r": [
+        "darm",
+        "endo"
+      ],
+      "u": [
+        "Sigma"
+      ],
+      "q": [
+        "dc_colon_sigmoideum"
+      ]
+    },
+    {
+      "b": "Flexura coli dextra",
+      "k": "anatomie",
+      "r": [
+        "endo"
+      ],
+      "u": [
+        "rechte Flexur",
+        "Leberflexur"
+      ],
+      "q": [
+        "dc_flexura_coli_dextra"
+      ]
+    },
+    {
+      "b": "Flexura coli sinistra",
+      "k": "anatomie",
+      "r": [
+        "endo"
+      ],
+      "u": [
+        "linke Flexur",
+        "Milzflexur"
+      ],
+      "q": [
+        "dc_flexura_coli_sinistra"
+      ]
+    },
+    {
+      "b": "Rektum",
+      "k": "anatomie",
+      "r": [
+        "darm",
+        "prokto"
+      ],
+      "u": [
+        "Mastdarm",
+        "Enddarm"
+      ],
+      "q": [
+        "dc_rektum"
+      ]
+    },
+    {
+      "b": "Darmzotten",
+      "k": "anatomie",
+      "r": [
+        "unv"
+      ],
+      "u": [
+        "Zotten"
+      ],
+      "q": [
+        "dc_duenndarmzotte"
+      ]
+    },
+    {
+      "b": "Mukosa",
+      "k": "anatomie",
+      "r": [
+        "endo"
+      ],
+      "u": [
+        "Schleimhaut"
+      ],
+      "q": [
+        "dc_mukosa"
+      ]
+    },
+    {
+      "b": "Zwerchfell",
+      "k": "anatomie",
+      "r": [
+        "magen"
+      ],
+      "a": [
+        "Diaphragma"
+      ],
+      "q": [
+        "dc_zwerchfell"
+      ]
+    },
+    {
+      "b": "Peristaltik",
+      "k": "physiologie",
+      "r": [
+        "darm"
+      ],
+      "u": [
+        "Darmbewegung"
+      ],
+      "q": [
+        "dc_peristaltik"
+      ]
+    },
+    {
+      "b": "Magensäure",
+      "k": "physiologie",
+      "r": [
+        "magen"
+      ],
+      "u": [
+        "Säure"
+      ],
+      "q": [
+        "dc_magensaeure"
+      ]
+    },
+    {
+      "b": "Galle",
+      "k": "physiologie",
+      "r": [
+        "leber"
+      ],
+      "u": [
+        "Gallenflüssigkeit"
+      ],
+      "q": [
+        "dc_galle"
+      ]
+    },
+    {
+      "b": "Darmflora",
+      "k": "physiologie",
+      "r": [
+        "darm"
+      ],
+      "u": [
+        "Mikrobiom",
+        "Darmbakterien"
+      ],
+      "q": [
+        "dc_darmflora"
+      ]
+    },
+    {
+      "b": "Verdauung",
+      "k": "physiologie",
+      "r": [
+        "darm"
+      ],
+      "a": [
+        "Digestion"
+      ],
+      "q": [
+        "dc_verdauung"
+      ]
+    },
+    {
+      "b": "Malabsorption",
+      "k": "befund",
+      "r": [
+        "unv",
+        "darm"
+      ],
+      "q": [
+        "dc_malabsorption"
+      ]
+    },
+    {
+      "b": "Sonographie",
+      "k": "diagnostik",
+      "r": [
+        "sono"
+      ],
+      "u": [
+        "Ultraschall",
+        "Sono"
+      ],
+      "q": [
+        "dc_sonographie"
+      ]
+    },
+    {
+      "b": "Kontrastmittelsonographie",
+      "k": "diagnostik",
+      "r": [
+        "sono"
+      ],
+      "a": [
+        "CEUS"
+      ],
+      "q": [
+        "dc_ceus"
+      ]
+    },
+    {
+      "b": "Computertomographie",
+      "k": "diagnostik",
+      "r": [
+        "sono"
+      ],
+      "a": [
+        "CT"
+      ],
+      "q": [
+        "dc_computertomographie"
+      ]
+    },
+    {
+      "b": "Magnetresonanztomographie",
+      "k": "diagnostik",
+      "r": [
+        "sono"
+      ],
+      "u": [
+        "Kernspin"
+      ],
+      "a": [
+        "MRT"
+      ],
+      "q": [
+        "dc_magnetresonanztomographie"
+      ]
+    },
+    {
+      "b": "MR-Enterographie",
+      "k": "diagnostik",
+      "r": [
+        "sono",
+        "ced"
+      ],
+      "u": [
+        "Dünndarm-MRT"
+      ],
+      "q": [
+        "dc_enteroklysma"
+      ]
+    },
+    {
+      "b": "Protonenpumpeninhibitor",
+      "k": "medikament",
+      "r": [
+        "med",
+        "magen"
+      ],
+      "u": [
+        "Säureblocker",
+        "Magenschutz"
+      ],
+      "a": [
+        "PPI"
+      ],
+      "q": [
+        "dc_protonenpumpeninhibitor"
+      ]
+    },
+    {
+      "b": "Omeprazol",
+      "k": "medikament",
+      "r": [
+        "med",
+        "magen"
+      ],
+      "u": [
+        "Antra"
+      ],
+      "q": [
+        "dc_omeprazol"
+      ]
+    },
+    {
+      "b": "Pantoprazol",
+      "k": "medikament",
+      "r": [
+        "med",
+        "magen"
+      ],
+      "u": [
+        "Pantozol",
+        "Rifun"
+      ],
+      "q": [
+        "dc_pantoprazol"
+      ]
+    },
+    {
+      "b": "Esomeprazol",
+      "k": "medikament",
+      "r": [
+        "med",
+        "magen"
+      ],
+      "u": [
+        "Nexium"
+      ],
+      "q": [
+        "dc_esomeprazol"
+      ]
+    },
+    {
+      "b": "Lansoprazol",
+      "k": "medikament",
+      "r": [
+        "med",
+        "magen"
+      ],
+      "u": [
+        "Agopton"
+      ],
+      "q": [
+        "dc_lansoprazol"
+      ]
+    },
+    {
+      "b": "Rabeprazol",
+      "k": "medikament",
+      "r": [
+        "med",
+        "magen"
+      ],
+      "u": [
+        "Pariet"
+      ],
+      "q": [
+        "dc_rabeprazol"
+      ]
+    },
+    {
+      "b": "Famotidin",
+      "k": "medikament",
+      "r": [
+        "med",
+        "magen"
+      ],
+      "q": [
+        "dc_famotidin"
+      ]
+    },
+    {
+      "b": "Antazidum",
+      "k": "medikament",
+      "r": [
+        "med",
+        "magen"
+      ],
+      "q": [
+        "dc_antazidum"
+      ]
+    },
+    {
+      "b": "Hydrotalcit",
+      "k": "medikament",
+      "r": [
+        "med",
+        "magen"
+      ],
+      "u": [
+        "Talcid"
+      ],
+      "q": [
+        "dc_hydrotalcit"
+      ]
+    },
+    {
+      "b": "Magaldrat",
+      "k": "medikament",
+      "r": [
+        "med",
+        "magen"
+      ],
+      "u": [
+        "Riopan"
+      ],
+      "q": [
+        "dc_magaldrat"
+      ]
+    },
+    {
+      "b": "Natriumalginat",
+      "k": "medikament",
+      "r": [
+        "med",
+        "magen"
+      ],
+      "u": [
+        "Gaviscon"
+      ],
+      "q": [
+        "dc_alginat"
+      ]
+    },
+    {
+      "b": "Metoclopramid",
+      "k": "medikament",
+      "r": [
+        "med",
+        "magen"
+      ],
+      "u": [
+        "Paspertin"
+      ],
+      "a": [
+        "MCP"
+      ],
+      "q": [
+        "dc_metoclopramid"
+      ]
+    },
+    {
+      "b": "Domperidon",
+      "k": "medikament",
+      "r": [
+        "med",
+        "magen"
+      ],
+      "u": [
+        "Motilium"
+      ],
+      "q": [
+        "dc_domperidon"
+      ]
+    },
+    {
+      "b": "Butylscopolamin",
+      "k": "medikament",
+      "r": [
+        "med",
+        "darm"
+      ],
+      "u": [
+        "Buscopan"
+      ],
+      "q": [
+        "dc_butylscopolamin"
+      ]
+    },
+    {
+      "b": "Mebeverin",
+      "k": "medikament",
+      "r": [
+        "med",
+        "darm"
+      ],
+      "u": [
+        "Duspatal"
+      ],
+      "q": [
+        "dc_mebeverin"
+      ]
+    },
+    {
+      "b": "Simeticon",
+      "k": "medikament",
+      "r": [
+        "med",
+        "darm"
+      ],
+      "u": [
+        "Lefax",
+        "sab simplex",
+        "Espumisan"
+      ],
+      "q": [
+        "dc_simeticon"
+      ]
+    },
+    {
+      "b": "Loperamid",
+      "k": "medikament",
+      "r": [
+        "med",
+        "darm"
+      ],
+      "u": [
+        "Imodium"
+      ],
+      "q": [
+        "dc_loperamid"
+      ]
+    },
+    {
+      "b": "Macrogol",
+      "k": "medikament",
+      "r": [
+        "med",
+        "darm",
+        "endo"
+      ],
+      "u": [
+        "Movicol",
+        "Abführmittel"
+      ],
+      "a": [
+        "PEG"
+      ],
+      "q": [
+        "dc_macrogol"
+      ]
+    },
+    {
+      "b": "Lactulose",
+      "k": "medikament",
+      "r": [
+        "med",
+        "darm",
+        "leber"
+      ],
+      "u": [
+        "Bifiteral"
+      ],
+      "q": [
+        "dc_lactulose"
+      ]
+    },
+    {
+      "b": "Natriumpicosulfat",
+      "k": "medikament",
+      "r": [
+        "med",
+        "darm"
+      ],
+      "u": [
+        "Laxoberal"
+      ],
+      "q": [
+        "dc_natriumpicosulfat"
+      ]
+    },
+    {
+      "b": "Bisacodyl",
+      "k": "medikament",
+      "r": [
+        "med",
+        "darm"
+      ],
+      "u": [
+        "Dulcolax"
+      ],
+      "q": [
+        "dc_bisacodyl"
+      ]
+    },
+    {
+      "b": "Laxans",
+      "k": "medikament",
+      "r": [
+        "med",
+        "darm"
+      ],
+      "u": [
+        "Abführmittel"
+      ],
+      "a": [
+        "Laxanzien"
+      ],
+      "q": [
+        "dc_laxans"
+      ]
+    },
+    {
+      "b": "Linaclotid",
+      "k": "medikament",
+      "r": [
+        "med",
+        "darm"
+      ],
+      "u": [
+        "Constella"
+      ],
+      "q": [
+        "dc_linaclotid"
+      ]
+    },
+    {
+      "b": "Prucaloprid",
+      "k": "medikament",
+      "r": [
+        "med",
+        "darm"
+      ],
+      "u": [
+        "Resolor"
+      ],
+      "q": [
+        "dc_prucaloprid"
+      ]
+    },
+    {
+      "b": "Rifaximin",
+      "k": "medikament",
+      "r": [
+        "med",
+        "darm",
+        "leber"
+      ],
+      "u": [
+        "Xifaxan"
+      ],
+      "q": [
+        "dc_rifaximin"
+      ]
+    },
+    {
+      "b": "Mesalazin",
+      "k": "medikament",
+      "r": [
+        "med",
+        "ced"
+      ],
+      "u": [
+        "Salofalk",
+        "Pentasa",
+        "Claversal",
+        "5-ASA"
+      ],
+      "a": [
+        "5-ASA"
+      ],
+      "q": [
+        "dc_mesalazin"
+      ]
+    },
+    {
+      "b": "Sulfasalazin",
+      "k": "medikament",
+      "r": [
+        "med",
+        "ced"
+      ],
+      "u": [
+        "Azulfidine"
+      ],
+      "q": [
+        "dc_sulfasalazin"
+      ]
+    },
+    {
+      "b": "Budesonid",
+      "k": "medikament",
+      "r": [
+        "med",
+        "ced"
+      ],
+      "u": [
+        "Entocort",
+        "Budenofalk",
+        "Cortiment"
+      ],
+      "q": [
+        "dc_budesonid"
+      ]
+    },
+    {
+      "b": "Prednisolon",
+      "k": "medikament",
+      "r": [
+        "med",
+        "ced"
+      ],
+      "u": [
+        "Kortison",
+        "Cortison"
+      ],
+      "q": [
+        "dc_prednisolon"
+      ]
+    },
+    {
+      "b": "Azathioprin",
+      "k": "medikament",
+      "r": [
+        "med",
+        "ced"
+      ],
+      "u": [
+        "Imurek"
+      ],
+      "a": [
+        "AZA"
+      ],
+      "q": [
+        "dc_azathioprin"
+      ]
+    },
+    {
+      "b": "Mercaptopurin",
+      "k": "medikament",
+      "r": [
+        "med",
+        "ced"
+      ],
+      "u": [
+        "Puri-Nethol"
+      ],
+      "a": [
+        "6-MP"
+      ],
+      "q": [
+        "dc_mercaptopurin"
+      ]
+    },
+    {
+      "b": "Methotrexat",
+      "k": "medikament",
+      "r": [
+        "med",
+        "ced"
+      ],
+      "a": [
+        "MTX"
+      ],
+      "q": [
+        "dc_methotrexat"
+      ]
+    },
+    {
+      "b": "Infliximab",
+      "k": "medikament",
+      "r": [
+        "med",
+        "ced"
+      ],
+      "u": [
+        "Remicade",
+        "Inflectra",
+        "Remsima"
+      ],
+      "a": [
+        "IFX"
+      ],
+      "q": [
+        "dc_infliximab"
+      ]
+    },
+    {
+      "b": "Adalimumab",
+      "k": "medikament",
+      "r": [
+        "med",
+        "ced"
+      ],
+      "u": [
+        "Humira",
+        "Hyrimoz",
+        "Amgevita",
+        "Imraldi"
+      ],
+      "a": [
+        "ADA"
+      ],
+      "q": [
+        "dc_adalimumab"
+      ]
+    },
+    {
+      "b": "Golimumab",
+      "k": "medikament",
+      "r": [
+        "med",
+        "ced"
+      ],
+      "u": [
+        "Simponi"
+      ],
+      "q": [
+        "dc_golimumab"
+      ]
+    },
+    {
+      "b": "Vedolizumab",
+      "k": "medikament",
+      "r": [
+        "med",
+        "ced"
+      ],
+      "u": [
+        "Entyvio"
+      ],
+      "a": [
+        "VDZ"
+      ],
+      "q": [
+        "dc_vedolizumab"
+      ]
+    },
+    {
+      "b": "Ustekinumab",
+      "k": "medikament",
+      "r": [
+        "med",
+        "ced"
+      ],
+      "u": [
+        "Stelara"
+      ],
+      "a": [
+        "UST"
+      ],
+      "q": [
+        "dc_ustekinumab"
+      ]
+    },
+    {
+      "b": "Risankizumab",
+      "k": "medikament",
+      "r": [
+        "med",
+        "ced"
+      ],
+      "u": [
+        "Skyrizi"
+      ],
+      "q": [
+        "dc_risankizumab"
+      ]
+    },
+    {
+      "b": "Mirikizumab",
+      "k": "medikament",
+      "r": [
+        "med",
+        "ced"
+      ],
+      "u": [
+        "Omvoh"
+      ],
+      "q": [
+        "dc_mirikizumab"
+      ]
+    },
+    {
+      "b": "Guselkumab",
+      "k": "medikament",
+      "r": [
+        "med",
+        "ced"
+      ],
+      "u": [
+        "Tremfya"
+      ],
+      "q": [
+        "dc_guselkumab"
+      ]
+    },
+    {
+      "b": "Tofacitinib",
+      "k": "medikament",
+      "r": [
+        "med",
+        "ced"
+      ],
+      "u": [
+        "Xeljanz",
+        "JAK-Hemmer"
+      ],
+      "q": [
+        "dc_tofacitinib"
+      ]
+    },
+    {
+      "b": "Upadacitinib",
+      "k": "medikament",
+      "r": [
+        "med",
+        "ced"
+      ],
+      "u": [
+        "Rinvoq",
+        "JAK-Hemmer"
+      ],
+      "q": [
+        "dc_upadacitinib"
+      ]
+    },
+    {
+      "b": "Filgotinib",
+      "k": "medikament",
+      "r": [
+        "med",
+        "ced"
+      ],
+      "u": [
+        "Jyseleca",
+        "JAK-Hemmer"
+      ],
+      "q": [
+        "dc_filgotinib"
+      ]
+    },
+    {
+      "b": "Ozanimod",
+      "k": "medikament",
+      "r": [
+        "med",
+        "ced"
+      ],
+      "u": [
+        "Zeposia"
+      ],
+      "q": [
+        "dc_ozanimod"
+      ]
+    },
+    {
+      "b": "Etrasimod",
+      "k": "medikament",
+      "r": [
+        "med",
+        "ced"
+      ],
+      "u": [
+        "Velsipity"
+      ],
+      "q": [
+        "dc_etrasimod"
+      ]
+    },
+    {
+      "b": "Ursodeoxycholsäure",
+      "k": "medikament",
+      "r": [
+        "med",
+        "leber"
+      ],
+      "u": [
+        "Ursofalk"
+      ],
+      "a": [
+        "UDCA"
+      ],
+      "q": [
+        "dc_ursodeoxycholsaeure"
+      ]
+    },
+    {
+      "b": "Obeticholsäure",
+      "k": "medikament",
+      "r": [
+        "med",
+        "leber"
+      ],
+      "u": [
+        "Ocaliva"
+      ],
+      "q": [
+        "dc_obeticholsaeure"
+      ]
+    },
+    {
+      "b": "Pankreatin",
+      "k": "medikament",
+      "r": [
+        "med",
+        "leber"
+      ],
+      "u": [
+        "Kreon",
+        "Verdauungsenzyme"
+      ],
+      "q": [
+        "dc_pankreatin"
+      ]
+    },
+    {
+      "b": "Colestyramin",
+      "k": "medikament",
+      "r": [
+        "med",
+        "darm"
+      ],
+      "u": [
+        "Quantalan"
+      ],
+      "q": [
+        "dc_colestyramin"
+      ]
+    },
+    {
+      "b": "Clarithromycin",
+      "k": "medikament",
+      "r": [
+        "med",
+        "magen"
+      ],
+      "u": [
+        "Klacid"
+      ],
+      "q": [
+        "dc_clarithromycin"
+      ]
+    },
+    {
+      "b": "Amoxicillin",
+      "k": "medikament",
+      "r": [
+        "med",
+        "magen"
+      ],
+      "q": [
+        "dc_amoxicillin"
+      ]
+    },
+    {
+      "b": "Metronidazol",
+      "k": "medikament",
+      "r": [
+        "med",
+        "magen",
+        "ced"
+      ],
+      "u": [
+        "Clont",
+        "Arilin"
+      ],
+      "q": [
+        "dc_metronidazol"
+      ]
+    },
+    {
+      "b": "Bismut",
+      "k": "medikament",
+      "r": [
+        "med",
+        "magen"
+      ],
+      "u": [
+        "Pylera",
+        "Bismut-Quadrupeltherapie"
+      ],
+      "q": [
+        "dc_bismut"
+      ]
+    },
+    {
+      "b": "Vancomycin",
+      "k": "medikament",
+      "r": [
+        "med",
+        "darm"
+      ],
+      "q": [
+        "dc_vancomycin"
+      ]
+    },
+    {
+      "b": "Fidaxomicin",
+      "k": "medikament",
+      "r": [
+        "med",
+        "darm"
+      ],
+      "u": [
+        "Dificlir"
+      ],
+      "q": [
+        "dc_fidaxomicin"
+      ]
+    },
+    {
+      "b": "Propofol",
+      "k": "medikament",
+      "r": [
+        "med",
+        "endo"
+      ],
+      "u": [
+        "Disoprivan"
+      ],
+      "q": [
+        "dc_propofol"
+      ]
+    },
+    {
+      "b": "Midazolam",
+      "k": "medikament",
+      "r": [
+        "med",
+        "endo"
+      ],
+      "u": [
+        "Dormicum"
+      ],
+      "q": [
+        "dc_midazolam"
+      ]
+    },
+    {
+      "b": "Lidocain",
+      "k": "medikament",
+      "r": [
+        "med",
+        "endo"
+      ],
+      "u": [
+        "Xylocain"
+      ],
+      "q": [
+        "dc_lidocain"
+      ]
+    },
+    {
+      "b": "Entecavir",
+      "k": "medikament",
+      "r": [
+        "med",
+        "leber"
+      ],
+      "u": [
+        "Baraclude"
+      ],
+      "q": [
+        "dc_entecavir"
+      ]
+    },
+    {
+      "b": "Tenofovir",
+      "k": "medikament",
+      "r": [
+        "med",
+        "leber"
+      ],
+      "u": [
+        "Viread"
+      ],
+      "q": [
+        "dc_tenofovir"
+      ]
+    },
+    {
+      "b": "Sofosbuvir",
+      "k": "medikament",
+      "r": [
+        "med",
+        "leber"
+      ],
+      "u": [
+        "Sovaldi",
+        "Epclusa"
+      ],
+      "q": [
+        "dc_sofosbuvir"
+      ]
+    },
+    {
+      "b": "Glecaprevir/Pibrentasvir",
+      "k": "medikament",
+      "r": [
+        "med",
+        "leber"
+      ],
+      "u": [
+        "Maviret"
+      ],
+      "q": [
+        "dc_glecaprevir"
+      ]
+    },
+    {
+      "b": "Propranolol",
+      "k": "medikament",
+      "r": [
+        "med",
+        "leber"
+      ],
+      "u": [
+        "Dociton",
+        "Betablocker"
+      ],
+      "q": [
+        "dc_propranolol"
+      ]
+    },
+    {
+      "b": "Terlipressin",
+      "k": "medikament",
+      "r": [
+        "med",
+        "leber"
+      ],
+      "u": [
+        "Glycylpressin"
+      ],
+      "q": [
+        "dc_terlipressin"
+      ]
+    },
+    {
+      "b": "Eisencarboxymaltose",
+      "k": "medikament",
+      "r": [
+        "med",
+        "nach"
+      ],
+      "u": [
+        "Ferinject",
+        "Eiseninfusion"
+      ],
+      "q": [
+        "dc_eisencarboxymaltose"
+      ]
+    },
+    {
+      "b": "Endoskopie",
+      "k": "abkuerzung",
+      "r": [
+        "endo"
+      ],
+      "u": [
+        "Spiegelung",
+        "Endo"
+      ],
+      "q": [
+        "dc_endoskopie"
+      ]
+    },
+    {
+      "b": "Gastrointestinaltrakt",
+      "k": "abkuerzung",
+      "r": [
+        "erst"
+      ],
+      "u": [
+        "Magen-Darm-Trakt",
+        "Verdauungstrakt"
+      ],
+      "a": [
+        "GI-Trakt",
+        "GIT"
+      ],
+      "q": [
+        "dc_gastrointestinaltrakt"
+      ]
+    },
+    {
+      "b": "Abdomen",
+      "k": "abkuerzung",
+      "r": [
+        "erst",
+        "sono"
+      ],
+      "u": [
+        "Bauch"
+      ],
+      "q": [
+        "dc_abdomen"
+      ]
+    },
+    {
+      "b": "Hepatitis",
+      "k": "abkuerzung",
+      "r": [
+        "leber"
+      ],
+      "u": [
+        "Leberentzündung"
+      ],
+      "q": [
+        "dc_hepatitis"
+      ]
+    },
+    {
+      "b": "Anamnese",
+      "k": "abkuerzung",
+      "r": [
+        "erst"
+      ],
+      "u": [
+        "Vorgeschichte"
+      ],
+      "q": [
+        "dc_anamnese"
+      ]
+    },
+    {
+      "b": "Differenzialdiagnose",
+      "k": "abkuerzung",
+      "r": [
+        "erst"
+      ],
+      "a": [
+        "DD"
+      ],
+      "q": [
+        "dc_differenzialdiagnose"
+      ]
+    },
+    {
+      "b": "Verdacht auf",
+      "k": "abkuerzung",
+      "r": [
+        "erst"
+      ],
+      "a": [
+        "V. a."
+      ],
+      "q": [
+        "dc_verdachtsdiagnose"
+      ]
+    },
+    {
+      "b": "Zustand nach",
+      "k": "abkuerzung",
+      "r": [
+        "erst"
+      ],
+      "a": [
+        "Z. n."
+      ],
+      "q": [
+        "dc_zustand_nach"
+      ]
+    },
+    {
+      "b": "Nüchternheit",
+      "k": "abkuerzung",
+      "r": [
+        "endo"
+      ],
+      "a": [
+        "nüchtern"
+      ],
+      "q": [
+        "dc_nuechtern"
+      ]
+    }
+  ],
+  "praxissprache": {
+    "hinweis": "So sprechen Gastroenterologen im Gespräch und beim Diktat. Das Sprachmodell soll die Kurzformen verstehen und ausgeschrieben richtig einordnen.",
+    "regeln": [
+      "„Gastro“ und „ÖGD“ meinen die Magenspiegelung, „Kolo“ die Darmspiegelung; „Endo“ allgemein die Spiegelung oder Endoskopie.",
+      "Endoskopische Klassifikationen werden als Buchstabe/Zahl gesprochen: „LA B“ (Refluxösophagitis Grad B), „Forrest zwei a“ (Ulkusblutung), „Mayo zwei“ (Colitis-Aktivität), „Paris null zwei a“ (flacher Polyp), „Prag C zwei M vier“ (Barrett-Länge in cm).",
+      "Laborwerte werden als Kürzel gesprochen: GOT, GPT, Gamma-GT, AP, Bili, CRP, Hb, INR, Calprotectin.",
+      "Biologika werden oft mit dem Handelsnamen genannt („Entyvio“, „Stelara“, „Humira“); gemeint ist der Wirkstoff.",
+      "„PE“ in der Endoskopie ist die Probeexzision (Biopsie), nicht Lungenembolie.",
+      "Hämorrhoiden werden mit Grad I bis IV beschrieben; „Ligatur“ meint meist die Gummibandligatur."
+    ],
+    "pruefaelle": [
+      {
+        "gesagt": "ÖGD mit HUT, dazu zwei PEs aus Antrum und Korpus",
+        "gemeint": "Magenspiegelung mit Urease-Schnelltest auf Helicobacter und je einer Biopsie aus Antrum und Corpus ventriculi"
+      },
+      {
+        "gesagt": "Refluxösophagitis LA B, kleine axiale Hernie",
+        "gemeint": "Refluxösophagitis Grad B nach Los-Angeles-Klassifikation, kleine axiale Hiatushernie"
+      },
+      {
+        "gesagt": "Barrett Prag C2 M4, PEs nach Seattle",
+        "gemeint": "Barrett-Ösophagus, zirkulär 2 cm, maximal 4 cm (Prag-Klassifikation), Biopsien nach Protokoll"
+      },
+      {
+        "gesagt": "Kolo bis ins terminale Ileum, BBPS neun",
+        "gemeint": "Koloskopie mit Intubation des terminalen Ileums, Darmvorbereitung sehr gut (Boston Bowel Preparation Scale 9)"
+      },
+      {
+        "gesagt": "im Sigma ein Paris 0-Is, acht Millimeter, mit der Schlinge abgetragen",
+        "gemeint": "sessiler Polyp im Colon sigmoideum, 8 mm, Polypektomie mit Schlinge"
+      },
+      {
+        "gesagt": "Ulcus duodeni Forrest zwei a, geclippt",
+        "gemeint": "Zwölffingerdarmgeschwür mit sichtbarem Gefäßstumpf (Forrest IIa), Blutstillung mit Hämoclip"
+      },
+      {
+        "gesagt": "CU Mayo zwei, Calprotectin hoch, wir stellen auf Entyvio um",
+        "gemeint": "Colitis ulcerosa mit mäßiger endoskopischer Aktivität, fäkales Calprotectin erhöht, Therapiewechsel auf Vedolizumab"
+      },
+      {
+        "gesagt": "MC mit Ileumbefall, Stenose, Stelara läuft weiter",
+        "gemeint": "Morbus Crohn mit Befall des Ileums und Engstelle, Ustekinumab wird fortgeführt"
+      },
+      {
+        "gesagt": "GPT und Gamma-GT hoch, im Sono Steatosis, FibroScan machen",
+        "gemeint": "erhöhte ALT und GGT, im Ultraschall Fettleber, Elastographie der Leber geplant"
+      },
+      {
+        "gesagt": "Choledocholithiasis, ERCP mit EPT und Steinextraktion",
+        "gemeint": "Gallengangsstein, endoskopische Gallengangsdarstellung mit Papillotomie und Entfernung des Steins"
+      },
+      {
+        "gesagt": "tTG-IgA positiv, ÖGD mit Duodenal-PEs zur Marsh-Einteilung",
+        "gemeint": "Transglutaminase-Antikörper positiv, Magenspiegelung mit Biopsien aus dem Zwölffingerdarm zur histologischen Einteilung nach Marsh"
+      },
+      {
+        "gesagt": "H2-Atemtest auf Laktose positiv",
+        "gemeint": "Wasserstoff-Atemtest bestätigt Laktoseintoleranz"
+      },
+      {
+        "gesagt": "Hämos Grad zwei, wir ligieren",
+        "gemeint": "Hämorrhoiden zweiten Grades, Behandlung mit Gummibandligatur"
+      },
+      {
+        "gesagt": "Teerstuhl, Hb gefallen, notfallmäßig Gastro",
+        "gemeint": "Meläna mit Abfall des Hämoglobins, notfallmäßige Magenspiegelung wegen Verdacht auf obere GI-Blutung"
+      },
+      {
+        "gesagt": "iFOBT positiv, Kolo vereinbaren",
+        "gemeint": "immunologischer Stuhltest auf okkultes Blut positiv, Koloskopie wird vereinbart"
+      }
+    ]
+  }
+}

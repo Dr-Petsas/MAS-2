@@ -1,0 +1,7428 @@
+{
+  "specialtyKey": "kardiologie",
+  "specialtyNameDe": "Kardiologie",
+  "version": 1,
+  "stand": "2026-12-09",
+  "hinweis": "Erster Stand. Einträge aus den genannten Quellen zusammengestellt (DocCheck Flexikon je Begriff, Wikipedia ergänzend für Handelsnamen, Nationale VersorgungsLeitlinien); fachliche Durchsicht durch eine Kardiologin/einen Kardiologen steht aus. Keine Gebühren, keine Abrechnungsziffern, keine Dosierungen. Handelsnamen nur, wenn sie in der genannten Quelle stehen.",
+  "quellen": {
+    "katalog": {
+      "titel": "Pickadoc Fachkatalog Kardiologie (Besuchsgründe)",
+      "url": "docgendaweb/functions/src/data/landingpages-catalog/kardiologie.json"
+    },
+    "nvl_khk": {
+      "titel": "Nationale VersorgungsLeitlinie Chronische KHK",
+      "url": "https://www.leitlinien.de/themen/khk"
+    },
+    "nvl_hi": {
+      "titel": "Nationale VersorgungsLeitlinie Chronische Herzinsuffizienz",
+      "url": "https://www.leitlinien.de/themen/herzinsuffizienz"
+    },
+    "nvl_hypertonie": {
+      "titel": "Nationale VersorgungsLeitlinie Hypertonie",
+      "url": "https://www.leitlinien.de/themen/hypertonie"
+    },
+    "dc_thoraxschmerz": {
+      "titel": "DocCheck Flexikon, Thoraxschmerz",
+      "url": "https://flexikon.doccheck.com/de/Thoraxschmerz"
+    },
+    "pi_herzstiftung_fefd1b": {
+      "titel": "Deutsche Herzstiftung, Herz oder Wirbelsäule? Angina pectoris erkennen",
+      "url": "https://herzstiftung.de/infos-zu-herzerkrankungen/angina-pectoris/symptome/herz-oder-wirbelsaeule"
+    },
+    "dc_tachykardie": {
+      "titel": "DocCheck Flexikon, Tachykardie",
+      "url": "https://flexikon.doccheck.com/de/Tachykardie"
+    },
+    "pi_gesund_fd5b02": {
+      "titel": "gesund.bund.de (BMG), Herzrasen (bei anfallsartiger Vorhoftachykardie)",
+      "url": "https://gesund.bund.de/herzrasen"
+    },
+    "dc_blutdruckmessung": {
+      "titel": "DocCheck Flexikon, Blutdruckmessung",
+      "url": "https://flexikon.doccheck.com/de/Blutdruckmessung"
+    },
+    "pi_herzstiftung_cf1b8c": {
+      "titel": "Deutsche Herzstiftung, Bluthochdruck – was ist das?",
+      "url": "https://herzstiftung.de/ihre-herzgesundheit/gesund-bleiben/bluthochdruck/was-ist-bluthochdruck"
+    },
+    "dc_herz": {
+      "titel": "DocCheck Flexikon, Herz",
+      "url": "https://flexikon.doccheck.com/de/Herz"
+    },
+    "dc_ventrikel": {
+      "titel": "DocCheck Flexikon, Ventrikel",
+      "url": "https://flexikon.doccheck.com/de/Ventrikel"
+    },
+    "pi_herzstiftung_14493b": {
+      "titel": "Deutsche Herzstiftung, Therapie mit einem Herzschrittmacher",
+      "url": "https://herzstiftung.de/infos-zu-herzerkrankungen/herzrhythmusstoerungen/herzschrittmacher-und-defibrillatoren/therapie-mit-herzschrittmacher"
+    },
+    "dc_atrium_cordis": {
+      "titel": "DocCheck Flexikon, Atrium cordis",
+      "url": "https://flexikon.doccheck.com/de/Atrium_cordis"
+    },
+    "dc_septum_interventriculare": {
+      "titel": "DocCheck Flexikon, Septum interventriculare",
+      "url": "https://flexikon.doccheck.com/de/Septum_interventriculare"
+    },
+    "pi_herzstiftung_3e380b": {
+      "titel": "Deutsche Herzstiftung, Wie ernst ist der Herzfehler bei meinem Enkelkind?",
+      "url": "https://herzstiftung.de/leben-mit-angeborenem-herzfehler/angeborene-herzfehler/spechstundenfragen/wie-ernst-ist-der-herzfehler"
+    },
+    "pi_herzstiftung_864817": {
+      "titel": "Deutsche Herzstiftung, Welche Defekte der Vorhofscheidewand gibt es?",
+      "url": "https://herzstiftung.de/leben-mit-angeborenem-herzfehler/angeborene-herzfehler/spechstundenfragen/defekt-der-vorhofscheidewand"
+    },
+    "dc_herzohr": {
+      "titel": "DocCheck Flexikon, Herzohr",
+      "url": "https://flexikon.doccheck.com/de/Herzohr"
+    },
+    "dc_mitralklappe": {
+      "titel": "DocCheck Flexikon, Mitralklappe",
+      "url": "https://flexikon.doccheck.com/de/Mitralklappe"
+    },
+    "dc_aortenklappe": {
+      "titel": "DocCheck Flexikon, Aortenklappe",
+      "url": "https://flexikon.doccheck.com/de/Aortenklappe"
+    },
+    "dc_trikuspidalklappe": {
+      "titel": "DocCheck Flexikon, Trikuspidalklappe",
+      "url": "https://flexikon.doccheck.com/de/Trikuspidalklappe"
+    },
+    "dc_pulmonalklappe": {
+      "titel": "DocCheck Flexikon, Pulmonalklappe",
+      "url": "https://flexikon.doccheck.com/de/Pulmonalklappe"
+    },
+    "dc_herzklappe": {
+      "titel": "DocCheck Flexikon, Herzklappe",
+      "url": "https://flexikon.doccheck.com/de/Herzklappe"
+    },
+    "dc_koronararterie": {
+      "titel": "DocCheck Flexikon, Koronararterie",
+      "url": "https://flexikon.doccheck.com/de/Koronararterie"
+    },
+    "pi_internistenimnetz_7c461d": {
+      "titel": "Internisten im Netz (BDI), Ursachen & Risikofaktoren",
+      "url": "https://www.internisten-im-netz.de/krankheiten/herzinfarkt/ursachen-risikofaktoren/"
+    },
+    "dc_ramus_interventricularis_anterior": {
+      "titel": "DocCheck Flexikon, Ramus interventricularis anterior",
+      "url": "https://flexikon.doccheck.com/de/Ramus_interventricularis_anterior"
+    },
+    "dc_ramus_circumflexus": {
+      "titel": "DocCheck Flexikon, Ramus circumflexus",
+      "url": "https://flexikon.doccheck.com/de/Ramus_circumflexus"
+    },
+    "dc_arteria_coronaria_dextra": {
+      "titel": "DocCheck Flexikon, Arteria coronaria dextra",
+      "url": "https://flexikon.doccheck.com/de/Arteria_coronaria_dextra"
+    },
+    "dc_arteria_coronaria_sinistra": {
+      "titel": "DocCheck Flexikon, Arteria coronaria sinistra",
+      "url": "https://flexikon.doccheck.com/de/Arteria_coronaria_sinistra"
+    },
+    "dc_aorta": {
+      "titel": "DocCheck Flexikon, Aorta",
+      "url": "https://flexikon.doccheck.com/de/Aorta"
+    },
+    "dc_perikard": {
+      "titel": "DocCheck Flexikon, Perikard",
+      "url": "https://flexikon.doccheck.com/de/Perikard"
+    },
+    "dc_myokard": {
+      "titel": "DocCheck Flexikon, Myokard",
+      "url": "https://flexikon.doccheck.com/de/Myokard"
+    },
+    "dc_endokard": {
+      "titel": "DocCheck Flexikon, Endokard",
+      "url": "https://flexikon.doccheck.com/de/Endokard"
+    },
+    "dc_sinusknoten": {
+      "titel": "DocCheck Flexikon, Sinusknoten",
+      "url": "https://flexikon.doccheck.com/de/Sinusknoten"
+    },
+    "pi_herzstiftung_cd2db2": {
+      "titel": "Deutsche Herzstiftung, Alle Fakten zum plötzlichen Herztod",
+      "url": "https://herzstiftung.de/infos-zu-herzerkrankungen/koronare-herzkrankheit/ploetzlicher-herztod/fakten-ploetzlicher-herztod"
+    },
+    "dc_avknoten": {
+      "titel": "DocCheck Flexikon, AV-Knoten",
+      "url": "https://flexikon.doccheck.com/de/AV-Knoten"
+    },
+    "dc_hisbündel": {
+      "titel": "DocCheck Flexikon, His-Bündel",
+      "url": "https://flexikon.doccheck.com/de/His-B%C3%BCndel"
+    },
+    "dc_tawaraschenkel": {
+      "titel": "DocCheck Flexikon, Tawara-Schenkel",
+      "url": "https://flexikon.doccheck.com/de/Tawara-Schenkel"
+    },
+    "dc_purkinjefaser": {
+      "titel": "DocCheck Flexikon, Purkinje-Faser",
+      "url": "https://flexikon.doccheck.com/de/Purkinje-Faser"
+    },
+    "dc_erregungsleitungssystem": {
+      "titel": "DocCheck Flexikon, Erregungsleitungssystem",
+      "url": "https://flexikon.doccheck.com/de/Erregungsleitungssystem"
+    },
+    "dc_systole": {
+      "titel": "DocCheck Flexikon, Systole",
+      "url": "https://flexikon.doccheck.com/de/Systole"
+    },
+    "pi_herzstiftung_b1e202": {
+      "titel": "Deutsche Herzstiftung, Systolischer und diastolischer Blutdruck",
+      "url": "https://herzstiftung.de/ihre-herzgesundheit/gesund-bleiben/bluthochdruck/systolischer-und-diastolischer-blutdruck"
+    },
+    "dc_diastole": {
+      "titel": "DocCheck Flexikon, Diastole",
+      "url": "https://flexikon.doccheck.com/de/Diastole"
+    },
+    "dc_herzzeitvolumen": {
+      "titel": "DocCheck Flexikon, Herzzeitvolumen",
+      "url": "https://flexikon.doccheck.com/de/Herzzeitvolumen"
+    },
+    "dc_schlagvolumen": {
+      "titel": "DocCheck Flexikon, Schlagvolumen",
+      "url": "https://flexikon.doccheck.com/de/Schlagvolumen"
+    },
+    "dc_ejektionsfraktion": {
+      "titel": "DocCheck Flexikon, Ejektionsfraktion",
+      "url": "https://flexikon.doccheck.com/de/Ejektionsfraktion"
+    },
+    "pi_internistenimnetz_39d8e3": {
+      "titel": "Internisten im Netz (BDI), Formen & Schweregrade der Herzschwäche",
+      "url": "https://www.internisten-im-netz.de/krankheiten/herzschwaeche/formen-schweregrade-der-herzschwaeche/"
+    },
+    "pi_herzstiftung_b343e2": {
+      "titel": "Deutsche Herzstiftung, Herzschwäche wegen fehlerhafter Medikamente?",
+      "url": "https://herzstiftung.de/herz-sprechstunde/alle-fragen/herzschwaeche-nach-herzinfarkt-behandlung"
+    },
+    "dc_herzfrequenz": {
+      "titel": "DocCheck Flexikon, Herzfrequenz",
+      "url": "https://flexikon.doccheck.com/de/Herzfrequenz"
+    },
+    "pi_herzstiftung_de9fe6": {
+      "titel": "Deutsche Herzstiftung, Betablocker Metoprolol: Wirkung, Nebenwirkungen",
+      "url": "https://herzstiftung.de/infos-zu-herzerkrankungen/gerinnungshemmung-und-medikamente/betablocker/metoprolol"
+    },
+    "dc_blutdruck": {
+      "titel": "DocCheck Flexikon, Blutdruck",
+      "url": "https://flexikon.doccheck.com/de/Blutdruck"
+    },
+    "dc_vorlast": {
+      "titel": "DocCheck Flexikon, Vorlast",
+      "url": "https://flexikon.doccheck.com/de/Vorlast"
+    },
+    "dc_nachlast": {
+      "titel": "DocCheck Flexikon, Nachlast",
+      "url": "https://flexikon.doccheck.com/de/Nachlast"
+    },
+    "dc_frankstarlingmechanismus": {
+      "titel": "DocCheck Flexikon, Frank-Starling-Mechanismus",
+      "url": "https://flexikon.doccheck.com/de/Frank-Starling-Mechanismus"
+    },
+    "dc_körperkreislauf": {
+      "titel": "DocCheck Flexikon, Körperkreislauf",
+      "url": "https://flexikon.doccheck.com/de/K%C3%B6rperkreislauf"
+    },
+    "dc_lungenkreislauf": {
+      "titel": "DocCheck Flexikon, Lungenkreislauf",
+      "url": "https://flexikon.doccheck.com/de/Lungenkreislauf"
+    },
+    "dc_vena_cava_inferior": {
+      "titel": "DocCheck Flexikon, Vena cava inferior",
+      "url": "https://flexikon.doccheck.com/de/Vena_cava_inferior"
+    },
+    "dc_elektrokardiogramm": {
+      "titel": "DocCheck Flexikon, Elektrokardiogramm",
+      "url": "https://flexikon.doccheck.com/de/Elektrokardiogramm"
+    },
+    "dc_ruheekg": {
+      "titel": "DocCheck Flexikon, Ruhe-EKG",
+      "url": "https://flexikon.doccheck.com/de/Ruhe-EKG"
+    },
+    "pi_herzstiftung_f1d717": {
+      "titel": "Deutsche Herzstiftung, Vorhofflimmern: Diagnose oft nur mit Langzeit-EKG",
+      "url": "https://herzstiftung.de/infos-zu-herzerkrankungen/herzrhythmusstoerungen/vorhofflimmern/vorhofflimmern-diagnose"
+    },
+    "dc_belastungsekg": {
+      "titel": "DocCheck Flexikon, Belastungs-EKG",
+      "url": "https://flexikon.doccheck.com/de/Belastungs-EKG"
+    },
+    "pi_herzstiftung_e986d9": {
+      "titel": "Deutsche Herzstiftung, Diagnose von Herzrhythmusstörungen",
+      "url": "https://herzstiftung.de/infos-zu-herzerkrankungen/herzrhythmusstoerungen/diagnose"
+    },
+    "dc_langzeitekg": {
+      "titel": "DocCheck Flexikon, Langzeit-EKG",
+      "url": "https://flexikon.doccheck.com/de/Langzeit-EKG"
+    },
+    "pi_herzstiftung_a1b6af": {
+      "titel": "Deutsche Herzstiftung, Herzstolpern (Extrasystolen): Was tun?",
+      "url": "https://herzstiftung.de/herz-sprechstunde/alle-fragen/extrasystolen"
+    },
+    "dc_eventrecorder": {
+      "titel": "DocCheck Flexikon, Event-Recorder",
+      "url": "https://flexikon.doccheck.com/de/Event-Recorder"
+    },
+    "dc_looprecorder": {
+      "titel": "DocCheck Flexikon, Loop-Recorder",
+      "url": "https://flexikon.doccheck.com/de/Loop-Recorder"
+    },
+    "dc_brustwandableitung": {
+      "titel": "DocCheck Flexikon, Brustwandableitung",
+      "url": "https://flexikon.doccheck.com/de/Brustwandableitung"
+    },
+    "dc_extremitätenableitung": {
+      "titel": "DocCheck Flexikon, Extremitätenableitung",
+      "url": "https://flexikon.doccheck.com/de/Extremit%C3%A4tenableitung"
+    },
+    "dc_pwelle": {
+      "titel": "DocCheck Flexikon, P-Welle",
+      "url": "https://flexikon.doccheck.com/de/P-Welle"
+    },
+    "dc_qrskomplex": {
+      "titel": "DocCheck Flexikon, QRS-Komplex",
+      "url": "https://flexikon.doccheck.com/de/QRS-Komplex"
+    },
+    "dc_twelle": {
+      "titel": "DocCheck Flexikon, T-Welle",
+      "url": "https://flexikon.doccheck.com/de/T-Welle"
+    },
+    "dc_uwelle": {
+      "titel": "DocCheck Flexikon, U-Welle",
+      "url": "https://flexikon.doccheck.com/de/U-Welle"
+    },
+    "dc_pqzeit": {
+      "titel": "DocCheck Flexikon, PQ-Zeit",
+      "url": "https://flexikon.doccheck.com/de/PQ-Zeit"
+    },
+    "dc_qtzeit": {
+      "titel": "DocCheck Flexikon, QT-Zeit",
+      "url": "https://flexikon.doccheck.com/de/QT-Zeit"
+    },
+    "dc_ststrecke": {
+      "titel": "DocCheck Flexikon, ST-Strecke",
+      "url": "https://flexikon.doccheck.com/de/ST-Strecke"
+    },
+    "dc_sthebung": {
+      "titel": "DocCheck Flexikon, ST-Hebung",
+      "url": "https://flexikon.doccheck.com/de/ST-Hebung"
+    },
+    "dc_stsenkung": {
+      "titel": "DocCheck Flexikon, ST-Senkung",
+      "url": "https://flexikon.doccheck.com/de/ST-Senkung"
+    },
+    "dc_erregungsrückbildungsstörung": {
+      "titel": "DocCheck Flexikon, Erregungsrückbildungsstörung",
+      "url": "https://flexikon.doccheck.com/de/Erregungsr%C3%BCckbildungsst%C3%B6rung"
+    },
+    "dc_qzacke": {
+      "titel": "DocCheck Flexikon, Q-Zacke",
+      "url": "https://flexikon.doccheck.com/de/Q-Zacke"
+    },
+    "dc_lagetyp": {
+      "titel": "DocCheck Flexikon, Lagetyp",
+      "url": "https://flexikon.doccheck.com/de/Lagetyp"
+    },
+    "dc_niedervoltage": {
+      "titel": "DocCheck Flexikon, Niedervoltage",
+      "url": "https://flexikon.doccheck.com/de/Niedervoltage"
+    },
+    "dc_sinusrhythmus": {
+      "titel": "DocCheck Flexikon, Sinusrhythmus",
+      "url": "https://flexikon.doccheck.com/de/Sinusrhythmus"
+    },
+    "dc_sinusbradykardie": {
+      "titel": "DocCheck Flexikon, Sinusbradykardie",
+      "url": "https://flexikon.doccheck.com/de/Sinusbradykardie"
+    },
+    "dc_sinustachykardie": {
+      "titel": "DocCheck Flexikon, Sinustachykardie",
+      "url": "https://flexikon.doccheck.com/de/Sinustachykardie"
+    },
+    "pi_herzstiftung_b8a9cf": {
+      "titel": "Deutsche Herzstiftung, Alles nur „nervös“?",
+      "url": "https://herzstiftung.de/herz-sprechstunde/alle-fragen/schneller-puls-herzschlagen"
+    },
+    "dc_bradykardie": {
+      "titel": "DocCheck Flexikon, Bradykardie",
+      "url": "https://flexikon.doccheck.com/de/Bradykardie"
+    },
+    "pi_herzstiftung_80966f": {
+      "titel": "Deutsche Herzstiftung, Was tun, wenn die Smartwatch einen zu niedrigen Puls anzeigt?",
+      "url": "https://herzstiftung.de/herz-sprechstunde/alle-fragen/niedriger-puls-smartwatch"
+    },
+    "dc_linksschenkelblock": {
+      "titel": "DocCheck Flexikon, Linksschenkelblock",
+      "url": "https://flexikon.doccheck.com/de/Linksschenkelblock"
+    },
+    "dc_rechtsschenkelblock": {
+      "titel": "DocCheck Flexikon, Rechtsschenkelblock",
+      "url": "https://flexikon.doccheck.com/de/Rechtsschenkelblock"
+    },
+    "dc_linksanteriorer_hemiblock": {
+      "titel": "DocCheck Flexikon, Linksanteriorer Hemiblock",
+      "url": "https://flexikon.doccheck.com/de/Linksanteriorer_Hemiblock"
+    },
+    "dc_avblock": {
+      "titel": "DocCheck Flexikon, AV-Block",
+      "url": "https://flexikon.doccheck.com/de/AV-Block"
+    },
+    "dc_extrasystole": {
+      "titel": "DocCheck Flexikon, Extrasystole",
+      "url": "https://flexikon.doccheck.com/de/Extrasystole"
+    },
+    "dc_ventrikuläre_extrasystole": {
+      "titel": "DocCheck Flexikon, Ventrikuläre Extrasystole",
+      "url": "https://flexikon.doccheck.com/de/Ventrikul%C3%A4re_Extrasystole"
+    },
+    "dc_supraventrikuläre_extrasystole": {
+      "titel": "DocCheck Flexikon, Supraventrikuläre Extrasystole",
+      "url": "https://flexikon.doccheck.com/de/Supraventrikul%C3%A4re_Extrasystole"
+    },
+    "dc_bigeminus": {
+      "titel": "DocCheck Flexikon, Bigeminus",
+      "url": "https://flexikon.doccheck.com/de/Bigeminus"
+    },
+    "dc_vorhofflimmern": {
+      "titel": "DocCheck Flexikon, Vorhofflimmern",
+      "url": "https://flexikon.doccheck.com/de/Vorhofflimmern"
+    },
+    "dc_vorhofflattern": {
+      "titel": "DocCheck Flexikon, Vorhofflattern",
+      "url": "https://flexikon.doccheck.com/de/Vorhofflattern"
+    },
+    "dc_supraventrikuläre_tachykardie": {
+      "titel": "DocCheck Flexikon, Supraventrikuläre Tachykardie",
+      "url": "https://flexikon.doccheck.com/de/Supraventrikul%C3%A4re_Tachykardie"
+    },
+    "dc_avknotenreentrytachykardie": {
+      "titel": "DocCheck Flexikon, AV-Knoten-Reentrytachykardie",
+      "url": "https://flexikon.doccheck.com/de/AV-Knoten-Reentrytachykardie"
+    },
+    "dc_wolffparkinsonwhitesyndrom": {
+      "titel": "DocCheck Flexikon, Wolff-Parkinson-White-Syndrom",
+      "url": "https://flexikon.doccheck.com/de/Wolff-Parkinson-White-Syndrom"
+    },
+    "dc_ventrikuläre_tachykardie": {
+      "titel": "DocCheck Flexikon, Ventrikuläre Tachykardie",
+      "url": "https://flexikon.doccheck.com/de/Ventrikul%C3%A4re_Tachykardie"
+    },
+    "dc_kammerflimmern": {
+      "titel": "DocCheck Flexikon, Kammerflimmern",
+      "url": "https://flexikon.doccheck.com/de/Kammerflimmern"
+    },
+    "dc_torsade_de_pointes": {
+      "titel": "DocCheck Flexikon, Torsade de pointes",
+      "url": "https://flexikon.doccheck.com/de/Torsade_de_pointes"
+    },
+    "dc_longqtsyndrom": {
+      "titel": "DocCheck Flexikon, Long-QT-Syndrom",
+      "url": "https://flexikon.doccheck.com/de/Long-QT-Syndrom"
+    },
+    "dc_brugadasyndrom": {
+      "titel": "DocCheck Flexikon, Brugada-Syndrom",
+      "url": "https://flexikon.doccheck.com/de/Brugada-Syndrom"
+    },
+    "dc_sicksinussyndrom": {
+      "titel": "DocCheck Flexikon, Sick-Sinus-Syndrom",
+      "url": "https://flexikon.doccheck.com/de/Sick-Sinus-Syndrom"
+    },
+    "dc_asystolie": {
+      "titel": "DocCheck Flexikon, Asystolie",
+      "url": "https://flexikon.doccheck.com/de/Asystolie"
+    },
+    "pi_herzstiftung_3572d8": {
+      "titel": "Deutsche Herzstiftung, Herzrhythmusstörungen bei Frauen",
+      "url": "https://herzstiftung.de/infos-zu-herzerkrankungen/herzrhythmusstoerungen/frauen-herzrhythmusstoerungen"
+    },
+    "dc_herzrhythmusstörung": {
+      "titel": "DocCheck Flexikon, Herzrhythmusstörung",
+      "url": "https://flexikon.doccheck.com/de/Herzrhythmusst%C3%B6rung"
+    },
+    "dc_plötzlicher_herztod": {
+      "titel": "DocCheck Flexikon, Plötzlicher Herztod",
+      "url": "https://flexikon.doccheck.com/de/Pl%C3%B6tzlicher_Herztod"
+    },
+    "dc_spiroergometrie": {
+      "titel": "DocCheck Flexikon, Spiroergometrie",
+      "url": "https://flexikon.doccheck.com/de/Spiroergometrie"
+    },
+    "dc_kipptischuntersuchung": {
+      "titel": "DocCheck Flexikon, Kipptischuntersuchung",
+      "url": "https://flexikon.doccheck.com/de/Kipptischuntersuchung"
+    },
+    "dc_schellongtest": {
+      "titel": "DocCheck Flexikon, Schellong-Test",
+      "url": "https://flexikon.doccheck.com/de/Schellong-Test"
+    },
+    "dc_myokardszintigraphie": {
+      "titel": "DocCheck Flexikon, Myokardszintigraphie",
+      "url": "https://flexikon.doccheck.com/de/Myokardszintigraphie"
+    },
+    "dc_kardiomrt": {
+      "titel": "DocCheck Flexikon, Kardio-MRT",
+      "url": "https://flexikon.doccheck.com/de/Kardio-MRT"
+    },
+    "dc_kardioct": {
+      "titel": "DocCheck Flexikon, Kardio-CT",
+      "url": "https://flexikon.doccheck.com/de/Kardio-CT"
+    },
+    "pi_herzstiftung_38e505": {
+      "titel": "Deutsche Herzstiftung, Herz-CT: Wie gut ist das Bildgebungsverfahren bei KHK?",
+      "url": "https://herzstiftung.de/infos-zu-herzerkrankungen/koronare-herzkrankheit/behandlung-und-therapie/herz-ct"
+    },
+    "dc_agatstonscore": {
+      "titel": "DocCheck Flexikon, Agatston-Score",
+      "url": "https://flexikon.doccheck.com/de/Agatston-Score"
+    },
+    "dc_herzkatheter": {
+      "titel": "DocCheck Flexikon, Herzkatheter",
+      "url": "https://flexikon.doccheck.com/de/Herzkatheter"
+    },
+    "dc_koronarangiographie": {
+      "titel": "DocCheck Flexikon, Koronarangiographie",
+      "url": "https://flexikon.doccheck.com/de/Koronarangiographie"
+    },
+    "dc_rechtsherzkatheter": {
+      "titel": "DocCheck Flexikon, Rechtsherzkatheter",
+      "url": "https://flexikon.doccheck.com/de/Rechtsherzkatheter"
+    },
+    "dc_fraktionelle_flussreserve": {
+      "titel": "DocCheck Flexikon, Fraktionelle Flussreserve",
+      "url": "https://flexikon.doccheck.com/de/Fraktionelle_Flussreserve"
+    },
+    "dc_troponin": {
+      "titel": "DocCheck Flexikon, Troponin",
+      "url": "https://flexikon.doccheck.com/de/Troponin"
+    },
+    "pi_internistenimnetz_fb94bc": {
+      "titel": "Internisten im Netz (BDI), Untersuchungen & Diagnose",
+      "url": "https://www.internisten-im-netz.de/krankheiten/herzinfarkt/untersuchungen-diagnose/"
+    },
+    "dc_ntprobnp": {
+      "titel": "DocCheck Flexikon, NT-proBNP",
+      "url": "https://flexikon.doccheck.com/de/NT-proBNP"
+    },
+    "dc_creatinkinase": {
+      "titel": "DocCheck Flexikon, Creatinkinase",
+      "url": "https://flexikon.doccheck.com/de/Creatinkinase"
+    },
+    "dc_kalium": {
+      "titel": "DocCheck Flexikon, Kalium",
+      "url": "https://flexikon.doccheck.com/de/Kalium"
+    },
+    "dc_kreatinin": {
+      "titel": "DocCheck Flexikon, Kreatinin",
+      "url": "https://flexikon.doccheck.com/de/Kreatinin"
+    },
+    "pi_herzstiftung_4a4398": {
+      "titel": "Deutsche Herzstiftung, Neuer Katheter nach Stent-Implantation? Meist nicht nötig!",
+      "url": "https://herzstiftung.de/infos-zu-herzerkrankungen/herzinfarkt/stent/neuer-katheter"
+    },
+    "dc_herzgeräusch": {
+      "titel": "DocCheck Flexikon, Herzgeräusch",
+      "url": "https://flexikon.doccheck.com/de/Herzger%C3%A4usch"
+    },
+    "dc_auskultation": {
+      "titel": "DocCheck Flexikon, Auskultation",
+      "url": "https://flexikon.doccheck.com/de/Auskultation"
+    },
+    "dc_langzeitblutdruckmessung": {
+      "titel": "DocCheck Flexikon, Langzeit-Blutdruckmessung",
+      "url": "https://flexikon.doccheck.com/de/Langzeit-Blutdruckmessung"
+    },
+    "pi_leitlinien_e51619": {
+      "titel": "NVL Patientenblatt (ÄZQ), Gesundheitsinformation",
+      "url": "https://www.leitlinien.de/medien/hypertonie/pdf/bluthochdruck-kip.pdf"
+    },
+    "dc_nondipper": {
+      "titel": "DocCheck Flexikon, Non-Dipper",
+      "url": "https://flexikon.doccheck.com/de/Non-Dipper"
+    },
+    "dc_arterielle_hypertonie": {
+      "titel": "DocCheck Flexikon, Arterielle Hypertonie",
+      "url": "https://flexikon.doccheck.com/de/Arterielle_Hypertonie"
+    },
+    "pi_herzstiftung_a1fac9": {
+      "titel": "Deutsche Herzstiftung, Bluthochdruck – Ursachen, Risiken und Behandlung im Überblick",
+      "url": "https://herzstiftung.de/ihre-herzgesundheit/gesund-bleiben/bluthochdruck/ueberblick-bluthochdruck"
+    },
+    "dc_hypertensive_krise": {
+      "titel": "DocCheck Flexikon, Hypertensive Krise",
+      "url": "https://flexikon.doccheck.com/de/Hypertensive_Krise"
+    },
+    "pi_herzstiftung_810f07": {
+      "titel": "Deutsche Herzstiftung, Plötzlicher Bluthochdruck: richtig reagieren",
+      "url": "https://herzstiftung.de/ihre-herzgesundheit/gesund-bleiben/bluthochdruck/ploetzlicher-bluthochdruck"
+    },
+    "dc_weißkittelhypertonie": {
+      "titel": "DocCheck Flexikon, Weißkittelhypertonie",
+      "url": "https://flexikon.doccheck.com/de/Wei%C3%9Fkittelhypertonie"
+    },
+    "dc_hypotonie": {
+      "titel": "DocCheck Flexikon, Hypotonie",
+      "url": "https://flexikon.doccheck.com/de/Hypotonie"
+    },
+    "dc_orthostatische_hypotonie": {
+      "titel": "DocCheck Flexikon, Orthostatische Hypotonie",
+      "url": "https://flexikon.doccheck.com/de/Orthostatische_Hypotonie"
+    },
+    "dc_mittlerer_arterieller_druck": {
+      "titel": "DocCheck Flexikon, Mittlerer arterieller Druck",
+      "url": "https://flexikon.doccheck.com/de/Mittlerer_arterieller_Druck"
+    },
+    "dc_echokardiographie": {
+      "titel": "DocCheck Flexikon, Echokardiographie",
+      "url": "https://flexikon.doccheck.com/de/Echokardiographie"
+    },
+    "pi_gesund_8f500f": {
+      "titel": "gesund.bund.de (BMG), Angeborene Fehlbildungen der Herzsepten",
+      "url": "https://gesund.bund.de/angeborene-fehlbildungen-der-herzsepten"
+    },
+    "dc_transthorakale_echokardiographie": {
+      "titel": "DocCheck Flexikon, Transthorakale Echokardiographie",
+      "url": "https://flexikon.doccheck.com/de/Transthorakale_Echokardiographie"
+    },
+    "dc_transösophageale_echokardiographie": {
+      "titel": "DocCheck Flexikon, Transösophageale Echokardiographie",
+      "url": "https://flexikon.doccheck.com/de/Trans%C3%B6sophageale_Echokardiographie"
+    },
+    "pi_herzstiftung_ecbc00": {
+      "titel": "Deutsche Herzstiftung, Herzklappenoperation: Betroffene berichten I Herzstiftung",
+      "url": "https://herzstiftung.de/infos-zu-herzerkrankungen/herzklappen-erkrankung/herzklappenoperation/erfahrungen"
+    },
+    "dc_stressechokardiographie": {
+      "titel": "DocCheck Flexikon, Stressechokardiographie",
+      "url": "https://flexikon.doccheck.com/de/Stressechokardiographie"
+    },
+    "dc_dopplersonographie": {
+      "titel": "DocCheck Flexikon, Dopplersonographie",
+      "url": "https://flexikon.doccheck.com/de/Dopplersonographie"
+    },
+    "dc_wandbewegungsstörung": {
+      "titel": "DocCheck Flexikon, Wandbewegungsstörung",
+      "url": "https://flexikon.doccheck.com/de/Wandbewegungsst%C3%B6rung"
+    },
+    "dc_linksventrikuläre_hypertrophie": {
+      "titel": "DocCheck Flexikon, Linksventrikuläre Hypertrophie",
+      "url": "https://flexikon.doccheck.com/de/Linksventrikul%C3%A4re_Hypertrophie"
+    },
+    "dc_diastolische_herzinsuffizienz": {
+      "titel": "DocCheck Flexikon, Diastolische Herzinsuffizienz",
+      "url": "https://flexikon.doccheck.com/de/Diastolische_Herzinsuffizienz"
+    },
+    "dc_tapse": {
+      "titel": "DocCheck Flexikon, TAPSE",
+      "url": "https://flexikon.doccheck.com/de/TAPSE"
+    },
+    "dc_aortenklappenstenose": {
+      "titel": "DocCheck Flexikon, Aortenklappenstenose",
+      "url": "https://flexikon.doccheck.com/de/Aortenklappenstenose"
+    },
+    "dc_perikarderguss": {
+      "titel": "DocCheck Flexikon, Perikarderguss",
+      "url": "https://flexikon.doccheck.com/de/Perikarderguss"
+    },
+    "pi_herzstiftung_8c8d07": {
+      "titel": "Deutsche Herzstiftung, Aortenklappenstenose",
+      "url": "https://herzstiftung.de/infos-zu-herzerkrankungen/herzklappen-erkrankung/aortenklappenstenose"
+    },
+    "dc_aortenklappeninsuffizienz": {
+      "titel": "DocCheck Flexikon, Aortenklappeninsuffizienz",
+      "url": "https://flexikon.doccheck.com/de/Aortenklappeninsuffizienz"
+    },
+    "dc_mitralklappeninsuffizienz": {
+      "titel": "DocCheck Flexikon, Mitralklappeninsuffizienz",
+      "url": "https://flexikon.doccheck.com/de/Mitralklappeninsuffizienz"
+    },
+    "pi_gesund_4aec66": {
+      "titel": "gesund.bund.de (BMG), Mitralklappeninsuffizienz: Behandlung",
+      "url": "https://gesund.bund.de/mitralklappeninsuffizienz"
+    },
+    "dc_mitralklappenstenose": {
+      "titel": "DocCheck Flexikon, Mitralklappenstenose",
+      "url": "https://flexikon.doccheck.com/de/Mitralklappenstenose"
+    },
+    "dc_mitralklappenprolaps": {
+      "titel": "DocCheck Flexikon, Mitralklappenprolaps",
+      "url": "https://flexikon.doccheck.com/de/Mitralklappenprolaps"
+    },
+    "dc_trikuspidalinsuffizienz": {
+      "titel": "DocCheck Flexikon, Trikuspidalinsuffizienz",
+      "url": "https://flexikon.doccheck.com/de/Trikuspidalinsuffizienz"
+    },
+    "dc_endokarditis": {
+      "titel": "DocCheck Flexikon, Endokarditis",
+      "url": "https://flexikon.doccheck.com/de/Endokarditis"
+    },
+    "pi_internistenimnetz_1d08d2": {
+      "titel": "Internisten im Netz (BDI), Ursachen & Risikofaktoren",
+      "url": "https://www.internisten-im-netz.de/krankheiten/fieber/ursachen-risikofaktoren/"
+    },
+    "dc_aortenklappenersatz": {
+      "titel": "DocCheck Flexikon, Aortenklappenersatz",
+      "url": "https://flexikon.doccheck.com/de/Aortenklappenersatz"
+    },
+    "dc_transkatheteraortenklappenimplantation": {
+      "titel": "DocCheck Flexikon, Transkatheter-Aortenklappenimplantation",
+      "url": "https://flexikon.doccheck.com/de/Transkatheter-Aortenklappenimplantation"
+    },
+    "dc_mitraclip": {
+      "titel": "DocCheck Flexikon, MitraClip",
+      "url": "https://flexikon.doccheck.com/de/MitraClip"
+    },
+    "dc_herzklappenprothese": {
+      "titel": "DocCheck Flexikon, Herzklappenprothese",
+      "url": "https://flexikon.doccheck.com/de/Herzklappenprothese"
+    },
+    "pi_herzstiftung_cfa840": {
+      "titel": "Deutsche Herzstiftung, Herzklappenoperation: Diese Verfahren gibt es",
+      "url": "https://herzstiftung.de/infos-zu-herzerkrankungen/herzklappen-erkrankung/herzklappenoperation"
+    },
+    "dc_persistierendes_foramen_ovale": {
+      "titel": "DocCheck Flexikon, Persistierendes Foramen ovale",
+      "url": "https://flexikon.doccheck.com/de/Persistierendes_Foramen_ovale"
+    },
+    "dc_vorhofseptumdefekt": {
+      "titel": "DocCheck Flexikon, Vorhofseptumdefekt",
+      "url": "https://flexikon.doccheck.com/de/Vorhofseptumdefekt"
+    },
+    "dc_ventrikelseptumdefekt": {
+      "titel": "DocCheck Flexikon, Ventrikelseptumdefekt",
+      "url": "https://flexikon.doccheck.com/de/Ventrikelseptumdefekt"
+    },
+    "dc_angeborener_herzfehler": {
+      "titel": "DocCheck Flexikon, Angeborener Herzfehler",
+      "url": "https://flexikon.doccheck.com/de/Angeborener_Herzfehler"
+    },
+    "dc_herzinsuffizienz": {
+      "titel": "DocCheck Flexikon, Herzinsuffizienz",
+      "url": "https://flexikon.doccheck.com/de/Herzinsuffizienz"
+    },
+    "pi_herzstiftung_37e1e7": {
+      "titel": "Deutsche Herzstiftung, Schnell außer Atem: Herzen oder Lunge?",
+      "url": "https://herzstiftung.de/herz-sprechstunde/alle-fragen/ausser-atem-herz-oder-lunge"
+    },
+    "pi_herzstiftung_28505b": {
+      "titel": "Deutsche Herzstiftung, Herzkrank jedem Wetter trotzen (2022)",
+      "url": "https://herzstiftung.de/ihre-herzgesundheit/gesund-bleiben/klima-und-umwelt/sonderdruck-wetter"
+    },
+    "dc_hfref": {
+      "titel": "DocCheck Flexikon, HFrEF",
+      "url": "https://flexikon.doccheck.com/de/HFrEF"
+    },
+    "pi_internistenimnetz_21796f": {
+      "titel": "Internisten im Netz (BDI), Behandlung bei Herzschwäche",
+      "url": "https://www.internisten-im-netz.de/krankheiten/herzschwaeche/behandlung-bei-herzschwaeche/"
+    },
+    "dc_hfpef": {
+      "titel": "DocCheck Flexikon, HFpEF",
+      "url": "https://flexikon.doccheck.com/de/HFpEF"
+    },
+    "wp_herzinsuffizienz": {
+      "titel": "Wikipedia (ergänzend), Herzinsuffizienz",
+      "url": "https://de.wikipedia.org/wiki/Herzinsuffizienz"
+    },
+    "dc_nyhaklassifikation": {
+      "titel": "DocCheck Flexikon, NYHA-Klassifikation",
+      "url": "https://flexikon.doccheck.com/de/NYHA-Klassifikation"
+    },
+    "dc_linksherzinsuffizienz": {
+      "titel": "DocCheck Flexikon, Linksherzinsuffizienz",
+      "url": "https://flexikon.doccheck.com/de/Linksherzinsuffizienz"
+    },
+    "dc_rechtsherzinsuffizienz": {
+      "titel": "DocCheck Flexikon, Rechtsherzinsuffizienz",
+      "url": "https://flexikon.doccheck.com/de/Rechtsherzinsuffizienz"
+    },
+    "dc_dekompensation": {
+      "titel": "DocCheck Flexikon, Dekompensation",
+      "url": "https://flexikon.doccheck.com/de/Dekompensation"
+    },
+    "pi_herzstiftung_1e56dd": {
+      "titel": "Deutsche Herzstiftung, Herz in Gefahr? So erkennen Sie erste Anzeichen einer Erkrankung",
+      "url": "https://herzstiftung.de/ihre-herzgesundheit/anzeichen-fuer-herzprobleme-erkennen/warnzeichen-herz"
+    },
+    "dc_ödem": {
+      "titel": "DocCheck Flexikon, Ödem",
+      "url": "https://flexikon.doccheck.com/de/%C3%96dem"
+    },
+    "pi_herzstiftung_dcca62": {
+      "titel": "Deutsche Herzstiftung, Herzschwäche: Symptome sind oft unspezifisch",
+      "url": "https://herzstiftung.de/infos-zu-herzerkrankungen/herzinsuffizienz/symptome"
+    },
+    "pi_leitlinien_a14738": {
+      "titel": "NVL Patientenblatt (ÄZQ), Information für Patientinnen und Patienten Programm für Nationale VersorgungsLeitlinien Herzschwäche",
+      "url": "https://www.leitlinien.de/medien/herzinsuffizienz/pdf/herzinsuffizienz-3aufl-pi-ernaehrung.pdf"
+    },
+    "dc_lungenödem": {
+      "titel": "DocCheck Flexikon, Lungenödem",
+      "url": "https://flexikon.doccheck.com/de/Lungen%C3%B6dem"
+    },
+    "pi_internistenimnetz_b5aa8f": {
+      "titel": "Internisten im Netz (BDI), Symptome & Auswirkungen",
+      "url": "https://www.internisten-im-netz.de/krankheiten/nierenschwaeche-akut/symptome-auswirkungen/"
+    },
+    "dc_dyspnoe": {
+      "titel": "DocCheck Flexikon, Dyspnoe",
+      "url": "https://flexikon.doccheck.com/de/Dyspnoe"
+    },
+    "pi_atemwegsliga_a111f2": {
+      "titel": "Deutsche Atemwegsliga, Bode-Index",
+      "url": "https://www.atemwegsliga.de/bode-index.html"
+    },
+    "dc_belastungsdyspnoe": {
+      "titel": "DocCheck Flexikon, Belastungsdyspnoe",
+      "url": "https://flexikon.doccheck.com/de/Belastungsdyspnoe"
+    },
+    "dc_orthopnoe": {
+      "titel": "DocCheck Flexikon, Orthopnoe",
+      "url": "https://flexikon.doccheck.com/de/Orthopnoe"
+    },
+    "dc_asthma_cardiale": {
+      "titel": "DocCheck Flexikon, Asthma cardiale",
+      "url": "https://flexikon.doccheck.com/de/Asthma_cardiale"
+    },
+    "dc_nykturie": {
+      "titel": "DocCheck Flexikon, Nykturie",
+      "url": "https://flexikon.doccheck.com/de/Nykturie"
+    },
+    "dc_pleuraerguss": {
+      "titel": "DocCheck Flexikon, Pleuraerguss",
+      "url": "https://flexikon.doccheck.com/de/Pleuraerguss"
+    },
+    "dc_kardiomyopathie": {
+      "titel": "DocCheck Flexikon, Kardiomyopathie",
+      "url": "https://flexikon.doccheck.com/de/Kardiomyopathie"
+    },
+    "pi_herzstiftung_70b1db": {
+      "titel": "Deutsche Herzstiftung, Herzschwäche: Die Ursachen sind vielfältig",
+      "url": "https://herzstiftung.de/infos-zu-herzerkrankungen/herzinsuffizienz/ursachen"
+    },
+    "dc_dilatative_kardiomyopathie": {
+      "titel": "DocCheck Flexikon, Dilatative Kardiomyopathie",
+      "url": "https://flexikon.doccheck.com/de/Dilatative_Kardiomyopathie"
+    },
+    "pi_herzstiftung_cc66a4": {
+      "titel": "Deutsche Herzstiftung, „Der Herzschwäche zum Trotz“",
+      "url": "https://herzstiftung.de/ihre-herzgesundheit/leben-mit-der-krankheit/patientenstimmen/kardiomyopathie"
+    },
+    "dc_hypertrophe_kardiomyopathie": {
+      "titel": "DocCheck Flexikon, Hypertrophe Kardiomyopathie",
+      "url": "https://flexikon.doccheck.com/de/Hypertrophe_Kardiomyopathie"
+    },
+    "dc_takotsubokardiomyopathie": {
+      "titel": "DocCheck Flexikon, Tako-Tsubo-Kardiomyopathie",
+      "url": "https://flexikon.doccheck.com/de/Tako-Tsubo-Kardiomyopathie"
+    },
+    "dc_kardiale_amyloidose": {
+      "titel": "DocCheck Flexikon, Kardiale Amyloidose",
+      "url": "https://flexikon.doccheck.com/de/Kardiale_Amyloidose"
+    },
+    "dc_myokarditis": {
+      "titel": "DocCheck Flexikon, Myokarditis",
+      "url": "https://flexikon.doccheck.com/de/Myokarditis"
+    },
+    "dc_perikarditis": {
+      "titel": "DocCheck Flexikon, Perikarditis",
+      "url": "https://flexikon.doccheck.com/de/Perikarditis"
+    },
+    "dc_herztransplantation": {
+      "titel": "DocCheck Flexikon, Herztransplantation",
+      "url": "https://flexikon.doccheck.com/de/Herztransplantation"
+    },
+    "dc_ventricular_assist_device": {
+      "titel": "DocCheck Flexikon, Ventricular Assist Device",
+      "url": "https://flexikon.doccheck.com/de/Ventricular_Assist_Device"
+    },
+    "dc_pulmonale_hypertonie": {
+      "titel": "DocCheck Flexikon, Pulmonale Hypertonie",
+      "url": "https://flexikon.doccheck.com/de/Pulmonale_Hypertonie"
+    },
+    "dc_pulmonalarteriendruck": {
+      "titel": "DocCheck Flexikon, Pulmonalarteriendruck",
+      "url": "https://flexikon.doccheck.com/de/Pulmonalarteriendruck"
+    },
+    "dc_koronare_herzkrankheit": {
+      "titel": "DocCheck Flexikon, Koronare Herzkrankheit",
+      "url": "https://flexikon.doccheck.com/de/Koronare_Herzkrankheit"
+    },
+    "pi_herzstiftung_9a3706": {
+      "titel": "Deutsche Herzstiftung, Kalk im Trinkwasser: schädlich für das Herz?",
+      "url": "https://herzstiftung.de/ihre-herzgesundheit/gesund-bleiben/ernaehrung/kalk-im-trinkwasser"
+    },
+    "pi_herzstiftung_aba8c0": {
+      "titel": "Deutsche Herzstiftung, Bioresorbierbare Stents – ja oder nein?",
+      "url": "https://herzstiftung.de/infos-zu-herzerkrankungen/herzinfarkt/stent/bioresorbierbare-stents"
+    },
+    "dc_angina_pectoris": {
+      "titel": "DocCheck Flexikon, Angina pectoris",
+      "url": "https://flexikon.doccheck.com/de/Angina_pectoris"
+    },
+    "pi_herzstiftung_099390": {
+      "titel": "Deutsche Herzstiftung, Koronaren Herzkrankheit: Symptome im Überblick",
+      "url": "https://herzstiftung.de/infos-zu-herzerkrankungen/koronare-herzkrankheit/symptome"
+    },
+    "dc_instabile_angina_pectoris": {
+      "titel": "DocCheck Flexikon, Instabile Angina pectoris",
+      "url": "https://flexikon.doccheck.com/de/Instabile_Angina_pectoris"
+    },
+    "dc_akutes_koronarsyndrom": {
+      "titel": "DocCheck Flexikon, Akutes Koronarsyndrom",
+      "url": "https://flexikon.doccheck.com/de/Akutes_Koronarsyndrom"
+    },
+    "dc_myokardinfarkt": {
+      "titel": "DocCheck Flexikon, Myokardinfarkt",
+      "url": "https://flexikon.doccheck.com/de/Myokardinfarkt"
+    },
+    "dc_stemi": {
+      "titel": "DocCheck Flexikon, STEMI",
+      "url": "https://flexikon.doccheck.com/de/STEMI"
+    },
+    "dc_nstemi": {
+      "titel": "DocCheck Flexikon, NSTEMI",
+      "url": "https://flexikon.doccheck.com/de/NSTEMI"
+    },
+    "dc_koronarstenose": {
+      "titel": "DocCheck Flexikon, Koronarstenose",
+      "url": "https://flexikon.doccheck.com/de/Koronarstenose"
+    },
+    "pi_herzstiftung_43da23": {
+      "titel": "Deutsche Herzstiftung, Herzbeschwerden ohne Spuren in den Gefäßen",
+      "url": "https://herzstiftung.de/infos-zu-herzerkrankungen/angina-pectoris/symptome/mikrovaskulaere-dysfunktion"
+    },
+    "dc_atherosklerose": {
+      "titel": "DocCheck Flexikon, Atherosklerose",
+      "url": "https://flexikon.doccheck.com/de/Atherosklerose"
+    },
+    "pi_gesund_80acf5": {
+      "titel": "gesund.bund.de (BMG), Arteriosklerose: Ursachen und Behandlung",
+      "url": "https://gesund.bund.de/arteriosklerose"
+    },
+    "dc_plaque": {
+      "titel": "DocCheck Flexikon, Plaque",
+      "url": "https://flexikon.doccheck.com/de/Plaque"
+    },
+    "pi_herzstiftung_1ca751": {
+      "titel": "Deutsche Herzstiftung, Koronare Herzkrankheit: Sport schützt die Herzkranzgefäße",
+      "url": "https://herzstiftung.de/ihre-herzgesundheit/gesund-bleiben/sport-und-bewegungsmangel/khk-und-sport"
+    },
+    "dc_perkutane_koronarintervention": {
+      "titel": "DocCheck Flexikon, Perkutane Koronarintervention",
+      "url": "https://flexikon.doccheck.com/de/Perkutane_Koronarintervention"
+    },
+    "pi_internistenimnetz_c46051": {
+      "titel": "Internisten im Netz (BDI), Therapie",
+      "url": "https://www.internisten-im-netz.de/krankheiten/herzinfarkt/therapie/"
+    },
+    "dc_stent": {
+      "titel": "DocCheck Flexikon, Stent",
+      "url": "https://flexikon.doccheck.com/de/Stent"
+    },
+    "dc_drugeluting_stent": {
+      "titel": "DocCheck Flexikon, Drug-eluting stent",
+      "url": "https://flexikon.doccheck.com/de/Drug-eluting_stent"
+    },
+    "dc_restenose": {
+      "titel": "DocCheck Flexikon, Restenose",
+      "url": "https://flexikon.doccheck.com/de/Restenose"
+    },
+    "dc_stentthrombose": {
+      "titel": "DocCheck Flexikon, Stentthrombose",
+      "url": "https://flexikon.doccheck.com/de/Stentthrombose"
+    },
+    "dc_aortokoronarer_bypass": {
+      "titel": "DocCheck Flexikon, Aortokoronarer Bypass",
+      "url": "https://flexikon.doccheck.com/de/Aortokoronarer_Bypass"
+    },
+    "dc_anschlussheilbehandlung": {
+      "titel": "DocCheck Flexikon, Anschlussheilbehandlung",
+      "url": "https://flexikon.doccheck.com/de/Anschlussheilbehandlung"
+    },
+    "dc_herzschrittmacher": {
+      "titel": "DocCheck Flexikon, Herzschrittmacher",
+      "url": "https://flexikon.doccheck.com/de/Herzschrittmacher"
+    },
+    "wp_herzschrittmacher": {
+      "titel": "Wikipedia (ergänzend), Herzschrittmacher",
+      "url": "https://de.wikipedia.org/wiki/Herzschrittmacher"
+    },
+    "dc_implantierbarer_kardioverterdefibrillator": {
+      "titel": "DocCheck Flexikon, Implantierbarer Kardioverter-Defibrillator",
+      "url": "https://flexikon.doccheck.com/de/Implantierbarer_Kardioverter-Defibrillator"
+    },
+    "dc_kardiale_resynchronisationstherapie": {
+      "titel": "DocCheck Flexikon, Kardiale Resynchronisationstherapie",
+      "url": "https://flexikon.doccheck.com/de/Kardiale_Resynchronisationstherapie"
+    },
+    "pi_herzstiftung_518bd2": {
+      "titel": "Deutsche Herzstiftung, Resynchronisationstherapie gegen Herzschwäche",
+      "url": "https://herzstiftung.de/infos-zu-herzerkrankungen/herzinsuffizienz/behandlung-und-therapie/resynchronisation"
+    },
+    "pi_herzstiftung_e93663": {
+      "titel": "Deutsche Herzstiftung, Herzschrittmacher-Op – ein Routine-Eingriff",
+      "url": "https://herzstiftung.de/infos-zu-herzerkrankungen/herzrhythmusstoerungen/herzschrittmacher-und-defibrillatoren/therapie-mit-herzschrittmacher-op"
+    },
+    "dc_schrittmachersonde": {
+      "titel": "DocCheck Flexikon, Schrittmachersonde",
+      "url": "https://flexikon.doccheck.com/de/Schrittmachersonde"
+    },
+    "dc_defibrillatorweste": {
+      "titel": "DocCheck Flexikon, Defibrillatorweste",
+      "url": "https://flexikon.doccheck.com/de/Defibrillatorweste"
+    },
+    "dc_telemonitoring": {
+      "titel": "DocCheck Flexikon, Telemonitoring",
+      "url": "https://flexikon.doccheck.com/de/Telemonitoring"
+    },
+    "dc_schrittmachersyndrom": {
+      "titel": "DocCheck Flexikon, Schrittmachersyndrom",
+      "url": "https://flexikon.doccheck.com/de/Schrittmachersyndrom"
+    },
+    "dc_elektrische_kardioversion": {
+      "titel": "DocCheck Flexikon, Elektrische Kardioversion",
+      "url": "https://flexikon.doccheck.com/de/Elektrische_Kardioversion"
+    },
+    "dc_defibrillation": {
+      "titel": "DocCheck Flexikon, Defibrillation",
+      "url": "https://flexikon.doccheck.com/de/Defibrillation"
+    },
+    "dc_katheterablation": {
+      "titel": "DocCheck Flexikon, Katheterablation",
+      "url": "https://flexikon.doccheck.com/de/Katheterablation"
+    },
+    "pi_herzstiftung_38c1e1": {
+      "titel": "Deutsche Herzstiftung, Vorhofflimmern: Behandlung mit Katheterablation",
+      "url": "https://herzstiftung.de/infos-zu-herzerkrankungen/herzrhythmusstoerungen/vorhofflimmern/vorhofflimmern-behandlung-katheterablation"
+    },
+    "dc_pulmonalvenenisolation": {
+      "titel": "DocCheck Flexikon, Pulmonalvenenisolation",
+      "url": "https://flexikon.doccheck.com/de/Pulmonalvenenisolation"
+    },
+    "dc_kryoablation": {
+      "titel": "DocCheck Flexikon, Kryoablation",
+      "url": "https://flexikon.doccheck.com/de/Kryoablation"
+    },
+    "dc_vorhofohrverschluss": {
+      "titel": "DocCheck Flexikon, Vorhofohrverschluss",
+      "url": "https://flexikon.doccheck.com/de/Vorhofohrverschluss"
+    },
+    "pi_herzstiftung_898d0e": {
+      "titel": "Deutsche Herzstiftung, Loch in der Herzscheidewand: Wie am besten verschließen?",
+      "url": "https://herzstiftung.de/herz-sprechstunde/alle-fragen/loch-herzscheidewand-verschluss-schirme"
+    },
+    "dc_cha2ds2vascscore": {
+      "titel": "DocCheck Flexikon, CHA2DS2-VASc-Score",
+      "url": "https://flexikon.doccheck.com/de/CHA2DS2-VASc-Score"
+    },
+    "dc_hasbledscore": {
+      "titel": "DocCheck Flexikon, HAS-BLED-Score",
+      "url": "https://flexikon.doccheck.com/de/HAS-BLED-Score"
+    },
+    "dc_kardiopulmonale_reanimation": {
+      "titel": "DocCheck Flexikon, Kardiopulmonale Reanimation",
+      "url": "https://flexikon.doccheck.com/de/Kardiopulmonale_Reanimation"
+    },
+    "dc_palpitation": {
+      "titel": "DocCheck Flexikon, Palpitation",
+      "url": "https://flexikon.doccheck.com/de/Palpitation"
+    },
+    "pi_herzstiftung_9835a1": {
+      "titel": "Deutsche Herzstiftung, Geht eine Pollenallergie aufs Herz?",
+      "url": "https://herzstiftung.de/herz-sprechstunde/alle-fragen/allergie-herz"
+    },
+    "dc_synkope": {
+      "titel": "DocCheck Flexikon, Synkope",
+      "url": "https://flexikon.doccheck.com/de/Synkope"
+    },
+    "pi_herzstiftung_8f2928": {
+      "titel": "Deutsche Herzstiftung, Plötzliche Ohnmacht – das sollten Sie wissen",
+      "url": "https://herzstiftung.de/infos-zu-herzerkrankungen/koronare-herzkrankheit/ploetzlicher-herztod/ohnmacht"
+    },
+    "dc_präsynkope": {
+      "titel": "DocCheck Flexikon, Präsynkope",
+      "url": "https://flexikon.doccheck.com/de/Pr%C3%A4synkope"
+    },
+    "dc_schwindel": {
+      "titel": "DocCheck Flexikon, Schwindel",
+      "url": "https://flexikon.doccheck.com/de/Schwindel"
+    },
+    "pi_herzstiftung_a81b33": {
+      "titel": "Deutsche Herzstiftung, Dürfen Herzpatienten schwimmen gehen?",
+      "url": "https://herzstiftung.de/ihre-herzgesundheit/gesund-bleiben/sport-und-bewegungsmangel/schwimmen"
+    },
+    "dc_zyanose": {
+      "titel": "DocCheck Flexikon, Zyanose",
+      "url": "https://flexikon.doccheck.com/de/Zyanose"
+    },
+    "pi_herzstiftung_9c90fe": {
+      "titel": "Deutsche Herzstiftung, Transposition der großen Arterien",
+      "url": "https://herzstiftung.de/leben-mit-angeborenem-herzfehler/angeborene-herzfehler/tga"
+    },
+    "dc_leistungsminderung": {
+      "titel": "DocCheck Flexikon, Leistungsminderung",
+      "url": "https://flexikon.doccheck.com/de/Leistungsminderung"
+    },
+    "dc_hyperhidrose": {
+      "titel": "DocCheck Flexikon, Hyperhidrose",
+      "url": "https://flexikon.doccheck.com/de/Hyperhidrose"
+    },
+    "dc_karotisstenose": {
+      "titel": "DocCheck Flexikon, Karotisstenose",
+      "url": "https://flexikon.doccheck.com/de/Karotisstenose"
+    },
+    "pi_gefaesschirurgie_191cfd": {
+      "titel": "Deutsche Gesellschaft für Gefäßchirurgie und Gefäßmedizin, Patienteninformation, Bundesweiter Gefäßtag: Deutsche Gesellschaft für Gefäßchirurgie und Gefäßmedizin",
+      "url": "https://www.gefaesschirurgie.de/patienten/gefaesstag"
+    },
+    "dc_arteria_carotis_communis": {
+      "titel": "DocCheck Flexikon, Arteria carotis communis",
+      "url": "https://flexikon.doccheck.com/de/Arteria_carotis_communis"
+    },
+    "dc_duplexsonographie": {
+      "titel": "DocCheck Flexikon, Duplexsonographie",
+      "url": "https://flexikon.doccheck.com/de/Duplexsonographie"
+    },
+    "dc_intimamediadicke": {
+      "titel": "DocCheck Flexikon, Intima-Media-Dicke",
+      "url": "https://flexikon.doccheck.com/de/Intima-Media-Dicke"
+    },
+    "dc_bauchaortenaneurysma": {
+      "titel": "DocCheck Flexikon, Bauchaortenaneurysma",
+      "url": "https://flexikon.doccheck.com/de/Bauchaortenaneurysma"
+    },
+    "dc_knöchelarmindex": {
+      "titel": "DocCheck Flexikon, Knöchel-Arm-Index",
+      "url": "https://flexikon.doccheck.com/de/Kn%C3%B6chel-Arm-Index"
+    },
+    "dc_periphere_arterielle_verschlusskrankheit": {
+      "titel": "DocCheck Flexikon, Periphere arterielle Verschlusskrankheit",
+      "url": "https://flexikon.doccheck.com/de/Periphere_arterielle_Verschlusskrankheit"
+    },
+    "pi_gesund_e5e4fc": {
+      "titel": "gesund.bund.de (BMG), Periphere arterielle Verschlusskrankheit",
+      "url": "https://gesund.bund.de/periphere-arterielle-verschlusskrankheit-pavk"
+    },
+    "dc_aortendissektion": {
+      "titel": "DocCheck Flexikon, Aortendissektion",
+      "url": "https://flexikon.doccheck.com/de/Aortendissektion"
+    },
+    "dc_schlaganfall": {
+      "titel": "DocCheck Flexikon, Schlaganfall",
+      "url": "https://flexikon.doccheck.com/de/Schlaganfall"
+    },
+    "dc_transitorische_ischämische_attacke": {
+      "titel": "DocCheck Flexikon, Transitorische ischämische Attacke",
+      "url": "https://flexikon.doccheck.com/de/Transitorische_isch%C3%A4mische_Attacke"
+    },
+    "dc_tiefe_beinvenenthrombose": {
+      "titel": "DocCheck Flexikon, Tiefe Beinvenenthrombose",
+      "url": "https://flexikon.doccheck.com/de/Tiefe_Beinvenenthrombose"
+    },
+    "dc_lungenembolie": {
+      "titel": "DocCheck Flexikon, Lungenembolie",
+      "url": "https://flexikon.doccheck.com/de/Lungenembolie"
+    },
+    "dc_kardiovaskuläres_risiko": {
+      "titel": "DocCheck Flexikon, Kardiovaskuläres Risiko",
+      "url": "https://flexikon.doccheck.com/de/Kardiovaskul%C3%A4res_Risiko"
+    },
+    "dc_hypercholesterinämie": {
+      "titel": "DocCheck Flexikon, Hypercholesterinämie",
+      "url": "https://flexikon.doccheck.com/de/Hypercholesterin%C3%A4mie"
+    },
+    "pi_herzstiftung_8c0eb1": {
+      "titel": "Deutsche Herzstiftung, Cholesterinspiegel senken: Was wirklich hilft",
+      "url": "https://herzstiftung.de/ihre-herzgesundheit/gesund-bleiben/cholesterin/cholesterinspiegel-senken"
+    },
+    "dc_familiäre_hypercholesterinämie": {
+      "titel": "DocCheck Flexikon, Familiäre Hypercholesterinämie",
+      "url": "https://flexikon.doccheck.com/de/Famili%C3%A4re_Hypercholesterin%C3%A4mie"
+    },
+    "dc_dyslipidämie": {
+      "titel": "DocCheck Flexikon, Dyslipidämie",
+      "url": "https://flexikon.doccheck.com/de/Dyslipid%C3%A4mie"
+    },
+    "dc_ldlcholesterin": {
+      "titel": "DocCheck Flexikon, LDL-Cholesterin",
+      "url": "https://flexikon.doccheck.com/de/LDL-Cholesterin"
+    },
+    "pi_herzstiftung_e9d78d": {
+      "titel": "Deutsche Herzstiftung, Omega-3-Fettsäuren fürs Herz: Nutzen, Risiken, Ernährung",
+      "url": "https://herzstiftung.de/infos-zu-herzerkrankungen/herzinfarkt/vorbeugen/omega-3-fettsaeuren"
+    },
+    "dc_hdlcholesterin": {
+      "titel": "DocCheck Flexikon, HDL-Cholesterin",
+      "url": "https://flexikon.doccheck.com/de/HDL-Cholesterin"
+    },
+    "pi_gesund_b3e8a4": {
+      "titel": "gesund.bund.de (BMG), Metabolisches Syndrom: Ursachen, Therapie",
+      "url": "https://gesund.bund.de/metabolisches-syndrom"
+    },
+    "dc_triglyceride": {
+      "titel": "DocCheck Flexikon, Triglyceride",
+      "url": "https://flexikon.doccheck.com/de/Triglyceride"
+    },
+    "dc_lipoproteina": {
+      "titel": "DocCheck Flexikon, Lipoprotein(a)",
+      "url": "https://flexikon.doccheck.com/de/Lipoprotein(a)"
+    },
+    "dc_diabetes_mellitus": {
+      "titel": "DocCheck Flexikon, Diabetes mellitus",
+      "url": "https://flexikon.doccheck.com/de/Diabetes_mellitus"
+    },
+    "dc_hba1c": {
+      "titel": "DocCheck Flexikon, HbA1c",
+      "url": "https://flexikon.doccheck.com/de/HbA1c"
+    },
+    "dc_adipositas": {
+      "titel": "DocCheck Flexikon, Adipositas",
+      "url": "https://flexikon.doccheck.com/de/Adipositas"
+    },
+    "dc_bodymassindex": {
+      "titel": "DocCheck Flexikon, Body-Mass-Index",
+      "url": "https://flexikon.doccheck.com/de/Body-Mass-Index"
+    },
+    "dc_nikotinabusus": {
+      "titel": "DocCheck Flexikon, Nikotinabusus",
+      "url": "https://flexikon.doccheck.com/de/Nikotinabusus"
+    },
+    "pi_herzstiftung_47e2a1": {
+      "titel": "Deutsche Herzstiftung, Mit dem Rauchen aufhören: Medikamente und ihre Wirkweise",
+      "url": "https://herzstiftung.de/ihre-herzgesundheit/gesund-bleiben/rauchen-aufhoeren/medikamente"
+    },
+    "dc_packungsjahr": {
+      "titel": "DocCheck Flexikon, Packungsjahr",
+      "url": "https://flexikon.doccheck.com/de/Packungsjahr"
+    },
+    "pi_lungeninformationsdienst_c96dbf": {
+      "titel": "Lungeninformationsdienst (Helmholtz Munich), COPD: Ursachen und Risikofaktoren",
+      "url": "https://www.lungeninformationsdienst.de/krankheiten/copd/risikofaktoren"
+    },
+    "dc_metabolisches_syndrom": {
+      "titel": "DocCheck Flexikon, Metabolisches Syndrom",
+      "url": "https://flexikon.doccheck.com/de/Metabolisches_Syndrom"
+    },
+    "dc_sportlerherz": {
+      "titel": "DocCheck Flexikon, Sportlerherz",
+      "url": "https://flexikon.doccheck.com/de/Sportlerherz"
+    },
+    "dc_acetylsalicylsäure": {
+      "titel": "DocCheck Flexikon, Acetylsalicylsäure",
+      "url": "https://flexikon.doccheck.com/de/Acetylsalicyls%C3%A4ure"
+    },
+    "dc_clopidogrel": {
+      "titel": "DocCheck Flexikon, Clopidogrel",
+      "url": "https://flexikon.doccheck.com/de/Clopidogrel"
+    },
+    "dc_prasugrel": {
+      "titel": "DocCheck Flexikon, Prasugrel",
+      "url": "https://flexikon.doccheck.com/de/Prasugrel"
+    },
+    "dc_ticagrelor": {
+      "titel": "DocCheck Flexikon, Ticagrelor",
+      "url": "https://flexikon.doccheck.com/de/Ticagrelor"
+    },
+    "dc_duale_plättchenhemmung": {
+      "titel": "DocCheck Flexikon, Duale Plättchenhemmung",
+      "url": "https://flexikon.doccheck.com/de/Duale_Pl%C3%A4ttchenhemmung"
+    },
+    "dc_thrombozytenaggregationshemmer": {
+      "titel": "DocCheck Flexikon, Thrombozytenaggregationshemmer",
+      "url": "https://flexikon.doccheck.com/de/Thrombozytenaggregationshemmer"
+    },
+    "pi_herzstiftung_eab52b": {
+      "titel": "Deutsche Herzstiftung, Aspirin: Wirkung, und Nebenwirkungen",
+      "url": "https://herzstiftung.de/infos-zu-herzerkrankungen/gerinnungshemmung-und-medikamente/ass-aspirin"
+    },
+    "dc_phenprocoumon": {
+      "titel": "DocCheck Flexikon, Phenprocoumon",
+      "url": "https://flexikon.doccheck.com/de/Phenprocoumon"
+    },
+    "dc_warfarin": {
+      "titel": "DocCheck Flexikon, Warfarin",
+      "url": "https://flexikon.doccheck.com/de/Warfarin"
+    },
+    "wp_acetylsalicylsäure": {
+      "titel": "Wikipedia (ergänzend), Acetylsalicylsäure",
+      "url": "https://de.wikipedia.org/wiki/Acetylsalicyls%C3%A4ure"
+    },
+    "wp_clopidogrel": {
+      "titel": "Wikipedia (ergänzend), Clopidogrel",
+      "url": "https://de.wikipedia.org/wiki/Clopidogrel"
+    },
+    "pi_herzstiftung_23b319": {
+      "titel": "Deutsche Herzstiftung, Sprechstundenfragen zu Gerinnungshemmung und Medikamente",
+      "url": "https://herzstiftung.de/infos-zu-herzerkrankungen/gerinnungshemmung-und-medikamente/sprechstundenfragen"
+    },
+    "wp_prasugrel": {
+      "titel": "Wikipedia (ergänzend), Prasugrel",
+      "url": "https://de.wikipedia.org/wiki/Prasugrel"
+    },
+    "wp_ticagrelor": {
+      "titel": "Wikipedia (ergänzend), Ticagrelor",
+      "url": "https://de.wikipedia.org/wiki/Ticagrelor"
+    },
+    "dc_international_normalized_ratio": {
+      "titel": "DocCheck Flexikon, International Normalized Ratio",
+      "url": "https://flexikon.doccheck.com/de/International_Normalized_Ratio"
+    },
+    "pi_herzstiftung_1ed260": {
+      "titel": "Deutsche Herzstiftung, Infos zu Gerinnungshemmer Marcumar",
+      "url": "https://herzstiftung.de/infos-zu-herzerkrankungen/gerinnungshemmung-und-medikamente/marcumar"
+    },
+    "dc_direkte_orale_antikoagulanzien": {
+      "titel": "DocCheck Flexikon, Direkte orale Antikoagulanzien",
+      "url": "https://flexikon.doccheck.com/de/Direkte_orale_Antikoagulanzien"
+    },
+    "wp_phenprocoumon": {
+      "titel": "Wikipedia (ergänzend), Phenprocoumon",
+      "url": "https://de.wikipedia.org/wiki/Phenprocoumon"
+    },
+    "pi_herzstiftung_9bedc2": {
+      "titel": "Deutsche Herzstiftung, Marcumar: Blutkontrollen beim Arzt schwierig",
+      "url": "https://herzstiftung.de/herz-sprechstunde/alle-fragen/marcumar-blutkontrollen"
+    },
+    "wp_warfarin": {
+      "titel": "Wikipedia (ergänzend), Warfarin",
+      "url": "https://de.wikipedia.org/wiki/Warfarin"
+    },
+    "dc_apixaban": {
+      "titel": "DocCheck Flexikon, Apixaban",
+      "url": "https://flexikon.doccheck.com/de/Apixaban"
+    },
+    "dc_rivaroxaban": {
+      "titel": "DocCheck Flexikon, Rivaroxaban",
+      "url": "https://flexikon.doccheck.com/de/Rivaroxaban"
+    },
+    "dc_edoxaban": {
+      "titel": "DocCheck Flexikon, Edoxaban",
+      "url": "https://flexikon.doccheck.com/de/Edoxaban"
+    },
+    "dc_dabigatran": {
+      "titel": "DocCheck Flexikon, Dabigatran",
+      "url": "https://flexikon.doccheck.com/de/Dabigatran"
+    },
+    "dc_heparin": {
+      "titel": "DocCheck Flexikon, Heparin",
+      "url": "https://flexikon.doccheck.com/de/Heparin"
+    },
+    "dc_enoxaparin": {
+      "titel": "DocCheck Flexikon, Enoxaparin",
+      "url": "https://flexikon.doccheck.com/de/Enoxaparin"
+    },
+    "dc_betablocker": {
+      "titel": "DocCheck Flexikon, Betablocker",
+      "url": "https://flexikon.doccheck.com/de/Betablocker"
+    },
+    "dc_bisoprolol": {
+      "titel": "DocCheck Flexikon, Bisoprolol",
+      "url": "https://flexikon.doccheck.com/de/Bisoprolol"
+    },
+    "wp_apixaban": {
+      "titel": "Wikipedia (ergänzend), Apixaban",
+      "url": "https://de.wikipedia.org/wiki/Apixaban"
+    },
+    "wp_rivaroxaban": {
+      "titel": "Wikipedia (ergänzend), Rivaroxaban",
+      "url": "https://de.wikipedia.org/wiki/Rivaroxaban"
+    },
+    "wp_edoxaban": {
+      "titel": "Wikipedia (ergänzend), Edoxaban",
+      "url": "https://de.wikipedia.org/wiki/Edoxaban"
+    },
+    "wp_dabigatranetexilat": {
+      "titel": "Wikipedia (ergänzend), Dabigatranetexilat",
+      "url": "https://de.wikipedia.org/wiki/Dabigatranetexilat"
+    },
+    "wp_heparin": {
+      "titel": "Wikipedia (ergänzend), Heparin",
+      "url": "https://de.wikipedia.org/wiki/Heparin"
+    },
+    "dc_metoprolol": {
+      "titel": "DocCheck Flexikon, Metoprolol",
+      "url": "https://flexikon.doccheck.com/de/Metoprolol"
+    },
+    "wp_bisoprolol": {
+      "titel": "Wikipedia (ergänzend), Bisoprolol",
+      "url": "https://de.wikipedia.org/wiki/Bisoprolol"
+    },
+    "dc_nebivolol": {
+      "titel": "DocCheck Flexikon, Nebivolol",
+      "url": "https://flexikon.doccheck.com/de/Nebivolol"
+    },
+    "dc_carvedilol": {
+      "titel": "DocCheck Flexikon, Carvedilol",
+      "url": "https://flexikon.doccheck.com/de/Carvedilol"
+    },
+    "dc_acehemmer": {
+      "titel": "DocCheck Flexikon, ACE-Hemmer",
+      "url": "https://flexikon.doccheck.com/de/ACE-Hemmer"
+    },
+    "dc_ramipril": {
+      "titel": "DocCheck Flexikon, Ramipril",
+      "url": "https://flexikon.doccheck.com/de/Ramipril"
+    },
+    "dc_enalapril": {
+      "titel": "DocCheck Flexikon, Enalapril",
+      "url": "https://flexikon.doccheck.com/de/Enalapril"
+    },
+    "wp_enoxaparinnatrium": {
+      "titel": "Wikipedia (ergänzend), Enoxaparin-Natrium",
+      "url": "https://de.wikipedia.org/wiki/Enoxaparin-Natrium"
+    },
+    "wp_metoprolol": {
+      "titel": "Wikipedia (ergänzend), Metoprolol",
+      "url": "https://de.wikipedia.org/wiki/Metoprolol"
+    },
+    "dc_lisinopril": {
+      "titel": "DocCheck Flexikon, Lisinopril",
+      "url": "https://flexikon.doccheck.com/de/Lisinopril"
+    },
+    "wp_nebivolol": {
+      "titel": "Wikipedia (ergänzend), Nebivolol",
+      "url": "https://de.wikipedia.org/wiki/Nebivolol"
+    },
+    "wp_carvedilol": {
+      "titel": "Wikipedia (ergänzend), Carvedilol",
+      "url": "https://de.wikipedia.org/wiki/Carvedilol"
+    },
+    "dc_at1rezeptorantagonist": {
+      "titel": "DocCheck Flexikon, AT1-Rezeptorantagonist",
+      "url": "https://flexikon.doccheck.com/de/AT1-Rezeptorantagonist"
+    },
+    "wp_ramipril": {
+      "titel": "Wikipedia (ergänzend), Ramipril",
+      "url": "https://de.wikipedia.org/wiki/Ramipril"
+    },
+    "wp_enalapril": {
+      "titel": "Wikipedia (ergänzend), Enalapril",
+      "url": "https://de.wikipedia.org/wiki/Enalapril"
+    },
+    "dc_candesartan": {
+      "titel": "DocCheck Flexikon, Candesartan",
+      "url": "https://flexikon.doccheck.com/de/Candesartan"
+    },
+    "dc_valsartan": {
+      "titel": "DocCheck Flexikon, Valsartan",
+      "url": "https://flexikon.doccheck.com/de/Valsartan"
+    },
+    "wp_lisinopril": {
+      "titel": "Wikipedia (ergänzend), Lisinopril",
+      "url": "https://de.wikipedia.org/wiki/Lisinopril"
+    },
+    "dc_losartan": {
+      "titel": "DocCheck Flexikon, Losartan",
+      "url": "https://flexikon.doccheck.com/de/Losartan"
+    },
+    "dc_telmisartan": {
+      "titel": "DocCheck Flexikon, Telmisartan",
+      "url": "https://flexikon.doccheck.com/de/Telmisartan"
+    },
+    "dc_olmesartan": {
+      "titel": "DocCheck Flexikon, Olmesartan",
+      "url": "https://flexikon.doccheck.com/de/Olmesartan"
+    },
+    "dc_sacubitril": {
+      "titel": "DocCheck Flexikon, Sacubitril",
+      "url": "https://flexikon.doccheck.com/de/Sacubitril"
+    },
+    "dc_spironolacton": {
+      "titel": "DocCheck Flexikon, Spironolacton",
+      "url": "https://flexikon.doccheck.com/de/Spironolacton"
+    },
+    "wp_candesartan": {
+      "titel": "Wikipedia (ergänzend), Candesartan",
+      "url": "https://de.wikipedia.org/wiki/Candesartan"
+    },
+    "wp_valsartan": {
+      "titel": "Wikipedia (ergänzend), Valsartan",
+      "url": "https://de.wikipedia.org/wiki/Valsartan"
+    },
+    "dc_eplerenon": {
+      "titel": "DocCheck Flexikon, Eplerenon",
+      "url": "https://flexikon.doccheck.com/de/Eplerenon"
+    },
+    "wp_losartan": {
+      "titel": "Wikipedia (ergänzend), Losartan",
+      "url": "https://de.wikipedia.org/wiki/Losartan"
+    },
+    "wp_telmisartan": {
+      "titel": "Wikipedia (ergänzend), Telmisartan",
+      "url": "https://de.wikipedia.org/wiki/Telmisartan"
+    },
+    "wp_sacubitril": {
+      "titel": "Wikipedia (ergänzend), Sacubitril",
+      "url": "https://de.wikipedia.org/wiki/Sacubitril"
+    },
+    "wp_spironolacton": {
+      "titel": "Wikipedia (ergänzend), Spironolacton",
+      "url": "https://de.wikipedia.org/wiki/Spironolacton"
+    },
+    "dc_finerenon": {
+      "titel": "DocCheck Flexikon, Finerenon",
+      "url": "https://flexikon.doccheck.com/de/Finerenon"
+    },
+    "dc_aldosteronantagonist": {
+      "titel": "DocCheck Flexikon, Aldosteronantagonist",
+      "url": "https://flexikon.doccheck.com/de/Aldosteronantagonist"
+    },
+    "wp_eplerenon": {
+      "titel": "Wikipedia (ergänzend), Eplerenon",
+      "url": "https://de.wikipedia.org/wiki/Eplerenon"
+    },
+    "dc_sglt2inhibitor": {
+      "titel": "DocCheck Flexikon, SGLT2-Inhibitor",
+      "url": "https://flexikon.doccheck.com/de/SGLT2-Inhibitor"
+    },
+    "dc_empagliflozin": {
+      "titel": "DocCheck Flexikon, Empagliflozin",
+      "url": "https://flexikon.doccheck.com/de/Empagliflozin"
+    },
+    "wp_olmesartan": {
+      "titel": "Wikipedia (ergänzend), Olmesartan",
+      "url": "https://de.wikipedia.org/wiki/Olmesartan"
+    },
+    "dc_dapagliflozin": {
+      "titel": "DocCheck Flexikon, Dapagliflozin",
+      "url": "https://flexikon.doccheck.com/de/Dapagliflozin"
+    },
+    "dc_vericiguat": {
+      "titel": "DocCheck Flexikon, Vericiguat",
+      "url": "https://flexikon.doccheck.com/de/Vericiguat"
+    },
+    "wp_finerenon": {
+      "titel": "Wikipedia (ergänzend), Finerenon",
+      "url": "https://de.wikipedia.org/wiki/Finerenon"
+    },
+    "dc_ivabradin": {
+      "titel": "DocCheck Flexikon, Ivabradin",
+      "url": "https://flexikon.doccheck.com/de/Ivabradin"
+    },
+    "dc_diuretikum": {
+      "titel": "DocCheck Flexikon, Diuretikum",
+      "url": "https://flexikon.doccheck.com/de/Diuretikum"
+    },
+    "pi_herzstiftung_2fbc24": {
+      "titel": "Deutsche Herzstiftung, Vorhofflimmern durch zu tiefen Kaliumspiegel?",
+      "url": "https://herzstiftung.de/herz-sprechstunde/alle-fragen/vorhofflimmern-kaliumspiegel"
+    },
+    "pi_gesund_f38575": {
+      "titel": "gesund.bund.de (BMG), Speichelsteine: Ursachen und Behandlung",
+      "url": "https://gesund.bund.de/speichelsteine"
+    },
+    "dc_schleifendiuretikum": {
+      "titel": "DocCheck Flexikon, Schleifendiuretikum",
+      "url": "https://flexikon.doccheck.com/de/Schleifendiuretikum"
+    },
+    "wp_empagliflozin": {
+      "titel": "Wikipedia (ergänzend), Empagliflozin",
+      "url": "https://de.wikipedia.org/wiki/Empagliflozin"
+    },
+    "dc_torasemid": {
+      "titel": "DocCheck Flexikon, Torasemid",
+      "url": "https://flexikon.doccheck.com/de/Torasemid"
+    },
+    "wp_dapagliflozin": {
+      "titel": "Wikipedia (ergänzend), Dapagliflozin",
+      "url": "https://de.wikipedia.org/wiki/Dapagliflozin"
+    },
+    "wp_vericiguat": {
+      "titel": "Wikipedia (ergänzend), Vericiguat",
+      "url": "https://de.wikipedia.org/wiki/Vericiguat"
+    },
+    "dc_furosemid": {
+      "titel": "DocCheck Flexikon, Furosemid",
+      "url": "https://flexikon.doccheck.com/de/Furosemid"
+    },
+    "wp_ivabradin": {
+      "titel": "Wikipedia (ergänzend), Ivabradin",
+      "url": "https://de.wikipedia.org/wiki/Ivabradin"
+    },
+    "dc_hydrochlorothiazid": {
+      "titel": "DocCheck Flexikon, Hydrochlorothiazid",
+      "url": "https://flexikon.doccheck.com/de/Hydrochlorothiazid"
+    },
+    "dc_chlortalidon": {
+      "titel": "DocCheck Flexikon, Chlortalidon",
+      "url": "https://flexikon.doccheck.com/de/Chlortalidon"
+    },
+    "dc_indapamid": {
+      "titel": "DocCheck Flexikon, Indapamid",
+      "url": "https://flexikon.doccheck.com/de/Indapamid"
+    },
+    "wp_torasemid": {
+      "titel": "Wikipedia (ergänzend), Torasemid",
+      "url": "https://de.wikipedia.org/wiki/Torasemid"
+    },
+    "pi_herzstiftung_bfc5e3": {
+      "titel": "Deutsche Herzstiftung, Gewichtszunahme: Herz kann schuld sein",
+      "url": "https://herzstiftung.de/herz-sprechstunde/alle-fragen/gewichtszunahme"
+    },
+    "dc_xipamid": {
+      "titel": "DocCheck Flexikon, Xipamid",
+      "url": "https://flexikon.doccheck.com/de/Xipamid"
+    },
+    "dc_calciumantagonist": {
+      "titel": "DocCheck Flexikon, Calciumantagonist",
+      "url": "https://flexikon.doccheck.com/de/Calciumantagonist"
+    },
+    "pi_herzstiftung_377882": {
+      "titel": "Deutsche Herzstiftung, Calciumantagonisten bei Angina pectoris",
+      "url": "https://herzstiftung.de/infos-zu-herzerkrankungen/angina-pectoris/behandlung-caliumantagonisten"
+    },
+    "wp_furosemid": {
+      "titel": "Wikipedia (ergänzend), Furosemid",
+      "url": "https://de.wikipedia.org/wiki/Furosemid"
+    },
+    "dc_amlodipin": {
+      "titel": "DocCheck Flexikon, Amlodipin",
+      "url": "https://flexikon.doccheck.com/de/Amlodipin"
+    },
+    "wp_hydrochlorothiazid": {
+      "titel": "Wikipedia (ergänzend), Hydrochlorothiazid",
+      "url": "https://de.wikipedia.org/wiki/Hydrochlorothiazid"
+    },
+    "wp_chlortalidon": {
+      "titel": "Wikipedia (ergänzend), Chlortalidon",
+      "url": "https://de.wikipedia.org/wiki/Chlortalidon"
+    },
+    "wp_indapamid": {
+      "titel": "Wikipedia (ergänzend), Indapamid",
+      "url": "https://de.wikipedia.org/wiki/Indapamid"
+    },
+    "dc_lercanidipin": {
+      "titel": "DocCheck Flexikon, Lercanidipin",
+      "url": "https://flexikon.doccheck.com/de/Lercanidipin"
+    },
+    "wp_xipamid": {
+      "titel": "Wikipedia (ergänzend), Xipamid",
+      "url": "https://de.wikipedia.org/wiki/Xipamid"
+    },
+    "dc_verapamil": {
+      "titel": "DocCheck Flexikon, Verapamil",
+      "url": "https://flexikon.doccheck.com/de/Verapamil"
+    },
+    "dc_diltiazem": {
+      "titel": "DocCheck Flexikon, Diltiazem",
+      "url": "https://flexikon.doccheck.com/de/Diltiazem"
+    },
+    "wp_amlodipin": {
+      "titel": "Wikipedia (ergänzend), Amlodipin",
+      "url": "https://de.wikipedia.org/wiki/Amlodipin"
+    },
+    "dc_digitoxin": {
+      "titel": "DocCheck Flexikon, Digitoxin",
+      "url": "https://flexikon.doccheck.com/de/Digitoxin"
+    },
+    "dc_digoxin": {
+      "titel": "DocCheck Flexikon, Digoxin",
+      "url": "https://flexikon.doccheck.com/de/Digoxin"
+    },
+    "dc_amiodaron": {
+      "titel": "DocCheck Flexikon, Amiodaron",
+      "url": "https://flexikon.doccheck.com/de/Amiodaron"
+    },
+    "wp_lercanidipin": {
+      "titel": "Wikipedia (ergänzend), Lercanidipin",
+      "url": "https://de.wikipedia.org/wiki/Lercanidipin"
+    },
+    "dc_dronedaron": {
+      "titel": "DocCheck Flexikon, Dronedaron",
+      "url": "https://flexikon.doccheck.com/de/Dronedaron"
+    },
+    "wp_verapamil": {
+      "titel": "Wikipedia (ergänzend), Verapamil",
+      "url": "https://de.wikipedia.org/wiki/Verapamil"
+    },
+    "wp_diltiazem": {
+      "titel": "Wikipedia (ergänzend), Diltiazem",
+      "url": "https://de.wikipedia.org/wiki/Diltiazem"
+    },
+    "dc_flecainid": {
+      "titel": "DocCheck Flexikon, Flecainid",
+      "url": "https://flexikon.doccheck.com/de/Flecainid"
+    },
+    "wp_digitoxin": {
+      "titel": "Wikipedia (ergänzend), Digitoxin",
+      "url": "https://de.wikipedia.org/wiki/Digitoxin"
+    },
+    "wp_digoxin": {
+      "titel": "Wikipedia (ergänzend), Digoxin",
+      "url": "https://de.wikipedia.org/wiki/Digoxin"
+    },
+    "wp_amiodaron": {
+      "titel": "Wikipedia (ergänzend), Amiodaron",
+      "url": "https://de.wikipedia.org/wiki/Amiodaron"
+    },
+    "dc_propafenon": {
+      "titel": "DocCheck Flexikon, Propafenon",
+      "url": "https://flexikon.doccheck.com/de/Propafenon"
+    },
+    "wp_dronedaron": {
+      "titel": "Wikipedia (ergänzend), Dronedaron",
+      "url": "https://de.wikipedia.org/wiki/Dronedaron"
+    },
+    "dc_sotalol": {
+      "titel": "DocCheck Flexikon, Sotalol",
+      "url": "https://flexikon.doccheck.com/de/Sotalol"
+    },
+    "dc_glyceroltrinitrat": {
+      "titel": "DocCheck Flexikon, Glyceroltrinitrat",
+      "url": "https://flexikon.doccheck.com/de/Glyceroltrinitrat"
+    },
+    "wp_flecainid": {
+      "titel": "Wikipedia (ergänzend), Flecainid",
+      "url": "https://de.wikipedia.org/wiki/Flecainid"
+    },
+    "dc_isosorbidmononitrat": {
+      "titel": "DocCheck Flexikon, Isosorbidmononitrat",
+      "url": "https://flexikon.doccheck.com/de/Isosorbidmononitrat"
+    },
+    "dc_molsidomin": {
+      "titel": "DocCheck Flexikon, Molsidomin",
+      "url": "https://flexikon.doccheck.com/de/Molsidomin"
+    },
+    "dc_ranolazin": {
+      "titel": "DocCheck Flexikon, Ranolazin",
+      "url": "https://flexikon.doccheck.com/de/Ranolazin"
+    },
+    "wp_propafenon": {
+      "titel": "Wikipedia (ergänzend), Propafenon",
+      "url": "https://de.wikipedia.org/wiki/Propafenon"
+    },
+    "dc_statin": {
+      "titel": "DocCheck Flexikon, Statin",
+      "url": "https://flexikon.doccheck.com/de/Statin"
+    },
+    "wp_sotalol": {
+      "titel": "Wikipedia (ergänzend), Sotalol",
+      "url": "https://de.wikipedia.org/wiki/Sotalol"
+    },
+    "dc_atorvastatin": {
+      "titel": "DocCheck Flexikon, Atorvastatin",
+      "url": "https://flexikon.doccheck.com/de/Atorvastatin"
+    },
+    "wp_isosorbidmononitrat": {
+      "titel": "Wikipedia (ergänzend), Isosorbidmononitrat",
+      "url": "https://de.wikipedia.org/wiki/Isosorbidmononitrat"
+    },
+    "wp_molsidomin": {
+      "titel": "Wikipedia (ergänzend), Molsidomin",
+      "url": "https://de.wikipedia.org/wiki/Molsidomin"
+    },
+    "wp_ranolazin": {
+      "titel": "Wikipedia (ergänzend), Ranolazin",
+      "url": "https://de.wikipedia.org/wiki/Ranolazin"
+    },
+    "dc_simvastatin": {
+      "titel": "DocCheck Flexikon, Simvastatin",
+      "url": "https://flexikon.doccheck.com/de/Simvastatin"
+    },
+    "dc_rosuvastatin": {
+      "titel": "DocCheck Flexikon, Rosuvastatin",
+      "url": "https://flexikon.doccheck.com/de/Rosuvastatin"
+    },
+    "dc_pravastatin": {
+      "titel": "DocCheck Flexikon, Pravastatin",
+      "url": "https://flexikon.doccheck.com/de/Pravastatin"
+    },
+    "wp_nitroglycerin": {
+      "titel": "Wikipedia (ergänzend), Nitroglycerin",
+      "url": "https://de.wikipedia.org/wiki/Nitroglycerin"
+    },
+    "wp_atorvastatin": {
+      "titel": "Wikipedia (ergänzend), Atorvastatin",
+      "url": "https://de.wikipedia.org/wiki/Atorvastatin"
+    },
+    "dc_ezetimib": {
+      "titel": "DocCheck Flexikon, Ezetimib",
+      "url": "https://flexikon.doccheck.com/de/Ezetimib"
+    },
+    "dc_bempedoinsäure": {
+      "titel": "DocCheck Flexikon, Bempedoinsäure",
+      "url": "https://flexikon.doccheck.com/de/Bempedoins%C3%A4ure"
+    },
+    "dc_pcsk9inhibitor": {
+      "titel": "DocCheck Flexikon, PCSK9-Inhibitor",
+      "url": "https://flexikon.doccheck.com/de/PCSK9-Inhibitor"
+    },
+    "wp_simvastatin": {
+      "titel": "Wikipedia (ergänzend), Simvastatin",
+      "url": "https://de.wikipedia.org/wiki/Simvastatin"
+    },
+    "wp_rosuvastatin": {
+      "titel": "Wikipedia (ergänzend), Rosuvastatin",
+      "url": "https://de.wikipedia.org/wiki/Rosuvastatin"
+    },
+    "wp_pravastatin": {
+      "titel": "Wikipedia (ergänzend), Pravastatin",
+      "url": "https://de.wikipedia.org/wiki/Pravastatin"
+    },
+    "dc_evolocumab": {
+      "titel": "DocCheck Flexikon, Evolocumab",
+      "url": "https://flexikon.doccheck.com/de/Evolocumab"
+    },
+    "dc_alirocumab": {
+      "titel": "DocCheck Flexikon, Alirocumab",
+      "url": "https://flexikon.doccheck.com/de/Alirocumab"
+    },
+    "wp_ezetimib": {
+      "titel": "Wikipedia (ergänzend), Ezetimib",
+      "url": "https://de.wikipedia.org/wiki/Ezetimib"
+    },
+    "wp_bempedoinsäure": {
+      "titel": "Wikipedia (ergänzend), Bempedoinsäure",
+      "url": "https://de.wikipedia.org/wiki/Bempedoins%C3%A4ure"
+    },
+    "dc_inclisiran": {
+      "titel": "DocCheck Flexikon, Inclisiran",
+      "url": "https://flexikon.doccheck.com/de/Inclisiran"
+    },
+    "dc_moxonidin": {
+      "titel": "DocCheck Flexikon, Moxonidin",
+      "url": "https://flexikon.doccheck.com/de/Moxonidin"
+    },
+    "dc_clonidin": {
+      "titel": "DocCheck Flexikon, Clonidin",
+      "url": "https://flexikon.doccheck.com/de/Clonidin"
+    },
+    "dc_doxazosin": {
+      "titel": "DocCheck Flexikon, Doxazosin",
+      "url": "https://flexikon.doccheck.com/de/Doxazosin"
+    },
+    "wp_evolocumab": {
+      "titel": "Wikipedia (ergänzend), Evolocumab",
+      "url": "https://de.wikipedia.org/wiki/Evolocumab"
+    },
+    "wp_alirocumab": {
+      "titel": "Wikipedia (ergänzend), Alirocumab",
+      "url": "https://de.wikipedia.org/wiki/Alirocumab"
+    },
+    "dc_urapidil": {
+      "titel": "DocCheck Flexikon, Urapidil",
+      "url": "https://flexikon.doccheck.com/de/Urapidil"
+    },
+    "dc_colchicin": {
+      "titel": "DocCheck Flexikon, Colchicin",
+      "url": "https://flexikon.doccheck.com/de/Colchicin"
+    },
+    "wp_inclisiran": {
+      "titel": "Wikipedia (ergänzend), Inclisiran",
+      "url": "https://de.wikipedia.org/wiki/Inclisiran"
+    },
+    "wp_moxonidin": {
+      "titel": "Wikipedia (ergänzend), Moxonidin",
+      "url": "https://de.wikipedia.org/wiki/Moxonidin"
+    },
+    "wp_clonidin": {
+      "titel": "Wikipedia (ergänzend), Clonidin",
+      "url": "https://de.wikipedia.org/wiki/Clonidin"
+    },
+    "wp_doxazosin": {
+      "titel": "Wikipedia (ergänzend), Doxazosin",
+      "url": "https://de.wikipedia.org/wiki/Doxazosin"
+    },
+    "dc_tafamidis": {
+      "titel": "DocCheck Flexikon, Tafamidis",
+      "url": "https://flexikon.doccheck.com/de/Tafamidis"
+    },
+    "dc_mavacamten": {
+      "titel": "DocCheck Flexikon, Mavacamten",
+      "url": "https://flexikon.doccheck.com/de/Mavacamten"
+    },
+    "wp_urapidil": {
+      "titel": "Wikipedia (ergänzend), Urapidil",
+      "url": "https://de.wikipedia.org/wiki/Urapidil"
+    },
+    "wp_colchicin": {
+      "titel": "Wikipedia (ergänzend), Colchicin",
+      "url": "https://de.wikipedia.org/wiki/Colchicin"
+    },
+    "dc_zustand_nach": {
+      "titel": "DocCheck Flexikon, Zustand nach",
+      "url": "https://flexikon.doccheck.com/de/Zustand_nach"
+    },
+    "dc_verdacht_auf": {
+      "titel": "DocCheck Flexikon, Verdacht auf",
+      "url": "https://flexikon.doccheck.com/de/Verdacht_auf"
+    },
+    "dc_ohne_befund": {
+      "titel": "DocCheck Flexikon, Ohne Befund",
+      "url": "https://flexikon.doccheck.com/de/Ohne_Befund"
+    },
+    "dc_differentialdiagnose": {
+      "titel": "DocCheck Flexikon, Differentialdiagnose",
+      "url": "https://flexikon.doccheck.com/de/Differentialdiagnose"
+    },
+    "wp_tafamidis": {
+      "titel": "Wikipedia (ergänzend), Tafamidis",
+      "url": "https://de.wikipedia.org/wiki/Tafamidis"
+    },
+    "wp_mavacamten": {
+      "titel": "Wikipedia (ergänzend), Mavacamten",
+      "url": "https://de.wikipedia.org/wiki/Mavacamten"
+    },
+    "dc_kardiovaskulärer_risikofaktor": {
+      "titel": "DocCheck Flexikon, Kardiovaskulärer Risikofaktor",
+      "url": "https://flexikon.doccheck.com/de/Kardiovaskul%C3%A4rer_Risikofaktor"
+    }
+  },
+  "bereiche": {
+    "erst": "Kardiologische Erstabklärung",
+    "ekg": "EKG / Belastung",
+    "rhythmus": "Langzeit-EKG / Rhythmus",
+    "rr": "Langzeit-Blutdruck",
+    "echo": "Echokardiografie",
+    "hi": "Herzinsuffizienz",
+    "khk": "Koronare Herzkrankheit",
+    "sm": "Schrittmacher / ICD-Kontrolle",
+    "gef": "Gefäße",
+    "praev": "Prävention / Risikocheck",
+    "klappe": "Herzklappen und angeborene Herzfehler",
+    "med": "Medikamente",
+    "allg": "Anatomie, Physiologie, Allgemein"
+  },
+  "eintraege": [
+    {
+      "b": "Kardiologische Erstvorstellung bei Herzbeschwerden",
+      "k": "behandlung",
+      "r": [
+        "erst"
+      ],
+      "u": [
+        "Erstvorstellung Herzbeschwerden",
+        "Erstabklärung",
+        "Herzbeschwerden"
+      ],
+      "q": [
+        "katalog"
+      ]
+    },
+    {
+      "b": "Kardiologische Zweitmeinung",
+      "k": "behandlung",
+      "r": [
+        "erst"
+      ],
+      "u": [
+        "Zweitmeinung"
+      ],
+      "q": [
+        "katalog"
+      ]
+    },
+    {
+      "b": "Brustschmerz",
+      "k": "symptom",
+      "r": [
+        "erst",
+        "khk"
+      ],
+      "u": [
+        "Brustenge / Brustschmerz",
+        "Brustenge",
+        "Schmerzen in der Brust",
+        "Thoraxschmerz",
+        "Herzschmerzen"
+      ],
+      "a": [
+        "AP-Beschwerden"
+      ],
+      "q": [
+        "dc_thoraxschmerz",
+        "katalog",
+        "pi_herzstiftung_fefd1b"
+      ]
+    },
+    {
+      "b": "Herzrasen",
+      "k": "symptom",
+      "r": [
+        "erst",
+        "rhythmus"
+      ],
+      "u": [
+        "Herzrasen Erstabklärung",
+        "Herzklopfen",
+        "Palpitationen",
+        "Tachykardie"
+      ],
+      "q": [
+        "dc_tachykardie",
+        "katalog",
+        "pi_gesund_fd5b02"
+      ]
+    },
+    {
+      "b": "EKG-Befundbesprechung",
+      "k": "behandlung",
+      "r": [
+        "ekg"
+      ],
+      "u": [
+        "EKG-Befundbesprechung",
+        "Befundbesprechung"
+      ],
+      "q": [
+        "katalog"
+      ]
+    },
+    {
+      "b": "Langzeit-EKG-Auswertung",
+      "k": "diagnostik",
+      "r": [
+        "rhythmus"
+      ],
+      "u": [
+        "Langzeit-EKG Auswertung",
+        "Holter-Auswertung"
+      ],
+      "q": [
+        "katalog"
+      ]
+    },
+    {
+      "b": "Langzeit-Blutdruck-Auswertung",
+      "k": "diagnostik",
+      "r": [
+        "rr"
+      ],
+      "u": [
+        "Blutdruckprofil Auswertung",
+        "Blutdruckprofil"
+      ],
+      "q": [
+        "katalog"
+      ]
+    },
+    {
+      "b": "Blutdruckkontrolle",
+      "k": "diagnostik",
+      "r": [
+        "rr"
+      ],
+      "u": [
+        "Blutdruckkontrolle",
+        "Blutdruck messen"
+      ],
+      "a": [
+        "RR"
+      ],
+      "q": [
+        "dc_blutdruckmessung",
+        "katalog",
+        "pi_herzstiftung_cf1b8c"
+      ]
+    },
+    {
+      "b": "Echo-Nachkontrolle",
+      "k": "diagnostik",
+      "r": [
+        "echo"
+      ],
+      "u": [
+        "Echo-Nachkontrolle",
+        "Echo bei Luftnot"
+      ],
+      "q": [
+        "katalog"
+      ]
+    },
+    {
+      "b": "Herzinsuffizienz-Verlaufskontrolle",
+      "k": "behandlung",
+      "r": [
+        "hi"
+      ],
+      "u": [
+        "Herzinsuffizienz Ersttermin",
+        "Herzschwaeche Verlaufskontrolle",
+        "Oedeme / Luftnot Kontrolle"
+      ],
+      "q": [
+        "katalog"
+      ]
+    },
+    {
+      "b": "KHK-Verlaufskontrolle",
+      "k": "behandlung",
+      "r": [
+        "khk"
+      ],
+      "u": [
+        "KHK Verlaufskontrolle",
+        "Angina-pectoris-Abklaerung"
+      ],
+      "q": [
+        "katalog"
+      ]
+    },
+    {
+      "b": "Stent-Nachsorge",
+      "k": "behandlung",
+      "r": [
+        "khk"
+      ],
+      "u": [
+        "Stent-Nachsorge",
+        "Stentkontrolle"
+      ],
+      "q": [
+        "katalog"
+      ]
+    },
+    {
+      "b": "Vorhofflimmern-Kontrolle",
+      "k": "behandlung",
+      "r": [
+        "rhythmus"
+      ],
+      "u": [
+        "Vorhofflimmern-Kontrolle",
+        "VHF-Kontrolle"
+      ],
+      "q": [
+        "katalog"
+      ]
+    },
+    {
+      "b": "Aggregatwechsel-Beratung",
+      "k": "behandlung",
+      "r": [
+        "sm"
+      ],
+      "u": [
+        "Aggregatwechsel-Beratung",
+        "Batteriewechsel"
+      ],
+      "q": [
+        "katalog"
+      ]
+    },
+    {
+      "b": "Herz-Kreislauf-Risikocheck",
+      "k": "diagnostik",
+      "r": [
+        "praev"
+      ],
+      "u": [
+        "Herz-Kreislauf-Risikocheck",
+        "Praeventionskontrolle"
+      ],
+      "q": [
+        "katalog"
+      ]
+    },
+    {
+      "b": "Cholesterin-Beratung",
+      "k": "behandlung",
+      "r": [
+        "praev"
+      ],
+      "u": [
+        "Cholesterin-Beratung",
+        "Fettstoffwechselberatung"
+      ],
+      "q": [
+        "katalog"
+      ]
+    },
+    {
+      "b": "Sportkardiologische Untersuchung",
+      "k": "diagnostik",
+      "r": [
+        "praev"
+      ],
+      "u": [
+        "Sportkardiologische Untersuchung",
+        "Sportmedizinische Untersuchung"
+      ],
+      "q": [
+        "katalog"
+      ]
+    },
+    {
+      "b": "Herz",
+      "k": "anatomie",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "Pumpe"
+      ],
+      "a": [
+        "Cor"
+      ],
+      "q": [
+        "dc_herz"
+      ]
+    },
+    {
+      "b": "Herzkammer",
+      "k": "anatomie",
+      "r": [
+        "allg",
+        "echo"
+      ],
+      "u": [
+        "Kammer",
+        "linke Kammer",
+        "rechte Kammer",
+        "Ventrikel"
+      ],
+      "a": [
+        "LV",
+        "RV"
+      ],
+      "q": [
+        "dc_ventrikel",
+        "pi_herzstiftung_14493b"
+      ]
+    },
+    {
+      "b": "Vorhof",
+      "k": "anatomie",
+      "r": [
+        "allg",
+        "echo"
+      ],
+      "u": [
+        "linker Vorhof",
+        "rechter Vorhof",
+        "Atrium"
+      ],
+      "a": [
+        "LA",
+        "RA"
+      ],
+      "q": [
+        "dc_atrium_cordis",
+        "pi_herzstiftung_14493b"
+      ]
+    },
+    {
+      "b": "Herzscheidewand",
+      "k": "anatomie",
+      "r": [
+        "allg",
+        "echo"
+      ],
+      "u": [
+        "Septum",
+        "Kammerscheidewand",
+        "Vorhofscheidewand"
+      ],
+      "a": [
+        "IVS"
+      ],
+      "q": [
+        "dc_septum_interventriculare",
+        "pi_herzstiftung_3e380b",
+        "pi_herzstiftung_864817"
+      ]
+    },
+    {
+      "b": "Herzohr",
+      "k": "anatomie",
+      "r": [
+        "allg",
+        "rhythmus"
+      ],
+      "u": [
+        "Vorhofohr",
+        "linkes Herzohr"
+      ],
+      "a": [
+        "LAA"
+      ],
+      "q": [
+        "dc_herzohr"
+      ]
+    },
+    {
+      "b": "Mitralklappe",
+      "k": "anatomie",
+      "r": [
+        "klappe",
+        "echo"
+      ],
+      "u": [
+        "Mitralis"
+      ],
+      "a": [
+        "MK"
+      ],
+      "q": [
+        "dc_mitralklappe"
+      ]
+    },
+    {
+      "b": "Aortenklappe",
+      "k": "anatomie",
+      "r": [
+        "klappe",
+        "echo"
+      ],
+      "u": [],
+      "a": [
+        "AK"
+      ],
+      "q": [
+        "dc_aortenklappe"
+      ]
+    },
+    {
+      "b": "Trikuspidalklappe",
+      "k": "anatomie",
+      "r": [
+        "klappe",
+        "echo"
+      ],
+      "u": [
+        "Trikuspidalis"
+      ],
+      "a": [
+        "TK"
+      ],
+      "q": [
+        "dc_trikuspidalklappe"
+      ]
+    },
+    {
+      "b": "Pulmonalklappe",
+      "k": "anatomie",
+      "r": [
+        "klappe",
+        "echo"
+      ],
+      "u": [],
+      "a": [
+        "PK"
+      ],
+      "q": [
+        "dc_pulmonalklappe"
+      ]
+    },
+    {
+      "b": "Herzklappe",
+      "k": "anatomie",
+      "r": [
+        "klappe"
+      ],
+      "u": [
+        "Klappe",
+        "Herzklappen"
+      ],
+      "q": [
+        "dc_herzklappe"
+      ]
+    },
+    {
+      "b": "Koronararterien",
+      "k": "anatomie",
+      "r": [
+        "khk"
+      ],
+      "u": [
+        "Herzkranzgefäße",
+        "Kranzgefäße",
+        "Koronarien"
+      ],
+      "q": [
+        "dc_koronararterie",
+        "pi_internistenimnetz_7c461d"
+      ]
+    },
+    {
+      "b": "Ramus interventricularis anterior",
+      "k": "anatomie",
+      "r": [
+        "khk"
+      ],
+      "u": [
+        "Vorderwandarterie"
+      ],
+      "a": [
+        "RIVA",
+        "LAD"
+      ],
+      "q": [
+        "dc_ramus_interventricularis_anterior"
+      ]
+    },
+    {
+      "b": "Ramus circumflexus",
+      "k": "anatomie",
+      "r": [
+        "khk"
+      ],
+      "u": [
+        "Circumflexus"
+      ],
+      "a": [
+        "RCX",
+        "LCX"
+      ],
+      "q": [
+        "dc_ramus_circumflexus"
+      ]
+    },
+    {
+      "b": "Arteria coronaria dextra",
+      "k": "anatomie",
+      "r": [
+        "khk"
+      ],
+      "u": [
+        "rechte Kranzarterie",
+        "rechte Koronararterie"
+      ],
+      "a": [
+        "RCA"
+      ],
+      "q": [
+        "dc_arteria_coronaria_dextra"
+      ]
+    },
+    {
+      "b": "Hauptstamm der linken Koronararterie",
+      "k": "anatomie",
+      "r": [
+        "khk"
+      ],
+      "u": [
+        "Hauptstamm",
+        "linke Kranzarterie"
+      ],
+      "a": [
+        "LCA",
+        "LMCA"
+      ],
+      "q": [
+        "dc_arteria_coronaria_sinistra"
+      ]
+    },
+    {
+      "b": "Aorta",
+      "k": "anatomie",
+      "r": [
+        "allg",
+        "gef"
+      ],
+      "u": [
+        "Hauptschlagader"
+      ],
+      "a": [
+        "Ao"
+      ],
+      "q": [
+        "dc_aorta"
+      ]
+    },
+    {
+      "b": "Perikard",
+      "k": "anatomie",
+      "r": [
+        "allg",
+        "echo"
+      ],
+      "u": [
+        "Herzbeutel"
+      ],
+      "q": [
+        "dc_perikard"
+      ]
+    },
+    {
+      "b": "Myokard",
+      "k": "anatomie",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "Herzmuskel"
+      ],
+      "q": [
+        "dc_myokard"
+      ]
+    },
+    {
+      "b": "Endokard",
+      "k": "anatomie",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "Herzinnenhaut"
+      ],
+      "q": [
+        "dc_endokard"
+      ]
+    },
+    {
+      "b": "Sinusknoten",
+      "k": "anatomie",
+      "r": [
+        "rhythmus"
+      ],
+      "u": [
+        "Taktgeber",
+        "natürlicher Schrittmacher"
+      ],
+      "q": [
+        "dc_sinusknoten",
+        "pi_herzstiftung_cd2db2"
+      ]
+    },
+    {
+      "b": "AV-Knoten",
+      "k": "anatomie",
+      "r": [
+        "rhythmus"
+      ],
+      "u": [
+        "Atrioventrikularknoten"
+      ],
+      "q": [
+        "dc_avknoten"
+      ]
+    },
+    {
+      "b": "His-Bündel",
+      "k": "anatomie",
+      "r": [
+        "rhythmus"
+      ],
+      "u": [],
+      "q": [
+        "dc_hisbündel"
+      ]
+    },
+    {
+      "b": "Tawara-Schenkel",
+      "k": "anatomie",
+      "r": [
+        "rhythmus"
+      ],
+      "u": [
+        "Kammerschenkel",
+        "Schenkel"
+      ],
+      "q": [
+        "dc_tawaraschenkel"
+      ]
+    },
+    {
+      "b": "Purkinje-Fasern",
+      "k": "anatomie",
+      "r": [
+        "rhythmus"
+      ],
+      "u": [],
+      "q": [
+        "dc_purkinjefaser"
+      ]
+    },
+    {
+      "b": "Erregungsleitungssystem",
+      "k": "physiologie",
+      "r": [
+        "rhythmus"
+      ],
+      "u": [
+        "Reizleitung",
+        "Reizleitungssystem"
+      ],
+      "q": [
+        "dc_erregungsleitungssystem"
+      ]
+    },
+    {
+      "b": "Systole",
+      "k": "physiologie",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "Anspannung",
+        "oberer Wert"
+      ],
+      "q": [
+        "dc_systole",
+        "pi_herzstiftung_b1e202"
+      ]
+    },
+    {
+      "b": "Diastole",
+      "k": "physiologie",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "Entspannung",
+        "unterer Wert"
+      ],
+      "q": [
+        "dc_diastole",
+        "pi_herzstiftung_b1e202"
+      ]
+    },
+    {
+      "b": "Herzzeitvolumen",
+      "k": "physiologie",
+      "r": [
+        "hi"
+      ],
+      "u": [
+        "Herzminutenvolumen"
+      ],
+      "a": [
+        "HZV",
+        "HMV"
+      ],
+      "q": [
+        "dc_herzzeitvolumen"
+      ]
+    },
+    {
+      "b": "Schlagvolumen",
+      "k": "physiologie",
+      "r": [
+        "hi"
+      ],
+      "u": [],
+      "a": [
+        "SV"
+      ],
+      "q": [
+        "dc_schlagvolumen"
+      ]
+    },
+    {
+      "b": "Ejektionsfraktion",
+      "k": "befund",
+      "r": [
+        "echo",
+        "hi"
+      ],
+      "u": [
+        "Pumpfunktion",
+        "Pumpleistung",
+        "Auswurfleistung"
+      ],
+      "a": [
+        "EF",
+        "LVEF"
+      ],
+      "q": [
+        "dc_ejektionsfraktion",
+        "pi_internistenimnetz_39d8e3",
+        "pi_herzstiftung_b343e2"
+      ]
+    },
+    {
+      "b": "Herzfrequenz",
+      "k": "physiologie",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "Puls",
+        "Herzschlag"
+      ],
+      "a": [
+        "HF"
+      ],
+      "q": [
+        "dc_herzfrequenz",
+        "pi_herzstiftung_de9fe6"
+      ]
+    },
+    {
+      "b": "Blutdruck",
+      "k": "physiologie",
+      "r": [
+        "rr"
+      ],
+      "u": [
+        "Druck"
+      ],
+      "a": [
+        "RR"
+      ],
+      "q": [
+        "dc_blutdruck"
+      ]
+    },
+    {
+      "b": "Vorlast",
+      "k": "physiologie",
+      "r": [
+        "hi"
+      ],
+      "u": [
+        "Preload"
+      ],
+      "q": [
+        "dc_vorlast"
+      ]
+    },
+    {
+      "b": "Nachlast",
+      "k": "physiologie",
+      "r": [
+        "hi"
+      ],
+      "u": [
+        "Afterload"
+      ],
+      "q": [
+        "dc_nachlast"
+      ]
+    },
+    {
+      "b": "Frank-Starling-Mechanismus",
+      "k": "physiologie",
+      "r": [
+        "hi"
+      ],
+      "u": [],
+      "q": [
+        "dc_frankstarlingmechanismus"
+      ]
+    },
+    {
+      "b": "Körperkreislauf",
+      "k": "physiologie",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "großer Kreislauf"
+      ],
+      "q": [
+        "dc_körperkreislauf"
+      ]
+    },
+    {
+      "b": "Lungenkreislauf",
+      "k": "physiologie",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "kleiner Kreislauf"
+      ],
+      "q": [
+        "dc_lungenkreislauf"
+      ]
+    },
+    {
+      "b": "Vena cava inferior",
+      "k": "anatomie",
+      "r": [
+        "echo"
+      ],
+      "u": [
+        "untere Hohlvene"
+      ],
+      "a": [
+        "VCI"
+      ],
+      "q": [
+        "dc_vena_cava_inferior"
+      ]
+    },
+    {
+      "b": "Elektrokardiogramm",
+      "k": "diagnostik",
+      "r": [
+        "ekg"
+      ],
+      "u": [
+        "EKG",
+        "Herzstromkurve"
+      ],
+      "a": [
+        "EKG"
+      ],
+      "q": [
+        "dc_elektrokardiogramm"
+      ]
+    },
+    {
+      "b": "Ruhe-EKG",
+      "k": "diagnostik",
+      "r": [
+        "ekg"
+      ],
+      "u": [
+        "Ruhe-EKG",
+        "12-Kanal-EKG"
+      ],
+      "q": [
+        "dc_ruheekg",
+        "katalog",
+        "pi_herzstiftung_f1d717"
+      ]
+    },
+    {
+      "b": "Belastungs-EKG",
+      "k": "diagnostik",
+      "r": [
+        "ekg"
+      ],
+      "u": [
+        "Belastungs-EKG",
+        "Ergometrie",
+        "Fahrrad-EKG",
+        "Fahrradergometrie"
+      ],
+      "q": [
+        "dc_belastungsekg",
+        "katalog",
+        "pi_herzstiftung_e986d9"
+      ]
+    },
+    {
+      "b": "Langzeit-EKG",
+      "k": "diagnostik",
+      "r": [
+        "rhythmus"
+      ],
+      "u": [
+        "Langzeit-EKG anlegen",
+        "Holter",
+        "24-Stunden-EKG"
+      ],
+      "a": [
+        "LZ-EKG"
+      ],
+      "q": [
+        "dc_langzeitekg",
+        "katalog",
+        "pi_herzstiftung_a1b6af"
+      ]
+    },
+    {
+      "b": "Event-Recorder",
+      "k": "diagnostik",
+      "r": [
+        "rhythmus"
+      ],
+      "u": [
+        "Eventrecorder",
+        "Ereignisrekorder"
+      ],
+      "q": [
+        "dc_eventrecorder"
+      ]
+    },
+    {
+      "b": "Implantierbarer Loop-Recorder",
+      "k": "diagnostik",
+      "r": [
+        "rhythmus"
+      ],
+      "u": [
+        "Loop-Recorder"
+      ],
+      "a": [
+        "ILR"
+      ],
+      "q": [
+        "dc_looprecorder"
+      ]
+    },
+    {
+      "b": "Brustwandableitungen",
+      "k": "diagnostik",
+      "r": [
+        "ekg"
+      ],
+      "u": [
+        "Wilson-Ableitungen",
+        "Brustwand"
+      ],
+      "a": [
+        "V1–V6"
+      ],
+      "q": [
+        "dc_brustwandableitung"
+      ]
+    },
+    {
+      "b": "Extremitätenableitungen",
+      "k": "diagnostik",
+      "r": [
+        "ekg"
+      ],
+      "u": [
+        "Einthoven",
+        "Goldberger"
+      ],
+      "a": [
+        "I",
+        "II",
+        "III",
+        "aVR",
+        "aVL",
+        "aVF"
+      ],
+      "q": [
+        "dc_extremitätenableitung"
+      ]
+    },
+    {
+      "b": "P-Welle",
+      "k": "befund",
+      "r": [
+        "ekg"
+      ],
+      "u": [],
+      "q": [
+        "dc_pwelle"
+      ]
+    },
+    {
+      "b": "QRS-Komplex",
+      "k": "befund",
+      "r": [
+        "ekg"
+      ],
+      "u": [
+        "Kammerkomplex"
+      ],
+      "a": [
+        "QRS"
+      ],
+      "q": [
+        "dc_qrskomplex"
+      ]
+    },
+    {
+      "b": "T-Welle",
+      "k": "befund",
+      "r": [
+        "ekg"
+      ],
+      "u": [],
+      "q": [
+        "dc_twelle"
+      ]
+    },
+    {
+      "b": "U-Welle",
+      "k": "befund",
+      "r": [
+        "ekg"
+      ],
+      "u": [],
+      "q": [
+        "dc_uwelle"
+      ]
+    },
+    {
+      "b": "PQ-Zeit",
+      "k": "befund",
+      "r": [
+        "ekg"
+      ],
+      "u": [
+        "PQ-Intervall"
+      ],
+      "q": [
+        "dc_pqzeit"
+      ]
+    },
+    {
+      "b": "QT-Zeit",
+      "k": "befund",
+      "r": [
+        "ekg"
+      ],
+      "u": [
+        "QT-Intervall",
+        "QTc"
+      ],
+      "a": [
+        "QTc"
+      ],
+      "q": [
+        "dc_qtzeit"
+      ]
+    },
+    {
+      "b": "ST-Strecke",
+      "k": "befund",
+      "r": [
+        "ekg"
+      ],
+      "u": [],
+      "q": [
+        "dc_ststrecke"
+      ]
+    },
+    {
+      "b": "ST-Hebung",
+      "k": "befund",
+      "r": [
+        "ekg",
+        "khk"
+      ],
+      "u": [
+        "ST-Streckenhebung"
+      ],
+      "q": [
+        "dc_sthebung"
+      ]
+    },
+    {
+      "b": "ST-Senkung",
+      "k": "befund",
+      "r": [
+        "ekg",
+        "khk"
+      ],
+      "u": [
+        "ST-Streckensenkung"
+      ],
+      "q": [
+        "dc_stsenkung"
+      ]
+    },
+    {
+      "b": "Erregungsrückbildungsstörung",
+      "k": "befund",
+      "r": [
+        "ekg"
+      ],
+      "u": [
+        "Repolarisationsstörung"
+      ],
+      "a": [
+        "ERBS"
+      ],
+      "q": [
+        "dc_erregungsrückbildungsstörung"
+      ]
+    },
+    {
+      "b": "Pathologische Q-Zacke",
+      "k": "befund",
+      "r": [
+        "ekg",
+        "khk"
+      ],
+      "u": [
+        "Q-Zacke",
+        "pathologisches Q"
+      ],
+      "q": [
+        "dc_qzacke"
+      ]
+    },
+    {
+      "b": "Lagetyp",
+      "k": "befund",
+      "r": [
+        "ekg"
+      ],
+      "u": [
+        "Linkstyp",
+        "Steiltyp",
+        "Indifferenztyp",
+        "Rechtstyp",
+        "überdrehter Linkstyp"
+      ],
+      "q": [
+        "dc_lagetyp"
+      ]
+    },
+    {
+      "b": "Niedervoltage",
+      "k": "befund",
+      "r": [
+        "ekg"
+      ],
+      "u": [
+        "Low Voltage"
+      ],
+      "q": [
+        "dc_niedervoltage"
+      ]
+    },
+    {
+      "b": "Sinusrhythmus",
+      "k": "befund",
+      "r": [
+        "ekg",
+        "rhythmus"
+      ],
+      "u": [],
+      "a": [
+        "SR"
+      ],
+      "q": [
+        "dc_sinusrhythmus"
+      ]
+    },
+    {
+      "b": "Sinusbradykardie",
+      "k": "befund",
+      "r": [
+        "rhythmus"
+      ],
+      "u": [
+        "langsamer Puls"
+      ],
+      "q": [
+        "dc_sinusbradykardie"
+      ]
+    },
+    {
+      "b": "Sinustachykardie",
+      "k": "befund",
+      "r": [
+        "rhythmus"
+      ],
+      "u": [
+        "schneller Puls"
+      ],
+      "q": [
+        "dc_sinustachykardie",
+        "pi_herzstiftung_b8a9cf"
+      ]
+    },
+    {
+      "b": "Bradykardie",
+      "k": "befund",
+      "r": [
+        "rhythmus"
+      ],
+      "u": [
+        "langsamer Herzschlag"
+      ],
+      "q": [
+        "dc_bradykardie",
+        "pi_herzstiftung_80966f"
+      ]
+    },
+    {
+      "b": "Linksschenkelblock",
+      "k": "befund",
+      "r": [
+        "ekg"
+      ],
+      "u": [
+        "Linksschenkel"
+      ],
+      "a": [
+        "LSB",
+        "LBBB"
+      ],
+      "q": [
+        "dc_linksschenkelblock"
+      ]
+    },
+    {
+      "b": "Rechtsschenkelblock",
+      "k": "befund",
+      "r": [
+        "ekg"
+      ],
+      "u": [
+        "Rechtsschenkel"
+      ],
+      "a": [
+        "RSB",
+        "RBBB"
+      ],
+      "q": [
+        "dc_rechtsschenkelblock"
+      ]
+    },
+    {
+      "b": "Linksanteriorer Hemiblock",
+      "k": "befund",
+      "r": [
+        "ekg"
+      ],
+      "u": [
+        "Hemiblock"
+      ],
+      "a": [
+        "LAH"
+      ],
+      "q": [
+        "dc_linksanteriorer_hemiblock"
+      ]
+    },
+    {
+      "b": "AV-Block",
+      "k": "erkrankung",
+      "r": [
+        "ekg",
+        "rhythmus"
+      ],
+      "u": [
+        "AV-Block ersten Grades",
+        "Wenckebach",
+        "Mobitz",
+        "totaler AV-Block"
+      ],
+      "a": [
+        "AV-Block I°",
+        "AV-Block II°",
+        "AV-Block III°"
+      ],
+      "q": [
+        "dc_avblock"
+      ]
+    },
+    {
+      "b": "Extrasystole",
+      "k": "befund",
+      "r": [
+        "rhythmus"
+      ],
+      "u": [
+        "Herzstolpern",
+        "Stolperer",
+        "Extraschläge"
+      ],
+      "q": [
+        "dc_extrasystole",
+        "pi_herzstiftung_a1b6af"
+      ]
+    },
+    {
+      "b": "Ventrikuläre Extrasystole",
+      "k": "befund",
+      "r": [
+        "rhythmus"
+      ],
+      "u": [],
+      "a": [
+        "VES",
+        "PVC"
+      ],
+      "q": [
+        "dc_ventrikuläre_extrasystole"
+      ]
+    },
+    {
+      "b": "Supraventrikuläre Extrasystole",
+      "k": "befund",
+      "r": [
+        "rhythmus"
+      ],
+      "u": [],
+      "a": [
+        "SVES"
+      ],
+      "q": [
+        "dc_supraventrikuläre_extrasystole"
+      ]
+    },
+    {
+      "b": "Bigeminus",
+      "k": "befund",
+      "r": [
+        "rhythmus"
+      ],
+      "u": [],
+      "q": [
+        "dc_bigeminus"
+      ]
+    },
+    {
+      "b": "Couplet",
+      "k": "befund",
+      "r": [
+        "rhythmus"
+      ],
+      "u": [],
+      "q": [
+        "dc_extrasystole"
+      ]
+    },
+    {
+      "b": "Vorhofflimmern",
+      "k": "erkrankung",
+      "r": [
+        "rhythmus"
+      ],
+      "u": [
+        "Vorhofflimmern-Kontrolle",
+        "paroxysmales Vorhofflimmern",
+        "persistierendes Vorhofflimmern",
+        "permanentes Vorhofflimmern",
+        "absolute Arrhythmie"
+      ],
+      "a": [
+        "VHF",
+        "AF",
+        "AFib",
+        "pAF",
+        "TAA"
+      ],
+      "q": [
+        "dc_vorhofflimmern",
+        "katalog"
+      ]
+    },
+    {
+      "b": "Vorhofflattern",
+      "k": "erkrankung",
+      "r": [
+        "rhythmus"
+      ],
+      "u": [],
+      "a": [
+        "AFL"
+      ],
+      "q": [
+        "dc_vorhofflattern"
+      ]
+    },
+    {
+      "b": "Supraventrikuläre Tachykardie",
+      "k": "erkrankung",
+      "r": [
+        "rhythmus"
+      ],
+      "u": [],
+      "a": [
+        "SVT"
+      ],
+      "q": [
+        "dc_supraventrikuläre_tachykardie"
+      ]
+    },
+    {
+      "b": "AV-Knoten-Reentrytachykardie",
+      "k": "erkrankung",
+      "r": [
+        "rhythmus"
+      ],
+      "u": [],
+      "a": [
+        "AVNRT"
+      ],
+      "q": [
+        "dc_avknotenreentrytachykardie"
+      ]
+    },
+    {
+      "b": "Wolff-Parkinson-White-Syndrom",
+      "k": "erkrankung",
+      "r": [
+        "rhythmus"
+      ],
+      "u": [
+        "WPW-Syndrom"
+      ],
+      "a": [
+        "WPW",
+        "AVRT"
+      ],
+      "q": [
+        "dc_wolffparkinsonwhitesyndrom"
+      ]
+    },
+    {
+      "b": "Ventrikuläre Tachykardie",
+      "k": "erkrankung",
+      "r": [
+        "rhythmus"
+      ],
+      "u": [
+        "Kammertachykardie"
+      ],
+      "a": [
+        "VT"
+      ],
+      "q": [
+        "dc_ventrikuläre_tachykardie"
+      ]
+    },
+    {
+      "b": "Kammerflimmern",
+      "k": "erkrankung",
+      "r": [
+        "rhythmus"
+      ],
+      "u": [],
+      "a": [
+        "VF"
+      ],
+      "q": [
+        "dc_kammerflimmern"
+      ]
+    },
+    {
+      "b": "Torsade de pointes",
+      "k": "erkrankung",
+      "r": [
+        "rhythmus"
+      ],
+      "u": [
+        "Torsade"
+      ],
+      "q": [
+        "dc_torsade_de_pointes"
+      ]
+    },
+    {
+      "b": "Long-QT-Syndrom",
+      "k": "erkrankung",
+      "r": [
+        "rhythmus"
+      ],
+      "u": [
+        "QT-Verlängerung"
+      ],
+      "a": [
+        "LQTS"
+      ],
+      "q": [
+        "dc_longqtsyndrom"
+      ]
+    },
+    {
+      "b": "Brugada-Syndrom",
+      "k": "erkrankung",
+      "r": [
+        "rhythmus"
+      ],
+      "u": [],
+      "q": [
+        "dc_brugadasyndrom"
+      ]
+    },
+    {
+      "b": "Sick-Sinus-Syndrom",
+      "k": "erkrankung",
+      "r": [
+        "rhythmus",
+        "sm"
+      ],
+      "u": [
+        "Sinusknotensyndrom",
+        "Bradykardie-Tachykardie-Syndrom"
+      ],
+      "a": [
+        "SSS"
+      ],
+      "q": [
+        "dc_sicksinussyndrom"
+      ]
+    },
+    {
+      "b": "Asystolie",
+      "k": "befund",
+      "r": [
+        "rhythmus"
+      ],
+      "u": [
+        "Herzstillstand"
+      ],
+      "q": [
+        "dc_asystolie",
+        "pi_herzstiftung_3572d8"
+      ]
+    },
+    {
+      "b": "Herzrhythmusstörung",
+      "k": "erkrankung",
+      "r": [
+        "rhythmus"
+      ],
+      "u": [
+        "Rhythmusstörung",
+        "Arrhythmie"
+      ],
+      "q": [
+        "dc_herzrhythmusstörung"
+      ]
+    },
+    {
+      "b": "Plötzlicher Herztod",
+      "k": "erkrankung",
+      "r": [
+        "rhythmus",
+        "praev"
+      ],
+      "u": [
+        "Sekundenherztod"
+      ],
+      "q": [
+        "dc_plötzlicher_herztod"
+      ]
+    },
+    {
+      "b": "Spiroergometrie",
+      "k": "diagnostik",
+      "r": [
+        "ekg",
+        "praev"
+      ],
+      "u": [
+        "Spiro",
+        "Spiroergo"
+      ],
+      "a": [
+        "CPET"
+      ],
+      "q": [
+        "dc_spiroergometrie"
+      ]
+    },
+    {
+      "b": "Kipptischuntersuchung",
+      "k": "diagnostik",
+      "r": [
+        "erst"
+      ],
+      "u": [
+        "Kipptisch",
+        "Tilt-Test"
+      ],
+      "q": [
+        "dc_kipptischuntersuchung"
+      ]
+    },
+    {
+      "b": "Schellong-Test",
+      "k": "diagnostik",
+      "r": [
+        "rr"
+      ],
+      "u": [
+        "Stehtest"
+      ],
+      "q": [
+        "dc_schellongtest"
+      ]
+    },
+    {
+      "b": "Myokardszintigraphie",
+      "k": "diagnostik",
+      "r": [
+        "khk"
+      ],
+      "u": [
+        "Herzszintigrafie",
+        "Szinti"
+      ],
+      "a": [
+        "SPECT"
+      ],
+      "q": [
+        "dc_myokardszintigraphie"
+      ]
+    },
+    {
+      "b": "Kardio-MRT",
+      "k": "diagnostik",
+      "r": [
+        "hi",
+        "khk"
+      ],
+      "u": [
+        "Herz-MRT",
+        "Cardio-MRT"
+      ],
+      "a": [
+        "CMR"
+      ],
+      "q": [
+        "dc_kardiomrt"
+      ]
+    },
+    {
+      "b": "Koronar-CT",
+      "k": "diagnostik",
+      "r": [
+        "khk",
+        "praev"
+      ],
+      "u": [
+        "Herz-CT",
+        "CT-Koronarangiographie"
+      ],
+      "a": [
+        "CCTA"
+      ],
+      "q": [
+        "dc_kardioct",
+        "pi_herzstiftung_38e505"
+      ]
+    },
+    {
+      "b": "Calcium-Score",
+      "k": "befund",
+      "r": [
+        "khk",
+        "praev"
+      ],
+      "u": [
+        "Kalkscore",
+        "Agatston-Score"
+      ],
+      "q": [
+        "dc_agatstonscore"
+      ]
+    },
+    {
+      "b": "Herzkatheteruntersuchung",
+      "k": "diagnostik",
+      "r": [
+        "khk"
+      ],
+      "u": [
+        "Herzkatheter",
+        "Linksherzkatheter",
+        "Katheteruntersuchung"
+      ],
+      "a": [
+        "HKU",
+        "LHK"
+      ],
+      "q": [
+        "dc_herzkatheter"
+      ]
+    },
+    {
+      "b": "Koronarangiographie",
+      "k": "diagnostik",
+      "r": [
+        "khk"
+      ],
+      "u": [
+        "Koronarangiografie",
+        "Darstellung der Herzkranzgefäße"
+      ],
+      "q": [
+        "dc_koronarangiographie",
+        "pi_herzstiftung_38e505"
+      ]
+    },
+    {
+      "b": "Rechtsherzkatheter",
+      "k": "diagnostik",
+      "r": [
+        "hi"
+      ],
+      "u": [
+        "Einschwemmkatheter"
+      ],
+      "a": [
+        "RHK"
+      ],
+      "q": [
+        "dc_rechtsherzkatheter"
+      ]
+    },
+    {
+      "b": "Fraktionelle Flussreserve",
+      "k": "diagnostik",
+      "r": [
+        "khk"
+      ],
+      "u": [
+        "Druckdrahtmessung"
+      ],
+      "a": [
+        "FFR"
+      ],
+      "q": [
+        "dc_fraktionelle_flussreserve"
+      ]
+    },
+    {
+      "b": "Troponin",
+      "k": "diagnostik",
+      "r": [
+        "khk"
+      ],
+      "u": [
+        "Herzenzym",
+        "hs-Troponin"
+      ],
+      "a": [
+        "hsTnT",
+        "hsTnI"
+      ],
+      "q": [
+        "dc_troponin",
+        "pi_internistenimnetz_fb94bc"
+      ]
+    },
+    {
+      "b": "NT-proBNP",
+      "k": "diagnostik",
+      "r": [
+        "hi"
+      ],
+      "u": [
+        "BNP"
+      ],
+      "a": [
+        "NT-proBNP",
+        "BNP"
+      ],
+      "q": [
+        "dc_ntprobnp"
+      ]
+    },
+    {
+      "b": "Kreatinkinase",
+      "k": "diagnostik",
+      "r": [
+        "khk"
+      ],
+      "u": [
+        "CK",
+        "CK-MB"
+      ],
+      "a": [
+        "CK",
+        "CK-MB"
+      ],
+      "q": [
+        "dc_creatinkinase"
+      ]
+    },
+    {
+      "b": "Kalium",
+      "k": "diagnostik",
+      "r": [
+        "hi"
+      ],
+      "u": [],
+      "q": [
+        "dc_kalium"
+      ]
+    },
+    {
+      "b": "Kreatinin",
+      "k": "diagnostik",
+      "r": [
+        "hi"
+      ],
+      "u": [
+        "Nierenwert",
+        "GFR"
+      ],
+      "a": [
+        "eGFR"
+      ],
+      "q": [
+        "dc_kreatinin",
+        "pi_herzstiftung_4a4398"
+      ]
+    },
+    {
+      "b": "Herzgeräusch",
+      "k": "befund",
+      "r": [
+        "klappe",
+        "erst"
+      ],
+      "u": [],
+      "q": [
+        "dc_herzgeräusch"
+      ]
+    },
+    {
+      "b": "Auskultation",
+      "k": "diagnostik",
+      "r": [
+        "erst"
+      ],
+      "u": [
+        "Abhören"
+      ],
+      "q": [
+        "dc_auskultation"
+      ]
+    },
+    {
+      "b": "Langzeit-Blutdruckmessung",
+      "k": "diagnostik",
+      "r": [
+        "rr"
+      ],
+      "u": [
+        "Langzeit-Blutdruck anlegen",
+        "24-Stunden-Blutdruck",
+        "Langzeit-RR"
+      ],
+      "a": [
+        "ABDM",
+        "LZ-RR"
+      ],
+      "q": [
+        "dc_langzeitblutdruckmessung",
+        "katalog"
+      ]
+    },
+    {
+      "b": "Blutdruckselbstmessung",
+      "k": "diagnostik",
+      "r": [
+        "rr"
+      ],
+      "u": [
+        "Heimblutdruckmessung",
+        "zu Hause messen"
+      ],
+      "q": [
+        "dc_blutdruckmessung",
+        "pi_leitlinien_e51619"
+      ]
+    },
+    {
+      "b": "Dipper",
+      "k": "befund",
+      "r": [
+        "rr"
+      ],
+      "u": [
+        "nächtliche Absenkung",
+        "Non-Dipper",
+        "Reverse Dipper"
+      ],
+      "q": [
+        "dc_nondipper"
+      ]
+    },
+    {
+      "b": "Arterielle Hypertonie",
+      "k": "erkrankung",
+      "r": [
+        "rr"
+      ],
+      "u": [
+        "Bluthochdruck",
+        "hoher Blutdruck",
+        "Hochdruck",
+        "Hypertonie"
+      ],
+      "a": [
+        "aHT"
+      ],
+      "q": [
+        "dc_arterielle_hypertonie",
+        "nvl_hypertonie",
+        "pi_herzstiftung_a1fac9"
+      ]
+    },
+    {
+      "b": "Hypertensive Krise",
+      "k": "erkrankung",
+      "r": [
+        "rr"
+      ],
+      "u": [
+        "Blutdruckkrise",
+        "Blutdruckentgleisung",
+        "hypertensiver Notfall"
+      ],
+      "q": [
+        "dc_hypertensive_krise",
+        "pi_herzstiftung_810f07"
+      ]
+    },
+    {
+      "b": "Weißkittelhypertonie",
+      "k": "erkrankung",
+      "r": [
+        "rr"
+      ],
+      "u": [
+        "Praxishochdruck",
+        "Weißkitteleffekt"
+      ],
+      "q": [
+        "dc_weißkittelhypertonie"
+      ]
+    },
+    {
+      "b": "Hypotonie",
+      "k": "erkrankung",
+      "r": [
+        "rr"
+      ],
+      "u": [
+        "niedriger Blutdruck"
+      ],
+      "q": [
+        "dc_hypotonie",
+        "pi_herzstiftung_cf1b8c"
+      ]
+    },
+    {
+      "b": "Orthostatische Hypotonie",
+      "k": "erkrankung",
+      "r": [
+        "rr"
+      ],
+      "u": [],
+      "q": [
+        "dc_orthostatische_hypotonie"
+      ]
+    },
+    {
+      "b": "Mittlerer arterieller Druck",
+      "k": "befund",
+      "r": [
+        "rr"
+      ],
+      "u": [
+        "Mitteldruck"
+      ],
+      "a": [
+        "MAD"
+      ],
+      "q": [
+        "dc_mittlerer_arterieller_druck"
+      ]
+    },
+    {
+      "b": "Echokardiographie",
+      "k": "diagnostik",
+      "r": [
+        "echo"
+      ],
+      "u": [
+        "Echokardiografie",
+        "Echo",
+        "Herzultraschall",
+        "Herzecho"
+      ],
+      "q": [
+        "dc_echokardiographie",
+        "katalog",
+        "pi_gesund_8f500f"
+      ]
+    },
+    {
+      "b": "Transthorakale Echokardiographie",
+      "k": "diagnostik",
+      "r": [
+        "echo"
+      ],
+      "u": [],
+      "a": [
+        "TTE"
+      ],
+      "q": [
+        "dc_transthorakale_echokardiographie"
+      ]
+    },
+    {
+      "b": "Transösophageale Echokardiographie",
+      "k": "diagnostik",
+      "r": [
+        "echo",
+        "rhythmus"
+      ],
+      "u": [
+        "Schluckecho",
+        "Schluckultraschall"
+      ],
+      "a": [
+        "TEE"
+      ],
+      "q": [
+        "dc_transösophageale_echokardiographie",
+        "pi_herzstiftung_ecbc00"
+      ]
+    },
+    {
+      "b": "Stressechokardiographie",
+      "k": "diagnostik",
+      "r": [
+        "echo",
+        "khk"
+      ],
+      "u": [
+        "Stressecho",
+        "Belastungsecho"
+      ],
+      "q": [
+        "dc_stressechokardiographie"
+      ]
+    },
+    {
+      "b": "Dopplersonographie",
+      "k": "diagnostik",
+      "r": [
+        "echo",
+        "gef"
+      ],
+      "u": [
+        "Doppler",
+        "Farbdoppler"
+      ],
+      "q": [
+        "dc_dopplersonographie"
+      ]
+    },
+    {
+      "b": "Wandbewegungsstörung",
+      "k": "befund",
+      "r": [
+        "echo",
+        "khk"
+      ],
+      "u": [
+        "Hypokinesie",
+        "Akinesie",
+        "Dyskinesie"
+      ],
+      "q": [
+        "dc_wandbewegungsstörung"
+      ]
+    },
+    {
+      "b": "Linksventrikuläre Hypertrophie",
+      "k": "befund",
+      "r": [
+        "echo",
+        "rr"
+      ],
+      "u": [
+        "verdickter Herzmuskel",
+        "Herzmuskelverdickung"
+      ],
+      "a": [
+        "LVH"
+      ],
+      "q": [
+        "dc_linksventrikuläre_hypertrophie"
+      ]
+    },
+    {
+      "b": "Diastolische Dysfunktion",
+      "k": "befund",
+      "r": [
+        "echo",
+        "hi"
+      ],
+      "u": [
+        "Relaxationsstörung"
+      ],
+      "q": [
+        "dc_diastolische_herzinsuffizienz"
+      ]
+    },
+    {
+      "b": "TAPSE",
+      "k": "befund",
+      "r": [
+        "echo"
+      ],
+      "u": [],
+      "a": [
+        "TAPSE"
+      ],
+      "q": [
+        "dc_tapse"
+      ]
+    },
+    {
+      "b": "Klappenöffnungsfläche",
+      "k": "befund",
+      "r": [
+        "echo",
+        "klappe"
+      ],
+      "u": [],
+      "a": [
+        "KÖF"
+      ],
+      "q": [
+        "dc_aortenklappenstenose"
+      ]
+    },
+    {
+      "b": "Perikarderguss",
+      "k": "befund",
+      "r": [
+        "echo"
+      ],
+      "u": [
+        "Wasser im Herzbeutel",
+        "Herzbeutelerguss"
+      ],
+      "q": [
+        "dc_perikarderguss"
+      ]
+    },
+    {
+      "b": "Aortenklappenstenose",
+      "k": "erkrankung",
+      "r": [
+        "klappe",
+        "echo"
+      ],
+      "u": [
+        "verengte Aortenklappe",
+        "verkalkte Herzklappe",
+        "Aortenstenose"
+      ],
+      "a": [
+        "AS"
+      ],
+      "q": [
+        "dc_aortenklappenstenose",
+        "pi_herzstiftung_8c8d07"
+      ]
+    },
+    {
+      "b": "Aortenklappeninsuffizienz",
+      "k": "erkrankung",
+      "r": [
+        "klappe",
+        "echo"
+      ],
+      "u": [
+        "undichte Aortenklappe",
+        "Aorteninsuffizienz"
+      ],
+      "a": [
+        "AI"
+      ],
+      "q": [
+        "dc_aortenklappeninsuffizienz"
+      ]
+    },
+    {
+      "b": "Mitralklappeninsuffizienz",
+      "k": "erkrankung",
+      "r": [
+        "klappe",
+        "echo"
+      ],
+      "u": [
+        "undichte Mitralklappe",
+        "Mitralinsuffizienz"
+      ],
+      "a": [
+        "MI"
+      ],
+      "q": [
+        "dc_mitralklappeninsuffizienz",
+        "pi_gesund_4aec66"
+      ]
+    },
+    {
+      "b": "Mitralklappenstenose",
+      "k": "erkrankung",
+      "r": [
+        "klappe",
+        "echo"
+      ],
+      "u": [
+        "Mitralstenose"
+      ],
+      "a": [
+        "MS"
+      ],
+      "q": [
+        "dc_mitralklappenstenose"
+      ]
+    },
+    {
+      "b": "Mitralklappenprolaps",
+      "k": "erkrankung",
+      "r": [
+        "klappe",
+        "echo"
+      ],
+      "u": [
+        "Mitralprolaps"
+      ],
+      "q": [
+        "dc_mitralklappenprolaps"
+      ]
+    },
+    {
+      "b": "Trikuspidalklappeninsuffizienz",
+      "k": "erkrankung",
+      "r": [
+        "klappe",
+        "echo"
+      ],
+      "u": [
+        "Trikuspidalinsuffizienz"
+      ],
+      "a": [
+        "TI"
+      ],
+      "q": [
+        "dc_trikuspidalinsuffizienz"
+      ]
+    },
+    {
+      "b": "Endokarditis",
+      "k": "erkrankung",
+      "r": [
+        "klappe"
+      ],
+      "u": [
+        "Herzinnenhautentzündung",
+        "Herzklappenentzündung"
+      ],
+      "q": [
+        "dc_endokarditis",
+        "pi_internistenimnetz_1d08d2"
+      ]
+    },
+    {
+      "b": "Aortenklappenersatz",
+      "k": "behandlung",
+      "r": [
+        "klappe"
+      ],
+      "u": [
+        "Klappenersatz",
+        "Klappen-OP"
+      ],
+      "a": [
+        "AKE"
+      ],
+      "q": [
+        "dc_aortenklappenersatz"
+      ]
+    },
+    {
+      "b": "Transkatheter-Aortenklappenimplantation",
+      "k": "behandlung",
+      "r": [
+        "klappe"
+      ],
+      "u": [],
+      "a": [
+        "TAVI",
+        "TAVR"
+      ],
+      "q": [
+        "dc_transkatheteraortenklappenimplantation"
+      ]
+    },
+    {
+      "b": "MitraClip",
+      "k": "behandlung",
+      "r": [
+        "klappe"
+      ],
+      "u": [
+        "Clip",
+        "Mitralklappen-Clip"
+      ],
+      "a": [
+        "TEER"
+      ],
+      "q": [
+        "dc_mitraclip"
+      ]
+    },
+    {
+      "b": "Mechanische Herzklappe",
+      "k": "material",
+      "r": [
+        "klappe"
+      ],
+      "u": [
+        "Kunstklappe",
+        "mechanische Klappe"
+      ],
+      "q": [
+        "dc_herzklappenprothese",
+        "pi_herzstiftung_cfa840"
+      ]
+    },
+    {
+      "b": "Biologische Herzklappe",
+      "k": "material",
+      "r": [
+        "klappe"
+      ],
+      "u": [
+        "Bioklappe",
+        "Schweineklappe"
+      ],
+      "q": [
+        "dc_herzklappenprothese",
+        "pi_herzstiftung_ecbc00"
+      ]
+    },
+    {
+      "b": "Persistierendes Foramen ovale",
+      "k": "erkrankung",
+      "r": [
+        "klappe"
+      ],
+      "u": [
+        "offenes Foramen ovale",
+        "Loch im Herzen"
+      ],
+      "a": [
+        "PFO"
+      ],
+      "q": [
+        "dc_persistierendes_foramen_ovale"
+      ]
+    },
+    {
+      "b": "Vorhofseptumdefekt",
+      "k": "erkrankung",
+      "r": [
+        "klappe"
+      ],
+      "u": [
+        "Loch in der Vorhofscheidewand"
+      ],
+      "a": [
+        "ASD"
+      ],
+      "q": [
+        "dc_vorhofseptumdefekt"
+      ]
+    },
+    {
+      "b": "Ventrikelseptumdefekt",
+      "k": "erkrankung",
+      "r": [
+        "klappe"
+      ],
+      "u": [
+        "Loch in der Kammerscheidewand"
+      ],
+      "a": [
+        "VSD"
+      ],
+      "q": [
+        "dc_ventrikelseptumdefekt",
+        "pi_herzstiftung_3e380b"
+      ]
+    },
+    {
+      "b": "Angeborener Herzfehler",
+      "k": "erkrankung",
+      "r": [
+        "klappe"
+      ],
+      "u": [
+        "Herzfehler"
+      ],
+      "a": [
+        "EMAH"
+      ],
+      "q": [
+        "dc_angeborener_herzfehler"
+      ]
+    },
+    {
+      "b": "Herzinsuffizienz",
+      "k": "erkrankung",
+      "r": [
+        "hi"
+      ],
+      "u": [
+        "Herzschwäche",
+        "Herzmuskelschwäche",
+        "schwaches Herz"
+      ],
+      "a": [
+        "HI"
+      ],
+      "q": [
+        "dc_herzinsuffizienz",
+        "nvl_hi",
+        "pi_herzstiftung_37e1e7",
+        "pi_herzstiftung_28505b"
+      ]
+    },
+    {
+      "b": "HFrEF",
+      "k": "erkrankung",
+      "r": [
+        "hi"
+      ],
+      "u": [
+        "Herzinsuffizienz mit reduzierter Ejektionsfraktion"
+      ],
+      "a": [
+        "HFrEF"
+      ],
+      "q": [
+        "dc_hfref",
+        "pi_internistenimnetz_21796f"
+      ]
+    },
+    {
+      "b": "HFpEF",
+      "k": "erkrankung",
+      "r": [
+        "hi"
+      ],
+      "u": [
+        "Herzinsuffizienz mit erhaltener Ejektionsfraktion"
+      ],
+      "a": [
+        "HFpEF"
+      ],
+      "q": [
+        "dc_hfpef"
+      ]
+    },
+    {
+      "b": "HFmrEF",
+      "k": "erkrankung",
+      "r": [
+        "hi"
+      ],
+      "u": [
+        "Herzinsuffizienz mit leicht reduzierter Ejektionsfraktion",
+        "mid-range"
+      ],
+      "a": [
+        "HFmrEF",
+        "HFmEF"
+      ],
+      "q": [
+        "wp_herzinsuffizienz",
+        "nvl_hi"
+      ]
+    },
+    {
+      "b": "NYHA-Klassifikation",
+      "k": "befund",
+      "r": [
+        "hi"
+      ],
+      "u": [
+        "NYHA-Stadium",
+        "NYHA eins",
+        "NYHA zwei",
+        "NYHA drei",
+        "NYHA vier"
+      ],
+      "a": [
+        "NYHA I–IV"
+      ],
+      "q": [
+        "dc_nyhaklassifikation"
+      ]
+    },
+    {
+      "b": "Linksherzinsuffizienz",
+      "k": "erkrankung",
+      "r": [
+        "hi"
+      ],
+      "u": [],
+      "q": [
+        "dc_linksherzinsuffizienz"
+      ]
+    },
+    {
+      "b": "Rechtsherzinsuffizienz",
+      "k": "erkrankung",
+      "r": [
+        "hi"
+      ],
+      "u": [],
+      "q": [
+        "dc_rechtsherzinsuffizienz"
+      ]
+    },
+    {
+      "b": "Kardiale Dekompensation",
+      "k": "erkrankung",
+      "r": [
+        "hi"
+      ],
+      "u": [
+        "Dekompensation",
+        "entgleiste Herzschwäche"
+      ],
+      "q": [
+        "dc_dekompensation",
+        "pi_herzstiftung_1e56dd"
+      ]
+    },
+    {
+      "b": "Ödem",
+      "k": "symptom",
+      "r": [
+        "hi"
+      ],
+      "u": [
+        "Wasser in den Beinen",
+        "geschwollene Beine",
+        "dicke Beine",
+        "Wassereinlagerungen",
+        "Beinödeme"
+      ],
+      "q": [
+        "dc_ödem",
+        "katalog",
+        "pi_herzstiftung_ecbc00",
+        "pi_herzstiftung_dcca62",
+        "pi_leitlinien_a14738"
+      ]
+    },
+    {
+      "b": "Lungenödem",
+      "k": "erkrankung",
+      "r": [
+        "hi"
+      ],
+      "u": [
+        "Wasser in der Lunge"
+      ],
+      "q": [
+        "dc_lungenödem",
+        "pi_internistenimnetz_b5aa8f"
+      ]
+    },
+    {
+      "b": "Dyspnoe",
+      "k": "symptom",
+      "r": [
+        "hi",
+        "erst"
+      ],
+      "u": [
+        "Luftnot",
+        "Atemnot",
+        "Kurzatmigkeit",
+        "kurzatmig"
+      ],
+      "q": [
+        "dc_dyspnoe",
+        "pi_atemwegsliga_a111f2"
+      ]
+    },
+    {
+      "b": "Belastungsdyspnoe",
+      "k": "symptom",
+      "r": [
+        "hi"
+      ],
+      "u": [
+        "Luftnot beim Treppensteigen",
+        "Atemnot bei Belastung"
+      ],
+      "q": [
+        "dc_belastungsdyspnoe"
+      ]
+    },
+    {
+      "b": "Orthopnoe",
+      "k": "symptom",
+      "r": [
+        "hi"
+      ],
+      "u": [
+        "kann nicht flach liegen"
+      ],
+      "q": [
+        "dc_orthopnoe"
+      ]
+    },
+    {
+      "b": "Paroxysmale nächtliche Dyspnoe",
+      "k": "symptom",
+      "r": [
+        "hi"
+      ],
+      "u": [
+        "nächtliche Atemnot"
+      ],
+      "a": [
+        "PND"
+      ],
+      "q": [
+        "dc_asthma_cardiale"
+      ]
+    },
+    {
+      "b": "Nykturie",
+      "k": "symptom",
+      "r": [
+        "hi"
+      ],
+      "u": [
+        "nachts Wasserlassen"
+      ],
+      "q": [
+        "dc_nykturie"
+      ]
+    },
+    {
+      "b": "Pleuraerguss",
+      "k": "befund",
+      "r": [
+        "hi"
+      ],
+      "u": [],
+      "q": [
+        "dc_pleuraerguss"
+      ]
+    },
+    {
+      "b": "Kardiomyopathie",
+      "k": "erkrankung",
+      "r": [
+        "hi"
+      ],
+      "u": [
+        "Herzmuskelerkrankung"
+      ],
+      "a": [
+        "CMP"
+      ],
+      "q": [
+        "dc_kardiomyopathie",
+        "pi_herzstiftung_70b1db"
+      ]
+    },
+    {
+      "b": "Dilatative Kardiomyopathie",
+      "k": "erkrankung",
+      "r": [
+        "hi"
+      ],
+      "u": [
+        "vergrößertes Herz",
+        "Herzvergrößerung"
+      ],
+      "a": [
+        "DCM"
+      ],
+      "q": [
+        "dc_dilatative_kardiomyopathie",
+        "pi_herzstiftung_cc66a4"
+      ]
+    },
+    {
+      "b": "Hypertrophe Kardiomyopathie",
+      "k": "erkrankung",
+      "r": [
+        "hi"
+      ],
+      "u": [
+        "HOCM"
+      ],
+      "a": [
+        "HCM",
+        "HOCM"
+      ],
+      "q": [
+        "dc_hypertrophe_kardiomyopathie"
+      ]
+    },
+    {
+      "b": "Tako-Tsubo-Kardiomyopathie",
+      "k": "erkrankung",
+      "r": [
+        "hi"
+      ],
+      "u": [
+        "Broken-Heart-Syndrom",
+        "Stress-Kardiomyopathie"
+      ],
+      "q": [
+        "dc_takotsubokardiomyopathie"
+      ]
+    },
+    {
+      "b": "Kardiale Amyloidose",
+      "k": "erkrankung",
+      "r": [
+        "hi"
+      ],
+      "u": [
+        "Amyloidose",
+        "ATTR"
+      ],
+      "q": [
+        "dc_kardiale_amyloidose"
+      ]
+    },
+    {
+      "b": "Myokarditis",
+      "k": "erkrankung",
+      "r": [
+        "hi"
+      ],
+      "u": [
+        "Herzmuskelentzündung"
+      ],
+      "q": [
+        "dc_myokarditis"
+      ]
+    },
+    {
+      "b": "Perikarditis",
+      "k": "erkrankung",
+      "r": [
+        "hi"
+      ],
+      "u": [
+        "Herzbeutelentzündung"
+      ],
+      "q": [
+        "dc_perikarditis"
+      ]
+    },
+    {
+      "b": "Herztransplantation",
+      "k": "behandlung",
+      "r": [
+        "hi"
+      ],
+      "u": [
+        "Herz-Transplantation"
+      ],
+      "a": [
+        "HTX"
+      ],
+      "q": [
+        "dc_herztransplantation"
+      ]
+    },
+    {
+      "b": "Linksventrikuläres Unterstützungssystem",
+      "k": "behandlung",
+      "r": [
+        "hi"
+      ],
+      "u": [
+        "Kunstherz"
+      ],
+      "a": [
+        "LVAD"
+      ],
+      "q": [
+        "dc_ventricular_assist_device"
+      ]
+    },
+    {
+      "b": "Pulmonale Hypertonie",
+      "k": "erkrankung",
+      "r": [
+        "hi",
+        "echo"
+      ],
+      "u": [
+        "Lungenhochdruck",
+        "Lungenbluthochdruck"
+      ],
+      "a": [
+        "PH"
+      ],
+      "q": [
+        "dc_pulmonale_hypertonie"
+      ]
+    },
+    {
+      "b": "Systolischer pulmonalarterieller Druck",
+      "k": "befund",
+      "r": [
+        "echo"
+      ],
+      "u": [
+        "Lungendruck"
+      ],
+      "a": [
+        "sPAP"
+      ],
+      "q": [
+        "dc_pulmonalarteriendruck"
+      ]
+    },
+    {
+      "b": "Koronare Herzkrankheit",
+      "k": "erkrankung",
+      "r": [
+        "khk"
+      ],
+      "u": [
+        "KHK",
+        "Verkalkung der Herzkranzgefäße",
+        "verengte Herzkranzgefäße"
+      ],
+      "a": [
+        "KHK",
+        "1-GE",
+        "2-GE",
+        "3-GE"
+      ],
+      "q": [
+        "dc_koronare_herzkrankheit",
+        "nvl_khk",
+        "pi_herzstiftung_9a3706",
+        "pi_herzstiftung_aba8c0"
+      ]
+    },
+    {
+      "b": "Angina pectoris",
+      "k": "symptom",
+      "r": [
+        "khk"
+      ],
+      "u": [
+        "Brustenge",
+        "Engegefühl in der Brust",
+        "Druck auf der Brust",
+        "Herzenge"
+      ],
+      "a": [
+        "AP",
+        "sAP",
+        "iAP"
+      ],
+      "q": [
+        "dc_angina_pectoris",
+        "pi_herzstiftung_099390",
+        "pi_herzstiftung_fefd1b"
+      ]
+    },
+    {
+      "b": "Instabile Angina pectoris",
+      "k": "erkrankung",
+      "r": [
+        "khk"
+      ],
+      "u": [],
+      "q": [
+        "dc_instabile_angina_pectoris"
+      ]
+    },
+    {
+      "b": "Akutes Koronarsyndrom",
+      "k": "erkrankung",
+      "r": [
+        "khk"
+      ],
+      "u": [],
+      "a": [
+        "ACS"
+      ],
+      "q": [
+        "dc_akutes_koronarsyndrom"
+      ]
+    },
+    {
+      "b": "Myokardinfarkt",
+      "k": "erkrankung",
+      "r": [
+        "khk"
+      ],
+      "u": [
+        "Herzinfarkt",
+        "Infarkt"
+      ],
+      "a": [
+        "MI"
+      ],
+      "q": [
+        "dc_myokardinfarkt"
+      ]
+    },
+    {
+      "b": "STEMI",
+      "k": "erkrankung",
+      "r": [
+        "khk"
+      ],
+      "u": [
+        "ST-Hebungsinfarkt"
+      ],
+      "a": [
+        "STEMI"
+      ],
+      "q": [
+        "dc_stemi"
+      ]
+    },
+    {
+      "b": "NSTEMI",
+      "k": "erkrankung",
+      "r": [
+        "khk"
+      ],
+      "u": [
+        "Nicht-ST-Hebungsinfarkt"
+      ],
+      "a": [
+        "NSTEMI"
+      ],
+      "q": [
+        "dc_nstemi"
+      ]
+    },
+    {
+      "b": "Koronarstenose",
+      "k": "befund",
+      "r": [
+        "khk"
+      ],
+      "u": [
+        "Engstelle"
+      ],
+      "q": [
+        "dc_koronarstenose",
+        "pi_herzstiftung_43da23"
+      ]
+    },
+    {
+      "b": "Atherosklerose",
+      "k": "erkrankung",
+      "r": [
+        "khk",
+        "gef"
+      ],
+      "u": [
+        "Arterienverkalkung",
+        "Arteriosklerose",
+        "Gefäßverkalkung"
+      ],
+      "q": [
+        "dc_atherosklerose",
+        "pi_gesund_80acf5"
+      ]
+    },
+    {
+      "b": "Plaque",
+      "k": "befund",
+      "r": [
+        "khk",
+        "gef"
+      ],
+      "u": [
+        "Ablagerung",
+        "Kalkablagerung"
+      ],
+      "q": [
+        "dc_plaque",
+        "pi_herzstiftung_9a3706"
+      ]
+    },
+    {
+      "b": "Perkutane Koronarintervention",
+      "k": "behandlung",
+      "r": [
+        "khk"
+      ],
+      "u": [
+        "Ballondilatation",
+        "Aufdehnung",
+        "PTCA"
+      ],
+      "a": [
+        "PCI",
+        "PTCA"
+      ],
+      "q": [
+        "dc_perkutane_koronarintervention",
+        "pi_internistenimnetz_c46051"
+      ]
+    },
+    {
+      "b": "Stent",
+      "k": "material",
+      "r": [
+        "khk"
+      ],
+      "u": [
+        "Gefäßstütze"
+      ],
+      "q": [
+        "dc_stent"
+      ]
+    },
+    {
+      "b": "Drug-eluting Stent",
+      "k": "material",
+      "r": [
+        "khk"
+      ],
+      "u": [
+        "medikamentenbeschichteter Stent",
+        "beschichteter Stent"
+      ],
+      "a": [
+        "DES"
+      ],
+      "q": [
+        "dc_drugeluting_stent"
+      ]
+    },
+    {
+      "b": "In-Stent-Restenose",
+      "k": "erkrankung",
+      "r": [
+        "khk"
+      ],
+      "u": [
+        "Wiederverengung im Stent"
+      ],
+      "a": [
+        "ISR"
+      ],
+      "q": [
+        "dc_restenose"
+      ]
+    },
+    {
+      "b": "Stentthrombose",
+      "k": "erkrankung",
+      "r": [
+        "khk"
+      ],
+      "u": [],
+      "q": [
+        "dc_stentthrombose"
+      ]
+    },
+    {
+      "b": "Aortokoronarer Venenbypass",
+      "k": "behandlung",
+      "r": [
+        "khk"
+      ],
+      "u": [
+        "Bypass",
+        "Bypass-OP",
+        "Herz-Bypass"
+      ],
+      "a": [
+        "ACVB",
+        "CABG"
+      ],
+      "q": [
+        "dc_aortokoronarer_bypass"
+      ]
+    },
+    {
+      "b": "Kardiale Rehabilitation",
+      "k": "behandlung",
+      "r": [
+        "khk",
+        "hi"
+      ],
+      "u": [
+        "Reha",
+        "Herz-Reha",
+        "Anschlussheilbehandlung"
+      ],
+      "a": [
+        "AHB"
+      ],
+      "q": [
+        "dc_anschlussheilbehandlung",
+        "pi_herzstiftung_ecbc00"
+      ]
+    },
+    {
+      "b": "Herzsportgruppe",
+      "k": "behandlung",
+      "r": [
+        "khk",
+        "hi"
+      ],
+      "u": [
+        "Herzsport",
+        "Herzgruppe"
+      ],
+      "q": [
+        "pi_herzstiftung_1ca751"
+      ]
+    },
+    {
+      "b": "Herzschrittmacher",
+      "k": "instrument",
+      "r": [
+        "sm"
+      ],
+      "u": [
+        "Schrittmacher",
+        "Schrittmacher-Kontrolle"
+      ],
+      "a": [
+        "SM",
+        "PM"
+      ],
+      "q": [
+        "dc_herzschrittmacher",
+        "katalog"
+      ]
+    },
+    {
+      "b": "Einkammerschrittmacher",
+      "k": "instrument",
+      "r": [
+        "sm"
+      ],
+      "u": [
+        "Einkammer"
+      ],
+      "a": [
+        "VVI",
+        "AAI"
+      ],
+      "q": [
+        "wp_herzschrittmacher"
+      ]
+    },
+    {
+      "b": "Zweikammerschrittmacher",
+      "k": "instrument",
+      "r": [
+        "sm"
+      ],
+      "u": [
+        "Zweikammer"
+      ],
+      "a": [
+        "DDD"
+      ],
+      "q": [
+        "wp_herzschrittmacher"
+      ]
+    },
+    {
+      "b": "Schrittmacherkontrolle",
+      "k": "diagnostik",
+      "r": [
+        "sm"
+      ],
+      "u": [
+        "Abfrage",
+        "Schrittmacherabfrage"
+      ],
+      "q": [
+        "dc_herzschrittmacher"
+      ]
+    },
+    {
+      "b": "Implantierbarer Kardioverter-Defibrillator",
+      "k": "instrument",
+      "r": [
+        "sm"
+      ],
+      "u": [
+        "ICD-Kontrolle",
+        "Defi",
+        "Defibrillator"
+      ],
+      "a": [
+        "ICD"
+      ],
+      "q": [
+        "dc_implantierbarer_kardioverterdefibrillator",
+        "katalog"
+      ]
+    },
+    {
+      "b": "Kardiale Resynchronisationstherapie",
+      "k": "behandlung",
+      "r": [
+        "sm",
+        "hi"
+      ],
+      "u": [
+        "Dreikammerschrittmacher",
+        "biventrikulärer Schrittmacher"
+      ],
+      "a": [
+        "CRT",
+        "CRT-D",
+        "CRT-P"
+      ],
+      "q": [
+        "dc_kardiale_resynchronisationstherapie",
+        "pi_herzstiftung_518bd2"
+      ]
+    },
+    {
+      "b": "Aggregatwechsel",
+      "k": "behandlung",
+      "r": [
+        "sm"
+      ],
+      "u": [
+        "Batteriewechsel",
+        "Schrittmacherwechsel"
+      ],
+      "q": [
+        "dc_herzschrittmacher",
+        "pi_herzstiftung_e93663"
+      ]
+    },
+    {
+      "b": "Schrittmachersonde",
+      "k": "material",
+      "r": [
+        "sm"
+      ],
+      "u": [
+        "Sonde",
+        "Elektrode"
+      ],
+      "q": [
+        "dc_schrittmachersonde"
+      ]
+    },
+    {
+      "b": "Leadless Pacemaker",
+      "k": "instrument",
+      "r": [
+        "sm"
+      ],
+      "u": [
+        "kabelloser Schrittmacher",
+        "Micra"
+      ],
+      "q": [
+        "wp_herzschrittmacher"
+      ]
+    },
+    {
+      "b": "Tragbarer Kardioverter-Defibrillator",
+      "k": "instrument",
+      "r": [
+        "sm"
+      ],
+      "u": [
+        "Defi-Weste",
+        "LifeVest"
+      ],
+      "a": [
+        "WCD"
+      ],
+      "q": [
+        "dc_defibrillatorweste"
+      ]
+    },
+    {
+      "b": "Telemonitoring",
+      "k": "diagnostik",
+      "r": [
+        "sm",
+        "hi"
+      ],
+      "u": [
+        "Fernabfrage",
+        "Home Monitoring",
+        "Fernüberwachung"
+      ],
+      "q": [
+        "dc_telemonitoring"
+      ]
+    },
+    {
+      "b": "Schrittmachersyndrom",
+      "k": "erkrankung",
+      "r": [
+        "sm"
+      ],
+      "u": [],
+      "q": [
+        "dc_schrittmachersyndrom"
+      ]
+    },
+    {
+      "b": "Elektrische Kardioversion",
+      "k": "behandlung",
+      "r": [
+        "rhythmus"
+      ],
+      "u": [
+        "Kardioversion",
+        "Elektroschock"
+      ],
+      "a": [
+        "EKV"
+      ],
+      "q": [
+        "dc_elektrische_kardioversion"
+      ]
+    },
+    {
+      "b": "Defibrillation",
+      "k": "behandlung",
+      "r": [
+        "rhythmus"
+      ],
+      "u": [
+        "Schock",
+        "Defibrillieren"
+      ],
+      "q": [
+        "dc_defibrillation"
+      ]
+    },
+    {
+      "b": "Katheterablation",
+      "k": "behandlung",
+      "r": [
+        "rhythmus"
+      ],
+      "u": [
+        "Ablation",
+        "Verödung",
+        "Veröden"
+      ],
+      "q": [
+        "dc_katheterablation",
+        "pi_herzstiftung_38c1e1"
+      ]
+    },
+    {
+      "b": "Pulmonalvenenisolation",
+      "k": "behandlung",
+      "r": [
+        "rhythmus"
+      ],
+      "u": [
+        "Isolation der Lungenvenen"
+      ],
+      "a": [
+        "PVI"
+      ],
+      "q": [
+        "dc_pulmonalvenenisolation"
+      ]
+    },
+    {
+      "b": "Kryoablation",
+      "k": "behandlung",
+      "r": [
+        "rhythmus"
+      ],
+      "u": [
+        "Kryo",
+        "Kälteablation",
+        "Vereisung"
+      ],
+      "q": [
+        "dc_kryoablation"
+      ]
+    },
+    {
+      "b": "Vorhofohrverschluss",
+      "k": "behandlung",
+      "r": [
+        "rhythmus"
+      ],
+      "u": [
+        "LAA-Verschluss",
+        "Vorhofohr-Okkluder"
+      ],
+      "a": [
+        "LAAC"
+      ],
+      "q": [
+        "dc_vorhofohrverschluss"
+      ]
+    },
+    {
+      "b": "PFO-Verschluss",
+      "k": "behandlung",
+      "r": [
+        "klappe"
+      ],
+      "u": [
+        "Schirmchen",
+        "Okkluder"
+      ],
+      "q": [
+        "dc_persistierendes_foramen_ovale",
+        "pi_herzstiftung_898d0e"
+      ]
+    },
+    {
+      "b": "CHA2DS2-VASc-Score",
+      "k": "befund",
+      "r": [
+        "rhythmus"
+      ],
+      "u": [
+        "CHA2DS2-VASc"
+      ],
+      "q": [
+        "dc_cha2ds2vascscore"
+      ]
+    },
+    {
+      "b": "HAS-BLED-Score",
+      "k": "befund",
+      "r": [
+        "rhythmus"
+      ],
+      "u": [],
+      "q": [
+        "dc_hasbledscore"
+      ]
+    },
+    {
+      "b": "Kardiopulmonale Reanimation",
+      "k": "behandlung",
+      "r": [
+        "rhythmus"
+      ],
+      "u": [
+        "Wiederbelebung",
+        "Herzdruckmassage"
+      ],
+      "a": [
+        "CPR"
+      ],
+      "q": [
+        "dc_kardiopulmonale_reanimation"
+      ]
+    },
+    {
+      "b": "Palpitation",
+      "k": "symptom",
+      "r": [
+        "erst",
+        "rhythmus"
+      ],
+      "u": [
+        "Herzklopfen",
+        "Herzstolpern",
+        "Herzrasen",
+        "Herzflattern"
+      ],
+      "q": [
+        "dc_palpitation",
+        "pi_herzstiftung_9835a1"
+      ]
+    },
+    {
+      "b": "Synkope",
+      "k": "symptom",
+      "r": [
+        "erst",
+        "rhythmus"
+      ],
+      "u": [
+        "Ohnmacht",
+        "umgekippt",
+        "ohnmächtig"
+      ],
+      "q": [
+        "dc_synkope",
+        "pi_herzstiftung_8f2928"
+      ]
+    },
+    {
+      "b": "Präsynkope",
+      "k": "symptom",
+      "r": [
+        "erst"
+      ],
+      "u": [
+        "Schwarzwerden vor Augen",
+        "fast ohnmächtig"
+      ],
+      "q": [
+        "dc_präsynkope"
+      ]
+    },
+    {
+      "b": "Schwindel",
+      "k": "symptom",
+      "r": [
+        "erst"
+      ],
+      "u": [
+        "schwindelig"
+      ],
+      "q": [
+        "dc_schwindel",
+        "pi_herzstiftung_a81b33"
+      ]
+    },
+    {
+      "b": "Zyanose",
+      "k": "symptom",
+      "r": [
+        "hi"
+      ],
+      "u": [
+        "blaue Lippen",
+        "Blaufärbung"
+      ],
+      "q": [
+        "dc_zyanose",
+        "pi_herzstiftung_9c90fe"
+      ]
+    },
+    {
+      "b": "Leistungsminderung",
+      "k": "symptom",
+      "r": [
+        "hi"
+      ],
+      "u": [
+        "Leistungsknick",
+        "nicht mehr belastbar",
+        "schlapp"
+      ],
+      "q": [
+        "dc_leistungsminderung",
+        "pi_herzstiftung_ecbc00"
+      ]
+    },
+    {
+      "b": "Schwitzen",
+      "k": "symptom",
+      "r": [
+        "khk"
+      ],
+      "u": [
+        "Kaltschweißigkeit",
+        "kalter Schweiß"
+      ],
+      "q": [
+        "dc_hyperhidrose"
+      ]
+    },
+    {
+      "b": "Karotisstenose",
+      "k": "erkrankung",
+      "r": [
+        "gef"
+      ],
+      "u": [
+        "Verengung der Halsschlagader",
+        "verkalkte Halsschlagader"
+      ],
+      "q": [
+        "dc_karotisstenose",
+        "pi_gefaesschirurgie_191cfd"
+      ]
+    },
+    {
+      "b": "Arteria carotis communis",
+      "k": "anatomie",
+      "r": [
+        "gef"
+      ],
+      "u": [
+        "Halsschlagader",
+        "Karotis",
+        "Carotis"
+      ],
+      "a": [
+        "ACC"
+      ],
+      "q": [
+        "dc_arteria_carotis_communis"
+      ]
+    },
+    {
+      "b": "Carotis-Duplex",
+      "k": "diagnostik",
+      "r": [
+        "gef"
+      ],
+      "u": [
+        "Carotis-Duplex",
+        "Ultraschall der Halsschlagader",
+        "Karotis-Doppler"
+      ],
+      "q": [
+        "dc_duplexsonographie",
+        "katalog"
+      ]
+    },
+    {
+      "b": "Intima-Media-Dicke",
+      "k": "befund",
+      "r": [
+        "gef",
+        "praev"
+      ],
+      "u": [],
+      "a": [
+        "IMT"
+      ],
+      "q": [
+        "dc_intimamediadicke"
+      ]
+    },
+    {
+      "b": "Bauchaortenaneurysma",
+      "k": "erkrankung",
+      "r": [
+        "gef"
+      ],
+      "u": [
+        "Aussackung der Bauchschlagader"
+      ],
+      "a": [
+        "BAA",
+        "AAA"
+      ],
+      "q": [
+        "dc_bauchaortenaneurysma"
+      ]
+    },
+    {
+      "b": "Bauchaorta-Screening",
+      "k": "diagnostik",
+      "r": [
+        "gef"
+      ],
+      "u": [
+        "Bauchaorta-Screening",
+        "Aneurysma-Screening"
+      ],
+      "q": [
+        "dc_bauchaortenaneurysma",
+        "katalog"
+      ]
+    },
+    {
+      "b": "Beinarterien-Doppler",
+      "k": "diagnostik",
+      "r": [
+        "gef"
+      ],
+      "u": [
+        "Beinarterien-Doppler",
+        "Dopplerdruckmessung"
+      ],
+      "q": [
+        "dc_dopplersonographie",
+        "katalog"
+      ]
+    },
+    {
+      "b": "Knöchel-Arm-Index",
+      "k": "diagnostik",
+      "r": [
+        "gef"
+      ],
+      "u": [
+        "Knöchel-Arm-Druckindex"
+      ],
+      "a": [
+        "ABI",
+        "KAI"
+      ],
+      "q": [
+        "dc_knöchelarmindex"
+      ]
+    },
+    {
+      "b": "Periphere arterielle Verschlusskrankheit",
+      "k": "erkrankung",
+      "r": [
+        "gef"
+      ],
+      "u": [
+        "Schaufensterkrankheit",
+        "Raucherbein"
+      ],
+      "a": [
+        "pAVK"
+      ],
+      "q": [
+        "dc_periphere_arterielle_verschlusskrankheit",
+        "pi_gesund_e5e4fc"
+      ]
+    },
+    {
+      "b": "Aortendissektion",
+      "k": "erkrankung",
+      "r": [
+        "gef"
+      ],
+      "u": [],
+      "q": [
+        "dc_aortendissektion"
+      ]
+    },
+    {
+      "b": "Schlaganfall",
+      "k": "erkrankung",
+      "r": [
+        "gef",
+        "rhythmus"
+      ],
+      "u": [
+        "Hirninfarkt",
+        "Apoplex",
+        "Hirnschlag"
+      ],
+      "q": [
+        "dc_schlaganfall"
+      ]
+    },
+    {
+      "b": "Transitorische ischämische Attacke",
+      "k": "erkrankung",
+      "r": [
+        "gef"
+      ],
+      "u": [
+        "Mini-Schlaganfall",
+        "kleiner Schlaganfall"
+      ],
+      "a": [
+        "TIA"
+      ],
+      "q": [
+        "dc_transitorische_ischämische_attacke"
+      ]
+    },
+    {
+      "b": "Tiefe Beinvenenthrombose",
+      "k": "erkrankung",
+      "r": [
+        "gef"
+      ],
+      "u": [
+        "Thrombose",
+        "Beinvenenthrombose"
+      ],
+      "a": [
+        "TVT"
+      ],
+      "q": [
+        "dc_tiefe_beinvenenthrombose"
+      ]
+    },
+    {
+      "b": "Lungenembolie",
+      "k": "erkrankung",
+      "r": [
+        "gef",
+        "hi"
+      ],
+      "u": [
+        "Lungenarterienembolie"
+      ],
+      "a": [
+        "LE",
+        "LAE"
+      ],
+      "q": [
+        "dc_lungenembolie"
+      ]
+    },
+    {
+      "b": "Kardiovaskuläres Risiko",
+      "k": "befund",
+      "r": [
+        "praev"
+      ],
+      "u": [
+        "Herzinfarktrisiko",
+        "SCORE2",
+        "Risikorechner"
+      ],
+      "q": [
+        "dc_kardiovaskuläres_risiko"
+      ]
+    },
+    {
+      "b": "Hypercholesterinämie",
+      "k": "erkrankung",
+      "r": [
+        "praev"
+      ],
+      "u": [
+        "hohes Cholesterin",
+        "Cholesterin zu hoch",
+        "Fettstoffwechselstörung"
+      ],
+      "q": [
+        "dc_hypercholesterinämie",
+        "pi_herzstiftung_8c0eb1"
+      ]
+    },
+    {
+      "b": "Familiäre Hypercholesterinämie",
+      "k": "erkrankung",
+      "r": [
+        "praev"
+      ],
+      "u": [
+        "erbliches hohes Cholesterin"
+      ],
+      "a": [
+        "FH"
+      ],
+      "q": [
+        "dc_familiäre_hypercholesterinämie"
+      ]
+    },
+    {
+      "b": "Dyslipidämie",
+      "k": "erkrankung",
+      "r": [
+        "praev"
+      ],
+      "u": [
+        "Fettstoffwechselstörung",
+        "Blutfette erhöht"
+      ],
+      "q": [
+        "dc_dyslipidämie"
+      ]
+    },
+    {
+      "b": "LDL-Cholesterin",
+      "k": "diagnostik",
+      "r": [
+        "praev"
+      ],
+      "u": [
+        "schlechtes Cholesterin",
+        "LDL"
+      ],
+      "a": [
+        "LDL-C"
+      ],
+      "q": [
+        "dc_ldlcholesterin",
+        "pi_herzstiftung_e9d78d"
+      ]
+    },
+    {
+      "b": "HDL-Cholesterin",
+      "k": "diagnostik",
+      "r": [
+        "praev"
+      ],
+      "u": [
+        "gutes Cholesterin",
+        "HDL"
+      ],
+      "a": [
+        "HDL-C"
+      ],
+      "q": [
+        "dc_hdlcholesterin",
+        "pi_gesund_b3e8a4"
+      ]
+    },
+    {
+      "b": "Triglyceride",
+      "k": "diagnostik",
+      "r": [
+        "praev"
+      ],
+      "u": [
+        "Blutfette"
+      ],
+      "a": [
+        "TG"
+      ],
+      "q": [
+        "dc_triglyceride",
+        "pi_herzstiftung_e9d78d"
+      ]
+    },
+    {
+      "b": "Lipoprotein(a)",
+      "k": "diagnostik",
+      "r": [
+        "praev"
+      ],
+      "u": [],
+      "a": [
+        "Lp(a)"
+      ],
+      "q": [
+        "dc_lipoproteina"
+      ]
+    },
+    {
+      "b": "Diabetes mellitus",
+      "k": "erkrankung",
+      "r": [
+        "praev"
+      ],
+      "u": [
+        "Zucker",
+        "Zuckerkrankheit"
+      ],
+      "a": [
+        "DM"
+      ],
+      "q": [
+        "dc_diabetes_mellitus"
+      ]
+    },
+    {
+      "b": "HbA1c",
+      "k": "diagnostik",
+      "r": [
+        "praev"
+      ],
+      "u": [
+        "Langzeitzucker",
+        "Blutzuckergedächtnis"
+      ],
+      "a": [
+        "HbA1c"
+      ],
+      "q": [
+        "dc_hba1c"
+      ]
+    },
+    {
+      "b": "Adipositas",
+      "k": "erkrankung",
+      "r": [
+        "praev"
+      ],
+      "u": [
+        "Übergewicht",
+        "Fettleibigkeit"
+      ],
+      "q": [
+        "dc_adipositas"
+      ]
+    },
+    {
+      "b": "Body-Mass-Index",
+      "k": "befund",
+      "r": [
+        "praev"
+      ],
+      "u": [],
+      "a": [
+        "BMI"
+      ],
+      "q": [
+        "dc_bodymassindex"
+      ]
+    },
+    {
+      "b": "Nikotinabusus",
+      "k": "erkrankung",
+      "r": [
+        "praev"
+      ],
+      "u": [
+        "Rauchen",
+        "Raucher"
+      ],
+      "a": [
+        "py"
+      ],
+      "q": [
+        "dc_nikotinabusus",
+        "pi_herzstiftung_47e2a1"
+      ]
+    },
+    {
+      "b": "Packungsjahre",
+      "k": "befund",
+      "r": [
+        "praev"
+      ],
+      "u": [
+        "pack years"
+      ],
+      "a": [
+        "py"
+      ],
+      "q": [
+        "dc_packungsjahr",
+        "pi_lungeninformationsdienst_c96dbf"
+      ]
+    },
+    {
+      "b": "Metabolisches Syndrom",
+      "k": "erkrankung",
+      "r": [
+        "praev"
+      ],
+      "u": [
+        "Wohlstandssyndrom"
+      ],
+      "q": [
+        "dc_metabolisches_syndrom"
+      ]
+    },
+    {
+      "b": "Sportlerherz",
+      "k": "befund",
+      "r": [
+        "praev"
+      ],
+      "u": [
+        "Sportherz"
+      ],
+      "q": [
+        "dc_sportlerherz"
+      ]
+    },
+    {
+      "b": "Acetylsalicylsäure",
+      "k": "medikament",
+      "r": [
+        "med",
+        "khk"
+      ],
+      "u": [
+        "ASS",
+        "Blutverdünner",
+        "Aspirin"
+      ],
+      "a": [
+        "ASS"
+      ],
+      "q": [
+        "dc_acetylsalicylsäure",
+        "wp_acetylsalicylsäure"
+      ]
+    },
+    {
+      "b": "Clopidogrel",
+      "k": "medikament",
+      "r": [
+        "med",
+        "khk"
+      ],
+      "u": [
+        "Blutverdünner",
+        "Plavix",
+        "Iscover"
+      ],
+      "q": [
+        "dc_clopidogrel",
+        "wp_clopidogrel",
+        "pi_herzstiftung_23b319"
+      ]
+    },
+    {
+      "b": "Prasugrel",
+      "k": "medikament",
+      "r": [
+        "med",
+        "khk"
+      ],
+      "u": [
+        "Efient"
+      ],
+      "q": [
+        "dc_prasugrel",
+        "wp_prasugrel"
+      ]
+    },
+    {
+      "b": "Ticagrelor",
+      "k": "medikament",
+      "r": [
+        "med",
+        "khk"
+      ],
+      "u": [
+        "Brilique"
+      ],
+      "q": [
+        "dc_ticagrelor",
+        "wp_ticagrelor"
+      ]
+    },
+    {
+      "b": "Duale Plättchenhemmung",
+      "k": "behandlung",
+      "r": [
+        "med",
+        "khk"
+      ],
+      "u": [
+        "duale Thrombozytenaggregationshemmung",
+        "doppelte Blutverdünnung"
+      ],
+      "a": [
+        "DAPT"
+      ],
+      "q": [
+        "dc_duale_plättchenhemmung"
+      ]
+    },
+    {
+      "b": "Thrombozytenaggregationshemmer",
+      "k": "medikament",
+      "r": [
+        "med",
+        "khk"
+      ],
+      "u": [
+        "Plättchenhemmer",
+        "Blutverdünner"
+      ],
+      "a": [
+        "TAH"
+      ],
+      "q": [
+        "dc_thrombozytenaggregationshemmer",
+        "pi_herzstiftung_eab52b"
+      ]
+    },
+    {
+      "b": "Phenprocoumon",
+      "k": "medikament",
+      "r": [
+        "med",
+        "rhythmus"
+      ],
+      "u": [
+        "Blutverdünner",
+        "Marcumar",
+        "Falithrom"
+      ],
+      "q": [
+        "dc_phenprocoumon",
+        "wp_phenprocoumon",
+        "pi_herzstiftung_9bedc2"
+      ]
+    },
+    {
+      "b": "Warfarin",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Coumadin"
+      ],
+      "q": [
+        "dc_warfarin",
+        "wp_warfarin"
+      ]
+    },
+    {
+      "b": "INR",
+      "k": "diagnostik",
+      "r": [
+        "med",
+        "rhythmus"
+      ],
+      "u": [
+        "Quick-Wert",
+        "Gerinnungswert",
+        "Quick"
+      ],
+      "a": [
+        "INR"
+      ],
+      "q": [
+        "dc_international_normalized_ratio",
+        "pi_herzstiftung_1ed260"
+      ]
+    },
+    {
+      "b": "Direkte orale Antikoagulanzien",
+      "k": "medikament",
+      "r": [
+        "med",
+        "rhythmus"
+      ],
+      "u": [
+        "NOAK",
+        "DOAK"
+      ],
+      "a": [
+        "NOAK",
+        "DOAK"
+      ],
+      "q": [
+        "dc_direkte_orale_antikoagulanzien"
+      ]
+    },
+    {
+      "b": "Apixaban",
+      "k": "medikament",
+      "r": [
+        "med",
+        "rhythmus"
+      ],
+      "u": [
+        "Eliquis"
+      ],
+      "q": [
+        "dc_apixaban",
+        "wp_apixaban"
+      ]
+    },
+    {
+      "b": "Rivaroxaban",
+      "k": "medikament",
+      "r": [
+        "med",
+        "rhythmus"
+      ],
+      "u": [
+        "Xarelto"
+      ],
+      "q": [
+        "dc_rivaroxaban",
+        "wp_rivaroxaban"
+      ]
+    },
+    {
+      "b": "Edoxaban",
+      "k": "medikament",
+      "r": [
+        "med",
+        "rhythmus"
+      ],
+      "u": [
+        "Lixiana"
+      ],
+      "q": [
+        "dc_edoxaban",
+        "wp_edoxaban"
+      ]
+    },
+    {
+      "b": "Dabigatran",
+      "k": "medikament",
+      "r": [
+        "med",
+        "rhythmus"
+      ],
+      "u": [
+        "Pradaxa"
+      ],
+      "q": [
+        "dc_dabigatran",
+        "wp_dabigatranetexilat"
+      ]
+    },
+    {
+      "b": "Heparin",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Thrombosespritze"
+      ],
+      "q": [
+        "dc_heparin",
+        "wp_heparin"
+      ]
+    },
+    {
+      "b": "Enoxaparin",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Thrombosespritze",
+        "Bauchspritze",
+        "Clexane"
+      ],
+      "q": [
+        "dc_enoxaparin",
+        "wp_enoxaparinnatrium"
+      ]
+    },
+    {
+      "b": "Betablocker",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Betablocker",
+        "β-Blocker"
+      ],
+      "q": [
+        "dc_betablocker"
+      ]
+    },
+    {
+      "b": "Bisoprolol",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Concor"
+      ],
+      "q": [
+        "dc_bisoprolol",
+        "wp_bisoprolol"
+      ]
+    },
+    {
+      "b": "Metoprolol",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Beloc-Zok",
+        "Beloc"
+      ],
+      "q": [
+        "dc_metoprolol",
+        "wp_metoprolol"
+      ]
+    },
+    {
+      "b": "Nebivolol",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Nebilet"
+      ],
+      "q": [
+        "dc_nebivolol",
+        "wp_nebivolol"
+      ]
+    },
+    {
+      "b": "Carvedilol",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Dilatrend",
+        "Querto"
+      ],
+      "q": [
+        "dc_carvedilol",
+        "wp_carvedilol"
+      ]
+    },
+    {
+      "b": "ACE-Hemmer",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "ACE-Hemmer"
+      ],
+      "q": [
+        "dc_acehemmer"
+      ]
+    },
+    {
+      "b": "Ramipril",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Delix",
+        "Vesdil"
+      ],
+      "q": [
+        "dc_ramipril",
+        "wp_ramipril"
+      ]
+    },
+    {
+      "b": "Enalapril",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Xanef"
+      ],
+      "q": [
+        "dc_enalapril",
+        "wp_enalapril"
+      ]
+    },
+    {
+      "b": "Lisinopril",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Acerbon"
+      ],
+      "q": [
+        "dc_lisinopril",
+        "wp_lisinopril"
+      ]
+    },
+    {
+      "b": "AT1-Rezeptorantagonisten",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Sartane",
+        "Sartan"
+      ],
+      "a": [
+        "ARB"
+      ],
+      "q": [
+        "dc_at1rezeptorantagonist"
+      ]
+    },
+    {
+      "b": "Candesartan",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Atacand",
+        "Blopress"
+      ],
+      "q": [
+        "dc_candesartan",
+        "wp_candesartan"
+      ]
+    },
+    {
+      "b": "Valsartan",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Diovan",
+        "Provas"
+      ],
+      "q": [
+        "dc_valsartan",
+        "wp_valsartan"
+      ]
+    },
+    {
+      "b": "Losartan",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Lorzaar"
+      ],
+      "q": [
+        "dc_losartan",
+        "wp_losartan"
+      ]
+    },
+    {
+      "b": "Telmisartan",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Micardis"
+      ],
+      "q": [
+        "dc_telmisartan",
+        "wp_telmisartan"
+      ]
+    },
+    {
+      "b": "Olmesartan",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Votum",
+        "Olmetec"
+      ],
+      "q": [
+        "dc_olmesartan",
+        "wp_olmesartan"
+      ]
+    },
+    {
+      "b": "Sacubitril/Valsartan",
+      "k": "medikament",
+      "r": [
+        "med",
+        "hi"
+      ],
+      "u": [
+        "Entresto"
+      ],
+      "a": [
+        "ARNI"
+      ],
+      "q": [
+        "dc_sacubitril",
+        "wp_sacubitril"
+      ]
+    },
+    {
+      "b": "Spironolacton",
+      "k": "medikament",
+      "r": [
+        "med",
+        "hi"
+      ],
+      "u": [
+        "Aldactone"
+      ],
+      "q": [
+        "dc_spironolacton",
+        "wp_spironolacton"
+      ]
+    },
+    {
+      "b": "Eplerenon",
+      "k": "medikament",
+      "r": [
+        "med",
+        "hi"
+      ],
+      "u": [
+        "Inspra"
+      ],
+      "q": [
+        "dc_eplerenon",
+        "wp_eplerenon"
+      ]
+    },
+    {
+      "b": "Finerenon",
+      "k": "medikament",
+      "r": [
+        "med",
+        "hi"
+      ],
+      "u": [
+        "Kerendia"
+      ],
+      "q": [
+        "dc_finerenon",
+        "wp_finerenon"
+      ]
+    },
+    {
+      "b": "Mineralokortikoid-Rezeptor-Antagonisten",
+      "k": "medikament",
+      "r": [
+        "med",
+        "hi"
+      ],
+      "u": [
+        "Aldosteronantagonist"
+      ],
+      "a": [
+        "MRA"
+      ],
+      "q": [
+        "dc_aldosteronantagonist"
+      ]
+    },
+    {
+      "b": "SGLT2-Inhibitoren",
+      "k": "medikament",
+      "r": [
+        "med",
+        "hi"
+      ],
+      "u": [
+        "SGLT2-Hemmer",
+        "Gliflozine"
+      ],
+      "a": [
+        "SGLT2-I"
+      ],
+      "q": [
+        "dc_sglt2inhibitor"
+      ]
+    },
+    {
+      "b": "Empagliflozin",
+      "k": "medikament",
+      "r": [
+        "med",
+        "hi"
+      ],
+      "u": [
+        "Jardiance"
+      ],
+      "q": [
+        "dc_empagliflozin",
+        "wp_empagliflozin"
+      ]
+    },
+    {
+      "b": "Dapagliflozin",
+      "k": "medikament",
+      "r": [
+        "med",
+        "hi"
+      ],
+      "u": [
+        "Forxiga"
+      ],
+      "q": [
+        "dc_dapagliflozin",
+        "wp_dapagliflozin"
+      ]
+    },
+    {
+      "b": "Vericiguat",
+      "k": "medikament",
+      "r": [
+        "med",
+        "hi"
+      ],
+      "u": [
+        "Verquvo"
+      ],
+      "q": [
+        "dc_vericiguat",
+        "wp_vericiguat"
+      ]
+    },
+    {
+      "b": "Ivabradin",
+      "k": "medikament",
+      "r": [
+        "med",
+        "hi",
+        "khk"
+      ],
+      "u": [
+        "Procoralan"
+      ],
+      "q": [
+        "dc_ivabradin",
+        "wp_ivabradin"
+      ]
+    },
+    {
+      "b": "Diuretikum",
+      "k": "medikament",
+      "r": [
+        "med",
+        "hi"
+      ],
+      "u": [
+        "Wassertablette",
+        "Entwässerungstablette"
+      ],
+      "q": [
+        "dc_diuretikum",
+        "pi_herzstiftung_2fbc24",
+        "pi_gesund_f38575"
+      ]
+    },
+    {
+      "b": "Schleifendiuretikum",
+      "k": "medikament",
+      "r": [
+        "med",
+        "hi"
+      ],
+      "u": [],
+      "q": [
+        "dc_schleifendiuretikum"
+      ]
+    },
+    {
+      "b": "Torasemid",
+      "k": "medikament",
+      "r": [
+        "med",
+        "hi"
+      ],
+      "u": [
+        "Wassertablette",
+        "Torem"
+      ],
+      "q": [
+        "dc_torasemid",
+        "wp_torasemid",
+        "pi_herzstiftung_bfc5e3"
+      ]
+    },
+    {
+      "b": "Furosemid",
+      "k": "medikament",
+      "r": [
+        "med",
+        "hi"
+      ],
+      "u": [
+        "Wassertablette",
+        "Lasix"
+      ],
+      "q": [
+        "dc_furosemid",
+        "wp_furosemid",
+        "pi_herzstiftung_2fbc24"
+      ]
+    },
+    {
+      "b": "Hydrochlorothiazid",
+      "k": "medikament",
+      "r": [
+        "med",
+        "rr"
+      ],
+      "u": [
+        "HCT",
+        "Esidrix"
+      ],
+      "a": [
+        "HCT"
+      ],
+      "q": [
+        "dc_hydrochlorothiazid",
+        "wp_hydrochlorothiazid"
+      ]
+    },
+    {
+      "b": "Chlortalidon",
+      "k": "medikament",
+      "r": [
+        "med",
+        "rr"
+      ],
+      "u": [
+        "Hygroton"
+      ],
+      "q": [
+        "dc_chlortalidon",
+        "wp_chlortalidon"
+      ]
+    },
+    {
+      "b": "Indapamid",
+      "k": "medikament",
+      "r": [
+        "med",
+        "rr"
+      ],
+      "u": [],
+      "q": [
+        "dc_indapamid",
+        "wp_indapamid"
+      ]
+    },
+    {
+      "b": "Xipamid",
+      "k": "medikament",
+      "r": [
+        "med",
+        "rr"
+      ],
+      "u": [
+        "Aquaphor"
+      ],
+      "q": [
+        "dc_xipamid",
+        "wp_xipamid"
+      ]
+    },
+    {
+      "b": "Calciumantagonist",
+      "k": "medikament",
+      "r": [
+        "med",
+        "rr"
+      ],
+      "u": [
+        "Kalziumantagonist",
+        "Kalziumkanalblocker"
+      ],
+      "q": [
+        "dc_calciumantagonist",
+        "pi_herzstiftung_377882"
+      ]
+    },
+    {
+      "b": "Amlodipin",
+      "k": "medikament",
+      "r": [
+        "med",
+        "rr"
+      ],
+      "u": [
+        "Norvasc"
+      ],
+      "q": [
+        "dc_amlodipin",
+        "wp_amlodipin"
+      ]
+    },
+    {
+      "b": "Lercanidipin",
+      "k": "medikament",
+      "r": [
+        "med",
+        "rr"
+      ],
+      "u": [
+        "Carmen",
+        "Corifeo"
+      ],
+      "q": [
+        "dc_lercanidipin",
+        "wp_lercanidipin"
+      ]
+    },
+    {
+      "b": "Verapamil",
+      "k": "medikament",
+      "r": [
+        "med",
+        "rhythmus"
+      ],
+      "u": [
+        "Isoptin"
+      ],
+      "q": [
+        "dc_verapamil",
+        "wp_verapamil"
+      ]
+    },
+    {
+      "b": "Diltiazem",
+      "k": "medikament",
+      "r": [
+        "med",
+        "rhythmus"
+      ],
+      "u": [
+        "Dilzem"
+      ],
+      "q": [
+        "dc_diltiazem",
+        "wp_diltiazem"
+      ]
+    },
+    {
+      "b": "Digitoxin",
+      "k": "medikament",
+      "r": [
+        "med",
+        "rhythmus",
+        "hi"
+      ],
+      "u": [
+        "Digitalis",
+        "Digimerck"
+      ],
+      "q": [
+        "dc_digitoxin",
+        "wp_digitoxin"
+      ]
+    },
+    {
+      "b": "Digoxin",
+      "k": "medikament",
+      "r": [
+        "med",
+        "rhythmus",
+        "hi"
+      ],
+      "u": [
+        "Digitalis",
+        "Lanicor"
+      ],
+      "q": [
+        "dc_digoxin",
+        "wp_digoxin"
+      ]
+    },
+    {
+      "b": "Amiodaron",
+      "k": "medikament",
+      "r": [
+        "med",
+        "rhythmus"
+      ],
+      "u": [
+        "Cordarex"
+      ],
+      "q": [
+        "dc_amiodaron",
+        "wp_amiodaron"
+      ]
+    },
+    {
+      "b": "Dronedaron",
+      "k": "medikament",
+      "r": [
+        "med",
+        "rhythmus"
+      ],
+      "u": [
+        "Multaq"
+      ],
+      "q": [
+        "dc_dronedaron",
+        "wp_dronedaron"
+      ]
+    },
+    {
+      "b": "Flecainid",
+      "k": "medikament",
+      "r": [
+        "med",
+        "rhythmus"
+      ],
+      "u": [
+        "Pill in the Pocket",
+        "Tambocor"
+      ],
+      "q": [
+        "dc_flecainid",
+        "wp_flecainid"
+      ]
+    },
+    {
+      "b": "Propafenon",
+      "k": "medikament",
+      "r": [
+        "med",
+        "rhythmus"
+      ],
+      "u": [
+        "Rytmonorm"
+      ],
+      "q": [
+        "dc_propafenon",
+        "wp_propafenon"
+      ]
+    },
+    {
+      "b": "Sotalol",
+      "k": "medikament",
+      "r": [
+        "med",
+        "rhythmus"
+      ],
+      "u": [
+        "Sotalex"
+      ],
+      "q": [
+        "dc_sotalol",
+        "wp_sotalol"
+      ]
+    },
+    {
+      "b": "Glyceroltrinitrat",
+      "k": "medikament",
+      "r": [
+        "med",
+        "khk"
+      ],
+      "u": [
+        "Nitro",
+        "Nitrospray",
+        "Nitroglycerin",
+        "Nitrolingual"
+      ],
+      "q": [
+        "dc_glyceroltrinitrat",
+        "wp_nitroglycerin"
+      ]
+    },
+    {
+      "b": "Isosorbidmononitrat",
+      "k": "medikament",
+      "r": [
+        "med",
+        "khk"
+      ],
+      "u": [
+        "Nitrat",
+        "Corangin"
+      ],
+      "a": [
+        "ISMN"
+      ],
+      "q": [
+        "dc_isosorbidmononitrat",
+        "wp_isosorbidmononitrat"
+      ]
+    },
+    {
+      "b": "Molsidomin",
+      "k": "medikament",
+      "r": [
+        "med",
+        "khk"
+      ],
+      "u": [
+        "Corvaton"
+      ],
+      "q": [
+        "dc_molsidomin",
+        "wp_molsidomin"
+      ]
+    },
+    {
+      "b": "Ranolazin",
+      "k": "medikament",
+      "r": [
+        "med",
+        "khk"
+      ],
+      "u": [
+        "Ranexa"
+      ],
+      "q": [
+        "dc_ranolazin",
+        "wp_ranolazin"
+      ]
+    },
+    {
+      "b": "Statine",
+      "k": "medikament",
+      "r": [
+        "med",
+        "praev"
+      ],
+      "u": [
+        "Cholesterinsenker",
+        "Statin",
+        "CSE-Hemmer"
+      ],
+      "q": [
+        "dc_statin"
+      ]
+    },
+    {
+      "b": "Atorvastatin",
+      "k": "medikament",
+      "r": [
+        "med",
+        "praev"
+      ],
+      "u": [
+        "Sortis"
+      ],
+      "q": [
+        "dc_atorvastatin",
+        "wp_atorvastatin"
+      ]
+    },
+    {
+      "b": "Simvastatin",
+      "k": "medikament",
+      "r": [
+        "med",
+        "praev"
+      ],
+      "u": [
+        "Zocor"
+      ],
+      "q": [
+        "dc_simvastatin",
+        "wp_simvastatin"
+      ]
+    },
+    {
+      "b": "Rosuvastatin",
+      "k": "medikament",
+      "r": [
+        "med",
+        "praev"
+      ],
+      "u": [
+        "Crestor"
+      ],
+      "q": [
+        "dc_rosuvastatin",
+        "wp_rosuvastatin"
+      ]
+    },
+    {
+      "b": "Pravastatin",
+      "k": "medikament",
+      "r": [
+        "med",
+        "praev"
+      ],
+      "u": [
+        "Pravasin"
+      ],
+      "q": [
+        "dc_pravastatin",
+        "wp_pravastatin"
+      ]
+    },
+    {
+      "b": "Ezetimib",
+      "k": "medikament",
+      "r": [
+        "med",
+        "praev"
+      ],
+      "u": [
+        "Ezetrol"
+      ],
+      "q": [
+        "dc_ezetimib",
+        "wp_ezetimib"
+      ]
+    },
+    {
+      "b": "Bempedoinsäure",
+      "k": "medikament",
+      "r": [
+        "med",
+        "praev"
+      ],
+      "u": [
+        "Nilemdo",
+        "Nustendi"
+      ],
+      "q": [
+        "dc_bempedoinsäure",
+        "wp_bempedoinsäure"
+      ]
+    },
+    {
+      "b": "PCSK9-Inhibitoren",
+      "k": "medikament",
+      "r": [
+        "med",
+        "praev"
+      ],
+      "u": [
+        "PCSK9-Hemmer",
+        "Cholesterinspritze"
+      ],
+      "q": [
+        "dc_pcsk9inhibitor"
+      ]
+    },
+    {
+      "b": "Evolocumab",
+      "k": "medikament",
+      "r": [
+        "med",
+        "praev"
+      ],
+      "u": [
+        "Repatha"
+      ],
+      "q": [
+        "dc_evolocumab",
+        "wp_evolocumab"
+      ]
+    },
+    {
+      "b": "Alirocumab",
+      "k": "medikament",
+      "r": [
+        "med",
+        "praev"
+      ],
+      "u": [
+        "Praluent"
+      ],
+      "q": [
+        "dc_alirocumab",
+        "wp_alirocumab"
+      ]
+    },
+    {
+      "b": "Inclisiran",
+      "k": "medikament",
+      "r": [
+        "med",
+        "praev"
+      ],
+      "u": [
+        "Leqvio"
+      ],
+      "q": [
+        "dc_inclisiran",
+        "wp_inclisiran"
+      ]
+    },
+    {
+      "b": "Moxonidin",
+      "k": "medikament",
+      "r": [
+        "med",
+        "rr"
+      ],
+      "u": [
+        "Cynt",
+        "Physiotens"
+      ],
+      "q": [
+        "dc_moxonidin",
+        "wp_moxonidin"
+      ]
+    },
+    {
+      "b": "Clonidin",
+      "k": "medikament",
+      "r": [
+        "med",
+        "rr"
+      ],
+      "u": [
+        "Catapresan"
+      ],
+      "q": [
+        "dc_clonidin",
+        "wp_clonidin"
+      ]
+    },
+    {
+      "b": "Doxazosin",
+      "k": "medikament",
+      "r": [
+        "med",
+        "rr"
+      ],
+      "u": [
+        "Cardular",
+        "Diblocin"
+      ],
+      "q": [
+        "dc_doxazosin",
+        "wp_doxazosin"
+      ]
+    },
+    {
+      "b": "Urapidil",
+      "k": "medikament",
+      "r": [
+        "med",
+        "rr"
+      ],
+      "u": [
+        "Ebrantil"
+      ],
+      "q": [
+        "dc_urapidil",
+        "wp_urapidil"
+      ]
+    },
+    {
+      "b": "Colchicin",
+      "k": "medikament",
+      "r": [
+        "med",
+        "hi"
+      ],
+      "u": [],
+      "q": [
+        "dc_colchicin",
+        "wp_colchicin"
+      ]
+    },
+    {
+      "b": "Tafamidis",
+      "k": "medikament",
+      "r": [
+        "med",
+        "hi"
+      ],
+      "u": [
+        "Vyndaqel"
+      ],
+      "q": [
+        "dc_tafamidis",
+        "wp_tafamidis"
+      ]
+    },
+    {
+      "b": "Mavacamten",
+      "k": "medikament",
+      "r": [
+        "med",
+        "hi"
+      ],
+      "u": [
+        "Camzyos"
+      ],
+      "q": [
+        "dc_mavacamten",
+        "wp_mavacamten"
+      ]
+    },
+    {
+      "b": "Zustand nach",
+      "k": "abkuerzung",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "Z. n.",
+        "Zustand nach Stent",
+        "Zustand nach Infarkt"
+      ],
+      "a": [
+        "Z.n."
+      ],
+      "q": [
+        "dc_zustand_nach"
+      ]
+    },
+    {
+      "b": "Verdacht auf",
+      "k": "abkuerzung",
+      "r": [
+        "allg"
+      ],
+      "u": [],
+      "a": [
+        "V.a."
+      ],
+      "q": [
+        "dc_verdacht_auf"
+      ]
+    },
+    {
+      "b": "Ohne Befund",
+      "k": "abkuerzung",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "o. B."
+      ],
+      "a": [
+        "o.B."
+      ],
+      "q": [
+        "dc_ohne_befund"
+      ]
+    },
+    {
+      "b": "Differentialdiagnose",
+      "k": "abkuerzung",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "Differenzialdiagnose"
+      ],
+      "a": [
+        "DD"
+      ],
+      "q": [
+        "dc_differentialdiagnose"
+      ]
+    },
+    {
+      "b": "Kardiovaskuläre Risikofaktoren",
+      "k": "abkuerzung",
+      "r": [
+        "praev"
+      ],
+      "u": [
+        "Risikofaktoren"
+      ],
+      "a": [
+        "cvRF",
+        "CVRF"
+      ],
+      "q": [
+        "dc_kardiovaskulärer_risikofaktor"
+      ]
+    }
+  ],
+  "praxissprache": {
+    "hinweis": "Wie in kardiologischen Praxen gesprochen wird: Kürzel werden buchstabiert („E-K-G“, „T-E-E“), Gefäße mit Kürzel benannt („RIVA“, „RCX“, „RCA“), Klappenfehler mit Grad („MI zwei“), Medikamente oft mit Handelsnamen oder Gruppenwort („Blutverdünner“, „Wassertablette“).",
+    "regeln": [
+      "EKG-Kürzel werden buchstabiert oder als Wort gesprochen: „SR“ (Sinusrhythmus), „VHF“ (Vorhofflimmern), „LSB/RSB“ (Links-/Rechtsschenkelblock), „VES/SVES“ (ventrikuläre/supraventrikuläre Extrasystolen), „AV-Block eins/zwei/drei“.",
+      "Koronargefäße: „RIVA“ oder „LAD“ (Ramus interventricularis anterior), „RCX“ (Ramus circumflexus), „RCA“ (rechte Koronararterie), „Hauptstamm“. „Drei-Gefäß-KHK“ = Stenosen in allen drei Hauptgefäßen.",
+      "Echo-Befunde: „EF“ in Prozent (Pumpfunktion), „MI/AI/TI“ = Mitral-/Aorten-/Trikuspidalinsuffizienz mit Grad I–III bzw. leicht/mittel/schwer, „AS“ = Aortenklappenstenose, „TAPSE“, „sPAP“.",
+      "Schrittmacher-Modi werden als Buchstaben gesprochen („DDD“, „VVI“); „Abfrage“ = Schrittmacher-/ICD-Kontrolle, „Defi“ = ICD.",
+      "Herzinsuffizienz-Stadien als „NYHA eins bis vier“, Typen als „HFrEF“ (reduzierte EF), „HFpEF“ (erhaltene EF), „HFmrEF“.",
+      "Medikamente: „NOAK“ oder „DOAK“ (direkte orale Antikoagulanzien), „DAPT“ (duale Plättchenhemmung), „ARNI“ (Sacubitril/Valsartan), „SGLT2“, „Statin“, „Nitro“."
+    ],
+    "pruefaelle": [
+      {
+        "gesagt": "EKG: SR, Linkstyp, keine Erregungsrückbildungsstörungen",
+        "gemeint": "Ruhe-EKG mit Sinusrhythmus, Lagetyp Linkstyp, ohne ST-/T-Veränderungen"
+      },
+      {
+        "gesagt": "im Langzeit-EKG einzelne VES, keine Pausen, kein VHF",
+        "gemeint": "Langzeit-EKG mit vereinzelten ventrikulären Extrasystolen, ohne Pausen, ohne Vorhofflimmern"
+      },
+      {
+        "gesagt": "Echo: EF fünfundfünfzig Prozent, MI eins, keine Wandbewegungsstörungen",
+        "gemeint": "Echokardiografie mit normaler Pumpfunktion (EF 55 %), leichter Mitralklappeninsuffizienz Grad I, regelrechte Wandbewegung"
+      },
+      {
+        "gesagt": "Z.n. PCI mit DES im RIVA, DAPT noch bis März",
+        "gemeint": "Zustand nach Stentimplantation (medikamentenbeschichteter Stent) im Ramus interventricularis anterior, duale Plättchenhemmung bis März"
+      },
+      {
+        "gesagt": "Drei-Gefäß-KHK, Z.n. ACVB",
+        "gemeint": "Koronare Drei-Gefäß-Erkrankung, Zustand nach aortokoronarer Bypassoperation"
+      },
+      {
+        "gesagt": "HFrEF NYHA zwei, wir nehmen Entresto und SGLT2 dazu",
+        "gemeint": "Herzinsuffizienz mit reduzierter EF im NYHA-Stadium II; Beginn mit Sacubitril/Valsartan und einem SGLT2-Hemmer"
+      },
+      {
+        "gesagt": "ich mach noch ne Abfrage vom Defi",
+        "gemeint": "Kontrolle (Abfrage) des implantierten Kardioverter-Defibrillators (ICD)"
+      },
+      {
+        "gesagt": "DDD-Schrittmacher, Batterie noch acht Jahre",
+        "gemeint": "Zweikammerschrittmacher im DDD-Modus, Restlaufzeit des Aggregats etwa acht Jahre"
+      },
+      {
+        "gesagt": "paroxysmales VHF, CHA2DS2-VASc drei, also NOAK",
+        "gemeint": "Anfallsartiges Vorhofflimmern, CHA2DS2-VASc-Score 3, daher orale Antikoagulation mit einem direkten oralen Antikoagulans"
+      },
+      {
+        "gesagt": "Belastungs-EKG bis hundertfünfzig Watt, ausbelastet, keine ST-Senkungen",
+        "gemeint": "Ergometrie bis 150 Watt, Ausbelastung erreicht, ohne ischämietypische ST-Streckensenkungen"
+      },
+      {
+        "gesagt": "hochgradige AS, wir besprechen TAVI",
+        "gemeint": "Hochgradige Aortenklappenstenose; Besprechung eines kathetergestützten Aortenklappenersatzes"
+      },
+      {
+        "gesagt": "LZ-RR: Non-Dipper, Mittelwert erhöht",
+        "gemeint": "Langzeit-Blutdruckmessung: fehlende nächtliche Blutdruckabsenkung, erhöhter Mittelwert"
+      },
+      {
+        "gesagt": "TEE vor Kardioversion, Vorhofohr ohne Thrombus",
+        "gemeint": "Transösophageale Echokardiografie vor elektrischer Kardioversion, kein Thrombus im linken Vorhofohr"
+      },
+      {
+        "gesagt": "NT-proBNP hoch, Beine dick, Torem erhöhen",
+        "gemeint": "Erhöhtes NT-proBNP, Beinödeme; Dosis von Torasemid (Wassertablette) anpassen"
+      }
+    ]
+  }
+}

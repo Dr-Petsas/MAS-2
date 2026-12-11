@@ -1,0 +1,5622 @@
+{
+  "specialtyKey": "hno",
+  "specialtyNameDe": "Hals-Nasen-Ohren-Heilkunde",
+  "version": 1,
+  "stand": "2026-12-09",
+  "hinweis": "Erster Stand. Einträge aus den genannten Quellen zusammengestellt (je Eintrag die Seite, auf der der Begriff steht); Handelsnamen und Patientenausdrücke ergänzend aus Praxissprache. Fachliche Durchsicht durch eine HNO-Ärztin/einen HNO-Arzt steht aus. Keine Gebühren, keine Abrechnungsziffern, keine Dosierungen.",
+  "quellen": {
+    "katalog": {
+      "titel": "Pickadoc Fachkatalog Hals-Nasen-Ohren-Heilkunde (Besuchsgründe)",
+      "url": "docgendaweb/functions/src/data/landingpages-catalog/hno.json"
+    },
+    "dc_abstrich": {
+      "titel": "DocCheck Flexikon, Abstrich",
+      "url": "https://flexikon.doccheck.com/de/Abstrich"
+    },
+    "dc_acetylcystein": {
+      "titel": "DocCheck Flexikon, Acetylcystein",
+      "url": "https://flexikon.doccheck.com/de/Acetylcystein"
+    },
+    "dc_adenoide_vegetationen": {
+      "titel": "DocCheck Flexikon, Adenoide Vegetationen",
+      "url": "https://flexikon.doccheck.com/de/Adenoide_Vegetationen"
+    },
+    "dc_adenotomie": {
+      "titel": "DocCheck Flexikon, Adenotomie",
+      "url": "https://flexikon.doccheck.com/de/Adenotomie"
+    },
+    "dc_adrenalin": {
+      "titel": "DocCheck Flexikon, Adrenalin",
+      "url": "https://flexikon.doccheck.com/de/Adrenalin"
+    },
+    "dc_akustikusneurinom": {
+      "titel": "DocCheck Flexikon, Akustikusneurinom",
+      "url": "https://flexikon.doccheck.com/de/Akustikusneurinom"
+    },
+    "dc_alginat": {
+      "titel": "DocCheck Flexikon, Alginat",
+      "url": "https://flexikon.doccheck.com/de/Alginat"
+    },
+    "dc_allergische_rhinitis": {
+      "titel": "DocCheck Flexikon, Rhinitis allergica",
+      "url": "https://flexikon.doccheck.com/de/Allergische_Rhinitis"
+    },
+    "dc_amoxicillin": {
+      "titel": "DocCheck Flexikon, Amoxicillin",
+      "url": "https://flexikon.doccheck.com/de/Amoxicillin"
+    },
+    "dc_anamnese": {
+      "titel": "DocCheck Flexikon, Anamnese",
+      "url": "https://flexikon.doccheck.com/de/Anamnese"
+    },
+    "dc_anaphylaxie": {
+      "titel": "DocCheck Flexikon, Anaphylaxie",
+      "url": "https://flexikon.doccheck.com/de/Anaphylaxie"
+    },
+    "dc_anosmie": {
+      "titel": "DocCheck Flexikon, Anosmie",
+      "url": "https://flexikon.doccheck.com/de/Anosmie"
+    },
+    "dc_apnoe_hypopnoe_index": {
+      "titel": "DocCheck Flexikon, Apnoe-Hypopnoe-Index",
+      "url": "https://flexikon.doccheck.com/de/Apnoe-Hypopnoe-Index"
+    },
+    "dc_arbeitsunfahigkeitsbescheinigung": {
+      "titel": "DocCheck Flexikon, Arbeitsunfähigkeitsbescheinigung",
+      "url": "https://flexikon.doccheck.com/de/Arbeitsunf%C3%A4higkeitsbescheinigung"
+    },
+    "dc_audiometrie": {
+      "titel": "DocCheck Flexikon, Audiometrie",
+      "url": "https://flexikon.doccheck.com/de/Audiometrie"
+    },
+    "dc_aufklarung": {
+      "titel": "DocCheck Flexikon, Patientenaufklärung",
+      "url": "https://flexikon.doccheck.com/de/Aufkl%C3%A4rung"
+    },
+    "dc_azelastin": {
+      "titel": "DocCheck Flexikon, Azelastin",
+      "url": "https://flexikon.doccheck.com/de/Azelastin"
+    },
+    "dc_bera": {
+      "titel": "DocCheck Flexikon, Hirnstammaudiometrie",
+      "url": "https://flexikon.doccheck.com/de/BERA"
+    },
+    "dc_beclometason": {
+      "titel": "DocCheck Flexikon, Beclometason",
+      "url": "https://flexikon.doccheck.com/de/Beclometason"
+    },
+    "dc_benigner_paroxysmaler_lagerungsschwindel": {
+      "titel": "DocCheck Flexikon, Benigner paroxysmaler Lagerungsschwindel",
+      "url": "https://flexikon.doccheck.com/de/Benigner_paroxysmaler_Lagerungsschwindel"
+    },
+    "dc_betahistin": {
+      "titel": "DocCheck Flexikon, Betahistin",
+      "url": "https://flexikon.doccheck.com/de/Betahistin"
+    },
+    "dc_bilastin": {
+      "titel": "DocCheck Flexikon, Bilastin",
+      "url": "https://flexikon.doccheck.com/de/Bilastin"
+    },
+    "dc_biopsie": {
+      "titel": "DocCheck Flexikon, Biopsie",
+      "url": "https://flexikon.doccheck.com/de/Biopsie"
+    },
+    "dc_budesonid": {
+      "titel": "DocCheck Flexikon, Budesonid",
+      "url": "https://flexikon.doccheck.com/de/Budesonid"
+    },
+    "dc_covid_19": {
+      "titel": "DocCheck Flexikon, COVID-19",
+      "url": "https://flexikon.doccheck.com/de/COVID-19"
+    },
+    "dc_cpap": {
+      "titel": "DocCheck Flexikon, CPAP",
+      "url": "https://flexikon.doccheck.com/de/CPAP"
+    },
+    "dc_cefuroxim": {
+      "titel": "DocCheck Flexikon, Cefuroxim",
+      "url": "https://flexikon.doccheck.com/de/Cefuroxim"
+    },
+    "dc_cerumen_obturans": {
+      "titel": "DocCheck Flexikon, Cerumen obturans",
+      "url": "https://flexikon.doccheck.com/de/Cerumen_obturans"
+    },
+    "dc_cetirizin": {
+      "titel": "DocCheck Flexikon, Cetirizin",
+      "url": "https://flexikon.doccheck.com/de/Cetirizin"
+    },
+    "dc_cholesteatom": {
+      "titel": "DocCheck Flexikon, Cholesteatom",
+      "url": "https://flexikon.doccheck.com/de/Cholesteatom"
+    },
+    "dc_chronische_rhinosinusitis": {
+      "titel": "DocCheck Flexikon, Chronische Rhinosinusitis",
+      "url": "https://flexikon.doccheck.com/de/Chronische_Rhinosinusitis"
+    },
+    "dc_cineol": {
+      "titel": "DocCheck Flexikon, Cineol",
+      "url": "https://flexikon.doccheck.com/de/Cineol"
+    },
+    "dc_cinnarizin": {
+      "titel": "DocCheck Flexikon, Cinnarizin",
+      "url": "https://flexikon.doccheck.com/de/Cinnarizin"
+    },
+    "dc_ciprofloxacin": {
+      "titel": "DocCheck Flexikon, Ciprofloxacin",
+      "url": "https://flexikon.doccheck.com/de/Ciprofloxacin"
+    },
+    "dc_clarithromycin": {
+      "titel": "DocCheck Flexikon, Clarithromycin",
+      "url": "https://flexikon.doccheck.com/de/Clarithromycin"
+    },
+    "dc_cochlea": {
+      "titel": "DocCheck Flexikon, Cochlea",
+      "url": "https://flexikon.doccheck.com/de/Cochlea"
+    },
+    "dc_cochleaimplantat": {
+      "titel": "DocCheck Flexikon, Cochlea-Implantat",
+      "url": "https://flexikon.doccheck.com/de/Cochleaimplantat"
+    },
+    "dc_computertomographie": {
+      "titel": "DocCheck Flexikon, Computertomographie",
+      "url": "https://flexikon.doccheck.com/de/Computertomographie"
+    },
+    "dc_conchotomie": {
+      "titel": "DocCheck Flexikon, Conchotomie",
+      "url": "https://flexikon.doccheck.com/de/Conchotomie"
+    },
+    "dc_desloratadin": {
+      "titel": "DocCheck Flexikon, Desloratadin",
+      "url": "https://flexikon.doccheck.com/de/Desloratadin"
+    },
+    "dc_dezibel": {
+      "titel": "DocCheck Flexikon, Dezibel",
+      "url": "https://flexikon.doccheck.com/de/Dezibel"
+    },
+    "dc_differentialdiagnose": {
+      "titel": "DocCheck Flexikon, Differentialdiagnose",
+      "url": "https://flexikon.doccheck.com/de/Differentialdiagnose"
+    },
+    "dc_digitale_volumentomographie": {
+      "titel": "DocCheck Flexikon, Cone-Beam-CT",
+      "url": "https://flexikon.doccheck.com/de/Digitale_Volumentomographie"
+    },
+    "dc_dimenhydrinat": {
+      "titel": "DocCheck Flexikon, Dimenhydrinat",
+      "url": "https://flexikon.doccheck.com/de/Dimenhydrinat"
+    },
+    "dc_dix_hallpike_manover": {
+      "titel": "DocCheck Flexikon, Lagerungsprüfung nach Hallpike",
+      "url": "https://flexikon.doccheck.com/de/Dix-Hallpike-Man%C3%B6ver"
+    },
+    "dc_dupilumab": {
+      "titel": "DocCheck Flexikon, Dupilumab",
+      "url": "https://flexikon.doccheck.com/de/Dupilumab"
+    },
+    "dc_dysgeusie": {
+      "titel": "DocCheck Flexikon, Dysgeusie",
+      "url": "https://flexikon.doccheck.com/de/Dysgeusie"
+    },
+    "dc_dysphagie": {
+      "titel": "DocCheck Flexikon, Dysphagie",
+      "url": "https://flexikon.doccheck.com/de/Dysphagie"
+    },
+    "dc_endoskop": {
+      "titel": "DocCheck Flexikon, Endoskop",
+      "url": "https://flexikon.doccheck.com/de/Endoskop"
+    },
+    "dc_endoskopie": {
+      "titel": "DocCheck Flexikon, Endoskopie",
+      "url": "https://flexikon.doccheck.com/de/Endoskopie"
+    },
+    "dc_epiglottis": {
+      "titel": "DocCheck Flexikon, Epiglottis",
+      "url": "https://flexikon.doccheck.com/de/Epiglottis"
+    },
+    "dc_epiglottitis": {
+      "titel": "DocCheck Flexikon, Epiglottitis",
+      "url": "https://flexikon.doccheck.com/de/Epiglottitis"
+    },
+    "dc_epistaxis": {
+      "titel": "DocCheck Flexikon, Epistaxis",
+      "url": "https://flexikon.doccheck.com/de/Epistaxis"
+    },
+    "dc_epley_manover": {
+      "titel": "DocCheck Flexikon, Epley-Manöver",
+      "url": "https://flexikon.doccheck.com/de/Epley-Man%C3%B6ver"
+    },
+    "dc_erkaltung": {
+      "titel": "DocCheck Flexikon, Grippaler Infekt",
+      "url": "https://flexikon.doccheck.com/de/Erk%C3%A4ltung"
+    },
+    "dc_fees": {
+      "titel": "DocCheck Flexikon, Fiberendoskopische Schluckuntersuchung",
+      "url": "https://flexikon.doccheck.com/de/FEES"
+    },
+    "dc_fazialisparese": {
+      "titel": "DocCheck Flexikon, Fazialisparese",
+      "url": "https://flexikon.doccheck.com/de/Fazialisparese"
+    },
+    "dc_feinnadelpunktion": {
+      "titel": "DocCheck Flexikon, Feinnadelbiopsie",
+      "url": "https://flexikon.doccheck.com/de/Feinnadelpunktion"
+    },
+    "dc_fexofenadin": {
+      "titel": "DocCheck Flexikon, Fexofenadin",
+      "url": "https://flexikon.doccheck.com/de/Fexofenadin"
+    },
+    "dc_fieber": {
+      "titel": "DocCheck Flexikon, Fieber",
+      "url": "https://flexikon.doccheck.com/de/Fieber"
+    },
+    "dc_fluticason": {
+      "titel": "DocCheck Flexikon, Fluticason",
+      "url": "https://flexikon.doccheck.com/de/Fluticason"
+    },
+    "dc_frenzelbrille": {
+      "titel": "DocCheck Flexikon, Frenzelbrille",
+      "url": "https://flexikon.doccheck.com/de/Frenzelbrille"
+    },
+    "dc_funktionelle_endoskopische_sinuschirurgie": {
+      "titel": "DocCheck Flexikon, Funktionelle endoskopische Nasennebenhöhlenoperation",
+      "url": "https://flexikon.doccheck.com/de/Funktionelle_endoskopische_Sinuschirurgie"
+    },
+    "dc_gehorgangsfremdkorper": {
+      "titel": "DocCheck Flexikon, Gehörgangsfremdkörper",
+      "url": "https://flexikon.doccheck.com/de/Geh%C3%B6rgangsfremdk%C3%B6rper"
+    },
+    "dc_gehorknochelchen": {
+      "titel": "DocCheck Flexikon, Gehörknöchelchen",
+      "url": "https://flexikon.doccheck.com/de/Geh%C3%B6rkn%C3%B6chelchen"
+    },
+    "dc_glandula_parotidea": {
+      "titel": "DocCheck Flexikon, Ohrspeicheldrüse",
+      "url": "https://flexikon.doccheck.com/de/Glandula_parotidea"
+    },
+    "dc_globusgefuhl": {
+      "titel": "DocCheck Flexikon, Globusgefühl",
+      "url": "https://flexikon.doccheck.com/de/Globusgef%C3%BChl"
+    },
+    "dc_haarzelle": {
+      "titel": "DocCheck Flexikon, Haarzelle",
+      "url": "https://flexikon.doccheck.com/de/Haarzelle"
+    },
+    "dc_halitosis": {
+      "titel": "DocCheck Flexikon, Foetor ex ore",
+      "url": "https://flexikon.doccheck.com/de/Halitosis"
+    },
+    "dc_hausstaubmilbe": {
+      "titel": "DocCheck Flexikon, Hausstaubmilbe",
+      "url": "https://flexikon.doccheck.com/de/Hausstaubmilbe"
+    },
+    "dc_heiserkeit": {
+      "titel": "DocCheck Flexikon, Heiserkeit",
+      "url": "https://flexikon.doccheck.com/de/Heiserkeit"
+    },
+    "dc_hertz": {
+      "titel": "DocCheck Flexikon, Hertz",
+      "url": "https://flexikon.doccheck.com/de/Hertz"
+    },
+    "dc_husten": {
+      "titel": "DocCheck Flexikon, Husten",
+      "url": "https://flexikon.doccheck.com/de/Husten"
+    },
+    "dc_hyperakusis": {
+      "titel": "DocCheck Flexikon, Hyperakusis",
+      "url": "https://flexikon.doccheck.com/de/Hyperakusis"
+    },
+    "dc_hyposensibilisierung": {
+      "titel": "DocCheck Flexikon, Spezifische Immuntherapie",
+      "url": "https://flexikon.doccheck.com/de/Hyposensibilisierung"
+    },
+    "dc_horen": {
+      "titel": "DocCheck Flexikon, Gehör",
+      "url": "https://flexikon.doccheck.com/de/H%C3%B6ren"
+    },
+    "dc_horgerat": {
+      "titel": "DocCheck Flexikon, Hörgerät",
+      "url": "https://flexikon.doccheck.com/de/H%C3%B6rger%C3%A4t"
+    },
+    "dc_horschwelle": {
+      "titel": "DocCheck Flexikon, Hörschwelle",
+      "url": "https://flexikon.doccheck.com/de/H%C3%B6rschwelle"
+    },
+    "dc_horscreening": {
+      "titel": "DocCheck Flexikon, Hörscreening",
+      "url": "https://flexikon.doccheck.com/de/H%C3%B6rscreening"
+    },
+    "dc_horsturz": {
+      "titel": "DocCheck Flexikon, Hörsturz",
+      "url": "https://flexikon.doccheck.com/de/H%C3%B6rsturz"
+    },
+    "dc_ibuprofen": {
+      "titel": "DocCheck Flexikon, Ibuprofen",
+      "url": "https://flexikon.doccheck.com/de/Ibuprofen"
+    },
+    "dc_immunglobulin_e": {
+      "titel": "DocCheck Flexikon, Immunglobulin E",
+      "url": "https://flexikon.doccheck.com/de/Immunglobulin_E"
+    },
+    "dc_infektiose_mononukleose": {
+      "titel": "DocCheck Flexikon, Infektiöse Mononukleose",
+      "url": "https://flexikon.doccheck.com/de/Infekti%C3%B6se_Mononukleose"
+    },
+    "dc_innenohr": {
+      "titel": "DocCheck Flexikon, Innenohr",
+      "url": "https://flexikon.doccheck.com/de/Innenohr"
+    },
+    "dc_kalorische_prufung": {
+      "titel": "DocCheck Flexikon, Thermische Prüfung",
+      "url": "https://flexikon.doccheck.com/de/Kalorische_Pr%C3%BCfung"
+    },
+    "dc_knalltrauma": {
+      "titel": "DocCheck Flexikon, Knalltrauma",
+      "url": "https://flexikon.doccheck.com/de/Knalltrauma"
+    },
+    "dc_knochenleitung": {
+      "titel": "DocCheck Flexikon, Knochenleitung",
+      "url": "https://flexikon.doccheck.com/de/Knochenleitung"
+    },
+    "dc_kopf_hals_tumor": {
+      "titel": "DocCheck Flexikon, Kopf-Hals-Tumor",
+      "url": "https://flexikon.doccheck.com/de/Kopf-Hals-Tumor"
+    },
+    "dc_kopfimpulstest": {
+      "titel": "DocCheck Flexikon, Kopf-Impuls-Test",
+      "url": "https://flexikon.doccheck.com/de/Kopfimpulstest"
+    },
+    "dc_laryngitis": {
+      "titel": "DocCheck Flexikon, Laryngitis",
+      "url": "https://flexikon.doccheck.com/de/Laryngitis"
+    },
+    "dc_laryngopharyngealer_reflux": {
+      "titel": "DocCheck Flexikon, Laryngopharyngeale Refluxkrankheit",
+      "url": "https://flexikon.doccheck.com/de/Laryngopharyngealer_Reflux"
+    },
+    "dc_laryngoskopie": {
+      "titel": "DocCheck Flexikon, Laryngoskopie",
+      "url": "https://flexikon.doccheck.com/de/Laryngoskopie"
+    },
+    "dc_larynx": {
+      "titel": "DocCheck Flexikon, Larynx",
+      "url": "https://flexikon.doccheck.com/de/Larynx"
+    },
+    "dc_larynxkarzinom": {
+      "titel": "DocCheck Flexikon, Larynxkarzinom",
+      "url": "https://flexikon.doccheck.com/de/Larynxkarzinom"
+    },
+    "dc_leukoplakie": {
+      "titel": "DocCheck Flexikon, Leukoplakie",
+      "url": "https://flexikon.doccheck.com/de/Leukoplakie"
+    },
+    "dc_levocetirizin": {
+      "titel": "DocCheck Flexikon, Levocetirizin",
+      "url": "https://flexikon.doccheck.com/de/Levocetirizin"
+    },
+    "dc_locus_kiesselbachi": {
+      "titel": "DocCheck Flexikon, Locus Kiesselbachi",
+      "url": "https://flexikon.doccheck.com/de/Locus_Kiesselbachi"
+    },
+    "dc_logopadie": {
+      "titel": "DocCheck Flexikon, Logopädie",
+      "url": "https://flexikon.doccheck.com/de/Logop%C3%A4die"
+    },
+    "dc_loratadin": {
+      "titel": "DocCheck Flexikon, Loratadin",
+      "url": "https://flexikon.doccheck.com/de/Loratadin"
+    },
+    "dc_luftleitung": {
+      "titel": "DocCheck Flexikon, Luftleitung",
+      "url": "https://flexikon.doccheck.com/de/Luftleitung"
+    },
+    "dc_lymphadenitis": {
+      "titel": "DocCheck Flexikon, Lymphadenitis",
+      "url": "https://flexikon.doccheck.com/de/Lymphadenitis"
+    },
+    "dc_lymphknoten": {
+      "titel": "DocCheck Flexikon, Lymphknoten",
+      "url": "https://flexikon.doccheck.com/de/Lymphknoten"
+    },
+    "dc_larmschwerhorigkeit": {
+      "titel": "DocCheck Flexikon, Lärmschwerhörigkeit",
+      "url": "https://flexikon.doccheck.com/de/L%C3%A4rmschwerh%C3%B6rigkeit"
+    },
+    "dc_mastoiditis": {
+      "titel": "DocCheck Flexikon, Mastoiditis",
+      "url": "https://flexikon.doccheck.com/de/Mastoiditis"
+    },
+    "dc_meatus_acusticus_externus": {
+      "titel": "DocCheck Flexikon, Meatus acusticus externus",
+      "url": "https://flexikon.doccheck.com/de/Meatus_acusticus_externus"
+    },
+    "dc_mepolizumab": {
+      "titel": "DocCheck Flexikon, Mepolizumab",
+      "url": "https://flexikon.doccheck.com/de/Mepolizumab"
+    },
+    "dc_mittelohr": {
+      "titel": "DocCheck Flexikon, Mittelohr",
+      "url": "https://flexikon.doccheck.com/de/Mittelohr"
+    },
+    "dc_mometason": {
+      "titel": "DocCheck Flexikon, Mometason",
+      "url": "https://flexikon.doccheck.com/de/Mometason"
+    },
+    "dc_montelukast": {
+      "titel": "DocCheck Flexikon, Montelukast",
+      "url": "https://flexikon.doccheck.com/de/Montelukast"
+    },
+    "dc_morbus_meniere": {
+      "titel": "DocCheck Flexikon, Morbus Menière",
+      "url": "https://flexikon.doccheck.com/de/Morbus_Meni%C3%A8re"
+    },
+    "dc_nachblutung": {
+      "titel": "DocCheck Flexikon, Nachblutung",
+      "url": "https://flexikon.doccheck.com/de/Nachblutung"
+    },
+    "dc_nase": {
+      "titel": "DocCheck Flexikon, Nase",
+      "url": "https://flexikon.doccheck.com/de/Nase"
+    },
+    "dc_nasenatmungsbehinderung": {
+      "titel": "DocCheck Flexikon, Nasenatmungsbehinderung",
+      "url": "https://flexikon.doccheck.com/de/Nasenatmungsbehinderung"
+    },
+    "dc_nasenmuschel": {
+      "titel": "DocCheck Flexikon, Nasenmuschel",
+      "url": "https://flexikon.doccheck.com/de/Nasenmuschel"
+    },
+    "dc_nasenseptum": {
+      "titel": "DocCheck Flexikon, Nasenseptum",
+      "url": "https://flexikon.doccheck.com/de/Nasenseptum"
+    },
+    "dc_nasenspekulum": {
+      "titel": "DocCheck Flexikon, Nasenspekulum",
+      "url": "https://flexikon.doccheck.com/de/Nasenspekulum"
+    },
+    "dc_nasenspray": {
+      "titel": "DocCheck Flexikon, Nasenspray",
+      "url": "https://flexikon.doccheck.com/de/Nasenspray"
+    },
+    "dc_nasenspulung": {
+      "titel": "DocCheck Flexikon, Nasenspülung",
+      "url": "https://flexikon.doccheck.com/de/Nasensp%C3%BClung"
+    },
+    "dc_nasentamponade": {
+      "titel": "DocCheck Flexikon, Nasentamponade",
+      "url": "https://flexikon.doccheck.com/de/Nasentamponade"
+    },
+    "dc_nasopharynx": {
+      "titel": "DocCheck Flexikon, Pharynx",
+      "url": "https://flexikon.doccheck.com/de/Nasopharynx"
+    },
+    "dc_neck_dissection": {
+      "titel": "DocCheck Flexikon, Neck Dissection",
+      "url": "https://flexikon.doccheck.com/de/Neck_Dissection"
+    },
+    "dc_nervus_facialis": {
+      "titel": "DocCheck Flexikon, Nervus facialis",
+      "url": "https://flexikon.doccheck.com/de/Nervus_facialis"
+    },
+    "dc_nervus_vestibulocochlearis": {
+      "titel": "DocCheck Flexikon, Nervus vestibulocochlearis",
+      "url": "https://flexikon.doccheck.com/de/Nervus_vestibulocochlearis"
+    },
+    "dc_neuritis_vestibularis": {
+      "titel": "DocCheck Flexikon, Neuritis vestibularis",
+      "url": "https://flexikon.doccheck.com/de/Neuritis_vestibularis"
+    },
+    "dc_nystagmus": {
+      "titel": "DocCheck Flexikon, Nystagmus",
+      "url": "https://flexikon.doccheck.com/de/Nystagmus"
+    },
+    "dc_ohne_befund": {
+      "titel": "DocCheck Flexikon, O.B.",
+      "url": "https://flexikon.doccheck.com/de/Ohne_Befund"
+    },
+    "dc_ohr": {
+      "titel": "DocCheck Flexikon, Ohr",
+      "url": "https://flexikon.doccheck.com/de/Ohr"
+    },
+    "dc_ohrentropfen": {
+      "titel": "DocCheck Flexikon, Ohrentropfen",
+      "url": "https://flexikon.doccheck.com/de/Ohrentropfen"
+    },
+    "dc_ohrmuschel": {
+      "titel": "DocCheck Flexikon, Ohrmuschel",
+      "url": "https://flexikon.doccheck.com/de/Ohrmuschel"
+    },
+    "dc_olfaktometrie": {
+      "titel": "DocCheck Flexikon, Olfaktometrie",
+      "url": "https://flexikon.doccheck.com/de/Olfaktometrie"
+    },
+    "dc_omalizumab": {
+      "titel": "DocCheck Flexikon, Omalizumab",
+      "url": "https://flexikon.doccheck.com/de/Omalizumab"
+    },
+    "dc_operationsmikroskop": {
+      "titel": "DocCheck Flexikon, Operationsmikroskop",
+      "url": "https://flexikon.doccheck.com/de/Operationsmikroskop"
+    },
+    "dc_oropharynxkarzinom": {
+      "titel": "DocCheck Flexikon, Oropharynxkarzinom",
+      "url": "https://flexikon.doccheck.com/de/Oropharynxkarzinom"
+    },
+    "dc_otalgie": {
+      "titel": "DocCheck Flexikon, Otalgie",
+      "url": "https://flexikon.doccheck.com/de/Otalgie"
+    },
+    "dc_otitis_externa": {
+      "titel": "DocCheck Flexikon, Otitis externa",
+      "url": "https://flexikon.doccheck.com/de/Otitis_externa"
+    },
+    "dc_otitis_media_acuta": {
+      "titel": "DocCheck Flexikon, Otitis media acuta",
+      "url": "https://flexikon.doccheck.com/de/Otitis_media_acuta"
+    },
+    "dc_otitis_media_chronica": {
+      "titel": "DocCheck Flexikon, Otitis media chronica",
+      "url": "https://flexikon.doccheck.com/de/Otitis_media_chronica"
+    },
+    "dc_otoakustische_emissionen": {
+      "titel": "DocCheck Flexikon, Otoakustische Emission",
+      "url": "https://flexikon.doccheck.com/de/Otoakustische_Emissionen"
+    },
+    "dc_otopexie": {
+      "titel": "DocCheck Flexikon, Otopexie",
+      "url": "https://flexikon.doccheck.com/de/Otopexie"
+    },
+    "dc_otorrhoe": {
+      "titel": "DocCheck Flexikon, Otorrhö",
+      "url": "https://flexikon.doccheck.com/de/Otorrhoe"
+    },
+    "dc_otosklerose": {
+      "titel": "DocCheck Flexikon, Otosklerose",
+      "url": "https://flexikon.doccheck.com/de/Otosklerose"
+    },
+    "dc_otoskop": {
+      "titel": "DocCheck Flexikon, Otoskop",
+      "url": "https://flexikon.doccheck.com/de/Otoskop"
+    },
+    "dc_otoskopie": {
+      "titel": "DocCheck Flexikon, Otoskopie",
+      "url": "https://flexikon.doccheck.com/de/Otoskopie"
+    },
+    "dc_oxymetazolin": {
+      "titel": "DocCheck Flexikon, Oxymetazolin",
+      "url": "https://flexikon.doccheck.com/de/Oxymetazolin"
+    },
+    "dc_panendoskopie": {
+      "titel": "DocCheck Flexikon, Panendoskopie",
+      "url": "https://flexikon.doccheck.com/de/Panendoskopie"
+    },
+    "dc_paracetamol": {
+      "titel": "DocCheck Flexikon, Paracetamol",
+      "url": "https://flexikon.doccheck.com/de/Paracetamol"
+    },
+    "dc_parazentese": {
+      "titel": "DocCheck Flexikon, Parazentese",
+      "url": "https://flexikon.doccheck.com/de/Parazentese"
+    },
+    "dc_parotitis": {
+      "titel": "DocCheck Flexikon, Parotitis",
+      "url": "https://flexikon.doccheck.com/de/Parotitis"
+    },
+    "dc_paukendrainage": {
+      "titel": "DocCheck Flexikon, Paukenröhrchen",
+      "url": "https://flexikon.doccheck.com/de/Paukendrainage"
+    },
+    "dc_paukenhohle": {
+      "titel": "DocCheck Flexikon, Paukenhöhle",
+      "url": "https://flexikon.doccheck.com/de/Paukenh%C3%B6hle"
+    },
+    "dc_penicillin_v": {
+      "titel": "DocCheck Flexikon, Phenoxymethylpenicillin",
+      "url": "https://flexikon.doccheck.com/de/Penicillin_V"
+    },
+    "dc_peritonsillarabszess": {
+      "titel": "DocCheck Flexikon, Peritonsillarabszess",
+      "url": "https://flexikon.doccheck.com/de/Peritonsillarabszess"
+    },
+    "dc_pharyngitis": {
+      "titel": "DocCheck Flexikon, Pharyngitis",
+      "url": "https://flexikon.doccheck.com/de/Pharyngitis"
+    },
+    "dc_pharynx": {
+      "titel": "DocCheck Flexikon, Pharynx",
+      "url": "https://flexikon.doccheck.com/de/Pharynx"
+    },
+    "dc_phonation": {
+      "titel": "DocCheck Flexikon, Phonation",
+      "url": "https://flexikon.doccheck.com/de/Phonation"
+    },
+    "dc_plattenepithelkarzinom": {
+      "titel": "DocCheck Flexikon, Plattenepithelkarzinom",
+      "url": "https://flexikon.doccheck.com/de/Plattenepithelkarzinom"
+    },
+    "dc_pleomorphes_adenom": {
+      "titel": "DocCheck Flexikon, Pleomorphes Adenom",
+      "url": "https://flexikon.doccheck.com/de/Pleomorphes_Adenom"
+    },
+    "dc_pollinosis": {
+      "titel": "DocCheck Flexikon, Pollenallergie",
+      "url": "https://flexikon.doccheck.com/de/Pollinosis"
+    },
+    "dc_polyposis_nasi": {
+      "titel": "DocCheck Flexikon, Nasenpolyp",
+      "url": "https://flexikon.doccheck.com/de/Polyposis_nasi"
+    },
+    "dc_polysomnographie": {
+      "titel": "DocCheck Flexikon, Polysomnographie",
+      "url": "https://flexikon.doccheck.com/de/Polysomnographie"
+    },
+    "dc_prednisolon": {
+      "titel": "DocCheck Flexikon, Prednisolon",
+      "url": "https://flexikon.doccheck.com/de/Prednisolon"
+    },
+    "dc_presbyakusis": {
+      "titel": "DocCheck Flexikon, Presbyakusis",
+      "url": "https://flexikon.doccheck.com/de/Presbyakusis"
+    },
+    "dc_pricktest": {
+      "titel": "DocCheck Flexikon, Prick-Test",
+      "url": "https://flexikon.doccheck.com/de/Pricktest"
+    },
+    "dc_processus_mastoideus": {
+      "titel": "DocCheck Flexikon, Processus mastoideus",
+      "url": "https://flexikon.doccheck.com/de/Processus_mastoideus"
+    },
+    "dc_protonenpumpeninhibitor": {
+      "titel": "DocCheck Flexikon, Protonenpumpenhemmer",
+      "url": "https://flexikon.doccheck.com/de/Protonenpumpeninhibitor"
+    },
+    "dc_pseudokrupp": {
+      "titel": "DocCheck Flexikon, Krupp-Syndrom",
+      "url": "https://flexikon.doccheck.com/de/Pseudokrupp"
+    },
+    "dc_radio_allergo_sorbent_test": {
+      "titel": "DocCheck Flexikon, Radio-Allergo-Sorbent-Test",
+      "url": "https://flexikon.doccheck.com/de/Radio-Allergo-Sorbent-Test"
+    },
+    "dc_radiochemotherapie": {
+      "titel": "DocCheck Flexikon, Radiochemotherapie",
+      "url": "https://flexikon.doccheck.com/de/Radiochemotherapie"
+    },
+    "dc_rekurrensparese": {
+      "titel": "DocCheck Flexikon, Recurrensparese",
+      "url": "https://flexikon.doccheck.com/de/Rekurrensparese"
+    },
+    "dc_rezidiv": {
+      "titel": "DocCheck Flexikon, Rezidiv",
+      "url": "https://flexikon.doccheck.com/de/Rezidiv"
+    },
+    "dc_rhinitis": {
+      "titel": "DocCheck Flexikon, Rhinitis",
+      "url": "https://flexikon.doccheck.com/de/Rhinitis"
+    },
+    "dc_rhinitis_medicamentosa": {
+      "titel": "DocCheck Flexikon, Rhinitis medicamentosa",
+      "url": "https://flexikon.doccheck.com/de/Rhinitis_medicamentosa"
+    },
+    "dc_rhinomanometrie": {
+      "titel": "DocCheck Flexikon, Rhinomanometrie",
+      "url": "https://flexikon.doccheck.com/de/Rhinomanometrie"
+    },
+    "dc_rhinoplastik": {
+      "titel": "DocCheck Flexikon, Rhinoplastik",
+      "url": "https://flexikon.doccheck.com/de/Rhinoplastik"
+    },
+    "dc_rhinoskopie": {
+      "titel": "DocCheck Flexikon, Rhinoskopie",
+      "url": "https://flexikon.doccheck.com/de/Rhinoskopie"
+    },
+    "dc_rhonchopathie": {
+      "titel": "DocCheck Flexikon, Schnarchen",
+      "url": "https://flexikon.doccheck.com/de/Rhonchopathie"
+    },
+    "dc_riechen": {
+      "titel": "DocCheck Flexikon, Geruchssinn",
+      "url": "https://flexikon.doccheck.com/de/Riechen"
+    },
+    "dc_riechepithel": {
+      "titel": "DocCheck Flexikon, Riechepithel",
+      "url": "https://flexikon.doccheck.com/de/Riechepithel"
+    },
+    "dc_riechstorung": {
+      "titel": "DocCheck Flexikon, Geruchsstörung",
+      "url": "https://flexikon.doccheck.com/de/Riechst%C3%B6rung"
+    },
+    "dc_rinne_versuch": {
+      "titel": "DocCheck Flexikon, Rinne-Versuch",
+      "url": "https://flexikon.doccheck.com/de/Rinne-Versuch"
+    },
+    "dc_romberg_versuch": {
+      "titel": "DocCheck Flexikon, Romberg-Versuch",
+      "url": "https://flexikon.doccheck.com/de/Romberg-Versuch"
+    },
+    "dc_schallempfindungsschwerhorigkeit": {
+      "titel": "DocCheck Flexikon, Schallempfindungsschwerhörigkeit",
+      "url": "https://flexikon.doccheck.com/de/Schallempfindungsschwerh%C3%B6rigkeit"
+    },
+    "dc_schallleitungsschwerhorigkeit": {
+      "titel": "DocCheck Flexikon, Schallleitungsschwerhörigkeit",
+      "url": "https://flexikon.doccheck.com/de/Schallleitungsschwerh%C3%B6rigkeit"
+    },
+    "dc_schilddruse": {
+      "titel": "DocCheck Flexikon, Schilddrüse",
+      "url": "https://flexikon.doccheck.com/de/Schilddr%C3%BCse"
+    },
+    "dc_schlafapnoe": {
+      "titel": "DocCheck Flexikon, Schlaf-Apnoe-Syndrom",
+      "url": "https://flexikon.doccheck.com/de/Schlafapnoe"
+    },
+    "dc_schluckakt": {
+      "titel": "DocCheck Flexikon, Schluckakt",
+      "url": "https://flexikon.doccheck.com/de/Schluckakt"
+    },
+    "dc_schwerhorigkeit": {
+      "titel": "DocCheck Flexikon, Schwerhörigkeit",
+      "url": "https://flexikon.doccheck.com/de/Schwerh%C3%B6rigkeit"
+    },
+    "dc_schwindel": {
+      "titel": "DocCheck Flexikon, Schwindel",
+      "url": "https://flexikon.doccheck.com/de/Schwindel"
+    },
+    "dc_septumdeviation": {
+      "titel": "DocCheck Flexikon, Septumdeviation",
+      "url": "https://flexikon.doccheck.com/de/Septumdeviation"
+    },
+    "dc_septumplastik": {
+      "titel": "DocCheck Flexikon, Septumplastik",
+      "url": "https://flexikon.doccheck.com/de/Septumplastik"
+    },
+    "dc_seromukotympanon": {
+      "titel": "DocCheck Flexikon, Seromukotympanon",
+      "url": "https://flexikon.doccheck.com/de/Seromukotympanon"
+    },
+    "dc_sialadenitis": {
+      "titel": "DocCheck Flexikon, Sialadenitis",
+      "url": "https://flexikon.doccheck.com/de/Sialadenitis"
+    },
+    "dc_sialolithiasis": {
+      "titel": "DocCheck Flexikon, Sialolithiasis",
+      "url": "https://flexikon.doccheck.com/de/Sialolithiasis"
+    },
+    "dc_sinus_frontalis": {
+      "titel": "DocCheck Flexikon, Stirnhöhle",
+      "url": "https://flexikon.doccheck.com/de/Sinus_frontalis"
+    },
+    "dc_sinus_maxillaris": {
+      "titel": "DocCheck Flexikon, Kieferhöhle",
+      "url": "https://flexikon.doccheck.com/de/Sinus_maxillaris"
+    },
+    "dc_sinusitis": {
+      "titel": "DocCheck Flexikon, Rhinosinusitis",
+      "url": "https://flexikon.doccheck.com/de/Sinusitis"
+    },
+    "dc_sodbrennen": {
+      "titel": "DocCheck Flexikon, Sodbrennen",
+      "url": "https://flexikon.doccheck.com/de/Sodbrennen"
+    },
+    "dc_spatel": {
+      "titel": "DocCheck Flexikon, Spatel",
+      "url": "https://flexikon.doccheck.com/de/Spatel"
+    },
+    "dc_speicheldruse": {
+      "titel": "DocCheck Flexikon, Speicheldrüse",
+      "url": "https://flexikon.doccheck.com/de/Speicheldr%C3%BCse"
+    },
+    "dc_sprachaudiometrie": {
+      "titel": "DocCheck Flexikon, Sprachaudiogramm",
+      "url": "https://flexikon.doccheck.com/de/Sprachaudiometrie"
+    },
+    "dc_sprachentwicklungsstorung": {
+      "titel": "DocCheck Flexikon, Sprachentwicklungsstörung",
+      "url": "https://flexikon.doccheck.com/de/Sprachentwicklungsst%C3%B6rung"
+    },
+    "dc_stapediusreflex": {
+      "titel": "DocCheck Flexikon, Stapedius-Reflex",
+      "url": "https://flexikon.doccheck.com/de/Stapediusreflex"
+    },
+    "dc_stapedotomie": {
+      "titel": "DocCheck Flexikon, Stapedotomie",
+      "url": "https://flexikon.doccheck.com/de/Stapedotomie"
+    },
+    "dc_stapes": {
+      "titel": "DocCheck Flexikon, Stapes",
+      "url": "https://flexikon.doccheck.com/de/Stapes"
+    },
+    "dc_stapesplastik": {
+      "titel": "DocCheck Flexikon, Stapesplastik",
+      "url": "https://flexikon.doccheck.com/de/Stapesplastik"
+    },
+    "dc_stimmgabel": {
+      "titel": "DocCheck Flexikon, Stimmgabel",
+      "url": "https://flexikon.doccheck.com/de/Stimmgabel"
+    },
+    "dc_stimmlippe": {
+      "titel": "DocCheck Flexikon, Stimmlippe",
+      "url": "https://flexikon.doccheck.com/de/Stimmlippe"
+    },
+    "dc_stimmlippenknotchen": {
+      "titel": "DocCheck Flexikon, Stimmlippenknötchen",
+      "url": "https://flexikon.doccheck.com/de/Stimmlippenkn%C3%B6tchen"
+    },
+    "dc_stimmlippenpolyp": {
+      "titel": "DocCheck Flexikon, Stimmlippenpolyp",
+      "url": "https://flexikon.doccheck.com/de/Stimmlippenpolyp"
+    },
+    "dc_strahlentherapie": {
+      "titel": "DocCheck Flexikon, Strahlentherapie",
+      "url": "https://flexikon.doccheck.com/de/Strahlentherapie"
+    },
+    "dc_streptokokken_schnelltest": {
+      "titel": "DocCheck Flexikon, Streptokokken-Schnelltest",
+      "url": "https://flexikon.doccheck.com/de/Streptokokken-Schnelltest"
+    },
+    "dc_stroboskopie": {
+      "titel": "DocCheck Flexikon, Stroboskopie",
+      "url": "https://flexikon.doccheck.com/de/Stroboskopie"
+    },
+    "dc_tinnitus": {
+      "titel": "DocCheck Flexikon, Tinnitus",
+      "url": "https://flexikon.doccheck.com/de/Tinnitus"
+    },
+    "dc_tonaudiometrie": {
+      "titel": "DocCheck Flexikon, Tonschwellenaudiogramm",
+      "url": "https://flexikon.doccheck.com/de/Tonaudiometrie"
+    },
+    "dc_tonsilla_palatina": {
+      "titel": "DocCheck Flexikon, Tonsilla palatina",
+      "url": "https://flexikon.doccheck.com/de/Tonsilla_palatina"
+    },
+    "dc_tonsilla_pharyngea": {
+      "titel": "DocCheck Flexikon, Tonsilla pharyngea",
+      "url": "https://flexikon.doccheck.com/de/Tonsilla_pharyngea"
+    },
+    "dc_tonsillektomie": {
+      "titel": "DocCheck Flexikon, Tonsillektomie",
+      "url": "https://flexikon.doccheck.com/de/Tonsillektomie"
+    },
+    "dc_tonsillitis": {
+      "titel": "DocCheck Flexikon, Tonsillitis",
+      "url": "https://flexikon.doccheck.com/de/Tonsillitis"
+    },
+    "dc_tonsillolith": {
+      "titel": "DocCheck Flexikon, Tonsillolith",
+      "url": "https://flexikon.doccheck.com/de/Tonsillolith"
+    },
+    "dc_tracheostoma": {
+      "titel": "DocCheck Flexikon, Tracheostoma",
+      "url": "https://flexikon.doccheck.com/de/Tracheostoma"
+    },
+    "dc_trommelfell": {
+      "titel": "DocCheck Flexikon, Trommelfell",
+      "url": "https://flexikon.doccheck.com/de/Trommelfell"
+    },
+    "dc_trommelfellperforation": {
+      "titel": "DocCheck Flexikon, Trommelfellverletzung",
+      "url": "https://flexikon.doccheck.com/de/Trommelfellperforation"
+    },
+    "dc_tuba_auditiva": {
+      "titel": "DocCheck Flexikon, Tuba auditiva",
+      "url": "https://flexikon.doccheck.com/de/Tuba_auditiva"
+    },
+    "dc_tympanogramm": {
+      "titel": "DocCheck Flexikon, Tympanogramm",
+      "url": "https://flexikon.doccheck.com/de/Tympanogramm"
+    },
+    "dc_tympanometrie": {
+      "titel": "DocCheck Flexikon, Tympanometrie",
+      "url": "https://flexikon.doccheck.com/de/Tympanometrie"
+    },
+    "dc_tympanoplastik": {
+      "titel": "DocCheck Flexikon, Tympanoplastik",
+      "url": "https://flexikon.doccheck.com/de/Tympanoplastik"
+    },
+    "dc_unterberger_tretversuch": {
+      "titel": "DocCheck Flexikon, Unterberger-Tretversuch",
+      "url": "https://flexikon.doccheck.com/de/Unterberger-Tretversuch"
+    },
+    "dc_uvulopalatopharyngoplastik": {
+      "titel": "DocCheck Flexikon, Uvulopalatopharyngoplastik",
+      "url": "https://flexikon.doccheck.com/de/Uvulopalatopharyngoplastik"
+    },
+    "dc_valsalva_manover": {
+      "titel": "DocCheck Flexikon, Valsalva-Manöver",
+      "url": "https://flexikon.doccheck.com/de/Valsalva-Man%C3%B6ver"
+    },
+    "dc_verdacht_auf": {
+      "titel": "DocCheck Flexikon, Verdacht auf",
+      "url": "https://flexikon.doccheck.com/de/Verdacht_auf"
+    },
+    "dc_vestibularapparat": {
+      "titel": "DocCheck Flexikon, Vestibularorgan",
+      "url": "https://flexikon.doccheck.com/de/Vestibularapparat"
+    },
+    "dc_vestibulare_migrane": {
+      "titel": "DocCheck Flexikon, Vestibuläre Migräne",
+      "url": "https://flexikon.doccheck.com/de/Vestibul%C3%A4re_Migr%C3%A4ne"
+    },
+    "dc_weber_versuch": {
+      "titel": "DocCheck Flexikon, Weber-Versuch",
+      "url": "https://flexikon.doccheck.com/de/Weber-Versuch"
+    },
+    "dc_xerostomie": {
+      "titel": "DocCheck Flexikon, Xerostomie",
+      "url": "https://flexikon.doccheck.com/de/Xerostomie"
+    },
+    "dc_xylometazolin": {
+      "titel": "DocCheck Flexikon, Xylometazolin",
+      "url": "https://flexikon.doccheck.com/de/Xylometazolin"
+    },
+    "dc_zenker_divertikel": {
+      "titel": "DocCheck Flexikon, Zenker-Divertikel",
+      "url": "https://flexikon.doccheck.com/de/Zenker-Divertikel"
+    },
+    "dc_zungengrund": {
+      "titel": "DocCheck Flexikon, Zungengrund",
+      "url": "https://flexikon.doccheck.com/de/Zungengrund"
+    },
+    "dc_zustand_nach": {
+      "titel": "DocCheck Flexikon, Zustand nach",
+      "url": "https://flexikon.doccheck.com/de/Zustand_nach"
+    },
+    "dc_zweitmeinung": {
+      "titel": "DocCheck Flexikon, Zweitmeinung",
+      "url": "https://flexikon.doccheck.com/de/Zweitmeinung"
+    },
+    "dc_osophagus": {
+      "titel": "DocCheck Flexikon, Ösophagus",
+      "url": "https://flexikon.doccheck.com/de/%C3%96sophagus"
+    },
+    "dc_uberweisung": {
+      "titel": "DocCheck Flexikon, Überweisung",
+      "url": "https://flexikon.doccheck.com/de/%C3%9Cberweisung"
+    },
+    "q_https_www_adac_de_gesundheit_gesund_unterwegs_vors": {
+      "titel": "https://www.adac.de/gesundheit/gesund-unterwegs/vorsorge/was-sie-ueber-hoergeraete-wissen-sollten/",
+      "url": "https://www.adac.de/gesundheit/gesund-unterwegs/vorsorge/was-sie-ueber-hoergeraete-wissen-sollten/"
+    },
+    "q_https_www_amboss_com_de_wissen_tubenfunktionsstoru": {
+      "titel": "https://www.amboss.com/de/wissen/Tubenfunktionsstörungen",
+      "url": "https://www.amboss.com/de/wissen/Tubenfunktionsstörungen"
+    },
+    "q_https_www_apotheken_umschau_de_therapie_therapiear": {
+      "titel": "Hörgeräte: Modelle für jeden Geschmack | Apotheken Umschau",
+      "url": "https://www.apotheken-umschau.de/therapie/therapiearten/hoergeraete-modelle-fuer-jeden-geschmack-745717.html"
+    },
+    "q_https_www_betanet_de_hoerhilfen_html": {
+      "titel": "Hörhilfen - Hörgeräte &gt; Voraussetzungen - Kosten - betanet",
+      "url": "https://www.betanet.de/hoerhilfen.html"
+    },
+    "q_https_www_gesundheit_gv_at_krankheiten_hno_ohrener": {
+      "titel": "Paukenerguss | Gesundheitsportal",
+      "url": "https://www.gesundheit.gv.at/krankheiten/hno/ohrenerkrankungen/paukenerguss.html"
+    },
+    "hn_krankheiten_akustikusneurinom": {
+      "titel": "HNO-Ärzte im Netz (Deutscher Berufsverband der HNO-Ärzte), Akustikusneurinom &raquo; Krankheiten &raquo; HNO-&Auml;rzte-im-Netz &raquo;",
+      "url": "https://www.hno-aerzte-im-netz.de/krankheiten/akustikusneurinom.html"
+    },
+    "hn_krankheiten_allergischer_schnupfen": {
+      "titel": "HNO-Ärzte im Netz (Deutscher Berufsverband der HNO-Ärzte), Allergie - was ist allergischer Schnupfen? &raquo; Allergischer Schnupfen &raquo; Krankheiten &raquo; HNO-&Auml;rzte-im-Netz &raquo;",
+      "url": "https://www.hno-aerzte-im-netz.de/krankheiten/allergischer-schnupfen.html"
+    },
+    "hn_krankheiten_allergischer_schnupfen_moegliche_ausloeser": {
+      "titel": "HNO-Ärzte im Netz (Deutscher Berufsverband der HNO-Ärzte), M&ouml;gliche Ausl&ouml;ser &raquo; Allergischer Schnupfen &raquo; Krankheiten &raquo; HNO-&Auml;rzte-im-Netz &raquo;",
+      "url": "https://www.hno-aerzte-im-netz.de/krankheiten/allergischer-schnupfen/moegliche-ausloeser.html"
+    },
+    "hn_krankheiten_gesichtslaehmung": {
+      "titel": "HNO-Ärzte im Netz (Deutscher Berufsverband der HNO-Ärzte), Definition und H&auml;ufigkeit &raquo; Gesichtsl&auml;hmung &raquo; Krankheiten &raquo; HNO-&Auml;rzte-im-Netz &raquo;",
+      "url": "https://www.hno-aerzte-im-netz.de/krankheiten/gesichtslaehmung.html"
+    },
+    "hn_krankheiten_hoersturz": {
+      "titel": "HNO-Ärzte im Netz (Deutscher Berufsverband der HNO-Ärzte), Was ist ein H&ouml;rsturz? &raquo; H&ouml;rsturz &raquo; Krankheiten &raquo; HNO-&Auml;rzte-im-Netz &raquo;",
+      "url": "https://www.hno-aerzte-im-netz.de/krankheiten/hoersturz.html"
+    },
+    "hn_krankheiten_influenza": {
+      "titel": "HNO-Ärzte im Netz (Deutscher Berufsverband der HNO-Ärzte), Allgemeines und H&auml;ufigkeit &raquo; Influenza &raquo; Krankheiten &raquo; HNO-&Auml;rzte-im-Netz &raquo;",
+      "url": "https://www.hno-aerzte-im-netz.de/krankheiten/influenza.html"
+    },
+    "hn_krankheiten_kehlkopfentzuendungen": {
+      "titel": "HNO-Ärzte im Netz (Deutscher Berufsverband der HNO-Ärzte), Kehlkopfentz&uuml;ndungen - Laryngitis, Pseudokrupp & Epiglottitis &raquo; Kehlkopfentz&uuml;ndungen &raquo; Krankheiten &raquo; HNO-&Auml;rzte-im-Netz &raquo;",
+      "url": "https://www.hno-aerzte-im-netz.de/krankheiten/kehlkopfentzuendungen.html"
+    },
+    "hn_krankheiten_mandelentzuendung": {
+      "titel": "HNO-Ärzte im Netz (Deutscher Berufsverband der HNO-Ärzte), Definition und H&auml;ufigkeit &raquo; Mandelentz&uuml;ndung &raquo; Krankheiten &raquo; HNO-&Auml;rzte-im-Netz &raquo;",
+      "url": "https://www.hno-aerzte-im-netz.de/krankheiten/mandelentzuendung.html"
+    },
+    "hn_krankheiten_mittelohrentzuendung_akut": {
+      "titel": "HNO-Ärzte im Netz (Deutscher Berufsverband der HNO-Ärzte), Definition und H&auml;ufigkeit &raquo; Mittelohrentz&uuml;ndung, akut &raquo; Krankheiten &raquo; HNO-&Auml;rzte-im-Netz &raquo;",
+      "url": "https://www.hno-aerzte-im-netz.de/krankheiten/mittelohrentzuendung-akut.html"
+    },
+    "hn_krankheiten_nasenbluten": {
+      "titel": "HNO-Ärzte im Netz (Deutscher Berufsverband der HNO-Ärzte), Definition und H&auml;ufigkeit &raquo; Nasenbluten &raquo; Krankheiten &raquo; HNO-&Auml;rzte-im-Netz &raquo;",
+      "url": "https://www.hno-aerzte-im-netz.de/krankheiten/nasenbluten.html"
+    },
+    "hn_krankheiten_nasennebenhoehlenentzuendung_akute": {
+      "titel": "HNO-Ärzte im Netz (Deutscher Berufsverband der HNO-Ärzte), Definition und H&auml;ufigkeit &raquo; Nasennebenh&ouml;hlenentz&uuml;ndung, akute &raquo; Krankheiten &raquo; HNO-&Auml;rzte-im-Netz &raquo;",
+      "url": "https://www.hno-aerzte-im-netz.de/krankheiten/nasennebenhoehlenentzuendung-akute.html"
+    },
+    "hn_krankheiten_nasennebenhoehlenentzuendung_chronische": {
+      "titel": "HNO-Ärzte im Netz (Deutscher Berufsverband der HNO-Ärzte), Wann ist eine Entz&uuml;ndung chronisch? &raquo; Nasennebenh&ouml;hlenentz&uuml;ndung, chronische &raquo; Krankheiten &raquo; HNO-&Auml;rzte-im-Netz &raquo;",
+      "url": "https://www.hno-aerzte-im-netz.de/krankheiten/nasennebenhoehlenentzuendung-chronische.html"
+    },
+    "hn_krankheiten_nasenpolypen": {
+      "titel": "HNO-Ärzte im Netz (Deutscher Berufsverband der HNO-Ärzte), Definition und H&auml;ufigkeit &raquo; Nasenpolypen &raquo; Krankheiten &raquo; HNO-&Auml;rzte-im-Netz &raquo;",
+      "url": "https://www.hno-aerzte-im-netz.de/krankheiten/nasenpolypen.html"
+    },
+    "hn_krankheiten_pfeiffersches_druesenfieber": {
+      "titel": "HNO-Ärzte im Netz (Deutscher Berufsverband der HNO-Ärzte), Definition und H&auml;ufigkeit &raquo; Pfeiffersches Dr&uuml;senfieber &raquo; Krankheiten &raquo; HNO-&Auml;rzte-im-Netz &raquo;",
+      "url": "https://www.hno-aerzte-im-netz.de/krankheiten/pfeiffersches-druesenfieber.html"
+    },
+    "hn_krankheiten_rachenentzuendung": {
+      "titel": "HNO-Ärzte im Netz (Deutscher Berufsverband der HNO-Ärzte), Definition und H&auml;ufigkeit &raquo; Rachenentz&uuml;ndung &raquo; Krankheiten &raquo; HNO-&Auml;rzte-im-Netz &raquo;",
+      "url": "https://www.hno-aerzte-im-netz.de/krankheiten/rachenentzuendung.html"
+    },
+    "hn_krankheiten_rachenmandel_wucherung": {
+      "titel": "HNO-Ärzte im Netz (Deutscher Berufsverband der HNO-Ärzte), Was ist eine Rachenmandel-Wucherung? &raquo; Rachenmandel-Wucherung &raquo; Krankheiten &raquo; HNO-&Auml;rzte-im-Netz &raquo;",
+      "url": "https://www.hno-aerzte-im-netz.de/krankheiten/rachenmandel-wucherung.html"
+    },
+    "hn_krankheiten_riechstoerungen": {
+      "titel": "HNO-Ärzte im Netz (Deutscher Berufsverband der HNO-Ärzte), Definition und H&auml;ufigkeit &raquo; Riechst&ouml;rungen &raquo; Krankheiten &raquo; HNO-&Auml;rzte-im-Netz &raquo;",
+      "url": "https://www.hno-aerzte-im-netz.de/krankheiten/riechstoerungen.html"
+    },
+    "hn_krankheiten_scharlach": {
+      "titel": "HNO-Ärzte im Netz (Deutscher Berufsverband der HNO-Ärzte), Definition und H&auml;ufigkeit &raquo; Scharlach &raquo; Krankheiten &raquo; HNO-&Auml;rzte-im-Netz &raquo;",
+      "url": "https://www.hno-aerzte-im-netz.de/krankheiten/scharlach.html"
+    },
+    "hn_krankheiten_schnarchen_schlafapnoe": {
+      "titel": "HNO-Ärzte im Netz (Deutscher Berufsverband der HNO-Ärzte), Definition und H&auml;ufigkeit &raquo; Schnarchen & Schlafapnoe &raquo; Krankheiten &raquo; HNO-&Auml;rzte-im-Netz &raquo;",
+      "url": "https://www.hno-aerzte-im-netz.de/krankheiten/schnarchen-schlafapnoe.html"
+    },
+    "hn_krankheiten_schnupfen": {
+      "titel": "HNO-Ärzte im Netz (Deutscher Berufsverband der HNO-Ärzte), Was ist Schnupfen? &raquo; Schnupfen &raquo; Krankheiten &raquo; HNO-&Auml;rzte-im-Netz &raquo;",
+      "url": "https://www.hno-aerzte-im-netz.de/krankheiten/schnupfen.html"
+    },
+    "hn_krankheiten_schwerhoerigkeit": {
+      "titel": "HNO-Ärzte im Netz (Deutscher Berufsverband der HNO-Ärzte), Definition und H&auml;ufigkeit &raquo; Schwerh&ouml;rigkeit &raquo; Krankheiten &raquo; HNO-&Auml;rzte-im-Netz &raquo;",
+      "url": "https://www.hno-aerzte-im-netz.de/krankheiten/schwerhoerigkeit.html"
+    },
+    "hn_krankheiten_schwerhoerigkeit_altersschwerhoerigkeit_presbyakusis": {
+      "titel": "HNO-Ärzte im Netz (Deutscher Berufsverband der HNO-Ärzte), Altersschwerh&ouml;rigkeit (Presbyakusis) &raquo; Schwerh&ouml;rigkeit &raquo; Krankheiten &raquo; HNO-&Auml;rzte-im-Netz &raquo;",
+      "url": "https://www.hno-aerzte-im-netz.de/krankheiten/schwerhoerigkeit/altersschwerhoerigkeit-presbyakusis.html"
+    },
+    "hn_krankheiten_schwindel": {
+      "titel": "HNO-Ärzte im Netz (Deutscher Berufsverband der HNO-Ärzte), Was l&ouml;st Schwindel aus? &raquo; Schwindel &raquo; Krankheiten &raquo; HNO-&Auml;rzte-im-Netz &raquo;",
+      "url": "https://www.hno-aerzte-im-netz.de/krankheiten/schwindel.html"
+    },
+    "hn_krankheiten_schwindel_morbus_meniere": {
+      "titel": "HNO-Ärzte im Netz (Deutscher Berufsverband der HNO-Ärzte), Morbus Meni&egrave;re &raquo; Schwindel &raquo; Krankheiten &raquo; HNO-&Auml;rzte-im-Netz &raquo;",
+      "url": "https://www.hno-aerzte-im-netz.de/krankheiten/schwindel/morbus-meniere.html"
+    },
+    "hn_krankheiten_speicheldruesenentzuendung": {
+      "titel": "HNO-Ärzte im Netz (Deutscher Berufsverband der HNO-Ärzte), Was ist eine Entz&uuml;ndung der Speicheldr&uuml;sen? &raquo; Speicheldr&uuml;senentz&uuml;ndung &raquo; Krankheiten &raquo; HNO-&Auml;rzte-im-Netz &raquo;",
+      "url": "https://www.hno-aerzte-im-netz.de/krankheiten/speicheldruesenentzuendung.html"
+    },
+    "hn_krankheiten_tinnitus": {
+      "titel": "HNO-Ärzte im Netz (Deutscher Berufsverband der HNO-Ärzte), Was ist ein Tinnitus? &raquo; Tinnitus &raquo; Krankheiten &raquo; HNO-&Auml;rzte-im-Netz &raquo;",
+      "url": "https://www.hno-aerzte-im-netz.de/krankheiten/tinnitus.html"
+    },
+    "hn_krankheiten_zungenbrennen": {
+      "titel": "HNO-Ärzte im Netz (Deutscher Berufsverband der HNO-Ärzte), Was ist Zungenbrennen? &raquo; Zungenbrennen &raquo; Krankheiten &raquo; HNO-&Auml;rzte-im-Netz &raquo;",
+      "url": "https://www.hno-aerzte-im-netz.de/krankheiten/zungenbrennen.html"
+    },
+    "hn_schwerhoerigkeit_altersschwerhoerigkeit_presbyakusis": {
+      "titel": "HNO-Ärzte im Netz (Deutscher Berufsverband der HNO-Ärzte), HNO-Ärzte-im-Netz &raquo;",
+      "url": "https://www.hno-aerzte-im-netz.de/schwerhoerigkeit/altersschwerhoerigkeit-presbyakusis.html"
+    },
+    "hn_therapien_ballonkatheter": {
+      "titel": "HNO-Ärzte im Netz (Deutscher Berufsverband der HNO-Ärzte), Ballonkatheter &raquo; Therapien &raquo; HNO-&Auml;rzte-im-Netz &raquo;",
+      "url": "https://www.hno-aerzte-im-netz.de/therapien/ballonkatheter.html"
+    },
+    "hn_therapien_cochlea_implantat": {
+      "titel": "HNO-Ärzte im Netz (Deutscher Berufsverband der HNO-Ärzte), Cochlea-Implantat &raquo; Therapien &raquo; HNO-&Auml;rzte-im-Netz &raquo;",
+      "url": "https://www.hno-aerzte-im-netz.de/therapien/cochlea-implantat.html"
+    },
+    "hn_therapien_hoergeraete_versorgung": {
+      "titel": "HNO-Ärzte im Netz (Deutscher Berufsverband der HNO-Ärzte), H&ouml;rger&auml;te-Versorgung &raquo; Therapien &raquo; HNO-&Auml;rzte-im-Netz &raquo;",
+      "url": "https://www.hno-aerzte-im-netz.de/therapien/hoergeraete-versorgung.html"
+    },
+    "hn_therapien_hyposensibilisierung": {
+      "titel": "HNO-Ärzte im Netz (Deutscher Berufsverband der HNO-Ärzte), Hyposensibilisierung &raquo; Therapien &raquo; HNO-&Auml;rzte-im-Netz &raquo;",
+      "url": "https://www.hno-aerzte-im-netz.de/therapien/hyposensibilisierung.html"
+    },
+    "hn_therapien_inhalieren": {
+      "titel": "HNO-Ärzte im Netz (Deutscher Berufsverband der HNO-Ärzte), Inhalieren &raquo; Therapien &raquo; HNO-&Auml;rzte-im-Netz &raquo;",
+      "url": "https://www.hno-aerzte-im-netz.de/therapien/inhalieren.html"
+    },
+    "hn_therapien_logopaedie_sprachheilpaedagogik": {
+      "titel": "HNO-Ärzte im Netz (Deutscher Berufsverband der HNO-Ärzte), Logop&auml;die / Sprachheilp&auml;dagogik &raquo; Therapien &raquo; HNO-&Auml;rzte-im-Netz &raquo;",
+      "url": "https://www.hno-aerzte-im-netz.de/therapien/logopaedie-sprachheilpaedagogik.html"
+    },
+    "hn_therapien_mandeloperation": {
+      "titel": "HNO-Ärzte im Netz (Deutscher Berufsverband der HNO-Ärzte), Mandeloperation &raquo; Therapien &raquo; HNO-&Auml;rzte-im-Netz &raquo;",
+      "url": "https://www.hno-aerzte-im-netz.de/therapien/mandeloperation.html"
+    },
+    "hn_therapien_nasenkorrektur": {
+      "titel": "HNO-Ärzte im Netz (Deutscher Berufsverband der HNO-Ärzte), Nasenkorrektur &raquo; Therapien &raquo; HNO-&Auml;rzte-im-Netz &raquo;",
+      "url": "https://www.hno-aerzte-im-netz.de/therapien/nasenkorrektur.html"
+    },
+    "hn_therapien_ohrenkorrektur": {
+      "titel": "HNO-Ärzte im Netz (Deutscher Berufsverband der HNO-Ärzte), Ohrenkorrektur &raquo; Therapien &raquo; HNO-&Auml;rzte-im-Netz &raquo;",
+      "url": "https://www.hno-aerzte-im-netz.de/therapien/ohrenkorrektur.html"
+    },
+    "hn_therapien_rachenmandel_entfernung": {
+      "titel": "HNO-Ärzte im Netz (Deutscher Berufsverband der HNO-Ärzte), Rachenmandel-Entfernung &raquo; Therapien &raquo; HNO-&Auml;rzte-im-Netz &raquo;",
+      "url": "https://www.hno-aerzte-im-netz.de/therapien/rachenmandel-entfernung.html"
+    },
+    "hn_therapien_tympanoplastik": {
+      "titel": "HNO-Ärzte im Netz (Deutscher Berufsverband der HNO-Ärzte), Tympanoplastik &raquo; Therapien &raquo; HNO-&Auml;rzte-im-Netz &raquo;",
+      "url": "https://www.hno-aerzte-im-netz.de/therapien/tympanoplastik.html"
+    },
+    "hn_unsere_sinne_hno_hygiene_tipps_zur_richtigen_nasenpflege": {
+      "titel": "HNO-Ärzte im Netz (Deutscher Berufsverband der HNO-Ärzte), Tipps zur richtigen Nasenpflege &raquo; HNO-Hygiene &raquo; Unsere Sinne &raquo; HNO-&Auml;rzte-im-Netz &raquo;",
+      "url": "https://www.hno-aerzte-im-netz.de/unsere-sinne/hno-hygiene/tipps-zur-richtigen-nasenpflege.html"
+    },
+    "hn_unsere_sinne_hno_hygiene_tipps_zur_richtigen_ohrenpflege": {
+      "titel": "HNO-Ärzte im Netz (Deutscher Berufsverband der HNO-Ärzte), Tipps zur richtigen Ohrenpflege &raquo; HNO-Hygiene &raquo; Unsere Sinne &raquo; HNO-&Auml;rzte-im-Netz &raquo;",
+      "url": "https://www.hno-aerzte-im-netz.de/unsere-sinne/hno-hygiene/tipps-zur-richtigen-ohrenpflege.html"
+    },
+    "hn_unsere_sinne_mundhoehle_hals_die_luftroehre": {
+      "titel": "HNO-Ärzte im Netz (Deutscher Berufsverband der HNO-Ärzte), Die Luftr&ouml;hre &raquo; Mundh&ouml;hle & Hals &raquo; Unsere Sinne &raquo; HNO-&Auml;rzte-im-Netz &raquo;",
+      "url": "https://www.hno-aerzte-im-netz.de/unsere-sinne/mundhoehle-hals/die-luftroehre.html"
+    },
+    "hn_unsere_sinne_mundhoehle_hals_die_mundhoehle": {
+      "titel": "HNO-Ärzte im Netz (Deutscher Berufsverband der HNO-Ärzte), Die Mundh&ouml;hle &raquo; Mundh&ouml;hle & Hals &raquo; Unsere Sinne &raquo; HNO-&Auml;rzte-im-Netz &raquo;",
+      "url": "https://www.hno-aerzte-im-netz.de/unsere-sinne/mundhoehle-hals/die-mundhoehle.html"
+    },
+    "hn_unsere_sinne_nase_die_nasennebenhoehlen": {
+      "titel": "HNO-Ärzte im Netz (Deutscher Berufsverband der HNO-Ärzte), Die Nasennebenh&ouml;hlen &raquo; Nase &raquo; Unsere Sinne &raquo; HNO-&Auml;rzte-im-Netz &raquo;",
+      "url": "https://www.hno-aerzte-im-netz.de/unsere-sinne/nase/die-nasennebenhoehlen.html"
+    },
+    "hn_unsere_sinne_nase_innere_und_aeussere_nase": {
+      "titel": "HNO-Ärzte im Netz (Deutscher Berufsverband der HNO-Ärzte), Innere und &auml;u&szlig;ere Nase &raquo; Nase &raquo; Unsere Sinne &raquo; HNO-&Auml;rzte-im-Netz &raquo;",
+      "url": "https://www.hno-aerzte-im-netz.de/unsere-sinne/nase/innere-und-aeussere-nase.html"
+    },
+    "hn_unsere_sinne_ohren_das_gehoer": {
+      "titel": "HNO-Ärzte im Netz (Deutscher Berufsverband der HNO-Ärzte), Das Geh&ouml;r &raquo; Ohren &raquo; Unsere Sinne &raquo; HNO-&Auml;rzte-im-Netz &raquo;",
+      "url": "https://www.hno-aerzte-im-netz.de/unsere-sinne/ohren/das-gehoer.html"
+    },
+    "hn_unsere_sinne_ohren_das_mittelohr": {
+      "titel": "HNO-Ärzte im Netz (Deutscher Berufsverband der HNO-Ärzte), Das Mittelohr &raquo; Ohren &raquo; Unsere Sinne &raquo; HNO-&Auml;rzte-im-Netz &raquo;",
+      "url": "https://www.hno-aerzte-im-netz.de/unsere-sinne/ohren/das-mittelohr.html"
+    },
+    "hn_untersuchungen_abtastuntersuchungen": {
+      "titel": "HNO-Ärzte im Netz (Deutscher Berufsverband der HNO-Ärzte), Abtastuntersuchungen &raquo; Untersuchungen &raquo; HNO-&Auml;rzte-im-Netz &raquo;",
+      "url": "https://www.hno-aerzte-im-netz.de/untersuchungen/abtastuntersuchungen.html"
+    },
+    "hn_untersuchungen_allergie_tests": {
+      "titel": "HNO-Ärzte im Netz (Deutscher Berufsverband der HNO-Ärzte), Allergie-Tests &raquo; Untersuchungen &raquo; HNO-&Auml;rzte-im-Netz &raquo;",
+      "url": "https://www.hno-aerzte-im-netz.de/untersuchungen/allergie-tests.html"
+    },
+    "hn_untersuchungen_computertomografie_ct": {
+      "titel": "HNO-Ärzte im Netz (Deutscher Berufsverband der HNO-Ärzte), Computertomografie (CT) &raquo; Untersuchungen &raquo; HNO-&Auml;rzte-im-Netz &raquo;",
+      "url": "https://www.hno-aerzte-im-netz.de/untersuchungen/computertomografie-ct.html"
+    },
+    "hn_untersuchungen_endoskopie": {
+      "titel": "HNO-Ärzte im Netz (Deutscher Berufsverband der HNO-Ärzte), Endoskopie &raquo; Untersuchungen &raquo; HNO-&Auml;rzte-im-Netz &raquo;",
+      "url": "https://www.hno-aerzte-im-netz.de/untersuchungen/endoskopie.html"
+    },
+    "hn_untersuchungen_gleichgewichtspruefungen": {
+      "titel": "HNO-Ärzte im Netz (Deutscher Berufsverband der HNO-Ärzte), Gleichgewichtspr&uuml;fungen &raquo; Untersuchungen &raquo; HNO-&Auml;rzte-im-Netz &raquo;",
+      "url": "https://www.hno-aerzte-im-netz.de/untersuchungen/gleichgewichtspruefungen.html"
+    },
+    "hn_untersuchungen_hoertests": {
+      "titel": "HNO-Ärzte im Netz (Deutscher Berufsverband der HNO-Ärzte), H&ouml;rtests &raquo; Untersuchungen &raquo; HNO-&Auml;rzte-im-Netz &raquo;",
+      "url": "https://www.hno-aerzte-im-netz.de/untersuchungen/hoertests.html"
+    },
+    "hn_untersuchungen_magnetresonanztomografie_mrt": {
+      "titel": "HNO-Ärzte im Netz (Deutscher Berufsverband der HNO-Ärzte), Magnetresonanztomografie (MRT) &raquo; Untersuchungen &raquo; HNO-&Auml;rzte-im-Netz &raquo;",
+      "url": "https://www.hno-aerzte-im-netz.de/untersuchungen/magnetresonanztomografie-mrt.html"
+    },
+    "hn_untersuchungen_nasenfunktionstest": {
+      "titel": "HNO-Ärzte im Netz (Deutscher Berufsverband der HNO-Ärzte), Nasenfunktionstest &raquo; Untersuchungen &raquo; HNO-&Auml;rzte-im-Netz &raquo;",
+      "url": "https://www.hno-aerzte-im-netz.de/untersuchungen/nasenfunktionstest.html"
+    },
+    "hn_untersuchungen_nasenspiegelung_rhinoskopie": {
+      "titel": "HNO-Ärzte im Netz (Deutscher Berufsverband der HNO-Ärzte), Nasenspiegelung (Rhinoskopie) &raquo; Untersuchungen &raquo; HNO-&Auml;rzte-im-Netz &raquo;",
+      "url": "https://www.hno-aerzte-im-netz.de/untersuchungen/nasenspiegelung-rhinoskopie.html"
+    },
+    "hn_untersuchungen_neugeborenen_hoerscreening": {
+      "titel": "HNO-Ärzte im Netz (Deutscher Berufsverband der HNO-Ärzte), Neugeborenen-H&ouml;rscreening &raquo; Untersuchungen &raquo; HNO-&Auml;rzte-im-Netz &raquo;",
+      "url": "https://www.hno-aerzte-im-netz.de/untersuchungen/neugeborenen-hoerscreening.html"
+    },
+    "hn_untersuchungen_ohrmikroskopie": {
+      "titel": "HNO-Ärzte im Netz (Deutscher Berufsverband der HNO-Ärzte), Ohrmikroskopie &raquo; Untersuchungen &raquo; HNO-&Auml;rzte-im-Netz &raquo;",
+      "url": "https://www.hno-aerzte-im-netz.de/untersuchungen/ohrmikroskopie.html"
+    },
+    "hn_untersuchungen_riechpruefungen": {
+      "titel": "HNO-Ärzte im Netz (Deutscher Berufsverband der HNO-Ärzte), Riechpr&uuml;fungen &raquo; Untersuchungen &raquo; HNO-&Auml;rzte-im-Netz &raquo;",
+      "url": "https://www.hno-aerzte-im-netz.de/untersuchungen/riechpruefungen.html"
+    },
+    "hn_untersuchungen_roentgen": {
+      "titel": "HNO-Ärzte im Netz (Deutscher Berufsverband der HNO-Ärzte), R&ouml;ntgen &raquo; Untersuchungen &raquo; HNO-&Auml;rzte-im-Netz &raquo;",
+      "url": "https://www.hno-aerzte-im-netz.de/untersuchungen/roentgen.html"
+    },
+    "hn_untersuchungen_schlaflabor": {
+      "titel": "HNO-Ärzte im Netz (Deutscher Berufsverband der HNO-Ärzte), Schlaflabor &raquo; Untersuchungen &raquo; HNO-&Auml;rzte-im-Netz &raquo;",
+      "url": "https://www.hno-aerzte-im-netz.de/untersuchungen/schlaflabor.html"
+    },
+    "hn_untersuchungen_schnarchuntersuchung": {
+      "titel": "HNO-Ärzte im Netz (Deutscher Berufsverband der HNO-Ärzte), Schnarchuntersuchung &raquo; Untersuchungen &raquo; HNO-&Auml;rzte-im-Netz &raquo;",
+      "url": "https://www.hno-aerzte-im-netz.de/untersuchungen/schnarchuntersuchung.html"
+    },
+    "hn_untersuchungen_stroboskopie": {
+      "titel": "HNO-Ärzte im Netz (Deutscher Berufsverband der HNO-Ärzte), Stroboskopie &raquo; Untersuchungen &raquo; HNO-&Auml;rzte-im-Netz &raquo;",
+      "url": "https://www.hno-aerzte-im-netz.de/untersuchungen/stroboskopie.html"
+    },
+    "hn_untersuchungen_ultraschall": {
+      "titel": "HNO-Ärzte im Netz (Deutscher Berufsverband der HNO-Ärzte), Ultraschall &raquo; Untersuchungen &raquo; HNO-&Auml;rzte-im-Netz &raquo;",
+      "url": "https://www.hno-aerzte-im-netz.de/untersuchungen/ultraschall.html"
+    },
+    "wp_adenotomie": {
+      "titel": "Wikipedia, Adenotomie",
+      "url": "https://de.wikipedia.org/wiki/Adenotomie"
+    },
+    "wp_knochenleitungshorgerat": {
+      "titel": "Wikipedia, Knochenleitungshörgerät",
+      "url": "https://de.wikipedia.org/wiki/Knochenleitungshörgerät"
+    },
+    "wp_paukendrainage": {
+      "titel": "Wikipedia, Paukenröhrchen",
+      "url": "https://de.wikipedia.org/wiki/Paukenröhrchen"
+    },
+    "wp_protrusionsschiene": {
+      "titel": "Wikipedia, Protrusionsschiene",
+      "url": "https://de.wikipedia.org/wiki/Protrusionsschiene"
+    },
+    "wp_tonsillektomie": {
+      "titel": "Wikipedia, Tonsillektomie",
+      "url": "https://de.wikipedia.org/wiki/Tonsillektomie"
+    }
+  },
+  "bereiche": {
+    "ohr": "Ohr / Hören",
+    "nase": "Nase",
+    "hals": "Hals / Stimme",
+    "allergie": "Allergologie",
+    "schwindel": "Schwindel",
+    "schlaf": "Schlaf",
+    "kinder": "Kinder-HNO",
+    "eingriffe": "Eingriffe",
+    "erst": "Erstberatung",
+    "nachsorge": "Nachsorge",
+    "audio": "Audio (Hörtest und Hörgeräte)",
+    "allg": "Allgemein"
+  },
+  "eintraege": [
+    {
+      "b": "Ohr",
+      "k": "anatomie",
+      "r": [
+        "ohr"
+      ],
+      "u": [
+        "Ohren"
+      ],
+      "q": [
+        "dc_ohr"
+      ]
+    },
+    {
+      "b": "Ohrmuschel",
+      "k": "anatomie",
+      "r": [
+        "ohr"
+      ],
+      "u": [
+        "Ohrläppchen",
+        "äußeres Ohr"
+      ],
+      "a": [
+        "Auricula"
+      ],
+      "q": [
+        "dc_ohrmuschel"
+      ]
+    },
+    {
+      "b": "Äußerer Gehörgang",
+      "k": "anatomie",
+      "r": [
+        "ohr"
+      ],
+      "u": [
+        "Gehörgang"
+      ],
+      "a": [
+        "GG"
+      ],
+      "q": [
+        "dc_meatus_acusticus_externus"
+      ]
+    },
+    {
+      "b": "Trommelfell",
+      "k": "anatomie",
+      "r": [
+        "ohr"
+      ],
+      "a": [
+        "TF",
+        "Membrana tympanica"
+      ],
+      "q": [
+        "dc_trommelfell"
+      ]
+    },
+    {
+      "b": "Mittelohr",
+      "k": "anatomie",
+      "r": [
+        "ohr"
+      ],
+      "q": [
+        "dc_mittelohr"
+      ]
+    },
+    {
+      "b": "Paukenhöhle",
+      "k": "anatomie",
+      "r": [
+        "ohr"
+      ],
+      "u": [
+        "Pauke"
+      ],
+      "a": [
+        "Cavum tympani"
+      ],
+      "q": [
+        "dc_paukenhohle"
+      ]
+    },
+    {
+      "b": "Gehörknöchelchen",
+      "k": "anatomie",
+      "r": [
+        "ohr"
+      ],
+      "u": [
+        "Hammer",
+        "Amboss",
+        "Steigbügel"
+      ],
+      "q": [
+        "dc_gehorknochelchen"
+      ]
+    },
+    {
+      "b": "Steigbügel",
+      "k": "anatomie",
+      "r": [
+        "ohr"
+      ],
+      "a": [
+        "Stapes"
+      ],
+      "q": [
+        "dc_stapes"
+      ]
+    },
+    {
+      "b": "Ohrtrompete",
+      "k": "anatomie",
+      "r": [
+        "ohr"
+      ],
+      "u": [
+        "Eustachische Röhre",
+        "Tube",
+        "Tuba auditiva"
+      ],
+      "a": [
+        "Tube"
+      ],
+      "q": [
+        "dc_tuba_auditiva"
+      ]
+    },
+    {
+      "b": "Warzenfortsatz",
+      "k": "anatomie",
+      "r": [
+        "ohr"
+      ],
+      "a": [
+        "Mastoid"
+      ],
+      "q": [
+        "dc_processus_mastoideus"
+      ]
+    },
+    {
+      "b": "Innenohr",
+      "k": "anatomie",
+      "r": [
+        "ohr"
+      ],
+      "q": [
+        "dc_innenohr"
+      ]
+    },
+    {
+      "b": "Hörschnecke",
+      "k": "anatomie",
+      "r": [
+        "ohr"
+      ],
+      "u": [
+        "Schnecke"
+      ],
+      "a": [
+        "Cochlea"
+      ],
+      "q": [
+        "dc_cochlea"
+      ]
+    },
+    {
+      "b": "Haarzellen",
+      "k": "anatomie",
+      "r": [
+        "ohr"
+      ],
+      "u": [
+        "Sinneshaarzellen"
+      ],
+      "q": [
+        "dc_haarzelle"
+      ]
+    },
+    {
+      "b": "Gleichgewichtsorgan",
+      "k": "anatomie",
+      "r": [
+        "schwindel"
+      ],
+      "u": [
+        "Bogengänge",
+        "Vestibularorgan"
+      ],
+      "q": [
+        "dc_vestibularapparat"
+      ]
+    },
+    {
+      "b": "Hörnerv",
+      "k": "anatomie",
+      "r": [
+        "ohr"
+      ],
+      "a": [
+        "N. vestibulocochlearis"
+      ],
+      "q": [
+        "dc_nervus_vestibulocochlearis"
+      ]
+    },
+    {
+      "b": "Gesichtsnerv",
+      "k": "anatomie",
+      "r": [
+        "ohr"
+      ],
+      "a": [
+        "N. facialis"
+      ],
+      "q": [
+        "dc_nervus_facialis"
+      ]
+    },
+    {
+      "b": "Nase",
+      "k": "anatomie",
+      "r": [
+        "nase"
+      ],
+      "q": [
+        "dc_nase"
+      ]
+    },
+    {
+      "b": "Nasenscheidewand",
+      "k": "anatomie",
+      "r": [
+        "nase"
+      ],
+      "u": [
+        "Scheidewand"
+      ],
+      "a": [
+        "Septum"
+      ],
+      "q": [
+        "dc_nasenseptum"
+      ]
+    },
+    {
+      "b": "Nasenmuscheln",
+      "k": "anatomie",
+      "r": [
+        "nase"
+      ],
+      "u": [
+        "Muscheln"
+      ],
+      "a": [
+        "Conchae"
+      ],
+      "q": [
+        "dc_nasenmuschel"
+      ]
+    },
+    {
+      "b": "Kieferhöhle",
+      "k": "anatomie",
+      "r": [
+        "nase"
+      ],
+      "a": [
+        "Sinus maxillaris"
+      ],
+      "q": [
+        "dc_sinus_maxillaris"
+      ]
+    },
+    {
+      "b": "Stirnhöhle",
+      "k": "anatomie",
+      "r": [
+        "nase"
+      ],
+      "a": [
+        "Sinus frontalis"
+      ],
+      "q": [
+        "dc_sinus_frontalis"
+      ]
+    },
+    {
+      "b": "Riechschleimhaut",
+      "k": "anatomie",
+      "r": [
+        "nase"
+      ],
+      "u": [
+        "Riechepithel"
+      ],
+      "q": [
+        "dc_riechepithel"
+      ]
+    },
+    {
+      "b": "Rachen",
+      "k": "anatomie",
+      "r": [
+        "hals"
+      ],
+      "a": [
+        "Pharynx"
+      ],
+      "q": [
+        "dc_pharynx"
+      ]
+    },
+    {
+      "b": "Nasenrachen",
+      "k": "anatomie",
+      "r": [
+        "kinder"
+      ],
+      "u": [
+        "Nasopharynx"
+      ],
+      "a": [
+        "Epipharynx"
+      ],
+      "q": [
+        "dc_nasopharynx"
+      ]
+    },
+    {
+      "b": "Rachenmandel",
+      "k": "anatomie",
+      "r": [
+        "kinder"
+      ],
+      "u": [
+        "Polypen",
+        "Adenoide"
+      ],
+      "a": [
+        "Adenoide"
+      ],
+      "q": [
+        "dc_tonsilla_pharyngea"
+      ]
+    },
+    {
+      "b": "Gaumenmandeln",
+      "k": "anatomie",
+      "r": [
+        "hals"
+      ],
+      "u": [
+        "Mandeln"
+      ],
+      "a": [
+        "Tonsillen"
+      ],
+      "q": [
+        "dc_tonsilla_palatina"
+      ]
+    },
+    {
+      "b": "Zungengrund",
+      "k": "anatomie",
+      "r": [
+        "hals"
+      ],
+      "q": [
+        "dc_zungengrund"
+      ]
+    },
+    {
+      "b": "Kehlkopf",
+      "k": "anatomie",
+      "r": [
+        "hals"
+      ],
+      "u": [
+        "Adamsapfel"
+      ],
+      "a": [
+        "Larynx"
+      ],
+      "q": [
+        "dc_larynx"
+      ]
+    },
+    {
+      "b": "Kehldeckel",
+      "k": "anatomie",
+      "r": [
+        "hals"
+      ],
+      "a": [
+        "Epiglottis"
+      ],
+      "q": [
+        "dc_epiglottis"
+      ]
+    },
+    {
+      "b": "Stimmlippen",
+      "k": "anatomie",
+      "r": [
+        "hals"
+      ],
+      "u": [
+        "Stimmbänder"
+      ],
+      "a": [
+        "Plicae vocales"
+      ],
+      "q": [
+        "dc_stimmlippe"
+      ]
+    },
+    {
+      "b": "Speiseröhre",
+      "k": "anatomie",
+      "r": [
+        "hals"
+      ],
+      "a": [
+        "Ösophagus"
+      ],
+      "q": [
+        "dc_osophagus"
+      ]
+    },
+    {
+      "b": "Speicheldrüsen",
+      "k": "anatomie",
+      "r": [
+        "hals"
+      ],
+      "u": [
+        "Ohrspeicheldrüse",
+        "Unterkieferspeicheldrüse"
+      ],
+      "a": [
+        "Parotis",
+        "Submandibularis"
+      ],
+      "q": [
+        "dc_speicheldruse"
+      ]
+    },
+    {
+      "b": "Ohrspeicheldrüse",
+      "k": "anatomie",
+      "r": [
+        "hals"
+      ],
+      "a": [
+        "Parotis"
+      ],
+      "q": [
+        "dc_glandula_parotidea"
+      ]
+    },
+    {
+      "b": "Halslymphknoten",
+      "k": "anatomie",
+      "r": [
+        "nachsorge"
+      ],
+      "u": [
+        "Drüsen am Hals"
+      ],
+      "q": [
+        "dc_lymphknoten",
+        "hn_untersuchungen_ultraschall"
+      ]
+    },
+    {
+      "b": "Schilddrüse",
+      "k": "anatomie",
+      "r": [
+        "hals"
+      ],
+      "q": [
+        "dc_schilddruse"
+      ]
+    },
+    {
+      "b": "Hören",
+      "k": "physiologie",
+      "r": [
+        "ohr"
+      ],
+      "u": [
+        "Gehör"
+      ],
+      "q": [
+        "dc_horen"
+      ]
+    },
+    {
+      "b": "Schallleitung",
+      "k": "physiologie",
+      "r": [
+        "ohr"
+      ],
+      "a": [
+        "LL"
+      ],
+      "q": [
+        "dc_schallleitungsschwerhorigkeit"
+      ]
+    },
+    {
+      "b": "Knochenleitung",
+      "k": "physiologie",
+      "r": [
+        "ohr"
+      ],
+      "a": [
+        "KL"
+      ],
+      "q": [
+        "dc_knochenleitung"
+      ]
+    },
+    {
+      "b": "Druckausgleich",
+      "k": "physiologie",
+      "r": [
+        "ohr"
+      ],
+      "u": [
+        "Ohren freimachen",
+        "Valsalva"
+      ],
+      "q": [
+        "dc_valsalva_manover"
+      ]
+    },
+    {
+      "b": "Riechen",
+      "k": "physiologie",
+      "r": [
+        "nase"
+      ],
+      "u": [
+        "Geruchssinn"
+      ],
+      "q": [
+        "dc_riechen"
+      ]
+    },
+    {
+      "b": "Schlucken",
+      "k": "physiologie",
+      "r": [
+        "hals"
+      ],
+      "u": [
+        "Schluckakt"
+      ],
+      "q": [
+        "dc_schluckakt"
+      ]
+    },
+    {
+      "b": "Stimmbildung",
+      "k": "physiologie",
+      "r": [
+        "hals"
+      ],
+      "u": [
+        "Stimme",
+        "Phonation"
+      ],
+      "q": [
+        "dc_phonation"
+      ]
+    },
+    {
+      "b": "Schwerhörigkeit",
+      "k": "erkrankung",
+      "r": [
+        "ohr"
+      ],
+      "u": [
+        "schlecht hören",
+        "hört schlecht",
+        "Hörminderung",
+        "Hörverlust"
+      ],
+      "q": [
+        "dc_schwerhorigkeit",
+        "hn_krankheiten_schwerhoerigkeit"
+      ]
+    },
+    {
+      "b": "Schallleitungsschwerhörigkeit",
+      "k": "erkrankung",
+      "r": [
+        "ohr"
+      ],
+      "q": [
+        "dc_schallleitungsschwerhorigkeit"
+      ]
+    },
+    {
+      "b": "Schallempfindungsschwerhörigkeit",
+      "k": "erkrankung",
+      "r": [
+        "ohr"
+      ],
+      "u": [
+        "Innenohrschwerhörigkeit"
+      ],
+      "q": [
+        "dc_schallempfindungsschwerhorigkeit"
+      ]
+    },
+    {
+      "b": "Altersschwerhörigkeit",
+      "k": "erkrankung",
+      "r": [
+        "audio"
+      ],
+      "u": [
+        "Presbyakusis"
+      ],
+      "q": [
+        "dc_presbyakusis",
+        "hn_krankheiten_schwerhoerigkeit_altersschwerhoerigkeit_presbyakusis"
+      ]
+    },
+    {
+      "b": "Lärmschwerhörigkeit",
+      "k": "erkrankung",
+      "r": [
+        "audio"
+      ],
+      "q": [
+        "dc_larmschwerhorigkeit"
+      ]
+    },
+    {
+      "b": "Hörsturz",
+      "k": "erkrankung",
+      "r": [
+        "ohr"
+      ],
+      "u": [
+        "plötzlicher Hörverlust",
+        "Hörminderung plötzlich",
+        "Ohr ist zu"
+      ],
+      "q": [
+        "katalog",
+        "dc_horsturz",
+        "hn_krankheiten_hoersturz"
+      ]
+    },
+    {
+      "b": "Knalltrauma",
+      "k": "erkrankung",
+      "r": [
+        "ohr"
+      ],
+      "q": [
+        "dc_knalltrauma"
+      ]
+    },
+    {
+      "b": "Tinnitus",
+      "k": "erkrankung",
+      "r": [
+        "ohr"
+      ],
+      "u": [
+        "Ohrgeräusch",
+        "Ohrensausen",
+        "Pfeifen im Ohr",
+        "Rauschen im Ohr"
+      ],
+      "q": [
+        "katalog",
+        "dc_tinnitus",
+        "hn_krankheiten_tinnitus"
+      ]
+    },
+    {
+      "b": "Hyperakusis",
+      "k": "symptom",
+      "r": [
+        "ohr"
+      ],
+      "u": [
+        "Geräuschempfindlichkeit"
+      ],
+      "q": [
+        "dc_hyperakusis"
+      ]
+    },
+    {
+      "b": "Otalgie",
+      "k": "symptom",
+      "r": [
+        "ohr"
+      ],
+      "u": [
+        "Ohrenschmerzen",
+        "Ohrenweh"
+      ],
+      "q": [
+        "dc_otalgie"
+      ]
+    },
+    {
+      "b": "Otorrhö",
+      "k": "symptom",
+      "r": [
+        "ohr"
+      ],
+      "u": [
+        "Ohrenlaufen",
+        "Ohr läuft",
+        "Ausfluss aus dem Ohr"
+      ],
+      "q": [
+        "dc_otorrhoe"
+      ]
+    },
+    {
+      "b": "Ohrdruck",
+      "k": "symptom",
+      "r": [
+        "ohr"
+      ],
+      "u": [
+        "Ohr ist zu",
+        "Watte im Ohr"
+      ],
+      "q": [
+        "q_https_www_amboss_com_de_wissen_tubenfunktionsstoru"
+      ]
+    },
+    {
+      "b": "Cerumen obturans",
+      "k": "erkrankung",
+      "r": [
+        "ohr"
+      ],
+      "u": [
+        "Ohrenschmalzpfropf",
+        "Ohrenschmalz",
+        "Schmalzpfropf"
+      ],
+      "a": [
+        "Zerumen"
+      ],
+      "q": [
+        "katalog",
+        "dc_cerumen_obturans"
+      ]
+    },
+    {
+      "b": "Ohrreinigung",
+      "k": "behandlung",
+      "r": [
+        "ohr"
+      ],
+      "u": [
+        "Ohrenschmalz-Entfernung",
+        "Ohren spülen",
+        "Ohrspülung"
+      ],
+      "q": [
+        "katalog",
+        "hn_unsere_sinne_hno_hygiene_tipps_zur_richtigen_ohrenpflege",
+        "dc_cerumen_obturans"
+      ]
+    },
+    {
+      "b": "Otitis externa",
+      "k": "erkrankung",
+      "r": [
+        "ohr"
+      ],
+      "u": [
+        "Gehörgangsentzündung",
+        "Badeotitis"
+      ],
+      "q": [
+        "dc_otitis_externa"
+      ]
+    },
+    {
+      "b": "Otitis media acuta",
+      "k": "erkrankung",
+      "r": [
+        "ohr"
+      ],
+      "u": [
+        "Mittelohrentzündung"
+      ],
+      "q": [
+        "katalog",
+        "dc_otitis_media_acuta",
+        "hn_krankheiten_mittelohrentzuendung_akut"
+      ]
+    },
+    {
+      "b": "Chronische Otitis media",
+      "k": "erkrankung",
+      "r": [
+        "ohr"
+      ],
+      "u": [
+        "chronische Mittelohrentzündung",
+        "Trommelfellloch"
+      ],
+      "q": [
+        "dc_otitis_media_chronica"
+      ]
+    },
+    {
+      "b": "Cholesteatom",
+      "k": "erkrankung",
+      "r": [
+        "ohr"
+      ],
+      "u": [
+        "Knocheneiterung"
+      ],
+      "q": [
+        "dc_cholesteatom"
+      ]
+    },
+    {
+      "b": "Seromukotympanon",
+      "k": "erkrankung",
+      "r": [
+        "kinder"
+      ],
+      "u": [
+        "Paukenerguss",
+        "Flüssigkeit hinter dem Trommelfell",
+        "Leimohr"
+      ],
+      "a": [
+        "Paukenerguss"
+      ],
+      "q": [
+        "katalog",
+        "dc_seromukotympanon",
+        "q_https_www_gesundheit_gv_at_krankheiten_hno_ohrener"
+      ]
+    },
+    {
+      "b": "Tubenventilationsstörung",
+      "k": "erkrankung",
+      "r": [
+        "ohr"
+      ],
+      "u": [
+        "Tubenkatarrh",
+        "Belüftungsstörung"
+      ],
+      "q": [
+        "q_https_www_amboss_com_de_wissen_tubenfunktionsstoru",
+        "hn_unsere_sinne_ohren_das_mittelohr"
+      ]
+    },
+    {
+      "b": "Trommelfellperforation",
+      "k": "erkrankung",
+      "r": [
+        "ohr"
+      ],
+      "u": [
+        "Loch im Trommelfell",
+        "Trommelfellriss"
+      ],
+      "q": [
+        "dc_trommelfellperforation"
+      ]
+    },
+    {
+      "b": "Otosklerose",
+      "k": "erkrankung",
+      "r": [
+        "ohr"
+      ],
+      "q": [
+        "dc_otosklerose"
+      ]
+    },
+    {
+      "b": "Mastoiditis",
+      "k": "erkrankung",
+      "r": [
+        "ohr"
+      ],
+      "q": [
+        "dc_mastoiditis"
+      ]
+    },
+    {
+      "b": "Morbus Menière",
+      "k": "erkrankung",
+      "r": [
+        "schwindel"
+      ],
+      "u": [
+        "Menière"
+      ],
+      "q": [
+        "dc_morbus_meniere",
+        "hn_krankheiten_schwindel_morbus_meniere"
+      ]
+    },
+    {
+      "b": "Akustikusneurinom",
+      "k": "erkrankung",
+      "r": [
+        "ohr"
+      ],
+      "u": [
+        "Vestibularisschwannom"
+      ],
+      "q": [
+        "dc_akustikusneurinom",
+        "hn_krankheiten_akustikusneurinom"
+      ]
+    },
+    {
+      "b": "Fazialisparese",
+      "k": "erkrankung",
+      "r": [
+        "ohr"
+      ],
+      "u": [
+        "Gesichtslähmung"
+      ],
+      "q": [
+        "dc_fazialisparese",
+        "hn_krankheiten_gesichtslaehmung"
+      ]
+    },
+    {
+      "b": "Schwindel",
+      "k": "symptom",
+      "r": [
+        "schwindel"
+      ],
+      "u": [
+        "Drehschwindel",
+        "Schwankschwindel",
+        "mir ist schwindelig"
+      ],
+      "a": [
+        "Vertigo"
+      ],
+      "q": [
+        "katalog",
+        "dc_schwindel",
+        "hn_krankheiten_schwindel"
+      ]
+    },
+    {
+      "b": "Benigner paroxysmaler Lagerungsschwindel",
+      "k": "erkrankung",
+      "r": [
+        "schwindel"
+      ],
+      "u": [
+        "Lagerungsschwindel",
+        "Lageschwindel"
+      ],
+      "a": [
+        "BPLS",
+        "BPPV"
+      ],
+      "q": [
+        "dc_benigner_paroxysmaler_lagerungsschwindel"
+      ]
+    },
+    {
+      "b": "Neuritis vestibularis",
+      "k": "erkrankung",
+      "r": [
+        "schwindel"
+      ],
+      "u": [
+        "Vestibularisausfall"
+      ],
+      "q": [
+        "dc_neuritis_vestibularis"
+      ]
+    },
+    {
+      "b": "Vestibuläre Migräne",
+      "k": "erkrankung",
+      "r": [
+        "schwindel"
+      ],
+      "u": [
+        "Schwindelmigräne"
+      ],
+      "q": [
+        "dc_vestibulare_migrane"
+      ]
+    },
+    {
+      "b": "Nystagmus",
+      "k": "befund",
+      "r": [
+        "schwindel"
+      ],
+      "u": [
+        "Augenzittern"
+      ],
+      "q": [
+        "dc_nystagmus"
+      ]
+    },
+    {
+      "b": "Lagerungsmanöver",
+      "k": "behandlung",
+      "r": [
+        "schwindel"
+      ],
+      "u": [
+        "Epley-Manöver",
+        "Sémont-Manöver",
+        "Befreiungsmanöver"
+      ],
+      "q": [
+        "dc_epley_manover"
+      ]
+    },
+    {
+      "b": "Kopfimpulstest",
+      "k": "diagnostik",
+      "r": [
+        "schwindel"
+      ],
+      "u": [
+        "Halmagyi-Test"
+      ],
+      "a": [
+        "KIT",
+        "vHIT"
+      ],
+      "q": [
+        "dc_kopfimpulstest",
+        "hn_untersuchungen_gleichgewichtspruefungen"
+      ]
+    },
+    {
+      "b": "Frenzel-Brille",
+      "k": "instrument",
+      "r": [
+        "schwindel"
+      ],
+      "u": [
+        "Leuchtbrille"
+      ],
+      "q": [
+        "dc_frenzelbrille"
+      ]
+    },
+    {
+      "b": "Lagerungsprobe",
+      "k": "diagnostik",
+      "r": [
+        "schwindel"
+      ],
+      "u": [
+        "Dix-Hallpike"
+      ],
+      "q": [
+        "dc_dix_hallpike_manover"
+      ]
+    },
+    {
+      "b": "Kalorische Prüfung",
+      "k": "diagnostik",
+      "r": [
+        "schwindel"
+      ],
+      "u": [
+        "Kalorik"
+      ],
+      "q": [
+        "dc_kalorische_prufung",
+        "hn_untersuchungen_gleichgewichtspruefungen"
+      ]
+    },
+    {
+      "b": "Romberg-Versuch",
+      "k": "diagnostik",
+      "r": [
+        "schwindel"
+      ],
+      "u": [
+        "Romberg"
+      ],
+      "q": [
+        "dc_romberg_versuch"
+      ]
+    },
+    {
+      "b": "Unterberger-Tretversuch",
+      "k": "diagnostik",
+      "r": [
+        "schwindel"
+      ],
+      "u": [
+        "Tretversuch",
+        "Unterberger"
+      ],
+      "q": [
+        "dc_unterberger_tretversuch"
+      ]
+    },
+    {
+      "b": "Videonystagmographie",
+      "k": "diagnostik",
+      "r": [
+        "schwindel"
+      ],
+      "u": [
+        "Videobrille"
+      ],
+      "a": [
+        "VNG"
+      ],
+      "q": [
+        "hn_untersuchungen_gleichgewichtspruefungen"
+      ]
+    },
+    {
+      "b": "Otoskopie",
+      "k": "diagnostik",
+      "r": [
+        "ohr"
+      ],
+      "u": [
+        "ins Ohr schauen",
+        "Ohrspiegelung"
+      ],
+      "q": [
+        "dc_otoskopie",
+        "hn_untersuchungen_abtastuntersuchungen"
+      ]
+    },
+    {
+      "b": "Ohrmikroskopie",
+      "k": "diagnostik",
+      "r": [
+        "ohr"
+      ],
+      "u": [
+        "Ohrmikroskop"
+      ],
+      "q": [
+        "hn_untersuchungen_ohrmikroskopie"
+      ]
+    },
+    {
+      "b": "Hörtest",
+      "k": "diagnostik",
+      "r": [
+        "audio"
+      ],
+      "u": [
+        "Hörprüfung"
+      ],
+      "q": [
+        "katalog",
+        "dc_audiometrie",
+        "hn_untersuchungen_hoertests"
+      ]
+    },
+    {
+      "b": "Audiometrie",
+      "k": "diagnostik",
+      "r": [
+        "audio"
+      ],
+      "u": [
+        "Hörtest",
+        "Hörkurve"
+      ],
+      "q": [
+        "dc_audiometrie",
+        "hn_untersuchungen_hoertests"
+      ]
+    },
+    {
+      "b": "Tonaudiometrie",
+      "k": "diagnostik",
+      "r": [
+        "audio"
+      ],
+      "u": [
+        "Tonschwellenaudiometrie",
+        "Hörkurve"
+      ],
+      "q": [
+        "dc_tonaudiometrie",
+        "hn_untersuchungen_hoertests"
+      ]
+    },
+    {
+      "b": "Hörschwelle",
+      "k": "befund",
+      "r": [
+        "audio"
+      ],
+      "q": [
+        "dc_horschwelle"
+      ]
+    },
+    {
+      "b": "Dezibel",
+      "k": "befund",
+      "r": [
+        "audio"
+      ],
+      "a": [
+        "dB",
+        "dB HL"
+      ],
+      "q": [
+        "dc_dezibel"
+      ]
+    },
+    {
+      "b": "Hertz",
+      "k": "befund",
+      "r": [
+        "audio"
+      ],
+      "u": [
+        "Frequenz",
+        "Tonhöhe"
+      ],
+      "a": [
+        "Hz",
+        "kHz"
+      ],
+      "q": [
+        "dc_hertz"
+      ]
+    },
+    {
+      "b": "Luftleitung",
+      "k": "befund",
+      "r": [
+        "audio"
+      ],
+      "a": [
+        "LL"
+      ],
+      "q": [
+        "dc_luftleitung"
+      ]
+    },
+    {
+      "b": "Knochenleitungskurve",
+      "k": "befund",
+      "r": [
+        "audio"
+      ],
+      "a": [
+        "KL"
+      ],
+      "q": [
+        "dc_knochenleitung"
+      ]
+    },
+    {
+      "b": "Schallleitungskomponente",
+      "k": "befund",
+      "r": [
+        "audio"
+      ],
+      "u": [
+        "Air-Bone-Gap"
+      ],
+      "a": [
+        "ABG"
+      ],
+      "q": [
+        "hn_untersuchungen_hoertests",
+        "dc_schallleitungsschwerhorigkeit"
+      ]
+    },
+    {
+      "b": "Hochtonabfall",
+      "k": "befund",
+      "r": [
+        "audio"
+      ],
+      "u": [
+        "Hochtonschwerhörigkeit"
+      ],
+      "q": [
+        "hn_schwerhoerigkeit_altersschwerhoerigkeit_presbyakusis",
+        "dc_presbyakusis"
+      ]
+    },
+    {
+      "b": "C5-Senke",
+      "k": "befund",
+      "r": [
+        "audio"
+      ],
+      "u": [
+        "Lärmsenke",
+        "4-kHz-Senke"
+      ],
+      "q": [
+        "dc_larmschwerhorigkeit"
+      ]
+    },
+    {
+      "b": "Sprachaudiometrie",
+      "k": "diagnostik",
+      "r": [
+        "audio"
+      ],
+      "u": [
+        "Sprachtest",
+        "Wörtertest"
+      ],
+      "q": [
+        "dc_sprachaudiometrie"
+      ]
+    },
+    {
+      "b": "Freiburger Sprachtest",
+      "k": "diagnostik",
+      "r": [
+        "audio"
+      ],
+      "u": [
+        "Freiburger",
+        "Zahlentest",
+        "Einsilbertest"
+      ],
+      "q": [
+        "hn_untersuchungen_hoertests",
+        "dc_sprachaudiometrie"
+      ]
+    },
+    {
+      "b": "Sprachverständlichkeit",
+      "k": "befund",
+      "r": [
+        "audio"
+      ],
+      "u": [
+        "Verstehen",
+        "Einsilberverstehen"
+      ],
+      "q": [
+        "dc_sprachaudiometrie"
+      ]
+    },
+    {
+      "b": "Tympanometrie",
+      "k": "diagnostik",
+      "r": [
+        "ohr"
+      ],
+      "a": [
+        "Tympanogramm"
+      ],
+      "q": [
+        "dc_tympanometrie"
+      ]
+    },
+    {
+      "b": "Tympanogramm",
+      "k": "befund",
+      "r": [
+        "ohr"
+      ],
+      "u": [
+        "flaches Tympanogramm",
+        "Unterdruck im Mittelohr"
+      ],
+      "q": [
+        "dc_tympanogramm",
+        "q_https_www_amboss_com_de_wissen_tubenfunktionsstoru"
+      ]
+    },
+    {
+      "b": "Stapediusreflex",
+      "k": "diagnostik",
+      "r": [
+        "ohr"
+      ],
+      "a": [
+        "SR"
+      ],
+      "q": [
+        "dc_stapediusreflex"
+      ]
+    },
+    {
+      "b": "Weber-Versuch",
+      "k": "diagnostik",
+      "r": [
+        "ohr"
+      ],
+      "u": [
+        "Weber"
+      ],
+      "a": [
+        "Weber lateralisiert"
+      ],
+      "q": [
+        "dc_weber_versuch"
+      ]
+    },
+    {
+      "b": "Rinne-Versuch",
+      "k": "diagnostik",
+      "r": [
+        "ohr"
+      ],
+      "u": [
+        "Rinne"
+      ],
+      "a": [
+        "Rinne positiv",
+        "Rinne negativ"
+      ],
+      "q": [
+        "dc_rinne_versuch"
+      ]
+    },
+    {
+      "b": "Stimmgabel",
+      "k": "instrument",
+      "r": [
+        "ohr"
+      ],
+      "q": [
+        "dc_stimmgabel"
+      ]
+    },
+    {
+      "b": "Otoakustische Emissionen",
+      "k": "diagnostik",
+      "r": [
+        "kinder"
+      ],
+      "u": [
+        "Neugeborenen-Hörtest",
+        "Hörscreening"
+      ],
+      "a": [
+        "OAE",
+        "TEOAE",
+        "DPOAE"
+      ],
+      "q": [
+        "dc_otoakustische_emissionen",
+        "hn_untersuchungen_neugeborenen_hoerscreening"
+      ]
+    },
+    {
+      "b": "Hirnstammaudiometrie",
+      "k": "diagnostik",
+      "r": [
+        "kinder"
+      ],
+      "a": [
+        "BERA",
+        "ABR"
+      ],
+      "q": [
+        "dc_bera",
+        "hn_untersuchungen_neugeborenen_hoerscreening"
+      ]
+    },
+    {
+      "b": "Neugeborenen-Hörscreening",
+      "k": "diagnostik",
+      "r": [
+        "kinder"
+      ],
+      "u": [
+        "Hörscreening"
+      ],
+      "q": [
+        "hn_untersuchungen_neugeborenen_hoerscreening",
+        "dc_horscreening"
+      ]
+    },
+    {
+      "b": "Hörtest Kind",
+      "k": "diagnostik",
+      "r": [
+        "kinder"
+      ],
+      "u": [
+        "Kinderaudiometrie",
+        "Spielaudiometrie"
+      ],
+      "q": [
+        "katalog",
+        "hn_untersuchungen_hoertests"
+      ]
+    },
+    {
+      "b": "Hörgerät",
+      "k": "material",
+      "r": [
+        "audio"
+      ],
+      "u": [
+        "Hörhilfe",
+        "Hörapparat"
+      ],
+      "q": [
+        "katalog",
+        "dc_horgerat",
+        "hn_therapien_hoergeraete_versorgung"
+      ]
+    },
+    {
+      "b": "Hinter-dem-Ohr-Gerät",
+      "k": "material",
+      "r": [
+        "audio"
+      ],
+      "u": [
+        "HdO",
+        "Hinter-dem-Ohr-Hörgerät"
+      ],
+      "a": [
+        "HdO"
+      ],
+      "q": [
+        "q_https_www_apotheken_umschau_de_therapie_therapiear",
+        "q_https_www_betanet_de_hoerhilfen_html"
+      ]
+    },
+    {
+      "b": "Im-Ohr-Gerät",
+      "k": "material",
+      "r": [
+        "audio"
+      ],
+      "u": [
+        "IdO",
+        "Im-Ohr-Hörgerät"
+      ],
+      "a": [
+        "IdO"
+      ],
+      "q": [
+        "q_https_www_apotheken_umschau_de_therapie_therapiear",
+        "q_https_www_betanet_de_hoerhilfen_html"
+      ]
+    },
+    {
+      "b": "Receiver-in-Canal-Hörgerät",
+      "k": "material",
+      "r": [
+        "audio"
+      ],
+      "u": [
+        "Ex-Hörer",
+        "RIC"
+      ],
+      "a": [
+        "RIC",
+        "RITE"
+      ],
+      "q": [
+        "q_https_www_apotheken_umschau_de_therapie_therapiear"
+      ]
+    },
+    {
+      "b": "Otoplastik",
+      "k": "material",
+      "r": [
+        "audio"
+      ],
+      "u": [
+        "Ohrpassstück"
+      ],
+      "q": [
+        "q_https_www_adac_de_gesundheit_gesund_unterwegs_vors",
+        "hn_therapien_hoergeraete_versorgung"
+      ]
+    },
+    {
+      "b": "Hörgeräteversorgung",
+      "k": "behandlung",
+      "r": [
+        "audio"
+      ],
+      "u": [
+        "Hörgeräteanpassung",
+        "Hörgeräte-Verordnung",
+        "Probetragen"
+      ],
+      "q": [
+        "katalog",
+        "hn_therapien_hoergeraete_versorgung",
+        "q_https_www_betanet_de_hoerhilfen_html"
+      ]
+    },
+    {
+      "b": "Cochlea-Implantat",
+      "k": "material",
+      "r": [
+        "audio"
+      ],
+      "u": [
+        "Innenohrimplantat",
+        "CI"
+      ],
+      "a": [
+        "CI"
+      ],
+      "q": [
+        "hn_therapien_cochlea_implantat",
+        "dc_cochleaimplantat"
+      ]
+    },
+    {
+      "b": "Knochenleitungshörgerät",
+      "k": "material",
+      "r": [
+        "audio"
+      ],
+      "u": [
+        "knochenverankertes Hörgerät",
+        "BAHA"
+      ],
+      "q": [
+        "wp_knochenleitungshorgerat"
+      ]
+    },
+    {
+      "b": "Rhinitis",
+      "k": "erkrankung",
+      "r": [
+        "nase"
+      ],
+      "u": [
+        "Schnupfen",
+        "laufende Nase"
+      ],
+      "q": [
+        "dc_rhinitis",
+        "hn_krankheiten_schnupfen"
+      ]
+    },
+    {
+      "b": "Allergische Rhinitis",
+      "k": "erkrankung",
+      "r": [
+        "allergie"
+      ],
+      "u": [
+        "Heuschnupfen",
+        "Pollenallergie",
+        "Hausstauballergie"
+      ],
+      "a": [
+        "AR"
+      ],
+      "q": [
+        "katalog",
+        "dc_allergische_rhinitis",
+        "hn_krankheiten_allergischer_schnupfen"
+      ]
+    },
+    {
+      "b": "Rhinitis medicamentosa",
+      "k": "erkrankung",
+      "r": [
+        "nase"
+      ],
+      "u": [
+        "Nasenspray-Abhängigkeit",
+        "Privinismus"
+      ],
+      "q": [
+        "dc_rhinitis_medicamentosa"
+      ]
+    },
+    {
+      "b": "Sinusitis",
+      "k": "erkrankung",
+      "r": [
+        "nase"
+      ],
+      "u": [
+        "Nasennebenhöhlenentzündung",
+        "Nebenhöhlenentzündung",
+        "Stirnhöhlenentzündung",
+        "Kieferhöhlenentzündung"
+      ],
+      "q": [
+        "katalog",
+        "dc_sinusitis",
+        "hn_krankheiten_nasennebenhoehlenentzuendung_akute"
+      ]
+    },
+    {
+      "b": "Chronische Rhinosinusitis",
+      "k": "erkrankung",
+      "r": [
+        "nase"
+      ],
+      "u": [
+        "chronische Nebenhöhlenentzündung"
+      ],
+      "a": [
+        "CRS",
+        "CRSwNP"
+      ],
+      "q": [
+        "katalog",
+        "dc_chronische_rhinosinusitis",
+        "hn_krankheiten_nasennebenhoehlenentzuendung_chronische"
+      ]
+    },
+    {
+      "b": "Nasenpolypen",
+      "k": "erkrankung",
+      "r": [
+        "nase"
+      ],
+      "u": [
+        "Polypen in der Nase",
+        "Polyposis nasi"
+      ],
+      "q": [
+        "katalog",
+        "dc_polyposis_nasi",
+        "hn_krankheiten_nasenpolypen"
+      ]
+    },
+    {
+      "b": "Adenoide Vegetationen",
+      "k": "erkrankung",
+      "r": [
+        "kinder"
+      ],
+      "u": [
+        "Polypen",
+        "vergrößerte Rachenmandel"
+      ],
+      "q": [
+        "dc_adenoide_vegetationen",
+        "hn_krankheiten_rachenmandel_wucherung"
+      ]
+    },
+    {
+      "b": "Septumdeviation",
+      "k": "erkrankung",
+      "r": [
+        "nase"
+      ],
+      "u": [
+        "schiefe Nasenscheidewand",
+        "krumme Scheidewand"
+      ],
+      "q": [
+        "dc_septumdeviation"
+      ]
+    },
+    {
+      "b": "Nasenmuschelhyperplasie",
+      "k": "erkrankung",
+      "r": [
+        "nase"
+      ],
+      "u": [
+        "vergrößerte Nasenmuscheln"
+      ],
+      "q": [
+        "dc_conchotomie",
+        "hn_untersuchungen_nasenfunktionstest"
+      ]
+    },
+    {
+      "b": "Behinderte Nasenatmung",
+      "k": "symptom",
+      "r": [
+        "nase"
+      ],
+      "u": [
+        "verstopfte Nase",
+        "Nase zu",
+        "keine Luft durch die Nase"
+      ],
+      "q": [
+        "katalog",
+        "dc_nasenatmungsbehinderung"
+      ]
+    },
+    {
+      "b": "Epistaxis",
+      "k": "erkrankung",
+      "r": [
+        "nase"
+      ],
+      "u": [
+        "Nasenbluten"
+      ],
+      "q": [
+        "katalog",
+        "dc_epistaxis",
+        "hn_krankheiten_nasenbluten"
+      ]
+    },
+    {
+      "b": "Locus Kiesselbachi",
+      "k": "anatomie",
+      "r": [
+        "nase"
+      ],
+      "u": [
+        "Kiesselbach-Ort"
+      ],
+      "q": [
+        "dc_locus_kiesselbachi"
+      ]
+    },
+    {
+      "b": "Nasentamponade",
+      "k": "behandlung",
+      "r": [
+        "nase"
+      ],
+      "u": [
+        "Tamponade"
+      ],
+      "q": [
+        "dc_nasentamponade"
+      ]
+    },
+    {
+      "b": "Verödung Nasenbluten",
+      "k": "behandlung",
+      "r": [
+        "nase"
+      ],
+      "u": [
+        "Veröden",
+        "Ätzen"
+      ],
+      "q": [
+        "dc_epistaxis"
+      ]
+    },
+    {
+      "b": "Riechstörung",
+      "k": "erkrankung",
+      "r": [
+        "nase"
+      ],
+      "u": [
+        "riecht nichts",
+        "Geruchsverlust",
+        "Riechverlust"
+      ],
+      "a": [
+        "Anosmie",
+        "Hyposmie"
+      ],
+      "q": [
+        "katalog",
+        "dc_riechstorung",
+        "hn_krankheiten_riechstoerungen"
+      ]
+    },
+    {
+      "b": "Anosmie",
+      "k": "befund",
+      "r": [
+        "nase"
+      ],
+      "u": [
+        "Geruchsverlust"
+      ],
+      "q": [
+        "dc_anosmie"
+      ]
+    },
+    {
+      "b": "Schmeckstörung",
+      "k": "erkrankung",
+      "r": [
+        "hals"
+      ],
+      "u": [
+        "Geschmacksstörung",
+        "schmeckt nichts"
+      ],
+      "a": [
+        "Ageusie",
+        "Dysgeusie"
+      ],
+      "q": [
+        "dc_dysgeusie"
+      ]
+    },
+    {
+      "b": "Riechtest",
+      "k": "diagnostik",
+      "r": [
+        "nase"
+      ],
+      "u": [
+        "Sniffin' Sticks",
+        "Riechstifte"
+      ],
+      "q": [
+        "hn_untersuchungen_riechpruefungen",
+        "dc_olfaktometrie"
+      ]
+    },
+    {
+      "b": "Nasenendoskopie",
+      "k": "diagnostik",
+      "r": [
+        "nase"
+      ],
+      "u": [
+        "Endoskopie der Nase",
+        "Nasenspiegelung"
+      ],
+      "q": [
+        "dc_rhinoskopie",
+        "hn_untersuchungen_endoskopie"
+      ]
+    },
+    {
+      "b": "Rhinoskopie",
+      "k": "diagnostik",
+      "r": [
+        "nase"
+      ],
+      "u": [
+        "Nasenspiegelung"
+      ],
+      "q": [
+        "dc_rhinoskopie",
+        "hn_untersuchungen_nasenspiegelung_rhinoskopie"
+      ]
+    },
+    {
+      "b": "Rhinomanometrie",
+      "k": "diagnostik",
+      "r": [
+        "nase"
+      ],
+      "u": [
+        "Luftdurchgängigkeit"
+      ],
+      "q": [
+        "dc_rhinomanometrie",
+        "hn_untersuchungen_nasenfunktionstest"
+      ]
+    },
+    {
+      "b": "Nasennebenhöhlen-CT",
+      "k": "diagnostik",
+      "r": [
+        "nase"
+      ],
+      "u": [
+        "CT der Nebenhöhlen",
+        "DVT"
+      ],
+      "a": [
+        "NNH-CT"
+      ],
+      "q": [
+        "dc_computertomographie"
+      ]
+    },
+    {
+      "b": "Digitale Volumentomographie",
+      "k": "diagnostik",
+      "r": [
+        "nase"
+      ],
+      "a": [
+        "DVT"
+      ],
+      "q": [
+        "dc_digitale_volumentomographie"
+      ]
+    },
+    {
+      "b": "Septumplastik",
+      "k": "behandlung",
+      "r": [
+        "eingriffe"
+      ],
+      "u": [
+        "Scheidewand-OP"
+      ],
+      "q": [
+        "dc_septumplastik"
+      ]
+    },
+    {
+      "b": "Nasenmuschelverkleinerung",
+      "k": "behandlung",
+      "r": [
+        "eingriffe"
+      ],
+      "u": [
+        "Muschelkappung",
+        "Conchotomie",
+        "Muschelverkleinerung"
+      ],
+      "q": [
+        "dc_conchotomie"
+      ]
+    },
+    {
+      "b": "Funktionelle endoskopische Sinuschirurgie",
+      "k": "behandlung",
+      "r": [
+        "eingriffe"
+      ],
+      "u": [
+        "Nebenhöhlen-OP",
+        "NNH-OP"
+      ],
+      "a": [
+        "FESS"
+      ],
+      "q": [
+        "dc_funktionelle_endoskopische_sinuschirurgie"
+      ]
+    },
+    {
+      "b": "Rhinoplastik",
+      "k": "behandlung",
+      "r": [
+        "eingriffe"
+      ],
+      "u": [
+        "Nasenkorrektur",
+        "Nasen-OP"
+      ],
+      "q": [
+        "dc_rhinoplastik",
+        "hn_therapien_nasenkorrektur"
+      ]
+    },
+    {
+      "b": "Nasenspülung",
+      "k": "behandlung",
+      "r": [
+        "nase"
+      ],
+      "u": [
+        "Nasendusche",
+        "Salzwasserspülung"
+      ],
+      "q": [
+        "dc_nasenspulung",
+        "hn_unsere_sinne_hno_hygiene_tipps_zur_richtigen_nasenpflege"
+      ]
+    },
+    {
+      "b": "Pharyngitis",
+      "k": "erkrankung",
+      "r": [
+        "hals"
+      ],
+      "u": [
+        "Rachenentzündung",
+        "Halsschmerzen"
+      ],
+      "q": [
+        "dc_pharyngitis",
+        "hn_krankheiten_rachenentzuendung"
+      ]
+    },
+    {
+      "b": "Tonsillitis",
+      "k": "erkrankung",
+      "r": [
+        "hals"
+      ],
+      "u": [
+        "Mandelentzündung",
+        "Angina"
+      ],
+      "a": [
+        "Angina tonsillaris"
+      ],
+      "q": [
+        "katalog",
+        "dc_tonsillitis",
+        "hn_krankheiten_mandelentzuendung"
+      ]
+    },
+    {
+      "b": "Chronische Tonsillitis",
+      "k": "erkrankung",
+      "r": [
+        "hals"
+      ],
+      "u": [
+        "wiederkehrende Mandelentzündung"
+      ],
+      "q": [
+        "katalog",
+        "dc_tonsillitis"
+      ]
+    },
+    {
+      "b": "Peritonsillarabszess",
+      "k": "erkrankung",
+      "r": [
+        "hals"
+      ],
+      "u": [
+        "Mandelabszess"
+      ],
+      "a": [
+        "PTA"
+      ],
+      "q": [
+        "dc_peritonsillarabszess"
+      ]
+    },
+    {
+      "b": "Pfeiffersches Drüsenfieber",
+      "k": "erkrankung",
+      "r": [
+        "hals"
+      ],
+      "u": [
+        "Mononukleose",
+        "Kusskrankheit"
+      ],
+      "a": [
+        "EBV"
+      ],
+      "q": [
+        "dc_infektiose_mononukleose",
+        "hn_krankheiten_pfeiffersches_druesenfieber"
+      ]
+    },
+    {
+      "b": "Streptokokken-Schnelltest",
+      "k": "diagnostik",
+      "r": [
+        "hals"
+      ],
+      "u": [
+        "Strep-Test",
+        "Schnelltest"
+      ],
+      "q": [
+        "dc_streptokokken_schnelltest"
+      ]
+    },
+    {
+      "b": "Rachenabstrich",
+      "k": "diagnostik",
+      "r": [
+        "hals"
+      ],
+      "u": [
+        "Abstrich"
+      ],
+      "q": [
+        "dc_abstrich"
+      ]
+    },
+    {
+      "b": "Tonsillektomie",
+      "k": "behandlung",
+      "r": [
+        "eingriffe"
+      ],
+      "u": [
+        "Mandel-OP",
+        "Mandeln raus",
+        "Mandelentfernung"
+      ],
+      "a": [
+        "TE"
+      ],
+      "q": [
+        "katalog",
+        "dc_tonsillektomie",
+        "hn_therapien_mandeloperation",
+        "wp_tonsillektomie"
+      ]
+    },
+    {
+      "b": "Tonsillotomie",
+      "k": "behandlung",
+      "r": [
+        "eingriffe"
+      ],
+      "u": [
+        "Mandelkappung"
+      ],
+      "q": [
+        "hn_therapien_mandeloperation"
+      ]
+    },
+    {
+      "b": "Adenotomie",
+      "k": "behandlung",
+      "r": [
+        "kinder"
+      ],
+      "u": [
+        "Polypen-OP",
+        "Polypen entfernen"
+      ],
+      "a": [
+        "AT"
+      ],
+      "q": [
+        "dc_adenotomie",
+        "hn_therapien_rachenmandel_entfernung",
+        "wp_adenotomie"
+      ]
+    },
+    {
+      "b": "Parazentese",
+      "k": "behandlung",
+      "r": [
+        "kinder"
+      ],
+      "u": [
+        "Trommelfellschnitt"
+      ],
+      "q": [
+        "dc_parazentese"
+      ]
+    },
+    {
+      "b": "Paukenröhrchen",
+      "k": "material",
+      "r": [
+        "kinder"
+      ],
+      "u": [
+        "Paukendrainage",
+        "Röhrchen im Ohr"
+      ],
+      "a": [
+        "PR"
+      ],
+      "q": [
+        "dc_paukendrainage",
+        "wp_paukendrainage"
+      ]
+    },
+    {
+      "b": "Tympanoplastik",
+      "k": "behandlung",
+      "r": [
+        "eingriffe"
+      ],
+      "u": [
+        "Trommelfellplastik",
+        "Mittelohr-OP"
+      ],
+      "q": [
+        "dc_tympanoplastik",
+        "hn_therapien_tympanoplastik"
+      ]
+    },
+    {
+      "b": "Stapesplastik",
+      "k": "behandlung",
+      "r": [
+        "eingriffe"
+      ],
+      "u": [
+        "Otosklerose-OP"
+      ],
+      "q": [
+        "dc_stapesplastik",
+        "dc_stapedotomie"
+      ]
+    },
+    {
+      "b": "Nachblutung",
+      "k": "befund",
+      "r": [
+        "eingriffe"
+      ],
+      "q": [
+        "dc_nachblutung"
+      ]
+    },
+    {
+      "b": "OP-Aufklärung",
+      "k": "behandlung",
+      "r": [
+        "eingriffe"
+      ],
+      "u": [
+        "Aufklärungsgespräch",
+        "Aufklärung"
+      ],
+      "q": [
+        "katalog",
+        "dc_aufklarung"
+      ]
+    },
+    {
+      "b": "Heiserkeit",
+      "k": "symptom",
+      "r": [
+        "hals"
+      ],
+      "u": [
+        "heiser",
+        "Stimme weg",
+        "raue Stimme"
+      ],
+      "a": [
+        "Dysphonie"
+      ],
+      "q": [
+        "katalog",
+        "dc_heiserkeit"
+      ]
+    },
+    {
+      "b": "Stimmlippenknötchen",
+      "k": "erkrankung",
+      "r": [
+        "hals"
+      ],
+      "u": [
+        "Schreiknötchen",
+        "Sängerknötchen"
+      ],
+      "q": [
+        "dc_stimmlippenknotchen"
+      ]
+    },
+    {
+      "b": "Stimmlippenpolyp",
+      "k": "erkrankung",
+      "r": [
+        "hals"
+      ],
+      "u": [
+        "Stimmbandpolyp"
+      ],
+      "q": [
+        "dc_stimmlippenpolyp"
+      ]
+    },
+    {
+      "b": "Rekurrensparese",
+      "k": "erkrankung",
+      "r": [
+        "hals"
+      ],
+      "u": [
+        "Stimmbandlähmung",
+        "Stimmlippenlähmung"
+      ],
+      "q": [
+        "dc_rekurrensparese"
+      ]
+    },
+    {
+      "b": "Leukoplakie",
+      "k": "befund",
+      "r": [
+        "nachsorge"
+      ],
+      "q": [
+        "dc_leukoplakie"
+      ]
+    },
+    {
+      "b": "Kehlkopfkarzinom",
+      "k": "erkrankung",
+      "r": [
+        "nachsorge"
+      ],
+      "u": [
+        "Kehlkopfkrebs"
+      ],
+      "a": [
+        "Larynxkarzinom"
+      ],
+      "q": [
+        "dc_larynxkarzinom"
+      ]
+    },
+    {
+      "b": "Laryngoskopie",
+      "k": "diagnostik",
+      "r": [
+        "hals"
+      ],
+      "u": [
+        "Kehlkopfspiegelung",
+        "Kehlkopfspiegel"
+      ],
+      "q": [
+        "dc_laryngoskopie"
+      ]
+    },
+    {
+      "b": "Lupenlaryngoskopie",
+      "k": "diagnostik",
+      "r": [
+        "hals"
+      ],
+      "q": [
+        "dc_laryngoskopie",
+        "hn_untersuchungen_endoskopie"
+      ]
+    },
+    {
+      "b": "Flexible Endoskopie",
+      "k": "diagnostik",
+      "r": [
+        "hals"
+      ],
+      "u": [
+        "Nasenendoskop",
+        "flexibles Endoskop"
+      ],
+      "q": [
+        "dc_endoskopie"
+      ]
+    },
+    {
+      "b": "Stroboskopie",
+      "k": "diagnostik",
+      "r": [
+        "hals"
+      ],
+      "u": [
+        "Videostroboskopie"
+      ],
+      "q": [
+        "katalog",
+        "hn_untersuchungen_stroboskopie",
+        "dc_stroboskopie"
+      ]
+    },
+    {
+      "b": "Mikrolaryngoskopie",
+      "k": "behandlung",
+      "r": [
+        "eingriffe"
+      ],
+      "u": [
+        "Kehlkopf-OP",
+        "Stimmband-OP"
+      ],
+      "a": [
+        "MLS"
+      ],
+      "q": [
+        "dc_laryngoskopie"
+      ]
+    },
+    {
+      "b": "Logopädie",
+      "k": "behandlung",
+      "r": [
+        "hals"
+      ],
+      "u": [
+        "Stimmtherapie",
+        "Sprachtherapie"
+      ],
+      "q": [
+        "dc_logopadie",
+        "hn_therapien_logopaedie_sprachheilpaedagogik"
+      ]
+    },
+    {
+      "b": "Dysphagie",
+      "k": "symptom",
+      "r": [
+        "hals"
+      ],
+      "u": [
+        "Schluckbeschwerden",
+        "Schluckstörung",
+        "Kloß im Hals"
+      ],
+      "q": [
+        "katalog",
+        "dc_dysphagie"
+      ]
+    },
+    {
+      "b": "Globusgefühl",
+      "k": "symptom",
+      "r": [
+        "hals"
+      ],
+      "u": [
+        "Kloß im Hals"
+      ],
+      "q": [
+        "dc_globusgefuhl"
+      ]
+    },
+    {
+      "b": "Laryngopharyngealer Reflux",
+      "k": "erkrankung",
+      "r": [
+        "hals"
+      ],
+      "u": [
+        "stiller Reflux",
+        "Reflux im Rachen"
+      ],
+      "a": [
+        "LPR"
+      ],
+      "q": [
+        "katalog",
+        "dc_laryngopharyngealer_reflux"
+      ]
+    },
+    {
+      "b": "Sodbrennen",
+      "k": "symptom",
+      "r": [
+        "hals"
+      ],
+      "u": [
+        "Säure",
+        "saures Aufstoßen"
+      ],
+      "q": [
+        "dc_sodbrennen"
+      ]
+    },
+    {
+      "b": "Zenker-Divertikel",
+      "k": "erkrankung",
+      "r": [
+        "hals"
+      ],
+      "q": [
+        "dc_zenker_divertikel"
+      ]
+    },
+    {
+      "b": "Schluckendoskopie",
+      "k": "diagnostik",
+      "r": [
+        "hals"
+      ],
+      "u": [
+        "Schluckuntersuchung"
+      ],
+      "a": [
+        "FEES"
+      ],
+      "q": [
+        "dc_fees"
+      ]
+    },
+    {
+      "b": "Halssonographie",
+      "k": "diagnostik",
+      "r": [
+        "nachsorge"
+      ],
+      "u": [
+        "Ultraschall vom Hals",
+        "Hals-Sono"
+      ],
+      "q": [
+        "hn_untersuchungen_ultraschall"
+      ]
+    },
+    {
+      "b": "Sialolithiasis",
+      "k": "erkrankung",
+      "r": [
+        "hals"
+      ],
+      "u": [
+        "Speichelstein"
+      ],
+      "q": [
+        "dc_sialolithiasis"
+      ]
+    },
+    {
+      "b": "Sialadenitis",
+      "k": "erkrankung",
+      "r": [
+        "hals"
+      ],
+      "u": [
+        "Speicheldrüsenentzündung"
+      ],
+      "q": [
+        "dc_sialadenitis",
+        "hn_krankheiten_speicheldruesenentzuendung"
+      ]
+    },
+    {
+      "b": "Parotitis",
+      "k": "erkrankung",
+      "r": [
+        "hals"
+      ],
+      "u": [
+        "Ohrspeicheldrüsenentzündung",
+        "Mumps"
+      ],
+      "q": [
+        "dc_parotitis"
+      ]
+    },
+    {
+      "b": "Parotistumor",
+      "k": "erkrankung",
+      "r": [
+        "nachsorge"
+      ],
+      "u": [
+        "pleomorphes Adenom"
+      ],
+      "q": [
+        "dc_pleomorphes_adenom"
+      ]
+    },
+    {
+      "b": "Lymphadenitis colli",
+      "k": "erkrankung",
+      "r": [
+        "hals"
+      ],
+      "u": [
+        "geschwollene Lymphknoten",
+        "dicke Drüsen am Hals"
+      ],
+      "q": [
+        "dc_lymphadenitis"
+      ]
+    },
+    {
+      "b": "Kopf-Hals-Tumor",
+      "k": "erkrankung",
+      "r": [
+        "nachsorge"
+      ],
+      "u": [
+        "Kopf-Hals-Krebs",
+        "Rachenkrebs",
+        "Mundhöhlenkrebs"
+      ],
+      "a": [
+        "HNSCC"
+      ],
+      "q": [
+        "dc_kopf_hals_tumor"
+      ]
+    },
+    {
+      "b": "Plattenepithelkarzinom",
+      "k": "erkrankung",
+      "r": [
+        "nachsorge"
+      ],
+      "a": [
+        "PEC"
+      ],
+      "q": [
+        "dc_plattenepithelkarzinom"
+      ]
+    },
+    {
+      "b": "Oropharynxkarzinom",
+      "k": "erkrankung",
+      "r": [
+        "nachsorge"
+      ],
+      "u": [
+        "Rachenkrebs",
+        "HPV-positiver Tumor"
+      ],
+      "q": [
+        "dc_oropharynxkarzinom"
+      ]
+    },
+    {
+      "b": "Tumornachsorge",
+      "k": "diagnostik",
+      "r": [
+        "nachsorge"
+      ],
+      "u": [
+        "Nachsorge",
+        "Krebsnachsorge"
+      ],
+      "q": [
+        "katalog"
+      ]
+    },
+    {
+      "b": "Panendoskopie",
+      "k": "diagnostik",
+      "r": [
+        "nachsorge"
+      ],
+      "q": [
+        "dc_panendoskopie"
+      ]
+    },
+    {
+      "b": "Neck Dissection",
+      "k": "behandlung",
+      "r": [
+        "nachsorge"
+      ],
+      "u": [
+        "Halslymphknotenausräumung"
+      ],
+      "q": [
+        "dc_neck_dissection"
+      ]
+    },
+    {
+      "b": "Radiochemotherapie",
+      "k": "behandlung",
+      "r": [
+        "nachsorge"
+      ],
+      "u": [
+        "Bestrahlung und Chemo"
+      ],
+      "a": [
+        "RCT"
+      ],
+      "q": [
+        "dc_radiochemotherapie"
+      ]
+    },
+    {
+      "b": "Strahlentherapie",
+      "k": "behandlung",
+      "r": [
+        "nachsorge"
+      ],
+      "u": [
+        "Bestrahlung"
+      ],
+      "q": [
+        "dc_strahlentherapie"
+      ]
+    },
+    {
+      "b": "Xerostomie",
+      "k": "symptom",
+      "r": [
+        "nachsorge"
+      ],
+      "u": [
+        "Mundtrockenheit",
+        "trockener Mund"
+      ],
+      "q": [
+        "dc_xerostomie"
+      ]
+    },
+    {
+      "b": "Tracheostoma",
+      "k": "befund",
+      "r": [
+        "nachsorge"
+      ],
+      "u": [
+        "Luftröhrenschnitt",
+        "Kanüle"
+      ],
+      "q": [
+        "dc_tracheostoma"
+      ]
+    },
+    {
+      "b": "Biopsie",
+      "k": "diagnostik",
+      "r": [
+        "nachsorge"
+      ],
+      "u": [
+        "Probeentnahme",
+        "Gewebeprobe"
+      ],
+      "a": [
+        "PE"
+      ],
+      "q": [
+        "dc_biopsie"
+      ]
+    },
+    {
+      "b": "Feinnadelpunktion",
+      "k": "diagnostik",
+      "r": [
+        "nachsorge"
+      ],
+      "u": [
+        "Punktion"
+      ],
+      "q": [
+        "dc_feinnadelpunktion"
+      ]
+    },
+    {
+      "b": "Rhonchopathie",
+      "k": "erkrankung",
+      "r": [
+        "schlaf"
+      ],
+      "u": [
+        "Schnarchen"
+      ],
+      "q": [
+        "katalog",
+        "dc_rhonchopathie",
+        "hn_krankheiten_schnarchen_schlafapnoe"
+      ]
+    },
+    {
+      "b": "Obstruktive Schlafapnoe",
+      "k": "erkrankung",
+      "r": [
+        "schlaf"
+      ],
+      "u": [
+        "Atemaussetzer",
+        "Schlafapnoe"
+      ],
+      "a": [
+        "OSA",
+        "OSAS"
+      ],
+      "q": [
+        "katalog",
+        "dc_schlafapnoe",
+        "hn_krankheiten_schnarchen_schlafapnoe"
+      ]
+    },
+    {
+      "b": "Apnoe-Hypopnoe-Index",
+      "k": "befund",
+      "r": [
+        "schlaf"
+      ],
+      "a": [
+        "AHI"
+      ],
+      "q": [
+        "dc_apnoe_hypopnoe_index"
+      ]
+    },
+    {
+      "b": "Polygrafie",
+      "k": "diagnostik",
+      "r": [
+        "schlaf"
+      ],
+      "u": [
+        "ambulante Schlafmessung"
+      ],
+      "q": [
+        "hn_untersuchungen_schlaflabor",
+        "hn_untersuchungen_schnarchuntersuchung"
+      ]
+    },
+    {
+      "b": "Polysomnographie",
+      "k": "diagnostik",
+      "r": [
+        "schlaf"
+      ],
+      "u": [
+        "Schlaflabor"
+      ],
+      "q": [
+        "dc_polysomnographie",
+        "hn_untersuchungen_schlaflabor"
+      ]
+    },
+    {
+      "b": "CPAP-Therapie",
+      "k": "behandlung",
+      "r": [
+        "schlaf"
+      ],
+      "u": [
+        "Atemmaske",
+        "Schlafmaske",
+        "CPAP-Gerät"
+      ],
+      "a": [
+        "CPAP"
+      ],
+      "q": [
+        "dc_cpap"
+      ]
+    },
+    {
+      "b": "Unterkieferprotrusionsschiene",
+      "k": "material",
+      "r": [
+        "schlaf"
+      ],
+      "u": [
+        "Schnarchschiene",
+        "Anti-Schnarch-Schiene"
+      ],
+      "q": [
+        "wp_protrusionsschiene"
+      ]
+    },
+    {
+      "b": "Uvulopalatopharyngoplastik",
+      "k": "behandlung",
+      "r": [
+        "schlaf"
+      ],
+      "u": [
+        "Gaumensegelstraffung"
+      ],
+      "a": [
+        "UPPP"
+      ],
+      "q": [
+        "dc_uvulopalatopharyngoplastik"
+      ]
+    },
+    {
+      "b": "Pricktest",
+      "k": "diagnostik",
+      "r": [
+        "allergie"
+      ],
+      "u": [
+        "Allergietest",
+        "Hauttest"
+      ],
+      "q": [
+        "katalog",
+        "dc_pricktest",
+        "hn_untersuchungen_allergie_tests"
+      ]
+    },
+    {
+      "b": "Spezifisches IgE",
+      "k": "diagnostik",
+      "r": [
+        "allergie"
+      ],
+      "u": [
+        "Blutallergietest"
+      ],
+      "a": [
+        "sIgE",
+        "RAST"
+      ],
+      "q": [
+        "dc_radio_allergo_sorbent_test"
+      ]
+    },
+    {
+      "b": "Allergie-Laborbefund",
+      "k": "diagnostik",
+      "r": [
+        "allergie"
+      ],
+      "q": [
+        "katalog",
+        "dc_immunglobulin_e"
+      ]
+    },
+    {
+      "b": "Nasaler Provokationstest",
+      "k": "diagnostik",
+      "r": [
+        "allergie"
+      ],
+      "q": [
+        "hn_untersuchungen_allergie_tests"
+      ]
+    },
+    {
+      "b": "Spezifische Immuntherapie",
+      "k": "behandlung",
+      "r": [
+        "allergie"
+      ],
+      "u": [
+        "Hyposensibilisierung",
+        "Desensibilisierung",
+        "Allergiespritzen",
+        "Allergietropfen"
+      ],
+      "a": [
+        "SIT",
+        "SCIT",
+        "SLIT"
+      ],
+      "q": [
+        "katalog",
+        "dc_hyposensibilisierung",
+        "hn_therapien_hyposensibilisierung"
+      ]
+    },
+    {
+      "b": "Hausstaubmilbenallergie",
+      "k": "erkrankung",
+      "r": [
+        "allergie"
+      ],
+      "u": [
+        "Milbenallergie",
+        "Hausstauballergie"
+      ],
+      "q": [
+        "dc_hausstaubmilbe",
+        "hn_krankheiten_allergischer_schnupfen_moegliche_ausloeser"
+      ]
+    },
+    {
+      "b": "Pollenallergie",
+      "k": "erkrankung",
+      "r": [
+        "allergie"
+      ],
+      "u": [
+        "Heuschnupfen",
+        "Gräserallergie",
+        "Birkenallergie"
+      ],
+      "q": [
+        "dc_pollinosis"
+      ]
+    },
+    {
+      "b": "Anaphylaxie",
+      "k": "erkrankung",
+      "r": [
+        "allergie"
+      ],
+      "u": [
+        "allergischer Schock"
+      ],
+      "q": [
+        "dc_anaphylaxie"
+      ]
+    },
+    {
+      "b": "Mometasonfuroat-Nasenspray",
+      "k": "medikament",
+      "r": [
+        "nase"
+      ],
+      "u": [
+        "Kortison-Nasenspray",
+        "Nasonex",
+        "Momegalen"
+      ],
+      "q": [
+        "dc_mometason"
+      ]
+    },
+    {
+      "b": "Fluticason-Nasenspray",
+      "k": "medikament",
+      "r": [
+        "nase"
+      ],
+      "u": [
+        "Kortisonspray",
+        "Avamys",
+        "Flutide Nasal"
+      ],
+      "q": [
+        "dc_fluticason"
+      ]
+    },
+    {
+      "b": "Budesonid",
+      "k": "medikament",
+      "r": [
+        "nase"
+      ],
+      "u": [
+        "Kortisonspray",
+        "Pulmicort"
+      ],
+      "q": [
+        "dc_budesonid"
+      ]
+    },
+    {
+      "b": "Beclometason",
+      "k": "medikament",
+      "r": [
+        "nase"
+      ],
+      "u": [
+        "Beconase",
+        "Rhinivict"
+      ],
+      "q": [
+        "dc_beclometason"
+      ]
+    },
+    {
+      "b": "Azelastin",
+      "k": "medikament",
+      "r": [
+        "allergie"
+      ],
+      "u": [
+        "Allergodil",
+        "Vividrin",
+        "Dymista"
+      ],
+      "q": [
+        "dc_azelastin"
+      ]
+    },
+    {
+      "b": "Xylometazolin",
+      "k": "medikament",
+      "r": [
+        "nase"
+      ],
+      "u": [
+        "abschwellendes Nasenspray",
+        "Otriven",
+        "Olynth",
+        "Nasic"
+      ],
+      "q": [
+        "dc_xylometazolin"
+      ]
+    },
+    {
+      "b": "Oxymetazolin",
+      "k": "medikament",
+      "r": [
+        "nase"
+      ],
+      "u": [
+        "Nasivin",
+        "abschwellendes Nasenspray"
+      ],
+      "q": [
+        "dc_oxymetazolin"
+      ]
+    },
+    {
+      "b": "Meerwasser-Nasenspray",
+      "k": "medikament",
+      "r": [
+        "nase"
+      ],
+      "u": [
+        "Salzwasserspray",
+        "Emser Nasenspray"
+      ],
+      "q": [
+        "dc_nasenspray"
+      ]
+    },
+    {
+      "b": "Cetirizin",
+      "k": "medikament",
+      "r": [
+        "allergie"
+      ],
+      "u": [
+        "Antihistaminikum",
+        "Allergietablette"
+      ],
+      "q": [
+        "dc_cetirizin"
+      ]
+    },
+    {
+      "b": "Levocetirizin",
+      "k": "medikament",
+      "r": [
+        "allergie"
+      ],
+      "u": [
+        "Xusal",
+        "Antihistaminikum"
+      ],
+      "q": [
+        "dc_levocetirizin"
+      ]
+    },
+    {
+      "b": "Desloratadin",
+      "k": "medikament",
+      "r": [
+        "allergie"
+      ],
+      "u": [
+        "Aerius",
+        "Antihistaminikum"
+      ],
+      "q": [
+        "dc_desloratadin"
+      ]
+    },
+    {
+      "b": "Loratadin",
+      "k": "medikament",
+      "r": [
+        "allergie"
+      ],
+      "u": [
+        "Lorano",
+        "Antihistaminikum"
+      ],
+      "q": [
+        "dc_loratadin"
+      ]
+    },
+    {
+      "b": "Fexofenadin",
+      "k": "medikament",
+      "r": [
+        "allergie"
+      ],
+      "u": [
+        "Telfast",
+        "Antihistaminikum"
+      ],
+      "q": [
+        "dc_fexofenadin"
+      ]
+    },
+    {
+      "b": "Bilastin",
+      "k": "medikament",
+      "r": [
+        "allergie"
+      ],
+      "u": [
+        "Bilaxten",
+        "Antihistaminikum"
+      ],
+      "q": [
+        "dc_bilastin"
+      ]
+    },
+    {
+      "b": "Montelukast",
+      "k": "medikament",
+      "r": [
+        "allergie"
+      ],
+      "u": [
+        "Singulair"
+      ],
+      "q": [
+        "dc_montelukast"
+      ]
+    },
+    {
+      "b": "Dupilumab",
+      "k": "medikament",
+      "r": [
+        "nase"
+      ],
+      "u": [
+        "Dupixent"
+      ],
+      "q": [
+        "dc_dupilumab"
+      ]
+    },
+    {
+      "b": "Omalizumab",
+      "k": "medikament",
+      "r": [
+        "nase"
+      ],
+      "u": [
+        "Xolair"
+      ],
+      "q": [
+        "dc_omalizumab"
+      ]
+    },
+    {
+      "b": "Mepolizumab",
+      "k": "medikament",
+      "r": [
+        "nase"
+      ],
+      "u": [
+        "Nucala"
+      ],
+      "q": [
+        "dc_mepolizumab"
+      ]
+    },
+    {
+      "b": "Prednisolon",
+      "k": "medikament",
+      "r": [
+        "ohr"
+      ],
+      "u": [
+        "Kortison",
+        "Kortisontabletten",
+        "Decortin H"
+      ],
+      "q": [
+        "dc_prednisolon"
+      ]
+    },
+    {
+      "b": "Amoxicillin",
+      "k": "medikament",
+      "r": [
+        "hals"
+      ],
+      "u": [
+        "Antibiotikum",
+        "Amoxi"
+      ],
+      "q": [
+        "dc_amoxicillin"
+      ]
+    },
+    {
+      "b": "Phenoxymethylpenicillin",
+      "k": "medikament",
+      "r": [
+        "hals"
+      ],
+      "u": [
+        "Penicillin",
+        "Penicillin V",
+        "Isocillin"
+      ],
+      "q": [
+        "dc_penicillin_v"
+      ]
+    },
+    {
+      "b": "Cefuroxim",
+      "k": "medikament",
+      "r": [
+        "hals"
+      ],
+      "u": [
+        "Antibiotikum",
+        "Elobact"
+      ],
+      "q": [
+        "dc_cefuroxim"
+      ]
+    },
+    {
+      "b": "Clarithromycin",
+      "k": "medikament",
+      "r": [
+        "hals"
+      ],
+      "u": [
+        "Antibiotikum",
+        "Klacid"
+      ],
+      "q": [
+        "dc_clarithromycin"
+      ]
+    },
+    {
+      "b": "Ciprofloxacin-Ohrentropfen",
+      "k": "medikament",
+      "r": [
+        "ohr"
+      ],
+      "u": [
+        "Ohrentropfen",
+        "Ciloxan",
+        "Infectociprocin"
+      ],
+      "q": [
+        "dc_ciprofloxacin"
+      ]
+    },
+    {
+      "b": "Ohrentropfen",
+      "k": "material",
+      "r": [
+        "ohr"
+      ],
+      "q": [
+        "dc_ohrentropfen"
+      ]
+    },
+    {
+      "b": "Ibuprofen",
+      "k": "medikament",
+      "r": [
+        "hals"
+      ],
+      "u": [
+        "Schmerzmittel",
+        "Nurofen"
+      ],
+      "q": [
+        "dc_ibuprofen"
+      ]
+    },
+    {
+      "b": "Paracetamol",
+      "k": "medikament",
+      "r": [
+        "hals"
+      ],
+      "u": [
+        "Schmerzmittel",
+        "Fiebermittel",
+        "Ben-u-ron"
+      ],
+      "q": [
+        "dc_paracetamol"
+      ]
+    },
+    {
+      "b": "Betahistin",
+      "k": "medikament",
+      "r": [
+        "schwindel"
+      ],
+      "u": [
+        "Vasomotal",
+        "Betavert",
+        "Aequamen"
+      ],
+      "q": [
+        "dc_betahistin"
+      ]
+    },
+    {
+      "b": "Dimenhydrinat",
+      "k": "medikament",
+      "r": [
+        "schwindel"
+      ],
+      "u": [
+        "Vomex",
+        "Reisetabletten"
+      ],
+      "q": [
+        "dc_dimenhydrinat"
+      ]
+    },
+    {
+      "b": "Cinnarizin/Dimenhydrinat",
+      "k": "medikament",
+      "r": [
+        "schwindel"
+      ],
+      "u": [
+        "Arlevert"
+      ],
+      "q": [
+        "dc_cinnarizin"
+      ]
+    },
+    {
+      "b": "Acetylcystein",
+      "k": "medikament",
+      "r": [
+        "nase"
+      ],
+      "u": [
+        "ACC",
+        "Schleimlöser"
+      ],
+      "q": [
+        "dc_acetylcystein"
+      ]
+    },
+    {
+      "b": "Cineol",
+      "k": "medikament",
+      "r": [
+        "nase"
+      ],
+      "u": [
+        "Soledum"
+      ],
+      "q": [
+        "dc_cineol"
+      ]
+    },
+    {
+      "b": "Protonenpumpenhemmer",
+      "k": "medikament",
+      "r": [
+        "hals"
+      ],
+      "u": [
+        "Magenschutz",
+        "Pantoprazol",
+        "Omeprazol",
+        "Säureblocker"
+      ],
+      "a": [
+        "PPI"
+      ],
+      "q": [
+        "dc_protonenpumpeninhibitor"
+      ]
+    },
+    {
+      "b": "Alginat",
+      "k": "medikament",
+      "r": [
+        "hals"
+      ],
+      "u": [
+        "Gaviscon"
+      ],
+      "q": [
+        "dc_alginat"
+      ]
+    },
+    {
+      "b": "Adrenalin-Autoinjektor",
+      "k": "medikament",
+      "r": [
+        "allergie"
+      ],
+      "u": [
+        "Adrenalin-Pen",
+        "Epipen",
+        "Jext",
+        "Emerade",
+        "Notfallset"
+      ],
+      "q": [
+        "dc_adrenalin"
+      ]
+    },
+    {
+      "b": "Ohrtrichter",
+      "k": "instrument",
+      "r": [
+        "ohr"
+      ],
+      "q": [
+        "hn_untersuchungen_abtastuntersuchungen",
+        "hn_untersuchungen_ohrmikroskopie"
+      ]
+    },
+    {
+      "b": "Otoskop",
+      "k": "instrument",
+      "r": [
+        "ohr"
+      ],
+      "u": [
+        "Ohrenspiegel"
+      ],
+      "q": [
+        "dc_otoskop"
+      ]
+    },
+    {
+      "b": "Nasenspekulum",
+      "k": "instrument",
+      "r": [
+        "nase"
+      ],
+      "q": [
+        "dc_nasenspekulum"
+      ]
+    },
+    {
+      "b": "Kehlkopfspiegel",
+      "k": "instrument",
+      "r": [
+        "hals"
+      ],
+      "q": [
+        "dc_laryngoskopie"
+      ]
+    },
+    {
+      "b": "Endoskop",
+      "k": "instrument",
+      "r": [
+        "hals"
+      ],
+      "q": [
+        "dc_endoskop"
+      ]
+    },
+    {
+      "b": "Mikroskop",
+      "k": "instrument",
+      "r": [
+        "ohr"
+      ],
+      "u": [
+        "OP-Mikroskop",
+        "Ohrmikroskop"
+      ],
+      "q": [
+        "dc_operationsmikroskop"
+      ]
+    },
+    {
+      "b": "Spatel",
+      "k": "instrument",
+      "r": [
+        "hals"
+      ],
+      "u": [
+        "Zungenspatel",
+        "Mundspatel"
+      ],
+      "q": [
+        "dc_spatel"
+      ]
+    },
+    {
+      "b": "Erstberatung HNO",
+      "k": "behandlung",
+      "r": [
+        "erst"
+      ],
+      "u": [
+        "Erstvorstellung",
+        "Neupatient"
+      ],
+      "q": [
+        "katalog"
+      ]
+    },
+    {
+      "b": "Zweitmeinung HNO",
+      "k": "behandlung",
+      "r": [
+        "erst"
+      ],
+      "u": [
+        "Zweitmeinung",
+        "zweite Meinung"
+      ],
+      "q": [
+        "katalog",
+        "dc_zweitmeinung"
+      ]
+    },
+    {
+      "b": "Spiegeluntersuchung HNO",
+      "k": "diagnostik",
+      "r": [
+        "erst"
+      ],
+      "u": [
+        "HNO-Status",
+        "Spiegelbefund",
+        "HNO-Spiegelung"
+      ],
+      "q": [
+        "hn_untersuchungen_nasenspiegelung_rhinoskopie",
+        "hn_untersuchungen_endoskopie"
+      ]
+    },
+    {
+      "b": "Fieber",
+      "k": "symptom",
+      "r": [
+        "hals"
+      ],
+      "u": [
+        "Temperatur",
+        "erhöhte Temperatur"
+      ],
+      "q": [
+        "dc_fieber"
+      ]
+    },
+    {
+      "b": "Husten",
+      "k": "symptom",
+      "r": [
+        "hals"
+      ],
+      "u": [
+        "Reizhusten"
+      ],
+      "q": [
+        "dc_husten"
+      ]
+    },
+    {
+      "b": "Mundgeruch",
+      "k": "symptom",
+      "r": [
+        "hals"
+      ],
+      "u": [
+        "schlechter Atem"
+      ],
+      "a": [
+        "Halitosis"
+      ],
+      "q": [
+        "dc_halitosis"
+      ]
+    },
+    {
+      "b": "Tonsillensteine",
+      "k": "befund",
+      "r": [
+        "hals"
+      ],
+      "u": [
+        "Mandelsteine"
+      ],
+      "q": [
+        "dc_tonsillolith"
+      ]
+    },
+    {
+      "b": "Fremdkörper im Ohr",
+      "k": "erkrankung",
+      "r": [
+        "kinder"
+      ],
+      "q": [
+        "dc_gehorgangsfremdkorper"
+      ]
+    },
+    {
+      "b": "Ohrmuschelfehlbildung",
+      "k": "erkrankung",
+      "r": [
+        "kinder"
+      ],
+      "u": [
+        "abstehende Ohren",
+        "Segelohren"
+      ],
+      "q": [
+        "hn_therapien_ohrenkorrektur"
+      ]
+    },
+    {
+      "b": "Otopexie",
+      "k": "behandlung",
+      "r": [
+        "eingriffe"
+      ],
+      "u": [
+        "Ohranlegeplastik",
+        "Ohren anlegen"
+      ],
+      "q": [
+        "dc_otopexie",
+        "hn_therapien_ohrenkorrektur"
+      ]
+    },
+    {
+      "b": "Sprachentwicklungsstörung",
+      "k": "erkrankung",
+      "r": [
+        "kinder"
+      ],
+      "u": [
+        "Sprachverzögerung"
+      ],
+      "q": [
+        "dc_sprachentwicklungsstorung"
+      ]
+    },
+    {
+      "b": "Pseudokrupp",
+      "k": "erkrankung",
+      "r": [
+        "kinder"
+      ],
+      "u": [
+        "bellender Husten"
+      ],
+      "q": [
+        "dc_pseudokrupp"
+      ]
+    },
+    {
+      "b": "Epiglottitis",
+      "k": "erkrankung",
+      "r": [
+        "kinder"
+      ],
+      "u": [
+        "Kehldeckelentzündung"
+      ],
+      "q": [
+        "dc_epiglottitis"
+      ]
+    },
+    {
+      "b": "Atemwegsinfekt",
+      "k": "erkrankung",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "Erkältung",
+        "grippaler Infekt"
+      ],
+      "q": [
+        "dc_erkaltung"
+      ]
+    },
+    {
+      "b": "COVID-19",
+      "k": "erkrankung",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "Corona"
+      ],
+      "q": [
+        "dc_covid_19"
+      ]
+    },
+    {
+      "b": "ohne Befund",
+      "k": "abkuerzung",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "unauffällig",
+        "o. B."
+      ],
+      "a": [
+        "o.B."
+      ],
+      "q": [
+        "dc_ohne_befund"
+      ]
+    },
+    {
+      "b": "Zustand nach",
+      "k": "abkuerzung",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "Z. n."
+      ],
+      "a": [
+        "Z.n."
+      ],
+      "q": [
+        "dc_zustand_nach"
+      ]
+    },
+    {
+      "b": "Verdacht auf",
+      "k": "abkuerzung",
+      "r": [
+        "allg"
+      ],
+      "a": [
+        "V.a."
+      ],
+      "q": [
+        "dc_verdacht_auf"
+      ]
+    },
+    {
+      "b": "Differentialdiagnose",
+      "k": "abkuerzung",
+      "r": [
+        "allg"
+      ],
+      "a": [
+        "DD"
+      ],
+      "q": [
+        "dc_differentialdiagnose"
+      ]
+    },
+    {
+      "b": "Anamnese",
+      "k": "abkuerzung",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "Vorgeschichte"
+      ],
+      "q": [
+        "dc_anamnese"
+      ]
+    },
+    {
+      "b": "Rezidiv",
+      "k": "befund",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "wiedergekommen",
+        "Rückfall"
+      ],
+      "q": [
+        "dc_rezidiv"
+      ]
+    },
+    {
+      "b": "Arbeitsunfähigkeitsbescheinigung",
+      "k": "abkuerzung",
+      "r": [
+        "erst"
+      ],
+      "u": [
+        "Krankschreibung",
+        "gelber Schein"
+      ],
+      "a": [
+        "AU"
+      ],
+      "q": [
+        "dc_arbeitsunfahigkeitsbescheinigung"
+      ]
+    },
+    {
+      "b": "Überweisung",
+      "k": "abkuerzung",
+      "r": [
+        "erst"
+      ],
+      "u": [
+        "Überweisungsschein"
+      ],
+      "q": [
+        "dc_uberweisung"
+      ]
+    },
+    {
+      "b": "Impedanzaudiometrie",
+      "k": "diagnostik",
+      "r": [
+        "audio"
+      ],
+      "u": [
+        "Impedanzmessung"
+      ],
+      "q": [
+        "hn_untersuchungen_hoertests"
+      ]
+    },
+    {
+      "b": "Drehstuhltest",
+      "k": "diagnostik",
+      "r": [
+        "schwindel"
+      ],
+      "u": [
+        "Drehstuhl"
+      ],
+      "q": [
+        "hn_untersuchungen_gleichgewichtspruefungen"
+      ]
+    },
+    {
+      "b": "Ballonsinuplastie",
+      "k": "behandlung",
+      "r": [
+        "eingriffe"
+      ],
+      "u": [
+        "Ballonkatheter",
+        "Ballondilatation"
+      ],
+      "q": [
+        "hn_therapien_ballonkatheter"
+      ]
+    },
+    {
+      "b": "Inhalation",
+      "k": "behandlung",
+      "r": [
+        "nase"
+      ],
+      "u": [
+        "Inhalieren",
+        "Dampfbad"
+      ],
+      "q": [
+        "hn_therapien_inhalieren"
+      ]
+    },
+    {
+      "b": "Scharlach",
+      "k": "erkrankung",
+      "r": [
+        "kinder"
+      ],
+      "q": [
+        "hn_krankheiten_scharlach"
+      ]
+    },
+    {
+      "b": "Zungenbrennen",
+      "k": "symptom",
+      "r": [
+        "hals"
+      ],
+      "u": [
+        "Burning-Mouth-Syndrom"
+      ],
+      "q": [
+        "hn_krankheiten_zungenbrennen"
+      ]
+    },
+    {
+      "b": "Influenza",
+      "k": "erkrankung",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "Grippe"
+      ],
+      "q": [
+        "hn_krankheiten_influenza"
+      ]
+    },
+    {
+      "b": "Magnetresonanztomographie",
+      "k": "diagnostik",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "Kernspin",
+        "Kernspintomographie"
+      ],
+      "a": [
+        "MRT"
+      ],
+      "q": [
+        "hn_untersuchungen_magnetresonanztomografie_mrt"
+      ]
+    },
+    {
+      "b": "Computertomographie",
+      "k": "diagnostik",
+      "r": [
+        "allg"
+      ],
+      "a": [
+        "CT"
+      ],
+      "q": [
+        "hn_untersuchungen_computertomografie_ct"
+      ]
+    },
+    {
+      "b": "Röntgen",
+      "k": "diagnostik",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "Röntgenbild"
+      ],
+      "q": [
+        "hn_untersuchungen_roentgen"
+      ]
+    },
+    {
+      "b": "Hörbahn",
+      "k": "anatomie",
+      "r": [
+        "ohr"
+      ],
+      "q": [
+        "hn_unsere_sinne_ohren_das_gehoer"
+      ]
+    },
+    {
+      "b": "Schnarchuntersuchung",
+      "k": "diagnostik",
+      "r": [
+        "schlaf"
+      ],
+      "u": [
+        "Schnarchabklärung"
+      ],
+      "q": [
+        "hn_untersuchungen_schnarchuntersuchung"
+      ]
+    },
+    {
+      "b": "Abtastuntersuchung",
+      "k": "diagnostik",
+      "r": [
+        "erst"
+      ],
+      "u": [
+        "Abtasten"
+      ],
+      "a": [
+        "Palpation"
+      ],
+      "q": [
+        "hn_untersuchungen_abtastuntersuchungen"
+      ]
+    },
+    {
+      "b": "Hörakustiker",
+      "k": "abkuerzung",
+      "r": [
+        "audio"
+      ],
+      "u": [
+        "Akustiker",
+        "Hörgeräteakustiker"
+      ],
+      "q": [
+        "q_https_www_adac_de_gesundheit_gesund_unterwegs_vors"
+      ]
+    },
+    {
+      "b": "Hörgeräteverordnung",
+      "k": "behandlung",
+      "r": [
+        "audio"
+      ],
+      "u": [
+        "Verordnung einer Hörhilfe",
+        "Rezept für Hörgeräte"
+      ],
+      "q": [
+        "q_https_www_betanet_de_hoerhilfen_html"
+      ]
+    },
+    {
+      "b": "Laryngitis",
+      "k": "erkrankung",
+      "r": [
+        "hals"
+      ],
+      "u": [
+        "Kehlkopfentzündung"
+      ],
+      "q": [
+        "dc_laryngitis",
+        "hn_krankheiten_kehlkopfentzuendungen"
+      ]
+    },
+    {
+      "b": "Nasennebenhöhlen",
+      "k": "anatomie",
+      "r": [
+        "nase"
+      ],
+      "u": [
+        "Nebenhöhlen"
+      ],
+      "a": [
+        "NNH"
+      ],
+      "q": [
+        "hn_unsere_sinne_nase_die_nasennebenhoehlen"
+      ]
+    },
+    {
+      "b": "Mundhöhle",
+      "k": "anatomie",
+      "r": [
+        "hals"
+      ],
+      "u": [
+        "Mund"
+      ],
+      "q": [
+        "hn_unsere_sinne_mundhoehle_hals_die_mundhoehle"
+      ]
+    },
+    {
+      "b": "Luftröhre",
+      "k": "anatomie",
+      "r": [
+        "hals"
+      ],
+      "a": [
+        "Trachea"
+      ],
+      "q": [
+        "hn_unsere_sinne_mundhoehle_hals_die_luftroehre"
+      ]
+    },
+    {
+      "b": "Äußere Nase",
+      "k": "anatomie",
+      "r": [
+        "nase"
+      ],
+      "u": [
+        "Nasenrücken",
+        "Nasenspitze",
+        "Nasenflügel"
+      ],
+      "q": [
+        "hn_unsere_sinne_nase_innere_und_aeussere_nase"
+      ]
+    }
+  ],
+  "praxissprache": {
+    "hinweis": "So sprechen HNO-Ärztinnen und HNO-Ärzte im Gespräch und beim Diktat. Das Sprachmodell soll das verstehen und im Transkript den Fachbegriff bzw. das Kürzel richtig setzen. Beispiele aus den Einträgen abgeleitet, Durchsicht durch die Praxis steht aus.",
+    "regeln": [
+      "Stimmgabelversuche werden verkürzt gesprochen: „Weber nach rechts“ oder „Weber lateralisiert rechts“ = Weber-Versuch, Ton wird rechts gehört; „Rinne positiv“ = Luftleitung besser als Knochenleitung (normal oder Innenohr), „Rinne negativ“ = Hinweis auf Schallleitungsstörung.",
+      "Audiogramm-Angaben: Hörverlust in Dezibel („dB“), Frequenzen in Kilohertz („bei vier Kilohertz“); „LL“ = Luftleitung, „KL“ = Knochenleitung, „Schallleitungskomponente“ bzw. „Air-Bone-Gap“ = Abstand zwischen beiden; „C5-Senke“ = Lärmsenke um 4 kHz; „Hochtonabfall“ = Hörverlust in hohen Frequenzen.",
+      "Tympanogramm wird beschrieben als „flach“ (z. B. bei Paukenerguss) oder mit „Unterdruck“ (Tubenbelüftungsstörung, Kurvenmaximum im negativen Bereich); „SR“ = Stapediusreflex.",
+      "Hörgeräte-Kürzel: „HdO“ (Hinter-dem-Ohr-Gerät), „IdO“ (Im-Ohr-Gerät), „RIC“ oder „Ex-Hörer“ (Hörer im Gehörgang), „CI“ (Cochlea-Implantat), „Otoplastik“ (Ohrpassstück).",
+      "OP- und Untersuchungskürzel: „TE“ (Tonsillektomie), „AT“ (Adenotomie), „PR“ oder „Paukenröhrchen“, „FESS“ bzw. „NNH-OP“, „MLS“ (Mikrolaryngoskopie), „NNH“ (Nasennebenhöhlen), „OAE“, „BERA“, „vHIT“ (Kopfimpulstest), „BPLS“ (gutartiger Lagerungsschwindel), „OSA“ (obstruktive Schlafapnoe), „AHI“ (Apnoe-Hypopnoe-Index), „SIT/SLIT/SCIT“ (Hyposensibilisierung).",
+      "Seitenangaben „rechts“, „links“, „beidseits“ beziehen sich auf das Ohr bzw. die Nasenseite; Hörsturz und Tinnitus werden immer mit Seite und Beginn genannt.",
+      "Handelsnamen stehen oft für den Wirkstoff („Nasonex“, „Avamys“, „Otriven“, „Vasomotal“, „Dupixent“); so übernehmen, wie gesagt, aber richtig schreiben."
+    ],
+    "pruefaelle": [
+      {
+        "gesagt": "Weber nach links, Rinne links negativ",
+        "gemeint": "Weber-Versuch lateralisiert ins linke Ohr, Rinne-Versuch links negativ: Hinweis auf Schallleitungsschwerhörigkeit links"
+      },
+      {
+        "gesagt": "Tympanogramm links flach, Paukenerguss, wir machen ein PR",
+        "gemeint": "Flaches Tympanogramm links bei Seromukotympanon; Paukenröhrchen (Paukendrainage) geplant"
+      },
+      {
+        "gesagt": "Hörsturz rechts, dreißig dB im Tieftonbereich, Kortison oral",
+        "gemeint": "Akuter Hörverlust rechts, etwa 30 dB in den tiefen Frequenzen; orale Glukokortikoidtherapie"
+      },
+      {
+        "gesagt": "Audiogramm zeigt symmetrischen Hochtonabfall, Presbyakusis, Hörgeräteverordnung beidseits",
+        "gemeint": "Tonaudiogramm mit beidseits gleichem Hörverlust in hohen Frequenzen; Altersschwerhörigkeit; Verordnung von Hörgeräten für beide Ohren"
+      },
+      {
+        "gesagt": "C5-Senke beidseits, klassischer Lärmschaden",
+        "gemeint": "Senke um 4 kHz an beiden Ohren, typisch für Lärmschwerhörigkeit"
+      },
+      {
+        "gesagt": "HdO mit Ex-Hörer, Probetragen beim Akustiker",
+        "gemeint": "Hinter-dem-Ohr-Hörgerät mit Hörer im Gehörgang (RIC); Testphase beim Hörakustiker"
+      },
+      {
+        "gesagt": "Freiburger: Einsilberverstehen sechzig Prozent bei fünfundsechzig dB",
+        "gemeint": "Sprachaudiometrie mit Freiburger Sprachtest: 60 % der Einsilber verstanden bei 65 dB"
+      },
+      {
+        "gesagt": "Dix-Hallpike rechts positiv, BPLS, Epley gemacht",
+        "gemeint": "Lagerungsprobe rechts mit typischem Nystagmus; gutartiger Lagerungsschwindel; Befreiungsmanöver nach Epley durchgeführt"
+      },
+      {
+        "gesagt": "Kopfimpuls links pathologisch, Neuritis vestibularis",
+        "gemeint": "Kopfimpulstest links auffällig (Korrektursakkaden); Ausfall des linken Gleichgewichtsnervs"
+      },
+      {
+        "gesagt": "Septumdeviation nach rechts, Muschelhyperplasie, Septumplastik mit Conchotomie",
+        "gemeint": "Schiefe Nasenscheidewand zur rechten Seite, vergrößerte Nasenmuscheln; Nasenscheidewandkorrektur mit Nasenmuschelverkleinerung"
+      },
+      {
+        "gesagt": "CRSwNP, Polypen beidseits, NNH-CT und dann FESS, sonst Dupixent",
+        "gemeint": "Chronische Rhinosinusitis mit Nasenpolypen beidseits; CT der Nasennebenhöhlen, danach funktionelle endoskopische Sinuschirurgie, alternativ Dupilumab"
+      },
+      {
+        "gesagt": "dritte Angina dieses Jahr, wir besprechen die TE",
+        "gemeint": "Wiederkehrende Tonsillitis; Aufklärung über Tonsillektomie"
+      },
+      {
+        "gesagt": "Stimmlippenknötchen beidseits in der Strobo, erstmal Logo",
+        "gemeint": "Stimmlippenknötchen beidseits in der Stroboskopie; zunächst logopädische Stimmtherapie"
+      },
+      {
+        "gesagt": "Polygrafie AHI zweiundzwanzig, mittelgradige OSA, CPAP oder Schiene",
+        "gemeint": "Ambulante Polygrafie mit Apnoe-Hypopnoe-Index 22; mittelgradige obstruktive Schlafapnoe; Therapie mit CPAP oder Unterkieferprotrusionsschiene"
+      },
+      {
+        "gesagt": "Prick positiv auf Birke und Gräser, wir starten SLIT",
+        "gemeint": "Pricktest mit Sensibilisierung gegen Birken- und Gräserpollen; sublinguale Immuntherapie (Hyposensibilisierung)"
+      }
+    ]
+  }
+}

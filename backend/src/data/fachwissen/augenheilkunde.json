@@ -1,0 +1,5206 @@
+{
+  "specialtyKey": "augenheilkunde",
+  "specialtyNameDe": "Augenheilkunde",
+  "version": 1,
+  "stand": "2026-12-09",
+  "hinweis": "Erster Stand. Einträge aus den genannten Quellen zusammengestellt (je Eintrag die Seite, auf der der Begriff steht); Handelsnamen und Patientenausdrücke ergänzend aus Praxissprache. Fachliche Durchsicht durch eine Augenärztin/einen Augenarzt steht aus. Keine Gebühren, keine Abrechnungsziffern, keine Dosierungen.",
+  "quellen": {
+    "katalog": {
+      "titel": "Pickadoc Fachkatalog Augenheilkunde (Besuchsgründe)",
+      "url": "docgendaweb/functions/src/data/landingpages-catalog/augenheilkunde.json"
+    },
+    "dc_abdecktest": {
+      "titel": "DocCheck Flexikon, Abdecktest",
+      "url": "https://flexikon.doccheck.com/de/Abdecktest"
+    },
+    "dc_ablatio_retinae": {
+      "titel": "DocCheck Flexikon, Netzhautablösung",
+      "url": "https://flexikon.doccheck.com/de/Ablatio_retinae"
+    },
+    "dc_acetazolamid": {
+      "titel": "DocCheck Flexikon, Acetazolamid",
+      "url": "https://flexikon.doccheck.com/de/Acetazolamid"
+    },
+    "dc_aciclovir": {
+      "titel": "DocCheck Flexikon, Aciclovir",
+      "url": "https://flexikon.doccheck.com/de/Aciclovir"
+    },
+    "dc_aflibercept": {
+      "titel": "DocCheck Flexikon, Aflibercept",
+      "url": "https://flexikon.doccheck.com/de/Aflibercept"
+    },
+    "dc_akkommodation": {
+      "titel": "DocCheck Flexikon, Akkommodation",
+      "url": "https://flexikon.doccheck.com/de/Akkommodation"
+    },
+    "dc_akutes_winkelblockglaukom": {
+      "titel": "DocCheck Flexikon, Glaukomanfall",
+      "url": "https://flexikon.doccheck.com/de/Akutes_Winkelblockglaukom"
+    },
+    "dc_altersbedingte_makuladegeneration": {
+      "titel": "DocCheck Flexikon, Altersbedingte Makuladegeneration",
+      "url": "https://flexikon.doccheck.com/de/Altersbedingte_Makuladegeneration"
+    },
+    "dc_amblyopie": {
+      "titel": "DocCheck Flexikon, Amblyopie",
+      "url": "https://flexikon.doccheck.com/de/Amblyopie"
+    },
+    "dc_amsler_gitter": {
+      "titel": "DocCheck Flexikon, Amsler-Netz",
+      "url": "https://flexikon.doccheck.com/de/Amsler-Gitter"
+    },
+    "dc_anamnese": {
+      "titel": "DocCheck Flexikon, Anamnese",
+      "url": "https://flexikon.doccheck.com/de/Anamnese"
+    },
+    "dc_anisokorie": {
+      "titel": "DocCheck Flexikon, Anisokorie",
+      "url": "https://flexikon.doccheck.com/de/Anisokorie"
+    },
+    "dc_anisometropie": {
+      "titel": "DocCheck Flexikon, Anisometropie",
+      "url": "https://flexikon.doccheck.com/de/Anisometropie"
+    },
+    "dc_anteriore_ischamische_optikusneuropathie": {
+      "titel": "DocCheck Flexikon, Anteriore ischämische Optikusneuropathie",
+      "url": "https://flexikon.doccheck.com/de/Anteriore_isch%C3%A4mische_Optikusneuropathie"
+    },
+    "dc_antiglaukomatosum": {
+      "titel": "DocCheck Flexikon, Antiglaukomatosum",
+      "url": "https://flexikon.doccheck.com/de/Antiglaukomatosum"
+    },
+    "dc_antikoagulation": {
+      "titel": "DocCheck Flexikon, Antikoagulation",
+      "url": "https://flexikon.doccheck.com/de/Antikoagulation"
+    },
+    "dc_aphakie": {
+      "titel": "DocCheck Flexikon, Aphakie",
+      "url": "https://flexikon.doccheck.com/de/Aphakie"
+    },
+    "dc_applanationstonometrie": {
+      "titel": "DocCheck Flexikon, Applanationstonometrie",
+      "url": "https://flexikon.doccheck.com/de/Applanationstonometrie"
+    },
+    "dc_arbeitsunfahigkeitsbescheinigung": {
+      "titel": "DocCheck Flexikon, Arbeitsunfähigkeitsbescheinigung",
+      "url": "https://flexikon.doccheck.com/de/Arbeitsunf%C3%A4higkeitsbescheinigung"
+    },
+    "dc_arterielle_hypertonie": {
+      "titel": "DocCheck Flexikon, Arterielle Hypertonie",
+      "url": "https://flexikon.doccheck.com/de/Arterielle_Hypertonie"
+    },
+    "dc_asthenopie": {
+      "titel": "DocCheck Flexikon, Asthenopie",
+      "url": "https://flexikon.doccheck.com/de/Asthenopie"
+    },
+    "dc_astigmatismus": {
+      "titel": "DocCheck Flexikon, Astigmatismus",
+      "url": "https://flexikon.doccheck.com/de/Astigmatismus"
+    },
+    "dc_atropin": {
+      "titel": "DocCheck Flexikon, Atropin",
+      "url": "https://flexikon.doccheck.com/de/Atropin"
+    },
+    "dc_augeninnendruck": {
+      "titel": "DocCheck Flexikon, Augeninnendruck",
+      "url": "https://flexikon.doccheck.com/de/Augeninnendruck"
+    },
+    "dc_augenlid": {
+      "titel": "DocCheck Flexikon, Augenlid",
+      "url": "https://flexikon.doccheck.com/de/Augenlid"
+    },
+    "dc_augenlinse": {
+      "titel": "DocCheck Flexikon, Augenlinse",
+      "url": "https://flexikon.doccheck.com/de/Augenlinse"
+    },
+    "dc_augenmuskel": {
+      "titel": "DocCheck Flexikon, Augenmuskulatur",
+      "url": "https://flexikon.doccheck.com/de/Augenmuskel"
+    },
+    "dc_augensalbe": {
+      "titel": "DocCheck Flexikon, Augensalbe",
+      "url": "https://flexikon.doccheck.com/de/Augensalbe"
+    },
+    "dc_augentropfen": {
+      "titel": "DocCheck Flexikon, Augentropfen",
+      "url": "https://flexikon.doccheck.com/de/Augentropfen"
+    },
+    "dc_augenverletzung": {
+      "titel": "DocCheck Flexikon, Augenverletzung",
+      "url": "https://flexikon.doccheck.com/de/Augenverletzung"
+    },
+    "dc_autorefraktometer": {
+      "titel": "DocCheck Flexikon, Autorefraktometer",
+      "url": "https://flexikon.doccheck.com/de/Autorefraktometer"
+    },
+    "dc_azelastin": {
+      "titel": "DocCheck Flexikon, Azelastin",
+      "url": "https://flexikon.doccheck.com/de/Azelastin"
+    },
+    "dc_benzalkoniumchlorid": {
+      "titel": "DocCheck Flexikon, Benzalkoniumchlorid",
+      "url": "https://flexikon.doccheck.com/de/Benzalkoniumchlorid"
+    },
+    "dc_bevacizumab": {
+      "titel": "DocCheck Flexikon, Bevacizumab",
+      "url": "https://flexikon.doccheck.com/de/Bevacizumab"
+    },
+    "dc_bimatoprost": {
+      "titel": "DocCheck Flexikon, Bimatoprost",
+      "url": "https://flexikon.doccheck.com/de/Bimatoprost"
+    },
+    "dc_biometrie": {
+      "titel": "DocCheck Flexikon, Biometrie",
+      "url": "https://flexikon.doccheck.com/de/Biometrie"
+    },
+    "dc_blepharitis": {
+      "titel": "DocCheck Flexikon, Blepharitis",
+      "url": "https://flexikon.doccheck.com/de/Blepharitis"
+    },
+    "dc_blepharoplastik": {
+      "titel": "DocCheck Flexikon, Blepharoplastik",
+      "url": "https://flexikon.doccheck.com/de/Blepharoplastik"
+    },
+    "dc_brille": {
+      "titel": "DocCheck Flexikon, Brille",
+      "url": "https://flexikon.doccheck.com/de/Brille"
+    },
+    "dc_brimonidin": {
+      "titel": "DocCheck Flexikon, Brimonidin",
+      "url": "https://flexikon.doccheck.com/de/Brimonidin"
+    },
+    "dc_brinzolamid": {
+      "titel": "DocCheck Flexikon, Brinzolamid",
+      "url": "https://flexikon.doccheck.com/de/Brinzolamid"
+    },
+    "dc_brolucizumab": {
+      "titel": "DocCheck Flexikon, Brolucizumab",
+      "url": "https://flexikon.doccheck.com/de/Brolucizumab"
+    },
+    "dc_bromfenac": {
+      "titel": "DocCheck Flexikon, Bromfenac",
+      "url": "https://flexikon.doccheck.com/de/Bromfenac"
+    },
+    "dc_bulbus_oculi": {
+      "titel": "DocCheck Flexikon, Bulbus oculi",
+      "url": "https://flexikon.doccheck.com/de/Bulbus_oculi"
+    },
+    "dc_cataracta_senilis": {
+      "titel": "DocCheck Flexikon, Cataracta senilis",
+      "url": "https://flexikon.doccheck.com/de/Cataracta_senilis"
+    },
+    "dc_chalazion": {
+      "titel": "DocCheck Flexikon, Chalazion",
+      "url": "https://flexikon.doccheck.com/de/Chalazion"
+    },
+    "dc_choroidale_neovaskularisation": {
+      "titel": "DocCheck Flexikon, Choroidale Neovaskularisation",
+      "url": "https://flexikon.doccheck.com/de/Choroidale_Neovaskularisation"
+    },
+    "dc_choroidea": {
+      "titel": "DocCheck Flexikon, Choroidea",
+      "url": "https://flexikon.doccheck.com/de/Choroidea"
+    },
+    "dc_ciclosporin": {
+      "titel": "DocCheck Flexikon, Ciclosporin",
+      "url": "https://flexikon.doccheck.com/de/Ciclosporin"
+    },
+    "dc_cornea": {
+      "titel": "DocCheck Flexikon, Kornea",
+      "url": "https://flexikon.doccheck.com/de/Cornea"
+    },
+    "dc_corpus_ciliare": {
+      "titel": "DocCheck Flexikon, Ziliarkörper",
+      "url": "https://flexikon.doccheck.com/de/Corpus_ciliare"
+    },
+    "dc_corpus_vitreum": {
+      "titel": "DocCheck Flexikon, Corpus vitreum",
+      "url": "https://flexikon.doccheck.com/de/Corpus_vitreum"
+    },
+    "dc_cup_disc_ratio": {
+      "titel": "DocCheck Flexikon, Cup-to-disc-Ratio",
+      "url": "https://flexikon.doccheck.com/de/Cup-Disc-Ratio"
+    },
+    "dc_cyclopentolat": {
+      "titel": "DocCheck Flexikon, Cyclopentolat",
+      "url": "https://flexikon.doccheck.com/de/Cyclopentolat"
+    },
+    "dc_dakryozystitis": {
+      "titel": "DocCheck Flexikon, Dakryozystitis",
+      "url": "https://flexikon.doccheck.com/de/Dakryozystitis"
+    },
+    "dc_dermatochalasis": {
+      "titel": "DocCheck Flexikon, Dermatochalasis",
+      "url": "https://flexikon.doccheck.com/de/Dermatochalasis"
+    },
+    "dc_dexamethason": {
+      "titel": "DocCheck Flexikon, Dexamethason",
+      "url": "https://flexikon.doccheck.com/de/Dexamethason"
+    },
+    "dc_diabetes_mellitus": {
+      "titel": "DocCheck Flexikon, Diabetes mellitus",
+      "url": "https://flexikon.doccheck.com/de/Diabetes_mellitus"
+    },
+    "dc_diabetische_retinopathie": {
+      "titel": "DocCheck Flexikon, Diabetische Retinopathie",
+      "url": "https://flexikon.doccheck.com/de/Diabetische_Retinopathie"
+    },
+    "dc_diabetisches_makulaodem": {
+      "titel": "DocCheck Flexikon, Diabetisches Makulaödem",
+      "url": "https://flexikon.doccheck.com/de/Diabetisches_Makula%C3%B6dem"
+    },
+    "dc_differentialdiagnose": {
+      "titel": "DocCheck Flexikon, Differentialdiagnose",
+      "url": "https://flexikon.doccheck.com/de/Differentialdiagnose"
+    },
+    "dc_dioptrie": {
+      "titel": "DocCheck Flexikon, Dioptrie",
+      "url": "https://flexikon.doccheck.com/de/Dioptrie"
+    },
+    "dc_diplopie": {
+      "titel": "DocCheck Flexikon, Diplopie",
+      "url": "https://flexikon.doccheck.com/de/Diplopie"
+    },
+    "dc_dorzolamid": {
+      "titel": "DocCheck Flexikon, Dorzolamid",
+      "url": "https://flexikon.doccheck.com/de/Dorzolamid"
+    },
+    "dc_ektropium": {
+      "titel": "DocCheck Flexikon, Ektropium",
+      "url": "https://flexikon.doccheck.com/de/Ektropium"
+    },
+    "dc_endokrine_orbitopathie": {
+      "titel": "DocCheck Flexikon, Endokrine Orbitopathie",
+      "url": "https://flexikon.doccheck.com/de/Endokrine_Orbitopathie"
+    },
+    "dc_endophthalmitis": {
+      "titel": "DocCheck Flexikon, Endophthalmitis",
+      "url": "https://flexikon.doccheck.com/de/Endophthalmitis"
+    },
+    "dc_entropium": {
+      "titel": "DocCheck Flexikon, Entropium",
+      "url": "https://flexikon.doccheck.com/de/Entropium"
+    },
+    "dc_epiphora": {
+      "titel": "DocCheck Flexikon, Epiphora",
+      "url": "https://flexikon.doccheck.com/de/Epiphora"
+    },
+    "dc_epiretinale_gliose": {
+      "titel": "DocCheck Flexikon, Epiretinale Gliose",
+      "url": "https://flexikon.doccheck.com/de/Epiretinale_Gliose"
+    },
+    "dc_erosio_corneae": {
+      "titel": "DocCheck Flexikon, Hornhauterosion",
+      "url": "https://flexikon.doccheck.com/de/Erosio_corneae"
+    },
+    "dc_esotropie": {
+      "titel": "DocCheck Flexikon, Esotropie",
+      "url": "https://flexikon.doccheck.com/de/Esotropie"
+    },
+    "dc_exophthalmus": {
+      "titel": "DocCheck Flexikon, Exophthalmus",
+      "url": "https://flexikon.doccheck.com/de/Exophthalmus"
+    },
+    "dc_exotropie": {
+      "titel": "DocCheck Flexikon, Exotropie",
+      "url": "https://flexikon.doccheck.com/de/Exotropie"
+    },
+    "dc_farbsehen": {
+      "titel": "DocCheck Flexikon, Farbwahrnehmung",
+      "url": "https://flexikon.doccheck.com/de/Farbsehen"
+    },
+    "dc_farbsinnstorung": {
+      "titel": "DocCheck Flexikon, Farbsinnstörung",
+      "url": "https://flexikon.doccheck.com/de/Farbsinnst%C3%B6rung"
+    },
+    "dc_faricimab": {
+      "titel": "DocCheck Flexikon, Faricimab",
+      "url": "https://flexikon.doccheck.com/de/Faricimab"
+    },
+    "dc_flimmerskotom": {
+      "titel": "DocCheck Flexikon, Flimmerskotom",
+      "url": "https://flexikon.doccheck.com/de/Flimmerskotom"
+    },
+    "dc_fluorescein": {
+      "titel": "DocCheck Flexikon, Fluorescein",
+      "url": "https://flexikon.doccheck.com/de/Fluorescein"
+    },
+    "dc_fluoreszenzangiographie": {
+      "titel": "DocCheck Flexikon, Fluoreszenzangiographie",
+      "url": "https://flexikon.doccheck.com/de/Fluoreszenzangiographie"
+    },
+    "dc_fovea_centralis": {
+      "titel": "DocCheck Flexikon, Fovea centralis",
+      "url": "https://flexikon.doccheck.com/de/Fovea_centralis"
+    },
+    "dc_fremdkorpergefuhl": {
+      "titel": "DocCheck Flexikon, Fremdkörpergefühl",
+      "url": "https://flexikon.doccheck.com/de/Fremdk%C3%B6rpergef%C3%BChl"
+    },
+    "dc_fundus_oculi": {
+      "titel": "DocCheck Flexikon, Augenhintergrund",
+      "url": "https://flexikon.doccheck.com/de/Fundus_oculi"
+    },
+    "dc_funduskopie": {
+      "titel": "DocCheck Flexikon, Ophthalmoskopie",
+      "url": "https://flexikon.doccheck.com/de/Funduskopie"
+    },
+    "dc_gentamicin": {
+      "titel": "DocCheck Flexikon, Gentamicin",
+      "url": "https://flexikon.doccheck.com/de/Gentamicin"
+    },
+    "dc_gesichtsfeld": {
+      "titel": "DocCheck Flexikon, Gesichtsfeld",
+      "url": "https://flexikon.doccheck.com/de/Gesichtsfeld"
+    },
+    "dc_gesichtsfelddefekt": {
+      "titel": "DocCheck Flexikon, Skotom",
+      "url": "https://flexikon.doccheck.com/de/Gesichtsfelddefekt"
+    },
+    "dc_glaskorperabhebung": {
+      "titel": "DocCheck Flexikon, Glaskörperabhebung",
+      "url": "https://flexikon.doccheck.com/de/Glask%C3%B6rperabhebung"
+    },
+    "dc_glaukom": {
+      "titel": "DocCheck Flexikon, Glaukom",
+      "url": "https://flexikon.doccheck.com/de/Glaukom"
+    },
+    "dc_gonioskopie": {
+      "titel": "DocCheck Flexikon, Gonioskopie",
+      "url": "https://flexikon.doccheck.com/de/Gonioskopie"
+    },
+    "dc_halo": {
+      "titel": "DocCheck Flexikon, Halo",
+      "url": "https://flexikon.doccheck.com/de/Halo"
+    },
+    "dc_hba1c": {
+      "titel": "DocCheck Flexikon, Glykiertes Hämoglobin",
+      "url": "https://flexikon.doccheck.com/de/HbA1c"
+    },
+    "dc_hordeolum": {
+      "titel": "DocCheck Flexikon, Hordeolum",
+      "url": "https://flexikon.doccheck.com/de/Hordeolum"
+    },
+    "dc_hyaluronsaure": {
+      "titel": "DocCheck Flexikon, Hyaluronsäure",
+      "url": "https://flexikon.doccheck.com/de/Hyalurons%C3%A4ure"
+    },
+    "dc_hyperopie": {
+      "titel": "DocCheck Flexikon, Hypermetropie",
+      "url": "https://flexikon.doccheck.com/de/Hyperopie"
+    },
+    "dc_hypertensive_retinopathie": {
+      "titel": "DocCheck Flexikon, Fundus hypertonicus",
+      "url": "https://flexikon.doccheck.com/de/Hypertensive_Retinopathie"
+    },
+    "dc_hyposphagma": {
+      "titel": "DocCheck Flexikon, Hyposphagma",
+      "url": "https://flexikon.doccheck.com/de/Hyposphagma"
+    },
+    "dc_intraokularlinse": {
+      "titel": "DocCheck Flexikon, Kunstlinse",
+      "url": "https://flexikon.doccheck.com/de/Intraokularlinse"
+    },
+    "dc_intravitreale_injektion": {
+      "titel": "DocCheck Flexikon, Intravitreale Injektion",
+      "url": "https://flexikon.doccheck.com/de/Intravitreale_Injektion"
+    },
+    "dc_iridotomie": {
+      "titel": "DocCheck Flexikon, Iridotomie",
+      "url": "https://flexikon.doccheck.com/de/Iridotomie"
+    },
+    "dc_iris": {
+      "titel": "DocCheck Flexikon, Iris",
+      "url": "https://flexikon.doccheck.com/de/Iris"
+    },
+    "dc_iritis": {
+      "titel": "DocCheck Flexikon, Iritis",
+      "url": "https://flexikon.doccheck.com/de/Iritis"
+    },
+    "dc_ishihara_tafel": {
+      "titel": "DocCheck Flexikon, Farbtafel nach Ishihara",
+      "url": "https://flexikon.doccheck.com/de/Ishihara-Tafel"
+    },
+    "dc_kammerwasser": {
+      "titel": "DocCheck Flexikon, Kammerwasser",
+      "url": "https://flexikon.doccheck.com/de/Kammerwasser"
+    },
+    "dc_kammerwinkel": {
+      "titel": "DocCheck Flexikon, Kammerwinkel",
+      "url": "https://flexikon.doccheck.com/de/Kammerwinkel"
+    },
+    "dc_kapsulotomie": {
+      "titel": "DocCheck Flexikon, Kapsulotomie",
+      "url": "https://flexikon.doccheck.com/de/Kapsulotomie"
+    },
+    "dc_katarakt": {
+      "titel": "DocCheck Flexikon, Katarakt",
+      "url": "https://flexikon.doccheck.com/de/Katarakt"
+    },
+    "dc_kataraktoperation": {
+      "titel": "DocCheck Flexikon, Kataraktoperation",
+      "url": "https://flexikon.doccheck.com/de/Kataraktoperation"
+    },
+    "dc_keratitis": {
+      "titel": "DocCheck Flexikon, Keratitis",
+      "url": "https://flexikon.doccheck.com/de/Keratitis"
+    },
+    "dc_keratoconjunctivitis_sicca": {
+      "titel": "DocCheck Flexikon, Keratokonjunktivitis sicca",
+      "url": "https://flexikon.doccheck.com/de/Keratoconjunctivitis_sicca"
+    },
+    "dc_keratokonus": {
+      "titel": "DocCheck Flexikon, Keratokonus",
+      "url": "https://flexikon.doccheck.com/de/Keratokonus"
+    },
+    "dc_ketotifen": {
+      "titel": "DocCheck Flexikon, Ketotifen",
+      "url": "https://flexikon.doccheck.com/de/Ketotifen"
+    },
+    "dc_konjunktiva": {
+      "titel": "DocCheck Flexikon, Konjunktiva",
+      "url": "https://flexikon.doccheck.com/de/Konjunktiva"
+    },
+    "dc_konjunktivitis": {
+      "titel": "DocCheck Flexikon, Konjunktivitis",
+      "url": "https://flexikon.doccheck.com/de/Konjunktivitis"
+    },
+    "dc_kontaktlinse": {
+      "titel": "DocCheck Flexikon, Kontaktlinse",
+      "url": "https://flexikon.doccheck.com/de/Kontaktlinse"
+    },
+    "dc_lasik": {
+      "titel": "DocCheck Flexikon, Laser-in-situ-Keratomileusis",
+      "url": "https://flexikon.doccheck.com/de/LASIK"
+    },
+    "dc_lagophthalmus": {
+      "titel": "DocCheck Flexikon, Lagophthalmus",
+      "url": "https://flexikon.doccheck.com/de/Lagophthalmus"
+    },
+    "dc_landolt_ring": {
+      "titel": "DocCheck Flexikon, Landoltring",
+      "url": "https://flexikon.doccheck.com/de/Landolt-Ring"
+    },
+    "dc_laserkoagulation": {
+      "titel": "DocCheck Flexikon, Laserkoagulation",
+      "url": "https://flexikon.doccheck.com/de/Laserkoagulation"
+    },
+    "dc_latanoprost": {
+      "titel": "DocCheck Flexikon, Latanoprost",
+      "url": "https://flexikon.doccheck.com/de/Latanoprost"
+    },
+    "dc_lidrand": {
+      "titel": "DocCheck Flexikon, Lidrand",
+      "url": "https://flexikon.doccheck.com/de/Lidrand"
+    },
+    "dc_lidsperrer": {
+      "titel": "DocCheck Flexikon, Lidsperrer",
+      "url": "https://flexikon.doccheck.com/de/Lidsperrer"
+    },
+    "dc_macula_lutea": {
+      "titel": "DocCheck Flexikon, Macula lutea",
+      "url": "https://flexikon.doccheck.com/de/Macula_lutea"
+    },
+    "dc_makulaforamen": {
+      "titel": "DocCheck Flexikon, Makulaforamen",
+      "url": "https://flexikon.doccheck.com/de/Makulaforamen"
+    },
+    "dc_makulaodem": {
+      "titel": "DocCheck Flexikon, Makulaödem",
+      "url": "https://flexikon.doccheck.com/de/Makula%C3%B6dem"
+    },
+    "dc_meibom_druse": {
+      "titel": "DocCheck Flexikon, Meibom-Drüse",
+      "url": "https://flexikon.doccheck.com/de/Meibom-Dr%C3%BCse"
+    },
+    "dc_metamorphopsie": {
+      "titel": "DocCheck Flexikon, Metamorphopsie",
+      "url": "https://flexikon.doccheck.com/de/Metamorphopsie"
+    },
+    "dc_mouches_volantes": {
+      "titel": "DocCheck Flexikon, Mouches volantes",
+      "url": "https://flexikon.doccheck.com/de/Mouches_volantes"
+    },
+    "dc_mydriasis": {
+      "titel": "DocCheck Flexikon, Mydriasis",
+      "url": "https://flexikon.doccheck.com/de/Mydriasis"
+    },
+    "dc_mydriatikum": {
+      "titel": "DocCheck Flexikon, Mydriatikum",
+      "url": "https://flexikon.doccheck.com/de/Mydriatikum"
+    },
+    "dc_myopie": {
+      "titel": "DocCheck Flexikon, Myopie",
+      "url": "https://flexikon.doccheck.com/de/Myopie"
+    },
+    "dc_nachstar": {
+      "titel": "DocCheck Flexikon, Nachstar",
+      "url": "https://flexikon.doccheck.com/de/Nachstar"
+    },
+    "dc_nachtblindheit": {
+      "titel": "DocCheck Flexikon, Nachtblindheit",
+      "url": "https://flexikon.doccheck.com/de/Nachtblindheit"
+    },
+    "dc_nervenfaserschicht": {
+      "titel": "DocCheck Flexikon, Stratum neurofibrarum",
+      "url": "https://flexikon.doccheck.com/de/Nervenfaserschicht"
+    },
+    "dc_nervus_opticus": {
+      "titel": "DocCheck Flexikon, Nervus opticus",
+      "url": "https://flexikon.doccheck.com/de/Nervus_opticus"
+    },
+    "dc_neuritis_nervi_optici": {
+      "titel": "DocCheck Flexikon, Neuritis nervi optici",
+      "url": "https://flexikon.doccheck.com/de/Neuritis_nervi_optici"
+    },
+    "dc_non_contact_tonometrie": {
+      "titel": "DocCheck Flexikon, Non-Contact-Tonometrie",
+      "url": "https://flexikon.doccheck.com/de/Non-Contact-Tonometrie"
+    },
+    "dc_normaldruckglaukom": {
+      "titel": "DocCheck Flexikon, Normaldruckglaukom",
+      "url": "https://flexikon.doccheck.com/de/Normaldruckglaukom"
+    },
+    "dc_nystagmus": {
+      "titel": "DocCheck Flexikon, Nystagmus",
+      "url": "https://flexikon.doccheck.com/de/Nystagmus"
+    },
+    "dc_ofloxacin": {
+      "titel": "DocCheck Flexikon, Ofloxacin",
+      "url": "https://flexikon.doccheck.com/de/Ofloxacin"
+    },
+    "dc_ohne_befund": {
+      "titel": "DocCheck Flexikon, O.B.",
+      "url": "https://flexikon.doccheck.com/de/Ohne_Befund"
+    },
+    "dc_okklusion": {
+      "titel": "DocCheck Flexikon, Okklusion",
+      "url": "https://flexikon.doccheck.com/de/Okklusion"
+    },
+    "dc_okulare_hypertension": {
+      "titel": "DocCheck Flexikon, Okuläre Hypertension",
+      "url": "https://flexikon.doccheck.com/de/Okul%C3%A4re_Hypertension"
+    },
+    "dc_olopatadin": {
+      "titel": "DocCheck Flexikon, Olopatadin",
+      "url": "https://flexikon.doccheck.com/de/Olopatadin"
+    },
+    "dc_ophthalmoskop": {
+      "titel": "DocCheck Flexikon, Ophthalmoskop",
+      "url": "https://flexikon.doccheck.com/de/Ophthalmoskop"
+    },
+    "dc_ophthalmoskopie": {
+      "titel": "DocCheck Flexikon, Ophthalmoskopie",
+      "url": "https://flexikon.doccheck.com/de/Ophthalmoskopie"
+    },
+    "dc_optische_koharenztomographie": {
+      "titel": "DocCheck Flexikon, Optische Kohärenztomografie",
+      "url": "https://flexikon.doccheck.com/de/Optische_Koh%C3%A4renztomographie"
+    },
+    "dc_oxybuprocain": {
+      "titel": "DocCheck Flexikon, Oxybuprocain",
+      "url": "https://flexikon.doccheck.com/de/Oxybuprocain"
+    },
+    "dc_pachymetrie": {
+      "titel": "DocCheck Flexikon, Pachymetrie",
+      "url": "https://flexikon.doccheck.com/de/Pachymetrie"
+    },
+    "dc_papilla_nervi_optici": {
+      "titel": "DocCheck Flexikon, Papilla nervi optici",
+      "url": "https://flexikon.doccheck.com/de/Papilla_nervi_optici"
+    },
+    "dc_papillenexkavation": {
+      "titel": "DocCheck Flexikon, Papillenexkavation",
+      "url": "https://flexikon.doccheck.com/de/Papillenexkavation"
+    },
+    "dc_perimetrie": {
+      "titel": "DocCheck Flexikon, Perimetrie",
+      "url": "https://flexikon.doccheck.com/de/Perimetrie"
+    },
+    "dc_phakoemulsifikation": {
+      "titel": "DocCheck Flexikon, Phakoemulsifikation",
+      "url": "https://flexikon.doccheck.com/de/Phakoemulsifikation"
+    },
+    "dc_phenylephrin": {
+      "titel": "DocCheck Flexikon, Phenylephrin",
+      "url": "https://flexikon.doccheck.com/de/Phenylephrin"
+    },
+    "dc_photophobie": {
+      "titel": "DocCheck Flexikon, Photophobie",
+      "url": "https://flexikon.doccheck.com/de/Photophobie"
+    },
+    "dc_photopsie": {
+      "titel": "DocCheck Flexikon, Photopsie",
+      "url": "https://flexikon.doccheck.com/de/Photopsie"
+    },
+    "dc_pilocarpin": {
+      "titel": "DocCheck Flexikon, Pilocarpin",
+      "url": "https://flexikon.doccheck.com/de/Pilocarpin"
+    },
+    "dc_pinguecula": {
+      "titel": "DocCheck Flexikon, Pinguecula",
+      "url": "https://flexikon.doccheck.com/de/Pinguecula"
+    },
+    "dc_prednisolon": {
+      "titel": "DocCheck Flexikon, Prednisolon",
+      "url": "https://flexikon.doccheck.com/de/Prednisolon"
+    },
+    "dc_presbyopie": {
+      "titel": "DocCheck Flexikon, Presbyopie",
+      "url": "https://flexikon.doccheck.com/de/Presbyopie"
+    },
+    "dc_proxymetacain": {
+      "titel": "DocCheck Flexikon, Proxymetacain",
+      "url": "https://flexikon.doccheck.com/de/Proxymetacain"
+    },
+    "dc_pseudoexfoliationssyndrom": {
+      "titel": "DocCheck Flexikon, Pseudoexfoliationssyndrom",
+      "url": "https://flexikon.doccheck.com/de/Pseudoexfoliationssyndrom"
+    },
+    "dc_pseudophakie": {
+      "titel": "DocCheck Flexikon, Pseudophakie",
+      "url": "https://flexikon.doccheck.com/de/Pseudophakie"
+    },
+    "dc_pterygium": {
+      "titel": "DocCheck Flexikon, Pterygium (Auge)",
+      "url": "https://flexikon.doccheck.com/de/Pterygium"
+    },
+    "dc_ptosis": {
+      "titel": "DocCheck Flexikon, Ptosis",
+      "url": "https://flexikon.doccheck.com/de/Ptosis"
+    },
+    "dc_pupille": {
+      "titel": "DocCheck Flexikon, Pupille",
+      "url": "https://flexikon.doccheck.com/de/Pupille"
+    },
+    "dc_pupillenreflex": {
+      "titel": "DocCheck Flexikon, Pupillenreflex",
+      "url": "https://flexikon.doccheck.com/de/Pupillenreflex"
+    },
+    "dc_ranibizumab": {
+      "titel": "DocCheck Flexikon, Ranibizumab",
+      "url": "https://flexikon.doccheck.com/de/Ranibizumab"
+    },
+    "dc_refraktion": {
+      "titel": "DocCheck Flexikon, Refraktion",
+      "url": "https://flexikon.doccheck.com/de/Refraktion"
+    },
+    "dc_refraktive_chirurgie": {
+      "titel": "DocCheck Flexikon, Refraktive Chirurgie",
+      "url": "https://flexikon.doccheck.com/de/Refraktive_Chirurgie"
+    },
+    "dc_relativer_afferenter_pupillendefekt": {
+      "titel": "DocCheck Flexikon, Relativer afferenter Pupillendefekt",
+      "url": "https://flexikon.doccheck.com/de/Relativer_afferenter_Pupillendefekt"
+    },
+    "dc_retina": {
+      "titel": "DocCheck Flexikon, Retina",
+      "url": "https://flexikon.doccheck.com/de/Retina"
+    },
+    "dc_retinitis_pigmentosa": {
+      "titel": "DocCheck Flexikon, Retinopathia pigmentosa",
+      "url": "https://flexikon.doccheck.com/de/Retinitis_pigmentosa"
+    },
+    "dc_retinopathia_centralis_serosa": {
+      "titel": "DocCheck Flexikon, Chorioretinopathia centralis serosa",
+      "url": "https://flexikon.doccheck.com/de/Retinopathia_centralis_serosa"
+    },
+    "dc_rezidiv": {
+      "titel": "DocCheck Flexikon, Rezidiv",
+      "url": "https://flexikon.doccheck.com/de/Rezidiv"
+    },
+    "dc_riesenzellarteriitis": {
+      "titel": "DocCheck Flexikon, Riesenzellarteriitis",
+      "url": "https://flexikon.doccheck.com/de/Riesenzellarteriitis"
+    },
+    "dc_rot_grun_schwache": {
+      "titel": "DocCheck Flexikon, Rot-Grün-Sehschwäche",
+      "url": "https://flexikon.doccheck.com/de/Rot-Gr%C3%BCn-Schw%C3%A4che"
+    },
+    "dc_schirmer_test": {
+      "titel": "DocCheck Flexikon, Schirmer-Test",
+      "url": "https://flexikon.doccheck.com/de/Schirmer-Test"
+    },
+    "dc_sehtest": {
+      "titel": "DocCheck Flexikon, Sehtest",
+      "url": "https://flexikon.doccheck.com/de/Sehtest"
+    },
+    "dc_skiaskopie": {
+      "titel": "DocCheck Flexikon, Skiaskopie",
+      "url": "https://flexikon.doccheck.com/de/Skiaskopie"
+    },
+    "dc_sklera": {
+      "titel": "DocCheck Flexikon, Sklera",
+      "url": "https://flexikon.doccheck.com/de/Sklera"
+    },
+    "dc_skotom": {
+      "titel": "DocCheck Flexikon, Skotom",
+      "url": "https://flexikon.doccheck.com/de/Skotom"
+    },
+    "dc_spaltlampe": {
+      "titel": "DocCheck Flexikon, Spaltlampe",
+      "url": "https://flexikon.doccheck.com/de/Spaltlampe"
+    },
+    "dc_stauungspapille": {
+      "titel": "DocCheck Flexikon, Stauungspapille",
+      "url": "https://flexikon.doccheck.com/de/Stauungspapille"
+    },
+    "dc_stereopsis": {
+      "titel": "DocCheck Flexikon, Stereopsis",
+      "url": "https://flexikon.doccheck.com/de/Stereopsis"
+    },
+    "dc_strabismus": {
+      "titel": "DocCheck Flexikon, Strabismus",
+      "url": "https://flexikon.doccheck.com/de/Strabismus"
+    },
+    "dc_tafluprost": {
+      "titel": "DocCheck Flexikon, Tafluprost",
+      "url": "https://flexikon.doccheck.com/de/Tafluprost"
+    },
+    "dc_timolol": {
+      "titel": "DocCheck Flexikon, Timolol",
+      "url": "https://flexikon.doccheck.com/de/Timolol"
+    },
+    "dc_tonometer": {
+      "titel": "DocCheck Flexikon, Tonometrie",
+      "url": "https://flexikon.doccheck.com/de/Tonometer"
+    },
+    "dc_tonometrie": {
+      "titel": "DocCheck Flexikon, Tonometrie",
+      "url": "https://flexikon.doccheck.com/de/Tonometrie"
+    },
+    "dc_trabekulektomie": {
+      "titel": "DocCheck Flexikon, Trabekulektomie",
+      "url": "https://flexikon.doccheck.com/de/Trabekulektomie"
+    },
+    "dc_tropicamid": {
+      "titel": "DocCheck Flexikon, Tropicamid",
+      "url": "https://flexikon.doccheck.com/de/Tropicamid"
+    },
+    "dc_tranenapparat": {
+      "titel": "DocCheck Flexikon, Tränenapparat",
+      "url": "https://flexikon.doccheck.com/de/Tr%C3%A4nenapparat"
+    },
+    "dc_tranendruse": {
+      "titel": "DocCheck Flexikon, Tränendrüse",
+      "url": "https://flexikon.doccheck.com/de/Tr%C3%A4nendr%C3%BCse"
+    },
+    "dc_tranenersatzmittel": {
+      "titel": "DocCheck Flexikon, Tränenersatzmittel",
+      "url": "https://flexikon.doccheck.com/de/Tr%C3%A4nenersatzmittel"
+    },
+    "dc_tranenfilm": {
+      "titel": "DocCheck Flexikon, Tränenfilm",
+      "url": "https://flexikon.doccheck.com/de/Tr%C3%A4nenfilm"
+    },
+    "dc_tranenpunktchen": {
+      "titel": "DocCheck Flexikon, Tränenpünktchen",
+      "url": "https://flexikon.doccheck.com/de/Tr%C3%A4nenp%C3%BCnktchen"
+    },
+    "dc_uhrglasverband": {
+      "titel": "DocCheck Flexikon, Uhrglasverband",
+      "url": "https://flexikon.doccheck.com/de/Uhrglasverband"
+    },
+    "dc_uveitis": {
+      "titel": "DocCheck Flexikon, Uveitis",
+      "url": "https://flexikon.doccheck.com/de/Uveitis"
+    },
+    "dc_vegf_inhibitor": {
+      "titel": "DocCheck Flexikon, VEGF-Inhibitor",
+      "url": "https://flexikon.doccheck.com/de/VEGF-Inhibitor"
+    },
+    "dc_verdacht_auf": {
+      "titel": "DocCheck Flexikon, Verdacht auf",
+      "url": "https://flexikon.doccheck.com/de/Verdacht_auf"
+    },
+    "dc_visus": {
+      "titel": "DocCheck Flexikon, Sehschärfe",
+      "url": "https://flexikon.doccheck.com/de/Visus"
+    },
+    "dc_visusminderung": {
+      "titel": "DocCheck Flexikon, Visusminderung",
+      "url": "https://flexikon.doccheck.com/de/Visusminderung"
+    },
+    "dc_vitrektomie": {
+      "titel": "DocCheck Flexikon, Vitrektomie",
+      "url": "https://flexikon.doccheck.com/de/Vitrektomie"
+    },
+    "dc_vordere_augenkammer": {
+      "titel": "DocCheck Flexikon, Augenvorderkammer",
+      "url": "https://flexikon.doccheck.com/de/Vordere_Augenkammer"
+    },
+    "dc_xanthelasma": {
+      "titel": "DocCheck Flexikon, Xanthelasma",
+      "url": "https://flexikon.doccheck.com/de/Xanthelasma"
+    },
+    "dc_yag_laser": {
+      "titel": "DocCheck Flexikon, YAG-Laser",
+      "url": "https://flexikon.doccheck.com/de/YAG-Laser"
+    },
+    "dc_zentralarterienverschluss": {
+      "titel": "DocCheck Flexikon, Zentralarterienverschluss",
+      "url": "https://flexikon.doccheck.com/de/Zentralarterienverschluss"
+    },
+    "dc_zentralvenenverschluss": {
+      "titel": "DocCheck Flexikon, Retinaler Venenverschluss",
+      "url": "https://flexikon.doccheck.com/de/Zentralvenenverschluss"
+    },
+    "dc_zustand_nach": {
+      "titel": "DocCheck Flexikon, Zustand nach",
+      "url": "https://flexikon.doccheck.com/de/Zustand_nach"
+    },
+    "dc_zweitmeinung": {
+      "titel": "DocCheck Flexikon, Zweitmeinung",
+      "url": "https://flexikon.doccheck.com/de/Zweitmeinung"
+    },
+    "dc_zykloplegie": {
+      "titel": "DocCheck Flexikon, Zykloplegie",
+      "url": "https://flexikon.doccheck.com/de/Zykloplegie"
+    },
+    "dc_uberweisung": {
+      "titel": "DocCheck Flexikon, Überweisung",
+      "url": "https://flexikon.doccheck.com/de/%C3%9Cberweisung"
+    },
+    "pw_nepafenac": {
+      "titel": "PharmaWiki, Nepafenac",
+      "url": "https://www.pharmawiki.ch/wiki/index.php?wiki=Nepafenac"
+    },
+    "pw_travoprost": {
+      "titel": "PharmaWiki, Travoprost",
+      "url": "https://www.pharmawiki.ch/wiki/index.php?wiki=Travoprost"
+    },
+    "aav_brillenpass": {
+      "titel": "All About Vision, Wie Sie Ihren Brillenpass richtig lesen",
+      "url": "https://www.allaboutvision.com/de/brillen/brillenglaeser/brillenpass"
+    },
+    "msd_augenuntersuchung": {
+      "titel": "MSD Manual Ausgabe für Patienten, Die Augenuntersuchung",
+      "url": "https://www.msdmanuals.com/de/heim/augenkrankheiten/diagnose-von-augenerkrankungen/die-augenuntersuchung"
+    },
+    "ukf_glossar": {
+      "titel": "Universitätsklinikum Freiburg, Klinik für Augenheilkunde: Glossar",
+      "url": "https://www.uniklinik-freiburg.de/augenklinik/varia/glossar.html"
+    },
+    "wp_augeninnendruck": {
+      "titel": "Wikipedia, Augeninnendruck",
+      "url": "https://de.wikipedia.org/wiki/Augeninnendruck"
+    },
+    "wp_blendung": {
+      "titel": "Wikipedia, Blendung",
+      "url": "https://de.wikipedia.org/wiki/Blendung"
+    },
+    "wp_brillenglas": {
+      "titel": "Wikipedia, Brille",
+      "url": "https://de.wikipedia.org/wiki/Brille#Gläser"
+    },
+    "wp_femtosekundenlaser": {
+      "titel": "Wikipedia, Femtosekundenlaser",
+      "url": "https://de.wikipedia.org/wiki/Femtosekundenlaser"
+    },
+    "wp_funduskamera": {
+      "titel": "Wikipedia, Funduskamera",
+      "url": "https://de.wikipedia.org/wiki/Funduskamera"
+    },
+    "wp_gleitsichtbrille": {
+      "titel": "Wikipedia, Gleitsichtglas",
+      "url": "https://de.wikipedia.org/wiki/Gleitsichtglas"
+    },
+    "wp_intraokularlinse": {
+      "titel": "Wikipedia, Intraokularlinse",
+      "url": "https://de.wikipedia.org/wiki/Intraokularlinse"
+    },
+    "wp_keratometrie": {
+      "titel": "Wikipedia, Keratometrie",
+      "url": "https://de.wikipedia.org/wiki/Keratometrie"
+    },
+    "wp_myopie": {
+      "titel": "Wikipedia, Kurzsichtigkeit",
+      "url": "https://de.wikipedia.org/wiki/Kurzsichtigkeit"
+    },
+    "wp_offenwinkelglaukom": {
+      "titel": "Wikipedia, Glaukom",
+      "url": "https://de.wikipedia.org/wiki/Glaukom"
+    },
+    "wp_phoropter": {
+      "titel": "Wikipedia, Phoropter",
+      "url": "https://de.wikipedia.org/wiki/Phoropter"
+    },
+    "wp_photorefraktive_keratektomie": {
+      "titel": "Wikipedia, Photorefraktive Keratektomie",
+      "url": "https://de.wikipedia.org/wiki/Photorefraktive_Keratektomie"
+    },
+    "wp_prisma_optik": {
+      "titel": "Wikipedia, Prisma (Optik)",
+      "url": "https://de.wikipedia.org/wiki/Prisma_(Optik)"
+    },
+    "wp_pupillendistanz": {
+      "titel": "Wikipedia, Augenabstand",
+      "url": "https://de.wikipedia.org/wiki/Augenabstand"
+    },
+    "wp_refraktionsbestimmung": {
+      "titel": "Wikipedia, Refraktion (Augenoptik)",
+      "url": "https://de.wikipedia.org/wiki/Refraktion_(Augenoptik)"
+    },
+    "wp_refraktometer": {
+      "titel": "Wikipedia, Refraktometer",
+      "url": "https://de.wikipedia.org/wiki/Refraktometer"
+    },
+    "wp_rotes_auge": {
+      "titel": "Wikipedia, Rotes Auge",
+      "url": "https://de.wikipedia.org/wiki/Rotes_Auge"
+    },
+    "wp_sehprobentafel": {
+      "titel": "Wikipedia, Sehschärfe",
+      "url": "https://de.wikipedia.org/wiki/Sehschärfe#Sehprobentafeln"
+    },
+    "wp_sehtest": {
+      "titel": "Wikipedia, Sehtest",
+      "url": "https://de.wikipedia.org/wiki/Sehtest"
+    },
+    "wp_selektive_lasertrabekuloplastik": {
+      "titel": "Wikipedia, Augenoperation",
+      "url": "https://de.wikipedia.org/wiki/Augenoperation#Glaukom-Operationen"
+    }
+  },
+  "bereiche": {
+    "seh": "Sehprüfung und Refraktion",
+    "glauk": "Glaukom",
+    "netz": "Makula / Netzhaut",
+    "trocken": "Trockenes Auge",
+    "kat": "Katarakt",
+    "ivom": "IVOM / Laser",
+    "erst": "Erstkontakt",
+    "vabs": "Lid, Bindehaut und Hornhaut",
+    "kinder": "Kinder, Schielen und Schwachsichtigkeit",
+    "anat": "Anatomie und Seitenangaben"
+  },
+  "eintraege": [
+    {
+      "b": "Auge",
+      "k": "anatomie",
+      "r": [
+        "anat"
+      ],
+      "u": [
+        "Augapfel"
+      ],
+      "a": [
+        "Bulbus oculi"
+      ],
+      "q": [
+        "dc_bulbus_oculi"
+      ]
+    },
+    {
+      "b": "Rechtes Auge",
+      "k": "anatomie",
+      "r": [
+        "anat"
+      ],
+      "u": [
+        "rechts"
+      ],
+      "a": [
+        "RA",
+        "OD"
+      ],
+      "q": [
+        "aav_brillenpass"
+      ]
+    },
+    {
+      "b": "Linkes Auge",
+      "k": "anatomie",
+      "r": [
+        "anat"
+      ],
+      "u": [
+        "links"
+      ],
+      "a": [
+        "LA",
+        "OS"
+      ],
+      "q": [
+        "aav_brillenpass"
+      ]
+    },
+    {
+      "b": "Beide Augen",
+      "k": "anatomie",
+      "r": [
+        "anat"
+      ],
+      "u": [
+        "beidseits"
+      ],
+      "a": [
+        "BA",
+        "OU",
+        "bds."
+      ],
+      "q": [
+        "aav_brillenpass"
+      ]
+    },
+    {
+      "b": "Hornhaut",
+      "k": "anatomie",
+      "r": [
+        "vabs"
+      ],
+      "a": [
+        "Cornea"
+      ],
+      "q": [
+        "dc_cornea"
+      ]
+    },
+    {
+      "b": "Bindehaut",
+      "k": "anatomie",
+      "r": [
+        "vabs"
+      ],
+      "a": [
+        "Konjunktiva"
+      ],
+      "q": [
+        "dc_konjunktiva"
+      ]
+    },
+    {
+      "b": "Lederhaut",
+      "k": "anatomie",
+      "r": [
+        "vabs"
+      ],
+      "u": [
+        "das Weiße im Auge"
+      ],
+      "a": [
+        "Sklera"
+      ],
+      "q": [
+        "dc_sklera"
+      ]
+    },
+    {
+      "b": "Regenbogenhaut",
+      "k": "anatomie",
+      "r": [
+        "vabs"
+      ],
+      "u": [
+        "Iris"
+      ],
+      "a": [
+        "Iris"
+      ],
+      "q": [
+        "dc_iris"
+      ]
+    },
+    {
+      "b": "Pupille",
+      "k": "anatomie",
+      "r": [
+        "vabs"
+      ],
+      "u": [
+        "Sehloch"
+      ],
+      "q": [
+        "dc_pupille"
+      ]
+    },
+    {
+      "b": "Linse",
+      "k": "anatomie",
+      "r": [
+        "kat"
+      ],
+      "u": [
+        "Augenlinse"
+      ],
+      "a": [
+        "Lens"
+      ],
+      "q": [
+        "katalog",
+        "dc_augenlinse"
+      ]
+    },
+    {
+      "b": "Vorderkammer",
+      "k": "anatomie",
+      "r": [
+        "glauk"
+      ],
+      "a": [
+        "VK"
+      ],
+      "q": [
+        "dc_vordere_augenkammer"
+      ]
+    },
+    {
+      "b": "Kammerwinkel",
+      "k": "anatomie",
+      "r": [
+        "glauk"
+      ],
+      "q": [
+        "dc_kammerwinkel"
+      ]
+    },
+    {
+      "b": "Ziliarkörper",
+      "k": "anatomie",
+      "r": [
+        "glauk"
+      ],
+      "q": [
+        "dc_corpus_ciliare"
+      ]
+    },
+    {
+      "b": "Kammerwasser",
+      "k": "physiologie",
+      "r": [
+        "glauk"
+      ],
+      "q": [
+        "dc_kammerwasser"
+      ]
+    },
+    {
+      "b": "Glaskörper",
+      "k": "anatomie",
+      "r": [
+        "netz"
+      ],
+      "a": [
+        "GK"
+      ],
+      "q": [
+        "dc_corpus_vitreum"
+      ]
+    },
+    {
+      "b": "Netzhaut",
+      "k": "anatomie",
+      "r": [
+        "netz"
+      ],
+      "a": [
+        "Retina"
+      ],
+      "q": [
+        "dc_retina"
+      ]
+    },
+    {
+      "b": "Makula",
+      "k": "anatomie",
+      "r": [
+        "netz"
+      ],
+      "u": [
+        "gelber Fleck",
+        "Stelle des schärfsten Sehens"
+      ],
+      "a": [
+        "Macula lutea"
+      ],
+      "q": [
+        "dc_macula_lutea"
+      ]
+    },
+    {
+      "b": "Fovea centralis",
+      "k": "anatomie",
+      "r": [
+        "netz"
+      ],
+      "q": [
+        "dc_fovea_centralis"
+      ]
+    },
+    {
+      "b": "Sehnerv",
+      "k": "anatomie",
+      "r": [
+        "glauk"
+      ],
+      "a": [
+        "N. opticus"
+      ],
+      "q": [
+        "dc_nervus_opticus"
+      ]
+    },
+    {
+      "b": "Papille",
+      "k": "anatomie",
+      "r": [
+        "glauk"
+      ],
+      "u": [
+        "Sehnervenkopf"
+      ],
+      "a": [
+        "Papilla nervi optici"
+      ],
+      "q": [
+        "dc_papilla_nervi_optici"
+      ]
+    },
+    {
+      "b": "Cup-Disc-Ratio",
+      "k": "befund",
+      "r": [
+        "glauk"
+      ],
+      "u": [
+        "Exkavation",
+        "Papillenexkavation"
+      ],
+      "a": [
+        "CDR",
+        "C/D"
+      ],
+      "q": [
+        "dc_cup_disc_ratio",
+        "dc_papillenexkavation"
+      ]
+    },
+    {
+      "b": "Aderhaut",
+      "k": "anatomie",
+      "r": [
+        "netz"
+      ],
+      "a": [
+        "Choroidea"
+      ],
+      "q": [
+        "dc_choroidea"
+      ]
+    },
+    {
+      "b": "Augenhintergrund",
+      "k": "anatomie",
+      "r": [
+        "netz"
+      ],
+      "u": [
+        "Fundus",
+        "Augenhintergrund spiegeln"
+      ],
+      "a": [
+        "Fundus"
+      ],
+      "q": [
+        "dc_fundus_oculi"
+      ]
+    },
+    {
+      "b": "Augenlid",
+      "k": "anatomie",
+      "r": [
+        "vabs"
+      ],
+      "u": [
+        "Lid",
+        "Oberlid",
+        "Unterlid"
+      ],
+      "q": [
+        "dc_augenlid"
+      ]
+    },
+    {
+      "b": "Lidrand",
+      "k": "anatomie",
+      "r": [
+        "trocken"
+      ],
+      "q": [
+        "dc_lidrand"
+      ]
+    },
+    {
+      "b": "Meibom-Drüse",
+      "k": "anatomie",
+      "r": [
+        "trocken"
+      ],
+      "q": [
+        "dc_meibom_druse"
+      ]
+    },
+    {
+      "b": "Tränendrüse",
+      "k": "anatomie",
+      "r": [
+        "trocken"
+      ],
+      "q": [
+        "dc_tranendruse"
+      ]
+    },
+    {
+      "b": "Tränenfilm",
+      "k": "physiologie",
+      "r": [
+        "trocken"
+      ],
+      "u": [
+        "Tränenflüssigkeit"
+      ],
+      "q": [
+        "dc_tranenfilm"
+      ]
+    },
+    {
+      "b": "Tränenwege",
+      "k": "anatomie",
+      "r": [
+        "vabs"
+      ],
+      "u": [
+        "Tränenkanal"
+      ],
+      "q": [
+        "dc_tranenapparat"
+      ]
+    },
+    {
+      "b": "Augenmuskeln",
+      "k": "anatomie",
+      "r": [
+        "kinder"
+      ],
+      "q": [
+        "dc_augenmuskel"
+      ]
+    },
+    {
+      "b": "Augeninnendruck",
+      "k": "physiologie",
+      "r": [
+        "glauk"
+      ],
+      "u": [
+        "Augendruck",
+        "Druck im Auge"
+      ],
+      "a": [
+        "IOD",
+        "Tensio"
+      ],
+      "q": [
+        "dc_augeninnendruck",
+        "ukf_glossar"
+      ]
+    },
+    {
+      "b": "Akkommodation",
+      "k": "physiologie",
+      "r": [
+        "seh"
+      ],
+      "u": [
+        "Scharfstellen",
+        "Nahanpassung"
+      ],
+      "q": [
+        "dc_akkommodation"
+      ]
+    },
+    {
+      "b": "Gesichtsfeld",
+      "k": "physiologie",
+      "r": [
+        "glauk"
+      ],
+      "u": [
+        "Sehfeld"
+      ],
+      "a": [
+        "GF"
+      ],
+      "q": [
+        "katalog",
+        "dc_gesichtsfeld"
+      ]
+    },
+    {
+      "b": "Stereosehen",
+      "k": "physiologie",
+      "r": [
+        "kinder"
+      ],
+      "u": [
+        "räumliches Sehen"
+      ],
+      "q": [
+        "dc_stereopsis"
+      ]
+    },
+    {
+      "b": "Farbensehen",
+      "k": "physiologie",
+      "r": [
+        "seh"
+      ],
+      "q": [
+        "dc_farbsehen"
+      ]
+    },
+    {
+      "b": "Visus",
+      "k": "befund",
+      "r": [
+        "seh"
+      ],
+      "u": [
+        "Sehschärfe",
+        "Sehstärke"
+      ],
+      "a": [
+        "Vis",
+        "V"
+      ],
+      "q": [
+        "katalog",
+        "dc_visus"
+      ]
+    },
+    {
+      "b": "Visus sine correctione",
+      "k": "befund",
+      "r": [
+        "seh"
+      ],
+      "u": [
+        "ohne Brille"
+      ],
+      "a": [
+        "sc",
+        "s.c."
+      ],
+      "q": [
+        "dc_visus"
+      ]
+    },
+    {
+      "b": "Visus cum correctione",
+      "k": "befund",
+      "r": [
+        "seh"
+      ],
+      "u": [
+        "mit Brille"
+      ],
+      "a": [
+        "cc",
+        "c.c."
+      ],
+      "q": [
+        "dc_visus"
+      ]
+    },
+    {
+      "b": "Fingerzählen",
+      "k": "befund",
+      "r": [
+        "seh"
+      ],
+      "a": [
+        "FZ"
+      ],
+      "q": [
+        "dc_visus"
+      ]
+    },
+    {
+      "b": "Handbewegungen",
+      "k": "befund",
+      "r": [
+        "seh"
+      ],
+      "a": [
+        "HBW"
+      ],
+      "q": [
+        "dc_visus"
+      ]
+    },
+    {
+      "b": "Lichtwahrnehmung",
+      "k": "befund",
+      "r": [
+        "seh"
+      ],
+      "u": [
+        "Lichtschein"
+      ],
+      "q": [
+        "dc_visus"
+      ]
+    },
+    {
+      "b": "Sehtafel",
+      "k": "instrument",
+      "r": [
+        "seh"
+      ],
+      "u": [
+        "Buchstabentafel",
+        "Landoltringe"
+      ],
+      "q": [
+        "wp_sehprobentafel",
+        "msd_augenuntersuchung"
+      ]
+    },
+    {
+      "b": "Landolt-Ring",
+      "k": "instrument",
+      "r": [
+        "seh"
+      ],
+      "u": [
+        "Landoltringe"
+      ],
+      "q": [
+        "dc_landolt_ring"
+      ]
+    },
+    {
+      "b": "Sehtest",
+      "k": "diagnostik",
+      "r": [
+        "seh"
+      ],
+      "u": [
+        "Sehprüfung"
+      ],
+      "a": [
+        "Visusprüfung"
+      ],
+      "q": [
+        "katalog",
+        "dc_sehtest"
+      ]
+    },
+    {
+      "b": "Führerschein-Sehtest",
+      "k": "diagnostik",
+      "r": [
+        "seh"
+      ],
+      "q": [
+        "katalog",
+        "wp_sehtest"
+      ]
+    },
+    {
+      "b": "Refraktion",
+      "k": "diagnostik",
+      "r": [
+        "seh"
+      ],
+      "u": [
+        "Brillenbestimmung",
+        "Brillenwerte"
+      ],
+      "a": [
+        "Ref"
+      ],
+      "q": [
+        "katalog",
+        "dc_refraktion"
+      ]
+    },
+    {
+      "b": "Objektive Refraktion",
+      "k": "diagnostik",
+      "r": [
+        "seh"
+      ],
+      "u": [
+        "Autorefraktor"
+      ],
+      "q": [
+        "dc_autorefraktometer",
+        "wp_refraktometer"
+      ]
+    },
+    {
+      "b": "Subjektive Refraktion",
+      "k": "diagnostik",
+      "r": [
+        "seh"
+      ],
+      "q": [
+        "wp_refraktionsbestimmung",
+        "msd_augenuntersuchung"
+      ]
+    },
+    {
+      "b": "Skiaskopie",
+      "k": "diagnostik",
+      "r": [
+        "kinder"
+      ],
+      "u": [
+        "Schattenprobe"
+      ],
+      "q": [
+        "dc_skiaskopie"
+      ]
+    },
+    {
+      "b": "Zykloplegie",
+      "k": "diagnostik",
+      "r": [
+        "kinder"
+      ],
+      "q": [
+        "dc_zykloplegie"
+      ]
+    },
+    {
+      "b": "Sphäre",
+      "k": "befund",
+      "r": [
+        "seh"
+      ],
+      "u": [
+        "Dioptrien"
+      ],
+      "a": [
+        "sph"
+      ],
+      "q": [
+        "aav_brillenpass"
+      ]
+    },
+    {
+      "b": "Zylinder",
+      "k": "befund",
+      "r": [
+        "seh"
+      ],
+      "u": [
+        "Hornhautverkrümmung",
+        "Zylinderwert"
+      ],
+      "a": [
+        "cyl",
+        "zyl"
+      ],
+      "q": [
+        "aav_brillenpass",
+        "wp_brillenglas"
+      ]
+    },
+    {
+      "b": "Achse",
+      "k": "befund",
+      "r": [
+        "seh"
+      ],
+      "u": [
+        "Achslage"
+      ],
+      "a": [
+        "A",
+        "Achse"
+      ],
+      "q": [
+        "aav_brillenpass",
+        "wp_brillenglas"
+      ]
+    },
+    {
+      "b": "Dioptrie",
+      "k": "befund",
+      "r": [
+        "seh"
+      ],
+      "u": [
+        "Dioptrien"
+      ],
+      "a": [
+        "dpt",
+        "D"
+      ],
+      "q": [
+        "dc_dioptrie"
+      ]
+    },
+    {
+      "b": "Addition",
+      "k": "befund",
+      "r": [
+        "seh"
+      ],
+      "u": [
+        "Nahzusatz",
+        "Lesezusatz"
+      ],
+      "a": [
+        "Add"
+      ],
+      "q": [
+        "wp_gleitsichtbrille"
+      ]
+    },
+    {
+      "b": "Pupillendistanz",
+      "k": "befund",
+      "r": [
+        "seh"
+      ],
+      "u": [
+        "Augenabstand"
+      ],
+      "a": [
+        "PD"
+      ],
+      "q": [
+        "aav_brillenpass",
+        "wp_pupillendistanz"
+      ]
+    },
+    {
+      "b": "Prisma",
+      "k": "befund",
+      "r": [
+        "kinder"
+      ],
+      "u": [
+        "Prismenbrille",
+        "Prismengläser"
+      ],
+      "a": [
+        "pdpt"
+      ],
+      "q": [
+        "aav_brillenpass",
+        "wp_prisma_optik"
+      ]
+    },
+    {
+      "b": "Myopie",
+      "k": "erkrankung",
+      "r": [
+        "seh"
+      ],
+      "u": [
+        "Kurzsichtigkeit",
+        "kurzsichtig"
+      ],
+      "q": [
+        "dc_myopie"
+      ]
+    },
+    {
+      "b": "Hyperopie",
+      "k": "erkrankung",
+      "r": [
+        "seh"
+      ],
+      "u": [
+        "Weitsichtigkeit",
+        "weitsichtig"
+      ],
+      "a": [
+        "Hypermetropie"
+      ],
+      "q": [
+        "dc_hyperopie"
+      ]
+    },
+    {
+      "b": "Astigmatismus",
+      "k": "erkrankung",
+      "r": [
+        "seh"
+      ],
+      "u": [
+        "Hornhautverkrümmung",
+        "Stabsichtigkeit"
+      ],
+      "q": [
+        "dc_astigmatismus"
+      ]
+    },
+    {
+      "b": "Presbyopie",
+      "k": "erkrankung",
+      "r": [
+        "seh"
+      ],
+      "u": [
+        "Alterssichtigkeit",
+        "Lesebrille"
+      ],
+      "q": [
+        "dc_presbyopie"
+      ]
+    },
+    {
+      "b": "Anisometropie",
+      "k": "erkrankung",
+      "r": [
+        "seh"
+      ],
+      "q": [
+        "dc_anisometropie"
+      ]
+    },
+    {
+      "b": "Amblyopie",
+      "k": "erkrankung",
+      "r": [
+        "kinder"
+      ],
+      "u": [
+        "Schwachsichtigkeit",
+        "faules Auge"
+      ],
+      "q": [
+        "dc_amblyopie"
+      ]
+    },
+    {
+      "b": "Strabismus",
+      "k": "erkrankung",
+      "r": [
+        "kinder"
+      ],
+      "u": [
+        "Schielen",
+        "schielt"
+      ],
+      "q": [
+        "dc_strabismus"
+      ]
+    },
+    {
+      "b": "Esotropie",
+      "k": "erkrankung",
+      "r": [
+        "kinder"
+      ],
+      "u": [
+        "Innenschielen"
+      ],
+      "q": [
+        "dc_esotropie"
+      ]
+    },
+    {
+      "b": "Exotropie",
+      "k": "erkrankung",
+      "r": [
+        "kinder"
+      ],
+      "u": [
+        "Außenschielen"
+      ],
+      "q": [
+        "dc_exotropie"
+      ]
+    },
+    {
+      "b": "Okklusionstherapie",
+      "k": "behandlung",
+      "r": [
+        "kinder"
+      ],
+      "u": [
+        "Abkleben",
+        "Augenpflaster"
+      ],
+      "q": [
+        "dc_amblyopie",
+        "dc_okklusion"
+      ]
+    },
+    {
+      "b": "Brille",
+      "k": "material",
+      "r": [
+        "seh"
+      ],
+      "u": [
+        "Fernbrille",
+        "Lesebrille",
+        "Gleitsichtbrille",
+        "Bildschirmarbeitsplatzbrille"
+      ],
+      "q": [
+        "dc_brille"
+      ]
+    },
+    {
+      "b": "Gleitsichtbrille",
+      "k": "material",
+      "r": [
+        "seh"
+      ],
+      "u": [
+        "Gleitsicht",
+        "Gleitsichtgläser"
+      ],
+      "q": [
+        "wp_gleitsichtbrille"
+      ]
+    },
+    {
+      "b": "Kontaktlinse",
+      "k": "material",
+      "r": [
+        "seh"
+      ],
+      "u": [
+        "Kontaktlinsen",
+        "Linsen",
+        "weiche Linsen",
+        "harte Linsen"
+      ],
+      "a": [
+        "CL"
+      ],
+      "q": [
+        "dc_kontaktlinse"
+      ]
+    },
+    {
+      "b": "Verschwommenes Sehen",
+      "k": "symptom",
+      "r": [
+        "seh"
+      ],
+      "u": [
+        "verschwommen",
+        "unscharf",
+        "sehe schlechter",
+        "Schleier"
+      ],
+      "q": [
+        "katalog",
+        "dc_visusminderung"
+      ]
+    },
+    {
+      "b": "Visusminderung",
+      "k": "symptom",
+      "r": [
+        "seh"
+      ],
+      "u": [
+        "Sehverschlechterung",
+        "Sehminderung",
+        "schlechter sehen"
+      ],
+      "q": [
+        "dc_visusminderung"
+      ]
+    },
+    {
+      "b": "Doppelbilder",
+      "k": "symptom",
+      "r": [
+        "kinder"
+      ],
+      "u": [
+        "doppelt sehen"
+      ],
+      "a": [
+        "Diplopie"
+      ],
+      "q": [
+        "dc_diplopie"
+      ]
+    },
+    {
+      "b": "Fremdkörpergefühl",
+      "k": "symptom",
+      "r": [
+        "seh"
+      ],
+      "u": [
+        "Sand im Auge"
+      ],
+      "q": [
+        "katalog",
+        "dc_fremdkorpergefuhl"
+      ]
+    },
+    {
+      "b": "Hornhautfremdkörper",
+      "k": "erkrankung",
+      "r": [
+        "vabs"
+      ],
+      "u": [
+        "Fremdkörper im Auge",
+        "Metallsplitter",
+        "Rostring"
+      ],
+      "a": [
+        "FK"
+      ],
+      "q": [
+        "dc_augenverletzung"
+      ]
+    },
+    {
+      "b": "Rotes Auge",
+      "k": "symptom",
+      "r": [
+        "vabs"
+      ],
+      "q": [
+        "wp_rotes_auge"
+      ]
+    },
+    {
+      "b": "Lichtempfindlichkeit",
+      "k": "symptom",
+      "r": [
+        "vabs"
+      ],
+      "a": [
+        "Photophobie"
+      ],
+      "q": [
+        "dc_photophobie"
+      ]
+    },
+    {
+      "b": "Tränendes Auge",
+      "k": "symptom",
+      "r": [
+        "trocken"
+      ],
+      "u": [
+        "Augentränen",
+        "tränen",
+        "Epiphora"
+      ],
+      "a": [
+        "Epiphora"
+      ],
+      "q": [
+        "dc_epiphora"
+      ]
+    },
+    {
+      "b": "Blitze",
+      "k": "symptom",
+      "r": [
+        "netz"
+      ],
+      "u": [
+        "Lichtblitze"
+      ],
+      "a": [
+        "Photopsien"
+      ],
+      "q": [
+        "katalog",
+        "dc_photopsie"
+      ]
+    },
+    {
+      "b": "Mouches volantes",
+      "k": "symptom",
+      "r": [
+        "netz"
+      ],
+      "u": [
+        "Floaters",
+        "Mücken sehen",
+        "schwarze Punkte"
+      ],
+      "q": [
+        "katalog",
+        "dc_mouches_volantes"
+      ]
+    },
+    {
+      "b": "Kopfschmerzen durch die Augen",
+      "k": "symptom",
+      "r": [
+        "erst"
+      ],
+      "q": [
+        "katalog",
+        "dc_asthenopie"
+      ]
+    },
+    {
+      "b": "Asthenopie",
+      "k": "symptom",
+      "r": [
+        "trocken"
+      ],
+      "u": [
+        "müde Augen",
+        "Bildschirmbeschwerden"
+      ],
+      "q": [
+        "katalog",
+        "dc_asthenopie"
+      ]
+    },
+    {
+      "b": "Glaukom",
+      "k": "erkrankung",
+      "r": [
+        "glauk"
+      ],
+      "u": [
+        "grüner Star",
+        "Glaukom"
+      ],
+      "q": [
+        "katalog",
+        "dc_glaukom"
+      ]
+    },
+    {
+      "b": "Offenwinkelglaukom",
+      "k": "erkrankung",
+      "r": [
+        "glauk"
+      ],
+      "u": [
+        "Primäres Offenwinkelglaukom"
+      ],
+      "a": [
+        "POWG",
+        "POAG"
+      ],
+      "q": [
+        "dc_glaukom",
+        "wp_offenwinkelglaukom"
+      ]
+    },
+    {
+      "b": "Normaldruckglaukom",
+      "k": "erkrankung",
+      "r": [
+        "glauk"
+      ],
+      "u": [
+        "Niederdruckglaukom"
+      ],
+      "q": [
+        "dc_normaldruckglaukom"
+      ]
+    },
+    {
+      "b": "Winkelblockglaukom",
+      "k": "erkrankung",
+      "r": [
+        "glauk"
+      ],
+      "u": [
+        "Glaukomanfall",
+        "akuter Winkelblock",
+        "Engwinkelglaukom"
+      ],
+      "q": [
+        "dc_akutes_winkelblockglaukom"
+      ]
+    },
+    {
+      "b": "Okuläre Hypertension",
+      "k": "erkrankung",
+      "r": [
+        "glauk"
+      ],
+      "u": [
+        "erhöhter Augendruck",
+        "Augenhochdruck"
+      ],
+      "a": [
+        "OHT"
+      ],
+      "q": [
+        "dc_okulare_hypertension"
+      ]
+    },
+    {
+      "b": "Pseudoexfoliationsglaukom",
+      "k": "erkrankung",
+      "r": [
+        "glauk"
+      ],
+      "u": [
+        "PEX-Glaukom"
+      ],
+      "a": [
+        "PEX"
+      ],
+      "q": [
+        "dc_pseudoexfoliationssyndrom"
+      ]
+    },
+    {
+      "b": "Glaukomvorsorge",
+      "k": "diagnostik",
+      "r": [
+        "glauk"
+      ],
+      "u": [
+        "Augendruckmessung",
+        "Glaukom-Früherkennung"
+      ],
+      "q": [
+        "katalog",
+        "dc_glaukom"
+      ]
+    },
+    {
+      "b": "Tonometrie",
+      "k": "diagnostik",
+      "r": [
+        "glauk"
+      ],
+      "u": [
+        "Augendruckmessung",
+        "Druckmessung",
+        "Druck messen"
+      ],
+      "a": [
+        "Tensio"
+      ],
+      "q": [
+        "dc_tonometrie"
+      ]
+    },
+    {
+      "b": "Applanationstonometrie",
+      "k": "diagnostik",
+      "r": [
+        "glauk"
+      ],
+      "u": [
+        "Goldmann-Tonometrie"
+      ],
+      "a": [
+        "AT",
+        "Goldmann"
+      ],
+      "q": [
+        "dc_applanationstonometrie"
+      ]
+    },
+    {
+      "b": "Non-Contact-Tonometrie",
+      "k": "diagnostik",
+      "r": [
+        "glauk"
+      ],
+      "u": [
+        "Luftstoß",
+        "Luftpuster",
+        "Puster"
+      ],
+      "a": [
+        "NCT"
+      ],
+      "q": [
+        "dc_non_contact_tonometrie",
+        "dc_tonometrie"
+      ]
+    },
+    {
+      "b": "Pachymetrie",
+      "k": "diagnostik",
+      "r": [
+        "glauk"
+      ],
+      "u": [
+        "Hornhautdickenmessung",
+        "Hornhautdicke"
+      ],
+      "a": [
+        "Pachy"
+      ],
+      "q": [
+        "dc_pachymetrie"
+      ]
+    },
+    {
+      "b": "Gonioskopie",
+      "k": "diagnostik",
+      "r": [
+        "glauk"
+      ],
+      "u": [
+        "Kammerwinkeluntersuchung",
+        "Gonio"
+      ],
+      "q": [
+        "dc_gonioskopie"
+      ]
+    },
+    {
+      "b": "Perimetrie",
+      "k": "diagnostik",
+      "r": [
+        "glauk"
+      ],
+      "u": [
+        "Gesichtsfeldmessung",
+        "Gesichtsfeldtest",
+        "Gesichtsfeld"
+      ],
+      "a": [
+        "GF"
+      ],
+      "q": [
+        "katalog",
+        "dc_perimetrie"
+      ]
+    },
+    {
+      "b": "Glaukom-Verlauf",
+      "k": "diagnostik",
+      "r": [
+        "glauk"
+      ],
+      "u": [
+        "Glaukomkontrolle",
+        "Druckkontrolle",
+        "Tagesdruckprofil"
+      ],
+      "q": [
+        "katalog",
+        "dc_glaukom"
+      ]
+    },
+    {
+      "b": "Tagesdruckprofil",
+      "k": "diagnostik",
+      "r": [
+        "glauk"
+      ],
+      "q": [
+        "wp_augeninnendruck",
+        "ukf_glossar"
+      ]
+    },
+    {
+      "b": "Optische Kohärenztomographie",
+      "k": "diagnostik",
+      "r": [
+        "netz"
+      ],
+      "u": [
+        "OCT",
+        "Netzhautscan"
+      ],
+      "a": [
+        "OCT"
+      ],
+      "q": [
+        "katalog",
+        "dc_optische_koharenztomographie"
+      ]
+    },
+    {
+      "b": "OCT Sehnerv",
+      "k": "diagnostik",
+      "r": [
+        "glauk"
+      ],
+      "a": [
+        "RNFL"
+      ],
+      "q": [
+        "katalog",
+        "dc_optische_koharenztomographie",
+        "ukf_glossar"
+      ]
+    },
+    {
+      "b": "OCT Makula",
+      "k": "diagnostik",
+      "r": [
+        "netz"
+      ],
+      "u": [
+        "Makula-OCT"
+      ],
+      "q": [
+        "katalog",
+        "dc_optische_koharenztomographie",
+        "dc_altersbedingte_makuladegeneration"
+      ]
+    },
+    {
+      "b": "Retinale Nervenfaserschicht",
+      "k": "anatomie",
+      "r": [
+        "glauk"
+      ],
+      "u": [
+        "Nervenfaserschicht"
+      ],
+      "a": [
+        "RNFL"
+      ],
+      "q": [
+        "dc_nervenfaserschicht"
+      ]
+    },
+    {
+      "b": "Spaltlampenuntersuchung",
+      "k": "diagnostik",
+      "r": [
+        "erst"
+      ],
+      "u": [
+        "Spaltlampe"
+      ],
+      "a": [
+        "SL"
+      ],
+      "q": [
+        "dc_spaltlampe"
+      ]
+    },
+    {
+      "b": "Funduskopie",
+      "k": "diagnostik",
+      "r": [
+        "netz"
+      ],
+      "u": [
+        "Augenhintergrund spiegeln",
+        "Augenspiegelung"
+      ],
+      "a": [
+        "Fundus"
+      ],
+      "q": [
+        "katalog",
+        "dc_funduskopie"
+      ]
+    },
+    {
+      "b": "Ophthalmoskopie",
+      "k": "diagnostik",
+      "r": [
+        "netz"
+      ],
+      "u": [
+        "Augenspiegelung"
+      ],
+      "q": [
+        "dc_ophthalmoskopie"
+      ]
+    },
+    {
+      "b": "Mydriasis",
+      "k": "befund",
+      "r": [
+        "netz"
+      ],
+      "u": [
+        "weitgetropft",
+        "Pupillen weitstellen",
+        "weite Pupillen",
+        "Weittropfen"
+      ],
+      "q": [
+        "dc_mydriasis"
+      ]
+    },
+    {
+      "b": "Mydriatikum",
+      "k": "medikament",
+      "r": [
+        "netz"
+      ],
+      "u": [
+        "Weittropfen",
+        "Pupillenerweiterung"
+      ],
+      "q": [
+        "dc_mydriatikum"
+      ]
+    },
+    {
+      "b": "Tropicamid",
+      "k": "medikament",
+      "r": [
+        "netz"
+      ],
+      "u": [
+        "Mydriaticum Stulln",
+        "Weittropfen"
+      ],
+      "q": [
+        "dc_tropicamid"
+      ]
+    },
+    {
+      "b": "Phenylephrin",
+      "k": "medikament",
+      "r": [
+        "netz"
+      ],
+      "u": [
+        "Weittropfen"
+      ],
+      "q": [
+        "dc_phenylephrin"
+      ]
+    },
+    {
+      "b": "Fluoreszenzangiographie",
+      "k": "diagnostik",
+      "r": [
+        "ivom"
+      ],
+      "a": [
+        "FAG"
+      ],
+      "q": [
+        "katalog",
+        "dc_fluoreszenzangiographie"
+      ]
+    },
+    {
+      "b": "Fundusautofluoreszenz",
+      "k": "diagnostik",
+      "r": [
+        "netz"
+      ],
+      "a": [
+        "FAF"
+      ],
+      "q": [
+        "ukf_glossar"
+      ]
+    },
+    {
+      "b": "Amsler-Gitter",
+      "k": "diagnostik",
+      "r": [
+        "netz"
+      ],
+      "u": [
+        "Amsler-Test"
+      ],
+      "q": [
+        "dc_amsler_gitter"
+      ]
+    },
+    {
+      "b": "Fundusfotografie",
+      "k": "diagnostik",
+      "r": [
+        "netz"
+      ],
+      "u": [
+        "Netzhautkamera",
+        "Netzhautfoto"
+      ],
+      "q": [
+        "wp_funduskamera"
+      ]
+    },
+    {
+      "b": "Biometrie",
+      "k": "diagnostik",
+      "r": [
+        "kat"
+      ],
+      "u": [
+        "Linsenberechnung"
+      ],
+      "q": [
+        "dc_biometrie",
+        "wp_intraokularlinse"
+      ]
+    },
+    {
+      "b": "Hornhauttopographie",
+      "k": "diagnostik",
+      "r": [
+        "seh"
+      ],
+      "u": [
+        "Hornhautvermessung"
+      ],
+      "a": [
+        "Topo"
+      ],
+      "q": [
+        "wp_keratometrie",
+        "ukf_glossar"
+      ]
+    },
+    {
+      "b": "Schirmer-Test",
+      "k": "diagnostik",
+      "r": [
+        "trocken"
+      ],
+      "u": [
+        "Tränentest"
+      ],
+      "q": [
+        "dc_schirmer_test"
+      ]
+    },
+    {
+      "b": "Fluoreszein-Färbung",
+      "k": "diagnostik",
+      "r": [
+        "vabs"
+      ],
+      "q": [
+        "dc_fluorescein"
+      ]
+    },
+    {
+      "b": "Pupillenreaktion",
+      "k": "diagnostik",
+      "r": [
+        "erst"
+      ],
+      "u": [
+        "Lichtreaktion"
+      ],
+      "a": [
+        "RAPD"
+      ],
+      "q": [
+        "dc_pupillenreflex"
+      ]
+    },
+    {
+      "b": "Relativer afferenter Pupillendefekt",
+      "k": "befund",
+      "r": [
+        "erst"
+      ],
+      "u": [
+        "Marcus-Gunn-Pupille"
+      ],
+      "a": [
+        "RAPD"
+      ],
+      "q": [
+        "dc_relativer_afferenter_pupillendefekt"
+      ]
+    },
+    {
+      "b": "Augeninnendruck erhöht",
+      "k": "befund",
+      "r": [
+        "glauk"
+      ],
+      "q": [
+        "dc_okulare_hypertension"
+      ]
+    },
+    {
+      "b": "Katarakt",
+      "k": "erkrankung",
+      "r": [
+        "kat"
+      ],
+      "u": [
+        "grauer Star",
+        "Linsentrübung"
+      ],
+      "q": [
+        "katalog",
+        "dc_katarakt"
+      ]
+    },
+    {
+      "b": "Cataracta senilis",
+      "k": "erkrankung",
+      "r": [
+        "kat"
+      ],
+      "u": [
+        "Altersstar",
+        "altersbedingter grauer Star"
+      ],
+      "q": [
+        "dc_cataracta_senilis"
+      ]
+    },
+    {
+      "b": "Kataraktoperation",
+      "k": "behandlung",
+      "r": [
+        "kat"
+      ],
+      "u": [
+        "Grauer-Star-OP",
+        "Star-OP",
+        "Linsentausch"
+      ],
+      "q": [
+        "katalog",
+        "dc_kataraktoperation"
+      ]
+    },
+    {
+      "b": "Phakoemulsifikation",
+      "k": "behandlung",
+      "r": [
+        "kat"
+      ],
+      "a": [
+        "Phako"
+      ],
+      "q": [
+        "dc_phakoemulsifikation"
+      ]
+    },
+    {
+      "b": "Femtosekundenlaser-Kataraktchirurgie",
+      "k": "behandlung",
+      "r": [
+        "kat"
+      ],
+      "u": [
+        "Femto"
+      ],
+      "q": [
+        "wp_femtosekundenlaser",
+        "ukf_glossar"
+      ]
+    },
+    {
+      "b": "Intraokularlinse",
+      "k": "material",
+      "r": [
+        "kat"
+      ],
+      "u": [
+        "Kunstlinse",
+        "künstliche Linse"
+      ],
+      "a": [
+        "IOL",
+        "HKL"
+      ],
+      "q": [
+        "dc_intraokularlinse"
+      ]
+    },
+    {
+      "b": "Hinterkammerlinse",
+      "k": "material",
+      "r": [
+        "kat"
+      ],
+      "u": [
+        "Kunstlinse"
+      ],
+      "a": [
+        "HKL"
+      ],
+      "q": [
+        "dc_intraokularlinse"
+      ]
+    },
+    {
+      "b": "Torische Intraokularlinse",
+      "k": "material",
+      "r": [
+        "kat"
+      ],
+      "u": [
+        "torische Linse"
+      ],
+      "q": [
+        "dc_intraokularlinse"
+      ]
+    },
+    {
+      "b": "Multifokallinse",
+      "k": "material",
+      "r": [
+        "kat"
+      ],
+      "u": [
+        "Multifokal-IOL",
+        "Premiumlinse"
+      ],
+      "q": [
+        "wp_intraokularlinse",
+        "ukf_glossar"
+      ]
+    },
+    {
+      "b": "Pseudophakie",
+      "k": "befund",
+      "r": [
+        "kat"
+      ],
+      "q": [
+        "dc_pseudophakie"
+      ]
+    },
+    {
+      "b": "Aphakie",
+      "k": "befund",
+      "r": [
+        "kat"
+      ],
+      "q": [
+        "dc_aphakie"
+      ]
+    },
+    {
+      "b": "Katarakt-Nachkontrolle",
+      "k": "diagnostik",
+      "r": [
+        "kat"
+      ],
+      "u": [
+        "Kontrolle nach Star-OP"
+      ],
+      "q": [
+        "katalog",
+        "dc_katarakt"
+      ]
+    },
+    {
+      "b": "Nachstar",
+      "k": "erkrankung",
+      "r": [
+        "kat"
+      ],
+      "u": [
+        "Nachstar"
+      ],
+      "a": [
+        "Cataracta secundaria"
+      ],
+      "q": [
+        "katalog",
+        "dc_nachstar"
+      ]
+    },
+    {
+      "b": "YAG-Kapsulotomie",
+      "k": "behandlung",
+      "r": [
+        "kat"
+      ],
+      "u": [
+        "Nachstar-Laser",
+        "Nachstarlaser",
+        "YAG-Laser"
+      ],
+      "a": [
+        "YAG"
+      ],
+      "q": [
+        "katalog",
+        "dc_kapsulotomie",
+        "dc_yag_laser"
+      ]
+    },
+    {
+      "b": "Endophthalmitis",
+      "k": "erkrankung",
+      "r": [
+        "kat"
+      ],
+      "q": [
+        "dc_endophthalmitis"
+      ]
+    },
+    {
+      "b": "Makuladegeneration",
+      "k": "erkrankung",
+      "r": [
+        "netz"
+      ],
+      "u": [
+        "altersbedingte Makuladegeneration",
+        "Makula",
+        "AMD"
+      ],
+      "a": [
+        "AMD"
+      ],
+      "q": [
+        "katalog",
+        "dc_altersbedingte_makuladegeneration"
+      ]
+    },
+    {
+      "b": "Trockene AMD",
+      "k": "erkrankung",
+      "r": [
+        "netz"
+      ],
+      "u": [
+        "trockene Form",
+        "geographische Atrophie"
+      ],
+      "a": [
+        "GA"
+      ],
+      "q": [
+        "dc_altersbedingte_makuladegeneration"
+      ]
+    },
+    {
+      "b": "Feuchte AMD",
+      "k": "erkrankung",
+      "r": [
+        "netz"
+      ],
+      "u": [
+        "feuchte Form",
+        "nasse AMD"
+      ],
+      "a": [
+        "nAMD",
+        "CNV"
+      ],
+      "q": [
+        "dc_altersbedingte_makuladegeneration"
+      ]
+    },
+    {
+      "b": "Drusen",
+      "k": "befund",
+      "r": [
+        "netz"
+      ],
+      "q": [
+        "dc_altersbedingte_makuladegeneration"
+      ]
+    },
+    {
+      "b": "Choroidale Neovaskularisation",
+      "k": "befund",
+      "r": [
+        "netz"
+      ],
+      "a": [
+        "CNV"
+      ],
+      "q": [
+        "dc_choroidale_neovaskularisation"
+      ]
+    },
+    {
+      "b": "Makulaödem",
+      "k": "erkrankung",
+      "r": [
+        "netz"
+      ],
+      "q": [
+        "dc_makulaodem"
+      ]
+    },
+    {
+      "b": "Diabetisches Makulaödem",
+      "k": "erkrankung",
+      "r": [
+        "netz"
+      ],
+      "a": [
+        "DMÖ",
+        "DME"
+      ],
+      "q": [
+        "dc_diabetisches_makulaodem"
+      ]
+    },
+    {
+      "b": "Diabetische Retinopathie",
+      "k": "erkrankung",
+      "r": [
+        "netz"
+      ],
+      "a": [
+        "DR",
+        "NPDR",
+        "PDR"
+      ],
+      "q": [
+        "katalog",
+        "dc_diabetische_retinopathie"
+      ]
+    },
+    {
+      "b": "Diabetische Netzhautkontrolle",
+      "k": "diagnostik",
+      "r": [
+        "netz"
+      ],
+      "u": [
+        "Augenuntersuchung bei Diabetes"
+      ],
+      "q": [
+        "katalog",
+        "dc_diabetische_retinopathie"
+      ]
+    },
+    {
+      "b": "Hypertensive Retinopathie",
+      "k": "erkrankung",
+      "r": [
+        "netz"
+      ],
+      "q": [
+        "dc_hypertensive_retinopathie"
+      ]
+    },
+    {
+      "b": "Retinaler Venenverschluss",
+      "k": "erkrankung",
+      "r": [
+        "netz"
+      ],
+      "u": [
+        "Venenverschluss"
+      ],
+      "a": [
+        "ZVV",
+        "VAV",
+        "RVO"
+      ],
+      "q": [
+        "dc_zentralvenenverschluss"
+      ]
+    },
+    {
+      "b": "Arterieller Verschluss der Netzhaut",
+      "k": "erkrankung",
+      "r": [
+        "netz"
+      ],
+      "u": [
+        "Augeninfarkt",
+        "Schlaganfall im Auge"
+      ],
+      "a": [
+        "ZAV"
+      ],
+      "q": [
+        "dc_zentralarterienverschluss"
+      ]
+    },
+    {
+      "b": "Netzhautablösung",
+      "k": "erkrankung",
+      "r": [
+        "netz"
+      ],
+      "u": [
+        "Ablatio"
+      ],
+      "a": [
+        "Amotio retinae"
+      ],
+      "q": [
+        "dc_ablatio_retinae"
+      ]
+    },
+    {
+      "b": "Netzhautloch",
+      "k": "erkrankung",
+      "r": [
+        "netz"
+      ],
+      "u": [
+        "Netzhautriss",
+        "Foramen"
+      ],
+      "q": [
+        "katalog",
+        "dc_ablatio_retinae",
+        "ukf_glossar"
+      ]
+    },
+    {
+      "b": "Netzhautloch Nachkontrolle",
+      "k": "diagnostik",
+      "r": [
+        "netz"
+      ],
+      "q": [
+        "katalog",
+        "dc_ablatio_retinae"
+      ]
+    },
+    {
+      "b": "Hintere Glaskörperabhebung",
+      "k": "erkrankung",
+      "r": [
+        "netz"
+      ],
+      "u": [
+        "Glaskörperabhebung"
+      ],
+      "a": [
+        "PVD"
+      ],
+      "q": [
+        "dc_glaskorperabhebung"
+      ]
+    },
+    {
+      "b": "Makulaloch",
+      "k": "erkrankung",
+      "r": [
+        "netz"
+      ],
+      "q": [
+        "dc_makulaforamen"
+      ]
+    },
+    {
+      "b": "Epiretinale Gliose",
+      "k": "erkrankung",
+      "r": [
+        "netz"
+      ],
+      "u": [
+        "Makula-Pucker"
+      ],
+      "a": [
+        "ERM"
+      ],
+      "q": [
+        "dc_epiretinale_gliose"
+      ]
+    },
+    {
+      "b": "Retinopathia centralis serosa",
+      "k": "erkrankung",
+      "r": [
+        "netz"
+      ],
+      "u": [
+        "Managerkrankheit"
+      ],
+      "a": [
+        "RCS",
+        "CSC"
+      ],
+      "q": [
+        "dc_retinopathia_centralis_serosa"
+      ]
+    },
+    {
+      "b": "Retinitis pigmentosa",
+      "k": "erkrankung",
+      "r": [
+        "netz"
+      ],
+      "u": [
+        "Tunnelblick",
+        "Nachtblindheit"
+      ],
+      "a": [
+        "RP"
+      ],
+      "q": [
+        "dc_retinitis_pigmentosa"
+      ]
+    },
+    {
+      "b": "Metamorphopsie",
+      "k": "symptom",
+      "r": [
+        "netz"
+      ],
+      "u": [
+        "verzerrtes Sehen",
+        "wellig"
+      ],
+      "q": [
+        "dc_metamorphopsie"
+      ]
+    },
+    {
+      "b": "Zentralskotom",
+      "k": "symptom",
+      "r": [
+        "netz"
+      ],
+      "q": [
+        "dc_skotom"
+      ]
+    },
+    {
+      "b": "Gesichtsfeldausfall",
+      "k": "symptom",
+      "r": [
+        "glauk"
+      ],
+      "q": [
+        "dc_gesichtsfelddefekt"
+      ]
+    },
+    {
+      "b": "Intravitreale Injektion",
+      "k": "behandlung",
+      "r": [
+        "ivom"
+      ],
+      "u": [
+        "Spritze ins Auge",
+        "IVOM"
+      ],
+      "a": [
+        "IVOM"
+      ],
+      "q": [
+        "dc_intravitreale_injektion"
+      ]
+    },
+    {
+      "b": "VEGF-Hemmer",
+      "k": "medikament",
+      "r": [
+        "ivom"
+      ],
+      "u": [
+        "Anti-VEGF"
+      ],
+      "a": [
+        "Anti-VEGF"
+      ],
+      "q": [
+        "dc_vegf_inhibitor"
+      ]
+    },
+    {
+      "b": "Ranibizumab",
+      "k": "medikament",
+      "r": [
+        "ivom"
+      ],
+      "u": [
+        "Lucentis",
+        "Ximluci",
+        "Byooviz"
+      ],
+      "q": [
+        "dc_ranibizumab"
+      ]
+    },
+    {
+      "b": "Aflibercept",
+      "k": "medikament",
+      "r": [
+        "ivom"
+      ],
+      "u": [
+        "Eylea"
+      ],
+      "q": [
+        "dc_aflibercept"
+      ]
+    },
+    {
+      "b": "Faricimab",
+      "k": "medikament",
+      "r": [
+        "ivom"
+      ],
+      "u": [
+        "Vabysmo"
+      ],
+      "q": [
+        "dc_faricimab"
+      ]
+    },
+    {
+      "b": "Brolucizumab",
+      "k": "medikament",
+      "r": [
+        "ivom"
+      ],
+      "u": [
+        "Beovu"
+      ],
+      "q": [
+        "dc_brolucizumab"
+      ]
+    },
+    {
+      "b": "Bevacizumab",
+      "k": "medikament",
+      "r": [
+        "ivom"
+      ],
+      "u": [
+        "Avastin"
+      ],
+      "q": [
+        "dc_bevacizumab"
+      ]
+    },
+    {
+      "b": "Dexamethason-Implantat",
+      "k": "medikament",
+      "r": [
+        "ivom"
+      ],
+      "u": [
+        "Ozurdex"
+      ],
+      "q": [
+        "dc_dexamethason"
+      ]
+    },
+    {
+      "b": "Panretinale Laserkoagulation",
+      "k": "behandlung",
+      "r": [
+        "ivom"
+      ],
+      "u": [
+        "Netzhautlaser",
+        "Laserbehandlung"
+      ],
+      "a": [
+        "PRP",
+        "LK"
+      ],
+      "q": [
+        "katalog",
+        "dc_laserkoagulation"
+      ]
+    },
+    {
+      "b": "Laserkoagulation",
+      "k": "behandlung",
+      "r": [
+        "ivom"
+      ],
+      "a": [
+        "LK"
+      ],
+      "q": [
+        "katalog",
+        "dc_laserkoagulation"
+      ]
+    },
+    {
+      "b": "Vitrektomie",
+      "k": "behandlung",
+      "r": [
+        "netz"
+      ],
+      "u": [
+        "Glaskörperentfernung",
+        "Glaskörper-OP"
+      ],
+      "a": [
+        "PPV"
+      ],
+      "q": [
+        "dc_vitrektomie"
+      ]
+    },
+    {
+      "b": "Selektive Lasertrabekuloplastik",
+      "k": "behandlung",
+      "r": [
+        "glauk"
+      ],
+      "u": [
+        "Glaukomlaser"
+      ],
+      "a": [
+        "SLT"
+      ],
+      "q": [
+        "wp_selektive_lasertrabekuloplastik"
+      ]
+    },
+    {
+      "b": "YAG-Iridotomie",
+      "k": "behandlung",
+      "r": [
+        "glauk"
+      ],
+      "u": [
+        "Iridotomie"
+      ],
+      "q": [
+        "dc_iridotomie"
+      ]
+    },
+    {
+      "b": "Trabekulektomie",
+      "k": "behandlung",
+      "r": [
+        "glauk"
+      ],
+      "u": [
+        "Glaukom-OP"
+      ],
+      "a": [
+        "TE"
+      ],
+      "q": [
+        "dc_trabekulektomie"
+      ]
+    },
+    {
+      "b": "Glaukomtropfen",
+      "k": "medikament",
+      "r": [
+        "glauk"
+      ],
+      "u": [
+        "Drucktropfen"
+      ],
+      "q": [
+        "katalog",
+        "dc_antiglaukomatosum"
+      ]
+    },
+    {
+      "b": "Tropfenverträglichkeit",
+      "k": "befund",
+      "r": [
+        "glauk"
+      ],
+      "u": [
+        "Unverträglichkeit"
+      ],
+      "q": [
+        "katalog",
+        "dc_benzalkoniumchlorid"
+      ]
+    },
+    {
+      "b": "Latanoprost",
+      "k": "medikament",
+      "r": [
+        "glauk"
+      ],
+      "u": [
+        "Xalatan",
+        "Monoprost",
+        "Drucktropfen"
+      ],
+      "q": [
+        "dc_latanoprost"
+      ]
+    },
+    {
+      "b": "Bimatoprost",
+      "k": "medikament",
+      "r": [
+        "glauk"
+      ],
+      "u": [
+        "Lumigan"
+      ],
+      "q": [
+        "dc_bimatoprost"
+      ]
+    },
+    {
+      "b": "Travoprost",
+      "k": "medikament",
+      "r": [
+        "glauk"
+      ],
+      "u": [
+        "Travatan"
+      ],
+      "q": [
+        "pw_travoprost"
+      ]
+    },
+    {
+      "b": "Tafluprost",
+      "k": "medikament",
+      "r": [
+        "glauk"
+      ],
+      "u": [
+        "Taflotan"
+      ],
+      "q": [
+        "dc_tafluprost"
+      ]
+    },
+    {
+      "b": "Timolol",
+      "k": "medikament",
+      "r": [
+        "glauk"
+      ],
+      "u": [
+        "Timo-Comod",
+        "Betablocker-Tropfen"
+      ],
+      "q": [
+        "dc_timolol"
+      ]
+    },
+    {
+      "b": "Dorzolamid",
+      "k": "medikament",
+      "r": [
+        "glauk"
+      ],
+      "u": [
+        "Trusopt",
+        "Cosopt"
+      ],
+      "q": [
+        "dc_dorzolamid"
+      ]
+    },
+    {
+      "b": "Brinzolamid",
+      "k": "medikament",
+      "r": [
+        "glauk"
+      ],
+      "u": [
+        "Azopt"
+      ],
+      "q": [
+        "dc_brinzolamid"
+      ]
+    },
+    {
+      "b": "Brimonidin",
+      "k": "medikament",
+      "r": [
+        "glauk"
+      ],
+      "u": [
+        "Alphagan"
+      ],
+      "q": [
+        "dc_brimonidin"
+      ]
+    },
+    {
+      "b": "Pilocarpin",
+      "k": "medikament",
+      "r": [
+        "glauk"
+      ],
+      "u": [
+        "Pilocarpin-Tropfen",
+        "Spersacarpin"
+      ],
+      "q": [
+        "dc_pilocarpin"
+      ]
+    },
+    {
+      "b": "Acetazolamid",
+      "k": "medikament",
+      "r": [
+        "glauk"
+      ],
+      "u": [
+        "Diamox",
+        "Glaupax"
+      ],
+      "q": [
+        "dc_acetazolamid"
+      ]
+    },
+    {
+      "b": "Konservierungsmittelfreie Augentropfen",
+      "k": "medikament",
+      "r": [
+        "trocken"
+      ],
+      "u": [
+        "ohne Konservierungsmittel",
+        "Einzeldosen",
+        "EDO"
+      ],
+      "q": [
+        "dc_benzalkoniumchlorid"
+      ]
+    },
+    {
+      "b": "Benzalkoniumchlorid",
+      "k": "material",
+      "r": [
+        "glauk"
+      ],
+      "u": [
+        "Konservierungsstoff"
+      ],
+      "a": [
+        "BAK"
+      ],
+      "q": [
+        "dc_benzalkoniumchlorid"
+      ]
+    },
+    {
+      "b": "Trockenes Auge",
+      "k": "erkrankung",
+      "r": [
+        "trocken"
+      ],
+      "u": [
+        "trockene Augen",
+        "Sicca-Syndrom",
+        "Keratokonjunktivitis sicca"
+      ],
+      "q": [
+        "katalog",
+        "dc_keratoconjunctivitis_sicca"
+      ]
+    },
+    {
+      "b": "Bildschirmbeschwerden",
+      "k": "symptom",
+      "r": [
+        "trocken"
+      ],
+      "u": [
+        "Office-Eye"
+      ],
+      "q": [
+        "katalog",
+        "dc_asthenopie"
+      ]
+    },
+    {
+      "b": "Benetzungsmittel",
+      "k": "medikament",
+      "r": [
+        "trocken"
+      ],
+      "u": [
+        "Tränenersatzmittel",
+        "künstliche Tränen",
+        "Hyaluron-Tropfen"
+      ],
+      "q": [
+        "dc_tranenersatzmittel"
+      ]
+    },
+    {
+      "b": "Hyaluronsäure-Augentropfen",
+      "k": "medikament",
+      "r": [
+        "trocken"
+      ],
+      "u": [
+        "Hylo-Comod",
+        "Hyaluron-Tropfen"
+      ],
+      "q": [
+        "dc_hyaluronsaure"
+      ]
+    },
+    {
+      "b": "Ciclosporin-Augentropfen",
+      "k": "medikament",
+      "r": [
+        "trocken"
+      ],
+      "u": [
+        "Ikervis"
+      ],
+      "q": [
+        "dc_ciclosporin"
+      ]
+    },
+    {
+      "b": "Blepharitis",
+      "k": "erkrankung",
+      "r": [
+        "trocken"
+      ],
+      "u": [
+        "Lidrandentzündung"
+      ],
+      "q": [
+        "katalog",
+        "dc_blepharitis"
+      ]
+    },
+    {
+      "b": "Meibom-Drüsen-Dysfunktion",
+      "k": "erkrankung",
+      "r": [
+        "trocken"
+      ],
+      "a": [
+        "MGD"
+      ],
+      "q": [
+        "ukf_glossar",
+        "dc_meibom_druse"
+      ]
+    },
+    {
+      "b": "Lidrandhygiene",
+      "k": "behandlung",
+      "r": [
+        "trocken"
+      ],
+      "u": [
+        "Lidpflege",
+        "warme Kompressen",
+        "Lidmassage"
+      ],
+      "q": [
+        "dc_blepharitis"
+      ]
+    },
+    {
+      "b": "Punctum Plug",
+      "k": "behandlung",
+      "r": [
+        "trocken"
+      ],
+      "u": [
+        "Plugs"
+      ],
+      "q": [
+        "dc_tranenpunktchen",
+        "dc_keratoconjunctivitis_sicca"
+      ]
+    },
+    {
+      "b": "Hordeolum",
+      "k": "erkrankung",
+      "r": [
+        "vabs"
+      ],
+      "u": [
+        "Gerstenkorn"
+      ],
+      "q": [
+        "dc_hordeolum"
+      ]
+    },
+    {
+      "b": "Chalazion",
+      "k": "erkrankung",
+      "r": [
+        "vabs"
+      ],
+      "u": [
+        "Hagelkorn"
+      ],
+      "q": [
+        "dc_chalazion"
+      ]
+    },
+    {
+      "b": "Konjunktivitis",
+      "k": "erkrankung",
+      "r": [
+        "vabs"
+      ],
+      "u": [
+        "Bindehautentzündung",
+        "rote Augen"
+      ],
+      "q": [
+        "dc_konjunktivitis"
+      ]
+    },
+    {
+      "b": "Allergische Konjunktivitis",
+      "k": "erkrankung",
+      "r": [
+        "vabs"
+      ],
+      "u": [
+        "Augenallergie"
+      ],
+      "q": [
+        "dc_konjunktivitis"
+      ]
+    },
+    {
+      "b": "Hyposphagma",
+      "k": "befund",
+      "r": [
+        "vabs"
+      ],
+      "u": [
+        "blutunterlaufenes Auge"
+      ],
+      "q": [
+        "dc_hyposphagma"
+      ]
+    },
+    {
+      "b": "Pinguecula",
+      "k": "befund",
+      "r": [
+        "vabs"
+      ],
+      "u": [
+        "Lidspaltenfleck"
+      ],
+      "q": [
+        "dc_pinguecula"
+      ]
+    },
+    {
+      "b": "Pterygium",
+      "k": "erkrankung",
+      "r": [
+        "vabs"
+      ],
+      "u": [
+        "Flügelfell"
+      ],
+      "q": [
+        "dc_pterygium"
+      ]
+    },
+    {
+      "b": "Keratitis",
+      "k": "erkrankung",
+      "r": [
+        "vabs"
+      ],
+      "u": [
+        "Hornhautentzündung"
+      ],
+      "q": [
+        "dc_keratitis"
+      ]
+    },
+    {
+      "b": "Hornhauterosion",
+      "k": "erkrankung",
+      "r": [
+        "vabs"
+      ],
+      "u": [
+        "Kratzer auf der Hornhaut",
+        "Hornhautverletzung"
+      ],
+      "q": [
+        "dc_erosio_corneae"
+      ]
+    },
+    {
+      "b": "Keratokonus",
+      "k": "erkrankung",
+      "r": [
+        "seh"
+      ],
+      "u": [
+        "Kegelhornhaut"
+      ],
+      "q": [
+        "dc_keratokonus"
+      ]
+    },
+    {
+      "b": "Uveitis",
+      "k": "erkrankung",
+      "r": [
+        "vabs"
+      ],
+      "u": [
+        "Regenbogenhautentzündung"
+      ],
+      "q": [
+        "dc_uveitis"
+      ]
+    },
+    {
+      "b": "Iritis",
+      "k": "erkrankung",
+      "r": [
+        "vabs"
+      ],
+      "u": [
+        "Regenbogenhautentzündung"
+      ],
+      "q": [
+        "dc_iritis"
+      ]
+    },
+    {
+      "b": "Ektropium",
+      "k": "erkrankung",
+      "r": [
+        "vabs"
+      ],
+      "q": [
+        "dc_ektropium"
+      ]
+    },
+    {
+      "b": "Entropium",
+      "k": "erkrankung",
+      "r": [
+        "vabs"
+      ],
+      "q": [
+        "dc_entropium"
+      ]
+    },
+    {
+      "b": "Ptosis",
+      "k": "erkrankung",
+      "r": [
+        "vabs"
+      ],
+      "u": [
+        "hängendes Oberlid",
+        "Schlupflid"
+      ],
+      "q": [
+        "dc_ptosis"
+      ]
+    },
+    {
+      "b": "Dermatochalasis",
+      "k": "erkrankung",
+      "r": [
+        "vabs"
+      ],
+      "u": [
+        "Schlupflider",
+        "Schlupflid"
+      ],
+      "q": [
+        "dc_dermatochalasis"
+      ]
+    },
+    {
+      "b": "Blepharoplastik",
+      "k": "behandlung",
+      "r": [
+        "vabs"
+      ],
+      "u": [
+        "Lidstraffung"
+      ],
+      "q": [
+        "dc_blepharoplastik"
+      ]
+    },
+    {
+      "b": "Xanthelasmen",
+      "k": "erkrankung",
+      "r": [
+        "vabs"
+      ],
+      "q": [
+        "dc_xanthelasma"
+      ]
+    },
+    {
+      "b": "Dakryozystitis",
+      "k": "erkrankung",
+      "r": [
+        "vabs"
+      ],
+      "u": [
+        "Tränensackentzündung"
+      ],
+      "q": [
+        "dc_dakryozystitis"
+      ]
+    },
+    {
+      "b": "Riesenzellarteriitis",
+      "k": "erkrankung",
+      "r": [
+        "erst"
+      ],
+      "u": [
+        "Arteriitis temporalis",
+        "Horton"
+      ],
+      "q": [
+        "dc_riesenzellarteriitis"
+      ]
+    },
+    {
+      "b": "Anteriore ischämische Optikusneuropathie",
+      "k": "erkrankung",
+      "r": [
+        "erst"
+      ],
+      "a": [
+        "AION"
+      ],
+      "q": [
+        "dc_anteriore_ischamische_optikusneuropathie"
+      ]
+    },
+    {
+      "b": "Optikusneuritis",
+      "k": "erkrankung",
+      "r": [
+        "erst"
+      ],
+      "u": [
+        "Sehnerventzündung",
+        "Retrobulbärneuritis"
+      ],
+      "q": [
+        "dc_neuritis_nervi_optici"
+      ]
+    },
+    {
+      "b": "Stauungspapille",
+      "k": "befund",
+      "r": [
+        "erst"
+      ],
+      "q": [
+        "dc_stauungspapille"
+      ]
+    },
+    {
+      "b": "Migräne mit Aura",
+      "k": "erkrankung",
+      "r": [
+        "erst"
+      ],
+      "u": [
+        "Augenmigräne",
+        "Flimmern",
+        "Flimmerskotom"
+      ],
+      "q": [
+        "dc_flimmerskotom"
+      ]
+    },
+    {
+      "b": "Erstuntersuchung Auge",
+      "k": "diagnostik",
+      "r": [
+        "erst"
+      ],
+      "u": [
+        "Erstvorstellung",
+        "Augencheck"
+      ],
+      "q": [
+        "katalog"
+      ]
+    },
+    {
+      "b": "Zweitmeinung Auge",
+      "k": "behandlung",
+      "r": [
+        "erst"
+      ],
+      "u": [
+        "Zweitmeinung",
+        "zweite Meinung"
+      ],
+      "q": [
+        "katalog",
+        "dc_zweitmeinung"
+      ]
+    },
+    {
+      "b": "Brillenwert-Kontrolle",
+      "k": "diagnostik",
+      "r": [
+        "seh"
+      ],
+      "u": [
+        "neue Brille"
+      ],
+      "q": [
+        "katalog",
+        "dc_refraktion"
+      ]
+    },
+    {
+      "b": "Refraktive Chirurgie",
+      "k": "behandlung",
+      "r": [
+        "seh"
+      ],
+      "u": [
+        "Augenlasern",
+        "Augen lasern"
+      ],
+      "q": [
+        "dc_refraktive_chirurgie"
+      ]
+    },
+    {
+      "b": "LASIK",
+      "k": "behandlung",
+      "r": [
+        "seh"
+      ],
+      "u": [
+        "Augenlasern",
+        "Lasik"
+      ],
+      "q": [
+        "dc_lasik"
+      ]
+    },
+    {
+      "b": "PRK",
+      "k": "behandlung",
+      "r": [
+        "seh"
+      ],
+      "u": [
+        "Oberflächenlaser"
+      ],
+      "q": [
+        "wp_photorefraktive_keratektomie"
+      ]
+    },
+    {
+      "b": "Phake Intraokularlinse",
+      "k": "behandlung",
+      "r": [
+        "seh"
+      ],
+      "u": [
+        "implantierbare Kontaktlinse",
+        "ICL"
+      ],
+      "q": [
+        "wp_intraokularlinse"
+      ]
+    },
+    {
+      "b": "Myopiekontrolle",
+      "k": "behandlung",
+      "r": [
+        "kinder"
+      ],
+      "u": [
+        "Myopie-Management"
+      ],
+      "q": [
+        "wp_myopie"
+      ]
+    },
+    {
+      "b": "Atropin",
+      "k": "medikament",
+      "r": [
+        "kinder"
+      ],
+      "u": [
+        "Atropin-Augentropfen"
+      ],
+      "q": [
+        "dc_atropin"
+      ]
+    },
+    {
+      "b": "Cyclopentolat",
+      "k": "medikament",
+      "r": [
+        "kinder"
+      ],
+      "u": [
+        "Zyklolat",
+        "Cyclopentolat-Tropfen"
+      ],
+      "q": [
+        "dc_cyclopentolat"
+      ]
+    },
+    {
+      "b": "Oxybuprocain",
+      "k": "medikament",
+      "r": [
+        "vabs"
+      ],
+      "u": [
+        "Betäubungstropfen",
+        "Novesine",
+        "Conjuncain"
+      ],
+      "q": [
+        "dc_oxybuprocain"
+      ]
+    },
+    {
+      "b": "Proxymetacain",
+      "k": "medikament",
+      "r": [
+        "vabs"
+      ],
+      "u": [
+        "Betäubungstropfen",
+        "Proparakain-POS"
+      ],
+      "q": [
+        "dc_proxymetacain"
+      ]
+    },
+    {
+      "b": "Fluorescein",
+      "k": "medikament",
+      "r": [
+        "ivom"
+      ],
+      "u": [
+        "Farbstoff"
+      ],
+      "q": [
+        "dc_fluorescein"
+      ]
+    },
+    {
+      "b": "Antibiotische Augentropfen",
+      "k": "medikament",
+      "r": [
+        "vabs"
+      ],
+      "u": [
+        "Antibiotika-Tropfen",
+        "Floxal",
+        "Ofloxacin"
+      ],
+      "q": [
+        "dc_ofloxacin"
+      ]
+    },
+    {
+      "b": "Gentamicin-Augensalbe",
+      "k": "medikament",
+      "r": [
+        "vabs"
+      ],
+      "u": [
+        "Refobacin",
+        "Gentamicin-POS"
+      ],
+      "q": [
+        "dc_gentamicin"
+      ]
+    },
+    {
+      "b": "Dexamethason-Augentropfen",
+      "k": "medikament",
+      "r": [
+        "kat"
+      ],
+      "u": [
+        "Kortisontropfen",
+        "Dexa-Tropfen",
+        "Isopto-Dex",
+        "Dexagel"
+      ],
+      "q": [
+        "dc_dexamethason"
+      ]
+    },
+    {
+      "b": "Prednisolonacetat-Augentropfen",
+      "k": "medikament",
+      "r": [
+        "kat"
+      ],
+      "u": [
+        "Inflanefran",
+        "Predforte",
+        "Kortisontropfen"
+      ],
+      "q": [
+        "dc_prednisolon"
+      ]
+    },
+    {
+      "b": "Nepafenac",
+      "k": "medikament",
+      "r": [
+        "kat"
+      ],
+      "u": [
+        "Nevanac"
+      ],
+      "q": [
+        "pw_nepafenac"
+      ]
+    },
+    {
+      "b": "Bromfenac",
+      "k": "medikament",
+      "r": [
+        "kat"
+      ],
+      "u": [
+        "Yellox"
+      ],
+      "q": [
+        "dc_bromfenac"
+      ]
+    },
+    {
+      "b": "Ketotifen",
+      "k": "medikament",
+      "r": [
+        "vabs"
+      ],
+      "u": [
+        "Zaditen ophtha",
+        "Allergietropfen"
+      ],
+      "q": [
+        "dc_ketotifen"
+      ]
+    },
+    {
+      "b": "Azelastin",
+      "k": "medikament",
+      "r": [
+        "vabs"
+      ],
+      "u": [
+        "Allergodil",
+        "Vividrin akut",
+        "Allergietropfen"
+      ],
+      "q": [
+        "dc_azelastin"
+      ]
+    },
+    {
+      "b": "Olopatadin",
+      "k": "medikament",
+      "r": [
+        "vabs"
+      ],
+      "u": [
+        "Opatanol"
+      ],
+      "q": [
+        "dc_olopatadin"
+      ]
+    },
+    {
+      "b": "Aciclovir-Augensalbe",
+      "k": "medikament",
+      "r": [
+        "vabs"
+      ],
+      "u": [
+        "Zovirax Augensalbe"
+      ],
+      "q": [
+        "dc_aciclovir"
+      ]
+    },
+    {
+      "b": "Augensalbe",
+      "k": "material",
+      "r": [
+        "vabs"
+      ],
+      "u": [
+        "Bepanthen Augensalbe"
+      ],
+      "q": [
+        "dc_augensalbe"
+      ]
+    },
+    {
+      "b": "Augentropfen",
+      "k": "material",
+      "r": [
+        "erst"
+      ],
+      "u": [
+        "Tropfen",
+        "Augentropfen"
+      ],
+      "q": [
+        "dc_augentropfen"
+      ]
+    },
+    {
+      "b": "Uhrglasverband",
+      "k": "material",
+      "r": [
+        "vabs"
+      ],
+      "u": [
+        "Uhrglas"
+      ],
+      "q": [
+        "dc_uhrglasverband"
+      ]
+    },
+    {
+      "b": "Augenklappe",
+      "k": "material",
+      "r": [
+        "kinder"
+      ],
+      "u": [
+        "Pflaster"
+      ],
+      "q": [
+        "dc_amblyopie",
+        "dc_okklusion"
+      ]
+    },
+    {
+      "b": "Spaltlampe",
+      "k": "instrument",
+      "r": [
+        "erst"
+      ],
+      "q": [
+        "dc_spaltlampe"
+      ]
+    },
+    {
+      "b": "Tonometer",
+      "k": "instrument",
+      "r": [
+        "glauk"
+      ],
+      "u": [
+        "Luftpuster"
+      ],
+      "q": [
+        "dc_tonometer"
+      ]
+    },
+    {
+      "b": "Ophthalmoskop",
+      "k": "instrument",
+      "r": [
+        "netz"
+      ],
+      "u": [
+        "Augenspiegel"
+      ],
+      "q": [
+        "dc_ophthalmoskop"
+      ]
+    },
+    {
+      "b": "Funduslupe",
+      "k": "instrument",
+      "r": [
+        "netz"
+      ],
+      "u": [
+        "90-Dioptrien-Lupe"
+      ],
+      "q": [
+        "dc_ophthalmoskopie"
+      ]
+    },
+    {
+      "b": "Autorefraktometer",
+      "k": "instrument",
+      "r": [
+        "seh"
+      ],
+      "u": [
+        "Autorefraktor"
+      ],
+      "q": [
+        "dc_autorefraktometer"
+      ]
+    },
+    {
+      "b": "Phoropter",
+      "k": "instrument",
+      "r": [
+        "seh"
+      ],
+      "q": [
+        "wp_phoropter"
+      ]
+    },
+    {
+      "b": "Lidsperrer",
+      "k": "instrument",
+      "r": [
+        "ivom"
+      ],
+      "u": [
+        "Augenlidsperrer"
+      ],
+      "q": [
+        "dc_lidsperrer"
+      ]
+    },
+    {
+      "b": "Diabetes mellitus",
+      "k": "erkrankung",
+      "r": [
+        "netz"
+      ],
+      "u": [
+        "Zucker",
+        "Diabetes"
+      ],
+      "a": [
+        "DM"
+      ],
+      "q": [
+        "dc_diabetes_mellitus"
+      ]
+    },
+    {
+      "b": "HbA1c",
+      "k": "diagnostik",
+      "r": [
+        "netz"
+      ],
+      "u": [
+        "Langzeitzucker"
+      ],
+      "a": [
+        "HbA1c"
+      ],
+      "q": [
+        "dc_hba1c"
+      ]
+    },
+    {
+      "b": "Arterielle Hypertonie",
+      "k": "erkrankung",
+      "r": [
+        "netz"
+      ],
+      "u": [
+        "Bluthochdruck",
+        "hoher Blutdruck"
+      ],
+      "q": [
+        "dc_arterielle_hypertonie"
+      ]
+    },
+    {
+      "b": "Antikoagulation",
+      "k": "medikament",
+      "r": [
+        "ivom"
+      ],
+      "u": [
+        "Blutverdünner",
+        "Blutverdünnung"
+      ],
+      "q": [
+        "dc_antikoagulation"
+      ]
+    },
+    {
+      "b": "Lagophthalmus",
+      "k": "befund",
+      "r": [
+        "vabs"
+      ],
+      "q": [
+        "dc_lagophthalmus"
+      ]
+    },
+    {
+      "b": "Nystagmus",
+      "k": "befund",
+      "r": [
+        "kinder"
+      ],
+      "u": [
+        "Augenzittern"
+      ],
+      "q": [
+        "dc_nystagmus"
+      ]
+    },
+    {
+      "b": "Anisokorie",
+      "k": "befund",
+      "r": [
+        "erst"
+      ],
+      "q": [
+        "dc_anisokorie"
+      ]
+    },
+    {
+      "b": "Exophthalmus",
+      "k": "befund",
+      "r": [
+        "erst"
+      ],
+      "u": [
+        "hervortretende Augen"
+      ],
+      "q": [
+        "dc_exophthalmus"
+      ]
+    },
+    {
+      "b": "Endokrine Orbitopathie",
+      "k": "erkrankung",
+      "r": [
+        "erst"
+      ],
+      "u": [
+        "Basedow-Augen"
+      ],
+      "a": [
+        "EO"
+      ],
+      "q": [
+        "dc_endokrine_orbitopathie"
+      ]
+    },
+    {
+      "b": "Farbsehschwäche",
+      "k": "erkrankung",
+      "r": [
+        "seh"
+      ],
+      "u": [
+        "Rot-Grün-Schwäche",
+        "Farbenblindheit"
+      ],
+      "q": [
+        "dc_farbsinnstorung",
+        "dc_rot_grun_schwache"
+      ]
+    },
+    {
+      "b": "Ishihara-Tafeln",
+      "k": "diagnostik",
+      "r": [
+        "seh"
+      ],
+      "u": [
+        "Farbtafeln"
+      ],
+      "q": [
+        "dc_ishihara_tafel"
+      ]
+    },
+    {
+      "b": "Nachtblindheit",
+      "k": "symptom",
+      "r": [
+        "seh"
+      ],
+      "a": [
+        "Hemeralopie"
+      ],
+      "q": [
+        "dc_nachtblindheit"
+      ]
+    },
+    {
+      "b": "Blendempfindlichkeit",
+      "k": "symptom",
+      "r": [
+        "kat"
+      ],
+      "u": [
+        "Blendung",
+        "Halos"
+      ],
+      "q": [
+        "wp_blendung",
+        "dc_halo"
+      ]
+    },
+    {
+      "b": "Cover-Test",
+      "k": "diagnostik",
+      "r": [
+        "kinder"
+      ],
+      "u": [
+        "Abdecktest"
+      ],
+      "q": [
+        "dc_abdecktest"
+      ]
+    },
+    {
+      "b": "ohne Befund",
+      "k": "abkuerzung",
+      "r": [
+        "anat"
+      ],
+      "u": [
+        "unauffällig",
+        "o. B."
+      ],
+      "a": [
+        "o.B."
+      ],
+      "q": [
+        "dc_ohne_befund"
+      ]
+    },
+    {
+      "b": "Zustand nach",
+      "k": "abkuerzung",
+      "r": [
+        "anat"
+      ],
+      "u": [
+        "Z. n."
+      ],
+      "a": [
+        "Z.n."
+      ],
+      "q": [
+        "dc_zustand_nach"
+      ]
+    },
+    {
+      "b": "Verdacht auf",
+      "k": "abkuerzung",
+      "r": [
+        "anat"
+      ],
+      "a": [
+        "V.a."
+      ],
+      "q": [
+        "dc_verdacht_auf"
+      ]
+    },
+    {
+      "b": "Differentialdiagnose",
+      "k": "abkuerzung",
+      "r": [
+        "anat"
+      ],
+      "a": [
+        "DD"
+      ],
+      "q": [
+        "dc_differentialdiagnose"
+      ]
+    },
+    {
+      "b": "Anamnese",
+      "k": "abkuerzung",
+      "r": [
+        "anat"
+      ],
+      "u": [
+        "Vorgeschichte"
+      ],
+      "q": [
+        "dc_anamnese"
+      ]
+    },
+    {
+      "b": "Rezidiv",
+      "k": "befund",
+      "r": [
+        "anat"
+      ],
+      "u": [
+        "wiedergekommen",
+        "Rückfall"
+      ],
+      "q": [
+        "dc_rezidiv"
+      ]
+    },
+    {
+      "b": "Arbeitsunfähigkeitsbescheinigung",
+      "k": "abkuerzung",
+      "r": [
+        "erst"
+      ],
+      "u": [
+        "Krankschreibung",
+        "gelber Schein"
+      ],
+      "a": [
+        "AU"
+      ],
+      "q": [
+        "dc_arbeitsunfahigkeitsbescheinigung"
+      ]
+    },
+    {
+      "b": "Überweisung",
+      "k": "abkuerzung",
+      "r": [
+        "erst"
+      ],
+      "u": [
+        "Überweisungsschein"
+      ],
+      "q": [
+        "dc_uberweisung"
+      ]
+    },
+    {
+      "b": "Tensio",
+      "k": "abkuerzung",
+      "r": [
+        "glauk"
+      ],
+      "u": [
+        "Augendruck",
+        "Druck"
+      ],
+      "a": [
+        "Tensio"
+      ],
+      "q": [
+        "ukf_glossar",
+        "dc_augeninnendruck"
+      ]
+    },
+    {
+      "b": "Intravitreale operative Medikamenteneingabe",
+      "k": "abkuerzung",
+      "r": [
+        "ivom"
+      ],
+      "u": [
+        "IVOM"
+      ],
+      "a": [
+        "IVOM"
+      ],
+      "q": [
+        "ukf_glossar"
+      ]
+    },
+    {
+      "b": "Hornhauttransplantation",
+      "k": "behandlung",
+      "r": [
+        "vabs"
+      ],
+      "u": [
+        "Keratoplastik"
+      ],
+      "a": [
+        "PKP",
+        "DMEK"
+      ],
+      "q": [
+        "ukf_glossar"
+      ]
+    },
+    {
+      "b": "Crosslinking",
+      "k": "behandlung",
+      "r": [
+        "seh"
+      ],
+      "u": [
+        "Vernetzungsbehandlung"
+      ],
+      "a": [
+        "CXL"
+      ],
+      "q": [
+        "ukf_glossar"
+      ]
+    },
+    {
+      "b": "Elektroretinogramm",
+      "k": "diagnostik",
+      "r": [
+        "netz"
+      ],
+      "a": [
+        "ERG"
+      ],
+      "q": [
+        "ukf_glossar"
+      ]
+    },
+    {
+      "b": "Visuell evozierte Potentiale",
+      "k": "diagnostik",
+      "r": [
+        "erst"
+      ],
+      "a": [
+        "VEP"
+      ],
+      "q": [
+        "ukf_glossar"
+      ]
+    },
+    {
+      "b": "Retinopathia praematurorum",
+      "k": "erkrankung",
+      "r": [
+        "kinder"
+      ],
+      "u": [
+        "Frühgeborenenretinopathie"
+      ],
+      "a": [
+        "ROP"
+      ],
+      "q": [
+        "ukf_glossar"
+      ]
+    },
+    {
+      "b": "Kryokoagulation",
+      "k": "behandlung",
+      "r": [
+        "netz"
+      ],
+      "u": [
+        "Vereisung"
+      ],
+      "q": [
+        "ukf_glossar"
+      ]
+    },
+    {
+      "b": "Kammerwinkelchirurgie",
+      "k": "behandlung",
+      "r": [
+        "glauk"
+      ],
+      "q": [
+        "ukf_glossar"
+      ]
+    },
+    {
+      "b": "Glaukomimplantat",
+      "k": "material",
+      "r": [
+        "glauk"
+      ],
+      "u": [
+        "Baerveldt-Implantat"
+      ],
+      "q": [
+        "ukf_glossar"
+      ]
+    },
+    {
+      "b": "Tropfanästhesie",
+      "k": "behandlung",
+      "r": [
+        "kat"
+      ],
+      "u": [
+        "Betäubung mit Tropfen"
+      ],
+      "q": [
+        "ukf_glossar"
+      ]
+    },
+    {
+      "b": "Retrobulbäranästhesie",
+      "k": "behandlung",
+      "r": [
+        "kat"
+      ],
+      "u": [
+        "Spritze hinter das Auge"
+      ],
+      "q": [
+        "ukf_glossar"
+      ]
+    },
+    {
+      "b": "Rhexis",
+      "k": "befund",
+      "r": [
+        "kat"
+      ],
+      "u": [
+        "Kapselöffnung"
+      ],
+      "q": [
+        "ukf_glossar"
+      ]
+    },
+    {
+      "b": "Kapselsack",
+      "k": "anatomie",
+      "r": [
+        "kat"
+      ],
+      "u": [
+        "Linsenkapselsack"
+      ],
+      "q": [
+        "ukf_glossar"
+      ]
+    },
+    {
+      "b": "Descemetmembran",
+      "k": "anatomie",
+      "r": [
+        "vabs"
+      ],
+      "q": [
+        "ukf_glossar"
+      ]
+    },
+    {
+      "b": "Hornhautendothel",
+      "k": "anatomie",
+      "r": [
+        "vabs"
+      ],
+      "u": [
+        "Hornhautinnenschicht"
+      ],
+      "a": [
+        "Endothel"
+      ],
+      "q": [
+        "ukf_glossar"
+      ]
+    },
+    {
+      "b": "Fuchs-Endotheldystrophie",
+      "k": "erkrankung",
+      "r": [
+        "vabs"
+      ],
+      "u": [
+        "Fuchssche Endotheldystrophie"
+      ],
+      "q": [
+        "ukf_glossar"
+      ]
+    },
+    {
+      "b": "Excimerlaser",
+      "k": "instrument",
+      "r": [
+        "seh"
+      ],
+      "q": [
+        "ukf_glossar"
+      ]
+    },
+    {
+      "b": "Sklerallinse",
+      "k": "material",
+      "r": [
+        "seh"
+      ],
+      "q": [
+        "ukf_glossar"
+      ]
+    }
+  ],
+  "praxissprache": {
+    "hinweis": "So sprechen Augenärztinnen und Augenärzte im Gespräch und beim Diktat. Das Sprachmodell soll das verstehen und im Transkript den Fachbegriff bzw. das Kürzel richtig setzen. Beispiele aus den Einträgen abgeleitet, Durchsicht durch die Praxis steht aus.",
+    "regeln": [
+      "Seitenangaben: „rechts“/„RA“/„OD“ = rechtes Auge, „links“/„LA“/„OS“ = linkes Auge, „beidseits“/„BA“/„OU“ = beide Augen. Werte werden oft paarweise genannt, rechts zuerst („null Komma acht zu eins Komma null“ = RA 0,8, LA 1,0).",
+      "Visus wird als Dezimalzahl gesprochen („null Komma acht“, „eins Komma null“, „volle Sehschärfe“); „sc“ = ohne Korrektur (sine correctione), „cc“ = mit Korrektur (cum correctione). Sehr schlechter Visus: „Fingerzählen“ (FZ), „Handbewegungen“ (HBW), „Lichtschein“.",
+      "Refraktion in Dioptrien: „minus zwei Komma fünf“ = Sphäre −2,5 dpt; „Zylinder minus null Komma fünf Achse hundertachtzig“ = cyl −0,5 A 180°; „Addition plus zwei“ = Nahzusatz +2,0 dpt. Reihenfolge sph / cyl / Achse.",
+      "Augendruck heißt „Tensio“ oder „Druck“ und wird in mmHg ohne Einheit gesagt („Tensio sechzehn zu siebzehn“ = rechts 16, links 17 mmHg); „AT“ = Applanationstonometrie, „NCT“ = Luftstoß.",
+      "„Weittropfen“ oder „in Mydriasis“ = Pupillen medikamentös erweitert für die Fundusuntersuchung; „Fundus“ = Augenhintergrund; „SL“ = Spaltlampe.",
+      "Gesprochene Kürzel: OCT, IVOM, AMD (trocken/feucht), DMÖ, PDR/NPDR, ZVV/VAV, IOL/HKL, Phako, YAG, SLT, GF (Gesichtsfeld), CDR (Cup-Disc-Ratio, z. B. „C/D null Komma sechs“), Pachy.",
+      "Handelsnamen stehen oft für den Wirkstoff („Eylea“, „Lucentis“, „Vabysmo“, „Xalatan“, „Cosopt“); so übernehmen, wie gesagt, aber richtig schreiben."
+    ],
+    "pruefaelle": [
+      {
+        "gesagt": "Visus rechts cc null Komma acht, links eins Komma null",
+        "gemeint": "Sehschärfe mit Korrektur: rechtes Auge 0,8, linkes Auge 1,0"
+      },
+      {
+        "gesagt": "Refraktion rechts minus zwei Komma fünf, Zylinder minus null Komma fünf, Achse hundertachtzig",
+        "gemeint": "Rechtes Auge: sph −2,50 dpt, cyl −0,50 dpt, Achse 180°"
+      },
+      {
+        "gesagt": "Add plus zwei für die Lesebrille",
+        "gemeint": "Nahzusatz (Addition) +2,0 dpt für die Nahbrille"
+      },
+      {
+        "gesagt": "Tensio sechzehn zu achtzehn, Pachy normal",
+        "gemeint": "Augeninnendruck rechts 16, links 18 mmHg; Hornhautdicke (Pachymetrie) im Normbereich"
+      },
+      {
+        "gesagt": "wir tropfen weit und schauen in den Fundus",
+        "gemeint": "Pupillenerweiterung mit Mydriatikum, anschließend Funduskopie (Augenhintergrund)"
+      },
+      {
+        "gesagt": "Papille randscharf, C/D null Komma drei, Makula ohne Befund",
+        "gemeint": "Sehnervenkopf scharf begrenzt, Cup-Disc-Ratio 0,3, Makula unauffällig"
+      },
+      {
+        "gesagt": "feuchte AMD links, wir machen drei IVOMs mit Eylea im Monatsabstand",
+        "gemeint": "Neovaskuläre altersbedingte Makuladegeneration am linken Auge; drei intravitreale Injektionen Aflibercept im Abstand von vier Wochen"
+      },
+      {
+        "gesagt": "OCT zeigt intraretinale Flüssigkeit, DMÖ rechts",
+        "gemeint": "Optische Kohärenztomographie mit intraretinaler Flüssigkeit; diabetisches Makulaödem rechtes Auge"
+      },
+      {
+        "gesagt": "Katarakt beidseits, rechts zuerst Phako mit HKL",
+        "gemeint": "Grauer Star an beiden Augen; Operation zuerst rechts per Phakoemulsifikation mit Hinterkammerlinse"
+      },
+      {
+        "gesagt": "Nachstar links, YAG machen wir nächste Woche",
+        "gemeint": "Nachstar (Cataracta secundaria) linkes Auge; YAG-Laser-Kapsulotomie in der nächsten Woche"
+      },
+      {
+        "gesagt": "Gesichtsfeld zeigt bogenförmigen Ausfall, OCT Nervenfaserschicht ausgedünnt, POWG",
+        "gemeint": "Perimetrie mit bogenförmigem Gesichtsfelddefekt, verminderte retinale Nervenfaserschicht im OCT; primäres Offenwinkelglaukom"
+      },
+      {
+        "gesagt": "Druck zu hoch unter Latanoprost, wir nehmen Cosopt dazu",
+        "gemeint": "Augeninnendruck unter Latanoprost nicht ausreichend gesenkt; zusätzlich Dorzolamid/Timolol"
+      },
+      {
+        "gesagt": "Blitze und Mouches, hintere Glaskörperabhebung, kein Foramen",
+        "gemeint": "Photopsien und Glaskörpertrübungen; hintere Glaskörperabhebung ohne Netzhautloch"
+      },
+      {
+        "gesagt": "Foramen bei zwei Uhr, wir lasern das heute ab",
+        "gemeint": "Netzhautloch bei 2 Uhr, Laserkoagulation (Abriegelung) heute"
+      },
+      {
+        "gesagt": "Schirmer unter fünf, Sicca, Hylo-Comod und Lidrandhygiene",
+        "gemeint": "Schirmer-Test unter 5 mm, trockenes Auge; Hyaluronsäure-Tränenersatz und Lidrandhygiene"
+      }
+    ]
+  }
+}

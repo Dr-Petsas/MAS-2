@@ -1,0 +1,7172 @@
+{
+  "specialtyKey": "orthopaedie",
+  "specialtyNameDe": "Orthopädie und Unfallchirurgie",
+  "version": 1,
+  "stand": "2026-12-09",
+  "hinweis": "Erster Stand. Einträge aus den genannten Quellen zusammengestellt (überwiegend DocCheck Flexikon, ergänzt um AWMF, AMBOSS, gesund.bund.de und Patienteninformationen von Kliniken); belegbare Inhalte der Altdatei MAS-2 knowledge/orthopaedie.json sind übernommen. Fachliche Durchsicht durch eine Orthopädin/einen Orthopäden steht aus. Keine Gebühren, keine Positionen, keine Dosierungen.",
+  "quellen": {
+    "katalog": {
+      "titel": "Pickadoc Fachkatalog Orthopädie (Besuchsgründe)",
+      "url": "docgendaweb/functions/src/data/landingpages-catalog/orthopaedie.json"
+    },
+    "kar_asd": {
+      "titel": "Klinik am Ring Köln, Patienteninformation arthroskopische subakromiale Dekompression",
+      "url": "https://www.Klinik-am-ring.de/site/assets/files/2122/asd.pdf"
+    },
+    "kliniken_koeln_imp": {
+      "titel": "Kliniken der Stadt Köln, Patienteninformation Impingementsyndrom",
+      "url": "https://www.kliniken-koeln.de/upload/1__Impingementsyndrom_3931.pdf"
+    },
+    "kar_rmnaht": {
+      "titel": "Klinik am Ring Köln, Patienteninformation Rotatorenmanschettennaht",
+      "url": "https://www.Klinik-am-ring.de/site/assets/files/2137/rotatorenmanschettennaht.pdf"
+    },
+    "awmf_rm": {
+      "titel": "AWMF S2k-Leitlinie Rotatorenmanschettenruptur (187-055k, 2025)",
+      "url": "https://register.awmf.org/assets/guidelines/187-055k_S2k_Rotatorenmanschettenruptur_2025-07.pdf"
+    },
+    "bund_kts": {
+      "titel": "gesund.bund.de, Karpaltunnelsyndrom",
+      "url": "https://gesund.bund.de/karpaltunnelsyndrom"
+    },
+    "bund_kreuzband": {
+      "titel": "gesund.bund.de, Kreuzbandriss",
+      "url": "https://gesund.bund.de/kreuzbandriss"
+    },
+    "klinikumdo_ask": {
+      "titel": "Klinikum Dortmund, Patienteninformation Arthroskopie des Kniegelenks",
+      "url": "https://www.klinikumdo.de/fileadmin/Dokumente/CheckIn/arthroskopie_07RZ.pdf"
+    },
+    "kar_meniskusteil": {
+      "titel": "Klinik am Ring Köln, Patienteninformation Meniskusteilentfernung",
+      "url": "https://klinik-am-ring.de/site/assets/files/2118/meniskusteilenfernung.pdf"
+    },
+    "kar_meniskusnaht": {
+      "titel": "Klinik am Ring Köln, Patienteninformation Meniskusnaht",
+      "url": "https://klinik-am-ring.de/site/assets/files/2117/meniskusnaht.pdf"
+    },
+    "amboss_nachsorge": {
+      "titel": "AMBOSS, Nachsorge in der Orthopädie und Unfallchirurgie",
+      "url": "https://www.amboss.com/de/wissen/Nachsorge_in_der_Orthopädie_und_Unfallchirurgie"
+    },
+    "doccheck_me": {
+      "titel": "DocCheck News, Implantatentfernung",
+      "url": "https://www.doccheck.com/de/detail/articles/10745-implantatentfernung-heavy-metal-hol%C2%B4-es-raus"
+    },
+    "bund_hallux": {
+      "titel": "gesund.bund.de, Hallux valgus",
+      "url": "https://gesund.bund.de/hallux-valgus"
+    },
+    "dc_abduktion": {
+      "titel": "DocCheck Flexikon: Abduktion",
+      "url": "https://flexikon.doccheck.com/de/Abduktion"
+    },
+    "dc_ac_gelenk": {
+      "titel": "DocCheck Flexikon: Acromioclaviculargelenk",
+      "url": "https://flexikon.doccheck.com/de/AC-Gelenk"
+    },
+    "dc_achillessehne": {
+      "titel": "DocCheck Flexikon: Achillessehne",
+      "url": "https://flexikon.doccheck.com/de/Achillessehne"
+    },
+    "dc_achillessehnenruptur": {
+      "titel": "DocCheck Flexikon: Achillessehnenruptur",
+      "url": "https://flexikon.doccheck.com/de/Achillessehnenruptur"
+    },
+    "dc_achillodynie": {
+      "titel": "DocCheck Flexikon: Achillodynie",
+      "url": "https://flexikon.doccheck.com/de/Achillodynie"
+    },
+    "dc_adduktion": {
+      "titel": "DocCheck Flexikon: Adduktion",
+      "url": "https://flexikon.doccheck.com/de/Adduktion"
+    },
+    "dc_akromion": {
+      "titel": "DocCheck Flexikon: Akromion",
+      "url": "https://flexikon.doccheck.com/de/Akromion"
+    },
+    "dc_akupunktur": {
+      "titel": "DocCheck Flexikon: Akupunktur",
+      "url": "https://flexikon.doccheck.com/de/Akupunktur"
+    },
+    "dc_alendronsaure": {
+      "titel": "DocCheck Flexikon: Alendronsäure",
+      "url": "https://flexikon.doccheck.com/de/Alendronsäure"
+    },
+    "dc_allopurinol": {
+      "titel": "DocCheck Flexikon: Allopurinol",
+      "url": "https://flexikon.doccheck.com/de/Allopurinol"
+    },
+    "dc_anlaufschmerz": {
+      "titel": "DocCheck Flexikon: Anlaufschmerz",
+      "url": "https://flexikon.doccheck.com/de/Anlaufschmerz"
+    },
+    "dc_anschlussheilbehandlung": {
+      "titel": "DocCheck Flexikon: Anschlussheilbehandlung",
+      "url": "https://flexikon.doccheck.com/de/Anschlussheilbehandlung"
+    },
+    "dc_anulus_fibrosus": {
+      "titel": "DocCheck Flexikon: Anulus fibrosus",
+      "url": "https://flexikon.doccheck.com/de/Anulus_fibrosus"
+    },
+    "dc_arbeitsunfahigkeitsbescheinigung": {
+      "titel": "DocCheck Flexikon: Arbeitsunfähigkeitsbescheinigung",
+      "url": "https://flexikon.doccheck.com/de/Arbeitsunfähigkeitsbescheinigung"
+    },
+    "dc_arthritis": {
+      "titel": "DocCheck Flexikon: Arthritis",
+      "url": "https://flexikon.doccheck.com/de/Arthritis"
+    },
+    "dc_arthrodese": {
+      "titel": "DocCheck Flexikon: Arthrodese",
+      "url": "https://flexikon.doccheck.com/de/Arthrodese"
+    },
+    "dc_arthrose": {
+      "titel": "DocCheck Flexikon: Arthrose",
+      "url": "https://flexikon.doccheck.com/de/Arthrose"
+    },
+    "dc_arthroskop": {
+      "titel": "DocCheck Flexikon: Arthroskop",
+      "url": "https://flexikon.doccheck.com/de/Arthroskop"
+    },
+    "dc_arthroskopie": {
+      "titel": "DocCheck Flexikon: Arthroskopie",
+      "url": "https://flexikon.doccheck.com/de/Arthroskopie"
+    },
+    "dc_aussenbandruptur": {
+      "titel": "DocCheck Flexikon: Außenbandruptur",
+      "url": "https://flexikon.doccheck.com/de/Außenbandruptur"
+    },
+    "dc_aussenmeniskus": {
+      "titel": "DocCheck Flexikon: Außenmeniskus",
+      "url": "https://flexikon.doccheck.com/de/Außenmeniskus"
+    },
+    "dc_aussenrotation": {
+      "titel": "DocCheck Flexikon: Außenrotation",
+      "url": "https://flexikon.doccheck.com/de/Außenrotation"
+    },
+    "dc_baker_zyste": {
+      "titel": "DocCheck Flexikon: Baker-Zyste",
+      "url": "https://flexikon.doccheck.com/de/Baker-Zyste"
+    },
+    "dc_bandscheibe": {
+      "titel": "DocCheck Flexikon: Bandscheibe",
+      "url": "https://flexikon.doccheck.com/de/Bandscheibe"
+    },
+    "dc_bandscheibenprotrusion": {
+      "titel": "DocCheck Flexikon: Bandscheibenprotrusion",
+      "url": "https://flexikon.doccheck.com/de/Bandscheibenprotrusion"
+    },
+    "dc_bandscheibenvorfall": {
+      "titel": "DocCheck Flexikon: Bandscheibenvorfall",
+      "url": "https://flexikon.doccheck.com/de/Bandscheibenvorfall"
+    },
+    "dc_becken": {
+      "titel": "DocCheck Flexikon: Becken",
+      "url": "https://flexikon.doccheck.com/de/Becken"
+    },
+    "dc_berufsgenossenschaft": {
+      "titel": "DocCheck Flexikon: Berufsgenossenschaft",
+      "url": "https://flexikon.doccheck.com/de/Berufsgenossenschaft"
+    },
+    "dc_betamethason": {
+      "titel": "DocCheck Flexikon: Betamethason",
+      "url": "https://flexikon.doccheck.com/de/Betamethason"
+    },
+    "dc_bewegungsapparat": {
+      "titel": "DocCheck Flexikon: Bewegungsapparat",
+      "url": "https://flexikon.doccheck.com/de/Bewegungsapparat"
+    },
+    "dc_bewegungsschmerz": {
+      "titel": "DocCheck Flexikon: Bewegungsschmerz",
+      "url": "https://flexikon.doccheck.com/de/Bewegungsschmerz"
+    },
+    "dc_bizepssehnenruptur": {
+      "titel": "DocCheck Flexikon: Bizepssehnenruptur",
+      "url": "https://flexikon.doccheck.com/de/Bizepssehnenruptur"
+    },
+    "dc_blockierung": {
+      "titel": "DocCheck Flexikon: Blockierung",
+      "url": "https://flexikon.doccheck.com/de/Blockierung"
+    },
+    "dc_bouchard_arthrose": {
+      "titel": "DocCheck Flexikon: Bouchard-Arthrose",
+      "url": "https://flexikon.doccheck.com/de/Bouchard-Arthrose"
+    },
+    "dc_brustwirbelsaule": {
+      "titel": "DocCheck Flexikon: Brustwirbelsäule",
+      "url": "https://flexikon.doccheck.com/de/Brustwirbelsäule"
+    },
+    "dc_bupivacain": {
+      "titel": "DocCheck Flexikon: Bupivacain",
+      "url": "https://flexikon.doccheck.com/de/Bupivacain"
+    },
+    "dc_bursitis": {
+      "titel": "DocCheck Flexikon: Bursitis",
+      "url": "https://flexikon.doccheck.com/de/Bursitis"
+    },
+    "dc_bursitis_olecrani": {
+      "titel": "DocCheck Flexikon: Bursitis olecrani",
+      "url": "https://flexikon.doccheck.com/de/Bursitis_olecrani"
+    },
+    "dc_bursitis_subacromialis": {
+      "titel": "DocCheck Flexikon: Bursitis subacromialis",
+      "url": "https://flexikon.doccheck.com/de/Bursitis_subacromialis"
+    },
+    "dc_calcium": {
+      "titel": "DocCheck Flexikon: Calcium",
+      "url": "https://flexikon.doccheck.com/de/Calcium"
+    },
+    "dc_celecoxib": {
+      "titel": "DocCheck Flexikon: Celecoxib",
+      "url": "https://flexikon.doccheck.com/de/Celecoxib"
+    },
+    "dc_chevron_osteotomie": {
+      "titel": "DocCheck Flexikon: Operation nach Austin",
+      "url": "https://flexikon.doccheck.com/de/Chevron-Osteotomie"
+    },
+    "dc_cholecalciferol": {
+      "titel": "DocCheck Flexikon: Cholecalciferol",
+      "url": "https://flexikon.doccheck.com/de/Cholecalciferol"
+    },
+    "dc_chondroitinsulfat": {
+      "titel": "DocCheck Flexikon: Chondroitinsulfat",
+      "url": "https://flexikon.doccheck.com/de/Chondroitinsulfat"
+    },
+    "dc_chondropathia_patellae": {
+      "titel": "DocCheck Flexikon: Chondropathia patellae",
+      "url": "https://flexikon.doccheck.com/de/Chondropathia_patellae"
+    },
+    "dc_chronischer_schmerz": {
+      "titel": "DocCheck Flexikon: Chronischer Schmerz",
+      "url": "https://flexikon.doccheck.com/de/Chronischer_Schmerz"
+    },
+    "dc_colchicin": {
+      "titel": "DocCheck Flexikon: Colchicin",
+      "url": "https://flexikon.doccheck.com/de/Colchicin"
+    },
+    "dc_computertomographie": {
+      "titel": "DocCheck Flexikon: Computertomographie",
+      "url": "https://flexikon.doccheck.com/de/Computertomographie"
+    },
+    "dc_daumensattelgelenk": {
+      "titel": "DocCheck Flexikon: Articulatio carpometacarpalis pollicis",
+      "url": "https://flexikon.doccheck.com/de/Daumensattelgelenk"
+    },
+    "dc_denosumab": {
+      "titel": "DocCheck Flexikon: Denosumab",
+      "url": "https://flexikon.doccheck.com/de/Denosumab"
+    },
+    "dc_dexamethason": {
+      "titel": "DocCheck Flexikon: Dexamethason",
+      "url": "https://flexikon.doccheck.com/de/Dexamethason"
+    },
+    "dc_diclofenac": {
+      "titel": "DocCheck Flexikon: Diclofenac",
+      "url": "https://flexikon.doccheck.com/de/Diclofenac"
+    },
+    "dc_differentialdiagnose": {
+      "titel": "DocCheck Flexikon: Differentialdiagnose",
+      "url": "https://flexikon.doccheck.com/de/Differentialdiagnose"
+    },
+    "dc_distale_radiusfraktur": {
+      "titel": "DocCheck Flexikon: Distale Radiusfraktur",
+      "url": "https://flexikon.doccheck.com/de/Distale_Radiusfraktur"
+    },
+    "dc_distorsion": {
+      "titel": "DocCheck Flexikon: Distorsion",
+      "url": "https://flexikon.doccheck.com/de/Distorsion"
+    },
+    "dc_dornfortsatz": {
+      "titel": "DocCheck Flexikon: Processus spinosus",
+      "url": "https://flexikon.doccheck.com/de/Dornfortsatz"
+    },
+    "dc_dorsal": {
+      "titel": "DocCheck Flexikon: Dorsal",
+      "url": "https://flexikon.doccheck.com/de/Dorsal"
+    },
+    "dc_dorsalextension": {
+      "titel": "DocCheck Flexikon: Dorsalextension",
+      "url": "https://flexikon.doccheck.com/de/Dorsalextension"
+    },
+    "dc_druckschmerz": {
+      "titel": "DocCheck Flexikon: Druckschmerz",
+      "url": "https://flexikon.doccheck.com/de/Druckschmerz"
+    },
+    "dc_durchgangsarzt": {
+      "titel": "DocCheck Flexikon: Durchgangsarzt",
+      "url": "https://flexikon.doccheck.com/de/Durchgangsarzt"
+    },
+    "dc_elektrotherapie": {
+      "titel": "DocCheck Flexikon: Elektrotherapie",
+      "url": "https://flexikon.doccheck.com/de/Elektrotherapie"
+    },
+    "dc_ellenbogengelenk": {
+      "titel": "DocCheck Flexikon: Ellenbogengelenk",
+      "url": "https://flexikon.doccheck.com/de/Ellenbogengelenk"
+    },
+    "dc_endoprothese": {
+      "titel": "DocCheck Flexikon: Endoprothese",
+      "url": "https://flexikon.doccheck.com/de/Endoprothese"
+    },
+    "dc_enoxaparin": {
+      "titel": "DocCheck Flexikon: Enoxaparin",
+      "url": "https://flexikon.doccheck.com/de/Enoxaparin"
+    },
+    "dc_enthesiopathie": {
+      "titel": "DocCheck Flexikon: Insertionstendopathie",
+      "url": "https://flexikon.doccheck.com/de/Enthesiopathie"
+    },
+    "dc_epicondylitis_humeri_radialis": {
+      "titel": "DocCheck Flexikon: Epicondylitis humeri lateralis",
+      "url": "https://flexikon.doccheck.com/de/Epicondylitis_humeri_radialis"
+    },
+    "dc_epicondylitis_humeri_ulnaris": {
+      "titel": "DocCheck Flexikon: Epicondylitis humeri medialis",
+      "url": "https://flexikon.doccheck.com/de/Epicondylitis_humeri_ulnaris"
+    },
+    "dc_ermudungsfraktur": {
+      "titel": "DocCheck Flexikon: Ermüdungsfraktur",
+      "url": "https://flexikon.doccheck.com/de/Ermüdungsfraktur"
+    },
+    "dc_etoricoxib": {
+      "titel": "DocCheck Flexikon: Etoricoxib",
+      "url": "https://flexikon.doccheck.com/de/Etoricoxib"
+    },
+    "dc_eversion": {
+      "titel": "DocCheck Flexikon: Eversion",
+      "url": "https://flexikon.doccheck.com/de/Eversion"
+    },
+    "dc_extension": {
+      "titel": "DocCheck Flexikon: Extension",
+      "url": "https://flexikon.doccheck.com/de/Extension"
+    },
+    "dc_extrakorporale_stosswellentherapie": {
+      "titel": "DocCheck Flexikon: Extrakorporale Stoßwellentherapie (Orthopädie)",
+      "url": "https://flexikon.doccheck.com/de/Extrakorporale_Stoßwellentherapie"
+    },
+    "dc_facetteninfiltration": {
+      "titel": "DocCheck Flexikon: Facetteninfiltration",
+      "url": "https://flexikon.doccheck.com/de/Facetteninfiltration"
+    },
+    "dc_facettensyndrom": {
+      "titel": "DocCheck Flexikon: Facettensyndrom",
+      "url": "https://flexikon.doccheck.com/de/Facettensyndrom"
+    },
+    "dc_fadenzug": {
+      "titel": "DocCheck Flexikon: Fadenzug",
+      "url": "https://flexikon.doccheck.com/de/Fadenzug"
+    },
+    "dc_femoroacetabulares_impingement": {
+      "titel": "DocCheck Flexikon: Femoroazetabuläres Impingement",
+      "url": "https://flexikon.doccheck.com/de/Femoroacetabuläres_Impingement"
+    },
+    "dc_femoropatellares_schmerzsyndrom": {
+      "titel": "DocCheck Flexikon: Femoropatellares Schmerzsyndrom",
+      "url": "https://flexikon.doccheck.com/de/Femoropatellares_Schmerzsyndrom"
+    },
+    "dc_femur": {
+      "titel": "DocCheck Flexikon: Femur",
+      "url": "https://flexikon.doccheck.com/de/Femur"
+    },
+    "dc_fersensporn": {
+      "titel": "DocCheck Flexikon: Kalkaneussporn",
+      "url": "https://flexikon.doccheck.com/de/Fersensporn"
+    },
+    "dc_fibromyalgie": {
+      "titel": "DocCheck Flexikon: Fibromyalgie",
+      "url": "https://flexikon.doccheck.com/de/Fibromyalgie"
+    },
+    "dc_fibula": {
+      "titel": "DocCheck Flexikon: Fibula",
+      "url": "https://flexikon.doccheck.com/de/Fibula"
+    },
+    "dc_finger_boden_abstand": {
+      "titel": "DocCheck Flexikon: Finger-Boden-Abstand",
+      "url": "https://flexikon.doccheck.com/de/Finger-Boden-Abstand"
+    },
+    "dc_fixateur_externe": {
+      "titel": "DocCheck Flexikon: Fixateur externe",
+      "url": "https://flexikon.doccheck.com/de/Fixateur_externe"
+    },
+    "dc_flexion": {
+      "titel": "DocCheck Flexikon: Flexion",
+      "url": "https://flexikon.doccheck.com/de/Flexion"
+    },
+    "dc_fraktur": {
+      "titel": "DocCheck Flexikon: Fraktur",
+      "url": "https://flexikon.doccheck.com/de/Fraktur"
+    },
+    "dc_frozen_shoulder": {
+      "titel": "DocCheck Flexikon: Frozen Shoulder",
+      "url": "https://flexikon.doccheck.com/de/Frozen_shoulder"
+    },
+    "dc_fusswurzel": {
+      "titel": "DocCheck Flexikon: Tarsus (Fuß)",
+      "url": "https://flexikon.doccheck.com/de/Fußwurzel"
+    },
+    "dc_gabapentin": {
+      "titel": "DocCheck Flexikon: Gabapentin",
+      "url": "https://flexikon.doccheck.com/de/Gabapentin"
+    },
+    "dc_ganglion": {
+      "titel": "DocCheck Flexikon: Ganglion",
+      "url": "https://flexikon.doccheck.com/de/Ganglion"
+    },
+    "dc_gelenkempyem": {
+      "titel": "DocCheck Flexikon: Pyarthros",
+      "url": "https://flexikon.doccheck.com/de/Gelenkempyem"
+    },
+    "dc_gelenkkapsel": {
+      "titel": "DocCheck Flexikon: Gelenkkapsel",
+      "url": "https://flexikon.doccheck.com/de/Gelenkkapsel"
+    },
+    "dc_gelenkknorpel": {
+      "titel": "DocCheck Flexikon: Gelenkknorpel",
+      "url": "https://flexikon.doccheck.com/de/Gelenkknorpel"
+    },
+    "dc_gelenkpunktion": {
+      "titel": "DocCheck Flexikon: Gelenkpunktion",
+      "url": "https://flexikon.doccheck.com/de/Gelenkpunktion"
+    },
+    "dc_gelenkspaltverschmalerung": {
+      "titel": "DocCheck Flexikon: Gelenkspaltverschmälerung",
+      "url": "https://flexikon.doccheck.com/de/Gelenkspaltverschmälerung"
+    },
+    "dc_genu_valgum": {
+      "titel": "DocCheck Flexikon: Genu valgum",
+      "url": "https://flexikon.doccheck.com/de/Genu_valgum"
+    },
+    "dc_genu_varum": {
+      "titel": "DocCheck Flexikon: Genu varum",
+      "url": "https://flexikon.doccheck.com/de/Genu_varum"
+    },
+    "dc_gicht": {
+      "titel": "DocCheck Flexikon: Gicht",
+      "url": "https://flexikon.doccheck.com/de/Gicht"
+    },
+    "dc_gips": {
+      "titel": "DocCheck Flexikon: Gips",
+      "url": "https://flexikon.doccheck.com/de/Gips"
+    },
+    "dc_glucosamin": {
+      "titel": "DocCheck Flexikon: Glucosamin",
+      "url": "https://flexikon.doccheck.com/de/Glucosamin"
+    },
+    "dc_gonarthrose": {
+      "titel": "DocCheck Flexikon: Gonarthrose",
+      "url": "https://flexikon.doccheck.com/de/Gonarthrose"
+    },
+    "dc_grunholzfraktur": {
+      "titel": "DocCheck Flexikon: Grünholzfraktur",
+      "url": "https://flexikon.doccheck.com/de/Grünholzfraktur"
+    },
+    "dc_hallux_rigidus": {
+      "titel": "DocCheck Flexikon: Hallux rigidus",
+      "url": "https://flexikon.doccheck.com/de/Hallux_rigidus"
+    },
+    "dc_hallux_valgus": {
+      "titel": "DocCheck Flexikon: Hallux valgus",
+      "url": "https://flexikon.doccheck.com/de/Hallux_valgus"
+    },
+    "dc_halswirbelsaule": {
+      "titel": "DocCheck Flexikon: Halswirbelsäule",
+      "url": "https://flexikon.doccheck.com/de/Halswirbelsäule"
+    },
+    "dc_haltungsschaden": {
+      "titel": "DocCheck Flexikon: Haltungsschaden",
+      "url": "https://flexikon.doccheck.com/de/Haltungsschaden"
+    },
+    "dc_hamarthros": {
+      "titel": "DocCheck Flexikon: Hämarthros",
+      "url": "https://flexikon.doccheck.com/de/Hämarthros"
+    },
+    "dc_hamatom": {
+      "titel": "DocCheck Flexikon: Hämatom",
+      "url": "https://flexikon.doccheck.com/de/Hämatom"
+    },
+    "dc_hammerzehe": {
+      "titel": "DocCheck Flexikon: Hammerzehe",
+      "url": "https://flexikon.doccheck.com/de/Hammerzehe"
+    },
+    "dc_handgelenk": {
+      "titel": "DocCheck Flexikon: Handgelenk",
+      "url": "https://flexikon.doccheck.com/de/Handgelenk"
+    },
+    "dc_handwurzelknochen": {
+      "titel": "DocCheck Flexikon: Handwurzelknochen",
+      "url": "https://flexikon.doccheck.com/de/Handwurzelknochen"
+    },
+    "dc_hartspann": {
+      "titel": "DocCheck Flexikon: Myogelose",
+      "url": "https://flexikon.doccheck.com/de/Hartspann"
+    },
+    "dc_hawkins_kennedy_test": {
+      "titel": "DocCheck Flexikon: Hawkins-Test",
+      "url": "https://flexikon.doccheck.com/de/Hawkins-Kennedy-Test"
+    },
+    "dc_heberden_arthrose": {
+      "titel": "DocCheck Flexikon: Heberden-Arthrose",
+      "url": "https://flexikon.doccheck.com/de/Heberden-Arthrose"
+    },
+    "dc_hinteres_kreuzband": {
+      "titel": "DocCheck Flexikon: Hinteres Kreuzband",
+      "url": "https://flexikon.doccheck.com/de/Hinteres_Kreuzband"
+    },
+    "dc_hoffmann_tinel_zeichen": {
+      "titel": "DocCheck Flexikon: Hoffmann-Tinel-Zeichen",
+      "url": "https://flexikon.doccheck.com/de/Hoffmann-Tinel-Zeichen"
+    },
+    "dc_hohlfuss": {
+      "titel": "DocCheck Flexikon: Hohlfuß",
+      "url": "https://flexikon.doccheck.com/de/Hohlfuß"
+    },
+    "dc_huft_tep": {
+      "titel": "DocCheck Flexikon: Hüftgelenksendoprothese",
+      "url": "https://flexikon.doccheck.com/de/Hüft-TEP"
+    },
+    "dc_huftdysplasie": {
+      "titel": "DocCheck Flexikon: Hüftdysplasie",
+      "url": "https://flexikon.doccheck.com/de/Hüftdysplasie"
+    },
+    "dc_huftgelenk": {
+      "titel": "DocCheck Flexikon: Hüftgelenk",
+      "url": "https://flexikon.doccheck.com/de/Hüftgelenk"
+    },
+    "dc_huftkopfnekrose": {
+      "titel": "DocCheck Flexikon: Hüftkopfnekrose",
+      "url": "https://flexikon.doccheck.com/de/Hüftkopfnekrose"
+    },
+    "dc_huftschmerz": {
+      "titel": "DocCheck Flexikon: Coxalgie",
+      "url": "https://flexikon.doccheck.com/de/Hüftschmerz"
+    },
+    "dc_humerus": {
+      "titel": "DocCheck Flexikon: Humerus",
+      "url": "https://flexikon.doccheck.com/de/Humerus"
+    },
+    "dc_hyaluronsaure": {
+      "titel": "DocCheck Flexikon: Hyaluronsäure",
+      "url": "https://flexikon.doccheck.com/de/Hyaluronsäure"
+    },
+    "dc_hypasthesie": {
+      "titel": "DocCheck Flexikon: Hypästhesie",
+      "url": "https://flexikon.doccheck.com/de/Hypästhesie"
+    },
+    "dc_ibuprofen": {
+      "titel": "DocCheck Flexikon: Ibuprofen",
+      "url": "https://flexikon.doccheck.com/de/Ibuprofen"
+    },
+    "dc_iliosakralgelenk": {
+      "titel": "DocCheck Flexikon: Iliosakralgelenk",
+      "url": "https://flexikon.doccheck.com/de/Iliosakralgelenk"
+    },
+    "dc_iliotibiales_bandsyndrom": {
+      "titel": "DocCheck Flexikon: Tractus-iliotibialis-Syndrom",
+      "url": "https://flexikon.doccheck.com/de/Iliotibiales_Bandsyndrom"
+    },
+    "dc_impingement_syndrom": {
+      "titel": "DocCheck Flexikon: Impingement",
+      "url": "https://flexikon.doccheck.com/de/Impingement-Syndrom"
+    },
+    "dc_infiltration": {
+      "titel": "DocCheck Flexikon: Infiltration",
+      "url": "https://flexikon.doccheck.com/de/Infiltration"
+    },
+    "dc_innenband": {
+      "titel": "DocCheck Flexikon: Ligamentum collaterale mediale",
+      "url": "https://flexikon.doccheck.com/de/Innenband"
+    },
+    "dc_innenmeniskus": {
+      "titel": "DocCheck Flexikon: Innenmeniskus",
+      "url": "https://flexikon.doccheck.com/de/Innenmeniskus"
+    },
+    "dc_innenrotation": {
+      "titel": "DocCheck Flexikon: Innenrotation",
+      "url": "https://flexikon.doccheck.com/de/Innenrotation"
+    },
+    "dc_intraartikulare_injektion": {
+      "titel": "DocCheck Flexikon: Intraartikuläre Injektion",
+      "url": "https://flexikon.doccheck.com/de/Intraartikuläre_Injektion"
+    },
+    "dc_inversion": {
+      "titel": "DocCheck Flexikon: Inversion",
+      "url": "https://flexikon.doccheck.com/de/Inversion"
+    },
+    "dc_ischialgie": {
+      "titel": "DocCheck Flexikon: Ischialgie",
+      "url": "https://flexikon.doccheck.com/de/Ischialgie"
+    },
+    "dc_isg_syndrom": {
+      "titel": "DocCheck Flexikon: Iliosakralsyndrom",
+      "url": "https://flexikon.doccheck.com/de/ISG-Syndrom"
+    },
+    "dc_jobe_test": {
+      "titel": "DocCheck Flexikon: Supraspinatus-Test nach Jobe",
+      "url": "https://flexikon.doccheck.com/de/Jobe-Test"
+    },
+    "dc_kalkaneus": {
+      "titel": "DocCheck Flexikon: Calcaneus",
+      "url": "https://flexikon.doccheck.com/de/Kalkaneus"
+    },
+    "dc_kallus": {
+      "titel": "DocCheck Flexikon: Kallus",
+      "url": "https://flexikon.doccheck.com/de/Kallus"
+    },
+    "dc_karpaltunnelsyndrom": {
+      "titel": "DocCheck Flexikon: Karpaltunnelsyndrom",
+      "url": "https://flexikon.doccheck.com/de/Karpaltunnelsyndrom"
+    },
+    "dc_kauda_syndrom": {
+      "titel": "DocCheck Flexikon: Kauda-Syndrom",
+      "url": "https://flexikon.doccheck.com/de/Kauda-Syndrom"
+    },
+    "dc_kellgren_lawrence_score": {
+      "titel": "DocCheck Flexikon: Kellgren-Lawrence-Score",
+      "url": "https://flexikon.doccheck.com/de/Kellgren-Lawrence-Score"
+    },
+    "dc_kirschner_draht": {
+      "titel": "DocCheck Flexikon: Kirschner-Draht",
+      "url": "https://flexikon.doccheck.com/de/Kirschner-Draht"
+    },
+    "dc_klavikula": {
+      "titel": "DocCheck Flexikon: Clavicula",
+      "url": "https://flexikon.doccheck.com/de/Klavikula"
+    },
+    "dc_klavikulafraktur": {
+      "titel": "DocCheck Flexikon: Klavikulafraktur",
+      "url": "https://flexikon.doccheck.com/de/Klavikulafraktur"
+    },
+    "dc_knick_senkfuss": {
+      "titel": "DocCheck Flexikon: Knickplattfuß",
+      "url": "https://flexikon.doccheck.com/de/Knick-Senkfuß"
+    },
+    "dc_knie_tep": {
+      "titel": "DocCheck Flexikon: Kniegelenksendoprothese",
+      "url": "https://flexikon.doccheck.com/de/Knie-TEP"
+    },
+    "dc_kniegelenk": {
+      "titel": "DocCheck Flexikon: Kniegelenk",
+      "url": "https://flexikon.doccheck.com/de/Kniegelenk"
+    },
+    "dc_kniegelenkserguss": {
+      "titel": "DocCheck Flexikon: Kniegelenkserguss",
+      "url": "https://flexikon.doccheck.com/de/Kniegelenkserguss"
+    },
+    "dc_kniekehle": {
+      "titel": "DocCheck Flexikon: Fossa poplitea",
+      "url": "https://flexikon.doccheck.com/de/Kniekehle"
+    },
+    "dc_knieschmerz": {
+      "titel": "DocCheck Flexikon: Knieschmerz",
+      "url": "https://flexikon.doccheck.com/de/Knieschmerz"
+    },
+    "dc_knochendichtemessung": {
+      "titel": "DocCheck Flexikon: Osteodensitometrie",
+      "url": "https://flexikon.doccheck.com/de/Knochendichtemessung"
+    },
+    "dc_knochenzement": {
+      "titel": "DocCheck Flexikon: Knochenzement",
+      "url": "https://flexikon.doccheck.com/de/Knochenzement"
+    },
+    "dc_knorpelschaden": {
+      "titel": "DocCheck Flexikon: Knorpelläsion",
+      "url": "https://flexikon.doccheck.com/de/Knorpelschaden"
+    },
+    "dc_kokzygodynie": {
+      "titel": "DocCheck Flexikon: Kokzygodynie",
+      "url": "https://flexikon.doccheck.com/de/Kokzygodynie"
+    },
+    "dc_kompartmentsyndrom": {
+      "titel": "DocCheck Flexikon: Kompartmentsyndrom",
+      "url": "https://flexikon.doccheck.com/de/Kompartmentsyndrom"
+    },
+    "dc_komplexes_regionales_schmerzsyndrom": {
+      "titel": "DocCheck Flexikon: CRPS",
+      "url": "https://flexikon.doccheck.com/de/Komplexes_regionales_Schmerzsyndrom"
+    },
+    "dc_konservative_therapie": {
+      "titel": "DocCheck Flexikon: Konservativ",
+      "url": "https://flexikon.doccheck.com/de/Konservative_Therapie"
+    },
+    "dc_kontraktur": {
+      "titel": "DocCheck Flexikon: Kontraktur",
+      "url": "https://flexikon.doccheck.com/de/Kontraktur"
+    },
+    "dc_kontusion": {
+      "titel": "DocCheck Flexikon: Kontusion",
+      "url": "https://flexikon.doccheck.com/de/Kontusion"
+    },
+    "dc_korbhenkelriss": {
+      "titel": "DocCheck Flexikon: Korbhenkelriss",
+      "url": "https://flexikon.doccheck.com/de/Korbhenkelriss"
+    },
+    "dc_kortikosteroid": {
+      "titel": "DocCheck Flexikon: Kortikosteroid",
+      "url": "https://flexikon.doccheck.com/de/Kortikosteroid"
+    },
+    "dc_koxarthrose": {
+      "titel": "DocCheck Flexikon: Coxarthrose",
+      "url": "https://flexikon.doccheck.com/de/Koxarthrose"
+    },
+    "dc_kraftgrad": {
+      "titel": "DocCheck Flexikon: Kraftgrad",
+      "url": "https://flexikon.doccheck.com/de/Kraftgrad"
+    },
+    "dc_krallenzehe": {
+      "titel": "DocCheck Flexikon: Krallenzehe",
+      "url": "https://flexikon.doccheck.com/de/Krallenzehe"
+    },
+    "dc_kreuzbandplastik": {
+      "titel": "DocCheck Flexikon: Kreuzbandplastik",
+      "url": "https://flexikon.doccheck.com/de/Kreuzbandplastik"
+    },
+    "dc_kreuzbein": {
+      "titel": "DocCheck Flexikon: Os sacrum",
+      "url": "https://flexikon.doccheck.com/de/Kreuzbein"
+    },
+    "dc_kreuzschmerz": {
+      "titel": "DocCheck Flexikon: Rückenschmerzen",
+      "url": "https://flexikon.doccheck.com/de/Kreuzschmerz"
+    },
+    "dc_kryotherapie": {
+      "titel": "DocCheck Flexikon: Kryotherapie",
+      "url": "https://flexikon.doccheck.com/de/Kryotherapie"
+    },
+    "dc_kyphoplastie": {
+      "titel": "DocCheck Flexikon: Kyphoplastie",
+      "url": "https://flexikon.doccheck.com/de/Kyphoplastie"
+    },
+    "dc_kyphose": {
+      "titel": "DocCheck Flexikon: Kyphose",
+      "url": "https://flexikon.doccheck.com/de/Kyphose"
+    },
+    "dc_lachman_test": {
+      "titel": "DocCheck Flexikon: Lachman-Test",
+      "url": "https://flexikon.doccheck.com/de/Lachman-Test"
+    },
+    "dc_lahmung": {
+      "titel": "DocCheck Flexikon: Lähmung",
+      "url": "https://flexikon.doccheck.com/de/Lähmung"
+    },
+    "dc_lasegue_zeichen": {
+      "titel": "DocCheck Flexikon: Lasègue-Zeichen",
+      "url": "https://flexikon.doccheck.com/de/Lasègue-Zeichen"
+    },
+    "dc_lendenwirbelsaule": {
+      "titel": "DocCheck Flexikon: Lendenwirbelsäule",
+      "url": "https://flexikon.doccheck.com/de/Lendenwirbelsäule"
+    },
+    "dc_lidocain": {
+      "titel": "DocCheck Flexikon: Lidocain",
+      "url": "https://flexikon.doccheck.com/de/Lidocain"
+    },
+    "dc_ligament": {
+      "titel": "DocCheck Flexikon: Band",
+      "url": "https://flexikon.doccheck.com/de/Ligament"
+    },
+    "dc_lokalanasthetikum": {
+      "titel": "DocCheck Flexikon: Lokalanästhetikum",
+      "url": "https://flexikon.doccheck.com/de/Lokalanästhetikum"
+    },
+    "dc_lordose": {
+      "titel": "DocCheck Flexikon: Lordose",
+      "url": "https://flexikon.doccheck.com/de/Lordose"
+    },
+    "dc_lumbago": {
+      "titel": "DocCheck Flexikon: Lumbago",
+      "url": "https://flexikon.doccheck.com/de/Lumbago"
+    },
+    "dc_lumboischialgie": {
+      "titel": "DocCheck Flexikon: Lumboischialgie",
+      "url": "https://flexikon.doccheck.com/de/Lumboischialgie"
+    },
+    "dc_luxation": {
+      "titel": "DocCheck Flexikon: Luxation",
+      "url": "https://flexikon.doccheck.com/de/Luxation"
+    },
+    "dc_lymphdrainage": {
+      "titel": "DocCheck Flexikon: Lymphdrainage",
+      "url": "https://flexikon.doccheck.com/de/Lymphdrainage"
+    },
+    "dc_magnetresonanztomographie": {
+      "titel": "DocCheck Flexikon: Kernspintomographie",
+      "url": "https://flexikon.doccheck.com/de/Magnetresonanztomographie"
+    },
+    "dc_malleolus_lateralis": {
+      "titel": "DocCheck Flexikon: Malleolus lateralis",
+      "url": "https://flexikon.doccheck.com/de/Malleolus_lateralis"
+    },
+    "dc_malleolus_medialis": {
+      "titel": "DocCheck Flexikon: Malleolus medialis",
+      "url": "https://flexikon.doccheck.com/de/Malleolus_medialis"
+    },
+    "dc_manualtherapie": {
+      "titel": "DocCheck Flexikon: Manuelle Therapie",
+      "url": "https://flexikon.doccheck.com/de/Manualtherapie"
+    },
+    "dc_manuelle_therapie": {
+      "titel": "DocCheck Flexikon: Manuelle Therapie",
+      "url": "https://flexikon.doccheck.com/de/Manuelle_Therapie"
+    },
+    "dc_marknagel": {
+      "titel": "DocCheck Flexikon: Marknagel",
+      "url": "https://flexikon.doccheck.com/de/Marknagel"
+    },
+    "dc_marschfraktur": {
+      "titel": "DocCheck Flexikon: Marschfraktur",
+      "url": "https://flexikon.doccheck.com/de/Marschfraktur"
+    },
+    "dc_meniskus": {
+      "titel": "DocCheck Flexikon: Meniscus articularis",
+      "url": "https://flexikon.doccheck.com/de/Meniskus"
+    },
+    "dc_meniskuslasion": {
+      "titel": "DocCheck Flexikon: Meniskusläsion",
+      "url": "https://flexikon.doccheck.com/de/Meniskusläsion"
+    },
+    "dc_meniskusresektion": {
+      "titel": "DocCheck Flexikon: Meniskektomie",
+      "url": "https://flexikon.doccheck.com/de/Meniskusresektion"
+    },
+    "dc_mepivacain": {
+      "titel": "DocCheck Flexikon: Mepivacain",
+      "url": "https://flexikon.doccheck.com/de/Mepivacain"
+    },
+    "dc_metamizol": {
+      "titel": "DocCheck Flexikon: Metamizol",
+      "url": "https://flexikon.doccheck.com/de/Metamizol"
+    },
+    "dc_metatarsalgie": {
+      "titel": "DocCheck Flexikon: Metatarsalgie",
+      "url": "https://flexikon.doccheck.com/de/Metatarsalgie"
+    },
+    "dc_methocarbamol": {
+      "titel": "DocCheck Flexikon: Methocarbamol",
+      "url": "https://flexikon.doccheck.com/de/Methocarbamol"
+    },
+    "dc_mittelfussknochen": {
+      "titel": "DocCheck Flexikon: Os metatarsale",
+      "url": "https://flexikon.doccheck.com/de/Mittelfußknochen"
+    },
+    "dc_morbus_dupuytren": {
+      "titel": "DocCheck Flexikon: Dupuytren-Kontraktur",
+      "url": "https://flexikon.doccheck.com/de/Morbus_Dupuytren"
+    },
+    "dc_morbus_osgood_schlatter": {
+      "titel": "DocCheck Flexikon: Morbus Osgood-Schlatter",
+      "url": "https://flexikon.doccheck.com/de/Morbus_Osgood-Schlatter"
+    },
+    "dc_morbus_scheuermann": {
+      "titel": "DocCheck Flexikon: Scheuermann-Krankheit",
+      "url": "https://flexikon.doccheck.com/de/Morbus_Scheuermann"
+    },
+    "dc_morgensteifigkeit": {
+      "titel": "DocCheck Flexikon: Morgensteifigkeit",
+      "url": "https://flexikon.doccheck.com/de/Morgensteifigkeit"
+    },
+    "dc_morton_neurom": {
+      "titel": "DocCheck Flexikon: Morton-Neuralgie",
+      "url": "https://flexikon.doccheck.com/de/Morton-Neurom"
+    },
+    "dc_musculus_supraspinatus": {
+      "titel": "DocCheck Flexikon: Musculus supraspinatus",
+      "url": "https://flexikon.doccheck.com/de/Musculus_supraspinatus"
+    },
+    "dc_muskelatrophie": {
+      "titel": "DocCheck Flexikon: Muskelatrophie",
+      "url": "https://flexikon.doccheck.com/de/Muskelatrophie"
+    },
+    "dc_muskelfaserriss": {
+      "titel": "DocCheck Flexikon: Muskelfaserriss",
+      "url": "https://flexikon.doccheck.com/de/Muskelfaserriss"
+    },
+    "dc_muskelzerrung": {
+      "titel": "DocCheck Flexikon: Muskelzerrung",
+      "url": "https://flexikon.doccheck.com/de/Muskelzerrung"
+    },
+    "dc_myogelose": {
+      "titel": "DocCheck Flexikon: Myogelose",
+      "url": "https://flexikon.doccheck.com/de/Myogelose"
+    },
+    "dc_naproxen": {
+      "titel": "DocCheck Flexikon: Naproxen",
+      "url": "https://flexikon.doccheck.com/de/Naproxen"
+    },
+    "dc_neer_test": {
+      "titel": "DocCheck Flexikon: Neer-Zeichen",
+      "url": "https://flexikon.doccheck.com/de/Neer-Test"
+    },
+    "dc_nervus_ischiadicus": {
+      "titel": "DocCheck Flexikon: Nervus ischiadicus",
+      "url": "https://flexikon.doccheck.com/de/Nervus_ischiadicus"
+    },
+    "dc_nervus_medianus": {
+      "titel": "DocCheck Flexikon: Nervus medianus",
+      "url": "https://flexikon.doccheck.com/de/Nervus_medianus"
+    },
+    "dc_neuraltherapie": {
+      "titel": "DocCheck Flexikon: Neuraltherapie nach Huneke",
+      "url": "https://flexikon.doccheck.com/de/Neuraltherapie"
+    },
+    "dc_neutral_null_methode": {
+      "titel": "DocCheck Flexikon: Neutral-Null-Methode",
+      "url": "https://flexikon.doccheck.com/de/Neutral-Null-Methode"
+    },
+    "dc_nucleus_pulposus": {
+      "titel": "DocCheck Flexikon: Nucleus pulposus",
+      "url": "https://flexikon.doccheck.com/de/Nucleus_pulposus"
+    },
+    "dc_nukleotomie": {
+      "titel": "DocCheck Flexikon: Diskektomie",
+      "url": "https://flexikon.doccheck.com/de/Nukleotomie"
+    },
+    "dc_oberes_sprunggelenk": {
+      "titel": "DocCheck Flexikon: Articulatio talocruralis",
+      "url": "https://flexikon.doccheck.com/de/Oberes_Sprunggelenk"
+    },
+    "dc_oberschenkelhalsfraktur": {
+      "titel": "DocCheck Flexikon: Schenkelhalsfraktur",
+      "url": "https://flexikon.doccheck.com/de/Oberschenkelhalsfraktur"
+    },
+    "dc_omarthrose": {
+      "titel": "DocCheck Flexikon: Omarthrose",
+      "url": "https://flexikon.doccheck.com/de/Omarthrose"
+    },
+    "dc_orif": {
+      "titel": "DocCheck Flexikon: ORIF",
+      "url": "https://flexikon.doccheck.com/de/ORIF"
+    },
+    "dc_orthese": {
+      "titel": "DocCheck Flexikon: Orthese",
+      "url": "https://flexikon.doccheck.com/de/Orthese"
+    },
+    "dc_os_metatarsale": {
+      "titel": "DocCheck Flexikon: Os metatarsale",
+      "url": "https://flexikon.doccheck.com/de/Os_metatarsale"
+    },
+    "dc_os_scaphoideum": {
+      "titel": "DocCheck Flexikon: Os scaphoideum",
+      "url": "https://flexikon.doccheck.com/de/Os_scaphoideum"
+    },
+    "dc_osteochondrose": {
+      "titel": "DocCheck Flexikon: Osteochondrose",
+      "url": "https://flexikon.doccheck.com/de/Osteochondrose"
+    },
+    "dc_osteomyelitis": {
+      "titel": "DocCheck Flexikon: Osteomyelitis",
+      "url": "https://flexikon.doccheck.com/de/Osteomyelitis"
+    },
+    "dc_osteonekrose": {
+      "titel": "DocCheck Flexikon: Osteonekrose",
+      "url": "https://flexikon.doccheck.com/de/Osteonekrose"
+    },
+    "dc_osteophyt": {
+      "titel": "DocCheck Flexikon: Osteophyt",
+      "url": "https://flexikon.doccheck.com/de/Osteophyt"
+    },
+    "dc_osteoporose": {
+      "titel": "DocCheck Flexikon: Osteoporose",
+      "url": "https://flexikon.doccheck.com/de/Osteoporose"
+    },
+    "dc_osteosynthese": {
+      "titel": "DocCheck Flexikon: Osteosynthese",
+      "url": "https://flexikon.doccheck.com/de/Osteosynthese"
+    },
+    "dc_osteotomie": {
+      "titel": "DocCheck Flexikon: Osteotomie",
+      "url": "https://flexikon.doccheck.com/de/Osteotomie"
+    },
+    "dc_ott_zeichen": {
+      "titel": "DocCheck Flexikon: Ott-Zeichen",
+      "url": "https://flexikon.doccheck.com/de/Ott-Zeichen"
+    },
+    "dc_oxycodon": {
+      "titel": "DocCheck Flexikon: Oxycodon",
+      "url": "https://flexikon.doccheck.com/de/Oxycodon"
+    },
+    "dc_painful_arc": {
+      "titel": "DocCheck Flexikon: Painful arc",
+      "url": "https://flexikon.doccheck.com/de/Painful_arc"
+    },
+    "dc_palmar": {
+      "titel": "DocCheck Flexikon: Palmar",
+      "url": "https://flexikon.doccheck.com/de/Palmar"
+    },
+    "dc_pantoprazol": {
+      "titel": "DocCheck Flexikon: Pantoprazol",
+      "url": "https://flexikon.doccheck.com/de/Pantoprazol"
+    },
+    "dc_paracetamol": {
+      "titel": "DocCheck Flexikon: Paracetamol",
+      "url": "https://flexikon.doccheck.com/de/Paracetamol"
+    },
+    "dc_parasthesie": {
+      "titel": "DocCheck Flexikon: Parästhesie",
+      "url": "https://flexikon.doccheck.com/de/Parästhesie"
+    },
+    "dc_patella": {
+      "titel": "DocCheck Flexikon: Patella",
+      "url": "https://flexikon.doccheck.com/de/Patella"
+    },
+    "dc_patellaluxation": {
+      "titel": "DocCheck Flexikon: Patellaluxation",
+      "url": "https://flexikon.doccheck.com/de/Patellaluxation"
+    },
+    "dc_patellaspitzensyndrom": {
+      "titel": "DocCheck Flexikon: Patellaspitzensyndrom",
+      "url": "https://flexikon.doccheck.com/de/Patellaspitzensyndrom"
+    },
+    "dc_pech_regel": {
+      "titel": "DocCheck Flexikon: PECH-Schema",
+      "url": "https://flexikon.doccheck.com/de/PECH-Regel"
+    },
+    "dc_pedographie": {
+      "titel": "DocCheck Flexikon: Pedobarographie",
+      "url": "https://flexikon.doccheck.com/de/Pedographie"
+    },
+    "dc_periradikulare_therapie": {
+      "titel": "DocCheck Flexikon: Periradikuläre Schmerztherapie",
+      "url": "https://flexikon.doccheck.com/de/Periradikuläre_Therapie"
+    },
+    "dc_peroneusparese": {
+      "titel": "DocCheck Flexikon: Peroneusparese",
+      "url": "https://flexikon.doccheck.com/de/Peroneusparese"
+    },
+    "dc_phalen_test": {
+      "titel": "DocCheck Flexikon: Phalen-Test",
+      "url": "https://flexikon.doccheck.com/de/Phalen-Test"
+    },
+    "dc_physiotherapie": {
+      "titel": "DocCheck Flexikon: Physiotherapie",
+      "url": "https://flexikon.doccheck.com/de/Physiotherapie"
+    },
+    "dc_pivot_shift_test": {
+      "titel": "DocCheck Flexikon: Pivot-Shift-Test",
+      "url": "https://flexikon.doccheck.com/de/Pivot-Shift-Test"
+    },
+    "dc_plantarfaszie": {
+      "titel": "DocCheck Flexikon: Plantaraponeurose",
+      "url": "https://flexikon.doccheck.com/de/Plantarfaszie"
+    },
+    "dc_plantarfasziitis": {
+      "titel": "DocCheck Flexikon: Plantarfasziitis",
+      "url": "https://flexikon.doccheck.com/de/Plantarfasziitis"
+    },
+    "dc_plantarflexion": {
+      "titel": "DocCheck Flexikon: Plantarflexion",
+      "url": "https://flexikon.doccheck.com/de/Plantarflexion"
+    },
+    "dc_plattchenreiches_plasma": {
+      "titel": "DocCheck Flexikon: Thrombozytenreiches Plasma",
+      "url": "https://flexikon.doccheck.com/de/Plättchenreiches_Plasma"
+    },
+    "dc_plattfuss": {
+      "titel": "DocCheck Flexikon: Plattfuß",
+      "url": "https://flexikon.doccheck.com/de/Plattfuß"
+    },
+    "dc_prednisolon": {
+      "titel": "DocCheck Flexikon: Prednisolon",
+      "url": "https://flexikon.doccheck.com/de/Prednisolon"
+    },
+    "dc_pregabalin": {
+      "titel": "DocCheck Flexikon: Pregabalin",
+      "url": "https://flexikon.doccheck.com/de/Pregabalin"
+    },
+    "dc_procain": {
+      "titel": "DocCheck Flexikon: Procain",
+      "url": "https://flexikon.doccheck.com/de/Procain"
+    },
+    "dc_pronation": {
+      "titel": "DocCheck Flexikon: Pronation",
+      "url": "https://flexikon.doccheck.com/de/Pronation"
+    },
+    "dc_pseudarthrose": {
+      "titel": "DocCheck Flexikon: Pseudarthrose",
+      "url": "https://flexikon.doccheck.com/de/Pseudarthrose"
+    },
+    "dc_quaddeln": {
+      "titel": "DocCheck Flexikon: Quaddeltherapie",
+      "url": "https://flexikon.doccheck.com/de/Quaddeln"
+    },
+    "dc_radikulopathie": {
+      "titel": "DocCheck Flexikon: Radikulopathie",
+      "url": "https://flexikon.doccheck.com/de/Radikulopathie"
+    },
+    "dc_radius": {
+      "titel": "DocCheck Flexikon: Radius",
+      "url": "https://flexikon.doccheck.com/de/Radius"
+    },
+    "dc_radiuskopfchenfraktur": {
+      "titel": "DocCheck Flexikon: Radiuskopffraktur",
+      "url": "https://flexikon.doccheck.com/de/Radiusköpfchenfraktur"
+    },
+    "dc_rehabilitation": {
+      "titel": "DocCheck Flexikon: Rehabilitation",
+      "url": "https://flexikon.doccheck.com/de/Rehabilitation"
+    },
+    "dc_reposition": {
+      "titel": "DocCheck Flexikon: Reposition",
+      "url": "https://flexikon.doccheck.com/de/Reposition"
+    },
+    "dc_rheumatoide_arthritis": {
+      "titel": "DocCheck Flexikon: Rheumatoide Arthritis",
+      "url": "https://flexikon.doccheck.com/de/Rheumatoide_Arthritis"
+    },
+    "dc_rhizarthrose": {
+      "titel": "DocCheck Flexikon: Rhizarthrose",
+      "url": "https://flexikon.doccheck.com/de/Rhizarthrose"
+    },
+    "dc_rivaroxaban": {
+      "titel": "DocCheck Flexikon: Rivaroxaban",
+      "url": "https://flexikon.doccheck.com/de/Rivaroxaban"
+    },
+    "dc_rontgen": {
+      "titel": "DocCheck Flexikon: Röntgen",
+      "url": "https://flexikon.doccheck.com/de/Röntgen"
+    },
+    "dc_rotatorenmanschette": {
+      "titel": "DocCheck Flexikon: Rotatorenmanschette",
+      "url": "https://flexikon.doccheck.com/de/Rotatorenmanschette"
+    },
+    "dc_rotatorenmanschettenruptur": {
+      "titel": "DocCheck Flexikon: Rotatorenmanschettenruptur",
+      "url": "https://flexikon.doccheck.com/de/Rotatorenmanschettenruptur"
+    },
+    "dc_rsi_syndrom": {
+      "titel": "DocCheck Flexikon: RSI-Syndrom",
+      "url": "https://flexikon.doccheck.com/de/RSI-Syndrom"
+    },
+    "dc_ruckenschmerz": {
+      "titel": "DocCheck Flexikon: Rückenschmerzen",
+      "url": "https://flexikon.doccheck.com/de/Rückenschmerz"
+    },
+    "dc_ruheschmerz": {
+      "titel": "DocCheck Flexikon: Ruheschmerz",
+      "url": "https://flexikon.doccheck.com/de/Ruheschmerz"
+    },
+    "dc_ruptur": {
+      "titel": "DocCheck Flexikon: Ruptur",
+      "url": "https://flexikon.doccheck.com/de/Ruptur"
+    },
+    "dc_scapula": {
+      "titel": "DocCheck Flexikon: Scapula",
+      "url": "https://flexikon.doccheck.com/de/Scapula"
+    },
+    "dc_schienbeinkantensyndrom": {
+      "titel": "DocCheck Flexikon: Schienbeinkantensyndrom",
+      "url": "https://flexikon.doccheck.com/de/Schienbeinkantensyndrom"
+    },
+    "dc_schleimbeutel": {
+      "titel": "DocCheck Flexikon: Bursa synovialis",
+      "url": "https://flexikon.doccheck.com/de/Schleimbeutel"
+    },
+    "dc_schlittenprothese": {
+      "titel": "DocCheck Flexikon: Schlittenprothese",
+      "url": "https://flexikon.doccheck.com/de/Schlittenprothese"
+    },
+    "dc_schmerztherapie": {
+      "titel": "DocCheck Flexikon: Schmerztherapie",
+      "url": "https://flexikon.doccheck.com/de/Schmerztherapie"
+    },
+    "dc_schober_zeichen": {
+      "titel": "DocCheck Flexikon: Schober-Zeichen",
+      "url": "https://flexikon.doccheck.com/de/Schober-Zeichen"
+    },
+    "dc_schubladentest": {
+      "titel": "DocCheck Flexikon: Schubladentest",
+      "url": "https://flexikon.doccheck.com/de/Schubladentest"
+    },
+    "dc_schuheinlage": {
+      "titel": "DocCheck Flexikon: Einlage (Orthopädie)",
+      "url": "https://flexikon.doccheck.com/de/Schuheinlage"
+    },
+    "dc_schultereckgelenksprengung": {
+      "titel": "DocCheck Flexikon: Akromioklavikulargelenkverletzung",
+      "url": "https://flexikon.doccheck.com/de/Schultereckgelenksprengung"
+    },
+    "dc_schultergelenk": {
+      "titel": "DocCheck Flexikon: Schultergelenk",
+      "url": "https://flexikon.doccheck.com/de/Schultergelenk"
+    },
+    "dc_schulterluxation": {
+      "titel": "DocCheck Flexikon: Schultergelenkluxation",
+      "url": "https://flexikon.doccheck.com/de/Schulterluxation"
+    },
+    "dc_schulterschmerz": {
+      "titel": "DocCheck Flexikon: Schulterschmerz",
+      "url": "https://flexikon.doccheck.com/de/Schulterschmerz"
+    },
+    "dc_schwellung": {
+      "titel": "DocCheck Flexikon: Schwellung",
+      "url": "https://flexikon.doccheck.com/de/Schwellung"
+    },
+    "dc_sehne": {
+      "titel": "DocCheck Flexikon: Sehne",
+      "url": "https://flexikon.doccheck.com/de/Sehne"
+    },
+    "dc_sinterungsfraktur": {
+      "titel": "DocCheck Flexikon: Sinterungsfraktur",
+      "url": "https://flexikon.doccheck.com/de/Sinterungsfraktur"
+    },
+    "dc_skaphoidfraktur": {
+      "titel": "DocCheck Flexikon: Skaphoidfraktur",
+      "url": "https://flexikon.doccheck.com/de/Skaphoidfraktur"
+    },
+    "dc_skoliose": {
+      "titel": "DocCheck Flexikon: Skoliose",
+      "url": "https://flexikon.doccheck.com/de/Skoliose"
+    },
+    "dc_slap_lasion": {
+      "titel": "DocCheck Flexikon: SLAP-Läsion",
+      "url": "https://flexikon.doccheck.com/de/SLAP-Läsion"
+    },
+    "dc_sonographie": {
+      "titel": "DocCheck Flexikon: Sonografie",
+      "url": "https://flexikon.doccheck.com/de/Sonographie"
+    },
+    "dc_spinalkanalstenose": {
+      "titel": "DocCheck Flexikon: Spinalkanalstenose",
+      "url": "https://flexikon.doccheck.com/de/Spinalkanalstenose"
+    },
+    "dc_spondylarthrose": {
+      "titel": "DocCheck Flexikon: Spondylarthrose",
+      "url": "https://flexikon.doccheck.com/de/Spondylarthrose"
+    },
+    "dc_spondylodese": {
+      "titel": "DocCheck Flexikon: Spondylodese",
+      "url": "https://flexikon.doccheck.com/de/Spondylodese"
+    },
+    "dc_spondylolisthesis": {
+      "titel": "DocCheck Flexikon: Spondylolisthesis",
+      "url": "https://flexikon.doccheck.com/de/Spondylolisthesis"
+    },
+    "dc_sportmedizin": {
+      "titel": "DocCheck Flexikon: Sportmedizin",
+      "url": "https://flexikon.doccheck.com/de/Sportmedizin"
+    },
+    "dc_sportverletzung": {
+      "titel": "DocCheck Flexikon: Sportverletzung",
+      "url": "https://flexikon.doccheck.com/de/Sportverletzung"
+    },
+    "dc_spreizfuss": {
+      "titel": "DocCheck Flexikon: Spreizfuß",
+      "url": "https://flexikon.doccheck.com/de/Spreizfuß"
+    },
+    "dc_sprunggelenksdistorsion": {
+      "titel": "DocCheck Flexikon: Sprunggelenksdistorsion",
+      "url": "https://flexikon.doccheck.com/de/Sprunggelenksdistorsion"
+    },
+    "dc_sprunggelenksfraktur": {
+      "titel": "DocCheck Flexikon: Sprunggelenksfraktur",
+      "url": "https://flexikon.doccheck.com/de/Sprunggelenksfraktur"
+    },
+    "dc_steinmann_zeichen": {
+      "titel": "DocCheck Flexikon: Steinmann-Zeichen",
+      "url": "https://flexikon.doccheck.com/de/Steinmann-Zeichen"
+    },
+    "dc_steissbein": {
+      "titel": "DocCheck Flexikon: Os coccygis",
+      "url": "https://flexikon.doccheck.com/de/Steißbein"
+    },
+    "dc_subakromiales_impingement": {
+      "titel": "DocCheck Flexikon: Schulterimpingement",
+      "url": "https://flexikon.doccheck.com/de/Subakromiales_Impingement"
+    },
+    "dc_subchondrale_sklerosierung": {
+      "titel": "DocCheck Flexikon: Subchondrale Sklerose",
+      "url": "https://flexikon.doccheck.com/de/Subchondrale_Sklerosierung"
+    },
+    "dc_subluxation": {
+      "titel": "DocCheck Flexikon: Subluxation",
+      "url": "https://flexikon.doccheck.com/de/Subluxation"
+    },
+    "dc_sulcus_ulnaris_syndrom": {
+      "titel": "DocCheck Flexikon: Ulnarisrinnensyndrom",
+      "url": "https://flexikon.doccheck.com/de/Sulcus-ulnaris-Syndrom"
+    },
+    "dc_supination": {
+      "titel": "DocCheck Flexikon: Supination",
+      "url": "https://flexikon.doccheck.com/de/Supination"
+    },
+    "dc_supinationstrauma": {
+      "titel": "DocCheck Flexikon: Supinationstrauma",
+      "url": "https://flexikon.doccheck.com/de/Supinationstrauma"
+    },
+    "dc_synovia": {
+      "titel": "DocCheck Flexikon: Synovia",
+      "url": "https://flexikon.doccheck.com/de/Synovia"
+    },
+    "dc_synovialis": {
+      "titel": "DocCheck Flexikon: Synovialis",
+      "url": "https://flexikon.doccheck.com/de/Synovialis"
+    },
+    "dc_synovitis": {
+      "titel": "DocCheck Flexikon: Synovitis",
+      "url": "https://flexikon.doccheck.com/de/Synovitis"
+    },
+    "dc_szintigraphie": {
+      "titel": "DocCheck Flexikon: Szintigraphie",
+      "url": "https://flexikon.doccheck.com/de/Szintigraphie"
+    },
+    "dc_talus": {
+      "titel": "DocCheck Flexikon: Talus",
+      "url": "https://flexikon.doccheck.com/de/Talus"
+    },
+    "dc_tanzende_patella": {
+      "titel": "DocCheck Flexikon: Tanzende Patella",
+      "url": "https://flexikon.doccheck.com/de/Tanzende_Patella"
+    },
+    "dc_tapentadol": {
+      "titel": "DocCheck Flexikon: Tapentadol",
+      "url": "https://flexikon.doccheck.com/de/Tapentadol"
+    },
+    "dc_tapeverband": {
+      "titel": "DocCheck Flexikon: Tapeverband",
+      "url": "https://flexikon.doccheck.com/de/Tapeverband"
+    },
+    "dc_tendinitis": {
+      "titel": "DocCheck Flexikon: Tendinitis",
+      "url": "https://flexikon.doccheck.com/de/Tendinitis"
+    },
+    "dc_tendinosis_calcarea": {
+      "titel": "DocCheck Flexikon: Tendinosis calcarea",
+      "url": "https://flexikon.doccheck.com/de/Tendinosis_calcarea"
+    },
+    "dc_tendovaginitis": {
+      "titel": "DocCheck Flexikon: Sehnenscheidenentzündung",
+      "url": "https://flexikon.doccheck.com/de/Tendovaginitis"
+    },
+    "dc_tendovaginitis_stenosans": {
+      "titel": "DocCheck Flexikon: Tendovaginitis stenosans",
+      "url": "https://flexikon.doccheck.com/de/Tendovaginitis_stenosans"
+    },
+    "dc_tendovaginitis_stenosans_de_quervain": {
+      "titel": "DocCheck Flexikon: Tendovaginitis stenosans de Quervain",
+      "url": "https://flexikon.doccheck.com/de/Tendovaginitis_stenosans_de_Quervain"
+    },
+    "dc_tens": {
+      "titel": "DocCheck Flexikon: Transkutane elektrische Nervenstimulation",
+      "url": "https://flexikon.doccheck.com/de/TENS"
+    },
+    "dc_teriparatid": {
+      "titel": "DocCheck Flexikon: Teriparatid",
+      "url": "https://flexikon.doccheck.com/de/Teriparatid"
+    },
+    "dc_thromboseprophylaxe": {
+      "titel": "DocCheck Flexikon: Thromboseprophylaxe",
+      "url": "https://flexikon.doccheck.com/de/Thromboseprophylaxe"
+    },
+    "dc_tibia": {
+      "titel": "DocCheck Flexikon: Tibia",
+      "url": "https://flexikon.doccheck.com/de/Tibia"
+    },
+    "dc_tilidin": {
+      "titel": "DocCheck Flexikon: Tilidin",
+      "url": "https://flexikon.doccheck.com/de/Tilidin"
+    },
+    "dc_tolperison": {
+      "titel": "DocCheck Flexikon: Tolperison",
+      "url": "https://flexikon.doccheck.com/de/Tolperison"
+    },
+    "dc_torticollis": {
+      "titel": "DocCheck Flexikon: Schiefhals",
+      "url": "https://flexikon.doccheck.com/de/Torticollis"
+    },
+    "dc_totalendoprothese": {
+      "titel": "DocCheck Flexikon: Totalendoprothese",
+      "url": "https://flexikon.doccheck.com/de/Totalendoprothese"
+    },
+    "dc_tramadol": {
+      "titel": "DocCheck Flexikon: Tramadol",
+      "url": "https://flexikon.doccheck.com/de/Tramadol"
+    },
+    "dc_trendelenburg_zeichen": {
+      "titel": "DocCheck Flexikon: Trendelenburg-Zeichen",
+      "url": "https://flexikon.doccheck.com/de/Trendelenburg-Zeichen"
+    },
+    "dc_triamcinolonacetonid": {
+      "titel": "DocCheck Flexikon: Triamcinolonacetonid",
+      "url": "https://flexikon.doccheck.com/de/Triamcinolonacetonid"
+    },
+    "dc_triggerpunkt": {
+      "titel": "DocCheck Flexikon: Triggerpunkt",
+      "url": "https://flexikon.doccheck.com/de/Triggerpunkt"
+    },
+    "dc_trochanter_major": {
+      "titel": "DocCheck Flexikon: Trochanter major",
+      "url": "https://flexikon.doccheck.com/de/Trochanter_major"
+    },
+    "dc_trummerfraktur": {
+      "titel": "DocCheck Flexikon: Trümmerfraktur",
+      "url": "https://flexikon.doccheck.com/de/Trümmerfraktur"
+    },
+    "dc_ulna": {
+      "titel": "DocCheck Flexikon: Ulna",
+      "url": "https://flexikon.doccheck.com/de/Ulna"
+    },
+    "dc_umstellungsosteotomie": {
+      "titel": "DocCheck Flexikon: Umstellungsosteotomie",
+      "url": "https://flexikon.doccheck.com/de/Umstellungsosteotomie"
+    },
+    "dc_unterarmgehstutze": {
+      "titel": "DocCheck Flexikon: Unterarmgehstütze",
+      "url": "https://flexikon.doccheck.com/de/Unterarmgehstütze"
+    },
+    "dc_unteres_sprunggelenk": {
+      "titel": "DocCheck Flexikon: Articulatio talotarsalis",
+      "url": "https://flexikon.doccheck.com/de/Unteres_Sprunggelenk"
+    },
+    "dc_valgus": {
+      "titel": "DocCheck Flexikon: Valgusstellung",
+      "url": "https://flexikon.doccheck.com/de/Valgus"
+    },
+    "dc_varus": {
+      "titel": "DocCheck Flexikon: Varusstellung",
+      "url": "https://flexikon.doccheck.com/de/Varus"
+    },
+    "dc_vertebroplastie": {
+      "titel": "DocCheck Flexikon: Vertebroplastie",
+      "url": "https://flexikon.doccheck.com/de/Vertebroplastie"
+    },
+    "dc_visuelle_analogskala": {
+      "titel": "DocCheck Flexikon: Visuelle Analogskala",
+      "url": "https://flexikon.doccheck.com/de/Visuelle_Analogskala"
+    },
+    "dc_vkb_ruptur": {
+      "titel": "DocCheck Flexikon: Vorderer Kreuzbandriss",
+      "url": "https://flexikon.doccheck.com/de/VKB-Ruptur"
+    },
+    "dc_vorderes_kreuzband": {
+      "titel": "DocCheck Flexikon: Vorderes Kreuzband",
+      "url": "https://flexikon.doccheck.com/de/Vorderes_Kreuzband"
+    },
+    "dc_warmetherapie": {
+      "titel": "DocCheck Flexikon: Wärmetherapie",
+      "url": "https://flexikon.doccheck.com/de/Wärmetherapie"
+    },
+    "dc_weber_klassifikation": {
+      "titel": "DocCheck Flexikon: Weber-Klassifikation",
+      "url": "https://flexikon.doccheck.com/de/Weber-Klassifikation"
+    },
+    "dc_wirbelkorper": {
+      "titel": "DocCheck Flexikon: Wirbelkörper",
+      "url": "https://flexikon.doccheck.com/de/Wirbelkörper"
+    },
+    "dc_wirbelkorperfraktur": {
+      "titel": "DocCheck Flexikon: Wirbelkörperfraktur",
+      "url": "https://flexikon.doccheck.com/de/Wirbelkörperfraktur"
+    },
+    "dc_wirbelsaule": {
+      "titel": "DocCheck Flexikon: Wirbelsäule",
+      "url": "https://flexikon.doccheck.com/de/Wirbelsäule"
+    },
+    "dc_wundinfektion": {
+      "titel": "DocCheck Flexikon: Wundinfektion",
+      "url": "https://flexikon.doccheck.com/de/Wundinfektion"
+    },
+    "dc_zervikalsyndrom": {
+      "titel": "DocCheck Flexikon: HWS-Syndrom",
+      "url": "https://flexikon.doccheck.com/de/Zervikalsyndrom"
+    },
+    "dc_zoledronsaure": {
+      "titel": "DocCheck Flexikon: Zoledronsäure",
+      "url": "https://flexikon.doccheck.com/de/Zoledronsäure"
+    },
+    "dc_zustand_nach": {
+      "titel": "DocCheck Flexikon: Zustand nach",
+      "url": "https://flexikon.doccheck.com/de/Zustand_nach"
+    }
+  },
+  "bereiche": {
+    "akut": "Akutverletzung",
+    "ws": "Wirbelsäule",
+    "schulter": "Schulter",
+    "ellenbogen": "Ellenbogen",
+    "hand": "Hand",
+    "huefte": "Hüfte",
+    "knie": "Knie",
+    "fuss": "Fuß",
+    "arthrose": "Arthrose",
+    "sport": "Sport",
+    "injektion": "Injektionen und Schmerztherapie",
+    "op": "OP-Beratung",
+    "postop": "Nach der OP und Reha",
+    "routine": "Routine und Bildbefunde",
+    "allg": "Allgemein und Untersuchung"
+  },
+  "eintraege": [
+    {
+      "b": "Sprunggelenkdistorsion",
+      "k": "erkrankung",
+      "r": [
+        "akut"
+      ],
+      "u": [
+        "umgeknickt",
+        "verknackst",
+        "Bänderzerrung",
+        "verstaucht",
+        "Supinationstrauma"
+      ],
+      "a": [
+        "OSG-Distorsion"
+      ],
+      "q": [
+        "katalog",
+        "dc_sprunggelenksdistorsion"
+      ]
+    },
+    {
+      "b": "Supinationstrauma",
+      "k": "erkrankung",
+      "r": [
+        "akut",
+        "fuss"
+      ],
+      "u": [
+        "Umknicktrauma",
+        "nach außen umgeknickt"
+      ],
+      "q": [
+        "dc_supinationstrauma"
+      ]
+    },
+    {
+      "b": "Außenbandruptur am Sprunggelenk",
+      "k": "erkrankung",
+      "r": [
+        "akut",
+        "fuss"
+      ],
+      "u": [
+        "Bänderriss",
+        "Außenbandriss",
+        "Bänder gerissen"
+      ],
+      "a": [
+        "ATFL",
+        "LFTA"
+      ],
+      "q": [
+        "dc_aussenbandruptur"
+      ]
+    },
+    {
+      "b": "Knietrauma",
+      "k": "erkrankung",
+      "r": [
+        "akut",
+        "knie"
+      ],
+      "u": [
+        "Knie verdreht",
+        "aufs Knie gefallen"
+      ],
+      "q": [
+        "katalog",
+        "dc_kniegelenk"
+      ]
+    },
+    {
+      "b": "Kniegelenkserguss",
+      "k": "befund",
+      "r": [
+        "knie"
+      ],
+      "u": [
+        "Wasser im Knie",
+        "Knie geschwollen"
+      ],
+      "a": [
+        "Erguss"
+      ],
+      "q": [
+        "dc_kniegelenkserguss"
+      ]
+    },
+    {
+      "b": "Hämarthros",
+      "k": "befund",
+      "r": [
+        "knie",
+        "akut"
+      ],
+      "u": [
+        "Blut im Gelenk",
+        "Bluterguss im Gelenk"
+      ],
+      "q": [
+        "dc_hamarthros"
+      ]
+    },
+    {
+      "b": "Distale Radiusfraktur",
+      "k": "erkrankung",
+      "r": [
+        "akut",
+        "hand"
+      ],
+      "u": [
+        "Handgelenksbruch",
+        "Speichenbruch",
+        "Handgelenk gebrochen"
+      ],
+      "a": [
+        "DRF"
+      ],
+      "q": [
+        "katalog",
+        "dc_distale_radiusfraktur"
+      ]
+    },
+    {
+      "b": "Skaphoidfraktur",
+      "k": "erkrankung",
+      "r": [
+        "akut",
+        "hand"
+      ],
+      "u": [
+        "Kahnbeinbruch",
+        "Kahnbein gebrochen"
+      ],
+      "q": [
+        "dc_skaphoidfraktur"
+      ]
+    },
+    {
+      "b": "Handgelenk",
+      "k": "anatomie",
+      "r": [
+        "hand"
+      ],
+      "u": [
+        "Handwurzel"
+      ],
+      "q": [
+        "katalog",
+        "dc_handgelenk"
+      ]
+    },
+    {
+      "b": "Lumbago",
+      "k": "erkrankung",
+      "r": [
+        "ws"
+      ],
+      "u": [
+        "Hexenschuss",
+        "Kreuzschmerzen",
+        "es hat mir ins Kreuz geschossen"
+      ],
+      "a": [
+        "LWS-Syndrom"
+      ],
+      "q": [
+        "katalog",
+        "dc_lumbago"
+      ]
+    },
+    {
+      "b": "Lumboischialgie",
+      "k": "erkrankung",
+      "r": [
+        "ws"
+      ],
+      "u": [
+        "Ischias",
+        "Ischiasschmerzen",
+        "ausstrahlend ins Bein"
+      ],
+      "q": [
+        "dc_lumboischialgie"
+      ]
+    },
+    {
+      "b": "Ischialgie",
+      "k": "symptom",
+      "r": [
+        "ws"
+      ],
+      "u": [
+        "Ischias",
+        "Ischiasnerv eingeklemmt"
+      ],
+      "q": [
+        "dc_ischialgie"
+      ]
+    },
+    {
+      "b": "Zervikalsyndrom",
+      "k": "erkrankung",
+      "r": [
+        "ws"
+      ],
+      "u": [
+        "Nackenverspannung",
+        "steifer Nacken",
+        "HWS-Syndrom",
+        "Nackenschmerzen"
+      ],
+      "a": [
+        "HWS-Syndrom"
+      ],
+      "q": [
+        "katalog",
+        "dc_zervikalsyndrom"
+      ]
+    },
+    {
+      "b": "Torticollis",
+      "k": "erkrankung",
+      "r": [
+        "ws"
+      ],
+      "u": [
+        "Schiefhals",
+        "steifer Hals",
+        "verrissener Nacken"
+      ],
+      "q": [
+        "dc_torticollis"
+      ]
+    },
+    {
+      "b": "Rückenschmerz",
+      "k": "symptom",
+      "r": [
+        "ws"
+      ],
+      "u": [
+        "Rückenschmerzen",
+        "Kreuzschmerzen",
+        "Rücken tut weh"
+      ],
+      "a": [
+        "LWS-Syndrom"
+      ],
+      "q": [
+        "katalog",
+        "dc_ruckenschmerz"
+      ]
+    },
+    {
+      "b": "Kreuzschmerz",
+      "k": "symptom",
+      "r": [
+        "ws"
+      ],
+      "u": [
+        "Kreuzschmerzen",
+        "Rücken",
+        "Schmerzen im unteren Rücken"
+      ],
+      "q": [
+        "dc_kreuzschmerz"
+      ]
+    },
+    {
+      "b": "Bandscheibenvorfall",
+      "k": "erkrankung",
+      "r": [
+        "ws"
+      ],
+      "u": [
+        "Bandscheibe",
+        "Prolaps",
+        "Vorfall"
+      ],
+      "a": [
+        "BSV",
+        "NPP"
+      ],
+      "q": [
+        "katalog",
+        "dc_bandscheibenvorfall"
+      ]
+    },
+    {
+      "b": "Bandscheibenprotrusion",
+      "k": "befund",
+      "r": [
+        "ws"
+      ],
+      "u": [
+        "Vorwölbung",
+        "Bandscheibe wölbt sich vor",
+        "Protrusion"
+      ],
+      "q": [
+        "dc_bandscheibenprotrusion"
+      ]
+    },
+    {
+      "b": "Bandscheibe",
+      "k": "anatomie",
+      "r": [
+        "ws"
+      ],
+      "u": [
+        "Discus intervertebralis",
+        "Bandscheiben"
+      ],
+      "q": [
+        "dc_bandscheibe"
+      ]
+    },
+    {
+      "b": "Nucleus pulposus",
+      "k": "anatomie",
+      "r": [
+        "ws"
+      ],
+      "u": [
+        "Gallertkern",
+        "Kern der Bandscheibe"
+      ],
+      "q": [
+        "dc_nucleus_pulposus"
+      ]
+    },
+    {
+      "b": "Anulus fibrosus",
+      "k": "anatomie",
+      "r": [
+        "ws"
+      ],
+      "u": [
+        "Faserring"
+      ],
+      "q": [
+        "dc_anulus_fibrosus"
+      ]
+    },
+    {
+      "b": "Spinalkanalstenose",
+      "k": "erkrankung",
+      "r": [
+        "ws"
+      ],
+      "u": [
+        "enger Spinalkanal",
+        "Wirbelkanalverengung",
+        "Schaufensterkrankheit der Wirbelsäule"
+      ],
+      "q": [
+        "dc_spinalkanalstenose"
+      ]
+    },
+    {
+      "b": "Spondylolisthesis",
+      "k": "erkrankung",
+      "r": [
+        "ws"
+      ],
+      "u": [
+        "Wirbelgleiten",
+        "Gleitwirbel"
+      ],
+      "q": [
+        "dc_spondylolisthesis"
+      ]
+    },
+    {
+      "b": "Spondylarthrose",
+      "k": "erkrankung",
+      "r": [
+        "ws",
+        "arthrose"
+      ],
+      "u": [
+        "Facettengelenksarthrose",
+        "Wirbelgelenksarthrose",
+        "Facettensyndrom"
+      ],
+      "q": [
+        "dc_spondylarthrose"
+      ]
+    },
+    {
+      "b": "Facettensyndrom",
+      "k": "erkrankung",
+      "r": [
+        "ws"
+      ],
+      "u": [
+        "Facettengelenke",
+        "Wirbelgelenke gereizt"
+      ],
+      "q": [
+        "dc_facettensyndrom"
+      ]
+    },
+    {
+      "b": "Osteochondrose",
+      "k": "befund",
+      "r": [
+        "ws"
+      ],
+      "u": [
+        "Verschleiß der Bandscheibe",
+        "Bandscheibenverschleiß"
+      ],
+      "q": [
+        "dc_osteochondrose"
+      ]
+    },
+    {
+      "b": "Skoliose",
+      "k": "erkrankung",
+      "r": [
+        "ws",
+        "routine"
+      ],
+      "u": [
+        "Wirbelsäulenverkrümmung",
+        "schiefe Wirbelsäule",
+        "Seitverbiegung"
+      ],
+      "q": [
+        "dc_skoliose"
+      ]
+    },
+    {
+      "b": "Kyphose",
+      "k": "befund",
+      "r": [
+        "ws",
+        "routine"
+      ],
+      "u": [
+        "Rundrücken",
+        "Buckel"
+      ],
+      "q": [
+        "dc_kyphose"
+      ]
+    },
+    {
+      "b": "Lordose",
+      "k": "befund",
+      "r": [
+        "ws"
+      ],
+      "u": [
+        "Hohlkreuz",
+        "Hohlrücken"
+      ],
+      "q": [
+        "dc_lordose"
+      ]
+    },
+    {
+      "b": "Morbus Scheuermann",
+      "k": "erkrankung",
+      "r": [
+        "ws",
+        "routine"
+      ],
+      "u": [
+        "Scheuermann",
+        "Scheuermann-Krankheit",
+        "Rundrücken bei Jugendlichen"
+      ],
+      "q": [
+        "dc_morbus_scheuermann"
+      ]
+    },
+    {
+      "b": "Haltungsschwäche",
+      "k": "befund",
+      "r": [
+        "routine"
+      ],
+      "u": [
+        "schlechte Haltung",
+        "Haltungsfehler",
+        "krumme Haltung"
+      ],
+      "q": [
+        "katalog",
+        "dc_haltungsschaden"
+      ]
+    },
+    {
+      "b": "Nervus ischiadicus",
+      "k": "anatomie",
+      "r": [
+        "ws"
+      ],
+      "u": [
+        "Ischiasnerv",
+        "Ischias"
+      ],
+      "q": [
+        "dc_nervus_ischiadicus"
+      ]
+    },
+    {
+      "b": "Radikulopathie",
+      "k": "erkrankung",
+      "r": [
+        "ws"
+      ],
+      "u": [
+        "Nervenwurzelreizung",
+        "eingeklemmter Nerv",
+        "Wurzelreizung"
+      ],
+      "q": [
+        "dc_radikulopathie"
+      ]
+    },
+    {
+      "b": "Lasègue-Zeichen",
+      "k": "diagnostik",
+      "r": [
+        "ws",
+        "allg"
+      ],
+      "u": [
+        "Lasègue",
+        "Lasègue positiv"
+      ],
+      "a": [
+        "Lasègue"
+      ],
+      "q": [
+        "dc_lasegue_zeichen"
+      ]
+    },
+    {
+      "b": "Schober-Zeichen",
+      "k": "diagnostik",
+      "r": [
+        "ws"
+      ],
+      "u": [
+        "Schober"
+      ],
+      "q": [
+        "dc_schober_zeichen"
+      ]
+    },
+    {
+      "b": "Ott-Zeichen",
+      "k": "diagnostik",
+      "r": [
+        "ws"
+      ],
+      "u": [
+        "Ott"
+      ],
+      "q": [
+        "dc_ott_zeichen"
+      ]
+    },
+    {
+      "b": "Finger-Boden-Abstand",
+      "k": "diagnostik",
+      "r": [
+        "ws"
+      ],
+      "u": [
+        "FBA",
+        "Vorbeugen bis zum Boden"
+      ],
+      "a": [
+        "FBA"
+      ],
+      "q": [
+        "dc_finger_boden_abstand"
+      ]
+    },
+    {
+      "b": "Iliosakralgelenk",
+      "k": "anatomie",
+      "r": [
+        "ws",
+        "huefte"
+      ],
+      "u": [
+        "ISG",
+        "Kreuzdarmbeingelenk"
+      ],
+      "a": [
+        "ISG"
+      ],
+      "q": [
+        "dc_iliosakralgelenk"
+      ]
+    },
+    {
+      "b": "ISG-Syndrom",
+      "k": "erkrankung",
+      "r": [
+        "ws"
+      ],
+      "u": [
+        "ISG-Blockierung",
+        "ISG blockiert",
+        "Iliosakralgelenk blockiert"
+      ],
+      "a": [
+        "ISG"
+      ],
+      "q": [
+        "dc_isg_syndrom"
+      ]
+    },
+    {
+      "b": "Blockierung",
+      "k": "befund",
+      "r": [
+        "ws"
+      ],
+      "u": [
+        "Blockade",
+        "verrenkt",
+        "blockierter Wirbel"
+      ],
+      "q": [
+        "dc_blockierung"
+      ]
+    },
+    {
+      "b": "Wirbelsäule",
+      "k": "anatomie",
+      "r": [
+        "ws"
+      ],
+      "u": [
+        "Rücken",
+        "Rückgrat"
+      ],
+      "a": [
+        "WS"
+      ],
+      "q": [
+        "dc_wirbelsaule"
+      ]
+    },
+    {
+      "b": "Halswirbelsäule",
+      "k": "anatomie",
+      "r": [
+        "ws"
+      ],
+      "u": [
+        "Hals",
+        "Nacken",
+        "HWS"
+      ],
+      "a": [
+        "HWS"
+      ],
+      "q": [
+        "dc_halswirbelsaule"
+      ]
+    },
+    {
+      "b": "Brustwirbelsäule",
+      "k": "anatomie",
+      "r": [
+        "ws"
+      ],
+      "u": [
+        "BWS"
+      ],
+      "a": [
+        "BWS"
+      ],
+      "q": [
+        "dc_brustwirbelsaule"
+      ]
+    },
+    {
+      "b": "Lendenwirbelsäule",
+      "k": "anatomie",
+      "r": [
+        "ws"
+      ],
+      "u": [
+        "Lende",
+        "unterer Rücken",
+        "Kreuz",
+        "LWS"
+      ],
+      "a": [
+        "LWS"
+      ],
+      "q": [
+        "dc_lendenwirbelsaule"
+      ]
+    },
+    {
+      "b": "Kreuzbein",
+      "k": "anatomie",
+      "r": [
+        "ws"
+      ],
+      "u": [
+        "Os sacrum",
+        "Sakrum"
+      ],
+      "q": [
+        "dc_kreuzbein"
+      ]
+    },
+    {
+      "b": "Steißbein",
+      "k": "anatomie",
+      "r": [
+        "ws"
+      ],
+      "u": [
+        "Os coccygis",
+        "Steiß"
+      ],
+      "q": [
+        "dc_steissbein"
+      ]
+    },
+    {
+      "b": "Kokzygodynie",
+      "k": "symptom",
+      "r": [
+        "ws"
+      ],
+      "u": [
+        "Steißbeinschmerzen"
+      ],
+      "q": [
+        "dc_kokzygodynie"
+      ]
+    },
+    {
+      "b": "Wirbelkörper",
+      "k": "anatomie",
+      "r": [
+        "ws"
+      ],
+      "u": [
+        "Wirbel"
+      ],
+      "a": [
+        "WK"
+      ],
+      "q": [
+        "dc_wirbelkorper"
+      ]
+    },
+    {
+      "b": "Dornfortsatz",
+      "k": "anatomie",
+      "r": [
+        "ws"
+      ],
+      "u": [
+        "Processus spinosus"
+      ],
+      "q": [
+        "dc_dornfortsatz"
+      ]
+    },
+    {
+      "b": "Wirbelkörperfraktur",
+      "k": "erkrankung",
+      "r": [
+        "ws",
+        "akut"
+      ],
+      "u": [
+        "Wirbelbruch",
+        "Wirbel gebrochen"
+      ],
+      "q": [
+        "dc_wirbelkorperfraktur"
+      ]
+    },
+    {
+      "b": "Osteoporotische Fraktur",
+      "k": "erkrankung",
+      "r": [
+        "ws",
+        "arthrose"
+      ],
+      "u": [
+        "Sinterungsbruch",
+        "Wirbel eingebrochen"
+      ],
+      "q": [
+        "dc_sinterungsfraktur"
+      ]
+    },
+    {
+      "b": "Kyphoplastie",
+      "k": "behandlung",
+      "r": [
+        "ws",
+        "op"
+      ],
+      "u": [
+        "Wirbel mit Zement aufrichten"
+      ],
+      "q": [
+        "dc_kyphoplastie"
+      ]
+    },
+    {
+      "b": "Vertebroplastie",
+      "k": "behandlung",
+      "r": [
+        "ws",
+        "op"
+      ],
+      "u": [
+        "Knochenzement in den Wirbel"
+      ],
+      "q": [
+        "dc_vertebroplastie"
+      ]
+    },
+    {
+      "b": "Spondylodese",
+      "k": "behandlung",
+      "r": [
+        "ws",
+        "op"
+      ],
+      "u": [
+        "Versteifung",
+        "Wirbelsäulenversteifung"
+      ],
+      "q": [
+        "dc_spondylodese"
+      ]
+    },
+    {
+      "b": "Nukleotomie",
+      "k": "behandlung",
+      "r": [
+        "ws",
+        "op"
+      ],
+      "u": [
+        "Bandscheiben-OP",
+        "Bandscheibe raus"
+      ],
+      "q": [
+        "dc_nukleotomie"
+      ]
+    },
+    {
+      "b": "Periradikuläre Therapie",
+      "k": "behandlung",
+      "r": [
+        "ws",
+        "injektion"
+      ],
+      "u": [
+        "PRT",
+        "Spritze an die Nervenwurzel"
+      ],
+      "a": [
+        "PRT"
+      ],
+      "q": [
+        "dc_periradikulare_therapie"
+      ]
+    },
+    {
+      "b": "Facetteninfiltration",
+      "k": "behandlung",
+      "r": [
+        "ws",
+        "injektion"
+      ],
+      "u": [
+        "Facettenspritze",
+        "Spritze ins Wirbelgelenk"
+      ],
+      "q": [
+        "dc_facetteninfiltration"
+      ]
+    },
+    {
+      "b": "Quaddeltherapie",
+      "k": "behandlung",
+      "r": [
+        "injektion"
+      ],
+      "u": [
+        "Quaddeln",
+        "Quaddelung"
+      ],
+      "q": [
+        "dc_quaddeln"
+      ]
+    },
+    {
+      "b": "Neuraltherapie",
+      "k": "behandlung",
+      "r": [
+        "injektion"
+      ],
+      "u": [
+        "Neuraltherapie mit Procain"
+      ],
+      "q": [
+        "dc_neuraltherapie"
+      ]
+    },
+    {
+      "b": "Schulterschmerz",
+      "k": "symptom",
+      "r": [
+        "schulter"
+      ],
+      "u": [
+        "Schmerzen in der Schulter",
+        "Schulter tut weh"
+      ],
+      "q": [
+        "katalog",
+        "dc_schulterschmerz"
+      ]
+    },
+    {
+      "b": "Schultergelenk",
+      "k": "anatomie",
+      "r": [
+        "schulter"
+      ],
+      "u": [
+        "Schulter",
+        "Articulatio humeri"
+      ],
+      "q": [
+        "dc_schultergelenk"
+      ]
+    },
+    {
+      "b": "Rotatorenmanschette",
+      "k": "anatomie",
+      "r": [
+        "schulter"
+      ],
+      "u": [
+        "Manschette",
+        "Schultermuskeln"
+      ],
+      "a": [
+        "RM"
+      ],
+      "q": [
+        "dc_rotatorenmanschette"
+      ]
+    },
+    {
+      "b": "Rotatorenmanschettenruptur",
+      "k": "erkrankung",
+      "r": [
+        "schulter"
+      ],
+      "u": [
+        "Riss der Rotatorenmanschette",
+        "Sehnenriss Schulter"
+      ],
+      "a": [
+        "RM-Ruptur"
+      ],
+      "q": [
+        "dc_rotatorenmanschettenruptur"
+      ]
+    },
+    {
+      "b": "Musculus supraspinatus",
+      "k": "anatomie",
+      "r": [
+        "schulter"
+      ],
+      "u": [
+        "Supraspinatus",
+        "Supraspinatussehne"
+      ],
+      "a": [
+        "SSP"
+      ],
+      "q": [
+        "dc_musculus_supraspinatus"
+      ]
+    },
+    {
+      "b": "Impingement-Syndrom",
+      "k": "erkrankung",
+      "r": [
+        "schulter"
+      ],
+      "u": [
+        "Engpasssyndrom",
+        "Impingement",
+        "Schulterenge"
+      ],
+      "q": [
+        "dc_impingement_syndrom"
+      ]
+    },
+    {
+      "b": "Subakromiales Impingement",
+      "k": "erkrankung",
+      "r": [
+        "schulter"
+      ],
+      "u": [
+        "Impingement unter dem Schulterdach",
+        "Schulterenge"
+      ],
+      "q": [
+        "dc_subakromiales_impingement"
+      ]
+    },
+    {
+      "b": "Bursitis subacromialis",
+      "k": "erkrankung",
+      "r": [
+        "schulter"
+      ],
+      "u": [
+        "Schleimbeutelentzündung Schulter",
+        "Schleimbeutel entzündet"
+      ],
+      "q": [
+        "katalog",
+        "dc_bursitis_subacromialis"
+      ]
+    },
+    {
+      "b": "Bursitis",
+      "k": "erkrankung",
+      "r": [
+        "schulter",
+        "ellenbogen",
+        "huefte",
+        "knie"
+      ],
+      "u": [
+        "Schleimbeutelentzündung"
+      ],
+      "q": [
+        "dc_bursitis"
+      ]
+    },
+    {
+      "b": "Schleimbeutel",
+      "k": "anatomie",
+      "r": [
+        "schulter",
+        "knie"
+      ],
+      "u": [
+        "Bursa"
+      ],
+      "q": [
+        "dc_schleimbeutel"
+      ]
+    },
+    {
+      "b": "Tendinosis calcarea",
+      "k": "erkrankung",
+      "r": [
+        "schulter"
+      ],
+      "u": [
+        "Kalkschulter",
+        "Kalk in der Schulter",
+        "Kalkdepot"
+      ],
+      "q": [
+        "dc_tendinosis_calcarea"
+      ]
+    },
+    {
+      "b": "Frozen Shoulder",
+      "k": "erkrankung",
+      "r": [
+        "schulter"
+      ],
+      "u": [
+        "Schultersteife",
+        "steife Schulter",
+        "Kapsulitis"
+      ],
+      "q": [
+        "dc_frozen_shoulder"
+      ]
+    },
+    {
+      "b": "Omarthrose",
+      "k": "erkrankung",
+      "r": [
+        "schulter",
+        "arthrose"
+      ],
+      "u": [
+        "Schulterarthrose",
+        "Schultergelenksarthrose"
+      ],
+      "q": [
+        "dc_omarthrose"
+      ]
+    },
+    {
+      "b": "Akromioklavikulargelenk",
+      "k": "anatomie",
+      "r": [
+        "schulter"
+      ],
+      "u": [
+        "Schultereckgelenk",
+        "AC-Gelenk",
+        "ACG"
+      ],
+      "a": [
+        "ACG"
+      ],
+      "q": [
+        "dc_ac_gelenk"
+      ]
+    },
+    {
+      "b": "AC-Gelenksprengung",
+      "k": "erkrankung",
+      "r": [
+        "schulter",
+        "akut"
+      ],
+      "u": [
+        "Schultereckgelenksprengung",
+        "Tossy",
+        "Rockwood"
+      ],
+      "q": [
+        "dc_schultereckgelenksprengung"
+      ]
+    },
+    {
+      "b": "Schulterluxation",
+      "k": "erkrankung",
+      "r": [
+        "schulter",
+        "akut"
+      ],
+      "u": [
+        "Schulter ausgekugelt",
+        "ausgerenkte Schulter",
+        "Schulterausrenkung"
+      ],
+      "q": [
+        "dc_schulterluxation"
+      ]
+    },
+    {
+      "b": "Bizepssehnenruptur",
+      "k": "erkrankung",
+      "r": [
+        "schulter",
+        "ellenbogen"
+      ],
+      "u": [
+        "Bizepssehne gerissen",
+        "Bizepsriss"
+      ],
+      "q": [
+        "dc_bizepssehnenruptur"
+      ]
+    },
+    {
+      "b": "SLAP-Läsion",
+      "k": "erkrankung",
+      "r": [
+        "schulter"
+      ],
+      "u": [
+        "SLAP"
+      ],
+      "a": [
+        "SLAP"
+      ],
+      "q": [
+        "dc_slap_lasion"
+      ]
+    },
+    {
+      "b": "Akromion",
+      "k": "anatomie",
+      "r": [
+        "schulter"
+      ],
+      "u": [
+        "Schulterdach",
+        "Schulterhöhe"
+      ],
+      "q": [
+        "dc_akromion"
+      ]
+    },
+    {
+      "b": "Subakromiale Dekompression",
+      "k": "behandlung",
+      "r": [
+        "schulter",
+        "op"
+      ],
+      "u": [
+        "ASD",
+        "Schulterdach erweitern",
+        "Akromioplastik"
+      ],
+      "a": [
+        "ASD"
+      ],
+      "q": [
+        "katalog",
+        "kar_asd",
+        "kliniken_koeln_imp"
+      ]
+    },
+    {
+      "b": "Rotatorenmanschettennaht",
+      "k": "behandlung",
+      "r": [
+        "schulter",
+        "op"
+      ],
+      "u": [
+        "Sehnennaht Schulter",
+        "Manschettennaht"
+      ],
+      "q": [
+        "katalog",
+        "kar_rmnaht",
+        "awmf_rm"
+      ]
+    },
+    {
+      "b": "Schulterarthroskopie",
+      "k": "behandlung",
+      "r": [
+        "schulter",
+        "op"
+      ],
+      "u": [
+        "Schulterspiegelung",
+        "Schulter-OP"
+      ],
+      "q": [
+        "katalog",
+        "dc_arthroskopie",
+        "kar_asd"
+      ]
+    },
+    {
+      "b": "Jobe-Test",
+      "k": "diagnostik",
+      "r": [
+        "schulter"
+      ],
+      "u": [
+        "Jobe",
+        "Supraspinatustest",
+        "Empty-Can-Test"
+      ],
+      "q": [
+        "dc_jobe_test"
+      ]
+    },
+    {
+      "b": "Painful Arc",
+      "k": "diagnostik",
+      "r": [
+        "schulter"
+      ],
+      "u": [
+        "schmerzhafter Bogen"
+      ],
+      "q": [
+        "dc_painful_arc"
+      ]
+    },
+    {
+      "b": "Neer-Test",
+      "k": "diagnostik",
+      "r": [
+        "schulter"
+      ],
+      "u": [
+        "Neer"
+      ],
+      "q": [
+        "dc_neer_test"
+      ]
+    },
+    {
+      "b": "Hawkins-Kennedy-Test",
+      "k": "diagnostik",
+      "r": [
+        "schulter"
+      ],
+      "u": [
+        "Hawkins"
+      ],
+      "q": [
+        "dc_hawkins_kennedy_test"
+      ]
+    },
+    {
+      "b": "Epicondylitis humeri radialis",
+      "k": "erkrankung",
+      "r": [
+        "ellenbogen"
+      ],
+      "u": [
+        "Tennisarm",
+        "Tennisellenbogen",
+        "Mausarm"
+      ],
+      "a": [
+        "Epicondylitis radialis"
+      ],
+      "q": [
+        "katalog",
+        "dc_epicondylitis_humeri_radialis"
+      ]
+    },
+    {
+      "b": "Epicondylitis humeri ulnaris",
+      "k": "erkrankung",
+      "r": [
+        "ellenbogen"
+      ],
+      "u": [
+        "Golferellenbogen",
+        "Golferarm"
+      ],
+      "a": [
+        "Epicondylitis ulnaris"
+      ],
+      "q": [
+        "dc_epicondylitis_humeri_ulnaris"
+      ]
+    },
+    {
+      "b": "RSI-Syndrom",
+      "k": "erkrankung",
+      "r": [
+        "ellenbogen",
+        "hand"
+      ],
+      "u": [
+        "Mausarm",
+        "Sekretärinnenkrankheit"
+      ],
+      "a": [
+        "RSI"
+      ],
+      "q": [
+        "katalog",
+        "dc_rsi_syndrom"
+      ]
+    },
+    {
+      "b": "Ellenbogengelenk",
+      "k": "anatomie",
+      "r": [
+        "ellenbogen"
+      ],
+      "u": [
+        "Ellenbogen",
+        "Ellbogen"
+      ],
+      "q": [
+        "dc_ellenbogengelenk"
+      ]
+    },
+    {
+      "b": "Bursitis olecrani",
+      "k": "erkrankung",
+      "r": [
+        "ellenbogen"
+      ],
+      "u": [
+        "Schleimbeutelentzündung am Ellenbogen",
+        "Studentenellenbogen"
+      ],
+      "q": [
+        "dc_bursitis_olecrani"
+      ]
+    },
+    {
+      "b": "Sulcus-ulnaris-Syndrom",
+      "k": "erkrankung",
+      "r": [
+        "ellenbogen"
+      ],
+      "u": [
+        "Musikantenknochen",
+        "Ulnarisrinnensyndrom"
+      ],
+      "q": [
+        "dc_sulcus_ulnaris_syndrom"
+      ]
+    },
+    {
+      "b": "Radiusköpfchenfraktur",
+      "k": "erkrankung",
+      "r": [
+        "ellenbogen",
+        "akut"
+      ],
+      "u": [
+        "Bruch des Speichenköpfchens"
+      ],
+      "q": [
+        "dc_radiuskopfchenfraktur"
+      ]
+    },
+    {
+      "b": "Karpaltunnelsyndrom",
+      "k": "erkrankung",
+      "r": [
+        "hand"
+      ],
+      "u": [
+        "Karpaltunnel",
+        "eingeschlafene Hände",
+        "Kribbeln in den Fingern nachts"
+      ],
+      "a": [
+        "KTS"
+      ],
+      "q": [
+        "katalog",
+        "dc_karpaltunnelsyndrom"
+      ]
+    },
+    {
+      "b": "Nervus medianus",
+      "k": "anatomie",
+      "r": [
+        "hand"
+      ],
+      "u": [
+        "Mittelnerv",
+        "Medianus"
+      ],
+      "q": [
+        "dc_nervus_medianus"
+      ]
+    },
+    {
+      "b": "Phalen-Test",
+      "k": "diagnostik",
+      "r": [
+        "hand"
+      ],
+      "u": [
+        "Phalen"
+      ],
+      "q": [
+        "dc_phalen_test"
+      ]
+    },
+    {
+      "b": "Hoffmann-Tinel-Zeichen",
+      "k": "diagnostik",
+      "r": [
+        "hand"
+      ],
+      "u": [
+        "Tinel",
+        "Klopftest"
+      ],
+      "q": [
+        "dc_hoffmann_tinel_zeichen"
+      ]
+    },
+    {
+      "b": "Karpaltunnelspaltung",
+      "k": "behandlung",
+      "r": [
+        "hand",
+        "op"
+      ],
+      "u": [
+        "Karpaltunnel-OP",
+        "Spaltung"
+      ],
+      "q": [
+        "bund_kts"
+      ]
+    },
+    {
+      "b": "Rhizarthrose",
+      "k": "erkrankung",
+      "r": [
+        "hand",
+        "arthrose"
+      ],
+      "u": [
+        "Daumensattelgelenksarthrose",
+        "Daumenarthrose"
+      ],
+      "q": [
+        "katalog",
+        "dc_rhizarthrose"
+      ]
+    },
+    {
+      "b": "Daumensattelgelenk",
+      "k": "anatomie",
+      "r": [
+        "hand"
+      ],
+      "u": [
+        "Sattelgelenk",
+        "Daumengrundgelenk"
+      ],
+      "q": [
+        "katalog",
+        "dc_daumensattelgelenk"
+      ]
+    },
+    {
+      "b": "Heberden-Arthrose",
+      "k": "erkrankung",
+      "r": [
+        "hand",
+        "arthrose"
+      ],
+      "u": [
+        "Heberden-Knoten",
+        "Fingerarthrose"
+      ],
+      "q": [
+        "dc_heberden_arthrose"
+      ]
+    },
+    {
+      "b": "Bouchard-Arthrose",
+      "k": "erkrankung",
+      "r": [
+        "hand",
+        "arthrose"
+      ],
+      "u": [
+        "Bouchard-Knoten",
+        "Fingermittelgelenksarthrose"
+      ],
+      "q": [
+        "dc_bouchard_arthrose"
+      ]
+    },
+    {
+      "b": "Tendovaginitis stenosans",
+      "k": "erkrankung",
+      "r": [
+        "hand"
+      ],
+      "u": [
+        "schnellender Finger",
+        "Schnappfinger",
+        "Triggerfinger"
+      ],
+      "q": [
+        "dc_tendovaginitis_stenosans"
+      ]
+    },
+    {
+      "b": "Tendovaginitis de Quervain",
+      "k": "erkrankung",
+      "r": [
+        "hand"
+      ],
+      "u": [
+        "Quervain",
+        "Sehnenscheidenentzündung am Daumen"
+      ],
+      "q": [
+        "dc_tendovaginitis_stenosans_de_quervain"
+      ]
+    },
+    {
+      "b": "Tendovaginitis",
+      "k": "erkrankung",
+      "r": [
+        "hand"
+      ],
+      "u": [
+        "Sehnenscheidenentzündung"
+      ],
+      "q": [
+        "dc_tendovaginitis"
+      ]
+    },
+    {
+      "b": "Ganglion",
+      "k": "erkrankung",
+      "r": [
+        "hand"
+      ],
+      "u": [
+        "Überbein",
+        "Ganglion am Handgelenk"
+      ],
+      "q": [
+        "dc_ganglion"
+      ]
+    },
+    {
+      "b": "Morbus Dupuytren",
+      "k": "erkrankung",
+      "r": [
+        "hand"
+      ],
+      "u": [
+        "Dupuytren",
+        "Dupuytren-Kontraktur",
+        "krumme Finger"
+      ],
+      "q": [
+        "dc_morbus_dupuytren"
+      ]
+    },
+    {
+      "b": "Handwurzelknochen",
+      "k": "anatomie",
+      "r": [
+        "hand"
+      ],
+      "u": [
+        "Handwurzel",
+        "Karpalknochen"
+      ],
+      "q": [
+        "dc_handwurzelknochen"
+      ]
+    },
+    {
+      "b": "Os scaphoideum",
+      "k": "anatomie",
+      "r": [
+        "hand"
+      ],
+      "u": [
+        "Kahnbein",
+        "Skaphoid"
+      ],
+      "q": [
+        "dc_os_scaphoideum"
+      ]
+    },
+    {
+      "b": "Hüftgelenk",
+      "k": "anatomie",
+      "r": [
+        "huefte"
+      ],
+      "u": [
+        "Hüfte"
+      ],
+      "q": [
+        "katalog",
+        "dc_huftgelenk"
+      ]
+    },
+    {
+      "b": "Koxarthrose",
+      "k": "erkrankung",
+      "r": [
+        "huefte",
+        "arthrose"
+      ],
+      "u": [
+        "Hüftarthrose",
+        "Hüftgelenksarthrose",
+        "Coxarthrose",
+        "Verschleiß in der Hüfte"
+      ],
+      "q": [
+        "katalog",
+        "dc_koxarthrose"
+      ]
+    },
+    {
+      "b": "Hüftdysplasie",
+      "k": "erkrankung",
+      "r": [
+        "huefte"
+      ],
+      "u": [
+        "Hüftfehlstellung"
+      ],
+      "q": [
+        "dc_huftdysplasie"
+      ]
+    },
+    {
+      "b": "Femoroazetabuläres Impingement",
+      "k": "erkrankung",
+      "r": [
+        "huefte"
+      ],
+      "u": [
+        "Hüftimpingement",
+        "Hüft-Impingement"
+      ],
+      "a": [
+        "FAI"
+      ],
+      "q": [
+        "dc_femoroacetabulares_impingement"
+      ]
+    },
+    {
+      "b": "Bursitis trochanterica",
+      "k": "erkrankung",
+      "r": [
+        "huefte"
+      ],
+      "u": [
+        "Schleimbeutelentzündung an der Hüfte",
+        "Trochanterschmerz"
+      ],
+      "q": [
+        "dc_bursitis"
+      ]
+    },
+    {
+      "b": "Hüftkopfnekrose",
+      "k": "erkrankung",
+      "r": [
+        "huefte"
+      ],
+      "u": [
+        "Femurkopfnekrose",
+        "absterbender Hüftkopf"
+      ],
+      "q": [
+        "dc_huftkopfnekrose"
+      ]
+    },
+    {
+      "b": "Schenkelhalsfraktur",
+      "k": "erkrankung",
+      "r": [
+        "huefte",
+        "akut"
+      ],
+      "u": [
+        "Oberschenkelhalsbruch",
+        "Hüftbruch",
+        "Schenkelhalsbruch"
+      ],
+      "a": [
+        "SHF"
+      ],
+      "q": [
+        "dc_oberschenkelhalsfraktur"
+      ]
+    },
+    {
+      "b": "Trochanter major",
+      "k": "anatomie",
+      "r": [
+        "huefte"
+      ],
+      "u": [
+        "großer Rollhügel",
+        "Trochanter"
+      ],
+      "q": [
+        "dc_trochanter_major"
+      ]
+    },
+    {
+      "b": "Koxalgie",
+      "k": "symptom",
+      "r": [
+        "huefte"
+      ],
+      "u": [
+        "Hüftschmerzen",
+        "Hüfte tut weh",
+        "Leistenschmerz"
+      ],
+      "q": [
+        "katalog",
+        "dc_huftschmerz"
+      ]
+    },
+    {
+      "b": "Hüft-Totalendoprothese",
+      "k": "behandlung",
+      "r": [
+        "huefte",
+        "op"
+      ],
+      "u": [
+        "künstliche Hüfte",
+        "neue Hüfte",
+        "Hüftprothese",
+        "Hüft-TEP"
+      ],
+      "a": [
+        "H-TEP",
+        "HTEP"
+      ],
+      "q": [
+        "dc_huft_tep"
+      ]
+    },
+    {
+      "b": "Totalendoprothese",
+      "k": "behandlung",
+      "r": [
+        "op"
+      ],
+      "u": [
+        "Gelenkersatz",
+        "Prothese",
+        "künstliches Gelenk"
+      ],
+      "a": [
+        "TEP"
+      ],
+      "q": [
+        "dc_totalendoprothese"
+      ]
+    },
+    {
+      "b": "Trendelenburg-Zeichen",
+      "k": "diagnostik",
+      "r": [
+        "huefte"
+      ],
+      "u": [
+        "Trendelenburg",
+        "Hinken"
+      ],
+      "q": [
+        "dc_trendelenburg_zeichen"
+      ]
+    },
+    {
+      "b": "Kniegelenk",
+      "k": "anatomie",
+      "r": [
+        "knie"
+      ],
+      "u": [
+        "Knie"
+      ],
+      "q": [
+        "katalog",
+        "dc_kniegelenk"
+      ]
+    },
+    {
+      "b": "Knieschmerzen",
+      "k": "symptom",
+      "r": [
+        "knie"
+      ],
+      "u": [
+        "Knie tut weh",
+        "Schmerzen im Knie"
+      ],
+      "q": [
+        "katalog",
+        "dc_knieschmerz"
+      ]
+    },
+    {
+      "b": "Gonarthrose",
+      "k": "erkrankung",
+      "r": [
+        "knie",
+        "arthrose"
+      ],
+      "u": [
+        "Kniearthrose",
+        "Kniegelenksarthrose",
+        "Verschleiß im Knie"
+      ],
+      "q": [
+        "katalog",
+        "dc_gonarthrose"
+      ]
+    },
+    {
+      "b": "Meniskus",
+      "k": "anatomie",
+      "r": [
+        "knie"
+      ],
+      "u": [
+        "Knorpelscheibe"
+      ],
+      "q": [
+        "katalog",
+        "dc_meniskus"
+      ]
+    },
+    {
+      "b": "Meniskusläsion",
+      "k": "erkrankung",
+      "r": [
+        "knie"
+      ],
+      "u": [
+        "Meniskusriss",
+        "Meniskusschaden",
+        "Meniskus kaputt"
+      ],
+      "q": [
+        "katalog",
+        "dc_meniskuslasion"
+      ]
+    },
+    {
+      "b": "Innenmeniskus",
+      "k": "anatomie",
+      "r": [
+        "knie"
+      ],
+      "u": [],
+      "a": [
+        "IM"
+      ],
+      "q": [
+        "dc_innenmeniskus"
+      ]
+    },
+    {
+      "b": "Außenmeniskus",
+      "k": "anatomie",
+      "r": [
+        "knie"
+      ],
+      "u": [],
+      "a": [
+        "AM"
+      ],
+      "q": [
+        "dc_aussenmeniskus"
+      ]
+    },
+    {
+      "b": "Korbhenkelriss",
+      "k": "befund",
+      "r": [
+        "knie"
+      ],
+      "u": [
+        "Korbhenkel",
+        "eingeklemmter Meniskus"
+      ],
+      "q": [
+        "dc_korbhenkelriss"
+      ]
+    },
+    {
+      "b": "Vorderes Kreuzband",
+      "k": "anatomie",
+      "r": [
+        "knie"
+      ],
+      "u": [
+        "Kreuzband"
+      ],
+      "a": [
+        "VKB",
+        "ACL"
+      ],
+      "q": [
+        "dc_vorderes_kreuzband"
+      ]
+    },
+    {
+      "b": "Hinteres Kreuzband",
+      "k": "anatomie",
+      "r": [
+        "knie"
+      ],
+      "u": [
+        "hinteres Kreuzband"
+      ],
+      "a": [
+        "HKB",
+        "PCL"
+      ],
+      "q": [
+        "dc_hinteres_kreuzband"
+      ]
+    },
+    {
+      "b": "Vordere Kreuzbandruptur",
+      "k": "erkrankung",
+      "r": [
+        "knie",
+        "sport",
+        "akut"
+      ],
+      "u": [
+        "Kreuzbandriss",
+        "Kreuzband gerissen"
+      ],
+      "a": [
+        "VKB-Ruptur"
+      ],
+      "q": [
+        "dc_vkb_ruptur",
+        "bund_kreuzband"
+      ]
+    },
+    {
+      "b": "Kreuzbandplastik",
+      "k": "behandlung",
+      "r": [
+        "knie",
+        "op"
+      ],
+      "u": [
+        "Kreuzbandersatz",
+        "Kreuzband-OP",
+        "Kreuzbandrekonstruktion"
+      ],
+      "a": [
+        "VKB-Plastik"
+      ],
+      "q": [
+        "dc_kreuzbandplastik"
+      ]
+    },
+    {
+      "b": "Innenband des Kniegelenks",
+      "k": "anatomie",
+      "r": [
+        "knie"
+      ],
+      "u": [
+        "Innenband",
+        "mediales Seitenband"
+      ],
+      "a": [
+        "MCL"
+      ],
+      "q": [
+        "dc_innenband"
+      ]
+    },
+    {
+      "b": "Patella",
+      "k": "anatomie",
+      "r": [
+        "knie"
+      ],
+      "u": [
+        "Kniescheibe"
+      ],
+      "q": [
+        "dc_patella"
+      ]
+    },
+    {
+      "b": "Patellaluxation",
+      "k": "erkrankung",
+      "r": [
+        "knie",
+        "akut"
+      ],
+      "u": [
+        "Kniescheibe rausgesprungen",
+        "ausgerenkte Kniescheibe"
+      ],
+      "q": [
+        "dc_patellaluxation"
+      ]
+    },
+    {
+      "b": "Patellaspitzensyndrom",
+      "k": "erkrankung",
+      "r": [
+        "knie",
+        "sport"
+      ],
+      "u": [
+        "Jumper's Knee",
+        "Springerknie"
+      ],
+      "q": [
+        "dc_patellaspitzensyndrom"
+      ]
+    },
+    {
+      "b": "Patellofemorales Schmerzsyndrom",
+      "k": "erkrankung",
+      "r": [
+        "knie"
+      ],
+      "u": [
+        "Schmerzen hinter der Kniescheibe",
+        "Chondropathia patellae"
+      ],
+      "a": [
+        "PFSS"
+      ],
+      "q": [
+        "dc_femoropatellares_schmerzsyndrom"
+      ]
+    },
+    {
+      "b": "Chondropathia patellae",
+      "k": "erkrankung",
+      "r": [
+        "knie"
+      ],
+      "u": [
+        "Knorpelschaden hinter der Kniescheibe"
+      ],
+      "q": [
+        "dc_chondropathia_patellae"
+      ]
+    },
+    {
+      "b": "Baker-Zyste",
+      "k": "erkrankung",
+      "r": [
+        "knie"
+      ],
+      "u": [
+        "Bakerzyste",
+        "Beule in der Kniekehle"
+      ],
+      "q": [
+        "dc_baker_zyste"
+      ]
+    },
+    {
+      "b": "Kniekehle",
+      "k": "anatomie",
+      "r": [
+        "knie"
+      ],
+      "u": [
+        "Fossa poplitea"
+      ],
+      "q": [
+        "dc_kniekehle"
+      ]
+    },
+    {
+      "b": "Morbus Osgood-Schlatter",
+      "k": "erkrankung",
+      "r": [
+        "knie",
+        "sport"
+      ],
+      "u": [
+        "Osgood-Schlatter",
+        "Schlatter"
+      ],
+      "q": [
+        "dc_morbus_osgood_schlatter"
+      ]
+    },
+    {
+      "b": "Lachman-Test",
+      "k": "diagnostik",
+      "r": [
+        "knie"
+      ],
+      "u": [
+        "Lachman"
+      ],
+      "q": [
+        "dc_lachman_test"
+      ]
+    },
+    {
+      "b": "Schubladentest",
+      "k": "diagnostik",
+      "r": [
+        "knie"
+      ],
+      "u": [
+        "vordere Schublade",
+        "Schublade positiv"
+      ],
+      "q": [
+        "dc_schubladentest"
+      ]
+    },
+    {
+      "b": "Pivot-Shift-Test",
+      "k": "diagnostik",
+      "r": [
+        "knie"
+      ],
+      "u": [
+        "Pivot-Shift"
+      ],
+      "q": [
+        "dc_pivot_shift_test"
+      ]
+    },
+    {
+      "b": "Steinmann-Zeichen",
+      "k": "diagnostik",
+      "r": [
+        "knie"
+      ],
+      "u": [
+        "Steinmann I",
+        "Steinmann II"
+      ],
+      "q": [
+        "dc_steinmann_zeichen"
+      ]
+    },
+    {
+      "b": "Tanzende Patella",
+      "k": "befund",
+      "r": [
+        "knie"
+      ],
+      "u": [
+        "tanzende Patella",
+        "Erguss"
+      ],
+      "q": [
+        "dc_tanzende_patella"
+      ]
+    },
+    {
+      "b": "Kniearthroskopie",
+      "k": "behandlung",
+      "r": [
+        "knie",
+        "op"
+      ],
+      "u": [
+        "Kniespiegelung",
+        "Gelenkspiegelung Knie",
+        "Arthroskopie"
+      ],
+      "q": [
+        "katalog",
+        "klinikumdo_ask",
+        "kar_meniskusteil"
+      ]
+    },
+    {
+      "b": "Arthroskopie",
+      "k": "behandlung",
+      "r": [
+        "op"
+      ],
+      "u": [
+        "Gelenkspiegelung",
+        "Spiegelung",
+        "Schlüssellochoperation"
+      ],
+      "a": [
+        "ASK"
+      ],
+      "q": [
+        "katalog",
+        "dc_arthroskopie"
+      ]
+    },
+    {
+      "b": "Meniskusteilresektion",
+      "k": "behandlung",
+      "r": [
+        "knie",
+        "op"
+      ],
+      "u": [
+        "Meniskus glätten",
+        "Meniskus teilweise entfernt"
+      ],
+      "q": [
+        "dc_meniskusresektion",
+        "kar_meniskusteil"
+      ]
+    },
+    {
+      "b": "Meniskusnaht",
+      "k": "behandlung",
+      "r": [
+        "knie",
+        "op"
+      ],
+      "u": [
+        "Meniskus nähen"
+      ],
+      "q": [
+        "kar_meniskusnaht"
+      ]
+    },
+    {
+      "b": "Knie-Totalendoprothese",
+      "k": "behandlung",
+      "r": [
+        "knie",
+        "op"
+      ],
+      "u": [
+        "künstliches Knie",
+        "Knieprothese",
+        "neues Knie",
+        "Knie-TEP"
+      ],
+      "a": [
+        "K-TEP",
+        "KTEP"
+      ],
+      "q": [
+        "dc_knie_tep"
+      ]
+    },
+    {
+      "b": "Schlittenprothese",
+      "k": "behandlung",
+      "r": [
+        "knie",
+        "op"
+      ],
+      "u": [
+        "Teilprothese",
+        "Schlitten",
+        "unikondyläre Prothese"
+      ],
+      "a": [
+        "UKA"
+      ],
+      "q": [
+        "dc_schlittenprothese"
+      ]
+    },
+    {
+      "b": "Umstellungsosteotomie",
+      "k": "behandlung",
+      "r": [
+        "knie",
+        "op"
+      ],
+      "u": [
+        "Beinachse korrigieren",
+        "HTO"
+      ],
+      "a": [
+        "HTO"
+      ],
+      "q": [
+        "dc_umstellungsosteotomie"
+      ]
+    },
+    {
+      "b": "Genu varum",
+      "k": "befund",
+      "r": [
+        "knie"
+      ],
+      "u": [
+        "O-Beine"
+      ],
+      "q": [
+        "dc_genu_varum"
+      ]
+    },
+    {
+      "b": "Genu valgum",
+      "k": "befund",
+      "r": [
+        "knie"
+      ],
+      "u": [
+        "X-Beine"
+      ],
+      "q": [
+        "dc_genu_valgum"
+      ]
+    },
+    {
+      "b": "Knorpelschaden",
+      "k": "befund",
+      "r": [
+        "knie",
+        "arthrose"
+      ],
+      "u": [
+        "Knorpel kaputt",
+        "Knorpelverschleiß"
+      ],
+      "q": [
+        "dc_knorpelschaden"
+      ]
+    },
+    {
+      "b": "Gelenkknorpel",
+      "k": "anatomie",
+      "r": [
+        "arthrose"
+      ],
+      "u": [
+        "Knorpel"
+      ],
+      "q": [
+        "dc_gelenkknorpel"
+      ]
+    },
+    {
+      "b": "Hallux valgus",
+      "k": "erkrankung",
+      "r": [
+        "fuss"
+      ],
+      "u": [
+        "Ballenzeh",
+        "Ballen",
+        "schiefe Großzehe",
+        "Frostballen"
+      ],
+      "q": [
+        "katalog",
+        "dc_hallux_valgus"
+      ]
+    },
+    {
+      "b": "Hallux rigidus",
+      "k": "erkrankung",
+      "r": [
+        "fuss"
+      ],
+      "u": [
+        "Großzehengrundgelenksarthrose",
+        "steife Großzehe"
+      ],
+      "q": [
+        "dc_hallux_rigidus"
+      ]
+    },
+    {
+      "b": "Hammerzehe",
+      "k": "erkrankung",
+      "r": [
+        "fuss"
+      ],
+      "u": [
+        "Hammerzeh",
+        "Krallenzehe"
+      ],
+      "q": [
+        "dc_hammerzehe"
+      ]
+    },
+    {
+      "b": "Krallenzehe",
+      "k": "erkrankung",
+      "r": [
+        "fuss"
+      ],
+      "u": [
+        "Krallenzehen"
+      ],
+      "q": [
+        "dc_krallenzehe"
+      ]
+    },
+    {
+      "b": "Spreizfuß",
+      "k": "erkrankung",
+      "r": [
+        "fuss"
+      ],
+      "u": [
+        "durchgetretener Vorfuß"
+      ],
+      "q": [
+        "dc_spreizfuss"
+      ]
+    },
+    {
+      "b": "Plattfuß",
+      "k": "erkrankung",
+      "r": [
+        "fuss"
+      ],
+      "u": [
+        "Senkfuß"
+      ],
+      "q": [
+        "dc_plattfuss"
+      ]
+    },
+    {
+      "b": "Knick-Senkfuß",
+      "k": "erkrankung",
+      "r": [
+        "fuss"
+      ],
+      "u": [
+        "Knickfuß",
+        "Senkfuß",
+        "Knick-Plattfuß"
+      ],
+      "q": [
+        "dc_knick_senkfuss"
+      ]
+    },
+    {
+      "b": "Hohlfuß",
+      "k": "erkrankung",
+      "r": [
+        "fuss"
+      ],
+      "u": [
+        "hoher Rist"
+      ],
+      "q": [
+        "dc_hohlfuss"
+      ]
+    },
+    {
+      "b": "Metatarsalgie",
+      "k": "symptom",
+      "r": [
+        "fuss"
+      ],
+      "u": [
+        "Vorfußschmerz",
+        "Schmerzen im Mittelfuß"
+      ],
+      "q": [
+        "dc_metatarsalgie"
+      ]
+    },
+    {
+      "b": "Morton-Neurom",
+      "k": "erkrankung",
+      "r": [
+        "fuss"
+      ],
+      "u": [
+        "Morton",
+        "Mortonsche Neuralgie"
+      ],
+      "q": [
+        "dc_morton_neurom"
+      ]
+    },
+    {
+      "b": "Fersensporn",
+      "k": "erkrankung",
+      "r": [
+        "fuss"
+      ],
+      "u": [
+        "Knochensporn an der Ferse"
+      ],
+      "q": [
+        "katalog",
+        "dc_fersensporn"
+      ]
+    },
+    {
+      "b": "Plantarfasziitis",
+      "k": "erkrankung",
+      "r": [
+        "fuss"
+      ],
+      "u": [
+        "Fersenschmerz",
+        "Entzündung der Fußsohlensehne"
+      ],
+      "q": [
+        "katalog",
+        "dc_plantarfasziitis"
+      ]
+    },
+    {
+      "b": "Plantarfaszie",
+      "k": "anatomie",
+      "r": [
+        "fuss"
+      ],
+      "u": [
+        "Sehnenplatte der Fußsohle"
+      ],
+      "q": [
+        "dc_plantarfaszie"
+      ]
+    },
+    {
+      "b": "Achillessehne",
+      "k": "anatomie",
+      "r": [
+        "fuss",
+        "sport"
+      ],
+      "u": [
+        "Achilles"
+      ],
+      "q": [
+        "dc_achillessehne"
+      ]
+    },
+    {
+      "b": "Achillodynie",
+      "k": "erkrankung",
+      "r": [
+        "fuss",
+        "sport"
+      ],
+      "u": [
+        "Achillessehnenreizung",
+        "Achillessehnenschmerz"
+      ],
+      "q": [
+        "dc_achillodynie"
+      ]
+    },
+    {
+      "b": "Achillessehnenruptur",
+      "k": "erkrankung",
+      "r": [
+        "fuss",
+        "sport",
+        "akut"
+      ],
+      "u": [
+        "Achillessehnenriss",
+        "Achillessehne gerissen"
+      ],
+      "q": [
+        "dc_achillessehnenruptur"
+      ]
+    },
+    {
+      "b": "Oberes Sprunggelenk",
+      "k": "anatomie",
+      "r": [
+        "fuss",
+        "akut"
+      ],
+      "u": [
+        "Sprunggelenk",
+        "Knöchel"
+      ],
+      "a": [
+        "OSG"
+      ],
+      "q": [
+        "katalog",
+        "dc_oberes_sprunggelenk"
+      ]
+    },
+    {
+      "b": "Unteres Sprunggelenk",
+      "k": "anatomie",
+      "r": [
+        "fuss"
+      ],
+      "u": [
+        "unteres Sprunggelenk"
+      ],
+      "a": [
+        "USG"
+      ],
+      "q": [
+        "dc_unteres_sprunggelenk"
+      ]
+    },
+    {
+      "b": "Sprunggelenksfraktur",
+      "k": "erkrankung",
+      "r": [
+        "fuss",
+        "akut"
+      ],
+      "u": [
+        "Knöchelbruch",
+        "Sprunggelenk gebrochen"
+      ],
+      "q": [
+        "dc_sprunggelenksfraktur"
+      ]
+    },
+    {
+      "b": "Weber-Klassifikation",
+      "k": "befund",
+      "r": [
+        "fuss",
+        "akut"
+      ],
+      "u": [
+        "Weber A",
+        "Weber B",
+        "Weber C"
+      ],
+      "q": [
+        "dc_weber_klassifikation"
+      ]
+    },
+    {
+      "b": "Mittelfußknochen",
+      "k": "anatomie",
+      "r": [
+        "fuss"
+      ],
+      "u": [
+        "Mittelfuß",
+        "Metatarsale"
+      ],
+      "q": [
+        "dc_mittelfussknochen"
+      ]
+    },
+    {
+      "b": "Marschfraktur",
+      "k": "erkrankung",
+      "r": [
+        "fuss",
+        "sport"
+      ],
+      "u": [
+        "Ermüdungsbruch",
+        "Stressfraktur"
+      ],
+      "q": [
+        "dc_marschfraktur"
+      ]
+    },
+    {
+      "b": "Ermüdungsfraktur",
+      "k": "erkrankung",
+      "r": [
+        "sport"
+      ],
+      "u": [
+        "Stressfraktur",
+        "Ermüdungsbruch"
+      ],
+      "q": [
+        "dc_ermudungsfraktur"
+      ]
+    },
+    {
+      "b": "Einlagen",
+      "k": "material",
+      "r": [
+        "fuss"
+      ],
+      "u": [
+        "Schuheinlagen",
+        "orthopädische Einlagen"
+      ],
+      "q": [
+        "dc_schuheinlage"
+      ]
+    },
+    {
+      "b": "Arthrose",
+      "k": "erkrankung",
+      "r": [
+        "arthrose"
+      ],
+      "u": [
+        "Gelenkverschleiß",
+        "Verschleiß",
+        "Abnutzung"
+      ],
+      "q": [
+        "katalog",
+        "dc_arthrose"
+      ]
+    },
+    {
+      "b": "Aktivierte Arthrose",
+      "k": "erkrankung",
+      "r": [
+        "arthrose"
+      ],
+      "u": [
+        "entzündete Arthrose",
+        "Arthrose ist aktiv"
+      ],
+      "q": [
+        "dc_arthrose"
+      ]
+    },
+    {
+      "b": "Osteophyt",
+      "k": "befund",
+      "r": [
+        "arthrose"
+      ],
+      "u": [
+        "Knochenanbau",
+        "Knochenzacke",
+        "Knochensporn"
+      ],
+      "q": [
+        "dc_osteophyt"
+      ]
+    },
+    {
+      "b": "Gelenkspaltverschmälerung",
+      "k": "befund",
+      "r": [
+        "arthrose",
+        "routine"
+      ],
+      "u": [
+        "Gelenkspalt verschmälert",
+        "Gelenkspalt eng"
+      ],
+      "q": [
+        "dc_gelenkspaltverschmalerung"
+      ]
+    },
+    {
+      "b": "Subchondrale Sklerosierung",
+      "k": "befund",
+      "r": [
+        "arthrose"
+      ],
+      "u": [
+        "Sklerosierung",
+        "Verdichtung unter dem Knorpel"
+      ],
+      "q": [
+        "dc_subchondrale_sklerosierung"
+      ]
+    },
+    {
+      "b": "Kellgren-Lawrence-Klassifikation",
+      "k": "befund",
+      "r": [
+        "arthrose",
+        "routine"
+      ],
+      "u": [
+        "Kellgren",
+        "KL-Grad"
+      ],
+      "q": [
+        "dc_kellgren_lawrence_score"
+      ]
+    },
+    {
+      "b": "Arthritis",
+      "k": "erkrankung",
+      "r": [
+        "arthrose"
+      ],
+      "u": [
+        "Gelenkentzündung"
+      ],
+      "q": [
+        "dc_arthritis"
+      ]
+    },
+    {
+      "b": "Rheumatoide Arthritis",
+      "k": "erkrankung",
+      "r": [
+        "arthrose"
+      ],
+      "u": [
+        "Rheuma",
+        "Gelenkrheuma",
+        "chronische Polyarthritis"
+      ],
+      "a": [
+        "RA"
+      ],
+      "q": [
+        "dc_rheumatoide_arthritis"
+      ]
+    },
+    {
+      "b": "Gicht",
+      "k": "erkrankung",
+      "r": [
+        "arthrose",
+        "fuss"
+      ],
+      "u": [
+        "Gichtanfall",
+        "Harnsäure"
+      ],
+      "q": [
+        "dc_gicht"
+      ]
+    },
+    {
+      "b": "Osteoporose",
+      "k": "erkrankung",
+      "r": [
+        "arthrose",
+        "routine"
+      ],
+      "u": [
+        "Knochenschwund",
+        "brüchige Knochen"
+      ],
+      "q": [
+        "dc_osteoporose"
+      ]
+    },
+    {
+      "b": "Osteonekrose",
+      "k": "erkrankung",
+      "r": [
+        "arthrose"
+      ],
+      "u": [
+        "Knochennekrose",
+        "abgestorbener Knochen"
+      ],
+      "q": [
+        "dc_osteonekrose"
+      ]
+    },
+    {
+      "b": "Sportverletzung",
+      "k": "erkrankung",
+      "r": [
+        "sport"
+      ],
+      "u": [
+        "beim Sport verletzt"
+      ],
+      "q": [
+        "katalog",
+        "dc_sportverletzung"
+      ]
+    },
+    {
+      "b": "Muskelfaserriss",
+      "k": "erkrankung",
+      "r": [
+        "sport",
+        "akut"
+      ],
+      "u": [
+        "Faserriss",
+        "Muskelriss"
+      ],
+      "q": [
+        "dc_muskelfaserriss"
+      ]
+    },
+    {
+      "b": "Muskelzerrung",
+      "k": "erkrankung",
+      "r": [
+        "sport",
+        "akut"
+      ],
+      "u": [
+        "Zerrung",
+        "gezerrt"
+      ],
+      "q": [
+        "dc_muskelzerrung"
+      ]
+    },
+    {
+      "b": "Kontusion",
+      "k": "erkrankung",
+      "r": [
+        "akut",
+        "sport"
+      ],
+      "u": [
+        "Prellung",
+        "geprellt"
+      ],
+      "q": [
+        "dc_kontusion"
+      ]
+    },
+    {
+      "b": "Distorsion",
+      "k": "erkrankung",
+      "r": [
+        "akut"
+      ],
+      "u": [
+        "Verstauchung",
+        "Verrenkung",
+        "verknackst"
+      ],
+      "q": [
+        "dc_distorsion"
+      ]
+    },
+    {
+      "b": "Luxation",
+      "k": "erkrankung",
+      "r": [
+        "akut"
+      ],
+      "u": [
+        "Ausrenkung",
+        "ausgekugelt",
+        "ausgerenkt"
+      ],
+      "q": [
+        "dc_luxation"
+      ]
+    },
+    {
+      "b": "Fraktur",
+      "k": "erkrankung",
+      "r": [
+        "akut"
+      ],
+      "u": [
+        "Bruch",
+        "Knochenbruch",
+        "gebrochen"
+      ],
+      "a": [
+        "Fx"
+      ],
+      "q": [
+        "dc_fraktur"
+      ]
+    },
+    {
+      "b": "Ruptur",
+      "k": "erkrankung",
+      "r": [
+        "akut"
+      ],
+      "u": [
+        "Riss",
+        "gerissen"
+      ],
+      "q": [
+        "dc_ruptur"
+      ]
+    },
+    {
+      "b": "Hämatom",
+      "k": "symptom",
+      "r": [
+        "akut"
+      ],
+      "u": [
+        "Bluterguss",
+        "blauer Fleck"
+      ],
+      "q": [
+        "dc_hamatom"
+      ]
+    },
+    {
+      "b": "Schwellung",
+      "k": "symptom",
+      "r": [
+        "akut"
+      ],
+      "u": [
+        "geschwollen",
+        "dick"
+      ],
+      "q": [
+        "dc_schwellung"
+      ]
+    },
+    {
+      "b": "Schienbeinkantensyndrom",
+      "k": "erkrankung",
+      "r": [
+        "sport"
+      ],
+      "u": [
+        "Shin Splints",
+        "Schienbeinschmerzen beim Laufen"
+      ],
+      "a": [
+        "MTSS"
+      ],
+      "q": [
+        "dc_schienbeinkantensyndrom"
+      ]
+    },
+    {
+      "b": "Iliotibialbandsyndrom",
+      "k": "erkrankung",
+      "r": [
+        "sport",
+        "knie"
+      ],
+      "u": [
+        "Läuferknie",
+        "ITBS",
+        "Runner's Knee"
+      ],
+      "a": [
+        "ITBS"
+      ],
+      "q": [
+        "dc_iliotibiales_bandsyndrom"
+      ]
+    },
+    {
+      "b": "Sporttauglichkeitsuntersuchung",
+      "k": "diagnostik",
+      "r": [
+        "routine",
+        "sport"
+      ],
+      "u": [
+        "Sportcheck",
+        "Tauglichkeitsuntersuchung",
+        "sportmedizinische Untersuchung"
+      ],
+      "q": [
+        "katalog",
+        "dc_sportmedizin"
+      ]
+    },
+    {
+      "b": "Extrakorporale Stoßwellentherapie",
+      "k": "behandlung",
+      "r": [
+        "injektion"
+      ],
+      "u": [
+        "Stoßwelle",
+        "Stoßwellentherapie",
+        "Stoßwellen"
+      ],
+      "a": [
+        "ESWT"
+      ],
+      "q": [
+        "katalog",
+        "dc_extrakorporale_stosswellentherapie"
+      ]
+    },
+    {
+      "b": "Hyaluronsäure",
+      "k": "medikament",
+      "r": [
+        "injektion",
+        "knie"
+      ],
+      "u": [
+        "Hyaluron",
+        "Hyaluronspritze",
+        "Gelenkschmiere"
+      ],
+      "q": [
+        "katalog",
+        "dc_hyaluronsaure"
+      ]
+    },
+    {
+      "b": "Intraartikuläre Injektion",
+      "k": "behandlung",
+      "r": [
+        "injektion"
+      ],
+      "u": [
+        "Spritze ins Gelenk",
+        "Gelenkspritze",
+        "Gelenkinjektion"
+      ],
+      "a": [
+        "i.a."
+      ],
+      "q": [
+        "katalog",
+        "dc_intraartikulare_injektion"
+      ]
+    },
+    {
+      "b": "Infiltration",
+      "k": "behandlung",
+      "r": [
+        "injektion"
+      ],
+      "u": [
+        "Spritze",
+        "Kortisonspritze"
+      ],
+      "q": [
+        "katalog",
+        "dc_infiltration"
+      ]
+    },
+    {
+      "b": "Glukokortikoid",
+      "k": "medikament",
+      "r": [
+        "injektion"
+      ],
+      "u": [
+        "Kortison",
+        "Cortison",
+        "Kortisonspritze"
+      ],
+      "q": [
+        "katalog",
+        "dc_kortikosteroid"
+      ]
+    },
+    {
+      "b": "Triamcinolonacetonid",
+      "k": "medikament",
+      "r": [
+        "injektion"
+      ],
+      "u": [
+        "Triam",
+        "Volon A",
+        "Kortison"
+      ],
+      "q": [
+        "dc_triamcinolonacetonid"
+      ]
+    },
+    {
+      "b": "Betamethason",
+      "k": "medikament",
+      "r": [
+        "injektion"
+      ],
+      "u": [
+        "Diprophos",
+        "Celestan",
+        "Kortison"
+      ],
+      "q": [
+        "dc_betamethason"
+      ]
+    },
+    {
+      "b": "Dexamethason",
+      "k": "medikament",
+      "r": [
+        "injektion"
+      ],
+      "u": [
+        "Fortecortin",
+        "Dexa",
+        "Kortison"
+      ],
+      "q": [
+        "dc_dexamethason"
+      ]
+    },
+    {
+      "b": "Akupunktur",
+      "k": "behandlung",
+      "r": [
+        "injektion"
+      ],
+      "u": [
+        "Nadeln",
+        "Akupunktur gegen Schmerzen"
+      ],
+      "q": [
+        "katalog",
+        "dc_akupunktur"
+      ]
+    },
+    {
+      "b": "Plättchenreiches Plasma",
+      "k": "behandlung",
+      "r": [
+        "injektion"
+      ],
+      "u": [
+        "Eigenbluttherapie",
+        "ACP",
+        "PRP",
+        "Eigenblutspritze"
+      ],
+      "a": [
+        "PRP",
+        "ACP"
+      ],
+      "q": [
+        "dc_plattchenreiches_plasma"
+      ]
+    },
+    {
+      "b": "Gelenkpunktion",
+      "k": "behandlung",
+      "r": [
+        "injektion",
+        "knie"
+      ],
+      "u": [
+        "Punktion",
+        "Knie punktieren",
+        "Erguss abziehen"
+      ],
+      "q": [
+        "dc_gelenkpunktion"
+      ]
+    },
+    {
+      "b": "Lokalanästhetikum",
+      "k": "medikament",
+      "r": [
+        "injektion"
+      ],
+      "u": [
+        "Betäubung",
+        "örtliche Betäubung"
+      ],
+      "q": [
+        "dc_lokalanasthetikum"
+      ]
+    },
+    {
+      "b": "Lidocain",
+      "k": "medikament",
+      "r": [
+        "injektion"
+      ],
+      "u": [
+        "Xylocain",
+        "Betäubungsmittel"
+      ],
+      "q": [
+        "dc_lidocain"
+      ]
+    },
+    {
+      "b": "Mepivacain",
+      "k": "medikament",
+      "r": [
+        "injektion"
+      ],
+      "u": [
+        "Scandicain",
+        "Meaverin"
+      ],
+      "q": [
+        "dc_mepivacain"
+      ]
+    },
+    {
+      "b": "Bupivacain",
+      "k": "medikament",
+      "r": [
+        "injektion"
+      ],
+      "u": [
+        "Carbostesin"
+      ],
+      "q": [
+        "dc_bupivacain"
+      ]
+    },
+    {
+      "b": "Procain",
+      "k": "medikament",
+      "r": [
+        "injektion"
+      ],
+      "u": [
+        "Neuraltherapie"
+      ],
+      "q": [
+        "dc_procain"
+      ]
+    },
+    {
+      "b": "Physiotherapie",
+      "k": "behandlung",
+      "r": [
+        "postop",
+        "routine"
+      ],
+      "u": [
+        "Krankengymnastik",
+        "KG",
+        "Physio"
+      ],
+      "a": [
+        "KG"
+      ],
+      "q": [
+        "dc_physiotherapie"
+      ]
+    },
+    {
+      "b": "Manuelle Therapie",
+      "k": "behandlung",
+      "r": [
+        "postop",
+        "ws"
+      ],
+      "u": [
+        "MT",
+        "manuelle Therapie"
+      ],
+      "a": [
+        "MT"
+      ],
+      "q": [
+        "dc_manuelle_therapie"
+      ]
+    },
+    {
+      "b": "Chirotherapie",
+      "k": "behandlung",
+      "r": [
+        "ws"
+      ],
+      "u": [
+        "Einrenken",
+        "Chiropraktik"
+      ],
+      "q": [
+        "dc_manualtherapie"
+      ]
+    },
+    {
+      "b": "Manuelle Lymphdrainage",
+      "k": "behandlung",
+      "r": [
+        "postop"
+      ],
+      "u": [
+        "Lymphdrainage",
+        "Lymphe"
+      ],
+      "a": [
+        "MLD"
+      ],
+      "q": [
+        "dc_lymphdrainage"
+      ]
+    },
+    {
+      "b": "Elektrotherapie",
+      "k": "behandlung",
+      "r": [
+        "postop",
+        "injektion"
+      ],
+      "u": [
+        "Reizstrom",
+        "Strom"
+      ],
+      "a": [
+        "TENS"
+      ],
+      "q": [
+        "dc_elektrotherapie"
+      ]
+    },
+    {
+      "b": "TENS",
+      "k": "behandlung",
+      "r": [
+        "postop"
+      ],
+      "u": [
+        "Reizstromgerät",
+        "TENS-Gerät"
+      ],
+      "a": [
+        "TENS"
+      ],
+      "q": [
+        "dc_tens"
+      ]
+    },
+    {
+      "b": "Wärmetherapie",
+      "k": "behandlung",
+      "r": [
+        "postop"
+      ],
+      "u": [
+        "Fango",
+        "Wärme",
+        "Rotlicht"
+      ],
+      "q": [
+        "dc_warmetherapie"
+      ]
+    },
+    {
+      "b": "Kryotherapie",
+      "k": "behandlung",
+      "r": [
+        "postop",
+        "akut"
+      ],
+      "u": [
+        "Kälte",
+        "Eis",
+        "Kühlen"
+      ],
+      "q": [
+        "dc_kryotherapie"
+      ]
+    },
+    {
+      "b": "PECH-Regel",
+      "k": "behandlung",
+      "r": [
+        "akut",
+        "sport"
+      ],
+      "u": [
+        "Pause Eis Compression Hochlagern",
+        "PECH"
+      ],
+      "q": [
+        "dc_pech_regel"
+      ]
+    },
+    {
+      "b": "Rehabilitation",
+      "k": "behandlung",
+      "r": [
+        "postop"
+      ],
+      "u": [
+        "Reha",
+        "Anschlussheilbehandlung"
+      ],
+      "a": [
+        "AHB"
+      ],
+      "q": [
+        "katalog",
+        "dc_rehabilitation"
+      ]
+    },
+    {
+      "b": "Anschlussheilbehandlung",
+      "k": "behandlung",
+      "r": [
+        "postop"
+      ],
+      "u": [
+        "AHB",
+        "Reha nach der OP"
+      ],
+      "a": [
+        "AHB"
+      ],
+      "q": [
+        "katalog",
+        "dc_anschlussheilbehandlung"
+      ]
+    },
+    {
+      "b": "Teilbelastung",
+      "k": "behandlung",
+      "r": [
+        "postop"
+      ],
+      "u": [
+        "Teilbelastung mit Krücken",
+        "nur 20 Kilo belasten"
+      ],
+      "q": [
+        "amboss_nachsorge"
+      ]
+    },
+    {
+      "b": "Vollbelastung",
+      "k": "behandlung",
+      "r": [
+        "postop"
+      ],
+      "u": [
+        "voll belasten"
+      ],
+      "q": [
+        "amboss_nachsorge"
+      ]
+    },
+    {
+      "b": "Unterarmgehstütze",
+      "k": "instrument",
+      "r": [
+        "postop"
+      ],
+      "u": [
+        "Krücken",
+        "Gehstützen",
+        "UAGS"
+      ],
+      "a": [
+        "UAGS"
+      ],
+      "q": [
+        "dc_unterarmgehstutze"
+      ]
+    },
+    {
+      "b": "Orthese",
+      "k": "material",
+      "r": [
+        "postop",
+        "akut"
+      ],
+      "u": [
+        "Schiene",
+        "Bandage",
+        "Stützschiene"
+      ],
+      "q": [
+        "dc_orthese"
+      ]
+    },
+    {
+      "b": "Sprunggelenkorthese",
+      "k": "material",
+      "r": [
+        "fuss",
+        "akut"
+      ],
+      "u": [
+        "Aircast",
+        "Sprunggelenkschiene",
+        "Malleo"
+      ],
+      "q": [
+        "dc_sprunggelenksdistorsion"
+      ]
+    },
+    {
+      "b": "Tapeverband",
+      "k": "material",
+      "r": [
+        "akut",
+        "sport"
+      ],
+      "u": [
+        "Tape",
+        "Kinesio-Tape",
+        "tapen"
+      ],
+      "q": [
+        "dc_tapeverband"
+      ]
+    },
+    {
+      "b": "Gipsverband",
+      "k": "material",
+      "r": [
+        "akut"
+      ],
+      "u": [
+        "Gips",
+        "Cast",
+        "Kunststoffgips"
+      ],
+      "q": [
+        "dc_gips"
+      ]
+    },
+    {
+      "b": "Thromboseprophylaxe",
+      "k": "behandlung",
+      "r": [
+        "postop"
+      ],
+      "u": [
+        "Thrombosespritze",
+        "Bauchspritze",
+        "Heparinspritze"
+      ],
+      "q": [
+        "dc_thromboseprophylaxe"
+      ]
+    },
+    {
+      "b": "Enoxaparin",
+      "k": "medikament",
+      "r": [
+        "postop"
+      ],
+      "u": [
+        "Clexane",
+        "Thrombosespritze",
+        "Heparin"
+      ],
+      "q": [
+        "dc_enoxaparin"
+      ]
+    },
+    {
+      "b": "Rivaroxaban",
+      "k": "medikament",
+      "r": [
+        "postop"
+      ],
+      "u": [
+        "Xarelto",
+        "Blutverdünner"
+      ],
+      "q": [
+        "dc_rivaroxaban"
+      ]
+    },
+    {
+      "b": "Postoperative Wundkontrolle",
+      "k": "behandlung",
+      "r": [
+        "postop"
+      ],
+      "u": [
+        "Wundkontrolle",
+        "Wunde anschauen",
+        "Verbandwechsel"
+      ],
+      "q": [
+        "katalog",
+        "amboss_nachsorge"
+      ]
+    },
+    {
+      "b": "Fadenzug",
+      "k": "behandlung",
+      "r": [
+        "postop"
+      ],
+      "u": [
+        "Fäden ziehen",
+        "Fäden raus"
+      ],
+      "q": [
+        "dc_fadenzug"
+      ]
+    },
+    {
+      "b": "Wundinfektion",
+      "k": "erkrankung",
+      "r": [
+        "postop"
+      ],
+      "u": [
+        "Wunde entzündet",
+        "Wunde eitert"
+      ],
+      "q": [
+        "dc_wundinfektion"
+      ]
+    },
+    {
+      "b": "Osteosynthese",
+      "k": "behandlung",
+      "r": [
+        "op",
+        "akut"
+      ],
+      "u": [
+        "Platte",
+        "Schrauben",
+        "Nagel",
+        "Metall"
+      ],
+      "a": [
+        "OS"
+      ],
+      "q": [
+        "dc_osteosynthese"
+      ]
+    },
+    {
+      "b": "Metallentfernung",
+      "k": "behandlung",
+      "r": [
+        "op",
+        "postop"
+      ],
+      "u": [
+        "ME",
+        "Metall raus",
+        "Platte rausnehmen"
+      ],
+      "a": [
+        "ME"
+      ],
+      "q": [
+        "amboss_nachsorge",
+        "doccheck_me"
+      ]
+    },
+    {
+      "b": "Reposition",
+      "k": "behandlung",
+      "r": [
+        "akut"
+      ],
+      "u": [
+        "Einrenken",
+        "Einrichten"
+      ],
+      "q": [
+        "dc_reposition"
+      ]
+    },
+    {
+      "b": "Konservative Therapie",
+      "k": "behandlung",
+      "r": [
+        "routine"
+      ],
+      "u": [
+        "ohne OP",
+        "konservativ"
+      ],
+      "q": [
+        "dc_konservative_therapie"
+      ]
+    },
+    {
+      "b": "Neutral-Null-Methode",
+      "k": "diagnostik",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "Bewegungsausmaß",
+        "null null neunzig"
+      ],
+      "a": [
+        "NNM",
+        "ROM"
+      ],
+      "q": [
+        "dc_neutral_null_methode"
+      ]
+    },
+    {
+      "b": "Flexion",
+      "k": "physiologie",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "Beugung",
+        "beugen"
+      ],
+      "a": [
+        "Flex"
+      ],
+      "q": [
+        "dc_flexion"
+      ]
+    },
+    {
+      "b": "Extension",
+      "k": "physiologie",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "Streckung",
+        "strecken"
+      ],
+      "a": [
+        "Ext"
+      ],
+      "q": [
+        "dc_extension"
+      ]
+    },
+    {
+      "b": "Abduktion",
+      "k": "physiologie",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "Abspreizen",
+        "zur Seite heben"
+      ],
+      "a": [
+        "Abd"
+      ],
+      "q": [
+        "dc_abduktion"
+      ]
+    },
+    {
+      "b": "Adduktion",
+      "k": "physiologie",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "Heranführen"
+      ],
+      "a": [
+        "Add"
+      ],
+      "q": [
+        "dc_adduktion"
+      ]
+    },
+    {
+      "b": "Innenrotation",
+      "k": "physiologie",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "Einwärtsdrehung",
+        "nach innen drehen"
+      ],
+      "a": [
+        "IR"
+      ],
+      "q": [
+        "dc_innenrotation"
+      ]
+    },
+    {
+      "b": "Außenrotation",
+      "k": "physiologie",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "Auswärtsdrehung",
+        "nach außen drehen"
+      ],
+      "a": [
+        "AR"
+      ],
+      "q": [
+        "dc_aussenrotation"
+      ]
+    },
+    {
+      "b": "Pronation",
+      "k": "physiologie",
+      "r": [
+        "allg",
+        "hand"
+      ],
+      "u": [
+        "Unterarm einwärts drehen"
+      ],
+      "q": [
+        "dc_pronation"
+      ]
+    },
+    {
+      "b": "Supination",
+      "k": "physiologie",
+      "r": [
+        "allg",
+        "hand"
+      ],
+      "u": [
+        "Unterarm auswärts drehen"
+      ],
+      "q": [
+        "dc_supination"
+      ]
+    },
+    {
+      "b": "Dorsalextension",
+      "k": "physiologie",
+      "r": [
+        "fuss"
+      ],
+      "u": [
+        "Fuß hochziehen"
+      ],
+      "q": [
+        "dc_dorsalextension"
+      ]
+    },
+    {
+      "b": "Plantarflexion",
+      "k": "physiologie",
+      "r": [
+        "fuss"
+      ],
+      "u": [
+        "Fuß senken",
+        "Zehenspitzen"
+      ],
+      "q": [
+        "dc_plantarflexion"
+      ]
+    },
+    {
+      "b": "Valgus",
+      "k": "befund",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "X-Stellung"
+      ],
+      "q": [
+        "dc_valgus"
+      ]
+    },
+    {
+      "b": "Varus",
+      "k": "befund",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "O-Stellung"
+      ],
+      "q": [
+        "dc_varus"
+      ]
+    },
+    {
+      "b": "Dorsal",
+      "k": "abkuerzung",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "rückseitig",
+        "zum Rücken hin"
+      ],
+      "q": [
+        "dc_dorsal"
+      ]
+    },
+    {
+      "b": "Palmar",
+      "k": "abkuerzung",
+      "r": [
+        "hand"
+      ],
+      "u": [
+        "zur Handfläche hin",
+        "volar"
+      ],
+      "q": [
+        "dc_palmar"
+      ]
+    },
+    {
+      "b": "Druckschmerz",
+      "k": "symptom",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "tut beim Drücken weh",
+        "druckschmerzhaft"
+      ],
+      "a": [
+        "DS"
+      ],
+      "q": [
+        "dc_druckschmerz"
+      ]
+    },
+    {
+      "b": "Bewegungsschmerz",
+      "k": "symptom",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "tut bei Bewegung weh"
+      ],
+      "q": [
+        "dc_bewegungsschmerz"
+      ]
+    },
+    {
+      "b": "Ruheschmerz",
+      "k": "symptom",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "Schmerzen in Ruhe",
+        "nachts Schmerzen"
+      ],
+      "q": [
+        "dc_ruheschmerz"
+      ]
+    },
+    {
+      "b": "Anlaufschmerz",
+      "k": "symptom",
+      "r": [
+        "arthrose"
+      ],
+      "u": [
+        "Startschmerz",
+        "morgens erst steif"
+      ],
+      "q": [
+        "dc_anlaufschmerz"
+      ]
+    },
+    {
+      "b": "Morgensteifigkeit",
+      "k": "symptom",
+      "r": [
+        "arthrose"
+      ],
+      "u": [
+        "morgens steif",
+        "Steifigkeit am Morgen"
+      ],
+      "q": [
+        "dc_morgensteifigkeit"
+      ]
+    },
+    {
+      "b": "Parästhesie",
+      "k": "symptom",
+      "r": [
+        "ws",
+        "hand"
+      ],
+      "u": [
+        "Kribbeln",
+        "Ameisenlaufen",
+        "eingeschlafen"
+      ],
+      "q": [
+        "dc_parasthesie"
+      ]
+    },
+    {
+      "b": "Hypästhesie",
+      "k": "symptom",
+      "r": [
+        "ws",
+        "hand"
+      ],
+      "u": [
+        "Taubheit",
+        "taubes Gefühl"
+      ],
+      "q": [
+        "dc_hypasthesie"
+      ]
+    },
+    {
+      "b": "Kraftgrade",
+      "k": "befund",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "Kraftgrad 5 von 5",
+        "KG"
+      ],
+      "a": [
+        "KG 5/5"
+      ],
+      "q": [
+        "dc_kraftgrad"
+      ]
+    },
+    {
+      "b": "Parese",
+      "k": "symptom",
+      "r": [
+        "ws"
+      ],
+      "u": [
+        "Lähmung",
+        "Schwäche",
+        "Fußheberschwäche"
+      ],
+      "q": [
+        "dc_lahmung"
+      ]
+    },
+    {
+      "b": "Fußheberparese",
+      "k": "symptom",
+      "r": [
+        "ws"
+      ],
+      "u": [
+        "Fußheberschwäche",
+        "Fallfuß"
+      ],
+      "q": [
+        "dc_peroneusparese"
+      ]
+    },
+    {
+      "b": "Cauda-equina-Syndrom",
+      "k": "erkrankung",
+      "r": [
+        "ws"
+      ],
+      "u": [
+        "Kauda-Syndrom",
+        "Reithosenanästhesie"
+      ],
+      "q": [
+        "dc_kauda_syndrom"
+      ]
+    },
+    {
+      "b": "Muskelhartspann",
+      "k": "befund",
+      "r": [
+        "ws"
+      ],
+      "u": [
+        "Verspannung",
+        "Hartspann",
+        "verspannte Muskeln"
+      ],
+      "q": [
+        "dc_hartspann"
+      ]
+    },
+    {
+      "b": "Myogelose",
+      "k": "befund",
+      "r": [
+        "ws"
+      ],
+      "u": [
+        "Muskelverhärtung",
+        "Knoten im Muskel"
+      ],
+      "q": [
+        "dc_myogelose"
+      ]
+    },
+    {
+      "b": "Triggerpunkt",
+      "k": "befund",
+      "r": [
+        "ws"
+      ],
+      "u": [
+        "Verhärtung"
+      ],
+      "q": [
+        "dc_triggerpunkt"
+      ]
+    },
+    {
+      "b": "Fibromyalgie",
+      "k": "erkrankung",
+      "r": [
+        "ws"
+      ],
+      "u": [
+        "Faserschmerz",
+        "Weichteilrheuma"
+      ],
+      "q": [
+        "dc_fibromyalgie"
+      ]
+    },
+    {
+      "b": "Röntgen",
+      "k": "diagnostik",
+      "r": [
+        "routine"
+      ],
+      "u": [
+        "Röntgenbild",
+        "röntgen",
+        "Aufnahme"
+      ],
+      "a": [
+        "Rö"
+      ],
+      "q": [
+        "katalog",
+        "dc_rontgen"
+      ]
+    },
+    {
+      "b": "Magnetresonanztomographie",
+      "k": "diagnostik",
+      "r": [
+        "routine"
+      ],
+      "u": [
+        "MRT",
+        "Kernspin",
+        "Röhre"
+      ],
+      "a": [
+        "MRT"
+      ],
+      "q": [
+        "katalog",
+        "dc_magnetresonanztomographie"
+      ]
+    },
+    {
+      "b": "Computertomographie",
+      "k": "diagnostik",
+      "r": [
+        "routine"
+      ],
+      "u": [
+        "CT"
+      ],
+      "a": [
+        "CT"
+      ],
+      "q": [
+        "dc_computertomographie"
+      ]
+    },
+    {
+      "b": "Sonographie",
+      "k": "diagnostik",
+      "r": [
+        "routine"
+      ],
+      "u": [
+        "Ultraschall",
+        "Sono"
+      ],
+      "a": [
+        "Sono"
+      ],
+      "q": [
+        "dc_sonographie"
+      ]
+    },
+    {
+      "b": "Skelettszintigraphie",
+      "k": "diagnostik",
+      "r": [
+        "routine"
+      ],
+      "u": [
+        "Knochenszintigrafie",
+        "Szinti"
+      ],
+      "q": [
+        "dc_szintigraphie"
+      ]
+    },
+    {
+      "b": "Knochendichtemessung",
+      "k": "diagnostik",
+      "r": [
+        "routine"
+      ],
+      "u": [
+        "DXA",
+        "Osteodensitometrie"
+      ],
+      "a": [
+        "DXA"
+      ],
+      "q": [
+        "dc_knochendichtemessung"
+      ]
+    },
+    {
+      "b": "Pedographie",
+      "k": "diagnostik",
+      "r": [
+        "fuss"
+      ],
+      "u": [
+        "Fußdruckmessung",
+        "Fußabdruck"
+      ],
+      "q": [
+        "dc_pedographie"
+      ]
+    },
+    {
+      "b": "Diclofenac",
+      "k": "medikament",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "Voltaren",
+        "Diclo",
+        "Schmerzmittel",
+        "Voltaren-Salbe"
+      ],
+      "q": [
+        "dc_diclofenac"
+      ]
+    },
+    {
+      "b": "Ibuprofen",
+      "k": "medikament",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "Ibu",
+        "Nurofen",
+        "Dolormin",
+        "Schmerzmittel"
+      ],
+      "q": [
+        "dc_ibuprofen"
+      ]
+    },
+    {
+      "b": "Naproxen",
+      "k": "medikament",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "Dolormin für Frauen",
+        "Aleve"
+      ],
+      "q": [
+        "dc_naproxen"
+      ]
+    },
+    {
+      "b": "Etoricoxib",
+      "k": "medikament",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "Arcoxia"
+      ],
+      "q": [
+        "dc_etoricoxib"
+      ]
+    },
+    {
+      "b": "Celecoxib",
+      "k": "medikament",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "Celebrex"
+      ],
+      "q": [
+        "dc_celecoxib"
+      ]
+    },
+    {
+      "b": "Metamizol",
+      "k": "medikament",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "Novalgin",
+        "Novaminsulfon",
+        "Novalgin-Tropfen"
+      ],
+      "q": [
+        "dc_metamizol"
+      ]
+    },
+    {
+      "b": "Paracetamol",
+      "k": "medikament",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "ben-u-ron"
+      ],
+      "q": [
+        "dc_paracetamol"
+      ]
+    },
+    {
+      "b": "Tramadol",
+      "k": "medikament",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "Tramal",
+        "Tramadol-Tropfen"
+      ],
+      "q": [
+        "dc_tramadol"
+      ]
+    },
+    {
+      "b": "Tilidin",
+      "k": "medikament",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "Valoron"
+      ],
+      "q": [
+        "dc_tilidin"
+      ]
+    },
+    {
+      "b": "Tapentadol",
+      "k": "medikament",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "Palexia"
+      ],
+      "q": [
+        "dc_tapentadol"
+      ]
+    },
+    {
+      "b": "Oxycodon",
+      "k": "medikament",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "Oxygesic",
+        "Targin"
+      ],
+      "q": [
+        "dc_oxycodon"
+      ]
+    },
+    {
+      "b": "Methocarbamol",
+      "k": "medikament",
+      "r": [
+        "ws"
+      ],
+      "u": [
+        "Ortoton",
+        "Muskelrelaxans",
+        "Muskelentspanner"
+      ],
+      "q": [
+        "dc_methocarbamol"
+      ]
+    },
+    {
+      "b": "Tolperison",
+      "k": "medikament",
+      "r": [
+        "ws"
+      ],
+      "u": [
+        "Mydocalm",
+        "Muskelentspanner"
+      ],
+      "q": [
+        "dc_tolperison"
+      ]
+    },
+    {
+      "b": "Pregabalin",
+      "k": "medikament",
+      "r": [
+        "ws"
+      ],
+      "u": [
+        "Lyrica"
+      ],
+      "q": [
+        "dc_pregabalin"
+      ]
+    },
+    {
+      "b": "Gabapentin",
+      "k": "medikament",
+      "r": [
+        "ws"
+      ],
+      "u": [
+        "Neurontin"
+      ],
+      "q": [
+        "dc_gabapentin"
+      ]
+    },
+    {
+      "b": "Pantoprazol",
+      "k": "medikament",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "Pantozol",
+        "Magenschutz"
+      ],
+      "q": [
+        "dc_pantoprazol"
+      ]
+    },
+    {
+      "b": "Prednisolon",
+      "k": "medikament",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "Decortin H",
+        "Kortison-Tabletten"
+      ],
+      "q": [
+        "dc_prednisolon"
+      ]
+    },
+    {
+      "b": "Alendronsäure",
+      "k": "medikament",
+      "r": [
+        "routine"
+      ],
+      "u": [
+        "Fosamax",
+        "Bisphosphonat"
+      ],
+      "q": [
+        "dc_alendronsaure"
+      ]
+    },
+    {
+      "b": "Denosumab",
+      "k": "medikament",
+      "r": [
+        "routine"
+      ],
+      "u": [
+        "Prolia",
+        "Osteoporose-Spritze"
+      ],
+      "q": [
+        "dc_denosumab"
+      ]
+    },
+    {
+      "b": "Zoledronsäure",
+      "k": "medikament",
+      "r": [
+        "routine"
+      ],
+      "u": [
+        "Aclasta",
+        "Infusion gegen Osteoporose"
+      ],
+      "q": [
+        "dc_zoledronsaure"
+      ]
+    },
+    {
+      "b": "Colecalciferol",
+      "k": "medikament",
+      "r": [
+        "routine"
+      ],
+      "u": [
+        "Vitamin D",
+        "Vigantol",
+        "Dekristol"
+      ],
+      "q": [
+        "dc_cholecalciferol"
+      ]
+    },
+    {
+      "b": "Calcium",
+      "k": "medikament",
+      "r": [
+        "routine"
+      ],
+      "u": [
+        "Kalzium",
+        "Calcium-Tabletten"
+      ],
+      "q": [
+        "dc_calcium"
+      ]
+    },
+    {
+      "b": "Teriparatid",
+      "k": "medikament",
+      "r": [
+        "routine"
+      ],
+      "u": [
+        "Forsteo"
+      ],
+      "q": [
+        "dc_teriparatid"
+      ]
+    },
+    {
+      "b": "Allopurinol",
+      "k": "medikament",
+      "r": [
+        "arthrose"
+      ],
+      "u": [
+        "Zyloric",
+        "Gichtmittel"
+      ],
+      "q": [
+        "dc_allopurinol"
+      ]
+    },
+    {
+      "b": "Colchicin",
+      "k": "medikament",
+      "r": [
+        "arthrose"
+      ],
+      "u": [
+        "Colchysat",
+        "Gicht-Tropfen"
+      ],
+      "q": [
+        "dc_colchicin"
+      ]
+    },
+    {
+      "b": "Chondroitinsulfat",
+      "k": "medikament",
+      "r": [
+        "arthrose"
+      ],
+      "u": [
+        "Chondroitin",
+        "Knorpelaufbau"
+      ],
+      "q": [
+        "dc_chondroitinsulfat"
+      ]
+    },
+    {
+      "b": "Glucosamin",
+      "k": "medikament",
+      "r": [
+        "arthrose"
+      ],
+      "u": [
+        "Knorpelpräparat"
+      ],
+      "q": [
+        "dc_glucosamin"
+      ]
+    },
+    {
+      "b": "Endoprothese",
+      "k": "material",
+      "r": [
+        "op"
+      ],
+      "u": [
+        "Prothese",
+        "Kunstgelenk",
+        "künstliches Gelenk"
+      ],
+      "q": [
+        "dc_endoprothese"
+      ]
+    },
+    {
+      "b": "Knochenzement",
+      "k": "material",
+      "r": [
+        "op"
+      ],
+      "u": [
+        "PMMA",
+        "Zement"
+      ],
+      "q": [
+        "dc_knochenzement"
+      ]
+    },
+    {
+      "b": "Kirschner-Draht",
+      "k": "material",
+      "r": [
+        "op",
+        "hand"
+      ],
+      "u": [
+        "K-Draht",
+        "Spickdraht"
+      ],
+      "a": [
+        "K-Draht"
+      ],
+      "q": [
+        "dc_kirschner_draht"
+      ]
+    },
+    {
+      "b": "Fixateur externe",
+      "k": "material",
+      "r": [
+        "op",
+        "akut"
+      ],
+      "u": [
+        "Fixateur",
+        "äußerer Spanner"
+      ],
+      "q": [
+        "dc_fixateur_externe"
+      ]
+    },
+    {
+      "b": "Marknagel",
+      "k": "material",
+      "r": [
+        "op",
+        "akut"
+      ],
+      "u": [
+        "Nagel",
+        "Marknagelung"
+      ],
+      "q": [
+        "dc_marknagel"
+      ]
+    },
+    {
+      "b": "Arthroskop",
+      "k": "instrument",
+      "r": [
+        "op"
+      ],
+      "u": [
+        "Kamera",
+        "Optik"
+      ],
+      "q": [
+        "dc_arthroskop"
+      ]
+    },
+    {
+      "b": "Zustand nach",
+      "k": "abkuerzung",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "Z. n."
+      ],
+      "a": [
+        "Z. n."
+      ],
+      "q": [
+        "dc_zustand_nach"
+      ]
+    },
+    {
+      "b": "Differentialdiagnose",
+      "k": "abkuerzung",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "DD",
+        "Differenzialdiagnose"
+      ],
+      "a": [
+        "DD"
+      ],
+      "q": [
+        "dc_differentialdiagnose"
+      ]
+    },
+    {
+      "b": "Arbeitsunfähigkeitsbescheinigung",
+      "k": "abkuerzung",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "AU",
+        "gelber Schein",
+        "Krankschreibung"
+      ],
+      "a": [
+        "AU"
+      ],
+      "q": [
+        "dc_arbeitsunfahigkeitsbescheinigung"
+      ]
+    },
+    {
+      "b": "Berufsgenossenschaft",
+      "k": "abkuerzung",
+      "r": [
+        "akut"
+      ],
+      "u": [
+        "BG",
+        "BG-Fall",
+        "Arbeitsunfall"
+      ],
+      "a": [
+        "BG"
+      ],
+      "q": [
+        "dc_berufsgenossenschaft"
+      ]
+    },
+    {
+      "b": "Durchgangsarzt",
+      "k": "abkuerzung",
+      "r": [
+        "akut"
+      ],
+      "u": [
+        "D-Arzt",
+        "BG-Arzt"
+      ],
+      "a": [
+        "D-Arzt"
+      ],
+      "q": [
+        "dc_durchgangsarzt"
+      ]
+    },
+    {
+      "b": "Bewegungsapparat",
+      "k": "anatomie",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "Knochen und Gelenke"
+      ],
+      "q": [
+        "dc_bewegungsapparat"
+      ]
+    },
+    {
+      "b": "Sehne",
+      "k": "anatomie",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "Sehnenansatz"
+      ],
+      "q": [
+        "dc_sehne"
+      ]
+    },
+    {
+      "b": "Band",
+      "k": "anatomie",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "Bänder",
+        "Ligament"
+      ],
+      "q": [
+        "dc_ligament"
+      ]
+    },
+    {
+      "b": "Synovialis",
+      "k": "anatomie",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "Gelenkinnenhaut",
+        "Gelenkschleimhaut"
+      ],
+      "q": [
+        "dc_synovialis"
+      ]
+    },
+    {
+      "b": "Synovia",
+      "k": "physiologie",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "Gelenkflüssigkeit",
+        "Gelenkschmiere"
+      ],
+      "q": [
+        "dc_synovia"
+      ]
+    },
+    {
+      "b": "Synovitis",
+      "k": "erkrankung",
+      "r": [
+        "arthrose"
+      ],
+      "u": [
+        "Gelenkschleimhautentzündung"
+      ],
+      "q": [
+        "dc_synovitis"
+      ]
+    },
+    {
+      "b": "Gelenkkapsel",
+      "k": "anatomie",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "Kapsel"
+      ],
+      "q": [
+        "dc_gelenkkapsel"
+      ]
+    },
+    {
+      "b": "Femur",
+      "k": "anatomie",
+      "r": [
+        "huefte",
+        "knie"
+      ],
+      "u": [
+        "Oberschenkelknochen",
+        "Oberschenkel"
+      ],
+      "q": [
+        "dc_femur"
+      ]
+    },
+    {
+      "b": "Tibia",
+      "k": "anatomie",
+      "r": [
+        "knie",
+        "fuss"
+      ],
+      "u": [
+        "Schienbein"
+      ],
+      "q": [
+        "dc_tibia"
+      ]
+    },
+    {
+      "b": "Fibula",
+      "k": "anatomie",
+      "r": [
+        "knie",
+        "fuss"
+      ],
+      "u": [
+        "Wadenbein"
+      ],
+      "q": [
+        "dc_fibula"
+      ]
+    },
+    {
+      "b": "Humerus",
+      "k": "anatomie",
+      "r": [
+        "schulter",
+        "ellenbogen"
+      ],
+      "u": [
+        "Oberarmknochen",
+        "Oberarm"
+      ],
+      "q": [
+        "dc_humerus"
+      ]
+    },
+    {
+      "b": "Radius",
+      "k": "anatomie",
+      "r": [
+        "hand",
+        "ellenbogen"
+      ],
+      "u": [
+        "Speiche"
+      ],
+      "q": [
+        "dc_radius"
+      ]
+    },
+    {
+      "b": "Ulna",
+      "k": "anatomie",
+      "r": [
+        "hand",
+        "ellenbogen"
+      ],
+      "u": [
+        "Elle"
+      ],
+      "q": [
+        "dc_ulna"
+      ]
+    },
+    {
+      "b": "Klavikula",
+      "k": "anatomie",
+      "r": [
+        "schulter"
+      ],
+      "u": [
+        "Schlüsselbein"
+      ],
+      "q": [
+        "dc_klavikula"
+      ]
+    },
+    {
+      "b": "Klavikulafraktur",
+      "k": "erkrankung",
+      "r": [
+        "schulter",
+        "akut"
+      ],
+      "u": [
+        "Schlüsselbeinbruch"
+      ],
+      "q": [
+        "dc_klavikulafraktur"
+      ]
+    },
+    {
+      "b": "Skapula",
+      "k": "anatomie",
+      "r": [
+        "schulter"
+      ],
+      "u": [
+        "Schulterblatt"
+      ],
+      "q": [
+        "dc_scapula"
+      ]
+    },
+    {
+      "b": "Becken",
+      "k": "anatomie",
+      "r": [
+        "huefte"
+      ],
+      "u": [],
+      "q": [
+        "dc_becken"
+      ]
+    },
+    {
+      "b": "Kalkaneus",
+      "k": "anatomie",
+      "r": [
+        "fuss"
+      ],
+      "u": [
+        "Fersenbein",
+        "Ferse"
+      ],
+      "q": [
+        "dc_kalkaneus"
+      ]
+    },
+    {
+      "b": "Talus",
+      "k": "anatomie",
+      "r": [
+        "fuss"
+      ],
+      "u": [
+        "Sprungbein"
+      ],
+      "q": [
+        "dc_talus"
+      ]
+    },
+    {
+      "b": "Malleolus lateralis",
+      "k": "anatomie",
+      "r": [
+        "fuss"
+      ],
+      "u": [
+        "Außenknöchel"
+      ],
+      "q": [
+        "dc_malleolus_lateralis"
+      ]
+    },
+    {
+      "b": "Malleolus medialis",
+      "k": "anatomie",
+      "r": [
+        "fuss"
+      ],
+      "u": [
+        "Innenknöchel"
+      ],
+      "q": [
+        "dc_malleolus_medialis"
+      ]
+    },
+    {
+      "b": "Os metatarsale I",
+      "k": "anatomie",
+      "r": [
+        "fuss"
+      ],
+      "u": [
+        "erster Mittelfußknochen",
+        "Großzehenstrahl"
+      ],
+      "q": [
+        "dc_os_metatarsale"
+      ]
+    },
+    {
+      "b": "Hallux-valgus-Operation",
+      "k": "behandlung",
+      "r": [
+        "fuss",
+        "op"
+      ],
+      "u": [
+        "Ballen-OP",
+        "Chevron",
+        "Scarf-Osteotomie"
+      ],
+      "q": [
+        "katalog",
+        "dc_chevron_osteotomie",
+        "bund_hallux"
+      ]
+    },
+    {
+      "b": "Muskelatrophie",
+      "k": "befund",
+      "r": [
+        "postop"
+      ],
+      "u": [
+        "Muskelschwund",
+        "Muskelabbau"
+      ],
+      "q": [
+        "dc_muskelatrophie"
+      ]
+    },
+    {
+      "b": "Kontraktur",
+      "k": "befund",
+      "r": [
+        "postop"
+      ],
+      "u": [
+        "Bewegungseinschränkung",
+        "Gelenksteife",
+        "steif"
+      ],
+      "q": [
+        "dc_kontraktur"
+      ]
+    },
+    {
+      "b": "Pseudarthrose",
+      "k": "erkrankung",
+      "r": [
+        "postop"
+      ],
+      "u": [
+        "Falschgelenk",
+        "Bruch heilt nicht"
+      ],
+      "q": [
+        "dc_pseudarthrose"
+      ]
+    },
+    {
+      "b": "Kallus",
+      "k": "befund",
+      "r": [
+        "postop",
+        "routine"
+      ],
+      "u": [
+        "Knochenneubildung",
+        "Kallusbildung"
+      ],
+      "q": [
+        "dc_kallus"
+      ]
+    },
+    {
+      "b": "Arthrodese",
+      "k": "behandlung",
+      "r": [
+        "op"
+      ],
+      "u": [
+        "Gelenkversteifung",
+        "Versteifung"
+      ],
+      "q": [
+        "dc_arthrodese"
+      ]
+    },
+    {
+      "b": "Osteotomie",
+      "k": "behandlung",
+      "r": [
+        "op"
+      ],
+      "u": [
+        "Knochendurchtrennung",
+        "Korrektur"
+      ],
+      "q": [
+        "dc_osteotomie"
+      ]
+    },
+    {
+      "b": "Komplexes regionales Schmerzsyndrom",
+      "k": "erkrankung",
+      "r": [
+        "postop"
+      ],
+      "u": [
+        "Morbus Sudeck",
+        "Sudeck",
+        "CRPS"
+      ],
+      "a": [
+        "CRPS"
+      ],
+      "q": [
+        "dc_komplexes_regionales_schmerzsyndrom"
+      ]
+    },
+    {
+      "b": "Chronischer Schmerz",
+      "k": "symptom",
+      "r": [
+        "ws",
+        "postop"
+      ],
+      "u": [
+        "chronische Schmerzen",
+        "Dauerschmerzen"
+      ],
+      "q": [
+        "katalog",
+        "dc_chronischer_schmerz"
+      ]
+    },
+    {
+      "b": "Schmerztherapie",
+      "k": "behandlung",
+      "r": [
+        "injektion"
+      ],
+      "u": [
+        "Schmerzbehandlung"
+      ],
+      "q": [
+        "katalog",
+        "dc_schmerztherapie"
+      ]
+    },
+    {
+      "b": "Visuelle Analogskala",
+      "k": "diagnostik",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "Schmerzskala",
+        "von 0 bis 10"
+      ],
+      "a": [
+        "VAS",
+        "NRS"
+      ],
+      "q": [
+        "dc_visuelle_analogskala"
+      ]
+    },
+    {
+      "b": "Fußwurzel",
+      "k": "anatomie",
+      "r": [
+        "fuss"
+      ],
+      "u": [
+        "Fußwurzelknochen"
+      ],
+      "q": [
+        "dc_fusswurzel"
+      ]
+    },
+    {
+      "b": "Gelenkempyem",
+      "k": "erkrankung",
+      "r": [
+        "postop",
+        "knie"
+      ],
+      "u": [
+        "Gelenkinfekt",
+        "Eiter im Gelenk"
+      ],
+      "q": [
+        "dc_gelenkempyem"
+      ]
+    },
+    {
+      "b": "Kompartmentsyndrom",
+      "k": "erkrankung",
+      "r": [
+        "akut",
+        "postop"
+      ],
+      "u": [
+        "Logensyndrom"
+      ],
+      "q": [
+        "dc_kompartmentsyndrom"
+      ]
+    },
+    {
+      "b": "Offene Reposition und interne Fixation",
+      "k": "abkuerzung",
+      "r": [
+        "op",
+        "akut"
+      ],
+      "u": [
+        "offene Reposition",
+        "ORIF"
+      ],
+      "a": [
+        "ORIF"
+      ],
+      "q": [
+        "dc_orif"
+      ]
+    },
+    {
+      "b": "Grünholzfraktur",
+      "k": "erkrankung",
+      "r": [
+        "akut"
+      ],
+      "u": [
+        "Grünholzbruch",
+        "Kinderbruch"
+      ],
+      "q": [
+        "dc_grunholzfraktur"
+      ]
+    },
+    {
+      "b": "Trümmerfraktur",
+      "k": "erkrankung",
+      "r": [
+        "akut"
+      ],
+      "u": [
+        "Trümmerbruch",
+        "mehrfach gebrochen"
+      ],
+      "q": [
+        "dc_trummerfraktur"
+      ]
+    },
+    {
+      "b": "Subluxation",
+      "k": "erkrankung",
+      "r": [
+        "akut"
+      ],
+      "u": [
+        "teilweise ausgerenkt",
+        "halb ausgekugelt"
+      ],
+      "q": [
+        "dc_subluxation"
+      ]
+    },
+    {
+      "b": "Tendinitis",
+      "k": "erkrankung",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "Sehnenentzündung"
+      ],
+      "q": [
+        "dc_tendinitis"
+      ]
+    },
+    {
+      "b": "Enthesiopathie",
+      "k": "erkrankung",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "Sehnenansatzreizung",
+        "Sehnenansatzentzündung"
+      ],
+      "q": [
+        "dc_enthesiopathie"
+      ]
+    },
+    {
+      "b": "Osteomyelitis",
+      "k": "erkrankung",
+      "r": [
+        "postop"
+      ],
+      "u": [
+        "Knochenentzündung",
+        "Knocheninfektion"
+      ],
+      "q": [
+        "dc_osteomyelitis"
+      ]
+    },
+    {
+      "b": "Inversion",
+      "k": "physiologie",
+      "r": [
+        "fuss"
+      ],
+      "u": [
+        "Fuß nach innen kippen"
+      ],
+      "q": [
+        "dc_inversion"
+      ]
+    },
+    {
+      "b": "Eversion",
+      "k": "physiologie",
+      "r": [
+        "fuss"
+      ],
+      "u": [
+        "Fuß nach außen kippen"
+      ],
+      "q": [
+        "dc_eversion"
+      ]
+    }
+  ],
+  "praxissprache": {
+    "hinweis": "So sprechen Orthopäden und Unfallchirurgen im Gespräch. Das Sprachmodell soll die Kurzformen verstehen und richtig ausschreiben.",
+    "regeln": [
+      "Bewegungsmaße nach der Neutral-Null-Methode werden als drei Zahlen gesprochen: „null null hundertzwanzig“ = 0-0-120° (Streckung – Nullstellung – Beugung). Zahlen und Seite (rechts/links) nie ergänzen oder raten.",
+      "Wirbelsegmente werden als Buchstabe und Zahl gesprochen: „L vier fünf“ = Segment L4/L5, „C sechs“ = 6. Halswirbel bzw. Wurzel C6, „S eins“ = Wurzel S1.",
+      "Kürzel werden wie Wörter oder buchstabiert gesprochen: TEP, VKB, HKB, OSG, USG, HWS, BWS, LWS, ISG, ACG, ASK, PRT, ME, UAGS, ORIF.",
+      "„KG“ ist mehrdeutig: mit Anzahl/Rezept = Krankengymnastik; mit Bruch „x von 5“ = Kraftgrad.",
+      "Tests werden mit Eigennamen und Ergebnis genannt: „Lachman positiv“, „Lasègue negativ“, „Jobe positiv“."
+    ],
+    "pruefaelle": [
+      {
+        "gesagt": "Knie rechts null null hundertzwanzig, Erguss, Lachman positiv",
+        "gemeint": "Kniegelenk rechts: Streckung/Beugung nach Neutral-Null 0-0-120°, Gelenkerguss, Lachman-Test positiv"
+      },
+      {
+        "gesagt": "V.a. VKB-Ruptur, wir machen ein MRT",
+        "gemeint": "Verdacht auf Riss des vorderen Kreuzbands; Magnetresonanztomographie des Knies"
+      },
+      {
+        "gesagt": "Z.n. Knie-TEP links vor sechs Wochen, ab jetzt Vollbelastung",
+        "gemeint": "Zustand nach Knie-Totalendoprothese links vor 6 Wochen; ab jetzt volle Belastung erlaubt"
+      },
+      {
+        "gesagt": "LWS-Syndrom, Lasègue negativ, keine Radikulopathie",
+        "gemeint": "Lendenwirbelsäulensyndrom, Lasègue-Zeichen negativ, keine Nervenwurzelreizung"
+      },
+      {
+        "gesagt": "BSV L vier fünf mit Wurzelreizung L fünf links",
+        "gemeint": "Bandscheibenvorfall im Segment L4/L5 mit Reizung der Nervenwurzel L5 links"
+      },
+      {
+        "gesagt": "FBA zwanzig Zentimeter, Schober zehn zu dreizehn",
+        "gemeint": "Finger-Boden-Abstand 20 cm; Schober-Zeichen 10/13 cm"
+      },
+      {
+        "gesagt": "wir machen ne Infiltration subakromial mit Triam",
+        "gemeint": "Kortisoninfiltration unter das Schulterdach (Triamcinolonacetonid)"
+      },
+      {
+        "gesagt": "Jobe positiv, Painful Arc, Impingement",
+        "gemeint": "Supraspinatus-Test nach Jobe positiv, schmerzhafter Bogen, Impingement-Syndrom der Schulter"
+      },
+      {
+        "gesagt": "Supinationstrauma OSG rechts, Fraktur ausgeschlossen, Orthese sechs Wochen",
+        "gemeint": "Umknicktrauma des oberen Sprunggelenks rechts, kein Bruch; Sprunggelenkorthese für 6 Wochen"
+      },
+      {
+        "gesagt": "Teilbelastung mit zwanzig Kilo an UAGS",
+        "gemeint": "Teilbelastung mit 20 kg an Unterarmgehstützen"
+      },
+      {
+        "gesagt": "Hallux valgus links, wir planen ne Chevron",
+        "gemeint": "Ballenzeh links; geplante Korrekturoperation nach Chevron/Austin"
+      },
+      {
+        "gesagt": "ME in drei Monaten",
+        "gemeint": "Metallentfernung (Entfernung des Osteosynthesematerials) in 3 Monaten"
+      },
+      {
+        "gesagt": "ne PRT an L fünf rechts",
+        "gemeint": "periradikuläre Therapie an der Nervenwurzel L5 rechts"
+      },
+      {
+        "gesagt": "Rezept KG sechsmal und MLD",
+        "gemeint": "Verordnung Krankengymnastik 6 Einheiten und manuelle Lymphdrainage"
+      }
+    ]
+  }
+}

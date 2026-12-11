@@ -1,0 +1,6822 @@
+{
+  "specialtyKey": "pneumologie",
+  "specialtyNameDe": "Pneumologie",
+  "version": 1,
+  "stand": "2026-12-09",
+  "hinweis": "Erster Stand. Einträge aus den genannten Quellen zusammengestellt (DocCheck Flexikon je Begriff, Wikipedia ergänzend für Handelsnamen, Nationale VersorgungsLeitlinien, Patienteninformationen von Atemwegsliga und Lungeninformationsdienst); fachliche Durchsicht durch eine Pneumologin/einen Pneumologen steht aus. Keine Gebühren, keine Abrechnungsziffern, keine Dosierungen. Handelsnamen nur, wenn sie in der genannten Quelle stehen.",
+  "quellen": {
+    "katalog": {
+      "titel": "Pickadoc Fachkatalog Pneumologie (Besuchsgründe)",
+      "url": "docgendaweb/functions/src/data/landingpages-catalog/pneumologie.json"
+    },
+    "nvl_asthma": {
+      "titel": "Nationale VersorgungsLeitlinie Asthma",
+      "url": "https://www.leitlinien.de/themen/asthma"
+    },
+    "nvl_copd": {
+      "titel": "Nationale VersorgungsLeitlinie COPD",
+      "url": "https://www.leitlinien.de/themen/copd"
+    },
+    "atemwegsliga_inh": {
+      "titel": "Deutsche Atemwegsliga, Richtig inhalieren (Videos zu den Inhalationssystemen)",
+      "url": "https://www.atemwegsliga.de/richtig-inhalieren.html"
+    },
+    "dc_lunge": {
+      "titel": "DocCheck Flexikon, Lunge",
+      "url": "https://flexikon.doccheck.com/de/Lunge"
+    },
+    "dc_lungenlappen": {
+      "titel": "DocCheck Flexikon, Lungenlappen",
+      "url": "https://flexikon.doccheck.com/de/Lungenlappen"
+    },
+    "dc_lungensegment": {
+      "titel": "DocCheck Flexikon, Lungensegment",
+      "url": "https://flexikon.doccheck.com/de/Lungensegment"
+    },
+    "dc_trachea": {
+      "titel": "DocCheck Flexikon, Trachea",
+      "url": "https://flexikon.doccheck.com/de/Trachea"
+    },
+    "dc_bronchus": {
+      "titel": "DocCheck Flexikon, Bronchus",
+      "url": "https://flexikon.doccheck.com/de/Bronchus"
+    },
+    "dc_hauptbronchus": {
+      "titel": "DocCheck Flexikon, Hauptbronchus",
+      "url": "https://flexikon.doccheck.com/de/Hauptbronchus"
+    },
+    "dc_bronchiolus": {
+      "titel": "DocCheck Flexikon, Bronchiolus",
+      "url": "https://flexikon.doccheck.com/de/Bronchiolus"
+    },
+    "dc_alveole": {
+      "titel": "DocCheck Flexikon, Alveole",
+      "url": "https://flexikon.doccheck.com/de/Alveole"
+    },
+    "pi_lungeninformationsdienst_c5fe1f": {
+      "titel": "Lungeninformationsdienst (Helmholtz Munich), Bronchopulmonale Dysplasie (BPD)",
+      "url": "https://www.lungeninformationsdienst.de/krankheiten/weitere-lungenerkrankungen/bronchopulmonale-dysplasie-bpd"
+    },
+    "dc_pleura": {
+      "titel": "DocCheck Flexikon, Pleura",
+      "url": "https://flexikon.doccheck.com/de/Pleura"
+    },
+    "dc_pleuraspalt": {
+      "titel": "DocCheck Flexikon, Pleuraspalt",
+      "url": "https://flexikon.doccheck.com/de/Pleuraspalt"
+    },
+    "dc_zwerchfell": {
+      "titel": "DocCheck Flexikon, Zwerchfell",
+      "url": "https://flexikon.doccheck.com/de/Zwerchfell"
+    },
+    "dc_atemmuskulatur": {
+      "titel": "DocCheck Flexikon, Atemmuskulatur",
+      "url": "https://flexikon.doccheck.com/de/Atemmuskulatur"
+    },
+    "dc_larynx": {
+      "titel": "DocCheck Flexikon, Larynx",
+      "url": "https://flexikon.doccheck.com/de/Larynx"
+    },
+    "dc_lungenhilus": {
+      "titel": "DocCheck Flexikon, Lungenhilus",
+      "url": "https://flexikon.doccheck.com/de/Lungenhilus"
+    },
+    "pi_lungeninformationsdienst_b69ea8": {
+      "titel": "Lungeninformationsdienst (Helmholtz Munich), Sarkoidose: Symptome und Grundlagen",
+      "url": "https://www.lungeninformationsdienst.de/krankheiten/weitere-lungenerkrankungen/sarkoidose/grundlagen"
+    },
+    "dc_mediastinum": {
+      "titel": "DocCheck Flexikon, Mediastinum",
+      "url": "https://flexikon.doccheck.com/de/Mediastinum"
+    },
+    "dc_flimmerepithel": {
+      "titel": "DocCheck Flexikon, Flimmerepithel",
+      "url": "https://flexikon.doccheck.com/de/Flimmerepithel"
+    },
+    "dc_surfactant": {
+      "titel": "DocCheck Flexikon, Surfactant",
+      "url": "https://flexikon.doccheck.com/de/Surfactant"
+    },
+    "dc_gasaustausch": {
+      "titel": "DocCheck Flexikon, Gasaustausch",
+      "url": "https://flexikon.doccheck.com/de/Gasaustausch"
+    },
+    "pi_lungeninformationsdienst_450a65": {
+      "titel": "Lungeninformationsdienst (Helmholtz Munich), Spirometrie - \"kleine\" Lungenfunktionsuntersuchung",
+      "url": "https://www.lungeninformationsdienst.de/diagnose/lungenfunktion/spirometrie"
+    },
+    "dc_atemfrequenz": {
+      "titel": "DocCheck Flexikon, Atemfrequenz",
+      "url": "https://flexikon.doccheck.com/de/Atemfrequenz"
+    },
+    "dc_ventilation": {
+      "titel": "DocCheck Flexikon, Ventilation",
+      "url": "https://flexikon.doccheck.com/de/Ventilation"
+    },
+    "dc_atemwegswiderstand": {
+      "titel": "DocCheck Flexikon, Atemwegswiderstand",
+      "url": "https://flexikon.doccheck.com/de/Atemwegswiderstand"
+    },
+    "dc_compliance": {
+      "titel": "DocCheck Flexikon, Compliance",
+      "url": "https://flexikon.doccheck.com/de/Compliance"
+    },
+    "dc_sauerstoffpartialdruck": {
+      "titel": "DocCheck Flexikon, Sauerstoffpartialdruck",
+      "url": "https://flexikon.doccheck.com/de/Sauerstoffpartialdruck"
+    },
+    "dc_kohlendioxidpartialdruck": {
+      "titel": "DocCheck Flexikon, Kohlendioxidpartialdruck",
+      "url": "https://flexikon.doccheck.com/de/Kohlendioxidpartialdruck"
+    },
+    "dc_sauerstoffsättigung": {
+      "titel": "DocCheck Flexikon, Sauerstoffsättigung",
+      "url": "https://flexikon.doccheck.com/de/Sauerstoffs%C3%A4ttigung"
+    },
+    "dc_lungenfunktionsprüfung": {
+      "titel": "DocCheck Flexikon, Lungenfunktionsprüfung",
+      "url": "https://flexikon.doccheck.com/de/Lungenfunktionspr%C3%BCfung"
+    },
+    "pi_lungeninformationsdienst_7dcb09": {
+      "titel": "Lungeninformationsdienst (Helmholtz Munich), Lungenfunktionstest - grundlegende Methoden der Lungenheilkunde",
+      "url": "https://www.lungeninformationsdienst.de/diagnose/lungenfunktion"
+    },
+    "dc_spirometrie": {
+      "titel": "DocCheck Flexikon, Spirometrie",
+      "url": "https://flexikon.doccheck.com/de/Spirometrie"
+    },
+    "pi_atemwegsliga_ebf298": {
+      "titel": "Deutsche Atemwegsliga, Glossar",
+      "url": "https://www.atemwegsliga.de/glossar.html"
+    },
+    "dc_bodyplethysmographie": {
+      "titel": "DocCheck Flexikon, Bodyplethysmographie",
+      "url": "https://flexikon.doccheck.com/de/Bodyplethysmographie"
+    },
+    "dc_bronchospasmolyse": {
+      "titel": "DocCheck Flexikon, Bronchospasmolyse",
+      "url": "https://flexikon.doccheck.com/de/Bronchospasmolyse"
+    },
+    "pi_lungeninformationsdienst_8c1077": {
+      "titel": "Lungeninformationsdienst (Helmholtz Munich), Inhalativer Provokationstest mit Atemwegsreizen",
+      "url": "https://www.lungeninformationsdienst.de/diagnose/lungenfunktion/inhalativer-provokationstest"
+    },
+    "dc_einsekundenkapazität": {
+      "titel": "DocCheck Flexikon, Einsekundenkapazität",
+      "url": "https://flexikon.doccheck.com/de/Einsekundenkapazit%C3%A4t"
+    },
+    "dc_forcierte_vitalkapazität": {
+      "titel": "DocCheck Flexikon, Forcierte Vitalkapazität",
+      "url": "https://flexikon.doccheck.com/de/Forcierte_Vitalkapazit%C3%A4t"
+    },
+    "dc_vitalkapazität": {
+      "titel": "DocCheck Flexikon, Vitalkapazität",
+      "url": "https://flexikon.doccheck.com/de/Vitalkapazit%C3%A4t"
+    },
+    "dc_tiffeneauindex": {
+      "titel": "DocCheck Flexikon, Tiffeneau-Index",
+      "url": "https://flexikon.doccheck.com/de/Tiffeneau-Index"
+    },
+    "pi_lungeninformationsdienst_002da7": {
+      "titel": "Lungeninformationsdienst (Helmholtz Munich), Lungenfunktionstest: Werte der Lungenfunktion verstehen",
+      "url": "https://www.lungeninformationsdienst.de/diagnose/lungenfunktion/werte"
+    },
+    "dc_peak_flow": {
+      "titel": "DocCheck Flexikon, Peak Flow",
+      "url": "https://flexikon.doccheck.com/de/Peak_Flow"
+    },
+    "pi_lungeninformationsdienst_24bef3": {
+      "titel": "Lungeninformationsdienst (Helmholtz Munich), Asthma-Diagnose",
+      "url": "https://www.lungeninformationsdienst.de/krankheiten/asthma/diagnose"
+    },
+    "dc_peakflowmeter": {
+      "titel": "DocCheck Flexikon, Peak-Flow-Meter",
+      "url": "https://flexikon.doccheck.com/de/Peak-Flow-Meter"
+    },
+    "wp_lungenfunktion": {
+      "titel": "Wikipedia (ergänzend), Lungenfunktion",
+      "url": "https://de.wikipedia.org/wiki/Lungenfunktion"
+    },
+    "wp_spirometrie": {
+      "titel": "Wikipedia (ergänzend), Spirometrie",
+      "url": "https://de.wikipedia.org/wiki/Spirometrie"
+    },
+    "dc_residualvolumen": {
+      "titel": "DocCheck Flexikon, Residualvolumen",
+      "url": "https://flexikon.doccheck.com/de/Residualvolumen"
+    },
+    "dc_totale_lungenkapazität": {
+      "titel": "DocCheck Flexikon, Totale Lungenkapazität",
+      "url": "https://flexikon.doccheck.com/de/Totale_Lungenkapazit%C3%A4t"
+    },
+    "dc_funktionelle_residualkapazität": {
+      "titel": "DocCheck Flexikon, Funktionelle Residualkapazität",
+      "url": "https://flexikon.doccheck.com/de/Funktionelle_Residualkapazit%C3%A4t"
+    },
+    "dc_diffusionskapazität": {
+      "titel": "DocCheck Flexikon, Diffusionskapazität",
+      "url": "https://flexikon.doccheck.com/de/Diffusionskapazit%C3%A4t"
+    },
+    "dc_provokationstest": {
+      "titel": "DocCheck Flexikon, Provokationstest",
+      "url": "https://flexikon.doccheck.com/de/Provokationstest"
+    },
+    "dc_bronchiale_hyperreagibilität": {
+      "titel": "DocCheck Flexikon, Bronchiale Hyperreagibilität",
+      "url": "https://flexikon.doccheck.com/de/Bronchiale_Hyperreagibilit%C3%A4t"
+    },
+    "dc_obstruktive_ventilationsstörung": {
+      "titel": "DocCheck Flexikon, Obstruktive Ventilationsstörung",
+      "url": "https://flexikon.doccheck.com/de/Obstruktive_Ventilationsst%C3%B6rung"
+    },
+    "dc_restriktive_ventilationsstörung": {
+      "titel": "DocCheck Flexikon, Restriktive Ventilationsstörung",
+      "url": "https://flexikon.doccheck.com/de/Restriktive_Ventilationsst%C3%B6rung"
+    },
+    "dc_lungenüberblähung": {
+      "titel": "DocCheck Flexikon, Lungenüberblähung",
+      "url": "https://flexikon.doccheck.com/de/Lungen%C3%BCberbl%C3%A4hung"
+    },
+    "dc_feno": {
+      "titel": "DocCheck Flexikon, FeNO",
+      "url": "https://flexikon.doccheck.com/de/FeNO"
+    },
+    "pi_atemwegsliga_c15399": {
+      "titel": "Deutsche Atemwegsliga, DGP: Positionspapier zur FeNO-Messung",
+      "url": "https://www.atemwegsliga.de/aktuell/dgp-positionspapier-zur-feno-messung.html"
+    },
+    "dc_blutgasanalyse": {
+      "titel": "DocCheck Flexikon, Blutgasanalyse",
+      "url": "https://flexikon.doccheck.com/de/Blutgasanalyse"
+    },
+    "pi_lungeninformationsdienst_91a85d": {
+      "titel": "Lungeninformationsdienst (Helmholtz Munich), COPD-Diagnose: Wie wird COPD festgestellt?",
+      "url": "https://www.lungeninformationsdienst.de/krankheiten/copd/diagnose"
+    },
+    "dc_pulsoxymetrie": {
+      "titel": "DocCheck Flexikon, Pulsoxymetrie",
+      "url": "https://flexikon.doccheck.com/de/Pulsoxymetrie"
+    },
+    "pi_lungeninformationsdienst_d344bd": {
+      "titel": "Lungeninformationsdienst (Helmholtz Munich), Schlafapnoe: Test & Schlaflabor zur Diagnose",
+      "url": "https://www.lungeninformationsdienst.de/krankheiten/weitere-lungenerkrankungen/schlafapnoe/diagnose"
+    },
+    "dc_sechsminutengehtest": {
+      "titel": "DocCheck Flexikon, Sechs-Minuten-Gehtest",
+      "url": "https://flexikon.doccheck.com/de/Sechs-Minuten-Gehtest"
+    },
+    "dc_spiroergometrie": {
+      "titel": "DocCheck Flexikon, Spiroergometrie",
+      "url": "https://flexikon.doccheck.com/de/Spiroergometrie"
+    },
+    "pi_atemwegsliga_460282": {
+      "titel": "Deutsche Atemwegsliga, Bestellung",
+      "url": "https://www.atemwegsliga.de/bestellung.html"
+    },
+    "dc_sollwert": {
+      "titel": "DocCheck Flexikon, Sollwert",
+      "url": "https://flexikon.doccheck.com/de/Sollwert"
+    },
+    "dc_dyspnoe": {
+      "titel": "DocCheck Flexikon, Dyspnoe",
+      "url": "https://flexikon.doccheck.com/de/Dyspnoe"
+    },
+    "pi_atemwegsliga_a111f2": {
+      "titel": "Deutsche Atemwegsliga, Bode-Index",
+      "url": "https://www.atemwegsliga.de/bode-index.html"
+    },
+    "dc_belastungsdyspnoe": {
+      "titel": "DocCheck Flexikon, Belastungsdyspnoe",
+      "url": "https://flexikon.doccheck.com/de/Belastungsdyspnoe"
+    },
+    "dc_ruhedyspnoe": {
+      "titel": "DocCheck Flexikon, Ruhedyspnoe",
+      "url": "https://flexikon.doccheck.com/de/Ruhedyspnoe"
+    },
+    "dc_husten": {
+      "titel": "DocCheck Flexikon, Husten",
+      "url": "https://flexikon.doccheck.com/de/Husten"
+    },
+    "pi_herzstiftung_b8fce6": {
+      "titel": "Deutsche Herzstiftung, Reizhusten Blutdruckmedikamente",
+      "url": "https://herzstiftung.de/herz-sprechstunde/alle-fragen/husten-hustenreiz-ace-hemmer"
+    },
+    "dc_chronischer_husten": {
+      "titel": "DocCheck Flexikon, Chronischer Husten",
+      "url": "https://flexikon.doccheck.com/de/Chronischer_Husten"
+    },
+    "pi_lungeninformationsdienst_598e7f": {
+      "titel": "Lungeninformationsdienst (Helmholtz Munich), Lungenentzündung: Symptome und Grundlagen",
+      "url": "https://www.lungeninformationsdienst.de/krankheiten/lungenentzuendung/grundlagen"
+    },
+    "dc_sputum": {
+      "titel": "DocCheck Flexikon, Sputum",
+      "url": "https://flexikon.doccheck.com/de/Sputum"
+    },
+    "dc_hämoptyse": {
+      "titel": "DocCheck Flexikon, Hämoptyse",
+      "url": "https://flexikon.doccheck.com/de/H%C3%A4moptyse"
+    },
+    "pi_lungeninformationsdienst_bd1401": {
+      "titel": "Lungeninformationsdienst (Helmholtz Munich), Bronchiektasen: Symptome und Grundlagen",
+      "url": "https://www.lungeninformationsdienst.de/krankheiten/weitere-lungenerkrankungen/bronchiektasen/grundlagen"
+    },
+    "dc_giemen": {
+      "titel": "DocCheck Flexikon, Giemen",
+      "url": "https://flexikon.doccheck.com/de/Giemen"
+    },
+    "pi_lungeninformationsdienst_1f3982": {
+      "titel": "Lungeninformationsdienst (Helmholtz Munich), Voruntersuchung - Ausführliche Anamnese",
+      "url": "https://www.lungeninformationsdienst.de/diagnose/voruntersuchung"
+    },
+    "dc_stridor": {
+      "titel": "DocCheck Flexikon, Stridor",
+      "url": "https://flexikon.doccheck.com/de/Stridor"
+    },
+    "dc_rasselgeräusch": {
+      "titel": "DocCheck Flexikon, Rasselgeräusch",
+      "url": "https://flexikon.doccheck.com/de/Rasselger%C3%A4usch"
+    },
+    "pi_lungeninformationsdienst_c22ff6": {
+      "titel": "Lungeninformationsdienst (Helmholtz Munich), Lungenfibrose: Diagnose",
+      "url": "https://www.lungeninformationsdienst.de/krankheiten/lungenfibrose/diagnose"
+    },
+    "dc_knisterrasseln": {
+      "titel": "DocCheck Flexikon, Knisterrasseln",
+      "url": "https://flexikon.doccheck.com/de/Knisterrasseln"
+    },
+    "dc_brustenge": {
+      "titel": "DocCheck Flexikon, Brustenge",
+      "url": "https://flexikon.doccheck.com/de/Brustenge"
+    },
+    "pi_herzstiftung_099390": {
+      "titel": "Deutsche Herzstiftung, Koronaren Herzkrankheit: Symptome im Überblick",
+      "url": "https://herzstiftung.de/infos-zu-herzerkrankungen/koronare-herzkrankheit/symptome"
+    },
+    "pi_herzstiftung_fefd1b": {
+      "titel": "Deutsche Herzstiftung, Herz oder Wirbelsäule? Angina pectoris erkennen",
+      "url": "https://herzstiftung.de/infos-zu-herzerkrankungen/angina-pectoris/symptome/herz-oder-wirbelsaeule"
+    },
+    "dc_tachypnoe": {
+      "titel": "DocCheck Flexikon, Tachypnoe",
+      "url": "https://flexikon.doccheck.com/de/Tachypnoe"
+    },
+    "dc_zyanose": {
+      "titel": "DocCheck Flexikon, Zyanose",
+      "url": "https://flexikon.doccheck.com/de/Zyanose"
+    },
+    "pi_herzstiftung_9c90fe": {
+      "titel": "Deutsche Herzstiftung, Transposition der großen Arterien",
+      "url": "https://herzstiftung.de/leben-mit-angeborenem-herzfehler/angeborene-herzfehler/tga"
+    },
+    "dc_trommelschlegelfinger": {
+      "titel": "DocCheck Flexikon, Trommelschlegelfinger",
+      "url": "https://flexikon.doccheck.com/de/Trommelschlegelfinger"
+    },
+    "dc_uhrglasnagel": {
+      "titel": "DocCheck Flexikon, Uhrglasnagel",
+      "url": "https://flexikon.doccheck.com/de/Uhrglasnagel"
+    },
+    "dc_thoraxschmerz": {
+      "titel": "DocCheck Flexikon, Thoraxschmerz",
+      "url": "https://flexikon.doccheck.com/de/Thoraxschmerz"
+    },
+    "dc_nachtschweiß": {
+      "titel": "DocCheck Flexikon, Nachtschweiß",
+      "url": "https://flexikon.doccheck.com/de/Nachtschwei%C3%9F"
+    },
+    "dc_gewichtsverlust": {
+      "titel": "DocCheck Flexikon, Gewichtsverlust",
+      "url": "https://flexikon.doccheck.com/de/Gewichtsverlust"
+    },
+    "dc_fieber": {
+      "titel": "DocCheck Flexikon, Fieber",
+      "url": "https://flexikon.doccheck.com/de/Fieber"
+    },
+    "pi_internistenimnetz_a1dafe": {
+      "titel": "Internisten im Netz (BDI), Symptome",
+      "url": "https://www.internisten-im-netz.de/krankheiten/tetanus/symptome/"
+    },
+    "dc_postnasaldripsyndrom": {
+      "titel": "DocCheck Flexikon, Postnasal-Drip-Syndrom",
+      "url": "https://flexikon.doccheck.com/de/Postnasal-Drip-Syndrom"
+    },
+    "dc_gastroösophageale_refluxkrankheit": {
+      "titel": "DocCheck Flexikon, Gastroösophageale Refluxkrankheit",
+      "url": "https://flexikon.doccheck.com/de/Gastro%C3%B6sophageale_Refluxkrankheit"
+    },
+    "dc_hyperventilation": {
+      "titel": "DocCheck Flexikon, Hyperventilation",
+      "url": "https://flexikon.doccheck.com/de/Hyperventilation"
+    },
+    "dc_asthma_bronchiale": {
+      "titel": "DocCheck Flexikon, Asthma bronchiale",
+      "url": "https://flexikon.doccheck.com/de/Asthma_bronchiale"
+    },
+    "pi_lungeninformationsdienst_728c7c": {
+      "titel": "Lungeninformationsdienst (Helmholtz Munich), Asthma: Symptome, Formen, Entstehung",
+      "url": "https://www.lungeninformationsdienst.de/krankheiten/asthma/grundlagen"
+    },
+    "dc_eosinophiles_asthma": {
+      "titel": "DocCheck Flexikon, Eosinophiles Asthma",
+      "url": "https://flexikon.doccheck.com/de/Eosinophiles_Asthma"
+    },
+    "dc_anstrengungsasthma": {
+      "titel": "DocCheck Flexikon, Anstrengungsasthma",
+      "url": "https://flexikon.doccheck.com/de/Anstrengungsasthma"
+    },
+    "dc_asthmaanfall": {
+      "titel": "DocCheck Flexikon, Asthmaanfall",
+      "url": "https://flexikon.doccheck.com/de/Asthmaanfall"
+    },
+    "dc_status_asthmaticus": {
+      "titel": "DocCheck Flexikon, Status asthmaticus",
+      "url": "https://flexikon.doccheck.com/de/Status_asthmaticus"
+    },
+    "pi_atemwegsliga_6ea374": {
+      "titel": "Deutsche Atemwegsliga, Ist Ihr Asthma richtig eingestellt?",
+      "url": "https://www.atemwegsliga.de/aktuell/ist-ihr-asthma-richtig-eingestellt.html"
+    },
+    "pi_lungeninformationsdienst_3725b5": {
+      "titel": "Lungeninformationsdienst (Helmholtz Munich), Asthma-Stufentherapie",
+      "url": "https://www.lungeninformationsdienst.de/therapie/stufentherapie"
+    },
+    "dc_stufentherapie": {
+      "titel": "DocCheck Flexikon, Stufentherapie",
+      "url": "https://flexikon.doccheck.com/de/Stufentherapie"
+    },
+    "pi_lungeninformationsdienst_845152": {
+      "titel": "Lungeninformationsdienst (Helmholtz Munich), Therapie bei Lungenkrankheiten",
+      "url": "https://www.lungeninformationsdienst.de/therapie"
+    },
+    "dc_patientenschulung": {
+      "titel": "DocCheck Flexikon, Patientenschulung",
+      "url": "https://flexikon.doccheck.com/de/Patientenschulung"
+    },
+    "dc_eosinophiler_granulozyt": {
+      "titel": "DocCheck Flexikon, Eosinophiler Granulozyt",
+      "url": "https://flexikon.doccheck.com/de/Eosinophiler_Granulozyt"
+    },
+    "dc_analgetikaasthmasyndrom": {
+      "titel": "DocCheck Flexikon, Analgetika-Asthma-Syndrom",
+      "url": "https://flexikon.doccheck.com/de/Analgetika-Asthma-Syndrom"
+    },
+    "dc_vocal_cord_dysfunction": {
+      "titel": "DocCheck Flexikon, Vocal Cord Dysfunction",
+      "url": "https://flexikon.doccheck.com/de/Vocal_Cord_Dysfunction"
+    },
+    "dc_chronisch_obstruktive_lungenerkrankung": {
+      "titel": "DocCheck Flexikon, Chronisch obstruktive Lungenerkrankung",
+      "url": "https://flexikon.doccheck.com/de/Chronisch_obstruktive_Lungenerkrankung"
+    },
+    "pi_lungeninformationsdienst_45e189": {
+      "titel": "Lungeninformationsdienst (Helmholtz Munich), Was ist eine Bronchitis?",
+      "url": "https://www.lungeninformationsdienst.de/krankheiten/virale-infekte/akute-und-chronische-bronchitis/grundlagen"
+    },
+    "dc_chronische_bronchitis": {
+      "titel": "DocCheck Flexikon, Chronische Bronchitis",
+      "url": "https://flexikon.doccheck.com/de/Chronische_Bronchitis"
+    },
+    "dc_lungenemphysem": {
+      "titel": "DocCheck Flexikon, Lungenemphysem",
+      "url": "https://flexikon.doccheck.com/de/Lungenemphysem"
+    },
+    "pi_lungeninformationsdienst_1d3396": {
+      "titel": "Lungeninformationsdienst (Helmholtz Munich), Lungenemphysem - Das Wichtigste im Überblick",
+      "url": "https://www.lungeninformationsdienst.de/krankheiten/lungenemphysem"
+    },
+    "wp_chronisch_obstruktive_lungenerkrankung": {
+      "titel": "Wikipedia (ergänzend), Chronisch obstruktive Lungenerkrankung",
+      "url": "https://de.wikipedia.org/wiki/Chronisch_obstruktive_Lungenerkrankung"
+    },
+    "dc_copd_assessment_test": {
+      "titel": "DocCheck Flexikon, COPD Assessment Test",
+      "url": "https://flexikon.doccheck.com/de/COPD_Assessment_Test"
+    },
+    "dc_exazerbation": {
+      "titel": "DocCheck Flexikon, Exazerbation",
+      "url": "https://flexikon.doccheck.com/de/Exazerbation"
+    },
+    "pi_lungeninformationsdienst_2c45c9": {
+      "titel": "Lungeninformationsdienst (Helmholtz Munich), COPD-Therapie: Wie wird COPD behandelt?",
+      "url": "https://www.lungeninformationsdienst.de/krankheiten/copd/therapien"
+    },
+    "dc_alpha1antitrypsinmangel": {
+      "titel": "DocCheck Flexikon, Alpha-1-Antitrypsin-Mangel",
+      "url": "https://flexikon.doccheck.com/de/Alpha-1-Antitrypsin-Mangel"
+    },
+    "dc_respiratorische_insuffizienz": {
+      "titel": "DocCheck Flexikon, Respiratorische Insuffizienz",
+      "url": "https://flexikon.doccheck.com/de/Respiratorische_Insuffizienz"
+    },
+    "dc_hypoxämie": {
+      "titel": "DocCheck Flexikon, Hypoxämie",
+      "url": "https://flexikon.doccheck.com/de/Hypox%C3%A4mie"
+    },
+    "pi_lungeninformationsdienst_ccaf65": {
+      "titel": "Lungeninformationsdienst (Helmholtz Munich), Akutes Lungenversagen (ARDS): Grundlagen",
+      "url": "https://www.lungeninformationsdienst.de/krankheiten/akute-lungenschaeden/grundlagen"
+    },
+    "dc_hyperkapnie": {
+      "titel": "DocCheck Flexikon, Hyperkapnie",
+      "url": "https://flexikon.doccheck.com/de/Hyperkapnie"
+    },
+    "dc_cor_pulmonale": {
+      "titel": "DocCheck Flexikon, Cor pulmonale",
+      "url": "https://flexikon.doccheck.com/de/Cor_pulmonale"
+    },
+    "dc_langzeitsauerstofftherapie": {
+      "titel": "DocCheck Flexikon, Langzeit-Sauerstofftherapie",
+      "url": "https://flexikon.doccheck.com/de/Langzeit-Sauerstofftherapie"
+    },
+    "dc_nichtinvasive_beatmung": {
+      "titel": "DocCheck Flexikon, Nicht-invasive Beatmung",
+      "url": "https://flexikon.doccheck.com/de/Nicht-invasive_Beatmung"
+    },
+    "pi_atemwegsliga_ff045f": {
+      "titel": "Deutsche Atemwegsliga, Stellungnahmen",
+      "url": "https://www.atemwegsliga.de/stellungnahmen.html"
+    },
+    "dc_endoskopische_lungenvolumenreduktion": {
+      "titel": "DocCheck Flexikon, Endoskopische Lungenvolumenreduktion",
+      "url": "https://flexikon.doccheck.com/de/Endoskopische_Lungenvolumenreduktion"
+    },
+    "pi_lungeninformationsdienst_eee6d1": {
+      "titel": "Lungeninformationsdienst (Helmholtz Munich), Bronchoskopie: Lungenspiegelung bei Lungenkrankheiten",
+      "url": "https://www.lungeninformationsdienst.de/diagnose/endoskopie/bronchoskopie"
+    },
+    "dc_lungentransplantation": {
+      "titel": "DocCheck Flexikon, Lungentransplantation",
+      "url": "https://flexikon.doccheck.com/de/Lungentransplantation"
+    },
+    "dc_rehabilitation": {
+      "titel": "DocCheck Flexikon, Rehabilitation",
+      "url": "https://flexikon.doccheck.com/de/Rehabilitation"
+    },
+    "pi_gesund_61dc41": {
+      "titel": "gesund.bund.de (BMG), COPD: Symptome, Ursachen, Behandlung",
+      "url": "https://gesund.bund.de/chronisch-obstruktive-lungenerkrankung-copd"
+    },
+    "pi_atemwegsliga_1cf8bf": {
+      "titel": "Deutsche Atemwegsliga, Ambulanter Lungensport und körperliches Training bei Patienten mit Atemwegs- und Lungenkrankheiten",
+      "url": "https://www.atemwegsliga.de/aktuell/ambulanter-lungensport-und-koerperliches-training-bei-patienten-mit-atemwegs-und-lungenkrankheiten.html"
+    },
+    "dc_atemtherapie": {
+      "titel": "DocCheck Flexikon, Atemtherapie",
+      "url": "https://flexikon.doccheck.com/de/Atemtherapie"
+    },
+    "pi_lungeninformationsdienst_e993e0": {
+      "titel": "Lungeninformationsdienst (Helmholtz Munich), Mukoviszidose: Medikamente und Behandlung",
+      "url": "https://www.lungeninformationsdienst.de/krankheiten/mukoviszidose/therapie"
+    },
+    "pi_atemwegsliga_07329e": {
+      "titel": "Deutsche Atemwegsliga, Dosieraerosol (DA) mit Spacer",
+      "url": "https://www.atemwegsliga.de/dosieraerosol-spacer.html"
+    },
+    "pi_lungeninformationsdienst_fa7af8": {
+      "titel": "Lungeninformationsdienst (Helmholtz Munich), Asthma-Therapie",
+      "url": "https://www.lungeninformationsdienst.de/krankheiten/asthma/therapien"
+    },
+    "pi_atemwegsliga_3fecc8": {
+      "titel": "Deutsche Atemwegsliga, Feuchtinhalation",
+      "url": "https://www.atemwegsliga.de/vernebler.html"
+    },
+    "pi_leitlinien_c5ea0e": {
+      "titel": "NVL Patientenblatt (ÄZQ), Information für Patientinnen und Patienten Programm für Nationale VersorgungsLeitlinien COPD",
+      "url": "https://www.leitlinien.de/medien/copd/pdf/copd-unterschiede-bei-inhalier-geraten.pdf"
+    },
+    "dc_lippenbremse": {
+      "titel": "DocCheck Flexikon, Lippenbremse",
+      "url": "https://flexikon.doccheck.com/de/Lippenbremse"
+    },
+    "pi_atemwegsliga_67ddd7": {
+      "titel": "Deutsche Atemwegsliga, Turbohaler",
+      "url": "https://www.atemwegsliga.de/turbohaler.html"
+    },
+    "pi_atemwegsliga_dba67a": {
+      "titel": "Deutsche Atemwegsliga, Slowakisch",
+      "url": "https://www.atemwegsliga.de/richtig-inhalieren/zu-den-videos-international/slowakisch.html"
+    },
+    "pi_atemwegsliga_946c8d": {
+      "titel": "Deutsche Atemwegsliga, Diskus",
+      "url": "https://www.atemwegsliga.de/diskus.html"
+    },
+    "pi_atemwegsliga_ef3c5f": {
+      "titel": "Deutsche Atemwegsliga, Ellipta",
+      "url": "https://www.atemwegsliga.de/ellipta.html"
+    },
+    "pi_atemwegsliga_2a5c0d": {
+      "titel": "Deutsche Atemwegsliga, Breezhaler",
+      "url": "https://www.atemwegsliga.de/breezhaler.html"
+    },
+    "pi_atemwegsliga_43dd60": {
+      "titel": "Deutsche Atemwegsliga, HandiHaler",
+      "url": "https://www.atemwegsliga.de/handiHaler.html"
+    },
+    "pi_atemwegsliga_145d23": {
+      "titel": "Deutsche Atemwegsliga, Easyhaler",
+      "url": "https://www.atemwegsliga.de/easyhaler.html"
+    },
+    "pi_atemwegsliga_d989dd": {
+      "titel": "Deutsche Atemwegsliga, Novolizer",
+      "url": "https://www.atemwegsliga.de/novolizer.html"
+    },
+    "pi_atemwegsliga_367b05": {
+      "titel": "Deutsche Atemwegsliga, Genuair",
+      "url": "https://www.atemwegsliga.de/genuair.html"
+    },
+    "pi_atemwegsliga_1c3109": {
+      "titel": "Deutsche Atemwegsliga, Pulverinhalator Nexthaler",
+      "url": "https://www.atemwegsliga.de/nexthaler.html"
+    },
+    "pi_atemwegsliga_579006": {
+      "titel": "Deutsche Atemwegsliga, Autohaler (DA atemzuggesteuert)",
+      "url": "https://www.atemwegsliga.de/autohaler.html"
+    },
+    "dc_kutschersitz": {
+      "titel": "DocCheck Flexikon, Kutschersitz",
+      "url": "https://flexikon.doccheck.com/de/Kutschersitz"
+    },
+    "pi_leitlinien_781d64": {
+      "titel": "NVL Patientenblatt (ÄZQ), Gesundheitsinformation",
+      "url": "https://www.leitlinien.de/medien/asthma/pdf/asthma-kip.pdf"
+    },
+    "dc_bronchiektase": {
+      "titel": "DocCheck Flexikon, Bronchiektase",
+      "url": "https://flexikon.doccheck.com/de/Bronchiektase"
+    },
+    "dc_mukoviszidose": {
+      "titel": "DocCheck Flexikon, Mukoviszidose",
+      "url": "https://flexikon.doccheck.com/de/Mukoviszidose"
+    },
+    "pi_lungeninformationsdienst_d00e00": {
+      "titel": "Lungeninformationsdienst (Helmholtz Munich), C",
+      "url": "https://www.lungeninformationsdienst.de/service/fachbegriffe/c"
+    },
+    "dc_inhalationstherapie": {
+      "titel": "DocCheck Flexikon, Inhalationstherapie",
+      "url": "https://flexikon.doccheck.com/de/Inhalationstherapie"
+    },
+    "dc_dosieraerosol": {
+      "titel": "DocCheck Flexikon, Dosieraerosol",
+      "url": "https://flexikon.doccheck.com/de/Dosieraerosol"
+    },
+    "pi_atemwegsliga_6a23b9": {
+      "titel": "Deutsche Atemwegsliga, Standard-Dosieraerosole (DA)",
+      "url": "https://www.atemwegsliga.de/dosieraerosol.html"
+    },
+    "dc_pulverinhalator": {
+      "titel": "DocCheck Flexikon, Pulverinhalator",
+      "url": "https://flexikon.doccheck.com/de/Pulverinhalator"
+    },
+    "pi_atemwegsliga_10d2e3": {
+      "titel": "Deutsche Atemwegsliga, Pulverinhalatoren",
+      "url": "https://www.atemwegsliga.de/pulverinhalatoren.html"
+    },
+    "dc_respimat": {
+      "titel": "DocCheck Flexikon, Respimat",
+      "url": "https://flexikon.doccheck.com/de/Respimat"
+    },
+    "dc_beta2sympathomimetikum": {
+      "titel": "DocCheck Flexikon, Beta-2-Sympathomimetikum",
+      "url": "https://flexikon.doccheck.com/de/Beta-2-Sympathomimetikum"
+    },
+    "dc_parasympatholytikum": {
+      "titel": "DocCheck Flexikon, Parasympatholytikum",
+      "url": "https://flexikon.doccheck.com/de/Parasympatholytikum"
+    },
+    "dc_salbutamol": {
+      "titel": "DocCheck Flexikon, Salbutamol",
+      "url": "https://flexikon.doccheck.com/de/Salbutamol"
+    },
+    "dc_fenoterol": {
+      "titel": "DocCheck Flexikon, Fenoterol",
+      "url": "https://flexikon.doccheck.com/de/Fenoterol"
+    },
+    "dc_terbutalin": {
+      "titel": "DocCheck Flexikon, Terbutalin",
+      "url": "https://flexikon.doccheck.com/de/Terbutalin"
+    },
+    "pi_atemwegsliga_67e659": {
+      "titel": "Deutsche Atemwegsliga, Respimat",
+      "url": "https://www.atemwegsliga.de/respimat.html"
+    },
+    "dc_ipratropiumbromid": {
+      "titel": "DocCheck Flexikon, Ipratropiumbromid",
+      "url": "https://flexikon.doccheck.com/de/Ipratropiumbromid"
+    },
+    "dc_formoterol": {
+      "titel": "DocCheck Flexikon, Formoterol",
+      "url": "https://flexikon.doccheck.com/de/Formoterol"
+    },
+    "dc_salmeterol": {
+      "titel": "DocCheck Flexikon, Salmeterol",
+      "url": "https://flexikon.doccheck.com/de/Salmeterol"
+    },
+    "wp_salbutamol": {
+      "titel": "Wikipedia (ergänzend), Salbutamol",
+      "url": "https://de.wikipedia.org/wiki/Salbutamol"
+    },
+    "wp_fenoterol": {
+      "titel": "Wikipedia (ergänzend), Fenoterol",
+      "url": "https://de.wikipedia.org/wiki/Fenoterol"
+    },
+    "wp_terbutalin": {
+      "titel": "Wikipedia (ergänzend), Terbutalin",
+      "url": "https://de.wikipedia.org/wiki/Terbutalin"
+    },
+    "dc_indacaterol": {
+      "titel": "DocCheck Flexikon, Indacaterol",
+      "url": "https://flexikon.doccheck.com/de/Indacaterol"
+    },
+    "wp_ipratropiumbromid": {
+      "titel": "Wikipedia (ergänzend), Ipratropiumbromid",
+      "url": "https://de.wikipedia.org/wiki/Ipratropiumbromid"
+    },
+    "wp_formoterol": {
+      "titel": "Wikipedia (ergänzend), Formoterol",
+      "url": "https://de.wikipedia.org/wiki/Formoterol"
+    },
+    "wp_salmeterol": {
+      "titel": "Wikipedia (ergänzend), Salmeterol",
+      "url": "https://de.wikipedia.org/wiki/Salmeterol"
+    },
+    "dc_olodaterol": {
+      "titel": "DocCheck Flexikon, Olodaterol",
+      "url": "https://flexikon.doccheck.com/de/Olodaterol"
+    },
+    "dc_vilanterol": {
+      "titel": "DocCheck Flexikon, Vilanterol",
+      "url": "https://flexikon.doccheck.com/de/Vilanterol"
+    },
+    "dc_tiotropiumbromid": {
+      "titel": "DocCheck Flexikon, Tiotropiumbromid",
+      "url": "https://flexikon.doccheck.com/de/Tiotropiumbromid"
+    },
+    "wp_indacaterol": {
+      "titel": "Wikipedia (ergänzend), Indacaterol",
+      "url": "https://de.wikipedia.org/wiki/Indacaterol"
+    },
+    "dc_glycopyrroniumbromid": {
+      "titel": "DocCheck Flexikon, Glycopyrroniumbromid",
+      "url": "https://flexikon.doccheck.com/de/Glycopyrroniumbromid"
+    },
+    "dc_umeclidiniumbromid": {
+      "titel": "DocCheck Flexikon, Umeclidiniumbromid",
+      "url": "https://flexikon.doccheck.com/de/Umeclidiniumbromid"
+    },
+    "dc_aclidiniumbromid": {
+      "titel": "DocCheck Flexikon, Aclidiniumbromid",
+      "url": "https://flexikon.doccheck.com/de/Aclidiniumbromid"
+    },
+    "wp_vilanterol": {
+      "titel": "Wikipedia (ergänzend), Vilanterol",
+      "url": "https://de.wikipedia.org/wiki/Vilanterol"
+    },
+    "wp_tiotropiumbromid": {
+      "titel": "Wikipedia (ergänzend), Tiotropiumbromid",
+      "url": "https://de.wikipedia.org/wiki/Tiotropiumbromid"
+    },
+    "wp_glycopyrroniumbromid": {
+      "titel": "Wikipedia (ergänzend), Glycopyrroniumbromid",
+      "url": "https://de.wikipedia.org/wiki/Glycopyrroniumbromid"
+    },
+    "wp_umeclidiniumbromid": {
+      "titel": "Wikipedia (ergänzend), Umeclidiniumbromid",
+      "url": "https://de.wikipedia.org/wiki/Umeclidiniumbromid"
+    },
+    "wp_aclidiniumbromid": {
+      "titel": "Wikipedia (ergänzend), Aclidiniumbromid",
+      "url": "https://de.wikipedia.org/wiki/Aclidiniumbromid"
+    },
+    "dc_theophyllin": {
+      "titel": "DocCheck Flexikon, Theophyllin",
+      "url": "https://flexikon.doccheck.com/de/Theophyllin"
+    },
+    "dc_roflumilast": {
+      "titel": "DocCheck Flexikon, Roflumilast",
+      "url": "https://flexikon.doccheck.com/de/Roflumilast"
+    },
+    "dc_montelukast": {
+      "titel": "DocCheck Flexikon, Montelukast",
+      "url": "https://flexikon.doccheck.com/de/Montelukast"
+    },
+    "dc_inhalatives_glukokortikoid": {
+      "titel": "DocCheck Flexikon, Inhalatives Glukokortikoid",
+      "url": "https://flexikon.doccheck.com/de/Inhalatives_Glukokortikoid"
+    },
+    "dc_budesonid": {
+      "titel": "DocCheck Flexikon, Budesonid",
+      "url": "https://flexikon.doccheck.com/de/Budesonid"
+    },
+    "dc_beclometason": {
+      "titel": "DocCheck Flexikon, Beclometason",
+      "url": "https://flexikon.doccheck.com/de/Beclometason"
+    },
+    "wp_theophyllin": {
+      "titel": "Wikipedia (ergänzend), Theophyllin",
+      "url": "https://de.wikipedia.org/wiki/Theophyllin"
+    },
+    "wp_roflumilast": {
+      "titel": "Wikipedia (ergänzend), Roflumilast",
+      "url": "https://de.wikipedia.org/wiki/Roflumilast"
+    },
+    "dc_fluticason": {
+      "titel": "DocCheck Flexikon, Fluticason",
+      "url": "https://flexikon.doccheck.com/de/Fluticason"
+    },
+    "wp_montelukast": {
+      "titel": "Wikipedia (ergänzend), Montelukast",
+      "url": "https://de.wikipedia.org/wiki/Montelukast"
+    },
+    "dc_ciclesonid": {
+      "titel": "DocCheck Flexikon, Ciclesonid",
+      "url": "https://flexikon.doccheck.com/de/Ciclesonid"
+    },
+    "wp_budesonid": {
+      "titel": "Wikipedia (ergänzend), Budesonid",
+      "url": "https://de.wikipedia.org/wiki/Budesonid"
+    },
+    "dc_mometason": {
+      "titel": "DocCheck Flexikon, Mometason",
+      "url": "https://flexikon.doccheck.com/de/Mometason"
+    },
+    "wp_fluticason": {
+      "titel": "Wikipedia (ergänzend), Fluticason",
+      "url": "https://de.wikipedia.org/wiki/Fluticason"
+    },
+    "wp_ciclesonid": {
+      "titel": "Wikipedia (ergänzend), Ciclesonid",
+      "url": "https://de.wikipedia.org/wiki/Ciclesonid"
+    },
+    "wp_beclometasondipropionat": {
+      "titel": "Wikipedia (ergänzend), Beclometasondipropionat",
+      "url": "https://de.wikipedia.org/wiki/Beclometasondipropionat"
+    },
+    "wp_mometasonfuroat": {
+      "titel": "Wikipedia (ergänzend), Mometasonfuroat",
+      "url": "https://de.wikipedia.org/wiki/Mometasonfuroat"
+    },
+    "dc_prednisolon": {
+      "titel": "DocCheck Flexikon, Prednisolon",
+      "url": "https://flexikon.doccheck.com/de/Prednisolon"
+    },
+    "dc_prednison": {
+      "titel": "DocCheck Flexikon, Prednison",
+      "url": "https://flexikon.doccheck.com/de/Prednison"
+    },
+    "dc_methylprednisolon": {
+      "titel": "DocCheck Flexikon, Methylprednisolon",
+      "url": "https://flexikon.doccheck.com/de/Methylprednisolon"
+    },
+    "dc_biologikum": {
+      "titel": "DocCheck Flexikon, Biologikum",
+      "url": "https://flexikon.doccheck.com/de/Biologikum"
+    },
+    "pi_lungeninformationsdienst_527ee1": {
+      "titel": "Lungeninformationsdienst (Helmholtz Munich), Asthma bronchiale: Das Wichtigste auf einen Blick",
+      "url": "https://www.lungeninformationsdienst.de/krankheiten/asthma"
+    },
+    "dc_omalizumab": {
+      "titel": "DocCheck Flexikon, Omalizumab",
+      "url": "https://flexikon.doccheck.com/de/Omalizumab"
+    },
+    "wp_prednisolon": {
+      "titel": "Wikipedia (ergänzend), Prednisolon",
+      "url": "https://de.wikipedia.org/wiki/Prednisolon"
+    },
+    "pi_gesund_33aef0": {
+      "titel": "gesund.bund.de (BMG), Multiple Sklerose (MS): Verlauf, Therapie",
+      "url": "https://gesund.bund.de/multiple-sklerose"
+    },
+    "wp_prednison": {
+      "titel": "Wikipedia (ergänzend), Prednison",
+      "url": "https://de.wikipedia.org/wiki/Prednison"
+    },
+    "pi_internistenimnetz_d10639": {
+      "titel": "Internisten im Netz (BDI), Therapie von Morbus Crohn",
+      "url": "https://www.internisten-im-netz.de/krankheiten/morbus-crohn/therapie-von-morbus-crohn/"
+    },
+    "dc_mepolizumab": {
+      "titel": "DocCheck Flexikon, Mepolizumab",
+      "url": "https://flexikon.doccheck.com/de/Mepolizumab"
+    },
+    "dc_reslizumab": {
+      "titel": "DocCheck Flexikon, Reslizumab",
+      "url": "https://flexikon.doccheck.com/de/Reslizumab"
+    },
+    "wp_methylprednisolon": {
+      "titel": "Wikipedia (ergänzend), Methylprednisolon",
+      "url": "https://de.wikipedia.org/wiki/Methylprednisolon"
+    },
+    "dc_benralizumab": {
+      "titel": "DocCheck Flexikon, Benralizumab",
+      "url": "https://flexikon.doccheck.com/de/Benralizumab"
+    },
+    "dc_dupilumab": {
+      "titel": "DocCheck Flexikon, Dupilumab",
+      "url": "https://flexikon.doccheck.com/de/Dupilumab"
+    },
+    "wp_omalizumab": {
+      "titel": "Wikipedia (ergänzend), Omalizumab",
+      "url": "https://de.wikipedia.org/wiki/Omalizumab"
+    },
+    "dc_tezepelumab": {
+      "titel": "DocCheck Flexikon, Tezepelumab",
+      "url": "https://flexikon.doccheck.com/de/Tezepelumab"
+    },
+    "dc_acetylcystein": {
+      "titel": "DocCheck Flexikon, Acetylcystein",
+      "url": "https://flexikon.doccheck.com/de/Acetylcystein"
+    },
+    "dc_ambroxol": {
+      "titel": "DocCheck Flexikon, Ambroxol",
+      "url": "https://flexikon.doccheck.com/de/Ambroxol"
+    },
+    "wp_reslizumab": {
+      "titel": "Wikipedia (ergänzend), Reslizumab",
+      "url": "https://de.wikipedia.org/wiki/Reslizumab"
+    },
+    "dc_carbocistein": {
+      "titel": "DocCheck Flexikon, Carbocistein",
+      "url": "https://flexikon.doccheck.com/de/Carbocistein"
+    },
+    "wp_benralizumab": {
+      "titel": "Wikipedia (ergänzend), Benralizumab",
+      "url": "https://de.wikipedia.org/wiki/Benralizumab"
+    },
+    "wp_dupilumab": {
+      "titel": "Wikipedia (ergänzend), Dupilumab",
+      "url": "https://de.wikipedia.org/wiki/Dupilumab"
+    },
+    "dc_kochsalzlösung": {
+      "titel": "DocCheck Flexikon, Kochsalzlösung",
+      "url": "https://flexikon.doccheck.com/de/Kochsalzl%C3%B6sung"
+    },
+    "wp_tezepelumab": {
+      "titel": "Wikipedia (ergänzend), Tezepelumab",
+      "url": "https://de.wikipedia.org/wiki/Tezepelumab"
+    },
+    "wp_acetylcystein": {
+      "titel": "Wikipedia (ergänzend), Acetylcystein",
+      "url": "https://de.wikipedia.org/wiki/Acetylcystein"
+    },
+    "wp_ambroxol": {
+      "titel": "Wikipedia (ergänzend), Ambroxol",
+      "url": "https://de.wikipedia.org/wiki/Ambroxol"
+    },
+    "dc_azithromycin": {
+      "titel": "DocCheck Flexikon, Azithromycin",
+      "url": "https://flexikon.doccheck.com/de/Azithromycin"
+    },
+    "dc_amoxicillin": {
+      "titel": "DocCheck Flexikon, Amoxicillin",
+      "url": "https://flexikon.doccheck.com/de/Amoxicillin"
+    },
+    "dc_clavulansäure": {
+      "titel": "DocCheck Flexikon, Clavulansäure",
+      "url": "https://flexikon.doccheck.com/de/Clavulans%C3%A4ure"
+    },
+    "dc_doxycyclin": {
+      "titel": "DocCheck Flexikon, Doxycyclin",
+      "url": "https://flexikon.doccheck.com/de/Doxycyclin"
+    },
+    "dc_clarithromycin": {
+      "titel": "DocCheck Flexikon, Clarithromycin",
+      "url": "https://flexikon.doccheck.com/de/Clarithromycin"
+    },
+    "dc_levofloxacin": {
+      "titel": "DocCheck Flexikon, Levofloxacin",
+      "url": "https://flexikon.doccheck.com/de/Levofloxacin"
+    },
+    "dc_moxifloxacin": {
+      "titel": "DocCheck Flexikon, Moxifloxacin",
+      "url": "https://flexikon.doccheck.com/de/Moxifloxacin"
+    },
+    "wp_azithromycin": {
+      "titel": "Wikipedia (ergänzend), Azithromycin",
+      "url": "https://de.wikipedia.org/wiki/Azithromycin"
+    },
+    "wp_carbocystein": {
+      "titel": "Wikipedia (ergänzend), Carbocystein",
+      "url": "https://de.wikipedia.org/wiki/Carbocystein"
+    },
+    "wp_amoxicillin": {
+      "titel": "Wikipedia (ergänzend), Amoxicillin",
+      "url": "https://de.wikipedia.org/wiki/Amoxicillin"
+    },
+    "wp_doxycyclin": {
+      "titel": "Wikipedia (ergänzend), Doxycyclin",
+      "url": "https://de.wikipedia.org/wiki/Doxycyclin"
+    },
+    "wp_clarithromycin": {
+      "titel": "Wikipedia (ergänzend), Clarithromycin",
+      "url": "https://de.wikipedia.org/wiki/Clarithromycin"
+    },
+    "wp_levofloxacin": {
+      "titel": "Wikipedia (ergänzend), Levofloxacin",
+      "url": "https://de.wikipedia.org/wiki/Levofloxacin"
+    },
+    "wp_moxifloxacin": {
+      "titel": "Wikipedia (ergänzend), Moxifloxacin",
+      "url": "https://de.wikipedia.org/wiki/Moxifloxacin"
+    },
+    "dc_nintedanib": {
+      "titel": "DocCheck Flexikon, Nintedanib",
+      "url": "https://flexikon.doccheck.com/de/Nintedanib"
+    },
+    "dc_pirfenidon": {
+      "titel": "DocCheck Flexikon, Pirfenidon",
+      "url": "https://flexikon.doccheck.com/de/Pirfenidon"
+    },
+    "dc_codein": {
+      "titel": "DocCheck Flexikon, Codein",
+      "url": "https://flexikon.doccheck.com/de/Codein"
+    },
+    "dc_dextromethorphan": {
+      "titel": "DocCheck Flexikon, Dextromethorphan",
+      "url": "https://flexikon.doccheck.com/de/Dextromethorphan"
+    },
+    "dc_nikotinersatztherapie": {
+      "titel": "DocCheck Flexikon, Nikotinersatztherapie",
+      "url": "https://flexikon.doccheck.com/de/Nikotinersatztherapie"
+    },
+    "dc_vareniclin": {
+      "titel": "DocCheck Flexikon, Vareniclin",
+      "url": "https://flexikon.doccheck.com/de/Vareniclin"
+    },
+    "dc_cytisin": {
+      "titel": "DocCheck Flexikon, Cytisin",
+      "url": "https://flexikon.doccheck.com/de/Cytisin"
+    },
+    "dc_bupropion": {
+      "titel": "DocCheck Flexikon, Bupropion",
+      "url": "https://flexikon.doccheck.com/de/Bupropion"
+    },
+    "wp_nintedanib": {
+      "titel": "Wikipedia (ergänzend), Nintedanib",
+      "url": "https://de.wikipedia.org/wiki/Nintedanib"
+    },
+    "wp_pirfenidon": {
+      "titel": "Wikipedia (ergänzend), Pirfenidon",
+      "url": "https://de.wikipedia.org/wiki/Pirfenidon"
+    },
+    "wp_codein": {
+      "titel": "Wikipedia (ergänzend), Codein",
+      "url": "https://de.wikipedia.org/wiki/Codein"
+    },
+    "wp_dextromethorphan": {
+      "titel": "Wikipedia (ergänzend), Dextromethorphan",
+      "url": "https://de.wikipedia.org/wiki/Dextromethorphan"
+    },
+    "wp_nikotinersatztherapie": {
+      "titel": "Wikipedia (ergänzend), Nikotinersatztherapie",
+      "url": "https://de.wikipedia.org/wiki/Nikotinersatztherapie"
+    },
+    "wp_vareniclin": {
+      "titel": "Wikipedia (ergänzend), Vareniclin",
+      "url": "https://de.wikipedia.org/wiki/Vareniclin"
+    },
+    "wp_cytisin": {
+      "titel": "Wikipedia (ergänzend), Cytisin",
+      "url": "https://de.wikipedia.org/wiki/Cytisin"
+    },
+    "wp_bupropion": {
+      "titel": "Wikipedia (ergänzend), Bupropion",
+      "url": "https://de.wikipedia.org/wiki/Bupropion"
+    },
+    "dc_allergische_rhinitis": {
+      "titel": "DocCheck Flexikon, Allergische Rhinitis",
+      "url": "https://flexikon.doccheck.com/de/Allergische_Rhinitis"
+    },
+    "pi_gesund_1eff48": {
+      "titel": "gesund.bund.de (BMG), Hausstauballergie: Diagnose, Vorbeugung und Behandlung",
+      "url": "https://gesund.bund.de/hausstauballergie"
+    },
+    "dc_pollenallergie": {
+      "titel": "DocCheck Flexikon, Pollenallergie",
+      "url": "https://flexikon.doccheck.com/de/Pollenallergie"
+    },
+    "pi_herzstiftung_9835a1": {
+      "titel": "Deutsche Herzstiftung, Geht eine Pollenallergie aufs Herz?",
+      "url": "https://herzstiftung.de/herz-sprechstunde/alle-fragen/allergie-herz"
+    },
+    "dc_hausstaubmilbe": {
+      "titel": "DocCheck Flexikon, Hausstaubmilbe",
+      "url": "https://flexikon.doccheck.com/de/Hausstaubmilbe"
+    },
+    "pi_gesund_8da446": {
+      "titel": "gesund.bund.de (BMG), Tierallergie: Ursachen, Diagnose und Behandlung",
+      "url": "https://gesund.bund.de/tierallergie"
+    },
+    "dc_schimmelpilz": {
+      "titel": "DocCheck Flexikon, Schimmelpilz",
+      "url": "https://flexikon.doccheck.com/de/Schimmelpilz"
+    },
+    "dc_kreuzallergie": {
+      "titel": "DocCheck Flexikon, Kreuzallergie",
+      "url": "https://flexikon.doccheck.com/de/Kreuzallergie"
+    },
+    "dc_allergische_konjunktivitis": {
+      "titel": "DocCheck Flexikon, Allergische Konjunktivitis",
+      "url": "https://flexikon.doccheck.com/de/Allergische_Konjunktivitis"
+    },
+    "pi_gesund_8477ee": {
+      "titel": "gesund.bund.de (BMG), Allergie: Vorbeugung und Behandlung",
+      "url": "https://gesund.bund.de/allergien"
+    },
+    "dc_etagenwechsel": {
+      "titel": "DocCheck Flexikon, Etagenwechsel",
+      "url": "https://flexikon.doccheck.com/de/Etagenwechsel"
+    },
+    "dc_anaphylaxie": {
+      "titel": "DocCheck Flexikon, Anaphylaxie",
+      "url": "https://flexikon.doccheck.com/de/Anaphylaxie"
+    },
+    "dc_pricktest": {
+      "titel": "DocCheck Flexikon, Pricktest",
+      "url": "https://flexikon.doccheck.com/de/Pricktest"
+    },
+    "pi_lungeninformationsdienst_ecab8a": {
+      "titel": "Lungeninformationsdienst (Helmholtz Munich), Allergien und Atemwege: Diagnose",
+      "url": "https://www.lungeninformationsdienst.de/krankheiten/allergien/diagnose"
+    },
+    "dc_spezifisches_ige": {
+      "titel": "DocCheck Flexikon, Spezifisches IgE",
+      "url": "https://flexikon.doccheck.com/de/Spezifisches_IgE"
+    },
+    "dc_gesamtige": {
+      "titel": "DocCheck Flexikon, Gesamt-IgE",
+      "url": "https://flexikon.doccheck.com/de/Gesamt-IgE"
+    },
+    "dc_nasaler_provokationstest": {
+      "titel": "DocCheck Flexikon, Nasaler Provokationstest",
+      "url": "https://flexikon.doccheck.com/de/Nasaler_Provokationstest"
+    },
+    "dc_spezifische_immuntherapie": {
+      "titel": "DocCheck Flexikon, Spezifische Immuntherapie",
+      "url": "https://flexikon.doccheck.com/de/Spezifische_Immuntherapie"
+    },
+    "pi_lungeninformationsdienst_37cc20": {
+      "titel": "Lungeninformationsdienst (Helmholtz Munich), Hyposensibilisierung bei allergischem Asthma",
+      "url": "https://www.lungeninformationsdienst.de/praevention/immuntherapie"
+    },
+    "dc_antihistaminikum": {
+      "titel": "DocCheck Flexikon, Antihistaminikum",
+      "url": "https://flexikon.doccheck.com/de/Antihistaminikum"
+    },
+    "dc_cetirizin": {
+      "titel": "DocCheck Flexikon, Cetirizin",
+      "url": "https://flexikon.doccheck.com/de/Cetirizin"
+    },
+    "dc_loratadin": {
+      "titel": "DocCheck Flexikon, Loratadin",
+      "url": "https://flexikon.doccheck.com/de/Loratadin"
+    },
+    "dc_desloratadin": {
+      "titel": "DocCheck Flexikon, Desloratadin",
+      "url": "https://flexikon.doccheck.com/de/Desloratadin"
+    },
+    "dc_levocetirizin": {
+      "titel": "DocCheck Flexikon, Levocetirizin",
+      "url": "https://flexikon.doccheck.com/de/Levocetirizin"
+    },
+    "dc_fexofenadin": {
+      "titel": "DocCheck Flexikon, Fexofenadin",
+      "url": "https://flexikon.doccheck.com/de/Fexofenadin"
+    },
+    "dc_bilastin": {
+      "titel": "DocCheck Flexikon, Bilastin",
+      "url": "https://flexikon.doccheck.com/de/Bilastin"
+    },
+    "dc_azelastin": {
+      "titel": "DocCheck Flexikon, Azelastin",
+      "url": "https://flexikon.doccheck.com/de/Azelastin"
+    },
+    "wp_cetirizin": {
+      "titel": "Wikipedia (ergänzend), Cetirizin",
+      "url": "https://de.wikipedia.org/wiki/Cetirizin"
+    },
+    "wp_loratadin": {
+      "titel": "Wikipedia (ergänzend), Loratadin",
+      "url": "https://de.wikipedia.org/wiki/Loratadin"
+    },
+    "wp_desloratadin": {
+      "titel": "Wikipedia (ergänzend), Desloratadin",
+      "url": "https://de.wikipedia.org/wiki/Desloratadin"
+    },
+    "wp_levocetirizin": {
+      "titel": "Wikipedia (ergänzend), Levocetirizin",
+      "url": "https://de.wikipedia.org/wiki/Levocetirizin"
+    },
+    "wp_fexofenadin": {
+      "titel": "Wikipedia (ergänzend), Fexofenadin",
+      "url": "https://de.wikipedia.org/wiki/Fexofenadin"
+    },
+    "wp_bilastin": {
+      "titel": "Wikipedia (ergänzend), Bilastin",
+      "url": "https://de.wikipedia.org/wiki/Bilastin"
+    },
+    "wp_azelastin": {
+      "titel": "Wikipedia (ergänzend), Azelastin",
+      "url": "https://de.wikipedia.org/wiki/Azelastin"
+    },
+    "dc_obstruktives_schlafapnoesyndrom": {
+      "titel": "DocCheck Flexikon, Obstruktives Schlafapnoe-Syndrom",
+      "url": "https://flexikon.doccheck.com/de/Obstruktives_Schlafapnoe-Syndrom"
+    },
+    "pi_gesund_9db127": {
+      "titel": "gesund.bund.de (BMG), Obstruktive Schlafapnoe (OSA): Ursachen, Symptome und Behandlung",
+      "url": "https://gesund.bund.de/obstruktive-schlafapnoe-osa"
+    },
+    "dc_zentrale_schlafapnoe": {
+      "titel": "DocCheck Flexikon, Zentrale Schlafapnoe",
+      "url": "https://flexikon.doccheck.com/de/Zentrale_Schlafapnoe"
+    },
+    "dc_schnarchen": {
+      "titel": "DocCheck Flexikon, Schnarchen",
+      "url": "https://flexikon.doccheck.com/de/Schnarchen"
+    },
+    "dc_tagesmüdigkeit": {
+      "titel": "DocCheck Flexikon, Tagesmüdigkeit",
+      "url": "https://flexikon.doccheck.com/de/Tagesm%C3%BCdigkeit"
+    },
+    "dc_epworth_sleepiness_scale": {
+      "titel": "DocCheck Flexikon, Epworth Sleepiness Scale",
+      "url": "https://flexikon.doccheck.com/de/Epworth_Sleepiness_Scale"
+    },
+    "dc_polysomnographie": {
+      "titel": "DocCheck Flexikon, Polysomnographie",
+      "url": "https://flexikon.doccheck.com/de/Polysomnographie"
+    },
+    "wp_adrenalin": {
+      "titel": "Wikipedia (ergänzend), Adrenalin",
+      "url": "https://de.wikipedia.org/wiki/Adrenalin"
+    },
+    "dc_apnoehypopnoeindex": {
+      "titel": "DocCheck Flexikon, Apnoe-Hypopnoe-Index",
+      "url": "https://flexikon.doccheck.com/de/Apnoe-Hypopnoe-Index"
+    },
+    "dc_entsättigungsindex": {
+      "titel": "DocCheck Flexikon, Entsättigungsindex",
+      "url": "https://flexikon.doccheck.com/de/Ents%C3%A4ttigungsindex"
+    },
+    "dc_apnoe": {
+      "titel": "DocCheck Flexikon, Apnoe",
+      "url": "https://flexikon.doccheck.com/de/Apnoe"
+    },
+    "dc_hypopnoe": {
+      "titel": "DocCheck Flexikon, Hypopnoe",
+      "url": "https://flexikon.doccheck.com/de/Hypopnoe"
+    },
+    "dc_cpap": {
+      "titel": "DocCheck Flexikon, CPAP",
+      "url": "https://flexikon.doccheck.com/de/CPAP"
+    },
+    "pi_lungeninformationsdienst_c5fce9": {
+      "titel": "Lungeninformationsdienst (Helmholtz Munich), Beatmung mit einem Beatmungsgerät",
+      "url": "https://www.lungeninformationsdienst.de/therapie/beatmung"
+    },
+    "dc_apap": {
+      "titel": "DocCheck Flexikon, APAP",
+      "url": "https://flexikon.doccheck.com/de/APAP"
+    },
+    "dc_bipap": {
+      "titel": "DocCheck Flexikon, BIPAP",
+      "url": "https://flexikon.doccheck.com/de/BIPAP"
+    },
+    "pi_lungeninformationsdienst_b11bda": {
+      "titel": "Lungeninformationsdienst (Helmholtz Munich), Schlafapnoe-Behandlung: Geräte, Maske & mehr",
+      "url": "https://www.lungeninformationsdienst.de/krankheiten/weitere-lungenerkrankungen/schlafapnoe/therapie"
+    },
+    "wp_schlafapnoesyndrom": {
+      "titel": "Wikipedia (ergänzend), Schlafapnoe-Syndrom",
+      "url": "https://de.wikipedia.org/wiki/Schlafapnoe-Syndrom"
+    },
+    "dc_obesitashypoventilationssyndrom": {
+      "titel": "DocCheck Flexikon, Obesitas-Hypoventilationssyndrom",
+      "url": "https://flexikon.doccheck.com/de/Obesitas-Hypoventilationssyndrom"
+    },
+    "dc_röntgenthorax": {
+      "titel": "DocCheck Flexikon, Röntgen-Thorax",
+      "url": "https://flexikon.doccheck.com/de/R%C3%B6ntgen-Thorax"
+    },
+    "pi_lungeninformationsdienst_91b70b": {
+      "titel": "Lungeninformationsdienst (Helmholtz Munich), Bildgebung: Röntgen, Ultraschall, CT, MRT der Lunge",
+      "url": "https://www.lungeninformationsdienst.de/diagnose/bildgebung"
+    },
+    "dc_thoraxct": {
+      "titel": "DocCheck Flexikon, Thorax-CT",
+      "url": "https://flexikon.doccheck.com/de/Thorax-CT"
+    },
+    "pi_lungeninformationsdienst_b6bd34": {
+      "titel": "Lungeninformationsdienst (Helmholtz Munich), Computertomographie (CT) der Lunge",
+      "url": "https://www.lungeninformationsdienst.de/diagnose/bildgebung/thorax-ct"
+    },
+    "dc_hochauflösende_computertomographie": {
+      "titel": "DocCheck Flexikon, Hochauflösende Computertomographie",
+      "url": "https://flexikon.doccheck.com/de/Hochaufl%C3%B6sende_Computertomographie"
+    },
+    "dc_lowdosect": {
+      "titel": "DocCheck Flexikon, Low-Dose-CT",
+      "url": "https://flexikon.doccheck.com/de/Low-Dose-CT"
+    },
+    "dc_positronenemissionstomographie": {
+      "titel": "DocCheck Flexikon, Positronen-Emissions-Tomographie",
+      "url": "https://flexikon.doccheck.com/de/Positronen-Emissions-Tomographie"
+    },
+    "pi_gesund_cc84db": {
+      "titel": "gesund.bund.de (BMG), Hodgkin-Lymphom: Symptome und Therapie",
+      "url": "https://gesund.bund.de/hodgkin-lymphom"
+    },
+    "dc_thoraxsonographie": {
+      "titel": "DocCheck Flexikon, Thoraxsonographie",
+      "url": "https://flexikon.doccheck.com/de/Thoraxsonographie"
+    },
+    "dc_lungenszintigraphie": {
+      "titel": "DocCheck Flexikon, Lungenszintigraphie",
+      "url": "https://flexikon.doccheck.com/de/Lungenszintigraphie"
+    },
+    "dc_lungenrundherd": {
+      "titel": "DocCheck Flexikon, Lungenrundherd",
+      "url": "https://flexikon.doccheck.com/de/Lungenrundherd"
+    },
+    "pi_lungeninformationsdienst_278c7e": {
+      "titel": "Lungeninformationsdienst (Helmholtz Munich), Pneumothorax: Luft im Pleuraspalt",
+      "url": "https://www.lungeninformationsdienst.de/krankheiten/weitere-lungenerkrankungen/pneumothorax"
+    },
+    "dc_milchglastrübung": {
+      "titel": "DocCheck Flexikon, Milchglastrübung",
+      "url": "https://flexikon.doccheck.com/de/Milchglastr%C3%BCbung"
+    },
+    "dc_infiltrat": {
+      "titel": "DocCheck Flexikon, Infiltrat",
+      "url": "https://flexikon.doccheck.com/de/Infiltrat"
+    },
+    "dc_atelektase": {
+      "titel": "DocCheck Flexikon, Atelektase",
+      "url": "https://flexikon.doccheck.com/de/Atelektase"
+    },
+    "dc_pleuraerguss": {
+      "titel": "DocCheck Flexikon, Pleuraerguss",
+      "url": "https://flexikon.doccheck.com/de/Pleuraerguss"
+    },
+    "pi_herzstiftung_ecbc00": {
+      "titel": "Deutsche Herzstiftung, Herzklappenoperation: Betroffene berichten I Herzstiftung",
+      "url": "https://herzstiftung.de/infos-zu-herzerkrankungen/herzklappen-erkrankung/herzklappenoperation/erfahrungen"
+    },
+    "dc_pneumothorax": {
+      "titel": "DocCheck Flexikon, Pneumothorax",
+      "url": "https://flexikon.doccheck.com/de/Pneumothorax"
+    },
+    "pi_lungeninformationsdienst_237f49": {
+      "titel": "Lungeninformationsdienst (Helmholtz Munich), Pneumothorax: Diagnose",
+      "url": "https://www.lungeninformationsdienst.de/krankheiten/weitere-lungenerkrankungen/pneumothorax/diagnose"
+    },
+    "dc_lymphadenopathie": {
+      "titel": "DocCheck Flexikon, Lymphadenopathie",
+      "url": "https://flexikon.doccheck.com/de/Lymphadenopathie"
+    },
+    "dc_bronchoskopie": {
+      "titel": "DocCheck Flexikon, Bronchoskopie",
+      "url": "https://flexikon.doccheck.com/de/Bronchoskopie"
+    },
+    "pi_lungeninformationsdienst_b7e371": {
+      "titel": "Lungeninformationsdienst (Helmholtz Munich), Sarkoidose: Diagnose",
+      "url": "https://www.lungeninformationsdienst.de/krankheiten/weitere-lungenerkrankungen/sarkoidose/diagnose"
+    },
+    "dc_bronchoalveoläre_lavage": {
+      "titel": "DocCheck Flexikon, Bronchoalveoläre Lavage",
+      "url": "https://flexikon.doccheck.com/de/Bronchoalveol%C3%A4re_Lavage"
+    },
+    "dc_endobronchialer_ultraschall": {
+      "titel": "DocCheck Flexikon, Endobronchialer Ultraschall",
+      "url": "https://flexikon.doccheck.com/de/Endobronchialer_Ultraschall"
+    },
+    "dc_pleurapunktion": {
+      "titel": "DocCheck Flexikon, Pleurapunktion",
+      "url": "https://flexikon.doccheck.com/de/Pleurapunktion"
+    },
+    "dc_thorakoskopie": {
+      "titel": "DocCheck Flexikon, Thorakoskopie",
+      "url": "https://flexikon.doccheck.com/de/Thorakoskopie"
+    },
+    "pi_lungeninformationsdienst_df1e3a": {
+      "titel": "Lungeninformationsdienst (Helmholtz Munich), Lungen-OPs: Bronchoskopie, LVR und Co.",
+      "url": "https://www.lungeninformationsdienst.de/therapie/lungen-operationen"
+    },
+    "dc_pleurodese": {
+      "titel": "DocCheck Flexikon, Pleurodese",
+      "url": "https://flexikon.doccheck.com/de/Pleurodese"
+    },
+    "dc_lungenkarzinom": {
+      "titel": "DocCheck Flexikon, Lungenkarzinom",
+      "url": "https://flexikon.doccheck.com/de/Lungenkarzinom"
+    },
+    "dc_kleinzelliges_bronchialkarzinom": {
+      "titel": "DocCheck Flexikon, Kleinzelliges Bronchialkarzinom",
+      "url": "https://flexikon.doccheck.com/de/Kleinzelliges_Bronchialkarzinom"
+    },
+    "dc_nichtkleinzelliges_bronchialkarzinom": {
+      "titel": "DocCheck Flexikon, Nicht-kleinzelliges Bronchialkarzinom",
+      "url": "https://flexikon.doccheck.com/de/Nicht-kleinzelliges_Bronchialkarzinom"
+    },
+    "dc_lungenkrebsscreening": {
+      "titel": "DocCheck Flexikon, Lungenkrebsscreening",
+      "url": "https://flexikon.doccheck.com/de/Lungenkrebsscreening"
+    },
+    "dc_lungenmetastase": {
+      "titel": "DocCheck Flexikon, Lungenmetastase",
+      "url": "https://flexikon.doccheck.com/de/Lungenmetastase"
+    },
+    "pi_lungeninformationsdienst_32abcf": {
+      "titel": "Lungeninformationsdienst (Helmholtz Munich), Lungenkrebs: Symptome, Entstehung, Formen",
+      "url": "https://www.lungeninformationsdienst.de/krankheiten/lungenkrebs/grundlagen"
+    },
+    "dc_pleuramesotheliom": {
+      "titel": "DocCheck Flexikon, Pleuramesotheliom",
+      "url": "https://flexikon.doccheck.com/de/Pleuramesotheliom"
+    },
+    "dc_interstitielle_lungenerkrankung": {
+      "titel": "DocCheck Flexikon, Interstitielle Lungenerkrankung",
+      "url": "https://flexikon.doccheck.com/de/Interstitielle_Lungenerkrankung"
+    },
+    "dc_lungenfibrose": {
+      "titel": "DocCheck Flexikon, Lungenfibrose",
+      "url": "https://flexikon.doccheck.com/de/Lungenfibrose"
+    },
+    "pi_lungeninformationsdienst_74f0f7": {
+      "titel": "Lungeninformationsdienst (Helmholtz Munich), Lungenfibrose - Das Wichtigste im Überblick",
+      "url": "https://www.lungeninformationsdienst.de/krankheiten/lungenfibrose"
+    },
+    "pi_lungeninformationsdienst_a14b60": {
+      "titel": "Lungeninformationsdienst (Helmholtz Munich), Lungenfibrose: Medikamente und Behandlung",
+      "url": "https://www.lungeninformationsdienst.de/krankheiten/lungenfibrose/therapien"
+    },
+    "dc_idiopathische_lungenfibrose": {
+      "titel": "DocCheck Flexikon, Idiopathische Lungenfibrose",
+      "url": "https://flexikon.doccheck.com/de/Idiopathische_Lungenfibrose"
+    },
+    "dc_sarkoidose": {
+      "titel": "DocCheck Flexikon, Sarkoidose",
+      "url": "https://flexikon.doccheck.com/de/Sarkoidose"
+    },
+    "dc_exogenallergische_alveolitis": {
+      "titel": "DocCheck Flexikon, Exogen-allergische Alveolitis",
+      "url": "https://flexikon.doccheck.com/de/Exogen-allergische_Alveolitis"
+    },
+    "dc_pneumokoniose": {
+      "titel": "DocCheck Flexikon, Pneumokoniose",
+      "url": "https://flexikon.doccheck.com/de/Pneumokoniose"
+    },
+    "dc_asbestose": {
+      "titel": "DocCheck Flexikon, Asbestose",
+      "url": "https://flexikon.doccheck.com/de/Asbestose"
+    },
+    "pi_lungeninformationsdienst_383f0f": {
+      "titel": "Lungeninformationsdienst (Helmholtz Munich), A",
+      "url": "https://www.lungeninformationsdienst.de/service/fachbegriffe/a"
+    },
+    "dc_silikose": {
+      "titel": "DocCheck Flexikon, Silikose",
+      "url": "https://flexikon.doccheck.com/de/Silikose"
+    },
+    "dc_pleuraplaque": {
+      "titel": "DocCheck Flexikon, Pleuraplaque",
+      "url": "https://flexikon.doccheck.com/de/Pleuraplaque"
+    },
+    "dc_lungenembolie": {
+      "titel": "DocCheck Flexikon, Lungenembolie",
+      "url": "https://flexikon.doccheck.com/de/Lungenembolie"
+    },
+    "dc_pulmonale_hypertonie": {
+      "titel": "DocCheck Flexikon, Pulmonale Hypertonie",
+      "url": "https://flexikon.doccheck.com/de/Pulmonale_Hypertonie"
+    },
+    "dc_chronisch_thromboembolische_pulmonale_hypertonie": {
+      "titel": "DocCheck Flexikon, Chronisch thromboembolische pulmonale Hypertonie",
+      "url": "https://flexikon.doccheck.com/de/Chronisch_thromboembolische_pulmonale_Hypertonie"
+    },
+    "dc_pneumonie": {
+      "titel": "DocCheck Flexikon, Pneumonie",
+      "url": "https://flexikon.doccheck.com/de/Pneumonie"
+    },
+    "dc_ambulant_erworbene_pneumonie": {
+      "titel": "DocCheck Flexikon, Ambulant erworbene Pneumonie",
+      "url": "https://flexikon.doccheck.com/de/Ambulant_erworbene_Pneumonie"
+    },
+    "dc_crb65": {
+      "titel": "DocCheck Flexikon, CRB-65",
+      "url": "https://flexikon.doccheck.com/de/CRB-65"
+    },
+    "dc_akute_bronchitis": {
+      "titel": "DocCheck Flexikon, Akute Bronchitis",
+      "url": "https://flexikon.doccheck.com/de/Akute_Bronchitis"
+    },
+    "dc_influenza": {
+      "titel": "DocCheck Flexikon, Influenza",
+      "url": "https://flexikon.doccheck.com/de/Influenza"
+    },
+    "pi_herzstiftung_196835": {
+      "titel": "Deutsche Herzstiftung, Wann ist Sport nach Erkältungen wieder ratsam?",
+      "url": "https://herzstiftung.de/herz-sprechstunde/alle-fragen/sport-nach-erkaeltung"
+    },
+    "dc_covid19": {
+      "titel": "DocCheck Flexikon, COVID-19",
+      "url": "https://flexikon.doccheck.com/de/COVID-19"
+    },
+    "pi_herzstiftung_538f4d": {
+      "titel": "Deutsche Herzstiftung, Ansteckungsrisiko beim Arzttermin",
+      "url": "https://herzstiftung.de/herz-sprechstunde/alle-fragen/ansteckungsrisiko-arzttermin"
+    },
+    "dc_postcovidsyndrom": {
+      "titel": "DocCheck Flexikon, Post-COVID-Syndrom",
+      "url": "https://flexikon.doccheck.com/de/Post-COVID-Syndrom"
+    },
+    "dc_fatigue": {
+      "titel": "DocCheck Flexikon, Fatigue",
+      "url": "https://flexikon.doccheck.com/de/Fatigue"
+    },
+    "dc_respiratorisches_synzytialvirus": {
+      "titel": "DocCheck Flexikon, Respiratorisches Synzytial-Virus",
+      "url": "https://flexikon.doccheck.com/de/Respiratorisches_Synzytial-Virus"
+    },
+    "dc_pertussis": {
+      "titel": "DocCheck Flexikon, Pertussis",
+      "url": "https://flexikon.doccheck.com/de/Pertussis"
+    },
+    "dc_tuberkulose": {
+      "titel": "DocCheck Flexikon, Tuberkulose",
+      "url": "https://flexikon.doccheck.com/de/Tuberkulose"
+    },
+    "dc_igra": {
+      "titel": "DocCheck Flexikon, IGRA",
+      "url": "https://flexikon.doccheck.com/de/IGRA"
+    },
+    "dc_tuberkulinhauttest": {
+      "titel": "DocCheck Flexikon, Tuberkulin-Hauttest",
+      "url": "https://flexikon.doccheck.com/de/Tuberkulin-Hauttest"
+    },
+    "pi_lungeninformationsdienst_ae8f9c": {
+      "titel": "Lungeninformationsdienst (Helmholtz Munich), Tuberkulose feststellen: Test & Diagnostik",
+      "url": "https://www.lungeninformationsdienst.de/krankheiten/tuberkulose/diagnose"
+    },
+    "dc_pleuritis": {
+      "titel": "DocCheck Flexikon, Pleuritis",
+      "url": "https://flexikon.doccheck.com/de/Pleuritis"
+    },
+    "dc_pleuraempyem": {
+      "titel": "DocCheck Flexikon, Pleuraempyem",
+      "url": "https://flexikon.doccheck.com/de/Pleuraempyem"
+    },
+    "dc_lungenabszess": {
+      "titel": "DocCheck Flexikon, Lungenabszess",
+      "url": "https://flexikon.doccheck.com/de/Lungenabszess"
+    },
+    "dc_creaktives_protein": {
+      "titel": "DocCheck Flexikon, C-reaktives Protein",
+      "url": "https://flexikon.doccheck.com/de/C-reaktives_Protein"
+    },
+    "pi_internistenimnetz_bfe84b": {
+      "titel": "Internisten im Netz (BDI), Untersuchungen & Diagnose",
+      "url": "https://www.internisten-im-netz.de/krankheiten/rheumatoide-arthritis/untersuchungen-diagnose/"
+    },
+    "dc_procalcitonin": {
+      "titel": "DocCheck Flexikon, Procalcitonin",
+      "url": "https://flexikon.doccheck.com/de/Procalcitonin"
+    },
+    "dc_sputumdiagnostik": {
+      "titel": "DocCheck Flexikon, Sputumdiagnostik",
+      "url": "https://flexikon.doccheck.com/de/Sputumdiagnostik"
+    },
+    "dc_grippeimpfung": {
+      "titel": "DocCheck Flexikon, Grippeimpfung",
+      "url": "https://flexikon.doccheck.com/de/Grippeimpfung"
+    },
+    "dc_pneumokokkenimpfung": {
+      "titel": "DocCheck Flexikon, Pneumokokkenimpfung",
+      "url": "https://flexikon.doccheck.com/de/Pneumokokkenimpfung"
+    },
+    "dc_raucherentwöhnung": {
+      "titel": "DocCheck Flexikon, Raucherentwöhnung",
+      "url": "https://flexikon.doccheck.com/de/Raucherentw%C3%B6hnung"
+    },
+    "pi_herzstiftung_47e2a1": {
+      "titel": "Deutsche Herzstiftung, Mit dem Rauchen aufhören: Medikamente und ihre Wirkweise",
+      "url": "https://herzstiftung.de/ihre-herzgesundheit/gesund-bleiben/rauchen-aufhoeren/medikamente"
+    },
+    "dc_nikotinabhängigkeit": {
+      "titel": "DocCheck Flexikon, Nikotinabhängigkeit",
+      "url": "https://flexikon.doccheck.com/de/Nikotinabh%C3%A4ngigkeit"
+    },
+    "dc_packungsjahr": {
+      "titel": "DocCheck Flexikon, Packungsjahr",
+      "url": "https://flexikon.doccheck.com/de/Packungsjahr"
+    },
+    "pi_lungeninformationsdienst_c96dbf": {
+      "titel": "Lungeninformationsdienst (Helmholtz Munich), COPD: Ursachen und Risikofaktoren",
+      "url": "https://www.lungeninformationsdienst.de/krankheiten/copd/risikofaktoren"
+    },
+    "dc_fagerströmtest": {
+      "titel": "DocCheck Flexikon, Fagerström-Test",
+      "url": "https://flexikon.doccheck.com/de/Fagerstr%C3%B6m-Test"
+    },
+    "dc_kohlenmonoxid": {
+      "titel": "DocCheck Flexikon, Kohlenmonoxid",
+      "url": "https://flexikon.doccheck.com/de/Kohlenmonoxid"
+    },
+    "pi_gesund_10f88f": {
+      "titel": "gesund.bund.de (BMG), E-Zigaretten",
+      "url": "https://gesund.bund.de/e-zigaretten"
+    },
+    "dc_passivrauchen": {
+      "titel": "DocCheck Flexikon, Passivrauchen",
+      "url": "https://flexikon.doccheck.com/de/Passivrauchen"
+    },
+    "wp_pneumokokkenimpfstoff": {
+      "titel": "Wikipedia (ergänzend), Pneumokokkenimpfstoff",
+      "url": "https://de.wikipedia.org/wiki/Pneumokokkenimpfstoff"
+    },
+    "dc_feinstaub": {
+      "titel": "DocCheck Flexikon, Feinstaub",
+      "url": "https://flexikon.doccheck.com/de/Feinstaub"
+    },
+    "pi_herzstiftung_e0eb6a": {
+      "titel": "Deutsche Herzstiftung, Herzprobleme bei Hitze",
+      "url": "https://herzstiftung.de/ihre-herzgesundheit/gesund-bleiben/klima-und-umwelt/herzprobleme-bei-hitze"
+    },
+    "dc_berufskrankheit": {
+      "titel": "DocCheck Flexikon, Berufskrankheit",
+      "url": "https://flexikon.doccheck.com/de/Berufskrankheit"
+    },
+    "dc_zustand_nach": {
+      "titel": "DocCheck Flexikon, Zustand nach",
+      "url": "https://flexikon.doccheck.com/de/Zustand_nach"
+    },
+    "dc_verdacht_auf": {
+      "titel": "DocCheck Flexikon, Verdacht auf",
+      "url": "https://flexikon.doccheck.com/de/Verdacht_auf"
+    },
+    "dc_ohne_befund": {
+      "titel": "DocCheck Flexikon, Ohne Befund",
+      "url": "https://flexikon.doccheck.com/de/Ohne_Befund"
+    },
+    "dc_atemgeräusch": {
+      "titel": "DocCheck Flexikon, Atemgeräusch",
+      "url": "https://flexikon.doccheck.com/de/Atemger%C3%A4usch"
+    },
+    "dc_klopfschall": {
+      "titel": "DocCheck Flexikon, Klopfschall",
+      "url": "https://flexikon.doccheck.com/de/Klopfschall"
+    }
+  },
+  "bereiche": {
+    "erst": "Erstvorstellung",
+    "atem": "Atembeschwerden",
+    "asthma": "Asthma",
+    "copd": "COPD",
+    "lufu": "Lungenfunktion",
+    "allergie": "Allergologie",
+    "schlaf": "Schlaflabor",
+    "bild": "Bildbefund",
+    "infekt": "Infekt",
+    "praev": "Prävention",
+    "inhal": "Inhalation und Inhalatoren",
+    "med": "Medikamente",
+    "allg": "Anatomie, Physiologie, Allgemein"
+  },
+  "eintraege": [
+    {
+      "b": "Pneumologische Erstvorstellung",
+      "k": "behandlung",
+      "r": [
+        "erst"
+      ],
+      "u": [
+        "Erstvorstellung Pneumologie"
+      ],
+      "q": [
+        "katalog"
+      ]
+    },
+    {
+      "b": "Atemnot-Erstabklärung",
+      "k": "diagnostik",
+      "r": [
+        "atem"
+      ],
+      "u": [
+        "Atemnot Erstabklaerung"
+      ],
+      "q": [
+        "katalog"
+      ]
+    },
+    {
+      "b": "Asthma-Kontrolle",
+      "k": "behandlung",
+      "r": [
+        "asthma"
+      ],
+      "u": [
+        "Asthma Erstvorstellung",
+        "Asthma-Kontrolle"
+      ],
+      "q": [
+        "katalog"
+      ]
+    },
+    {
+      "b": "Inhalationstechnik prüfen",
+      "k": "behandlung",
+      "r": [
+        "asthma",
+        "inhal"
+      ],
+      "u": [
+        "Inhalationstechnik pruefen"
+      ],
+      "q": [
+        "katalog"
+      ]
+    },
+    {
+      "b": "COPD-Verlaufskontrolle",
+      "k": "behandlung",
+      "r": [
+        "copd"
+      ],
+      "u": [
+        "COPD Ersttermin",
+        "COPD Verlaufskontrolle",
+        "Exazerbation Nachkontrolle"
+      ],
+      "q": [
+        "katalog"
+      ]
+    },
+    {
+      "b": "Heuschnupfen-Abklärung",
+      "k": "diagnostik",
+      "r": [
+        "allergie"
+      ],
+      "u": [
+        "Heuschnupfen-Abklaerung",
+        "Allergie-Laborbesprechung",
+        "Hyposensibilisierung Kontrolle"
+      ],
+      "q": [
+        "katalog"
+      ]
+    },
+    {
+      "b": "Schlafapnoe-Screening",
+      "k": "diagnostik",
+      "r": [
+        "schlaf"
+      ],
+      "u": [
+        "Schlafapnoe-Screening",
+        "Polygraphie anlegen",
+        "CPAP-Befundbesprechung"
+      ],
+      "q": [
+        "katalog"
+      ]
+    },
+    {
+      "b": "Bildbefund-Besprechung",
+      "k": "behandlung",
+      "r": [
+        "bild"
+      ],
+      "u": [
+        "Lungenroentgen-Befund klaeren",
+        "CT-Thorax-Befundbesprechung",
+        "Rundherd-Abklaerung"
+      ],
+      "q": [
+        "katalog"
+      ]
+    },
+    {
+      "b": "Pneumonie-Nachkontrolle",
+      "k": "behandlung",
+      "r": [
+        "infekt"
+      ],
+      "u": [
+        "Pneumonie-Nachkontrolle",
+        "Post-Covid Atembeschwerden"
+      ],
+      "q": [
+        "katalog"
+      ]
+    },
+    {
+      "b": "Rauchercheck Lunge",
+      "k": "diagnostik",
+      "r": [
+        "praev"
+      ],
+      "u": [
+        "Rauchercheck Lunge",
+        "Tabakentwoehnung Ersttermin"
+      ],
+      "q": [
+        "katalog"
+      ]
+    },
+    {
+      "b": "Lunge",
+      "k": "anatomie",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "Lungenflügel"
+      ],
+      "a": [
+        "Pulmo"
+      ],
+      "q": [
+        "dc_lunge"
+      ]
+    },
+    {
+      "b": "Lungenlappen",
+      "k": "anatomie",
+      "r": [
+        "allg",
+        "bild"
+      ],
+      "u": [
+        "Oberlappen",
+        "Mittellappen",
+        "Unterlappen",
+        "Lingula"
+      ],
+      "a": [
+        "OL",
+        "ML",
+        "UL"
+      ],
+      "q": [
+        "dc_lungenlappen"
+      ]
+    },
+    {
+      "b": "Lungensegment",
+      "k": "anatomie",
+      "r": [
+        "bild"
+      ],
+      "u": [
+        "Segment"
+      ],
+      "q": [
+        "dc_lungensegment"
+      ]
+    },
+    {
+      "b": "Trachea",
+      "k": "anatomie",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "Luftröhre"
+      ],
+      "q": [
+        "dc_trachea"
+      ]
+    },
+    {
+      "b": "Bronchus",
+      "k": "anatomie",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "Bronchien",
+        "Atemwege"
+      ],
+      "q": [
+        "dc_bronchus"
+      ]
+    },
+    {
+      "b": "Hauptbronchus",
+      "k": "anatomie",
+      "r": [
+        "allg",
+        "bild"
+      ],
+      "u": [],
+      "q": [
+        "dc_hauptbronchus"
+      ]
+    },
+    {
+      "b": "Bronchiolus",
+      "k": "anatomie",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "Bronchiolen",
+        "kleine Atemwege"
+      ],
+      "q": [
+        "dc_bronchiolus"
+      ]
+    },
+    {
+      "b": "Alveole",
+      "k": "anatomie",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "Lungenbläschen",
+        "Alveolen"
+      ],
+      "q": [
+        "dc_alveole",
+        "pi_lungeninformationsdienst_c5fe1f"
+      ]
+    },
+    {
+      "b": "Pleura",
+      "k": "anatomie",
+      "r": [
+        "allg",
+        "bild"
+      ],
+      "u": [
+        "Rippenfell",
+        "Lungenfell",
+        "Brustfell"
+      ],
+      "q": [
+        "dc_pleura"
+      ]
+    },
+    {
+      "b": "Pleuraspalt",
+      "k": "anatomie",
+      "r": [
+        "bild"
+      ],
+      "u": [],
+      "q": [
+        "dc_pleuraspalt"
+      ]
+    },
+    {
+      "b": "Zwerchfell",
+      "k": "anatomie",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "Diaphragma"
+      ],
+      "q": [
+        "dc_zwerchfell"
+      ]
+    },
+    {
+      "b": "Atemmuskulatur",
+      "k": "anatomie",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "Atemhilfsmuskulatur"
+      ],
+      "q": [
+        "dc_atemmuskulatur"
+      ]
+    },
+    {
+      "b": "Larynx",
+      "k": "anatomie",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "Kehlkopf"
+      ],
+      "q": [
+        "dc_larynx"
+      ]
+    },
+    {
+      "b": "Lungenhilus",
+      "k": "anatomie",
+      "r": [
+        "bild"
+      ],
+      "u": [
+        "Hilus",
+        "Lungenwurzel"
+      ],
+      "q": [
+        "dc_lungenhilus",
+        "pi_lungeninformationsdienst_b69ea8"
+      ]
+    },
+    {
+      "b": "Mediastinum",
+      "k": "anatomie",
+      "r": [
+        "bild"
+      ],
+      "u": [
+        "Mittelfell"
+      ],
+      "q": [
+        "dc_mediastinum"
+      ]
+    },
+    {
+      "b": "Flimmerepithel",
+      "k": "anatomie",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "Flimmerhärchen",
+        "Zilien"
+      ],
+      "q": [
+        "dc_flimmerepithel"
+      ]
+    },
+    {
+      "b": "Surfactant",
+      "k": "physiologie",
+      "r": [
+        "allg"
+      ],
+      "u": [],
+      "q": [
+        "dc_surfactant"
+      ]
+    },
+    {
+      "b": "Gasaustausch",
+      "k": "physiologie",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "Sauerstoffaufnahme"
+      ],
+      "q": [
+        "dc_gasaustausch",
+        "pi_lungeninformationsdienst_450a65"
+      ]
+    },
+    {
+      "b": "Atemfrequenz",
+      "k": "physiologie",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "Atemzüge pro Minute"
+      ],
+      "a": [
+        "AF"
+      ],
+      "q": [
+        "dc_atemfrequenz"
+      ]
+    },
+    {
+      "b": "Ventilation",
+      "k": "physiologie",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "Belüftung"
+      ],
+      "q": [
+        "dc_ventilation"
+      ]
+    },
+    {
+      "b": "Atemwegswiderstand",
+      "k": "physiologie",
+      "r": [
+        "lufu"
+      ],
+      "u": [
+        "Resistance",
+        "Raw",
+        "sRaw"
+      ],
+      "a": [
+        "Raw",
+        "sRaw"
+      ],
+      "q": [
+        "dc_atemwegswiderstand"
+      ]
+    },
+    {
+      "b": "Compliance",
+      "k": "physiologie",
+      "r": [
+        "lufu"
+      ],
+      "u": [],
+      "q": [
+        "dc_compliance"
+      ]
+    },
+    {
+      "b": "Sauerstoffpartialdruck",
+      "k": "diagnostik",
+      "r": [
+        "lufu"
+      ],
+      "u": [
+        "pO2"
+      ],
+      "a": [
+        "pO2",
+        "paO2"
+      ],
+      "q": [
+        "dc_sauerstoffpartialdruck"
+      ]
+    },
+    {
+      "b": "Kohlendioxidpartialdruck",
+      "k": "diagnostik",
+      "r": [
+        "lufu"
+      ],
+      "u": [
+        "pCO2"
+      ],
+      "a": [
+        "pCO2",
+        "paCO2"
+      ],
+      "q": [
+        "dc_kohlendioxidpartialdruck"
+      ]
+    },
+    {
+      "b": "Sauerstoffsättigung",
+      "k": "diagnostik",
+      "r": [
+        "lufu"
+      ],
+      "u": [
+        "Sättigung"
+      ],
+      "a": [
+        "SpO2",
+        "SaO2"
+      ],
+      "q": [
+        "dc_sauerstoffsättigung"
+      ]
+    },
+    {
+      "b": "Lungenfunktionsprüfung",
+      "k": "diagnostik",
+      "r": [
+        "lufu"
+      ],
+      "u": [
+        "Lungenfunktion",
+        "Lufu",
+        "Lungenfunktionstest"
+      ],
+      "a": [
+        "LuFu"
+      ],
+      "q": [
+        "dc_lungenfunktionsprüfung",
+        "pi_lungeninformationsdienst_7dcb09"
+      ]
+    },
+    {
+      "b": "Spirometrie",
+      "k": "diagnostik",
+      "r": [
+        "lufu"
+      ],
+      "u": [
+        "Spirometrie",
+        "Pusten",
+        "kleine Lungenfunktion"
+      ],
+      "q": [
+        "dc_spirometrie",
+        "katalog",
+        "pi_atemwegsliga_ebf298"
+      ]
+    },
+    {
+      "b": "Bodyplethysmographie",
+      "k": "diagnostik",
+      "r": [
+        "lufu"
+      ],
+      "u": [
+        "Bodyplethysmographie",
+        "Body",
+        "Ganzkörperplethysmographie",
+        "große Lungenfunktion",
+        "Kabine"
+      ],
+      "a": [
+        "Body"
+      ],
+      "q": [
+        "dc_bodyplethysmographie",
+        "katalog",
+        "pi_atemwegsliga_ebf298"
+      ]
+    },
+    {
+      "b": "Bronchospasmolysetest",
+      "k": "diagnostik",
+      "r": [
+        "lufu",
+        "asthma",
+        "copd"
+      ],
+      "u": [
+        "Bronchospasmolysetest",
+        "Bronchospasmolyse",
+        "Reversibilitätstest"
+      ],
+      "q": [
+        "dc_bronchospasmolyse",
+        "katalog",
+        "pi_lungeninformationsdienst_8c1077"
+      ]
+    },
+    {
+      "b": "Einsekundenkapazität",
+      "k": "befund",
+      "r": [
+        "lufu"
+      ],
+      "u": [
+        "FEV1",
+        "Einsekundenkapazität"
+      ],
+      "a": [
+        "FEV1"
+      ],
+      "q": [
+        "dc_einsekundenkapazität"
+      ]
+    },
+    {
+      "b": "Forcierte Vitalkapazität",
+      "k": "befund",
+      "r": [
+        "lufu"
+      ],
+      "u": [],
+      "a": [
+        "FVC"
+      ],
+      "q": [
+        "dc_forcierte_vitalkapazität"
+      ]
+    },
+    {
+      "b": "Vitalkapazität",
+      "k": "befund",
+      "r": [
+        "lufu"
+      ],
+      "u": [],
+      "a": [
+        "VC"
+      ],
+      "q": [
+        "dc_vitalkapazität"
+      ]
+    },
+    {
+      "b": "Tiffeneau-Index",
+      "k": "befund",
+      "r": [
+        "lufu"
+      ],
+      "u": [
+        "Tiffeneau-Wert",
+        "relative Einsekundenkapazität"
+      ],
+      "a": [
+        "FEV1/FVC",
+        "FEV1/VC"
+      ],
+      "q": [
+        "dc_tiffeneauindex",
+        "pi_lungeninformationsdienst_002da7"
+      ]
+    },
+    {
+      "b": "Peak Flow",
+      "k": "befund",
+      "r": [
+        "lufu",
+        "asthma"
+      ],
+      "u": [
+        "Spitzenfluss",
+        "Peak-Flow-Wert"
+      ],
+      "a": [
+        "PEF"
+      ],
+      "q": [
+        "dc_peak_flow",
+        "pi_lungeninformationsdienst_24bef3"
+      ]
+    },
+    {
+      "b": "Peak-Flow-Meter",
+      "k": "instrument",
+      "r": [
+        "lufu",
+        "asthma"
+      ],
+      "u": [
+        "Peakflowmeter"
+      ],
+      "q": [
+        "dc_peakflowmeter"
+      ]
+    },
+    {
+      "b": "Maximaler exspiratorischer Fluss",
+      "k": "befund",
+      "r": [
+        "lufu"
+      ],
+      "u": [],
+      "a": [
+        "MEF25",
+        "MEF50",
+        "MEF75"
+      ],
+      "q": [
+        "wp_lungenfunktion"
+      ]
+    },
+    {
+      "b": "Fluss-Volumen-Kurve",
+      "k": "befund",
+      "r": [
+        "lufu"
+      ],
+      "u": [
+        "Flussvolumenkurve"
+      ],
+      "q": [
+        "wp_spirometrie"
+      ]
+    },
+    {
+      "b": "Residualvolumen",
+      "k": "befund",
+      "r": [
+        "lufu"
+      ],
+      "u": [],
+      "a": [
+        "RV"
+      ],
+      "q": [
+        "dc_residualvolumen"
+      ]
+    },
+    {
+      "b": "Totale Lungenkapazität",
+      "k": "befund",
+      "r": [
+        "lufu"
+      ],
+      "u": [],
+      "a": [
+        "TLC"
+      ],
+      "q": [
+        "dc_totale_lungenkapazität"
+      ]
+    },
+    {
+      "b": "Intrathorakales Gasvolumen",
+      "k": "befund",
+      "r": [
+        "lufu"
+      ],
+      "u": [
+        "funktionelle Residualkapazität"
+      ],
+      "a": [
+        "ITGV",
+        "FRC"
+      ],
+      "q": [
+        "dc_funktionelle_residualkapazität"
+      ]
+    },
+    {
+      "b": "Diffusionskapazität",
+      "k": "diagnostik",
+      "r": [
+        "lufu"
+      ],
+      "u": [
+        "CO-Diffusion",
+        "Diffusion"
+      ],
+      "a": [
+        "DLCO",
+        "TLCO"
+      ],
+      "q": [
+        "dc_diffusionskapazität"
+      ]
+    },
+    {
+      "b": "Bronchiale Provokation",
+      "k": "diagnostik",
+      "r": [
+        "lufu",
+        "asthma"
+      ],
+      "u": [
+        "Provokationstest",
+        "Methacholintest"
+      ],
+      "a": [
+        "MCH"
+      ],
+      "q": [
+        "dc_provokationstest"
+      ]
+    },
+    {
+      "b": "Bronchiale Hyperreagibilität",
+      "k": "befund",
+      "r": [
+        "asthma"
+      ],
+      "u": [
+        "überempfindliche Bronchien"
+      ],
+      "a": [
+        "BHR"
+      ],
+      "q": [
+        "dc_bronchiale_hyperreagibilität"
+      ]
+    },
+    {
+      "b": "Obstruktive Ventilationsstörung",
+      "k": "befund",
+      "r": [
+        "lufu"
+      ],
+      "u": [
+        "Obstruktion",
+        "verengte Atemwege"
+      ],
+      "q": [
+        "dc_obstruktive_ventilationsstörung",
+        "pi_lungeninformationsdienst_002da7"
+      ]
+    },
+    {
+      "b": "Restriktive Ventilationsstörung",
+      "k": "befund",
+      "r": [
+        "lufu"
+      ],
+      "u": [
+        "Restriktion"
+      ],
+      "q": [
+        "dc_restriktive_ventilationsstörung",
+        "pi_atemwegsliga_ebf298"
+      ]
+    },
+    {
+      "b": "Lungenüberblähung",
+      "k": "befund",
+      "r": [
+        "lufu",
+        "copd"
+      ],
+      "u": [
+        "Überblähung",
+        "überblähte Lunge"
+      ],
+      "q": [
+        "dc_lungenüberblähung"
+      ]
+    },
+    {
+      "b": "Fraktion des exhalierten Stickstoffmonoxids",
+      "k": "diagnostik",
+      "r": [
+        "lufu",
+        "asthma"
+      ],
+      "u": [
+        "NO-Messung",
+        "Stickstoffmonoxid in der Ausatemluft"
+      ],
+      "a": [
+        "FeNO"
+      ],
+      "q": [
+        "dc_feno",
+        "pi_atemwegsliga_c15399"
+      ]
+    },
+    {
+      "b": "Blutgasanalyse",
+      "k": "diagnostik",
+      "r": [
+        "lufu",
+        "copd"
+      ],
+      "u": [
+        "Blutgase"
+      ],
+      "a": [
+        "BGA"
+      ],
+      "q": [
+        "dc_blutgasanalyse",
+        "pi_lungeninformationsdienst_91a85d"
+      ]
+    },
+    {
+      "b": "Pulsoxymetrie",
+      "k": "diagnostik",
+      "r": [
+        "lufu"
+      ],
+      "u": [
+        "Fingerclip",
+        "Sättigungsmessung"
+      ],
+      "q": [
+        "dc_pulsoxymetrie",
+        "pi_lungeninformationsdienst_d344bd"
+      ]
+    },
+    {
+      "b": "Sechs-Minuten-Gehtest",
+      "k": "diagnostik",
+      "r": [
+        "lufu",
+        "copd"
+      ],
+      "u": [
+        "Gehtest"
+      ],
+      "a": [
+        "6MWT",
+        "6-MWT"
+      ],
+      "q": [
+        "dc_sechsminutengehtest"
+      ]
+    },
+    {
+      "b": "Spiroergometrie",
+      "k": "diagnostik",
+      "r": [
+        "lufu"
+      ],
+      "u": [
+        "Spiro"
+      ],
+      "a": [
+        "CPET"
+      ],
+      "q": [
+        "dc_spiroergometrie"
+      ]
+    },
+    {
+      "b": "Oszillometrie",
+      "k": "diagnostik",
+      "r": [
+        "lufu"
+      ],
+      "u": [
+        "Impulsoszillometrie"
+      ],
+      "a": [
+        "IOS"
+      ],
+      "q": [
+        "pi_atemwegsliga_460282"
+      ]
+    },
+    {
+      "b": "Sollwert",
+      "k": "befund",
+      "r": [
+        "lufu"
+      ],
+      "u": [
+        "Prozent vom Soll",
+        "vom Soll"
+      ],
+      "a": [
+        "% Soll",
+        "LLN"
+      ],
+      "q": [
+        "dc_sollwert"
+      ]
+    },
+    {
+      "b": "Dyspnoe",
+      "k": "symptom",
+      "r": [
+        "atem"
+      ],
+      "u": [
+        "Atemnot",
+        "Luftnot",
+        "kurzatmig",
+        "Kurzatmigkeit"
+      ],
+      "q": [
+        "dc_dyspnoe",
+        "pi_atemwegsliga_a111f2"
+      ]
+    },
+    {
+      "b": "Belastungsdyspnoe",
+      "k": "symptom",
+      "r": [
+        "atem",
+        "copd"
+      ],
+      "u": [
+        "Luftnot beim Treppensteigen",
+        "Atemnot bei Belastung"
+      ],
+      "q": [
+        "dc_belastungsdyspnoe"
+      ]
+    },
+    {
+      "b": "Ruhedyspnoe",
+      "k": "symptom",
+      "r": [
+        "atem"
+      ],
+      "u": [
+        "Atemnot in Ruhe"
+      ],
+      "q": [
+        "dc_ruhedyspnoe"
+      ]
+    },
+    {
+      "b": "Husten",
+      "k": "symptom",
+      "r": [
+        "atem"
+      ],
+      "u": [
+        "Reizhusten",
+        "trockener Husten"
+      ],
+      "q": [
+        "dc_husten",
+        "pi_herzstiftung_b8fce6"
+      ]
+    },
+    {
+      "b": "Chronischer Husten",
+      "k": "symptom",
+      "r": [
+        "atem"
+      ],
+      "u": [
+        "Chronischer Husten",
+        "Dauerhusten"
+      ],
+      "q": [
+        "dc_chronischer_husten",
+        "katalog"
+      ]
+    },
+    {
+      "b": "Produktiver Husten",
+      "k": "symptom",
+      "r": [
+        "atem",
+        "copd"
+      ],
+      "u": [
+        "Husten mit Auswurf",
+        "verschleimt"
+      ],
+      "q": [
+        "pi_lungeninformationsdienst_598e7f"
+      ]
+    },
+    {
+      "b": "Sputum",
+      "k": "befund",
+      "r": [
+        "atem",
+        "infekt"
+      ],
+      "u": [
+        "Auswurf",
+        "Schleim"
+      ],
+      "q": [
+        "dc_sputum"
+      ]
+    },
+    {
+      "b": "Hämoptyse",
+      "k": "symptom",
+      "r": [
+        "atem",
+        "bild"
+      ],
+      "u": [
+        "Bluthusten",
+        "Blut im Auswurf",
+        "Blut husten"
+      ],
+      "q": [
+        "dc_hämoptyse",
+        "pi_lungeninformationsdienst_bd1401"
+      ]
+    },
+    {
+      "b": "Giemen",
+      "k": "befund",
+      "r": [
+        "asthma",
+        "copd"
+      ],
+      "u": [
+        "pfeifendes Atmen",
+        "Pfeifen",
+        "Brummen"
+      ],
+      "q": [
+        "dc_giemen",
+        "pi_lungeninformationsdienst_1f3982"
+      ]
+    },
+    {
+      "b": "Stridor",
+      "k": "befund",
+      "r": [
+        "atem"
+      ],
+      "u": [],
+      "q": [
+        "dc_stridor"
+      ]
+    },
+    {
+      "b": "Rasselgeräusche",
+      "k": "befund",
+      "r": [
+        "infekt"
+      ],
+      "u": [
+        "Rasseln",
+        "Knistern"
+      ],
+      "q": [
+        "dc_rasselgeräusch",
+        "pi_lungeninformationsdienst_c22ff6"
+      ]
+    },
+    {
+      "b": "Sklerosiphonie",
+      "k": "befund",
+      "r": [
+        "bild"
+      ],
+      "u": [
+        "Knisterrasseln",
+        "Velcro-Rasseln"
+      ],
+      "q": [
+        "dc_knisterrasseln"
+      ]
+    },
+    {
+      "b": "Brustenge",
+      "k": "symptom",
+      "r": [
+        "asthma"
+      ],
+      "u": [
+        "Engegefühl in der Brust",
+        "Druck auf der Brust"
+      ],
+      "q": [
+        "dc_brustenge",
+        "pi_herzstiftung_099390",
+        "pi_herzstiftung_fefd1b"
+      ]
+    },
+    {
+      "b": "Tachypnoe",
+      "k": "symptom",
+      "r": [
+        "atem"
+      ],
+      "u": [
+        "schnelle Atmung"
+      ],
+      "q": [
+        "dc_tachypnoe"
+      ]
+    },
+    {
+      "b": "Zyanose",
+      "k": "symptom",
+      "r": [
+        "atem",
+        "copd"
+      ],
+      "u": [
+        "blaue Lippen",
+        "Blaufärbung"
+      ],
+      "q": [
+        "dc_zyanose",
+        "pi_herzstiftung_9c90fe"
+      ]
+    },
+    {
+      "b": "Trommelschlegelfinger",
+      "k": "befund",
+      "r": [
+        "atem"
+      ],
+      "u": [
+        "Trommelschlegel"
+      ],
+      "q": [
+        "dc_trommelschlegelfinger"
+      ]
+    },
+    {
+      "b": "Uhrglasnägel",
+      "k": "befund",
+      "r": [
+        "atem"
+      ],
+      "u": [],
+      "q": [
+        "dc_uhrglasnagel"
+      ]
+    },
+    {
+      "b": "Thoraxschmerz",
+      "k": "symptom",
+      "r": [
+        "atem"
+      ],
+      "u": [
+        "Brustschmerzen",
+        "Schmerzen beim Atmen"
+      ],
+      "q": [
+        "dc_thoraxschmerz"
+      ]
+    },
+    {
+      "b": "Nachtschweiß",
+      "k": "symptom",
+      "r": [
+        "infekt",
+        "bild"
+      ],
+      "u": [
+        "nächtliches Schwitzen"
+      ],
+      "q": [
+        "dc_nachtschweiß"
+      ]
+    },
+    {
+      "b": "Gewichtsverlust",
+      "k": "symptom",
+      "r": [
+        "bild"
+      ],
+      "u": [
+        "ungewollt abgenommen"
+      ],
+      "q": [
+        "dc_gewichtsverlust"
+      ]
+    },
+    {
+      "b": "Fieber",
+      "k": "symptom",
+      "r": [
+        "infekt"
+      ],
+      "u": [
+        "erhöhte Temperatur"
+      ],
+      "q": [
+        "dc_fieber",
+        "pi_internistenimnetz_a1dafe"
+      ]
+    },
+    {
+      "b": "Post-Nasal-Drip-Syndrom",
+      "k": "erkrankung",
+      "r": [
+        "atem"
+      ],
+      "u": [],
+      "a": [
+        "UACS"
+      ],
+      "q": [
+        "dc_postnasaldripsyndrom"
+      ]
+    },
+    {
+      "b": "Gastroösophageale Refluxkrankheit",
+      "k": "erkrankung",
+      "r": [
+        "atem"
+      ],
+      "u": [
+        "Sodbrennen",
+        "Reflux"
+      ],
+      "a": [
+        "GERD"
+      ],
+      "q": [
+        "dc_gastroösophageale_refluxkrankheit"
+      ]
+    },
+    {
+      "b": "Hyperventilation",
+      "k": "erkrankung",
+      "r": [
+        "atem"
+      ],
+      "u": [
+        "Hyperventilationssyndrom"
+      ],
+      "q": [
+        "dc_hyperventilation"
+      ]
+    },
+    {
+      "b": "Asthma bronchiale",
+      "k": "erkrankung",
+      "r": [
+        "asthma"
+      ],
+      "u": [
+        "Asthma",
+        "Bronchialasthma"
+      ],
+      "q": [
+        "dc_asthma_bronchiale",
+        "nvl_asthma"
+      ]
+    },
+    {
+      "b": "Allergisches Asthma",
+      "k": "erkrankung",
+      "r": [
+        "asthma",
+        "allergie"
+      ],
+      "u": [
+        "exogen-allergisches Asthma"
+      ],
+      "q": [
+        "pi_lungeninformationsdienst_c5fe1f"
+      ]
+    },
+    {
+      "b": "Nicht-allergisches Asthma",
+      "k": "erkrankung",
+      "r": [
+        "asthma"
+      ],
+      "u": [
+        "intrinsisches Asthma"
+      ],
+      "q": [
+        "pi_lungeninformationsdienst_728c7c"
+      ]
+    },
+    {
+      "b": "Eosinophiles Asthma",
+      "k": "erkrankung",
+      "r": [
+        "asthma"
+      ],
+      "u": [],
+      "q": [
+        "dc_eosinophiles_asthma"
+      ]
+    },
+    {
+      "b": "Schweres Asthma",
+      "k": "erkrankung",
+      "r": [
+        "asthma"
+      ],
+      "u": [],
+      "q": [
+        "pi_lungeninformationsdienst_728c7c"
+      ]
+    },
+    {
+      "b": "Belastungsasthma",
+      "k": "erkrankung",
+      "r": [
+        "asthma"
+      ],
+      "u": [
+        "Anstrengungsasthma"
+      ],
+      "q": [
+        "dc_anstrengungsasthma"
+      ]
+    },
+    {
+      "b": "Asthmaanfall",
+      "k": "erkrankung",
+      "r": [
+        "asthma"
+      ],
+      "u": [
+        "Anfall",
+        "akuter Asthmaanfall"
+      ],
+      "q": [
+        "dc_asthmaanfall"
+      ]
+    },
+    {
+      "b": "Status asthmaticus",
+      "k": "erkrankung",
+      "r": [
+        "asthma"
+      ],
+      "u": [
+        "schwerer Asthmaanfall"
+      ],
+      "q": [
+        "dc_status_asthmaticus"
+      ]
+    },
+    {
+      "b": "Asthma-Kontroll-Test",
+      "k": "befund",
+      "r": [
+        "asthma"
+      ],
+      "u": [
+        "Asthmakontrolltest"
+      ],
+      "a": [
+        "ACT"
+      ],
+      "q": [
+        "pi_atemwegsliga_6ea374"
+      ]
+    },
+    {
+      "b": "Asthmakontrolle",
+      "k": "befund",
+      "r": [
+        "asthma"
+      ],
+      "u": [
+        "kontrolliert",
+        "teilweise kontrolliert",
+        "unkontrolliert"
+      ],
+      "q": [
+        "dc_asthma_bronchiale",
+        "nvl_asthma",
+        "pi_lungeninformationsdienst_3725b5"
+      ]
+    },
+    {
+      "b": "Stufentherapie",
+      "k": "behandlung",
+      "r": [
+        "asthma",
+        "copd"
+      ],
+      "u": [
+        "Stufenschema",
+        "Therapiestufe"
+      ],
+      "q": [
+        "dc_stufentherapie",
+        "pi_lungeninformationsdienst_845152"
+      ]
+    },
+    {
+      "b": "Asthmaschulung",
+      "k": "behandlung",
+      "r": [
+        "asthma"
+      ],
+      "u": [
+        "Patientenschulung"
+      ],
+      "q": [
+        "dc_patientenschulung"
+      ]
+    },
+    {
+      "b": "Eosinophile Granulozyten",
+      "k": "diagnostik",
+      "r": [
+        "asthma",
+        "allergie"
+      ],
+      "u": [
+        "Eosinophile"
+      ],
+      "q": [
+        "dc_eosinophiler_granulozyt"
+      ]
+    },
+    {
+      "b": "Analgetika-Intoleranz",
+      "k": "erkrankung",
+      "r": [
+        "asthma"
+      ],
+      "u": [
+        "Aspirin-Asthma",
+        "ASS-Intoleranz"
+      ],
+      "a": [
+        "AERD",
+        "N-ERD"
+      ],
+      "q": [
+        "dc_analgetikaasthmasyndrom"
+      ]
+    },
+    {
+      "b": "Vocal Cord Dysfunction",
+      "k": "erkrankung",
+      "r": [
+        "asthma"
+      ],
+      "u": [
+        "Stimmbanddysfunktion"
+      ],
+      "a": [
+        "VCD"
+      ],
+      "q": [
+        "dc_vocal_cord_dysfunction"
+      ]
+    },
+    {
+      "b": "Chronisch obstruktive Lungenerkrankung",
+      "k": "erkrankung",
+      "r": [
+        "copd"
+      ],
+      "u": [
+        "COPD",
+        "Raucherlunge",
+        "Raucherhusten",
+        "chronische Bronchitis"
+      ],
+      "a": [
+        "COPD"
+      ],
+      "q": [
+        "dc_chronisch_obstruktive_lungenerkrankung",
+        "nvl_copd",
+        "pi_lungeninformationsdienst_45e189"
+      ]
+    },
+    {
+      "b": "Chronische Bronchitis",
+      "k": "erkrankung",
+      "r": [
+        "copd"
+      ],
+      "u": [
+        "Raucherhusten"
+      ],
+      "q": [
+        "dc_chronische_bronchitis",
+        "pi_lungeninformationsdienst_45e189"
+      ]
+    },
+    {
+      "b": "Lungenemphysem",
+      "k": "erkrankung",
+      "r": [
+        "copd",
+        "bild"
+      ],
+      "u": [
+        "Emphysem",
+        "Blählunge",
+        "Lungenblähung"
+      ],
+      "q": [
+        "dc_lungenemphysem",
+        "pi_lungeninformationsdienst_1d3396"
+      ]
+    },
+    {
+      "b": "GOLD-Klassifikation",
+      "k": "befund",
+      "r": [
+        "copd"
+      ],
+      "u": [
+        "GOLD-Stadium",
+        "GOLD zwei",
+        "GOLD-Gruppe"
+      ],
+      "a": [
+        "GOLD 1–4",
+        "GOLD A",
+        "GOLD B",
+        "GOLD E"
+      ],
+      "q": [
+        "wp_chronisch_obstruktive_lungenerkrankung"
+      ]
+    },
+    {
+      "b": "COPD Assessment Test",
+      "k": "befund",
+      "r": [
+        "copd"
+      ],
+      "u": [
+        "CAT-Fragebogen"
+      ],
+      "a": [
+        "CAT"
+      ],
+      "q": [
+        "dc_copd_assessment_test"
+      ]
+    },
+    {
+      "b": "mMRC-Dyspnoe-Skala",
+      "k": "befund",
+      "r": [
+        "copd"
+      ],
+      "u": [],
+      "a": [
+        "mMRC"
+      ],
+      "q": [
+        "wp_chronisch_obstruktive_lungenerkrankung",
+        "pi_lungeninformationsdienst_91a85d"
+      ]
+    },
+    {
+      "b": "Akute Exazerbation",
+      "k": "erkrankung",
+      "r": [
+        "copd",
+        "asthma"
+      ],
+      "u": [
+        "Exazerbation",
+        "akute Verschlechterung",
+        "Infektexazerbation"
+      ],
+      "a": [
+        "AECOPD"
+      ],
+      "q": [
+        "dc_exazerbation",
+        "pi_lungeninformationsdienst_2c45c9"
+      ]
+    },
+    {
+      "b": "Alpha-1-Antitrypsin-Mangel",
+      "k": "erkrankung",
+      "r": [
+        "copd"
+      ],
+      "u": [
+        "Alpha-1"
+      ],
+      "a": [
+        "AATM",
+        "AAT-Mangel"
+      ],
+      "q": [
+        "dc_alpha1antitrypsinmangel"
+      ]
+    },
+    {
+      "b": "Respiratorische Insuffizienz",
+      "k": "erkrankung",
+      "r": [
+        "copd"
+      ],
+      "u": [
+        "Lungenversagen"
+      ],
+      "q": [
+        "dc_respiratorische_insuffizienz",
+        "pi_atemwegsliga_ebf298"
+      ]
+    },
+    {
+      "b": "Hypoxämie",
+      "k": "befund",
+      "r": [
+        "copd",
+        "lufu"
+      ],
+      "u": [
+        "Sauerstoffmangel im Blut"
+      ],
+      "q": [
+        "dc_hypoxämie",
+        "pi_lungeninformationsdienst_ccaf65"
+      ]
+    },
+    {
+      "b": "Hyperkapnie",
+      "k": "befund",
+      "r": [
+        "copd",
+        "lufu"
+      ],
+      "u": [],
+      "q": [
+        "dc_hyperkapnie"
+      ]
+    },
+    {
+      "b": "Cor pulmonale",
+      "k": "erkrankung",
+      "r": [
+        "copd"
+      ],
+      "u": [
+        "Lungenherz"
+      ],
+      "q": [
+        "dc_cor_pulmonale"
+      ]
+    },
+    {
+      "b": "Langzeit-Sauerstofftherapie",
+      "k": "behandlung",
+      "r": [
+        "copd"
+      ],
+      "u": [
+        "Sauerstofftherapie",
+        "Sauerstoffgerät",
+        "Sauerstoffkonzentrator",
+        "Flüssigsauerstoff"
+      ],
+      "a": [
+        "LTOT"
+      ],
+      "q": [
+        "dc_langzeitsauerstofftherapie"
+      ]
+    },
+    {
+      "b": "Nicht-invasive Beatmung",
+      "k": "behandlung",
+      "r": [
+        "copd",
+        "schlaf"
+      ],
+      "u": [
+        "Heimbeatmung",
+        "Maskenbeatmung",
+        "Beatmungsmaske"
+      ],
+      "a": [
+        "NIV"
+      ],
+      "q": [
+        "dc_nichtinvasive_beatmung",
+        "pi_atemwegsliga_ff045f"
+      ]
+    },
+    {
+      "b": "Endoskopische Lungenvolumenreduktion",
+      "k": "behandlung",
+      "r": [
+        "copd"
+      ],
+      "u": [
+        "Ventile",
+        "Endobronchialventile"
+      ],
+      "q": [
+        "dc_endoskopische_lungenvolumenreduktion"
+      ]
+    },
+    {
+      "b": "Lungenvolumenreduktion",
+      "k": "behandlung",
+      "r": [
+        "copd"
+      ],
+      "u": [
+        "Volumenreduktion"
+      ],
+      "a": [
+        "LVRS"
+      ],
+      "q": [
+        "pi_lungeninformationsdienst_eee6d1"
+      ]
+    },
+    {
+      "b": "Lungentransplantation",
+      "k": "behandlung",
+      "r": [
+        "copd"
+      ],
+      "u": [
+        "Lungentransplantation"
+      ],
+      "a": [
+        "LTX"
+      ],
+      "q": [
+        "dc_lungentransplantation"
+      ]
+    },
+    {
+      "b": "Pneumologische Rehabilitation",
+      "k": "behandlung",
+      "r": [
+        "copd",
+        "asthma"
+      ],
+      "u": [
+        "Reha",
+        "Lungenreha",
+        "pulmonale Rehabilitation"
+      ],
+      "q": [
+        "dc_rehabilitation",
+        "pi_gesund_61dc41"
+      ]
+    },
+    {
+      "b": "Lungensport",
+      "k": "behandlung",
+      "r": [
+        "copd",
+        "asthma"
+      ],
+      "u": [
+        "Lungensportgruppe"
+      ],
+      "q": [
+        "pi_atemwegsliga_1cf8bf"
+      ]
+    },
+    {
+      "b": "Atemphysiotherapie",
+      "k": "behandlung",
+      "r": [
+        "copd",
+        "asthma"
+      ],
+      "u": [
+        "Atemtherapie",
+        "Atemgymnastik"
+      ],
+      "q": [
+        "dc_atemtherapie",
+        "pi_lungeninformationsdienst_e993e0"
+      ]
+    },
+    {
+      "b": "Lippenbremse",
+      "k": "behandlung",
+      "r": [
+        "copd",
+        "asthma"
+      ],
+      "u": [],
+      "q": [
+        "dc_lippenbremse"
+      ]
+    },
+    {
+      "b": "Kutschersitz",
+      "k": "behandlung",
+      "r": [
+        "copd",
+        "asthma"
+      ],
+      "u": [
+        "atemerleichternde Stellung",
+        "Torwartstellung"
+      ],
+      "q": [
+        "dc_kutschersitz",
+        "pi_leitlinien_781d64"
+      ]
+    },
+    {
+      "b": "Oszillierendes PEP-Gerät",
+      "k": "instrument",
+      "r": [
+        "copd"
+      ],
+      "u": [
+        "Flutter"
+      ],
+      "q": [
+        "pi_atemwegsliga_ebf298"
+      ]
+    },
+    {
+      "b": "Bronchiektasen",
+      "k": "erkrankung",
+      "r": [
+        "copd",
+        "bild"
+      ],
+      "u": [
+        "Bronchiektasie",
+        "erweiterte Bronchien"
+      ],
+      "q": [
+        "dc_bronchiektase"
+      ]
+    },
+    {
+      "b": "Mukoviszidose",
+      "k": "erkrankung",
+      "r": [
+        "copd"
+      ],
+      "u": [
+        "zystische Fibrose"
+      ],
+      "a": [
+        "CF"
+      ],
+      "q": [
+        "dc_mukoviszidose",
+        "pi_lungeninformationsdienst_d00e00"
+      ]
+    },
+    {
+      "b": "Inhalationstherapie",
+      "k": "behandlung",
+      "r": [
+        "inhal"
+      ],
+      "u": [
+        "Inhalieren",
+        "inhalieren"
+      ],
+      "q": [
+        "dc_inhalationstherapie",
+        "atemwegsliga_inh",
+        "pi_atemwegsliga_ebf298"
+      ]
+    },
+    {
+      "b": "Dosieraerosol",
+      "k": "instrument",
+      "r": [
+        "inhal"
+      ],
+      "u": [
+        "Spray",
+        "Asthmaspray",
+        "Treibgasspray"
+      ],
+      "a": [
+        "DA",
+        "pMDI"
+      ],
+      "q": [
+        "dc_dosieraerosol",
+        "pi_atemwegsliga_6a23b9",
+        "pi_lungeninformationsdienst_fa7af8"
+      ]
+    },
+    {
+      "b": "Pulverinhalator",
+      "k": "instrument",
+      "r": [
+        "inhal"
+      ],
+      "u": [
+        "Pulver",
+        "Pulverinhalation"
+      ],
+      "a": [
+        "DPI"
+      ],
+      "q": [
+        "dc_pulverinhalator",
+        "pi_atemwegsliga_10d2e3"
+      ]
+    },
+    {
+      "b": "Spacer",
+      "k": "instrument",
+      "r": [
+        "inhal"
+      ],
+      "u": [
+        "Inhalierhilfe",
+        "Vorschaltkammer",
+        "Vorsatzkammer",
+        "AeroChamber",
+        "Vortex"
+      ],
+      "q": [
+        "pi_atemwegsliga_07329e",
+        "pi_lungeninformationsdienst_fa7af8"
+      ]
+    },
+    {
+      "b": "Vernebler",
+      "k": "instrument",
+      "r": [
+        "inhal"
+      ],
+      "u": [
+        "Inhaliergerät",
+        "Feuchtinhalation",
+        "Pari Boy"
+      ],
+      "q": [
+        "pi_atemwegsliga_3fecc8",
+        "pi_leitlinien_c5ea0e"
+      ]
+    },
+    {
+      "b": "Respimat",
+      "k": "instrument",
+      "r": [
+        "inhal"
+      ],
+      "u": [
+        "Soft-Mist-Inhaler",
+        "Sprühvernebler"
+      ],
+      "q": [
+        "dc_respimat",
+        "pi_atemwegsliga_67e659"
+      ]
+    },
+    {
+      "b": "Turbohaler",
+      "k": "instrument",
+      "r": [
+        "inhal"
+      ],
+      "u": [
+        "Turbuhaler"
+      ],
+      "q": [
+        "pi_atemwegsliga_67ddd7",
+        "pi_atemwegsliga_dba67a"
+      ]
+    },
+    {
+      "b": "Diskus",
+      "k": "instrument",
+      "r": [
+        "inhal"
+      ],
+      "u": [],
+      "q": [
+        "pi_atemwegsliga_946c8d"
+      ]
+    },
+    {
+      "b": "Ellipta",
+      "k": "instrument",
+      "r": [
+        "inhal"
+      ],
+      "u": [],
+      "q": [
+        "pi_atemwegsliga_ef3c5f"
+      ]
+    },
+    {
+      "b": "Breezhaler",
+      "k": "instrument",
+      "r": [
+        "inhal"
+      ],
+      "u": [],
+      "q": [
+        "pi_atemwegsliga_2a5c0d"
+      ]
+    },
+    {
+      "b": "HandiHaler",
+      "k": "instrument",
+      "r": [
+        "inhal"
+      ],
+      "u": [
+        "Handihaler"
+      ],
+      "q": [
+        "pi_atemwegsliga_43dd60"
+      ]
+    },
+    {
+      "b": "Easyhaler",
+      "k": "instrument",
+      "r": [
+        "inhal"
+      ],
+      "u": [],
+      "q": [
+        "pi_atemwegsliga_145d23"
+      ]
+    },
+    {
+      "b": "Novolizer",
+      "k": "instrument",
+      "r": [
+        "inhal"
+      ],
+      "u": [],
+      "q": [
+        "pi_atemwegsliga_d989dd"
+      ]
+    },
+    {
+      "b": "Genuair",
+      "k": "instrument",
+      "r": [
+        "inhal"
+      ],
+      "u": [],
+      "q": [
+        "pi_atemwegsliga_367b05"
+      ]
+    },
+    {
+      "b": "NEXThaler",
+      "k": "instrument",
+      "r": [
+        "inhal"
+      ],
+      "u": [
+        "Nexthaler"
+      ],
+      "q": [
+        "pi_atemwegsliga_1c3109"
+      ]
+    },
+    {
+      "b": "Autohaler",
+      "k": "instrument",
+      "r": [
+        "inhal"
+      ],
+      "u": [],
+      "q": [
+        "pi_atemwegsliga_579006"
+      ]
+    },
+    {
+      "b": "Beta-2-Sympathomimetika",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Beta-2-Mimetika",
+        "Betamimetika",
+        "Bronchienerweiterer"
+      ],
+      "a": [
+        "SABA",
+        "LABA"
+      ],
+      "q": [
+        "dc_beta2sympathomimetikum",
+        "pi_lungeninformationsdienst_2c45c9"
+      ]
+    },
+    {
+      "b": "Kurzwirksame Beta-2-Sympathomimetika",
+      "k": "medikament",
+      "r": [
+        "med",
+        "asthma"
+      ],
+      "u": [
+        "Bedarfsspray",
+        "Notfallspray",
+        "Notfallspray"
+      ],
+      "a": [
+        "SABA"
+      ],
+      "q": [
+        "dc_beta2sympathomimetikum",
+        "nvl_asthma",
+        "pi_atemwegsliga_ebf298"
+      ]
+    },
+    {
+      "b": "Langwirksame Beta-2-Sympathomimetika",
+      "k": "medikament",
+      "r": [
+        "med",
+        "asthma",
+        "copd"
+      ],
+      "u": [],
+      "a": [
+        "LABA"
+      ],
+      "q": [
+        "dc_beta2sympathomimetikum"
+      ]
+    },
+    {
+      "b": "Anticholinergika",
+      "k": "medikament",
+      "r": [
+        "med",
+        "copd"
+      ],
+      "u": [
+        "Parasympatholytika"
+      ],
+      "a": [
+        "SAMA",
+        "LAMA"
+      ],
+      "q": [
+        "dc_parasympatholytikum"
+      ]
+    },
+    {
+      "b": "Salbutamol",
+      "k": "medikament",
+      "r": [
+        "med",
+        "asthma"
+      ],
+      "u": [
+        "Bedarfsspray",
+        "Sultanol",
+        "Ventolin",
+        "SalbuHEXAL"
+      ],
+      "q": [
+        "dc_salbutamol",
+        "wp_salbutamol"
+      ]
+    },
+    {
+      "b": "Fenoterol",
+      "k": "medikament",
+      "r": [
+        "med",
+        "asthma"
+      ],
+      "u": [
+        "Berotec"
+      ],
+      "q": [
+        "dc_fenoterol",
+        "wp_fenoterol"
+      ]
+    },
+    {
+      "b": "Terbutalin",
+      "k": "medikament",
+      "r": [
+        "med",
+        "asthma"
+      ],
+      "u": [
+        "Bricanyl",
+        "Aerodur"
+      ],
+      "q": [
+        "dc_terbutalin",
+        "wp_terbutalin"
+      ]
+    },
+    {
+      "b": "Ipratropiumbromid",
+      "k": "medikament",
+      "r": [
+        "med",
+        "copd"
+      ],
+      "u": [
+        "Ipratropium",
+        "Atrovent"
+      ],
+      "q": [
+        "dc_ipratropiumbromid",
+        "wp_ipratropiumbromid"
+      ]
+    },
+    {
+      "b": "Fenoterol/Ipratropiumbromid",
+      "k": "medikament",
+      "r": [
+        "med",
+        "copd",
+        "asthma"
+      ],
+      "u": [
+        "Berodual"
+      ],
+      "q": [
+        "dc_fenoterol",
+        "wp_fenoterol"
+      ]
+    },
+    {
+      "b": "Formoterol",
+      "k": "medikament",
+      "r": [
+        "med",
+        "asthma",
+        "copd"
+      ],
+      "u": [
+        "Foradil",
+        "Oxis",
+        "Formatris"
+      ],
+      "q": [
+        "dc_formoterol",
+        "wp_formoterol"
+      ]
+    },
+    {
+      "b": "Salmeterol",
+      "k": "medikament",
+      "r": [
+        "med",
+        "asthma",
+        "copd"
+      ],
+      "u": [
+        "Serevent",
+        "aeromax"
+      ],
+      "q": [
+        "dc_salmeterol",
+        "wp_salmeterol"
+      ]
+    },
+    {
+      "b": "Indacaterol",
+      "k": "medikament",
+      "r": [
+        "med",
+        "copd"
+      ],
+      "u": [
+        "Onbrez",
+        "Hirobriz"
+      ],
+      "q": [
+        "dc_indacaterol",
+        "wp_indacaterol"
+      ]
+    },
+    {
+      "b": "Olodaterol",
+      "k": "medikament",
+      "r": [
+        "med",
+        "copd"
+      ],
+      "u": [
+        "Striverdi"
+      ],
+      "q": [
+        "dc_olodaterol"
+      ]
+    },
+    {
+      "b": "Vilanterol",
+      "k": "medikament",
+      "r": [
+        "med",
+        "copd",
+        "asthma"
+      ],
+      "u": [],
+      "q": [
+        "dc_vilanterol",
+        "wp_vilanterol"
+      ]
+    },
+    {
+      "b": "Tiotropiumbromid",
+      "k": "medikament",
+      "r": [
+        "med",
+        "copd",
+        "asthma"
+      ],
+      "u": [
+        "Tiotropium",
+        "Spiriva"
+      ],
+      "q": [
+        "dc_tiotropiumbromid",
+        "wp_tiotropiumbromid"
+      ]
+    },
+    {
+      "b": "Glycopyrroniumbromid",
+      "k": "medikament",
+      "r": [
+        "med",
+        "copd"
+      ],
+      "u": [
+        "Glycopyrronium",
+        "Seebri"
+      ],
+      "q": [
+        "dc_glycopyrroniumbromid",
+        "wp_glycopyrroniumbromid"
+      ]
+    },
+    {
+      "b": "Umeclidiniumbromid",
+      "k": "medikament",
+      "r": [
+        "med",
+        "copd"
+      ],
+      "u": [
+        "Umeclidinium",
+        "Incruse"
+      ],
+      "q": [
+        "dc_umeclidiniumbromid",
+        "wp_umeclidiniumbromid"
+      ]
+    },
+    {
+      "b": "Aclidiniumbromid",
+      "k": "medikament",
+      "r": [
+        "med",
+        "copd"
+      ],
+      "u": [
+        "Aclidinium",
+        "Eklira",
+        "Bretaris"
+      ],
+      "q": [
+        "dc_aclidiniumbromid",
+        "wp_aclidiniumbromid"
+      ]
+    },
+    {
+      "b": "Tiotropium/Olodaterol",
+      "k": "medikament",
+      "r": [
+        "med",
+        "copd"
+      ],
+      "u": [
+        "Spiolto"
+      ],
+      "a": [
+        "LAMA/LABA"
+      ],
+      "q": [
+        "dc_olodaterol"
+      ]
+    },
+    {
+      "b": "Indacaterol/Glycopyrronium",
+      "k": "medikament",
+      "r": [
+        "med",
+        "copd"
+      ],
+      "u": [
+        "Ultibro"
+      ],
+      "a": [
+        "LAMA/LABA"
+      ],
+      "q": [
+        "dc_indacaterol",
+        "wp_indacaterol"
+      ]
+    },
+    {
+      "b": "Umeclidinium/Vilanterol",
+      "k": "medikament",
+      "r": [
+        "med",
+        "copd"
+      ],
+      "u": [
+        "Anoro",
+        "Laventair"
+      ],
+      "a": [
+        "LAMA/LABA"
+      ],
+      "q": [
+        "dc_umeclidiniumbromid",
+        "wp_umeclidiniumbromid"
+      ]
+    },
+    {
+      "b": "Aclidinium/Formoterol",
+      "k": "medikament",
+      "r": [
+        "med",
+        "copd"
+      ],
+      "u": [
+        "Duaklir",
+        "Brimica"
+      ],
+      "a": [
+        "LAMA/LABA"
+      ],
+      "q": [
+        "dc_aclidiniumbromid",
+        "wp_aclidiniumbromid"
+      ]
+    },
+    {
+      "b": "Theophyllin",
+      "k": "medikament",
+      "r": [
+        "med",
+        "asthma",
+        "copd"
+      ],
+      "u": [
+        "Bronchoretard",
+        "Euphylong",
+        "Uniphyllin"
+      ],
+      "q": [
+        "dc_theophyllin",
+        "wp_theophyllin"
+      ]
+    },
+    {
+      "b": "Roflumilast",
+      "k": "medikament",
+      "r": [
+        "med",
+        "copd"
+      ],
+      "u": [
+        "Daxas"
+      ],
+      "q": [
+        "dc_roflumilast",
+        "wp_roflumilast"
+      ]
+    },
+    {
+      "b": "Montelukast",
+      "k": "medikament",
+      "r": [
+        "med",
+        "asthma"
+      ],
+      "u": [
+        "Singulair"
+      ],
+      "q": [
+        "dc_montelukast",
+        "wp_montelukast"
+      ]
+    },
+    {
+      "b": "Inhalative Glukokortikoide",
+      "k": "medikament",
+      "r": [
+        "med",
+        "asthma",
+        "copd"
+      ],
+      "u": [
+        "Kortisonspray",
+        "inhalatives Kortison",
+        "Cortisonspray"
+      ],
+      "a": [
+        "ICS"
+      ],
+      "q": [
+        "dc_inhalatives_glukokortikoid",
+        "nvl_asthma"
+      ]
+    },
+    {
+      "b": "Budesonid",
+      "k": "medikament",
+      "r": [
+        "med",
+        "asthma"
+      ],
+      "u": [
+        "Pulmicort",
+        "Novopulmon",
+        "Budiair"
+      ],
+      "q": [
+        "dc_budesonid",
+        "wp_budesonid"
+      ]
+    },
+    {
+      "b": "Beclometason",
+      "k": "medikament",
+      "r": [
+        "med",
+        "asthma"
+      ],
+      "u": [
+        "Beclometasondipropionat",
+        "Junik",
+        "Sanasthmax",
+        "Ventolair"
+      ],
+      "q": [
+        "dc_beclometason",
+        "wp_beclometasondipropionat"
+      ]
+    },
+    {
+      "b": "Fluticason",
+      "k": "medikament",
+      "r": [
+        "med",
+        "asthma"
+      ],
+      "u": [
+        "Fluticasonpropionat",
+        "Flutide"
+      ],
+      "q": [
+        "dc_fluticason",
+        "wp_fluticason"
+      ]
+    },
+    {
+      "b": "Ciclesonid",
+      "k": "medikament",
+      "r": [
+        "med",
+        "asthma"
+      ],
+      "u": [
+        "Alvesco"
+      ],
+      "q": [
+        "dc_ciclesonid",
+        "wp_ciclesonid"
+      ]
+    },
+    {
+      "b": "Mometason",
+      "k": "medikament",
+      "r": [
+        "med",
+        "asthma",
+        "allergie"
+      ],
+      "u": [
+        "Asmanex",
+        "Nasonex"
+      ],
+      "q": [
+        "dc_mometason",
+        "wp_mometasonfuroat"
+      ]
+    },
+    {
+      "b": "Budesonid/Formoterol",
+      "k": "medikament",
+      "r": [
+        "med",
+        "asthma",
+        "copd"
+      ],
+      "u": [
+        "Symbicort"
+      ],
+      "a": [
+        "ICS/LABA",
+        "MART"
+      ],
+      "q": [
+        "dc_budesonid",
+        "wp_budesonid"
+      ]
+    },
+    {
+      "b": "Beclometason/Formoterol",
+      "k": "medikament",
+      "r": [
+        "med",
+        "asthma",
+        "copd"
+      ],
+      "u": [
+        "Foster",
+        "Inuvair"
+      ],
+      "a": [
+        "ICS/LABA"
+      ],
+      "q": [
+        "dc_beclometason",
+        "wp_beclometasondipropionat"
+      ]
+    },
+    {
+      "b": "Fluticason/Salmeterol",
+      "k": "medikament",
+      "r": [
+        "med",
+        "asthma",
+        "copd"
+      ],
+      "u": [
+        "Viani",
+        "Atmadisc",
+        "Seretide"
+      ],
+      "a": [
+        "ICS/LABA"
+      ],
+      "q": [
+        "dc_salmeterol",
+        "wp_salmeterol"
+      ]
+    },
+    {
+      "b": "Fluticasonfuroat/Vilanterol",
+      "k": "medikament",
+      "r": [
+        "med",
+        "asthma",
+        "copd"
+      ],
+      "u": [
+        "Relvar",
+        "Revinty"
+      ],
+      "a": [
+        "ICS/LABA"
+      ],
+      "q": [
+        "dc_vilanterol",
+        "wp_fluticason"
+      ]
+    },
+    {
+      "b": "Fluticasonpropionat/Formoterol",
+      "k": "medikament",
+      "r": [
+        "med",
+        "asthma"
+      ],
+      "u": [
+        "Flutiform"
+      ],
+      "a": [
+        "ICS/LABA"
+      ],
+      "q": [
+        "dc_formoterol",
+        "wp_formoterol"
+      ]
+    },
+    {
+      "b": "Triple-Therapie",
+      "k": "medikament",
+      "r": [
+        "med",
+        "copd"
+      ],
+      "u": [
+        "Dreifachkombination",
+        "Trelegy",
+        "Triple"
+      ],
+      "a": [
+        "ICS/LABA/LAMA"
+      ],
+      "q": [
+        "dc_chronisch_obstruktive_lungenerkrankung",
+        "wp_vilanterol"
+      ]
+    },
+    {
+      "b": "Prednisolon",
+      "k": "medikament",
+      "r": [
+        "med",
+        "asthma",
+        "copd"
+      ],
+      "u": [
+        "Kortison",
+        "Kortisontabletten",
+        "Kortisonstoß",
+        "Decortin H"
+      ],
+      "a": [
+        "Pred"
+      ],
+      "q": [
+        "dc_prednisolon",
+        "wp_prednisolon",
+        "pi_gesund_33aef0"
+      ]
+    },
+    {
+      "b": "Prednison",
+      "k": "medikament",
+      "r": [
+        "med",
+        "asthma",
+        "copd"
+      ],
+      "u": [
+        "Kortison",
+        "Decortin"
+      ],
+      "q": [
+        "dc_prednison",
+        "wp_prednison",
+        "pi_internistenimnetz_d10639"
+      ]
+    },
+    {
+      "b": "Methylprednisolon",
+      "k": "medikament",
+      "r": [
+        "med",
+        "asthma"
+      ],
+      "u": [
+        "Urbason"
+      ],
+      "q": [
+        "dc_methylprednisolon",
+        "wp_methylprednisolon"
+      ]
+    },
+    {
+      "b": "Biologika",
+      "k": "medikament",
+      "r": [
+        "med",
+        "asthma"
+      ],
+      "u": [
+        "Antikörpertherapie"
+      ],
+      "q": [
+        "dc_biologikum",
+        "pi_lungeninformationsdienst_527ee1"
+      ]
+    },
+    {
+      "b": "Omalizumab",
+      "k": "medikament",
+      "r": [
+        "med",
+        "asthma",
+        "allergie"
+      ],
+      "u": [
+        "Xolair"
+      ],
+      "a": [
+        "Anti-IgE"
+      ],
+      "q": [
+        "dc_omalizumab",
+        "wp_omalizumab"
+      ]
+    },
+    {
+      "b": "Mepolizumab",
+      "k": "medikament",
+      "r": [
+        "med",
+        "asthma"
+      ],
+      "u": [
+        "Nucala"
+      ],
+      "a": [
+        "Anti-IL-5"
+      ],
+      "q": [
+        "dc_mepolizumab"
+      ]
+    },
+    {
+      "b": "Reslizumab",
+      "k": "medikament",
+      "r": [
+        "med",
+        "asthma"
+      ],
+      "u": [
+        "Cinqaero"
+      ],
+      "a": [
+        "Anti-IL-5"
+      ],
+      "q": [
+        "dc_reslizumab",
+        "wp_reslizumab"
+      ]
+    },
+    {
+      "b": "Benralizumab",
+      "k": "medikament",
+      "r": [
+        "med",
+        "asthma"
+      ],
+      "u": [
+        "Fasenra"
+      ],
+      "a": [
+        "Anti-IL-5R"
+      ],
+      "q": [
+        "dc_benralizumab",
+        "wp_benralizumab"
+      ]
+    },
+    {
+      "b": "Dupilumab",
+      "k": "medikament",
+      "r": [
+        "med",
+        "asthma"
+      ],
+      "u": [
+        "Dupixent"
+      ],
+      "a": [
+        "Anti-IL-4R"
+      ],
+      "q": [
+        "dc_dupilumab",
+        "wp_dupilumab"
+      ]
+    },
+    {
+      "b": "Tezepelumab",
+      "k": "medikament",
+      "r": [
+        "med",
+        "asthma"
+      ],
+      "u": [
+        "Tezspire"
+      ],
+      "a": [
+        "Anti-TSLP"
+      ],
+      "q": [
+        "dc_tezepelumab",
+        "wp_tezepelumab"
+      ]
+    },
+    {
+      "b": "Acetylcystein",
+      "k": "medikament",
+      "r": [
+        "med",
+        "copd",
+        "infekt"
+      ],
+      "u": [
+        "ACC",
+        "Schleimlöser",
+        "Fluimucil"
+      ],
+      "a": [
+        "NAC"
+      ],
+      "q": [
+        "dc_acetylcystein",
+        "wp_acetylcystein"
+      ]
+    },
+    {
+      "b": "Ambroxol",
+      "k": "medikament",
+      "r": [
+        "med",
+        "infekt"
+      ],
+      "u": [
+        "Schleimlöser",
+        "Mucosolvan"
+      ],
+      "q": [
+        "dc_ambroxol",
+        "wp_ambroxol"
+      ]
+    },
+    {
+      "b": "Carbocistein",
+      "k": "medikament",
+      "r": [
+        "med",
+        "copd"
+      ],
+      "u": [
+        "Schleimlöser",
+        "Transbronchin"
+      ],
+      "q": [
+        "dc_carbocistein",
+        "wp_carbocystein"
+      ]
+    },
+    {
+      "b": "Kochsalzinhalation",
+      "k": "behandlung",
+      "r": [
+        "med",
+        "copd",
+        "inhal"
+      ],
+      "u": [
+        "hypertone Kochsalzlösung",
+        "Salzinhalation"
+      ],
+      "q": [
+        "dc_kochsalzlösung"
+      ]
+    },
+    {
+      "b": "Azithromycin",
+      "k": "medikament",
+      "r": [
+        "med",
+        "copd",
+        "infekt"
+      ],
+      "u": [
+        "Antibiotikum",
+        "Zithromax"
+      ],
+      "q": [
+        "dc_azithromycin",
+        "wp_azithromycin"
+      ]
+    },
+    {
+      "b": "Amoxicillin",
+      "k": "medikament",
+      "r": [
+        "med",
+        "infekt"
+      ],
+      "u": [
+        "Antibiotikum",
+        "Amoxypen"
+      ],
+      "q": [
+        "dc_amoxicillin",
+        "wp_amoxicillin"
+      ]
+    },
+    {
+      "b": "Amoxicillin/Clavulansäure",
+      "k": "medikament",
+      "r": [
+        "med",
+        "infekt"
+      ],
+      "u": [
+        "Augmentan"
+      ],
+      "q": [
+        "dc_clavulansäure",
+        "wp_amoxicillin"
+      ]
+    },
+    {
+      "b": "Doxycyclin",
+      "k": "medikament",
+      "r": [
+        "med",
+        "infekt"
+      ],
+      "u": [
+        "Antibiotikum"
+      ],
+      "q": [
+        "dc_doxycyclin",
+        "wp_doxycyclin"
+      ]
+    },
+    {
+      "b": "Clarithromycin",
+      "k": "medikament",
+      "r": [
+        "med",
+        "infekt"
+      ],
+      "u": [
+        "Klacid"
+      ],
+      "q": [
+        "dc_clarithromycin",
+        "wp_clarithromycin"
+      ]
+    },
+    {
+      "b": "Levofloxacin",
+      "k": "medikament",
+      "r": [
+        "med",
+        "infekt"
+      ],
+      "u": [
+        "Tavanic"
+      ],
+      "q": [
+        "dc_levofloxacin",
+        "wp_levofloxacin"
+      ]
+    },
+    {
+      "b": "Moxifloxacin",
+      "k": "medikament",
+      "r": [
+        "med",
+        "infekt"
+      ],
+      "u": [
+        "Avalox"
+      ],
+      "q": [
+        "dc_moxifloxacin",
+        "wp_moxifloxacin"
+      ]
+    },
+    {
+      "b": "Nintedanib",
+      "k": "medikament",
+      "r": [
+        "med",
+        "bild"
+      ],
+      "u": [
+        "Ofev"
+      ],
+      "q": [
+        "dc_nintedanib",
+        "wp_nintedanib"
+      ]
+    },
+    {
+      "b": "Pirfenidon",
+      "k": "medikament",
+      "r": [
+        "med",
+        "bild"
+      ],
+      "u": [
+        "Esbriet"
+      ],
+      "q": [
+        "dc_pirfenidon",
+        "wp_pirfenidon"
+      ]
+    },
+    {
+      "b": "Codein",
+      "k": "medikament",
+      "r": [
+        "med",
+        "atem"
+      ],
+      "u": [
+        "Hustenstiller",
+        "Hustenblocker"
+      ],
+      "q": [
+        "dc_codein",
+        "wp_codein"
+      ]
+    },
+    {
+      "b": "Dextromethorphan",
+      "k": "medikament",
+      "r": [
+        "med",
+        "atem"
+      ],
+      "u": [
+        "Hustenstiller"
+      ],
+      "q": [
+        "dc_dextromethorphan",
+        "wp_dextromethorphan"
+      ]
+    },
+    {
+      "b": "Nikotinersatztherapie",
+      "k": "medikament",
+      "r": [
+        "med",
+        "praev"
+      ],
+      "u": [
+        "Nikotinpflaster",
+        "Nikotinkaugummi",
+        "Nikotinspray",
+        "Nicorette"
+      ],
+      "a": [
+        "NET"
+      ],
+      "q": [
+        "dc_nikotinersatztherapie",
+        "wp_nikotinersatztherapie"
+      ]
+    },
+    {
+      "b": "Vareniclin",
+      "k": "medikament",
+      "r": [
+        "med",
+        "praev"
+      ],
+      "u": [
+        "Champix"
+      ],
+      "q": [
+        "dc_vareniclin",
+        "wp_vareniclin"
+      ]
+    },
+    {
+      "b": "Cytisin",
+      "k": "medikament",
+      "r": [
+        "med",
+        "praev"
+      ],
+      "u": [
+        "Asmoken"
+      ],
+      "q": [
+        "dc_cytisin",
+        "wp_cytisin"
+      ]
+    },
+    {
+      "b": "Bupropion",
+      "k": "medikament",
+      "r": [
+        "med",
+        "praev"
+      ],
+      "u": [
+        "Zyban",
+        "Elontril"
+      ],
+      "q": [
+        "dc_bupropion",
+        "wp_bupropion"
+      ]
+    },
+    {
+      "b": "Allergische Rhinitis",
+      "k": "erkrankung",
+      "r": [
+        "allergie"
+      ],
+      "u": [
+        "Heuschnupfen",
+        "allergischer Schnupfen",
+        "Pollenallergie"
+      ],
+      "q": [
+        "dc_allergische_rhinitis",
+        "pi_gesund_1eff48"
+      ]
+    },
+    {
+      "b": "Pollenallergie",
+      "k": "erkrankung",
+      "r": [
+        "allergie"
+      ],
+      "u": [
+        "Pollinose",
+        "Heuschnupfen",
+        "Gräserallergie",
+        "Birkenpollenallergie"
+      ],
+      "q": [
+        "dc_pollenallergie",
+        "pi_herzstiftung_9835a1"
+      ]
+    },
+    {
+      "b": "Hausstaubmilbenallergie",
+      "k": "erkrankung",
+      "r": [
+        "allergie"
+      ],
+      "u": [
+        "Milbenallergie",
+        "Hausstauballergie"
+      ],
+      "q": [
+        "dc_hausstaubmilbe"
+      ]
+    },
+    {
+      "b": "Tierhaarallergie",
+      "k": "erkrankung",
+      "r": [
+        "allergie"
+      ],
+      "u": [
+        "Katzenallergie",
+        "Hundeallergie"
+      ],
+      "q": [
+        "pi_gesund_8da446"
+      ]
+    },
+    {
+      "b": "Schimmelpilzallergie",
+      "k": "erkrankung",
+      "r": [
+        "allergie"
+      ],
+      "u": [
+        "Schimmelallergie"
+      ],
+      "q": [
+        "dc_schimmelpilz"
+      ]
+    },
+    {
+      "b": "Kreuzallergie",
+      "k": "erkrankung",
+      "r": [
+        "allergie"
+      ],
+      "u": [
+        "Kreuzreaktion",
+        "orales Allergiesyndrom"
+      ],
+      "q": [
+        "dc_kreuzallergie",
+        "pi_atemwegsliga_ebf298"
+      ]
+    },
+    {
+      "b": "Allergische Konjunktivitis",
+      "k": "erkrankung",
+      "r": [
+        "allergie"
+      ],
+      "u": [
+        "tränende Augen",
+        "juckende Augen",
+        "Bindehautentzündung"
+      ],
+      "q": [
+        "dc_allergische_konjunktivitis",
+        "pi_gesund_8477ee"
+      ]
+    },
+    {
+      "b": "Etagenwechsel",
+      "k": "befund",
+      "r": [
+        "allergie",
+        "asthma"
+      ],
+      "u": [],
+      "q": [
+        "dc_etagenwechsel"
+      ]
+    },
+    {
+      "b": "Anaphylaxie",
+      "k": "erkrankung",
+      "r": [
+        "allergie"
+      ],
+      "u": [
+        "allergischer Schock",
+        "anaphylaktischer Schock"
+      ],
+      "q": [
+        "dc_anaphylaxie"
+      ]
+    },
+    {
+      "b": "Pricktest",
+      "k": "diagnostik",
+      "r": [
+        "allergie"
+      ],
+      "u": [
+        "Pricktest Atemwegsallergien",
+        "Allergietest auf der Haut"
+      ],
+      "q": [
+        "dc_pricktest",
+        "katalog",
+        "pi_lungeninformationsdienst_ecab8a"
+      ]
+    },
+    {
+      "b": "Spezifisches IgE",
+      "k": "diagnostik",
+      "r": [
+        "allergie"
+      ],
+      "u": [
+        "RAST"
+      ],
+      "a": [
+        "sIgE"
+      ],
+      "q": [
+        "dc_spezifisches_ige"
+      ]
+    },
+    {
+      "b": "Gesamt-IgE",
+      "k": "diagnostik",
+      "r": [
+        "allergie"
+      ],
+      "u": [
+        "IgE"
+      ],
+      "q": [
+        "dc_gesamtige"
+      ]
+    },
+    {
+      "b": "Nasaler Provokationstest",
+      "k": "diagnostik",
+      "r": [
+        "allergie"
+      ],
+      "u": [
+        "Nasenprovokation"
+      ],
+      "q": [
+        "dc_nasaler_provokationstest"
+      ]
+    },
+    {
+      "b": "Spezifische Immuntherapie",
+      "k": "behandlung",
+      "r": [
+        "allergie"
+      ],
+      "u": [
+        "Hyposensibilisierung",
+        "Desensibilisierung",
+        "Allergie-Impfung"
+      ],
+      "a": [
+        "SIT",
+        "SCIT",
+        "SLIT",
+        "AIT"
+      ],
+      "q": [
+        "dc_spezifische_immuntherapie",
+        "pi_lungeninformationsdienst_37cc20"
+      ]
+    },
+    {
+      "b": "Antihistaminika",
+      "k": "medikament",
+      "r": [
+        "med",
+        "allergie"
+      ],
+      "u": [
+        "Allergietabletten",
+        "Antiallergikum"
+      ],
+      "q": [
+        "dc_antihistaminikum"
+      ]
+    },
+    {
+      "b": "Cetirizin",
+      "k": "medikament",
+      "r": [
+        "med",
+        "allergie"
+      ],
+      "u": [
+        "Zyrtec"
+      ],
+      "q": [
+        "dc_cetirizin",
+        "wp_cetirizin"
+      ]
+    },
+    {
+      "b": "Loratadin",
+      "k": "medikament",
+      "r": [
+        "med",
+        "allergie"
+      ],
+      "u": [
+        "Lisino"
+      ],
+      "q": [
+        "dc_loratadin",
+        "wp_loratadin"
+      ]
+    },
+    {
+      "b": "Desloratadin",
+      "k": "medikament",
+      "r": [
+        "med",
+        "allergie"
+      ],
+      "u": [
+        "Aerius"
+      ],
+      "q": [
+        "dc_desloratadin",
+        "wp_desloratadin"
+      ]
+    },
+    {
+      "b": "Levocetirizin",
+      "k": "medikament",
+      "r": [
+        "med",
+        "allergie"
+      ],
+      "u": [
+        "Xusal"
+      ],
+      "q": [
+        "dc_levocetirizin",
+        "wp_levocetirizin"
+      ]
+    },
+    {
+      "b": "Fexofenadin",
+      "k": "medikament",
+      "r": [
+        "med",
+        "allergie"
+      ],
+      "u": [
+        "Telfast"
+      ],
+      "q": [
+        "dc_fexofenadin",
+        "wp_fexofenadin"
+      ]
+    },
+    {
+      "b": "Bilastin",
+      "k": "medikament",
+      "r": [
+        "med",
+        "allergie"
+      ],
+      "u": [
+        "Bilaxten"
+      ],
+      "q": [
+        "dc_bilastin",
+        "wp_bilastin"
+      ]
+    },
+    {
+      "b": "Azelastin",
+      "k": "medikament",
+      "r": [
+        "med",
+        "allergie"
+      ],
+      "u": [
+        "Nasenspray",
+        "Allergodil"
+      ],
+      "q": [
+        "dc_azelastin",
+        "wp_azelastin"
+      ]
+    },
+    {
+      "b": "Azelastin/Fluticason",
+      "k": "medikament",
+      "r": [
+        "med",
+        "allergie"
+      ],
+      "u": [
+        "Dymista"
+      ],
+      "q": [
+        "dc_azelastin",
+        "wp_azelastin"
+      ]
+    },
+    {
+      "b": "Adrenalin-Autoinjektor",
+      "k": "medikament",
+      "r": [
+        "med",
+        "allergie"
+      ],
+      "u": [
+        "Notfallset",
+        "Adrenalin-Pen",
+        "Epipen",
+        "Fastjekt",
+        "Jext",
+        "Emerade",
+        "Anapen"
+      ],
+      "q": [
+        "wp_adrenalin"
+      ]
+    },
+    {
+      "b": "Obstruktive Schlafapnoe",
+      "k": "erkrankung",
+      "r": [
+        "schlaf"
+      ],
+      "u": [
+        "Schlafapnoe",
+        "Atemaussetzer im Schlaf",
+        "nächtliche Atemaussetzer"
+      ],
+      "a": [
+        "OSA",
+        "OSAS"
+      ],
+      "q": [
+        "dc_obstruktives_schlafapnoesyndrom",
+        "pi_gesund_9db127",
+        "pi_atemwegsliga_ebf298"
+      ]
+    },
+    {
+      "b": "Zentrale Schlafapnoe",
+      "k": "erkrankung",
+      "r": [
+        "schlaf"
+      ],
+      "u": [
+        "Cheyne-Stokes-Atmung"
+      ],
+      "a": [
+        "ZSA",
+        "CSA"
+      ],
+      "q": [
+        "dc_zentrale_schlafapnoe"
+      ]
+    },
+    {
+      "b": "Schnarchen",
+      "k": "symptom",
+      "r": [
+        "schlaf"
+      ],
+      "u": [
+        "Rhonchopathie"
+      ],
+      "q": [
+        "dc_schnarchen"
+      ]
+    },
+    {
+      "b": "Tagesmüdigkeit",
+      "k": "symptom",
+      "r": [
+        "schlaf"
+      ],
+      "u": [
+        "Tagesschläfrigkeit",
+        "Sekundenschlaf",
+        "Einnicken"
+      ],
+      "q": [
+        "dc_tagesmüdigkeit",
+        "pi_gesund_9db127"
+      ]
+    },
+    {
+      "b": "Epworth-Schläfrigkeitsskala",
+      "k": "befund",
+      "r": [
+        "schlaf"
+      ],
+      "u": [
+        "Epworth-Fragebogen"
+      ],
+      "a": [
+        "ESS"
+      ],
+      "q": [
+        "dc_epworth_sleepiness_scale"
+      ]
+    },
+    {
+      "b": "Polygraphie",
+      "k": "diagnostik",
+      "r": [
+        "schlaf"
+      ],
+      "u": [
+        "Polygraphie anlegen",
+        "Polygrafie",
+        "Schlafapnoe-Screening"
+      ],
+      "a": [
+        "PG"
+      ],
+      "q": [
+        "katalog"
+      ]
+    },
+    {
+      "b": "Polysomnographie",
+      "k": "diagnostik",
+      "r": [
+        "schlaf"
+      ],
+      "u": [
+        "Schlaflabor",
+        "Polysomnografie"
+      ],
+      "a": [
+        "PSG"
+      ],
+      "q": [
+        "dc_polysomnographie"
+      ]
+    },
+    {
+      "b": "Apnoe-Hypopnoe-Index",
+      "k": "befund",
+      "r": [
+        "schlaf"
+      ],
+      "u": [],
+      "a": [
+        "AHI"
+      ],
+      "q": [
+        "dc_apnoehypopnoeindex"
+      ]
+    },
+    {
+      "b": "Oxygen Desaturation Index",
+      "k": "befund",
+      "r": [
+        "schlaf"
+      ],
+      "u": [
+        "Entsättigungsindex"
+      ],
+      "a": [
+        "ODI"
+      ],
+      "q": [
+        "dc_entsättigungsindex"
+      ]
+    },
+    {
+      "b": "Apnoe",
+      "k": "befund",
+      "r": [
+        "schlaf"
+      ],
+      "u": [
+        "Atemaussetzer",
+        "Atemstillstand"
+      ],
+      "q": [
+        "dc_apnoe",
+        "pi_atemwegsliga_ebf298"
+      ]
+    },
+    {
+      "b": "Hypopnoe",
+      "k": "befund",
+      "r": [
+        "schlaf"
+      ],
+      "u": [
+        "flache Atmung"
+      ],
+      "q": [
+        "dc_hypopnoe",
+        "pi_atemwegsliga_ebf298"
+      ]
+    },
+    {
+      "b": "CPAP-Therapie",
+      "k": "behandlung",
+      "r": [
+        "schlaf"
+      ],
+      "u": [
+        "CPAP",
+        "CPAP-Befundbesprechung",
+        "Atemmaske",
+        "Schlafmaske",
+        "Maske"
+      ],
+      "a": [
+        "CPAP"
+      ],
+      "q": [
+        "dc_cpap",
+        "katalog",
+        "pi_lungeninformationsdienst_c5fce9"
+      ]
+    },
+    {
+      "b": "APAP",
+      "k": "behandlung",
+      "r": [
+        "schlaf"
+      ],
+      "u": [
+        "Auto-CPAP"
+      ],
+      "a": [
+        "APAP"
+      ],
+      "q": [
+        "dc_apap"
+      ]
+    },
+    {
+      "b": "BiPAP",
+      "k": "behandlung",
+      "r": [
+        "schlaf",
+        "copd"
+      ],
+      "u": [
+        "Bilevel"
+      ],
+      "a": [
+        "BiPAP",
+        "BPAP"
+      ],
+      "q": [
+        "dc_bipap"
+      ]
+    },
+    {
+      "b": "Adaptive Servoventilation",
+      "k": "behandlung",
+      "r": [
+        "schlaf"
+      ],
+      "u": [],
+      "a": [
+        "ASV"
+      ],
+      "q": [
+        "pi_lungeninformationsdienst_b11bda"
+      ]
+    },
+    {
+      "b": "Unterkieferprotrusionsschiene",
+      "k": "instrument",
+      "r": [
+        "schlaf"
+      ],
+      "u": [
+        "Schnarchschiene",
+        "Protrusionsschiene"
+      ],
+      "a": [
+        "UPS",
+        "UKPS"
+      ],
+      "q": [
+        "pi_lungeninformationsdienst_b11bda"
+      ]
+    },
+    {
+      "b": "Hypoglossusstimulation",
+      "k": "behandlung",
+      "r": [
+        "schlaf"
+      ],
+      "u": [
+        "Zungenschrittmacher"
+      ],
+      "q": [
+        "wp_schlafapnoesyndrom",
+        "pi_lungeninformationsdienst_b11bda"
+      ]
+    },
+    {
+      "b": "Obesitas-Hypoventilationssyndrom",
+      "k": "erkrankung",
+      "r": [
+        "schlaf"
+      ],
+      "u": [
+        "Pickwick-Syndrom"
+      ],
+      "a": [
+        "OHS"
+      ],
+      "q": [
+        "dc_obesitashypoventilationssyndrom"
+      ]
+    },
+    {
+      "b": "Röntgen-Thorax",
+      "k": "diagnostik",
+      "r": [
+        "bild"
+      ],
+      "u": [
+        "Lungenröntgen",
+        "Röntgen der Lunge",
+        "Thoraxröntgen",
+        "Röntgenbild der Lunge"
+      ],
+      "a": [
+        "Rö-Thorax",
+        "p.a."
+      ],
+      "q": [
+        "dc_röntgenthorax",
+        "pi_lungeninformationsdienst_91b70b"
+      ]
+    },
+    {
+      "b": "Computertomographie des Thorax",
+      "k": "diagnostik",
+      "r": [
+        "bild"
+      ],
+      "u": [
+        "CT-Thorax",
+        "Lungen-CT",
+        "CT der Lunge"
+      ],
+      "a": [
+        "CT-Thorax"
+      ],
+      "q": [
+        "dc_thoraxct",
+        "pi_lungeninformationsdienst_b6bd34"
+      ]
+    },
+    {
+      "b": "Hochauflösende Computertomographie",
+      "k": "diagnostik",
+      "r": [
+        "bild"
+      ],
+      "u": [],
+      "a": [
+        "HRCT"
+      ],
+      "q": [
+        "dc_hochauflösende_computertomographie"
+      ]
+    },
+    {
+      "b": "Low-Dose-CT",
+      "k": "diagnostik",
+      "r": [
+        "bild",
+        "praev"
+      ],
+      "u": [
+        "Niedrigdosis-CT"
+      ],
+      "a": [
+        "LDCT"
+      ],
+      "q": [
+        "dc_lowdosect"
+      ]
+    },
+    {
+      "b": "Positronen-Emissions-Tomographie",
+      "k": "diagnostik",
+      "r": [
+        "bild"
+      ],
+      "u": [
+        "PET-CT",
+        "PET"
+      ],
+      "a": [
+        "PET-CT"
+      ],
+      "q": [
+        "dc_positronenemissionstomographie",
+        "pi_gesund_cc84db"
+      ]
+    },
+    {
+      "b": "Thoraxsonographie",
+      "k": "diagnostik",
+      "r": [
+        "bild"
+      ],
+      "u": [
+        "Ultraschall der Lunge",
+        "Lungenultraschall"
+      ],
+      "q": [
+        "dc_thoraxsonographie"
+      ]
+    },
+    {
+      "b": "Lungenszintigraphie",
+      "k": "diagnostik",
+      "r": [
+        "bild"
+      ],
+      "u": [
+        "Szintigrafie",
+        "Ventilations-Perfusions-Szintigraphie"
+      ],
+      "a": [
+        "V/Q"
+      ],
+      "q": [
+        "dc_lungenszintigraphie"
+      ]
+    },
+    {
+      "b": "Lungenrundherd",
+      "k": "befund",
+      "r": [
+        "bild"
+      ],
+      "u": [
+        "Rundherd",
+        "Knoten in der Lunge",
+        "Schatten auf der Lunge",
+        "Rundherd-Abklärung"
+      ],
+      "a": [
+        "SPN"
+      ],
+      "q": [
+        "dc_lungenrundherd",
+        "pi_lungeninformationsdienst_278c7e"
+      ]
+    },
+    {
+      "b": "Milchglastrübung",
+      "k": "befund",
+      "r": [
+        "bild"
+      ],
+      "u": [
+        "Milchglas",
+        "Milchglasinfiltrat"
+      ],
+      "q": [
+        "dc_milchglastrübung"
+      ]
+    },
+    {
+      "b": "Infiltrat",
+      "k": "befund",
+      "r": [
+        "bild",
+        "infekt"
+      ],
+      "u": [
+        "Verschattung"
+      ],
+      "q": [
+        "dc_infiltrat"
+      ]
+    },
+    {
+      "b": "Atelektase",
+      "k": "befund",
+      "r": [
+        "bild"
+      ],
+      "u": [
+        "Minderbelüftung"
+      ],
+      "q": [
+        "dc_atelektase",
+        "pi_lungeninformationsdienst_eee6d1"
+      ]
+    },
+    {
+      "b": "Pleuraerguss",
+      "k": "befund",
+      "r": [
+        "bild"
+      ],
+      "u": [
+        "Wasser in der Lunge",
+        "Erguss"
+      ],
+      "q": [
+        "dc_pleuraerguss",
+        "pi_herzstiftung_ecbc00"
+      ]
+    },
+    {
+      "b": "Pneumothorax",
+      "k": "erkrankung",
+      "r": [
+        "bild"
+      ],
+      "u": [
+        "Lungenkollaps",
+        "zusammengefallene Lunge"
+      ],
+      "a": [
+        "Pneu"
+      ],
+      "q": [
+        "dc_pneumothorax",
+        "pi_lungeninformationsdienst_237f49"
+      ]
+    },
+    {
+      "b": "Lymphadenopathie",
+      "k": "befund",
+      "r": [
+        "bild"
+      ],
+      "u": [
+        "vergrößerte Lymphknoten",
+        "Lymphknotenschwellung"
+      ],
+      "q": [
+        "dc_lymphadenopathie"
+      ]
+    },
+    {
+      "b": "Bronchoskopie",
+      "k": "diagnostik",
+      "r": [
+        "bild"
+      ],
+      "u": [
+        "Bronchoskopie",
+        "Lungenspiegelung"
+      ],
+      "q": [
+        "dc_bronchoskopie",
+        "katalog",
+        "pi_lungeninformationsdienst_b7e371"
+      ]
+    },
+    {
+      "b": "Bronchoalveoläre Lavage",
+      "k": "diagnostik",
+      "r": [
+        "bild"
+      ],
+      "u": [
+        "Lungenspülung"
+      ],
+      "a": [
+        "BAL"
+      ],
+      "q": [
+        "dc_bronchoalveoläre_lavage"
+      ]
+    },
+    {
+      "b": "Endobronchialer Ultraschall",
+      "k": "diagnostik",
+      "r": [
+        "bild"
+      ],
+      "u": [],
+      "a": [
+        "EBUS",
+        "EBUS-TBNA"
+      ],
+      "q": [
+        "dc_endobronchialer_ultraschall"
+      ]
+    },
+    {
+      "b": "Pleurapunktion",
+      "k": "behandlung",
+      "r": [
+        "bild"
+      ],
+      "u": [
+        "Punktion"
+      ],
+      "q": [
+        "dc_pleurapunktion"
+      ]
+    },
+    {
+      "b": "Thorakoskopie",
+      "k": "diagnostik",
+      "r": [
+        "bild"
+      ],
+      "u": [
+        "Brustkorbspiegelung",
+        "VATS"
+      ],
+      "a": [
+        "VATS"
+      ],
+      "q": [
+        "dc_thorakoskopie",
+        "pi_lungeninformationsdienst_df1e3a"
+      ]
+    },
+    {
+      "b": "Pleurodese",
+      "k": "behandlung",
+      "r": [
+        "bild"
+      ],
+      "u": [
+        "Verklebung des Rippenfells"
+      ],
+      "q": [
+        "dc_pleurodese",
+        "pi_lungeninformationsdienst_df1e3a"
+      ]
+    },
+    {
+      "b": "Lungenkarzinom",
+      "k": "erkrankung",
+      "r": [
+        "bild"
+      ],
+      "u": [
+        "Lungenkrebs",
+        "Bronchialkarzinom",
+        "Lungentumor"
+      ],
+      "a": [
+        "BC",
+        "NSCLC",
+        "SCLC"
+      ],
+      "q": [
+        "dc_lungenkarzinom"
+      ]
+    },
+    {
+      "b": "Kleinzelliges Lungenkarzinom",
+      "k": "erkrankung",
+      "r": [
+        "bild"
+      ],
+      "u": [],
+      "a": [
+        "SCLC"
+      ],
+      "q": [
+        "dc_kleinzelliges_bronchialkarzinom"
+      ]
+    },
+    {
+      "b": "Nicht-kleinzelliges Lungenkarzinom",
+      "k": "erkrankung",
+      "r": [
+        "bild"
+      ],
+      "u": [],
+      "a": [
+        "NSCLC"
+      ],
+      "q": [
+        "dc_nichtkleinzelliges_bronchialkarzinom"
+      ]
+    },
+    {
+      "b": "Lungenkrebs-Früherkennung",
+      "k": "diagnostik",
+      "r": [
+        "praev",
+        "bild"
+      ],
+      "u": [
+        "Lungenkrebs-Screening",
+        "Früherkennung"
+      ],
+      "q": [
+        "dc_lungenkrebsscreening"
+      ]
+    },
+    {
+      "b": "Lungenmetastase",
+      "k": "erkrankung",
+      "r": [
+        "bild"
+      ],
+      "u": [
+        "Metastasen in der Lunge"
+      ],
+      "q": [
+        "dc_lungenmetastase",
+        "pi_lungeninformationsdienst_32abcf"
+      ]
+    },
+    {
+      "b": "Pleuramesotheliom",
+      "k": "erkrankung",
+      "r": [
+        "bild"
+      ],
+      "u": [
+        "Rippenfellkrebs",
+        "Mesotheliom"
+      ],
+      "q": [
+        "dc_pleuramesotheliom"
+      ]
+    },
+    {
+      "b": "Interstitielle Lungenerkrankung",
+      "k": "erkrankung",
+      "r": [
+        "bild"
+      ],
+      "u": [],
+      "a": [
+        "ILD",
+        "ILE"
+      ],
+      "q": [
+        "dc_interstitielle_lungenerkrankung"
+      ]
+    },
+    {
+      "b": "Lungenfibrose",
+      "k": "erkrankung",
+      "r": [
+        "bild"
+      ],
+      "u": [
+        "Vernarbung der Lunge",
+        "Lungenvernarbung"
+      ],
+      "q": [
+        "dc_lungenfibrose",
+        "pi_lungeninformationsdienst_74f0f7",
+        "pi_lungeninformationsdienst_a14b60"
+      ]
+    },
+    {
+      "b": "Idiopathische Lungenfibrose",
+      "k": "erkrankung",
+      "r": [
+        "bild"
+      ],
+      "u": [],
+      "a": [
+        "IPF"
+      ],
+      "q": [
+        "dc_idiopathische_lungenfibrose"
+      ]
+    },
+    {
+      "b": "Sarkoidose",
+      "k": "erkrankung",
+      "r": [
+        "bild"
+      ],
+      "u": [
+        "Morbus Boeck"
+      ],
+      "q": [
+        "dc_sarkoidose"
+      ]
+    },
+    {
+      "b": "Exogen-allergische Alveolitis",
+      "k": "erkrankung",
+      "r": [
+        "bild",
+        "allergie"
+      ],
+      "u": [
+        "Vogelhalterlunge",
+        "Farmerlunge",
+        "Befeuchterlunge"
+      ],
+      "a": [
+        "EAA"
+      ],
+      "q": [
+        "dc_exogenallergische_alveolitis"
+      ]
+    },
+    {
+      "b": "Pneumokoniose",
+      "k": "erkrankung",
+      "r": [
+        "bild"
+      ],
+      "u": [
+        "Staublunge"
+      ],
+      "q": [
+        "dc_pneumokoniose"
+      ]
+    },
+    {
+      "b": "Asbestose",
+      "k": "erkrankung",
+      "r": [
+        "bild"
+      ],
+      "u": [
+        "Asbestlunge"
+      ],
+      "q": [
+        "dc_asbestose",
+        "pi_lungeninformationsdienst_383f0f"
+      ]
+    },
+    {
+      "b": "Silikose",
+      "k": "erkrankung",
+      "r": [
+        "bild"
+      ],
+      "u": [
+        "Quarzstaublunge"
+      ],
+      "q": [
+        "dc_silikose"
+      ]
+    },
+    {
+      "b": "Pleuraplaques",
+      "k": "befund",
+      "r": [
+        "bild"
+      ],
+      "u": [],
+      "q": [
+        "dc_pleuraplaque"
+      ]
+    },
+    {
+      "b": "Lungenembolie",
+      "k": "erkrankung",
+      "r": [
+        "atem",
+        "bild"
+      ],
+      "u": [
+        "Lungenarterienembolie"
+      ],
+      "a": [
+        "LE",
+        "LAE"
+      ],
+      "q": [
+        "dc_lungenembolie"
+      ]
+    },
+    {
+      "b": "Pulmonale Hypertonie",
+      "k": "erkrankung",
+      "r": [
+        "atem"
+      ],
+      "u": [
+        "Lungenhochdruck"
+      ],
+      "a": [
+        "PH",
+        "PAH"
+      ],
+      "q": [
+        "dc_pulmonale_hypertonie"
+      ]
+    },
+    {
+      "b": "Chronisch thromboembolische pulmonale Hypertonie",
+      "k": "erkrankung",
+      "r": [
+        "atem"
+      ],
+      "u": [],
+      "a": [
+        "CTEPH"
+      ],
+      "q": [
+        "dc_chronisch_thromboembolische_pulmonale_hypertonie"
+      ]
+    },
+    {
+      "b": "Pneumonie",
+      "k": "erkrankung",
+      "r": [
+        "infekt"
+      ],
+      "u": [
+        "Lungenentzündung"
+      ],
+      "q": [
+        "dc_pneumonie"
+      ]
+    },
+    {
+      "b": "Ambulant erworbene Pneumonie",
+      "k": "erkrankung",
+      "r": [
+        "infekt"
+      ],
+      "u": [],
+      "a": [
+        "CAP"
+      ],
+      "q": [
+        "dc_ambulant_erworbene_pneumonie"
+      ]
+    },
+    {
+      "b": "CRB-65-Score",
+      "k": "befund",
+      "r": [
+        "infekt"
+      ],
+      "u": [],
+      "q": [
+        "dc_crb65"
+      ]
+    },
+    {
+      "b": "Akute Bronchitis",
+      "k": "erkrankung",
+      "r": [
+        "infekt"
+      ],
+      "u": [
+        "Bronchitis",
+        "Erkältungshusten"
+      ],
+      "q": [
+        "dc_akute_bronchitis"
+      ]
+    },
+    {
+      "b": "Influenza",
+      "k": "erkrankung",
+      "r": [
+        "infekt"
+      ],
+      "u": [
+        "Grippe",
+        "echte Grippe"
+      ],
+      "q": [
+        "dc_influenza",
+        "pi_herzstiftung_196835"
+      ]
+    },
+    {
+      "b": "COVID-19",
+      "k": "erkrankung",
+      "r": [
+        "infekt"
+      ],
+      "u": [
+        "Corona",
+        "Coronainfektion"
+      ],
+      "q": [
+        "dc_covid19",
+        "pi_herzstiftung_538f4d"
+      ]
+    },
+    {
+      "b": "Post-COVID-Syndrom",
+      "k": "erkrankung",
+      "r": [
+        "infekt"
+      ],
+      "u": [
+        "Long Covid",
+        "Post-Covid"
+      ],
+      "a": [
+        "PCS"
+      ],
+      "q": [
+        "dc_postcovidsyndrom"
+      ]
+    },
+    {
+      "b": "Fatigue",
+      "k": "symptom",
+      "r": [
+        "infekt"
+      ],
+      "u": [
+        "Erschöpfung"
+      ],
+      "q": [
+        "dc_fatigue"
+      ]
+    },
+    {
+      "b": "Respiratorisches Synzytial-Virus",
+      "k": "erkrankung",
+      "r": [
+        "infekt"
+      ],
+      "u": [],
+      "a": [
+        "RSV"
+      ],
+      "q": [
+        "dc_respiratorisches_synzytialvirus"
+      ]
+    },
+    {
+      "b": "Pertussis",
+      "k": "erkrankung",
+      "r": [
+        "infekt"
+      ],
+      "u": [
+        "Keuchhusten"
+      ],
+      "q": [
+        "dc_pertussis"
+      ]
+    },
+    {
+      "b": "Tuberkulose",
+      "k": "erkrankung",
+      "r": [
+        "infekt",
+        "bild"
+      ],
+      "u": [
+        "TBC",
+        "Schwindsucht"
+      ],
+      "a": [
+        "Tb",
+        "TBC"
+      ],
+      "q": [
+        "dc_tuberkulose"
+      ]
+    },
+    {
+      "b": "Interferon-Gamma-Release-Assay",
+      "k": "diagnostik",
+      "r": [
+        "infekt"
+      ],
+      "u": [
+        "Quantiferon"
+      ],
+      "a": [
+        "IGRA"
+      ],
+      "q": [
+        "dc_igra"
+      ]
+    },
+    {
+      "b": "Tuberkulin-Hauttest",
+      "k": "diagnostik",
+      "r": [
+        "infekt"
+      ],
+      "u": [
+        "Mendel-Mantoux-Test",
+        "Tine-Test"
+      ],
+      "q": [
+        "dc_tuberkulinhauttest",
+        "pi_lungeninformationsdienst_ae8f9c"
+      ]
+    },
+    {
+      "b": "Pleuritis",
+      "k": "erkrankung",
+      "r": [
+        "infekt"
+      ],
+      "u": [
+        "Rippenfellentzündung",
+        "Brustfellentzündung"
+      ],
+      "q": [
+        "dc_pleuritis"
+      ]
+    },
+    {
+      "b": "Pleuraempyem",
+      "k": "erkrankung",
+      "r": [
+        "infekt"
+      ],
+      "u": [],
+      "q": [
+        "dc_pleuraempyem"
+      ]
+    },
+    {
+      "b": "Lungenabszess",
+      "k": "erkrankung",
+      "r": [
+        "infekt"
+      ],
+      "u": [],
+      "q": [
+        "dc_lungenabszess"
+      ]
+    },
+    {
+      "b": "C-reaktives Protein",
+      "k": "diagnostik",
+      "r": [
+        "infekt"
+      ],
+      "u": [
+        "Entzündungswert"
+      ],
+      "a": [
+        "CRP"
+      ],
+      "q": [
+        "dc_creaktives_protein",
+        "pi_internistenimnetz_bfe84b"
+      ]
+    },
+    {
+      "b": "Procalcitonin",
+      "k": "diagnostik",
+      "r": [
+        "infekt"
+      ],
+      "u": [],
+      "a": [
+        "PCT"
+      ],
+      "q": [
+        "dc_procalcitonin"
+      ]
+    },
+    {
+      "b": "Sputumkultur",
+      "k": "diagnostik",
+      "r": [
+        "infekt"
+      ],
+      "u": [],
+      "q": [
+        "dc_sputumdiagnostik"
+      ]
+    },
+    {
+      "b": "Grippeimpfung",
+      "k": "behandlung",
+      "r": [
+        "infekt",
+        "praev"
+      ],
+      "u": [
+        "Influenza-Impfung",
+        "Grippeschutzimpfung"
+      ],
+      "q": [
+        "dc_grippeimpfung"
+      ]
+    },
+    {
+      "b": "Pneumokokken-Impfung",
+      "k": "behandlung",
+      "r": [
+        "infekt",
+        "praev"
+      ],
+      "u": [
+        "Prevenar",
+        "Pneumovax"
+      ],
+      "q": [
+        "dc_pneumokokkenimpfung",
+        "wp_pneumokokkenimpfstoff"
+      ]
+    },
+    {
+      "b": "Tabakentwöhnung",
+      "k": "behandlung",
+      "r": [
+        "praev"
+      ],
+      "u": [
+        "Raucherentwöhnung",
+        "Rauchstopp",
+        "mit dem Rauchen aufhören"
+      ],
+      "q": [
+        "dc_raucherentwöhnung",
+        "pi_herzstiftung_47e2a1"
+      ]
+    },
+    {
+      "b": "Nikotinabhängigkeit",
+      "k": "erkrankung",
+      "r": [
+        "praev"
+      ],
+      "u": [
+        "Rauchen",
+        "Raucher",
+        "Tabakabhängigkeit"
+      ],
+      "q": [
+        "dc_nikotinabhängigkeit",
+        "pi_herzstiftung_47e2a1"
+      ]
+    },
+    {
+      "b": "Packungsjahre",
+      "k": "befund",
+      "r": [
+        "praev"
+      ],
+      "u": [
+        "pack years"
+      ],
+      "a": [
+        "py"
+      ],
+      "q": [
+        "dc_packungsjahr",
+        "pi_lungeninformationsdienst_c96dbf"
+      ]
+    },
+    {
+      "b": "Fagerström-Test",
+      "k": "befund",
+      "r": [
+        "praev"
+      ],
+      "u": [
+        "Fagerström-Fragebogen"
+      ],
+      "q": [
+        "dc_fagerströmtest"
+      ]
+    },
+    {
+      "b": "CO-Messung",
+      "k": "diagnostik",
+      "r": [
+        "praev"
+      ],
+      "u": [],
+      "a": [
+        "CO"
+      ],
+      "q": [
+        "dc_kohlenmonoxid"
+      ]
+    },
+    {
+      "b": "E-Zigarette",
+      "k": "material",
+      "r": [
+        "praev"
+      ],
+      "u": [
+        "Dampfen",
+        "Vape"
+      ],
+      "q": [
+        "pi_gesund_10f88f"
+      ]
+    },
+    {
+      "b": "Passivrauchen",
+      "k": "befund",
+      "r": [
+        "praev"
+      ],
+      "u": [
+        "Passivrauch"
+      ],
+      "q": [
+        "dc_passivrauchen"
+      ]
+    },
+    {
+      "b": "Feinstaub",
+      "k": "befund",
+      "r": [
+        "praev"
+      ],
+      "u": [
+        "Luftverschmutzung"
+      ],
+      "q": [
+        "dc_feinstaub",
+        "pi_herzstiftung_e0eb6a"
+      ]
+    },
+    {
+      "b": "Berufskrankheit",
+      "k": "befund",
+      "r": [
+        "praev"
+      ],
+      "u": [],
+      "q": [
+        "dc_berufskrankheit"
+      ]
+    },
+    {
+      "b": "Zustand nach",
+      "k": "abkuerzung",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "Z. n."
+      ],
+      "a": [
+        "Z.n."
+      ],
+      "q": [
+        "dc_zustand_nach"
+      ]
+    },
+    {
+      "b": "Verdacht auf",
+      "k": "abkuerzung",
+      "r": [
+        "allg"
+      ],
+      "u": [],
+      "a": [
+        "V.a."
+      ],
+      "q": [
+        "dc_verdacht_auf"
+      ]
+    },
+    {
+      "b": "Ohne Befund",
+      "k": "abkuerzung",
+      "r": [
+        "allg"
+      ],
+      "u": [],
+      "a": [
+        "o.B."
+      ],
+      "q": [
+        "dc_ohne_befund"
+      ]
+    },
+    {
+      "b": "Vesikuläres Atemgeräusch",
+      "k": "befund",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "normales Atemgeräusch"
+      ],
+      "a": [
+        "VAG"
+      ],
+      "q": [
+        "dc_atemgeräusch"
+      ]
+    },
+    {
+      "b": "Abgeschwächtes Atemgeräusch",
+      "k": "befund",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "leises Atemgeräusch"
+      ],
+      "q": [
+        "dc_atemgeräusch"
+      ]
+    },
+    {
+      "b": "Klopfschall",
+      "k": "befund",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "Perkussion",
+        "sonorer Klopfschall",
+        "hypersonorer Klopfschall"
+      ],
+      "q": [
+        "dc_klopfschall"
+      ]
+    },
+    {
+      "b": "Beclometason/Formoterol/Glycopyrronium",
+      "k": "medikament",
+      "r": [
+        "med",
+        "copd"
+      ],
+      "u": [
+        "Triple",
+        "Trimbow"
+      ],
+      "a": [
+        "ICS/LABA/LAMA"
+      ],
+      "q": [
+        "dc_glycopyrroniumbromid",
+        "wp_glycopyrroniumbromid"
+      ]
+    }
+  ],
+  "praxissprache": {
+    "hinweis": "Wie in pneumologischen Praxen gesprochen wird: Lungenfunktionswerte als Kürzel („FEV1“, „FVC“, „Tiffeneau“, „RV“, „sRaw“), Stadien nach GOLD bzw. Asthmakontrolle, Inhalatoren mit Handelsnamen („Symbicort“, „Spiriva“, „Foster“), Sprays als „Bedarfsspray“ und „Kortisonspray“.",
+    "regeln": [
+      "Lungenfunktionskürzel werden buchstabiert: „F-E-V-eins“ (Einsekundenkapazität), „FVC“, „VC“, „PEF“ (Peak Flow), „RV“ (Residualvolumen), „TLC“, „ITGV“, „sRaw“, „DLCO“ (Diffusionskapazität), „FeNO“ („Fenno“).",
+      "Prozentangaben beziehen sich auf den Sollwert („FEV1 sechzig Prozent vom Soll“), Reversibilität in Prozent oder Milliliter nach Bronchospasmolyse.",
+      "Medikamentengruppen: „SABA“ (kurzwirksames Beta-2-Mimetikum, Bedarfsspray), „LABA“, „LAMA“, „ICS“ (inhalatives Kortison); Kombinationen „LABA/LAMA“, „ICS/LABA“, „Triple“.",
+      "Inhalatoren werden nach Gerät genannt: „Dosieraerosol“, „Pulverinhalator“, „Respimat“, „Turbohaler“, „Ellipta“, „Breezhaler“, „Spacer“.",
+      "Schlafmedizin: „AHI“ (Apnoe-Hypopnoe-Index pro Stunde), „ODI“, „PG“ (Polygraphie), „PSG“ (Polysomnographie), „CPAP/APAP/BiPAP“.",
+      "Rauchen in „py“ bzw. „pack years“ (Packungsjahre): „vierzig py“."
+    ],
+    "pruefaelle": [
+      {
+        "gesagt": "Lufu: FEV1 fünfundfünfzig Prozent vom Soll, Tiffeneau erniedrigt, nach Salbutamol keine relevante Reversibilität",
+        "gemeint": "Spirometrie: Einsekundenkapazität 55 % des Sollwerts, erniedrigter Tiffeneau-Index, im Bronchospasmolysetest keine relevante Reversibilität (obstruktive Ventilationsstörung)"
+      },
+      {
+        "gesagt": "COPD GOLD zwei, Spiolto weiter, Ventolin bei Bedarf",
+        "gemeint": "COPD Schweregrad GOLD 2; Fortführung Tiotropium/Olodaterol (Spiolto Respimat), Salbutamol als Bedarfsspray"
+      },
+      {
+        "gesagt": "Body: RV erhöht, Überblähung, sRaw erhöht",
+        "gemeint": "Bodyplethysmographie: Residualvolumen erhöht, Lungenüberblähung, erhöhter spezifischer Atemwegswiderstand"
+      },
+      {
+        "gesagt": "FeNO fünfzig, eosinophiles Asthma, ICS hochdosieren",
+        "gemeint": "Erhöhtes exhaliertes Stickstoffmonoxid (50 ppb), eosinophiles Asthma; inhalatives Kortison steigern"
+      },
+      {
+        "gesagt": "Asthma teilkontrolliert, ACT siebzehn, Inhalationstechnik am Turbohaler üben",
+        "gemeint": "Teilweise kontrolliertes Asthma, Asthma-Kontroll-Test 17 Punkte; Inhalationstechnik am Turbohaler schulen"
+      },
+      {
+        "gesagt": "Symbicort als MART",
+        "gemeint": "Budesonid/Formoterol als Erhaltungs- und Bedarfstherapie (ein Inhalator für beides)"
+      },
+      {
+        "gesagt": "PG: AHI zweiunddreißig, ODI dreißig, CPAP-Einleitung im Schlaflabor",
+        "gemeint": "Polygraphie: Apnoe-Hypopnoe-Index 32/h, Entsättigungsindex 30/h (schwere obstruktive Schlafapnoe); Einleitung einer CPAP-Therapie im Schlaflabor"
+      },
+      {
+        "gesagt": "Rundherd rechter Oberlappen acht Millimeter, Kontroll-CT in drei Monaten",
+        "gemeint": "Lungenrundherd im rechten Oberlappen, 8 mm; Verlaufskontrolle mit Computertomographie in drei Monaten"
+      },
+      {
+        "gesagt": "Raucher, vierzig py, Low-Dose-CT anbieten",
+        "gemeint": "Raucher mit 40 Packungsjahren; Lungenkrebs-Früherkennung mit Niedrigdosis-CT anbieten"
+      },
+      {
+        "gesagt": "Pricktest positiv auf Gräser und Birke, SIT empfohlen",
+        "gemeint": "Hauttest (Pricktest) positiv auf Gräser- und Birkenpollen; spezifische Immuntherapie (Hyposensibilisierung) empfohlen"
+      },
+      {
+        "gesagt": "Exazerbation, Pred-Stoß fünf Tage",
+        "gemeint": "Akute Verschlechterung (Exazerbation); Kortisonstoß mit Prednisolon über fünf Tage"
+      },
+      {
+        "gesagt": "BGA: pO2 erniedrigt, pCO2 normal, LTOT prüfen",
+        "gemeint": "Blutgasanalyse: Sauerstoffpartialdruck erniedrigt, Kohlendioxid normal; Langzeit-Sauerstofftherapie prüfen"
+      },
+      {
+        "gesagt": "Rö-Thorax p.a. und seitlich: Infiltrat links basal",
+        "gemeint": "Röntgenaufnahme des Brustkorbs von vorn und seitlich: Verschattung (Infiltrat) im linken Unterfeld"
+      },
+      {
+        "gesagt": "DLCO erniedrigt, HRCT veranlassen, Verdacht auf ILD",
+        "gemeint": "Diffusionskapazität vermindert; hochauflösende CT veranlassen bei Verdacht auf interstitielle Lungenerkrankung"
+      }
+    ]
+  }
+}

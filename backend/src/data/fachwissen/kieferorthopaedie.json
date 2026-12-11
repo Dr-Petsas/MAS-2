@@ -1,0 +1,4886 @@
+{
+  "specialtyKey": "kieferorthopaedie",
+  "specialtyNameDe": "Kieferorthopädie",
+  "version": 1,
+  "stand": "2026-12-09",
+  "hinweis": "Erster Stand. Einträge aus den genannten Quellen zusammengestellt; fachliche Durchsicht durch eine Kieferorthopädin/einen Kieferorthopäden steht aus. Keine Gebühren. BEMA-Kürzel nur zur Zuordnung (aus zahnmedizin.json bzw. BEMA-Kurzfassung).",
+  "quellen": {
+    "katalog": {
+      "titel": "Pickadoc Fachkatalog Kieferorthopädie (Besuchsgründe)",
+      "url": "docgendaweb/functions/src/data/landingpages-catalog/kieferorthopaedie.json"
+    },
+    "doccheck_kfo": {
+      "titel": "DocCheck Flexikon, Kieferorthopädie",
+      "url": "https://flexikon.doccheck.com/de/Kieferorthop%C3%A4die"
+    },
+    "doccheck_apparatur": {
+      "titel": "DocCheck Flexikon, Kieferorthopädische Apparatur",
+      "url": "https://flexikon.doccheck.com/de/Kieferorthop%C3%A4dische_Apparatur"
+    },
+    "doccheck_multibracket": {
+      "titel": "DocCheck Flexikon, Multibracketapparatur",
+      "url": "https://flexikon.doccheck.com/de/Multibracketapparatur"
+    },
+    "doccheck_aligner": {
+      "titel": "DocCheck Flexikon, Aligner",
+      "url": "https://flexikon.doccheck.com/de/Aligner"
+    },
+    "doccheck_angle": {
+      "titel": "DocCheck Flexikon, Angle-Klasse",
+      "url": "https://flexikon.doccheck.com/de/Angle-Klasse"
+    },
+    "doccheck_overjet": {
+      "titel": "DocCheck Flexikon, Sagittaler Überbiss (Overjet)",
+      "url": "https://flexikon.doccheck.com/de/Sagittaler_%C3%9Cberbiss"
+    },
+    "doccheck_kch": {
+      "titel": "DocCheck Flexikon, Kategorie Kieferchirurgie (u. a. FRS, SNA/SNB/ANB, Progenie, Mikrogenie, Zahnretention, LKG-Spalte)",
+      "url": "https://flexikon.doccheck.com/de/Kategorie:Kieferchirurgie"
+    },
+    "doccheck_zm": {
+      "titel": "DocCheck Flexikon, Kategorie Zahnmedizin",
+      "url": "https://flexikon.doccheck.com/de/Kategorie:Zahnmedizin"
+    },
+    "doccheck_ortho": {
+      "titel": "DocCheck Flexikon, Orthognathische Chirurgie",
+      "url": "https://flexikon.doccheck.com/de/Orthognathische_Chirurgie"
+    },
+    "doccheck_ibuprofen": {
+      "titel": "DocCheck Flexikon, Ibuprofen",
+      "url": "https://flexikon.doccheck.com/de/Ibuprofen"
+    },
+    "doccheck_paracetamol": {
+      "titel": "DocCheck Flexikon, Paracetamol",
+      "url": "https://flexikon.doccheck.com/de/Paracetamol"
+    },
+    "mobil_kig": {
+      "titel": "BKK Mobil, Kieferorthopädische Indikationsgruppen (KIG) – Tabelle",
+      "url": "https://www.mobil-krankenkasse.de/leistungen-und-vorteile/zahnbehandlungen/kieferorthopaedische-behandlung/kieferorthopaedische-indikationsgruppen.html"
+    },
+    "zahnrat104": {
+      "titel": "ZahnRat 104 „Schiefe Zähne – was nun?“ (LZK Sachsen/Brandenburg/Thüringen, ZÄK Sachsen-Anhalt, 2020)",
+      "url": "https://www.lzkth.de/fileadmin/user_upload/ZahnRat/ZahnRat104_web.pdf"
+    },
+    "awmf_kfo_p": {
+      "titel": "AWMF 083-038, S3-Leitlinie Ideale Behandlungszeitpunkte kieferorthopädischer Anomalien, Patientenversion (DGKFO/DGZMK 2021)",
+      "url": "https://register.awmf.org/assets/guidelines/083-038p_S3_Ideale-Behandlungszeitpunkte-kieferorthopaedischer-Anomalien_2021-12.pdf"
+    },
+    "gesund_bund": {
+      "titel": "gesund.bund.de, Zahn- und Kieferfehlstellungen",
+      "url": "https://gesund.bund.de/zahn-und-kieferfehlstellungen"
+    },
+    "tk_kfo": {
+      "titel": "Techniker Krankenkasse, Kieferorthopädie bei Kindern",
+      "url": "https://www.tk.de/techniker/krankheit-und-behandlungen/erkrankungen/behandlungen-und-medizin/zaehne-und-kieferorthopaedie/kieferorthopaedie/kieferorthopaedie-bei-kindern-2088570"
+    },
+    "hd_dysgnathie": {
+      "titel": "Universitätsklinikum Heidelberg, Patienteninformation Dysgnathie (2015)",
+      "url": "https://www.klinikum.uni-heidelberg.de/fileadmin/mzk/mkg/pdf/150910MZK_BR_SF_Dysgnathie_ID12270_neu.pdf"
+    },
+    "ukd_dysgnathie": {
+      "titel": "Universitätsklinikum Düsseldorf, Patienteninformation Dysgnathiechirurgie",
+      "url": "https://uniklinik-duesseldorf.de/fileadmin/Fuer-Patienten-und-Besucher/Kliniken-Zentren-Institute/Kliniken/Klinik_fuer_Mund_Kiefer_und_Plastische_Gesichtschirurgie/Downloads/Broschuere_Dysgnathie_01.compressed.pdf"
+    },
+    "dgmkg": {
+      "titel": "DGMKG, Patientenbroschüre „Es geht um Ihr Gesicht“",
+      "url": "https://www.klinikum.uni-heidelberg.de/fileadmin/mzk/mkg/pdf/DGMKG_Patientenbroschuere.pdf"
+    },
+    "opjournal_dysg": {
+      "titel": "OP-Journal 2011; 27(3): 200–221, Dysgnathiechirurgie (BSSO, Le-Fort-I-Osteotomie)",
+      "url": "https://thieme-connect.de/products/ejournals/abstract/10.1055/s-0031-1280410"
+    },
+    "wiki_overjet": {
+      "titel": "Wikipedia (en), Overjet (ergänzend: Overjet/Overbite)",
+      "url": "https://en.wikipedia.org/wiki/Overjet"
+    },
+    "kzbv_bema_kurz": {
+      "titel": "KZBV, BEMA Kurzfassung Stand 01.01.2026",
+      "url": "https://www.kzbv.de/wp-content/uploads/KZBV_BEMA_Kurzfassung_2026-01-01.pdf"
+    }
+  },
+  "bereiche": {
+    "befund": "Erstberatung / Befund",
+    "kinder": "Kinder- und Jugend-KFO",
+    "erw": "Erwachsenen-KFO",
+    "aligner": "Aligner-Therapie",
+    "fest": "Festsitzende Apparaturen",
+    "heraus": "Herausnehmbare Apparaturen",
+    "retention": "Retainer / Stabilisierung",
+    "kontrolle": "Kontrolltermine",
+    "notfall": "Reparatur / Notfall",
+    "diag": "Abformung / Scan / Diagnostik",
+    "kig": "KIG und Anomalien",
+    "anat": "Anatomie und Gebissentwicklung",
+    "pro": "Mundhygiene bei Spange",
+    "allg": "Allgemein und Medikamente"
+  },
+  "eintraege": [
+    {
+      "b": "Kieferorthopädische Erstberatung",
+      "k": "behandlung",
+      "r": [
+        "befund"
+      ],
+      "u": [
+        "Erstberatung",
+        "Erstberatung Zahnfehlstellung",
+        "Beratung beim Kieferorthopäden",
+        "erster Termin beim Kieferorthopäden"
+      ],
+      "q": [
+        "katalog",
+        "zahnrat104"
+      ]
+    },
+    {
+      "b": "Kieferorthopädischer Befund",
+      "k": "diagnostik",
+      "r": [
+        "befund"
+      ],
+      "u": [
+        "KFO-Befund",
+        "Befundaufnahme",
+        "Untersuchung beim Kieferorthopäden"
+      ],
+      "q": [
+        "katalog",
+        "zahnrat104"
+      ]
+    },
+    {
+      "b": "Zweitmeinung zum Behandlungsplan",
+      "k": "behandlung",
+      "r": [
+        "befund"
+      ],
+      "u": [
+        "Zweitmeinung",
+        "zweite Meinung zum Plan"
+      ],
+      "q": [
+        "katalog"
+      ]
+    },
+    {
+      "b": "Kostenplanbesprechung",
+      "k": "behandlung",
+      "r": [
+        "befund"
+      ],
+      "u": [
+        "Kostenplan besprechen",
+        "Plan besprechen",
+        "Besprechung der Befunde und Behandlungspläne"
+      ],
+      "q": [
+        "katalog",
+        "zahnrat104"
+      ]
+    },
+    {
+      "b": "Kieferorthopädische Frühbehandlung bei Kreuzbiss",
+      "k": "behandlung",
+      "r": [
+        "kinder",
+        "kig"
+      ],
+      "u": [
+        "Frühbehandlung Kreuzbiss",
+        "Kreuzbiss früh behandeln"
+      ],
+      "q": [
+        "katalog",
+        "awmf_kfo_p"
+      ]
+    },
+    {
+      "b": "Wachstumsanalyse",
+      "k": "diagnostik",
+      "r": [
+        "kinder",
+        "diag"
+      ],
+      "u": [
+        "Wachstumsanalyse Kind",
+        "wie viel Wachstum noch kommt",
+        "skelettales Alter bestimmen"
+      ],
+      "q": [
+        "katalog",
+        "zahnrat104"
+      ]
+    },
+    {
+      "b": "Behandlungsbeginn Jugendbehandlung",
+      "k": "behandlung",
+      "r": [
+        "kinder"
+      ],
+      "u": [
+        "Starttermin",
+        "Jugendbehandlung Start",
+        "Behandlungsbeginn"
+      ],
+      "q": [
+        "katalog"
+      ]
+    },
+    {
+      "b": "Kontrolltermin in der aktiven Behandlung",
+      "k": "behandlung",
+      "r": [
+        "kinder",
+        "kontrolle"
+      ],
+      "u": [
+        "Kontrolltermin",
+        "Kontrolle aktive Behandlung"
+      ],
+      "q": [
+        "katalog"
+      ]
+    },
+    {
+      "b": "Erwachsenenberatung Zahnstellung",
+      "k": "behandlung",
+      "r": [
+        "erw"
+      ],
+      "u": [
+        "Beratung für Erwachsene",
+        "Zahnspange als Erwachsener"
+      ],
+      "q": [
+        "katalog"
+      ]
+    },
+    {
+      "b": "Ästhetische Zahnkorrektur bei Erwachsenen",
+      "k": "behandlung",
+      "r": [
+        "erw"
+      ],
+      "u": [
+        "ästhetische Korrektur",
+        "Zähne gerade machen",
+        "schiefe Zähne korrigieren"
+      ],
+      "q": [
+        "katalog"
+      ]
+    },
+    {
+      "b": "Präprothetische Kieferorthopädie",
+      "k": "behandlung",
+      "r": [
+        "erw"
+      ],
+      "u": [
+        "präprothetische Zahnbewegung",
+        "Zähne vor dem Zahnersatz ausrichten"
+      ],
+      "q": [
+        "katalog"
+      ]
+    },
+    {
+      "b": "Erwachsenenbehandlung im Verlauf",
+      "k": "behandlung",
+      "r": [
+        "erw",
+        "kontrolle"
+      ],
+      "u": [
+        "Verlaufstermin Erwachsenenbehandlung"
+      ],
+      "q": [
+        "katalog"
+      ]
+    },
+    {
+      "b": "Aligner-Beratung",
+      "k": "behandlung",
+      "r": [
+        "aligner"
+      ],
+      "u": [
+        "Beratung durchsichtige Schienen",
+        "Beratung unsichtbare Zahnspange"
+      ],
+      "q": [
+        "katalog",
+        "doccheck_aligner"
+      ]
+    },
+    {
+      "b": "Aligner-Scan und Planung",
+      "k": "diagnostik",
+      "r": [
+        "aligner",
+        "diag"
+      ],
+      "u": [
+        "Scan für die Schienen",
+        "Schienenplanung",
+        "Planung am Computer"
+      ],
+      "q": [
+        "katalog",
+        "doccheck_aligner"
+      ]
+    },
+    {
+      "b": "Aligner-Ausgabe",
+      "k": "behandlung",
+      "r": [
+        "aligner"
+      ],
+      "u": [
+        "Schienen abholen",
+        "erste Schienen bekommen",
+        "Ausgabe der Aligner"
+      ],
+      "q": [
+        "katalog"
+      ]
+    },
+    {
+      "b": "Aligner-Kontrolle",
+      "k": "behandlung",
+      "r": [
+        "aligner",
+        "kontrolle"
+      ],
+      "u": [
+        "Schienenkontrolle",
+        "Kontrolle Aligner"
+      ],
+      "q": [
+        "katalog"
+      ]
+    },
+    {
+      "b": "Bracket-Eingliederung",
+      "k": "behandlung",
+      "r": [
+        "fest"
+      ],
+      "u": [
+        "Brackets kleben",
+        "feste Spange einsetzen",
+        "Bebänderung",
+        "Spange reinmachen"
+      ],
+      "a": [
+        "126a",
+        "126b"
+      ],
+      "q": [
+        "katalog",
+        "ukd_dysgnathie",
+        "kzbv_bema_kurz"
+      ]
+    },
+    {
+      "b": "Bogenwechsel",
+      "k": "behandlung",
+      "r": [
+        "fest"
+      ],
+      "u": [
+        "Draht wechseln",
+        "neuer Draht",
+        "neuer Bogen"
+      ],
+      "q": [
+        "katalog",
+        "doccheck_multibracket"
+      ]
+    },
+    {
+      "b": "Bracket-Kontrolle",
+      "k": "behandlung",
+      "r": [
+        "fest",
+        "kontrolle"
+      ],
+      "u": [
+        "Kontrolle feste Spange",
+        "Spangenkontrolle"
+      ],
+      "q": [
+        "katalog"
+      ]
+    },
+    {
+      "b": "Multiband-Entfernung",
+      "k": "behandlung",
+      "r": [
+        "fest"
+      ],
+      "u": [
+        "Spange abnehmen",
+        "Brackets entfernen",
+        "feste Spange raus",
+        "Entbänderung"
+      ],
+      "a": [
+        "126d"
+      ],
+      "q": [
+        "katalog",
+        "kzbv_bema_kurz"
+      ]
+    },
+    {
+      "b": "Eingliederung einer herausnehmbaren Spange",
+      "k": "behandlung",
+      "r": [
+        "heraus"
+      ],
+      "u": [
+        "lose Spange einsetzen",
+        "herausnehmbare Spange abholen"
+      ],
+      "q": [
+        "katalog",
+        "zahnrat104"
+      ]
+    },
+    {
+      "b": "Aktivator-Kontrolle",
+      "k": "behandlung",
+      "r": [
+        "heraus",
+        "kontrolle"
+      ],
+      "u": [
+        "Kontrolle Aktivator"
+      ],
+      "q": [
+        "katalog",
+        "doccheck_apparatur"
+      ]
+    },
+    {
+      "b": "Plattenapparatur nachstellen",
+      "k": "behandlung",
+      "r": [
+        "heraus"
+      ],
+      "u": [
+        "Platte nachstellen",
+        "Spange nachstellen",
+        "Schraube nachstellen"
+      ],
+      "q": [
+        "katalog",
+        "doccheck_apparatur"
+      ]
+    },
+    {
+      "b": "Abformung für herausnehmbare Spange",
+      "k": "behandlung",
+      "r": [
+        "heraus",
+        "diag"
+      ],
+      "u": [
+        "Abdruck für die lose Spange"
+      ],
+      "q": [
+        "katalog"
+      ]
+    },
+    {
+      "b": "Retainer einsetzen",
+      "k": "behandlung",
+      "r": [
+        "retention"
+      ],
+      "u": [
+        "Retainer kleben",
+        "Retainer bekommen"
+      ],
+      "q": [
+        "katalog"
+      ]
+    },
+    {
+      "b": "Retainerkontrolle",
+      "k": "behandlung",
+      "r": [
+        "retention",
+        "kontrolle"
+      ],
+      "u": [
+        "Kontrolle Retainer"
+      ],
+      "q": [
+        "katalog"
+      ]
+    },
+    {
+      "b": "Retainer-Reparatur",
+      "k": "behandlung",
+      "r": [
+        "retention",
+        "notfall"
+      ],
+      "u": [
+        "Retainer reparieren",
+        "Retainer neu kleben"
+      ],
+      "q": [
+        "katalog"
+      ]
+    },
+    {
+      "b": "Stabilisierungsschiene anpassen",
+      "k": "behandlung",
+      "r": [
+        "retention"
+      ],
+      "u": [
+        "Stabilisierungsschiene",
+        "Schiene zum Halten anpassen"
+      ],
+      "q": [
+        "katalog"
+      ]
+    },
+    {
+      "b": "Kurzkontrolle",
+      "k": "behandlung",
+      "r": [
+        "kontrolle"
+      ],
+      "u": [
+        "kurze Kontrolle",
+        "Kurzkontrolle Behandlung"
+      ],
+      "q": [
+        "katalog"
+      ]
+    },
+    {
+      "b": "Verlaufskontrolle mit Fotodokumentation",
+      "k": "behandlung",
+      "r": [
+        "kontrolle",
+        "diag"
+      ],
+      "u": [
+        "Verlaufskontrolle mit Foto",
+        "Fotos zur Kontrolle"
+      ],
+      "q": [
+        "katalog"
+      ]
+    },
+    {
+      "b": "Abschlusskontrolle",
+      "k": "behandlung",
+      "r": [
+        "kontrolle"
+      ],
+      "u": [
+        "Abschlusstermin",
+        "letzte Kontrolle"
+      ],
+      "q": [
+        "katalog"
+      ]
+    },
+    {
+      "b": "Jahreskontrolle nach Therapie",
+      "k": "behandlung",
+      "r": [
+        "kontrolle",
+        "retention"
+      ],
+      "u": [
+        "Jahreskontrolle",
+        "Kontrolle ein Jahr danach"
+      ],
+      "q": [
+        "katalog"
+      ]
+    },
+    {
+      "b": "Loses Bracket",
+      "k": "befund",
+      "r": [
+        "notfall",
+        "fest"
+      ],
+      "u": [
+        "Bracket ab",
+        "Bracket lose",
+        "Bracket abgegangen",
+        "loses Bracket reparieren"
+      ],
+      "q": [
+        "katalog"
+      ]
+    },
+    {
+      "b": "Stechender Draht",
+      "k": "symptom",
+      "r": [
+        "notfall",
+        "fest"
+      ],
+      "u": [
+        "Draht sticht",
+        "Draht pikst",
+        "Draht steht raus"
+      ],
+      "q": [
+        "katalog"
+      ]
+    },
+    {
+      "b": "Defekte Spange",
+      "k": "befund",
+      "r": [
+        "notfall",
+        "heraus"
+      ],
+      "u": [
+        "Spange kaputt",
+        "Spange gebrochen",
+        "defekte Spange reparieren"
+      ],
+      "q": [
+        "katalog"
+      ]
+    },
+    {
+      "b": "Gelöster Retainer",
+      "k": "befund",
+      "r": [
+        "notfall",
+        "retention"
+      ],
+      "u": [
+        "Retainer ab",
+        "Retainer gelöst",
+        "Draht hinten hat sich gelöst"
+      ],
+      "q": [
+        "katalog"
+      ]
+    },
+    {
+      "b": "Intraoralscan",
+      "k": "diagnostik",
+      "r": [
+        "diag",
+        "aligner"
+      ],
+      "u": [
+        "Scan",
+        "digitaler Abdruck",
+        "digitaler Zahnabdruck",
+        "Scanner"
+      ],
+      "q": [
+        "katalog",
+        "gesund_bund"
+      ]
+    },
+    {
+      "b": "Abformung von Ober- und Unterkiefer",
+      "k": "diagnostik",
+      "r": [
+        "diag"
+      ],
+      "u": [
+        "Abdruck",
+        "Abdrücke nehmen",
+        "Zahnabdruck",
+        "Abdruck oben und unten"
+      ],
+      "q": [
+        "katalog",
+        "zahnrat104",
+        "gesund_bund"
+      ]
+    },
+    {
+      "b": "Fotostatus",
+      "k": "diagnostik",
+      "r": [
+        "diag"
+      ],
+      "u": [
+        "Fotos",
+        "Gesichtsfotos von vorne und von der Seite",
+        "Fotos von den Zähnen"
+      ],
+      "q": [
+        "katalog",
+        "zahnrat104"
+      ]
+    },
+    {
+      "b": "Röntgenanalyse und Diagnostik",
+      "k": "diagnostik",
+      "r": [
+        "diag"
+      ],
+      "u": [
+        "Röntgenauswertung",
+        "Röntgenbilder auswerten"
+      ],
+      "q": [
+        "katalog",
+        "zahnrat104"
+      ]
+    },
+    {
+      "b": "Kieferorthopädie",
+      "k": "abkuerzung",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "KFO",
+        "Zahnspange",
+        "Kieferorthopäde"
+      ],
+      "a": [
+        "KFO"
+      ],
+      "q": [
+        "doccheck_kfo"
+      ]
+    },
+    {
+      "b": "Kieferorthopädische Untersuchung",
+      "k": "diagnostik",
+      "r": [
+        "befund"
+      ],
+      "u": [
+        "Untersuchung",
+        "eingehende Untersuchung"
+      ],
+      "a": [
+        "01k"
+      ],
+      "q": [
+        "kzbv_bema_kurz",
+        "zahnrat104"
+      ]
+    },
+    {
+      "b": "Kieferorthopädische Behandlungsplanung",
+      "k": "befund",
+      "r": [
+        "befund"
+      ],
+      "u": [
+        "Behandlungsplan",
+        "KFO-Plan",
+        "Plan für die Krankenkasse",
+        "Plan einreichen"
+      ],
+      "a": [
+        "5"
+      ],
+      "q": [
+        "kzbv_bema_kurz",
+        "zahnrat104"
+      ]
+    },
+    {
+      "b": "Genehmigung des Behandlungsplans",
+      "k": "befund",
+      "r": [
+        "befund"
+      ],
+      "u": [
+        "Plan ist genehmigt",
+        "Kasse hat genehmigt",
+        "Genehmigung"
+      ],
+      "q": [
+        "zahnrat104"
+      ]
+    },
+    {
+      "b": "Eigenanteil",
+      "k": "abkuerzung",
+      "r": [
+        "befund"
+      ],
+      "u": [
+        "Eigenanteil",
+        "Eigenanteil zurückbekommen"
+      ],
+      "q": [
+        "zahnrat104"
+      ]
+    },
+    {
+      "b": "Abschlussbescheinigung",
+      "k": "abkuerzung",
+      "r": [
+        "befund",
+        "kontrolle"
+      ],
+      "u": [
+        "Bescheinigung für die Krankenkasse",
+        "Abschlussbescheinigung"
+      ],
+      "q": [
+        "zahnrat104"
+      ]
+    },
+    {
+      "b": "Quartalsrechnung",
+      "k": "abkuerzung",
+      "r": [
+        "befund"
+      ],
+      "u": [
+        "Rechnung pro Quartal",
+        "Quartalsrechnung"
+      ],
+      "q": [
+        "zahnrat104"
+      ]
+    },
+    {
+      "b": "Mehrleistungen",
+      "k": "abkuerzung",
+      "r": [
+        "befund",
+        "fest"
+      ],
+      "u": [
+        "Zusatzleistungen",
+        "privat bezahlte Extras",
+        "Komfortbehandlung"
+      ],
+      "q": [
+        "zahnrat104"
+      ]
+    },
+    {
+      "b": "Zuzahlungsfreie Kassenbehandlung",
+      "k": "abkuerzung",
+      "r": [
+        "befund"
+      ],
+      "u": [
+        "Kassenbehandlung",
+        "ohne Zuzahlung"
+      ],
+      "q": [
+        "zahnrat104"
+      ]
+    },
+    {
+      "b": "Behandlungsdauer",
+      "k": "abkuerzung",
+      "r": [
+        "befund"
+      ],
+      "u": [
+        "sechs Quartale",
+        "16 Quartale",
+        "vier Jahre",
+        "eineinhalb Jahre Frühbehandlung"
+      ],
+      "q": [
+        "zahnrat104"
+      ]
+    },
+    {
+      "b": "Fachzahnarzt für Kieferorthopädie",
+      "k": "abkuerzung",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "Kieferorthopäde",
+        "Kieferorthopädin",
+        "KFO-Praxis"
+      ],
+      "q": [
+        "zahnrat104"
+      ]
+    },
+    {
+      "b": "Kieferorthopädisch tätiger Zahnarzt",
+      "k": "abkuerzung",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "Zahnarzt, der Spangen macht"
+      ],
+      "q": [
+        "zahnrat104"
+      ]
+    },
+    {
+      "b": "Aufklärung der Eltern",
+      "k": "behandlung",
+      "r": [
+        "befund",
+        "kinder"
+      ],
+      "u": [
+        "Aufklärung",
+        "Gespräch mit den Eltern",
+        "Erziehungsberechtigte"
+      ],
+      "q": [
+        "zahnrat104"
+      ]
+    },
+    {
+      "b": "Mundgesundheitsbezogene Lebensqualität",
+      "k": "abkuerzung",
+      "r": [
+        "befund"
+      ],
+      "u": [
+        "Lebensqualität"
+      ],
+      "a": [
+        "MLQ"
+      ],
+      "q": [
+        "awmf_kfo_p"
+      ]
+    },
+    {
+      "b": "Kieferorthopädische Indikationsgruppen",
+      "k": "abkuerzung",
+      "r": [
+        "kig",
+        "befund"
+      ],
+      "u": [
+        "KIG",
+        "KIG-Einstufung",
+        "KIG-Stufe",
+        "Einstufung"
+      ],
+      "a": [
+        "KIG"
+      ],
+      "q": [
+        "mobil_kig",
+        "zahnrat104"
+      ]
+    },
+    {
+      "b": "Behandlungsbedarfsgrad",
+      "k": "befund",
+      "r": [
+        "kig"
+      ],
+      "u": [
+        "Grad 1 bis 5",
+        "KIG 3",
+        "KIG 4",
+        "KIG 5",
+        "Schweregrad"
+      ],
+      "a": [
+        "KIG 1",
+        "KIG 2",
+        "KIG 3",
+        "KIG 4",
+        "KIG 5"
+      ],
+      "q": [
+        "mobil_kig",
+        "zahnrat104"
+      ]
+    },
+    {
+      "b": "KIG A – Entwicklungsstörung im Kiefer-Gesichtsbereich",
+      "k": "abkuerzung",
+      "r": [
+        "kig"
+      ],
+      "u": [
+        "Lippen-Kiefer-Gaumenspalte",
+        "Spalte",
+        "A5"
+      ],
+      "a": [
+        "A5"
+      ],
+      "q": [
+        "mobil_kig",
+        "zahnrat104"
+      ]
+    },
+    {
+      "b": "KIG U – Zahnunterzahl",
+      "k": "abkuerzung",
+      "r": [
+        "kig"
+      ],
+      "u": [
+        "Zahn nicht angelegt",
+        "Zahnunterzahl",
+        "U4"
+      ],
+      "a": [
+        "U4"
+      ],
+      "q": [
+        "mobil_kig",
+        "zahnrat104"
+      ]
+    },
+    {
+      "b": "KIG S – Durchbruchsstörung",
+      "k": "abkuerzung",
+      "r": [
+        "kig"
+      ],
+      "u": [
+        "Durchbruchstörung",
+        "Zahn bricht an falscher Position oder gar nicht durch",
+        "S4",
+        "S5"
+      ],
+      "a": [
+        "S4",
+        "S5"
+      ],
+      "q": [
+        "mobil_kig",
+        "zahnrat104"
+      ]
+    },
+    {
+      "b": "KIG D – Distale Bisslage",
+      "k": "abkuerzung",
+      "r": [
+        "kig"
+      ],
+      "u": [
+        "große Schneidezahnstufe",
+        "obere Schneidezähne stehen zu weit vor",
+        "Rücklage",
+        "D4",
+        "D5"
+      ],
+      "a": [
+        "D1",
+        "D2",
+        "D4",
+        "D5"
+      ],
+      "q": [
+        "mobil_kig",
+        "zahnrat104"
+      ]
+    },
+    {
+      "b": "KIG M – Mesiale Bisslage",
+      "k": "abkuerzung",
+      "r": [
+        "kig"
+      ],
+      "u": [
+        "umgekehrte Schneidezahnstufe",
+        "untere Schneidezähne stehen vor den oberen",
+        "vorstehender Unterkiefer",
+        "M4",
+        "M5"
+      ],
+      "a": [
+        "M4",
+        "M5"
+      ],
+      "q": [
+        "mobil_kig",
+        "zahnrat104"
+      ]
+    },
+    {
+      "b": "KIG O – Offener Biss",
+      "k": "abkuerzung",
+      "r": [
+        "kig"
+      ],
+      "u": [
+        "offener Biss",
+        "fehlender Kontakt der Schneidezähne",
+        "O3",
+        "O4",
+        "O5"
+      ],
+      "a": [
+        "O1",
+        "O2",
+        "O3",
+        "O4",
+        "O5"
+      ],
+      "q": [
+        "mobil_kig",
+        "zahnrat104"
+      ]
+    },
+    {
+      "b": "KIG T – Tiefer Biss",
+      "k": "abkuerzung",
+      "r": [
+        "kig"
+      ],
+      "u": [
+        "tiefer Biss",
+        "obere Schneidezähne überdecken die unteren zu weit",
+        "Tiefbiss mit Gingivakontakt",
+        "T3"
+      ],
+      "a": [
+        "T3"
+      ],
+      "q": [
+        "mobil_kig",
+        "zahnrat104"
+      ]
+    },
+    {
+      "b": "KIG B – Bukkal- oder Lingualokklusion",
+      "k": "abkuerzung",
+      "r": [
+        "kig"
+      ],
+      "u": [
+        "seitlicher Vorbeibiss",
+        "Backenzähne beißen aneinander vorbei",
+        "B4"
+      ],
+      "a": [
+        "B4"
+      ],
+      "q": [
+        "mobil_kig",
+        "zahnrat104"
+      ]
+    },
+    {
+      "b": "KIG K – Kreuzbiss / Kieferbreitenabweichung",
+      "k": "abkuerzung",
+      "r": [
+        "kig"
+      ],
+      "u": [
+        "Kreuzbiss",
+        "Backenzähne beißen falsch aufeinander",
+        "K3",
+        "K4"
+      ],
+      "a": [
+        "K1",
+        "K2",
+        "K3",
+        "K4"
+      ],
+      "q": [
+        "mobil_kig",
+        "zahnrat104"
+      ]
+    },
+    {
+      "b": "KIG E – Kontaktpunktabweichung (Engstand)",
+      "k": "abkuerzung",
+      "r": [
+        "kig"
+      ],
+      "u": [
+        "Engstand",
+        "Schneidezähne stehen eng",
+        "E3",
+        "E4"
+      ],
+      "a": [
+        "E1",
+        "E2",
+        "E3",
+        "E4"
+      ],
+      "q": [
+        "mobil_kig",
+        "zahnrat104"
+      ]
+    },
+    {
+      "b": "KIG P – Platzmangel",
+      "k": "abkuerzung",
+      "r": [
+        "kig"
+      ],
+      "u": [
+        "Platzmangel",
+        "Lücke ist zu klein für den nächsten Zahn",
+        "P3",
+        "P4"
+      ],
+      "a": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "q": [
+        "mobil_kig",
+        "zahnrat104"
+      ]
+    },
+    {
+      "b": "Malokklusion",
+      "k": "erkrankung",
+      "r": [
+        "kig"
+      ],
+      "u": [
+        "Zahnfehlstellung",
+        "Fehlstellung der Zähne",
+        "schiefe Zähne",
+        "krumme Zähne"
+      ],
+      "q": [
+        "awmf_kfo_p",
+        "gesund_bund",
+        "doccheck_kch"
+      ]
+    },
+    {
+      "b": "Dysgnathie",
+      "k": "erkrankung",
+      "r": [
+        "kig",
+        "erw"
+      ],
+      "u": [
+        "Kieferfehlstellung",
+        "Fehlbiss",
+        "Kieferfehllage"
+      ],
+      "q": [
+        "awmf_kfo_p",
+        "hd_dysgnathie",
+        "doccheck_kch"
+      ]
+    },
+    {
+      "b": "Dyskinesie (orofazial)",
+      "k": "erkrankung",
+      "r": [
+        "kig"
+      ],
+      "u": [
+        "Fehlfunktion der Muskulatur im Kopfbereich"
+      ],
+      "q": [
+        "awmf_kfo_p"
+      ]
+    },
+    {
+      "b": "Sagittale Anomalie",
+      "k": "befund",
+      "r": [
+        "kig"
+      ],
+      "u": [
+        "vorne-hinten",
+        "Vor- oder Rückbiss"
+      ],
+      "q": [
+        "awmf_kfo_p",
+        "ukd_dysgnathie"
+      ]
+    },
+    {
+      "b": "Transversale Anomalie",
+      "k": "befund",
+      "r": [
+        "kig"
+      ],
+      "u": [
+        "links-rechts",
+        "Breite des Kiefers"
+      ],
+      "q": [
+        "awmf_kfo_p",
+        "ukd_dysgnathie"
+      ]
+    },
+    {
+      "b": "Vertikale Anomalie",
+      "k": "befund",
+      "r": [
+        "kig"
+      ],
+      "u": [
+        "oben-unten",
+        "offener Biss",
+        "verkürztes oder verlängertes Untergesicht"
+      ],
+      "q": [
+        "awmf_kfo_p",
+        "ukd_dysgnathie"
+      ]
+    },
+    {
+      "b": "Angle-Klasse I",
+      "k": "befund",
+      "r": [
+        "kig"
+      ],
+      "u": [
+        "Neutralbiss",
+        "Klasse eins",
+        "Normalbiss"
+      ],
+      "a": [
+        "Kl. I"
+      ],
+      "q": [
+        "doccheck_angle",
+        "hd_dysgnathie"
+      ]
+    },
+    {
+      "b": "Angle-Klasse II/1",
+      "k": "befund",
+      "r": [
+        "kig"
+      ],
+      "u": [
+        "Distalbiss mit vorstehenden oberen Frontzähnen",
+        "Klasse zwei eins"
+      ],
+      "a": [
+        "II/1"
+      ],
+      "q": [
+        "doccheck_angle"
+      ]
+    },
+    {
+      "b": "Angle-Klasse II/2",
+      "k": "befund",
+      "r": [
+        "kig"
+      ],
+      "u": [
+        "Distalbiss mit nach innen gekippten oberen Frontzähnen",
+        "Klasse zwei zwei",
+        "Deckbiss"
+      ],
+      "a": [
+        "II/2"
+      ],
+      "q": [
+        "doccheck_angle",
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Angle-Klasse III",
+      "k": "befund",
+      "r": [
+        "kig"
+      ],
+      "u": [
+        "Mesialbiss",
+        "Klasse drei",
+        "Vorbiss"
+      ],
+      "a": [
+        "Kl. III"
+      ],
+      "q": [
+        "doccheck_angle"
+      ]
+    },
+    {
+      "b": "Distalbiss",
+      "k": "erkrankung",
+      "r": [
+        "kig"
+      ],
+      "u": [
+        "Rückbiss",
+        "Überbiss",
+        "Rücklage des Unterkiefers",
+        "fliehendes Kinn",
+        "Klasse-II-Anomalie"
+      ],
+      "q": [
+        "doccheck_angle",
+        "awmf_kfo_p",
+        "hd_dysgnathie"
+      ]
+    },
+    {
+      "b": "Mesialbiss",
+      "k": "erkrankung",
+      "r": [
+        "kig"
+      ],
+      "u": [
+        "Vorbiss",
+        "Unterkiefer steht vor",
+        "dominierendes Kinn",
+        "prominentes Kinn",
+        "Klasse-III-Anomalie"
+      ],
+      "q": [
+        "doccheck_angle",
+        "awmf_kfo_p",
+        "hd_dysgnathie"
+      ]
+    },
+    {
+      "b": "Progenie",
+      "k": "erkrankung",
+      "r": [
+        "kig"
+      ],
+      "u": [
+        "Vorbiss",
+        "vorstehender Unterkiefer"
+      ],
+      "q": [
+        "doccheck_kch"
+      ]
+    },
+    {
+      "b": "Progener Formenkreis",
+      "k": "erkrankung",
+      "r": [
+        "kig"
+      ],
+      "u": [
+        "progene Verzahnung"
+      ],
+      "q": [
+        "doccheck_kch",
+        "awmf_kfo_p"
+      ]
+    },
+    {
+      "b": "Mandibuläre Prognathie",
+      "k": "erkrankung",
+      "r": [
+        "kig"
+      ],
+      "u": [
+        "Unterkiefer zu groß",
+        "Unterkiefer steht vor"
+      ],
+      "q": [
+        "doccheck_kch"
+      ]
+    },
+    {
+      "b": "Mandibuläre Retrognathie",
+      "k": "erkrankung",
+      "r": [
+        "kig"
+      ],
+      "u": [
+        "Unterkiefer zu weit hinten",
+        "Unterkieferrücklage"
+      ],
+      "q": [
+        "doccheck_kch",
+        "awmf_kfo_p"
+      ]
+    },
+    {
+      "b": "Mikrogenie",
+      "k": "erkrankung",
+      "r": [
+        "kig"
+      ],
+      "u": [
+        "kleines Kinn",
+        "fliehendes Kinn"
+      ],
+      "q": [
+        "doccheck_kch",
+        "hd_dysgnathie"
+      ]
+    },
+    {
+      "b": "Vogelgesicht",
+      "k": "befund",
+      "r": [
+        "kig"
+      ],
+      "u": [
+        "Vogelgesicht"
+      ],
+      "q": [
+        "doccheck_kch"
+      ]
+    },
+    {
+      "b": "Sagittale Frontzahnstufe",
+      "k": "befund",
+      "r": [
+        "kig",
+        "diag"
+      ],
+      "u": [
+        "Overjet",
+        "sagittaler Überbiss",
+        "Frontzahnstufe",
+        "Schneidezahnstufe",
+        "vergrößerte Frontzahnstufe",
+        "negativer Overjet"
+      ],
+      "q": [
+        "doccheck_overjet",
+        "awmf_kfo_p",
+        "zahnrat104"
+      ]
+    },
+    {
+      "b": "Vertikaler Frontzahnüberbiss",
+      "k": "befund",
+      "r": [
+        "kig",
+        "diag"
+      ],
+      "u": [
+        "Overbite",
+        "Frontzahnüberbiss",
+        "erhöhter Überbiss"
+      ],
+      "q": [
+        "awmf_kfo_p",
+        "wiki_overjet"
+      ]
+    },
+    {
+      "b": "Kopfbiss",
+      "k": "befund",
+      "r": [
+        "kig"
+      ],
+      "u": [
+        "Kopfbiss",
+        "Höcker-Höcker-Kontakt",
+        "Schneidekanten genau übereinander"
+      ],
+      "q": [
+        "doccheck_overjet",
+        "awmf_kfo_p"
+      ]
+    },
+    {
+      "b": "Kreuzbiss (lateral)",
+      "k": "erkrankung",
+      "r": [
+        "kig",
+        "kinder"
+      ],
+      "u": [
+        "seitlicher Kreuzbiss",
+        "Kreuzbiss",
+        "untere Seitenzähne greifen über die oberen"
+      ],
+      "q": [
+        "awmf_kfo_p",
+        "zahnrat104"
+      ]
+    },
+    {
+      "b": "Frontaler Kreuzbiss",
+      "k": "erkrankung",
+      "r": [
+        "kig"
+      ],
+      "u": [
+        "umgekehrter Frontzahnüberbiss",
+        "untere Zähne vor den oberen",
+        "progene Verzahnung"
+      ],
+      "q": [
+        "awmf_kfo_p"
+      ]
+    },
+    {
+      "b": "Bukkale Nonokklusion",
+      "k": "erkrankung",
+      "r": [
+        "kig"
+      ],
+      "u": [
+        "Vorbeibiss",
+        "Zähne beißen aneinander vorbei"
+      ],
+      "q": [
+        "awmf_kfo_p",
+        "zahnrat104"
+      ]
+    },
+    {
+      "b": "Linguale Nonokklusion",
+      "k": "erkrankung",
+      "r": [
+        "kig"
+      ],
+      "u": [
+        "Vorbeibiss nach innen"
+      ],
+      "q": [
+        "awmf_kfo_p"
+      ]
+    },
+    {
+      "b": "Mittellinienverschiebung",
+      "k": "befund",
+      "r": [
+        "kig"
+      ],
+      "u": [
+        "Mitte verschoben",
+        "Mittellinie stimmt nicht"
+      ],
+      "q": [
+        "awmf_kfo_p"
+      ]
+    },
+    {
+      "b": "Regelbiss",
+      "k": "physiologie",
+      "r": [
+        "kig",
+        "anat"
+      ],
+      "u": [
+        "normaler Biss",
+        "Normalbiss",
+        "Schlüssel-Schloss-Verzahnung"
+      ],
+      "q": [
+        "awmf_kfo_p",
+        "hd_dysgnathie"
+      ]
+    },
+    {
+      "b": "Offener Biss",
+      "k": "erkrankung",
+      "r": [
+        "kig"
+      ],
+      "u": [
+        "Zähne berühren sich vorne nicht",
+        "fehlender Kontakt im Bereich der Schneidezähne",
+        "vorne gehen die Zähne nicht zusammen"
+      ],
+      "q": [
+        "zahnrat104",
+        "mobil_kig",
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Tiefbiss",
+      "k": "erkrankung",
+      "r": [
+        "kig"
+      ],
+      "u": [
+        "tiefer Biss",
+        "Deckbiss",
+        "beißt ins Zahnfleisch",
+        "Gingivakontakt"
+      ],
+      "q": [
+        "zahnrat104",
+        "mobil_kig",
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Engstand",
+      "k": "erkrankung",
+      "r": [
+        "kig"
+      ],
+      "u": [
+        "Zähne stehen eng",
+        "schiefe Zähne",
+        "krumme Zähne",
+        "zu wenig Platz"
+      ],
+      "q": [
+        "zahnrat104",
+        "gesund_bund",
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Platzmangel",
+      "k": "befund",
+      "r": [
+        "kig"
+      ],
+      "u": [
+        "zu wenig Platz",
+        "Lücke zu klein"
+      ],
+      "q": [
+        "zahnrat104",
+        "mobil_kig"
+      ]
+    },
+    {
+      "b": "Lückenstand",
+      "k": "befund",
+      "r": [
+        "kig"
+      ],
+      "u": [
+        "Lücken zwischen den Frontzähnen",
+        "Zahnlücken"
+      ],
+      "q": [
+        "awmf_kfo_p"
+      ]
+    },
+    {
+      "b": "Diastema mediale",
+      "k": "befund",
+      "r": [
+        "kig"
+      ],
+      "u": [
+        "Lücke zwischen den oberen Schneidezähnen",
+        "Diastema"
+      ],
+      "q": [
+        "kzbv_bema_kurz",
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Nichtanlage",
+      "k": "erkrankung",
+      "r": [
+        "kig"
+      ],
+      "u": [
+        "Zahn nicht angelegt",
+        "fehlende Zahnanlage",
+        "Zahnunterzahl"
+      ],
+      "q": [
+        "zahnrat104",
+        "mobil_kig"
+      ]
+    },
+    {
+      "b": "Zahnretention (verlagerter Zahn)",
+      "k": "befund",
+      "r": [
+        "kig"
+      ],
+      "u": [
+        "verlagerter Eckzahn",
+        "Zahn liegt im Knochen",
+        "Zahn kommt nicht"
+      ],
+      "q": [
+        "zahnrat104",
+        "doccheck_kch"
+      ]
+    },
+    {
+      "b": "Durchbruchsstörung",
+      "k": "erkrankung",
+      "r": [
+        "kig",
+        "kinder"
+      ],
+      "u": [
+        "Zahn bricht nicht durch",
+        "Zahn kommt an der falschen Stelle"
+      ],
+      "q": [
+        "zahnrat104",
+        "mobil_kig"
+      ]
+    },
+    {
+      "b": "Zahnkippung",
+      "k": "befund",
+      "r": [
+        "kig"
+      ],
+      "u": [
+        "gekippter Zahn",
+        "Zahn ist gekippt"
+      ],
+      "q": [
+        "awmf_kfo_p"
+      ]
+    },
+    {
+      "b": "Zahnrotation",
+      "k": "befund",
+      "r": [
+        "kig",
+        "aligner"
+      ],
+      "u": [
+        "Rotation",
+        "Zahn verdreht"
+      ],
+      "q": [
+        "doccheck_aligner"
+      ]
+    },
+    {
+      "b": "Lippen-Kiefer-Gaumenspalte",
+      "k": "erkrankung",
+      "r": [
+        "kig",
+        "kinder"
+      ],
+      "u": [
+        "Spalte",
+        "LKG-Spalte",
+        "Spaltbildung"
+      ],
+      "a": [
+        "LKG"
+      ],
+      "q": [
+        "doccheck_kch",
+        "zahnrat104",
+        "tk_kfo"
+      ]
+    },
+    {
+      "b": "Kraniofaziale Dysmorphie",
+      "k": "erkrankung",
+      "r": [
+        "kig"
+      ],
+      "u": [
+        "Entwicklungsstörung von Gesicht und Kiefer"
+      ],
+      "q": [
+        "doccheck_kch",
+        "zahnrat104"
+      ]
+    },
+    {
+      "b": "Pierre-Robin-Sequenz",
+      "k": "erkrankung",
+      "r": [
+        "kig",
+        "kinder"
+      ],
+      "u": [
+        "Pierre Robin"
+      ],
+      "q": [
+        "awmf_kfo_p"
+      ]
+    },
+    {
+      "b": "Kondylushyperplasie der Mandibula",
+      "k": "erkrankung",
+      "r": [
+        "kig"
+      ],
+      "u": [
+        "einseitiges Unterkieferwachstum"
+      ],
+      "q": [
+        "doccheck_kch"
+      ]
+    },
+    {
+      "b": "Gesichtsasymmetrie",
+      "k": "befund",
+      "r": [
+        "kig",
+        "erw"
+      ],
+      "u": [
+        "Asymmetrie",
+        "Gesicht schief",
+        "seitenungleiche Kiefer"
+      ],
+      "q": [
+        "ukd_dysgnathie"
+      ]
+    },
+    {
+      "b": "Gotischer Gaumen",
+      "k": "befund",
+      "r": [
+        "kig"
+      ],
+      "u": [
+        "hoher Gaumen",
+        "spitzer Gaumen"
+      ],
+      "q": [
+        "doccheck_kch"
+      ]
+    },
+    {
+      "b": "Transversale Enge des Oberkiefers",
+      "k": "befund",
+      "r": [
+        "kig",
+        "erw"
+      ],
+      "u": [
+        "Oberkiefer zu schmal",
+        "Enge des Oberkiefers",
+        "schmaler Kiefer"
+      ],
+      "q": [
+        "ukd_dysgnathie",
+        "awmf_kfo_p"
+      ]
+    },
+    {
+      "b": "Sichtbares Zahnfleisch beim Lachen",
+      "k": "symptom",
+      "r": [
+        "kig",
+        "erw"
+      ],
+      "u": [
+        "Pferdegebiss",
+        "viel Zahnfleisch sichtbar"
+      ],
+      "q": [
+        "hd_dysgnathie"
+      ]
+    },
+    {
+      "b": "Fehlender Lippenschluss",
+      "k": "symptom",
+      "r": [
+        "kig"
+      ],
+      "u": [
+        "Lippen gehen nicht zu",
+        "kein zwangloser Lippenschluss",
+        "unzureichende Lippenbedeckung"
+      ],
+      "q": [
+        "hd_dysgnathie",
+        "awmf_kfo_p"
+      ]
+    },
+    {
+      "b": "Habits",
+      "k": "erkrankung",
+      "r": [
+        "kig",
+        "kinder"
+      ],
+      "u": [
+        "Angewohnheiten",
+        "Lutschen",
+        "Habits"
+      ],
+      "q": [
+        "awmf_kfo_p"
+      ]
+    },
+    {
+      "b": "Daumenlutschen",
+      "k": "erkrankung",
+      "r": [
+        "kig",
+        "kinder"
+      ],
+      "u": [
+        "lutscht am Daumen",
+        "Daumenlutscher",
+        "Schnuller",
+        "Schnullernuckeln",
+        "Nuckeln"
+      ],
+      "q": [
+        "gesund_bund"
+      ]
+    },
+    {
+      "b": "Mundatmung",
+      "k": "symptom",
+      "r": [
+        "kig",
+        "kinder"
+      ],
+      "u": [
+        "atmet durch den Mund",
+        "Mundatmer",
+        "Mund steht offen"
+      ],
+      "q": [
+        "gesund_bund",
+        "hd_dysgnathie"
+      ]
+    },
+    {
+      "b": "Zungenfehlfunktion",
+      "k": "erkrankung",
+      "r": [
+        "kig"
+      ],
+      "u": [
+        "Zungenfehlfunktion",
+        "falsche Zungenlage"
+      ],
+      "q": [
+        "hd_dysgnathie"
+      ]
+    },
+    {
+      "b": "Sprachfehler",
+      "k": "symptom",
+      "r": [
+        "kig",
+        "kinder"
+      ],
+      "u": [
+        "Lispeln",
+        "Aussprache",
+        "spricht undeutlich"
+      ],
+      "q": [
+        "gesund_bund",
+        "ukd_dysgnathie"
+      ]
+    },
+    {
+      "b": "Schnarchen",
+      "k": "symptom",
+      "r": [
+        "erw"
+      ],
+      "u": [
+        "Schnarchen",
+        "Atemaussetzer"
+      ],
+      "q": [
+        "ukd_dysgnathie",
+        "dgmkg"
+      ]
+    },
+    {
+      "b": "Kaustörung",
+      "k": "symptom",
+      "r": [
+        "kig"
+      ],
+      "u": [
+        "kann nicht richtig abbeißen",
+        "Kauen fällt schwer"
+      ],
+      "q": [
+        "ukd_dysgnathie",
+        "awmf_kfo_p"
+      ]
+    },
+    {
+      "b": "Frontzahntrauma",
+      "k": "erkrankung",
+      "r": [
+        "kig",
+        "kinder"
+      ],
+      "u": [
+        "Zahnunfall",
+        "Schneidezahn abgebrochen",
+        "Zahnverletzung"
+      ],
+      "q": [
+        "awmf_kfo_p"
+      ]
+    },
+    {
+      "b": "Kiefergelenkknacken",
+      "k": "symptom",
+      "r": [
+        "kig",
+        "erw"
+      ],
+      "u": [
+        "Knacken",
+        "Kiefer knackt"
+      ],
+      "q": [
+        "dgmkg",
+        "zahnrat104"
+      ]
+    },
+    {
+      "b": "Kraniomandibuläre Dysfunktion",
+      "k": "erkrankung",
+      "r": [
+        "kig",
+        "erw"
+      ],
+      "u": [
+        "CMD",
+        "Kiefergelenkprobleme",
+        "Kiefergelenkschmerzen"
+      ],
+      "a": [
+        "CMD"
+      ],
+      "q": [
+        "doccheck_kch",
+        "dgmkg"
+      ]
+    },
+    {
+      "b": "Kieferklemme",
+      "k": "symptom",
+      "r": [
+        "kig"
+      ],
+      "u": [
+        "Mund geht nicht richtig auf",
+        "eingeschränkte Mundöffnung"
+      ],
+      "q": [
+        "doccheck_kch"
+      ]
+    },
+    {
+      "b": "Bruxismus",
+      "k": "erkrankung",
+      "r": [
+        "kig",
+        "erw"
+      ],
+      "u": [
+        "Zähneknirschen",
+        "knirscht nachts",
+        "Pressen"
+      ],
+      "q": [
+        "gesund_bund",
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Würgereiz",
+      "k": "symptom",
+      "r": [
+        "diag"
+      ],
+      "u": [
+        "Würgereiz beim Abdruck",
+        "muss würgen"
+      ],
+      "q": [
+        "gesund_bund"
+      ]
+    },
+    {
+      "b": "Rezidiv",
+      "k": "befund",
+      "r": [
+        "retention"
+      ],
+      "u": [
+        "Zähne wandern zurück",
+        "Zähne verschieben sich wieder",
+        "zurückwandern"
+      ],
+      "q": [
+        "tk_kfo"
+      ]
+    },
+    {
+      "b": "Frühbehandlung",
+      "k": "behandlung",
+      "r": [
+        "kinder"
+      ],
+      "u": [
+        "Frühbehandlung",
+        "frühe Spange",
+        "Behandlung vor dem 10. Lebensjahr",
+        "Behandlung im Milchgebiss"
+      ],
+      "q": [
+        "awmf_kfo_p",
+        "zahnrat104"
+      ]
+    },
+    {
+      "b": "Frühe Behandlung",
+      "k": "behandlung",
+      "r": [
+        "kinder"
+      ],
+      "u": [
+        "frühe Behandlung"
+      ],
+      "q": [
+        "zahnrat104"
+      ]
+    },
+    {
+      "b": "Regelbehandlung",
+      "k": "behandlung",
+      "r": [
+        "kinder"
+      ],
+      "u": [
+        "normale Behandlung",
+        "Behandlung ab 9 bis 10 Jahren",
+        "Behandlung im späten Wechselgebiss"
+      ],
+      "q": [
+        "awmf_kfo_p",
+        "zahnrat104"
+      ]
+    },
+    {
+      "b": "Spätbehandlung",
+      "k": "behandlung",
+      "r": [
+        "erw"
+      ],
+      "u": [
+        "Erwachsenenbehandlung",
+        "Behandlung nach Wachstumsabschluss"
+      ],
+      "q": [
+        "awmf_kfo_p"
+      ]
+    },
+    {
+      "b": "Aktive Behandlungsphase",
+      "k": "behandlung",
+      "r": [
+        "kinder",
+        "fest",
+        "heraus"
+      ],
+      "u": [
+        "aktive Phase",
+        "Zeit mit der Spange"
+      ],
+      "q": [
+        "tk_kfo",
+        "gesund_bund"
+      ]
+    },
+    {
+      "b": "Retentionsphase",
+      "k": "behandlung",
+      "r": [
+        "retention"
+      ],
+      "u": [
+        "Erhaltungsphase",
+        "Haltephase",
+        "Stabilisierungsphase"
+      ],
+      "q": [
+        "tk_kfo",
+        "zahnrat104",
+        "doccheck_multibracket"
+      ]
+    },
+    {
+      "b": "Mitarbeit",
+      "k": "abkuerzung",
+      "r": [
+        "kinder",
+        "heraus"
+      ],
+      "u": [
+        "Mitarbeit",
+        "trägt die Spange nicht",
+        "Spange tragen",
+        "Compliance"
+      ],
+      "q": [
+        "zahnrat104",
+        "gesund_bund"
+      ]
+    },
+    {
+      "b": "Tragezeit",
+      "k": "abkuerzung",
+      "r": [
+        "heraus",
+        "aligner"
+      ],
+      "u": [
+        "Tragezeit",
+        "wie viele Stunden tragen",
+        "nachts tragen"
+      ],
+      "q": [
+        "zahnrat104"
+      ]
+    },
+    {
+      "b": "Lückenhalter",
+      "k": "behandlung",
+      "r": [
+        "kinder"
+      ],
+      "u": [
+        "Platzhalter",
+        "Platzhalter für Milchzähne"
+      ],
+      "q": [
+        "gesund_bund",
+        "doccheck_apparatur"
+      ]
+    },
+    {
+      "b": "Mundvorhofplatte",
+      "k": "material",
+      "r": [
+        "kinder",
+        "heraus"
+      ],
+      "u": [
+        "Mundvorhofplatte"
+      ],
+      "q": [
+        "gesund_bund"
+      ]
+    },
+    {
+      "b": "Handröntgenaufnahme",
+      "k": "diagnostik",
+      "r": [
+        "kinder",
+        "diag"
+      ],
+      "u": [
+        "Röntgenbild der Hand",
+        "Handwurzelknochen röntgen",
+        "Handröntgen"
+      ],
+      "q": [
+        "zahnrat104"
+      ]
+    },
+    {
+      "b": "Skelettales Alter",
+      "k": "physiologie",
+      "r": [
+        "kinder",
+        "diag"
+      ],
+      "u": [
+        "Knochenalter",
+        "Wachstumsstadium"
+      ],
+      "q": [
+        "zahnrat104"
+      ]
+    },
+    {
+      "b": "Wachstumsabschluss",
+      "k": "physiologie",
+      "r": [
+        "kinder",
+        "erw"
+      ],
+      "u": [
+        "ausgewachsen",
+        "Wachstum abgeschlossen",
+        "Ende des Wachstums"
+      ],
+      "q": [
+        "hd_dysgnathie",
+        "awmf_kfo_p"
+      ]
+    },
+    {
+      "b": "Milchgebiss",
+      "k": "anatomie",
+      "r": [
+        "anat",
+        "kinder"
+      ],
+      "u": [
+        "Milchzähne",
+        "Kinderzähne"
+      ],
+      "q": [
+        "awmf_kfo_p",
+        "tk_kfo"
+      ]
+    },
+    {
+      "b": "Wechselgebiss",
+      "k": "anatomie",
+      "r": [
+        "anat",
+        "kinder"
+      ],
+      "u": [
+        "Zahnwechsel",
+        "Wechsel der Seitenzähne",
+        "frühes Wechselgebiss",
+        "spätes Wechselgebiss"
+      ],
+      "q": [
+        "awmf_kfo_p",
+        "zahnrat104"
+      ]
+    },
+    {
+      "b": "Ruhephase des Wechselgebisses",
+      "k": "physiologie",
+      "r": [
+        "anat",
+        "kinder"
+      ],
+      "u": [
+        "Pause beim Zahnwechsel"
+      ],
+      "q": [
+        "awmf_kfo_p"
+      ]
+    },
+    {
+      "b": "Bleibendes Gebiss",
+      "k": "anatomie",
+      "r": [
+        "anat"
+      ],
+      "u": [
+        "bleibende Zähne",
+        "permanentes Gebiss",
+        "zweite Zähne"
+      ],
+      "q": [
+        "awmf_kfo_p",
+        "tk_kfo"
+      ]
+    },
+    {
+      "b": "Zahnkeim",
+      "k": "anatomie",
+      "r": [
+        "anat",
+        "diag"
+      ],
+      "u": [
+        "Zahnanlage",
+        "Zahnkeime"
+      ],
+      "q": [
+        "zahnrat104"
+      ]
+    },
+    {
+      "b": "Vorzeitiger Milchzahnverlust",
+      "k": "befund",
+      "r": [
+        "kinder"
+      ],
+      "u": [
+        "Milchzahn zu früh verloren",
+        "Milchzahn zu früh gezogen"
+      ],
+      "q": [
+        "gesund_bund"
+      ]
+    },
+    {
+      "b": "Kombiniert kieferorthopädisch-kieferchirurgische Behandlung",
+      "k": "behandlung",
+      "r": [
+        "erw"
+      ],
+      "u": [
+        "Kombinationsbehandlung",
+        "Spange und OP",
+        "Fehlbissbehandlung",
+        "Kieferoperation"
+      ],
+      "q": [
+        "hd_dysgnathie",
+        "ukd_dysgnathie",
+        "zahnrat104"
+      ]
+    },
+    {
+      "b": "Orthognathe Chirurgie",
+      "k": "behandlung",
+      "r": [
+        "erw"
+      ],
+      "u": [
+        "Dysgnathie-Chirurgie",
+        "Dysgnathie-OP",
+        "Umstellungsosteotomie",
+        "Kieferumstellung",
+        "Fehlbisschirurgie"
+      ],
+      "q": [
+        "doccheck_ortho",
+        "hd_dysgnathie"
+      ]
+    },
+    {
+      "b": "Bimaxilläre Umstellungsosteotomie",
+      "k": "behandlung",
+      "r": [
+        "erw"
+      ],
+      "u": [
+        "beide Kiefer operieren",
+        "Bimax"
+      ],
+      "q": [
+        "doccheck_ortho",
+        "opjournal_dysg"
+      ]
+    },
+    {
+      "b": "Le-Fort-I-Osteotomie",
+      "k": "behandlung",
+      "r": [
+        "erw"
+      ],
+      "u": [
+        "Oberkieferverlagerung",
+        "Le Fort eins"
+      ],
+      "a": [
+        "Le Fort I"
+      ],
+      "q": [
+        "opjournal_dysg"
+      ]
+    },
+    {
+      "b": "Bilaterale sagittale Spaltungsosteotomie",
+      "k": "behandlung",
+      "r": [
+        "erw"
+      ],
+      "u": [
+        "sagittale Spaltung",
+        "Unterkieferverlagerung",
+        "Obwegeser-Dal Pont"
+      ],
+      "a": [
+        "BSSO"
+      ],
+      "q": [
+        "opjournal_dysg"
+      ]
+    },
+    {
+      "b": "Kinnkorrektur",
+      "k": "behandlung",
+      "r": [
+        "erw"
+      ],
+      "u": [
+        "Kinnverlagerung",
+        "Kinnplastik"
+      ],
+      "q": [
+        "doccheck_kch",
+        "ukd_dysgnathie"
+      ]
+    },
+    {
+      "b": "Kieferorthopädische Vorbehandlung vor Dysgnathie-OP",
+      "k": "behandlung",
+      "r": [
+        "erw"
+      ],
+      "u": [
+        "Vorbehandlung",
+        "Ausformung der Zahnbögen vor der OP",
+        "Biss wird vorübergehend schlechter"
+      ],
+      "q": [
+        "hd_dysgnathie",
+        "ukd_dysgnathie"
+      ]
+    },
+    {
+      "b": "Kieferorthopädische Nachbehandlung nach Dysgnathie-OP",
+      "k": "behandlung",
+      "r": [
+        "erw"
+      ],
+      "u": [
+        "Nachbehandlung",
+        "Feineinstellung der Zähne"
+      ],
+      "q": [
+        "hd_dysgnathie",
+        "ukd_dysgnathie"
+      ]
+    },
+    {
+      "b": "OP-Splint",
+      "k": "material",
+      "r": [
+        "erw"
+      ],
+      "u": [
+        "Splint",
+        "Bissschablone",
+        "Operationssplint"
+      ],
+      "q": [
+        "ukd_dysgnathie"
+      ]
+    },
+    {
+      "b": "Computergestützte Dysgnathieplanung",
+      "k": "diagnostik",
+      "r": [
+        "erw",
+        "diag"
+      ],
+      "u": [
+        "3D-Planung",
+        "Profilsimulation",
+        "OP-Planung am Computer"
+      ],
+      "q": [
+        "ukd_dysgnathie",
+        "hd_dysgnathie"
+      ]
+    },
+    {
+      "b": "Miniplatten und Minischrauben (Osteosynthese)",
+      "k": "material",
+      "r": [
+        "erw"
+      ],
+      "u": [
+        "Metallplatten",
+        "Titanplatten",
+        "Schrauben im Kiefer"
+      ],
+      "q": [
+        "ukd_dysgnathie",
+        "hd_dysgnathie"
+      ]
+    },
+    {
+      "b": "Metallentfernung nach Dysgnathie-OP",
+      "k": "behandlung",
+      "r": [
+        "erw"
+      ],
+      "u": [
+        "Platten raus",
+        "Entfernung der Metallplatten"
+      ],
+      "q": [
+        "hd_dysgnathie",
+        "ukd_dysgnathie"
+      ]
+    },
+    {
+      "b": "Chirurgisch unterstützte Gaumennahterweiterung",
+      "k": "behandlung",
+      "r": [
+        "erw"
+      ],
+      "u": [
+        "kieferchirurgisch unterstützte Aufdehnung",
+        "chirurgische Dehnung des Oberkiefers"
+      ],
+      "q": [
+        "ukd_dysgnathie"
+      ]
+    },
+    {
+      "b": "Distraktionsosteogenese",
+      "k": "behandlung",
+      "r": [
+        "erw"
+      ],
+      "u": [
+        "Kieferknochendehnung",
+        "Knochen dehnen"
+      ],
+      "q": [
+        "dgmkg"
+      ]
+    },
+    {
+      "b": "Freilegung eines retinierten Zahnes zur kieferorthopädischen Einstellung",
+      "k": "behandlung",
+      "r": [
+        "kinder",
+        "erw"
+      ],
+      "u": [
+        "Zahn freilegen",
+        "Eckzahn freilegen",
+        "Freilegung"
+      ],
+      "a": [
+        "FI",
+        "63"
+      ],
+      "q": [
+        "kzbv_bema_kurz",
+        "dgmkg"
+      ]
+    },
+    {
+      "b": "Einordnung eines verlagerten Zahnes",
+      "k": "behandlung",
+      "r": [
+        "fest"
+      ],
+      "u": [
+        "Zahn gerade richten",
+        "Zahn einordnen",
+        "Zahn in den Zahnbogen holen"
+      ],
+      "q": [
+        "dgmkg"
+      ]
+    },
+    {
+      "b": "Kieferorthopädische Extraktionstherapie",
+      "k": "behandlung",
+      "r": [
+        "fest",
+        "kinder"
+      ],
+      "u": [
+        "Zähne ziehen wegen Platzmangel",
+        "Zähne müssen gezogen werden"
+      ],
+      "q": [
+        "dgmkg"
+      ]
+    },
+    {
+      "b": "Korrektur des Lippenbändchens bei Diastema",
+      "k": "behandlung",
+      "r": [
+        "kinder"
+      ],
+      "u": [
+        "Lippenbändchen durchtrennen",
+        "Bändchen schneiden"
+      ],
+      "a": [
+        "Dia",
+        "61"
+      ],
+      "q": [
+        "kzbv_bema_kurz",
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Kieferorthopädischer Lückenschluss",
+      "k": "behandlung",
+      "r": [
+        "fest",
+        "erw"
+      ],
+      "u": [
+        "Lücke schließen",
+        "Lückenschluss"
+      ],
+      "q": [
+        "mobil_kig"
+      ]
+    },
+    {
+      "b": "Unterkieferprotrusionsschiene",
+      "k": "material",
+      "r": [
+        "erw"
+      ],
+      "u": [
+        "Schnarchschiene",
+        "Schiene gegen Schnarchen",
+        "Protrusionsschiene"
+      ],
+      "a": [
+        "UP1",
+        "UP2",
+        "UP3",
+        "UP4"
+      ],
+      "q": [
+        "kzbv_bema_kurz",
+        "dgmkg"
+      ]
+    },
+    {
+      "b": "Logopädie",
+      "k": "behandlung",
+      "r": [
+        "kinder",
+        "kig"
+      ],
+      "u": [
+        "Logopäde",
+        "Logopädin",
+        "Sprachtherapie"
+      ],
+      "q": [
+        "dgmkg"
+      ]
+    },
+    {
+      "b": "Aligner",
+      "k": "behandlung",
+      "r": [
+        "aligner"
+      ],
+      "u": [
+        "durchsichtige Schienen",
+        "unsichtbare Zahnspange",
+        "Schienen",
+        "Invisalign"
+      ],
+      "q": [
+        "doccheck_aligner",
+        "zahnrat104",
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Attachments",
+      "k": "material",
+      "r": [
+        "aligner"
+      ],
+      "u": [
+        "Attachments",
+        "Kompositattachments"
+      ],
+      "q": [
+        "doccheck_aligner"
+      ]
+    },
+    {
+      "b": "Approximale Schmelzreduktion",
+      "k": "behandlung",
+      "r": [
+        "aligner",
+        "fest"
+      ],
+      "u": [
+        "ASR",
+        "IPR",
+        "interproximale Schmelzreduktion"
+      ],
+      "a": [
+        "ASR",
+        "IPR"
+      ],
+      "q": [
+        "doccheck_aligner"
+      ]
+    },
+    {
+      "b": "Extrusion",
+      "k": "physiologie",
+      "r": [
+        "aligner",
+        "fest"
+      ],
+      "u": [
+        "Zahn herausbewegen"
+      ],
+      "q": [
+        "doccheck_aligner"
+      ]
+    },
+    {
+      "b": "Intrusion",
+      "k": "physiologie",
+      "r": [
+        "aligner",
+        "fest"
+      ],
+      "u": [
+        "Zahn hineinbewegen"
+      ],
+      "q": [
+        "doccheck_aligner"
+      ]
+    },
+    {
+      "b": "Wärmeempfindlichkeit der Schienen",
+      "k": "material",
+      "r": [
+        "aligner",
+        "pro"
+      ],
+      "u": [
+        "Schienen nicht heiß abspülen",
+        "Schiene hat sich verformt"
+      ],
+      "q": [
+        "zahnrat104"
+      ]
+    },
+    {
+      "b": "Multibracketapparatur",
+      "k": "behandlung",
+      "r": [
+        "fest"
+      ],
+      "u": [
+        "feste Spange",
+        "festsitzende Zahnspange",
+        "feste Klammer",
+        "Brackets",
+        "Multiband",
+        "Multibandapparatur"
+      ],
+      "q": [
+        "doccheck_multibracket",
+        "zahnrat104"
+      ]
+    },
+    {
+      "b": "Bracket",
+      "k": "material",
+      "r": [
+        "fest"
+      ],
+      "u": [
+        "Brackets",
+        "Klammern",
+        "Plättchen auf den Zähnen"
+      ],
+      "q": [
+        "doccheck_multibracket"
+      ]
+    },
+    {
+      "b": "Metallbracket",
+      "k": "material",
+      "r": [
+        "fest"
+      ],
+      "u": [
+        "Metallbrackets",
+        "Metallspange"
+      ],
+      "q": [
+        "doccheck_multibracket"
+      ]
+    },
+    {
+      "b": "Keramikbracket",
+      "k": "material",
+      "r": [
+        "fest"
+      ],
+      "u": [
+        "Keramikbrackets",
+        "zahnfarbene Brackets"
+      ],
+      "q": [
+        "doccheck_multibracket",
+        "zahnrat104"
+      ]
+    },
+    {
+      "b": "Kunststoffbracket",
+      "k": "material",
+      "r": [
+        "fest"
+      ],
+      "u": [
+        "Kunststoffbrackets"
+      ],
+      "q": [
+        "doccheck_multibracket"
+      ]
+    },
+    {
+      "b": "Selbstligierendes Bracket",
+      "k": "material",
+      "r": [
+        "fest"
+      ],
+      "u": [
+        "selbstligierende Brackets",
+        "Damon",
+        "Speed",
+        "Komfortbrackets"
+      ],
+      "q": [
+        "doccheck_multibracket",
+        "zahnrat104"
+      ]
+    },
+    {
+      "b": "Lingualbracket",
+      "k": "material",
+      "r": [
+        "fest"
+      ],
+      "u": [
+        "Lingualbrackets",
+        "Brackets auf der Innenseite",
+        "Lingualtechnik"
+      ],
+      "q": [
+        "doccheck_apparatur"
+      ]
+    },
+    {
+      "b": "Band (KFO)",
+      "k": "material",
+      "r": [
+        "fest"
+      ],
+      "u": [
+        "Band",
+        "Bänder",
+        "Ring um den Backenzahn"
+      ],
+      "q": [
+        "doccheck_multibracket",
+        "doccheck_apparatur"
+      ]
+    },
+    {
+      "b": "Tube (Molarenröhrchen)",
+      "k": "material",
+      "r": [
+        "fest"
+      ],
+      "u": [
+        "Tube",
+        "Tubes"
+      ],
+      "q": [
+        "doccheck_multibracket"
+      ]
+    },
+    {
+      "b": "Bogen",
+      "k": "material",
+      "r": [
+        "fest"
+      ],
+      "u": [
+        "Draht",
+        "Bogen",
+        "Archwire"
+      ],
+      "q": [
+        "doccheck_multibracket",
+        "tk_kfo"
+      ]
+    },
+    {
+      "b": "Nickel-Titan-Bogen",
+      "k": "material",
+      "r": [
+        "fest"
+      ],
+      "u": [
+        "NiTi",
+        "NiTi-Bogen",
+        "flexibler Draht",
+        "erster Draht"
+      ],
+      "a": [
+        "NiTi"
+      ],
+      "q": [
+        "doccheck_multibracket"
+      ]
+    },
+    {
+      "b": "Edelstahlbogen",
+      "k": "material",
+      "r": [
+        "fest"
+      ],
+      "u": [
+        "Stahlbogen",
+        "Stahldraht",
+        "fester Draht"
+      ],
+      "q": [
+        "doccheck_multibracket"
+      ]
+    },
+    {
+      "b": "Hilfsbogen",
+      "k": "material",
+      "r": [
+        "fest"
+      ],
+      "u": [
+        "Hilfsbogen",
+        "Zusatzbogen"
+      ],
+      "q": [
+        "doccheck_multibracket"
+      ]
+    },
+    {
+      "b": "Konfektionierter Vollbogen",
+      "k": "material",
+      "r": [
+        "fest"
+      ],
+      "u": [
+        "Vollbogen"
+      ],
+      "a": [
+        "128a"
+      ],
+      "q": [
+        "kzbv_bema_kurz"
+      ]
+    },
+    {
+      "b": "Ligatur",
+      "k": "material",
+      "r": [
+        "fest"
+      ],
+      "u": [
+        "Ligaturen",
+        "Gummiringe am Bracket",
+        "Drahtligatur"
+      ],
+      "q": [
+        "doccheck_multibracket"
+      ]
+    },
+    {
+      "b": "Elastics",
+      "k": "material",
+      "r": [
+        "fest"
+      ],
+      "u": [
+        "Gummis",
+        "Gummizüge",
+        "Gummibänder einhängen"
+      ],
+      "q": [
+        "doccheck_apparatur",
+        "doccheck_multibracket",
+        "ukd_dysgnathie"
+      ]
+    },
+    {
+      "b": "Intermaxilläre Elastics",
+      "k": "material",
+      "r": [
+        "fest"
+      ],
+      "u": [
+        "Gummis zwischen Ober- und Unterkiefer",
+        "intermaxilläre Gummizüge"
+      ],
+      "q": [
+        "doccheck_multibracket"
+      ]
+    },
+    {
+      "b": "Feder (KFO)",
+      "k": "material",
+      "r": [
+        "fest",
+        "heraus"
+      ],
+      "u": [
+        "Feder",
+        "Federn"
+      ],
+      "q": [
+        "doccheck_apparatur"
+      ]
+    },
+    {
+      "b": "Gaumennahterweiterungsapparatur",
+      "k": "behandlung",
+      "r": [
+        "fest",
+        "kinder"
+      ],
+      "u": [
+        "GNE",
+        "Gaumennahterweiterung",
+        "Oberkiefer dehnen",
+        "Dehnapparatur"
+      ],
+      "a": [
+        "GNE",
+        "131a"
+      ],
+      "q": [
+        "doccheck_apparatur",
+        "kzbv_bema_kurz"
+      ]
+    },
+    {
+      "b": "Transpalatinalbügel",
+      "k": "material",
+      "r": [
+        "fest"
+      ],
+      "u": [
+        "Gaumenbügel",
+        "Goshgarian-Bügel",
+        "Transpalatinalbügel"
+      ],
+      "q": [
+        "doccheck_apparatur"
+      ]
+    },
+    {
+      "b": "Lingualbogen",
+      "k": "material",
+      "r": [
+        "fest"
+      ],
+      "u": [
+        "Lingualbogen",
+        "Bogen innen unten"
+      ],
+      "q": [
+        "doccheck_apparatur"
+      ]
+    },
+    {
+      "b": "Herbst-Scharnier",
+      "k": "material",
+      "r": [
+        "fest"
+      ],
+      "u": [
+        "Herbst-Apparatur",
+        "Herbst",
+        "Scharnier"
+      ],
+      "q": [
+        "doccheck_apparatur"
+      ]
+    },
+    {
+      "b": "Headgear",
+      "k": "material",
+      "r": [
+        "fest",
+        "heraus"
+      ],
+      "u": [
+        "Außenzug",
+        "Headgear"
+      ],
+      "q": [
+        "doccheck_apparatur"
+      ]
+    },
+    {
+      "b": "Delaire-Maske",
+      "k": "material",
+      "r": [
+        "heraus",
+        "kinder"
+      ],
+      "u": [
+        "Gesichtsmaske",
+        "Delaire-Maske"
+      ],
+      "q": [
+        "doccheck_apparatur"
+      ]
+    },
+    {
+      "b": "Skelettale Verankerung",
+      "k": "material",
+      "r": [
+        "fest"
+      ],
+      "u": [
+        "skelettale Verankerung",
+        "Minischrauben",
+        "Verankerung im Knochen"
+      ],
+      "q": [
+        "doccheck_apparatur"
+      ]
+    },
+    {
+      "b": "Aufbisse",
+      "k": "material",
+      "r": [
+        "fest",
+        "heraus"
+      ],
+      "u": [
+        "Aufbisse",
+        "Bisssperre"
+      ],
+      "q": [
+        "doccheck_apparatur"
+      ]
+    },
+    {
+      "b": "Eingliedern eines Brackets",
+      "k": "behandlung",
+      "r": [
+        "fest"
+      ],
+      "u": [
+        "Bracket kleben",
+        "Bracket neu kleben"
+      ],
+      "a": [
+        "126a"
+      ],
+      "q": [
+        "kzbv_bema_kurz"
+      ]
+    },
+    {
+      "b": "Eingliedern eines Bandes",
+      "k": "behandlung",
+      "r": [
+        "fest"
+      ],
+      "u": [
+        "Band setzen",
+        "Band zementieren"
+      ],
+      "a": [
+        "126b"
+      ],
+      "q": [
+        "kzbv_bema_kurz"
+      ]
+    },
+    {
+      "b": "Entfernen von Band, Bracket oder Attachment",
+      "k": "behandlung",
+      "r": [
+        "fest",
+        "aligner"
+      ],
+      "u": [
+        "Bracket abnehmen",
+        "Attachments entfernen"
+      ],
+      "a": [
+        "126d"
+      ],
+      "q": [
+        "kzbv_bema_kurz"
+      ]
+    },
+    {
+      "b": "Kontrolle des Behandlungsverlaufs",
+      "k": "behandlung",
+      "r": [
+        "kontrolle"
+      ],
+      "u": [
+        "Verlaufskontrolle",
+        "KFO-Kontrolle"
+      ],
+      "a": [
+        "122a"
+      ],
+      "q": [
+        "kzbv_bema_kurz"
+      ]
+    },
+    {
+      "b": "Kieferorthopädische Zahnbewegung",
+      "k": "physiologie",
+      "r": [
+        "fest",
+        "aligner"
+      ],
+      "u": [
+        "Zähne bewegen sich",
+        "Zähne wandern",
+        "Zahnbewegung"
+      ],
+      "q": [
+        "doccheck_kfo",
+        "doccheck_aligner"
+      ]
+    },
+    {
+      "b": "Herausnehmbare Apparatur",
+      "k": "behandlung",
+      "r": [
+        "heraus"
+      ],
+      "u": [
+        "lose Spange",
+        "herausnehmbare Spange",
+        "Platte",
+        "herausnehmbares Gerät"
+      ],
+      "q": [
+        "zahnrat104",
+        "gesund_bund",
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Oberkiefer-Dehnplatte",
+      "k": "material",
+      "r": [
+        "heraus",
+        "kinder"
+      ],
+      "u": [
+        "Dehnplatte",
+        "Platte",
+        "aktive Platte"
+      ],
+      "q": [
+        "doccheck_apparatur"
+      ]
+    },
+    {
+      "b": "Aktivator",
+      "k": "material",
+      "r": [
+        "heraus",
+        "kinder"
+      ],
+      "u": [
+        "Aktivator"
+      ],
+      "q": [
+        "doccheck_apparatur"
+      ]
+    },
+    {
+      "b": "Bionator",
+      "k": "material",
+      "r": [
+        "heraus",
+        "kinder"
+      ],
+      "u": [
+        "Bionator"
+      ],
+      "q": [
+        "doccheck_apparatur"
+      ]
+    },
+    {
+      "b": "Funktionskieferorthopädische Apparatur",
+      "k": "material",
+      "r": [
+        "heraus",
+        "kinder"
+      ],
+      "u": [
+        "funktionskieferorthopädisches Gerät",
+        "FKO-Gerät"
+      ],
+      "q": [
+        "doccheck_apparatur"
+      ]
+    },
+    {
+      "b": "Dehnschraube",
+      "k": "material",
+      "r": [
+        "heraus"
+      ],
+      "u": [
+        "Schraube",
+        "Schraube in der Platte"
+      ],
+      "q": [
+        "doccheck_apparatur"
+      ]
+    },
+    {
+      "b": "Klammer (Halteelement)",
+      "k": "material",
+      "r": [
+        "heraus"
+      ],
+      "u": [
+        "Klammer",
+        "Halteklammer"
+      ],
+      "q": [
+        "doccheck_apparatur"
+      ]
+    },
+    {
+      "b": "Kunststoffbasis",
+      "k": "material",
+      "r": [
+        "heraus"
+      ],
+      "u": [
+        "Kunststoffplatte",
+        "Plattenkörper"
+      ],
+      "q": [
+        "doccheck_apparatur"
+      ]
+    },
+    {
+      "b": "Kombinierte Spange",
+      "k": "behandlung",
+      "r": [
+        "heraus",
+        "fest"
+      ],
+      "u": [
+        "erst lose, dann feste Spange",
+        "kombinierte Spange"
+      ],
+      "q": [
+        "gesund_bund"
+      ]
+    },
+    {
+      "b": "Umformung eines Kiefers",
+      "k": "behandlung",
+      "r": [
+        "heraus",
+        "fest"
+      ],
+      "u": [
+        "Kiefer umformen"
+      ],
+      "a": [
+        "119"
+      ],
+      "q": [
+        "kzbv_bema_kurz"
+      ]
+    },
+    {
+      "b": "Einstellung des Unterkiefers in den Regelbiss",
+      "k": "behandlung",
+      "r": [
+        "heraus",
+        "fest"
+      ],
+      "u": [
+        "Unterkiefer nach vorne holen",
+        "Biss einstellen"
+      ],
+      "a": [
+        "120"
+      ],
+      "q": [
+        "kzbv_bema_kurz"
+      ]
+    },
+    {
+      "b": "Reinigungstabletten für Spangen",
+      "k": "material",
+      "r": [
+        "heraus",
+        "pro"
+      ],
+      "u": [
+        "Reinigungstabletten",
+        "Reinigungspulver"
+      ],
+      "q": [
+        "zahnrat104"
+      ]
+    },
+    {
+      "b": "Retainer",
+      "k": "material",
+      "r": [
+        "retention"
+      ],
+      "u": [
+        "Retainer",
+        "Haltedraht",
+        "Draht hinten",
+        "Kleberetainer"
+      ],
+      "q": [
+        "doccheck_apparatur",
+        "doccheck_zm",
+        "tk_kfo"
+      ]
+    },
+    {
+      "b": "Festsitzender Retainer",
+      "k": "material",
+      "r": [
+        "retention"
+      ],
+      "u": [
+        "geklebter Retainer",
+        "Draht hinter den Frontzähnen",
+        "fester Retainer"
+      ],
+      "q": [
+        "doccheck_multibracket",
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Herausnehmbarer Retainer",
+      "k": "material",
+      "r": [
+        "retention"
+      ],
+      "u": [
+        "Retentionsplatte",
+        "Retentionsschiene",
+        "loser Retainer",
+        "Stabilisierungsschiene"
+      ],
+      "q": [
+        "doccheck_multibracket",
+        "katalog"
+      ]
+    },
+    {
+      "b": "Retention",
+      "k": "physiologie",
+      "r": [
+        "retention"
+      ],
+      "u": [
+        "Ergebnis halten",
+        "Stabilisierung"
+      ],
+      "q": [
+        "doccheck_multibracket",
+        "tk_kfo"
+      ]
+    },
+    {
+      "b": "Gipsmodell",
+      "k": "diagnostik",
+      "r": [
+        "diag"
+      ],
+      "u": [
+        "Gipsmodelle",
+        "Modell",
+        "Gebissmodell"
+      ],
+      "q": [
+        "zahnrat104",
+        "gesund_bund"
+      ]
+    },
+    {
+      "b": "Modellvermessung",
+      "k": "diagnostik",
+      "r": [
+        "diag"
+      ],
+      "u": [
+        "Modelle vermessen"
+      ],
+      "q": [
+        "zahnrat104"
+      ]
+    },
+    {
+      "b": "Fernröntgenseitenbild",
+      "k": "diagnostik",
+      "r": [
+        "diag"
+      ],
+      "u": [
+        "FRS",
+        "Seitenröntgen vom Kopf",
+        "Fernröntgen"
+      ],
+      "a": [
+        "FRS"
+      ],
+      "q": [
+        "zahnrat104",
+        "doccheck_kch"
+      ]
+    },
+    {
+      "b": "Fernröntgenanalyse",
+      "k": "diagnostik",
+      "r": [
+        "diag"
+      ],
+      "u": [
+        "FRS-Auswertung",
+        "kephalometrische Auswertung",
+        "Kephalometrie"
+      ],
+      "q": [
+        "doccheck_kch",
+        "ukd_dysgnathie"
+      ]
+    },
+    {
+      "b": "SNA-Winkel",
+      "k": "diagnostik",
+      "r": [
+        "diag"
+      ],
+      "u": [
+        "SNA"
+      ],
+      "a": [
+        "SNA"
+      ],
+      "q": [
+        "doccheck_kch"
+      ]
+    },
+    {
+      "b": "SNB-Winkel",
+      "k": "diagnostik",
+      "r": [
+        "diag"
+      ],
+      "u": [
+        "SNB"
+      ],
+      "a": [
+        "SNB"
+      ],
+      "q": [
+        "doccheck_kch"
+      ]
+    },
+    {
+      "b": "ANB-Winkel",
+      "k": "diagnostik",
+      "r": [
+        "diag"
+      ],
+      "u": [
+        "ANB"
+      ],
+      "a": [
+        "ANB"
+      ],
+      "q": [
+        "doccheck_kch"
+      ]
+    },
+    {
+      "b": "Subnasale",
+      "k": "anatomie",
+      "r": [
+        "diag"
+      ],
+      "u": [
+        "Subnasale"
+      ],
+      "q": [
+        "doccheck_kch"
+      ]
+    },
+    {
+      "b": "Orthopantomogramm",
+      "k": "diagnostik",
+      "r": [
+        "diag"
+      ],
+      "u": [
+        "Panoramaröntgen",
+        "Panoramabild",
+        "großes Röntgenbild",
+        "OPG"
+      ],
+      "a": [
+        "OPG"
+      ],
+      "q": [
+        "zahnrat104",
+        "doccheck_kch"
+      ]
+    },
+    {
+      "b": "Digitale Volumentomographie",
+      "k": "diagnostik",
+      "r": [
+        "diag"
+      ],
+      "u": [
+        "DVT",
+        "3D-Röntgen",
+        "3-D-Aufnahme"
+      ],
+      "a": [
+        "DVT"
+      ],
+      "q": [
+        "zahnrat104",
+        "doccheck_kch"
+      ]
+    },
+    {
+      "b": "Funktionsanalyse",
+      "k": "diagnostik",
+      "r": [
+        "diag",
+        "erw"
+      ],
+      "u": [
+        "Funktionsdiagnostik",
+        "Kiefergelenk untersuchen"
+      ],
+      "q": [
+        "zahnrat104"
+      ]
+    },
+    {
+      "b": "Prüfung von Nasenatmung und Schluckmodus",
+      "k": "diagnostik",
+      "r": [
+        "diag",
+        "kinder"
+      ],
+      "u": [
+        "Nasenatmung prüfen",
+        "Schlucken prüfen"
+      ],
+      "q": [
+        "zahnrat104"
+      ]
+    },
+    {
+      "b": "Prüfung der Mundöffnung und -schließung",
+      "k": "diagnostik",
+      "r": [
+        "diag"
+      ],
+      "u": [
+        "Mund auf und zu",
+        "Mundöffnung prüfen"
+      ],
+      "q": [
+        "gesund_bund"
+      ]
+    },
+    {
+      "b": "HNO-Untersuchung",
+      "k": "diagnostik",
+      "r": [
+        "diag",
+        "kinder"
+      ],
+      "u": [
+        "HNO-Arzt",
+        "Atemwege prüfen"
+      ],
+      "q": [
+        "gesund_bund"
+      ]
+    },
+    {
+      "b": "Weichteilprofil",
+      "k": "befund",
+      "r": [
+        "diag",
+        "erw"
+      ],
+      "u": [
+        "Profil",
+        "Gesichtsprofil",
+        "Profiltyp"
+      ],
+      "q": [
+        "awmf_kfo_p",
+        "hd_dysgnathie"
+      ]
+    },
+    {
+      "b": "Mundhygienebefund",
+      "k": "diagnostik",
+      "r": [
+        "diag",
+        "pro"
+      ],
+      "u": [
+        "Zahnbelag angefärbt",
+        "Belag anfärben",
+        "Putzkontrolle"
+      ],
+      "q": [
+        "zahnrat104"
+      ]
+    },
+    {
+      "b": "Oberkiefer",
+      "k": "anatomie",
+      "r": [
+        "anat"
+      ],
+      "u": [
+        "oben",
+        "OK",
+        "Maxilla"
+      ],
+      "a": [
+        "OK"
+      ],
+      "q": [
+        "doccheck_zm",
+        "awmf_kfo_p"
+      ]
+    },
+    {
+      "b": "Unterkiefer",
+      "k": "anatomie",
+      "r": [
+        "anat"
+      ],
+      "u": [
+        "unten",
+        "UK",
+        "Mandibula"
+      ],
+      "a": [
+        "UK"
+      ],
+      "q": [
+        "doccheck_zm",
+        "awmf_kfo_p"
+      ]
+    },
+    {
+      "b": "Zahnbogen",
+      "k": "anatomie",
+      "r": [
+        "anat"
+      ],
+      "u": [
+        "Zahnreihe",
+        "Zahnbogenform"
+      ],
+      "q": [
+        "awmf_kfo_p",
+        "ukd_dysgnathie"
+      ]
+    },
+    {
+      "b": "Frontzähne",
+      "k": "anatomie",
+      "r": [
+        "anat"
+      ],
+      "u": [
+        "Schneidezähne",
+        "vordere Zähne",
+        "Vorderzähne"
+      ],
+      "q": [
+        "awmf_kfo_p",
+        "zahnrat104"
+      ]
+    },
+    {
+      "b": "Eckzahn",
+      "k": "anatomie",
+      "r": [
+        "anat"
+      ],
+      "u": [
+        "Eckzahn",
+        "Dreier"
+      ],
+      "a": [
+        "3er"
+      ],
+      "q": [
+        "zahnrat104",
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Seitenzähne",
+      "k": "anatomie",
+      "r": [
+        "anat"
+      ],
+      "u": [
+        "Backenzähne",
+        "hintere Zähne"
+      ],
+      "q": [
+        "zahnrat104",
+        "awmf_kfo_p"
+      ]
+    },
+    {
+      "b": "Weisheitszahn",
+      "k": "anatomie",
+      "r": [
+        "anat",
+        "erw"
+      ],
+      "u": [
+        "Achter",
+        "Weisheitszahn"
+      ],
+      "a": [
+        "8er"
+      ],
+      "q": [
+        "doccheck_zm",
+        "hd_dysgnathie"
+      ]
+    },
+    {
+      "b": "Gaumennaht",
+      "k": "anatomie",
+      "r": [
+        "anat"
+      ],
+      "u": [
+        "Gaumennaht",
+        "Sutura palatina mediana"
+      ],
+      "q": [
+        "doccheck_apparatur"
+      ]
+    },
+    {
+      "b": "Gaumen",
+      "k": "anatomie",
+      "r": [
+        "anat"
+      ],
+      "u": [
+        "Gaumen",
+        "harter Gaumen"
+      ],
+      "q": [
+        "doccheck_kch",
+        "zahnrat104"
+      ]
+    },
+    {
+      "b": "Kiefergelenk",
+      "k": "anatomie",
+      "r": [
+        "anat"
+      ],
+      "u": [
+        "Kiefergelenk",
+        "Gelenk vor dem Ohr"
+      ],
+      "a": [
+        "KG"
+      ],
+      "q": [
+        "zahnrat104",
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Kaumuskulatur",
+      "k": "anatomie",
+      "r": [
+        "anat"
+      ],
+      "u": [
+        "Kaumuskeln"
+      ],
+      "q": [
+        "zahnrat104"
+      ]
+    },
+    {
+      "b": "Zunge",
+      "k": "anatomie",
+      "r": [
+        "anat"
+      ],
+      "u": [
+        "Zunge",
+        "Zungenlage"
+      ],
+      "q": [
+        "zahnrat104",
+        "hd_dysgnathie"
+      ]
+    },
+    {
+      "b": "Lippenbändchen",
+      "k": "anatomie",
+      "r": [
+        "anat"
+      ],
+      "u": [
+        "Lippenbändchen",
+        "Bändchen"
+      ],
+      "q": [
+        "kzbv_bema_kurz",
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Mittelgesicht",
+      "k": "anatomie",
+      "r": [
+        "anat"
+      ],
+      "u": [
+        "Mittelgesicht"
+      ],
+      "q": [
+        "doccheck_kch",
+        "ukd_dysgnathie"
+      ]
+    },
+    {
+      "b": "Untergesicht",
+      "k": "anatomie",
+      "r": [
+        "anat"
+      ],
+      "u": [
+        "Untergesicht",
+        "unteres Gesichtsdrittel"
+      ],
+      "q": [
+        "doccheck_kch",
+        "ukd_dysgnathie"
+      ]
+    },
+    {
+      "b": "Kinn",
+      "k": "anatomie",
+      "r": [
+        "anat"
+      ],
+      "u": [
+        "Kinn",
+        "Kinnspitze"
+      ],
+      "q": [
+        "hd_dysgnathie",
+        "dgmkg"
+      ]
+    },
+    {
+      "b": "Obere Atemwege",
+      "k": "anatomie",
+      "r": [
+        "anat"
+      ],
+      "u": [
+        "Atemwege",
+        "Nasen-Rachenraum"
+      ],
+      "q": [
+        "awmf_kfo_p",
+        "dgmkg"
+      ]
+    },
+    {
+      "b": "Okklusion",
+      "k": "physiologie",
+      "r": [
+        "anat"
+      ],
+      "u": [
+        "Biss",
+        "Verzahnung",
+        "Zusammenbiss",
+        "Kieferschluss"
+      ],
+      "q": [
+        "awmf_kfo_p",
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Kieferlagebeziehung",
+      "k": "befund",
+      "r": [
+        "anat",
+        "kig"
+      ],
+      "u": [
+        "Kieferlage",
+        "Lage von Ober- zu Unterkiefer",
+        "Bisslage"
+      ],
+      "q": [
+        "awmf_kfo_p",
+        "mobil_kig"
+      ]
+    },
+    {
+      "b": "Zahndurchbruch",
+      "k": "physiologie",
+      "r": [
+        "anat",
+        "kinder"
+      ],
+      "u": [
+        "Zähne kommen",
+        "Zahn bricht durch"
+      ],
+      "a": [
+        "Dentition"
+      ],
+      "q": [
+        "zahnrat104",
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Kieferwachstum",
+      "k": "physiologie",
+      "r": [
+        "anat",
+        "kinder"
+      ],
+      "u": [
+        "Wachstum",
+        "Kiefer wächst",
+        "Wachstumsphase"
+      ],
+      "q": [
+        "awmf_kfo_p",
+        "ukd_dysgnathie"
+      ]
+    },
+    {
+      "b": "Kaufunktion",
+      "k": "physiologie",
+      "r": [
+        "anat"
+      ],
+      "u": [
+        "Kauen",
+        "Abbeißen"
+      ],
+      "q": [
+        "awmf_kfo_p",
+        "zahnrat104"
+      ]
+    },
+    {
+      "b": "Schluckmuster",
+      "k": "physiologie",
+      "r": [
+        "anat"
+      ],
+      "u": [
+        "Schlucken",
+        "Schluckmodus"
+      ],
+      "q": [
+        "awmf_kfo_p",
+        "zahnrat104"
+      ]
+    },
+    {
+      "b": "Nasenatmung",
+      "k": "physiologie",
+      "r": [
+        "anat"
+      ],
+      "u": [
+        "durch die Nase atmen"
+      ],
+      "q": [
+        "zahnrat104",
+        "hd_dysgnathie"
+      ]
+    },
+    {
+      "b": "Lippenschluss",
+      "k": "physiologie",
+      "r": [
+        "anat"
+      ],
+      "u": [
+        "Lippen zu",
+        "Lippenschluss"
+      ],
+      "q": [
+        "awmf_kfo_p",
+        "hd_dysgnathie"
+      ]
+    },
+    {
+      "b": "Aussprache",
+      "k": "physiologie",
+      "r": [
+        "anat"
+      ],
+      "u": [
+        "Sprechen",
+        "Lautbildung"
+      ],
+      "q": [
+        "awmf_kfo_p",
+        "gesund_bund"
+      ]
+    },
+    {
+      "b": "Mundhygiene bei festsitzender Spange",
+      "k": "behandlung",
+      "r": [
+        "pro",
+        "fest"
+      ],
+      "u": [
+        "Zähne putzen mit Spange",
+        "Spange putzen",
+        "Putztechnik"
+      ],
+      "q": [
+        "zahnrat104",
+        "gesund_bund"
+      ]
+    },
+    {
+      "b": "Demineralisation",
+      "k": "erkrankung",
+      "r": [
+        "pro",
+        "fest"
+      ],
+      "u": [
+        "Entkalkungen",
+        "weiße Flecken",
+        "White Spots"
+      ],
+      "q": [
+        "zahnrat104"
+      ]
+    },
+    {
+      "b": "Karies",
+      "k": "erkrankung",
+      "r": [
+        "pro"
+      ],
+      "u": [
+        "Loch",
+        "Loch im Zahn"
+      ],
+      "q": [
+        "zahnrat104"
+      ]
+    },
+    {
+      "b": "Gingivitis",
+      "k": "erkrankung",
+      "r": [
+        "pro"
+      ],
+      "u": [
+        "Zahnfleischentzündung",
+        "Zahnfleisch blutet"
+      ],
+      "q": [
+        "zahnrat104"
+      ]
+    },
+    {
+      "b": "Zahnbelag",
+      "k": "befund",
+      "r": [
+        "pro"
+      ],
+      "u": [
+        "Plaque",
+        "Belag"
+      ],
+      "q": [
+        "zahnrat104"
+      ]
+    },
+    {
+      "b": "Professionelle Zahnreinigung bei fester Spange",
+      "k": "behandlung",
+      "r": [
+        "pro",
+        "fest"
+      ],
+      "u": [
+        "PZR",
+        "professionelle Reinigung"
+      ],
+      "a": [
+        "PZR"
+      ],
+      "q": [
+        "zahnrat104"
+      ]
+    },
+    {
+      "b": "Versiegelung der Zahnflächen um die Brackets",
+      "k": "behandlung",
+      "r": [
+        "pro",
+        "fest"
+      ],
+      "u": [
+        "Versiegelung um die Brackets",
+        "Glattflächenversiegelung"
+      ],
+      "q": [
+        "zahnrat104"
+      ]
+    },
+    {
+      "b": "Individualprophylaxe",
+      "k": "behandlung",
+      "r": [
+        "pro",
+        "kinder"
+      ],
+      "u": [
+        "IP-Programm",
+        "Prophylaxe beim Zahnarzt"
+      ],
+      "a": [
+        "IP"
+      ],
+      "q": [
+        "zahnrat104"
+      ]
+    },
+    {
+      "b": "Interdentalbürste",
+      "k": "material",
+      "r": [
+        "pro"
+      ],
+      "u": [
+        "Zwischenraumbürste",
+        "Interdentalbürstchen"
+      ],
+      "q": [
+        "zahnrat104",
+        "gesund_bund"
+      ]
+    },
+    {
+      "b": "Superfloss",
+      "k": "material",
+      "r": [
+        "pro"
+      ],
+      "u": [
+        "Superfloss"
+      ],
+      "q": [
+        "zahnrat104"
+      ]
+    },
+    {
+      "b": "Zahnseide",
+      "k": "material",
+      "r": [
+        "pro"
+      ],
+      "u": [
+        "Zahnseide"
+      ],
+      "q": [
+        "zahnrat104",
+        "gesund_bund"
+      ]
+    },
+    {
+      "b": "Einbüschelbürste",
+      "k": "material",
+      "r": [
+        "pro"
+      ],
+      "u": [
+        "Einbüschelbürste"
+      ],
+      "q": [
+        "zahnrat104"
+      ]
+    },
+    {
+      "b": "Elektrische Zahnbürste",
+      "k": "material",
+      "r": [
+        "pro"
+      ],
+      "u": [
+        "elektrische Zahnbürste"
+      ],
+      "q": [
+        "gesund_bund"
+      ]
+    },
+    {
+      "b": "Fluorid",
+      "k": "medikament",
+      "r": [
+        "pro",
+        "allg"
+      ],
+      "u": [
+        "fluoridhaltige Mundspülung",
+        "Fluoridlack",
+        "fluoridhaltige Zahnpasta"
+      ],
+      "q": [
+        "zahnrat104"
+      ]
+    },
+    {
+      "b": "Ibuprofen",
+      "k": "medikament",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "Ibu",
+        "Aktren",
+        "Neuralgin extra",
+        "Schmerzmittel"
+      ],
+      "q": [
+        "doccheck_ibuprofen"
+      ]
+    },
+    {
+      "b": "Paracetamol",
+      "k": "medikament",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "ben-u-ron",
+        "Schmerzmittel",
+        "Fiebermittel"
+      ],
+      "q": [
+        "doccheck_paracetamol"
+      ]
+    },
+    {
+      "b": "Zahnspange",
+      "k": "abkuerzung",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "Spange",
+        "Zahnspange",
+        "Klammer"
+      ],
+      "q": [
+        "doccheck_apparatur",
+        "doccheck_multibracket"
+      ]
+    },
+    {
+      "b": "Kieferorthopädische Apparatur",
+      "k": "material",
+      "r": [
+        "fest",
+        "heraus"
+      ],
+      "u": [
+        "Apparatur",
+        "Gerät",
+        "Behandlungsgerät"
+      ],
+      "q": [
+        "doccheck_apparatur",
+        "zahnrat104"
+      ]
+    },
+    {
+      "b": "Fehlstellung des Oberkiefers",
+      "k": "befund",
+      "r": [
+        "kig"
+      ],
+      "u": [
+        "Oberkiefer steht falsch"
+      ],
+      "q": [
+        "awmf_kfo_p"
+      ]
+    },
+    {
+      "b": "Vergrößerte Frontzahnstufe",
+      "k": "befund",
+      "r": [
+        "kig"
+      ],
+      "u": [
+        "vorstehende obere Schneidezähne",
+        "obere Frontzähne stehen vor"
+      ],
+      "q": [
+        "awmf_kfo_p"
+      ]
+    },
+    {
+      "b": "Zahnunterzahl",
+      "k": "erkrankung",
+      "r": [
+        "kig"
+      ],
+      "u": [
+        "fehlende Zähne",
+        "Zahn fehlt von Natur aus"
+      ],
+      "q": [
+        "zahnrat104",
+        "mobil_kig"
+      ]
+    },
+    {
+      "b": "Anomalie der Zahnzahl",
+      "k": "erkrankung",
+      "r": [
+        "kig"
+      ],
+      "u": [
+        "zu wenig oder zu viele Zähne"
+      ],
+      "q": [
+        "awmf_kfo_p"
+      ]
+    }
+  ],
+  "bema": {
+    "hinweis": "Nummern, Kürzel und Bezeichnungen aus der BEMA-Kurzfassung 01.01.2026, soweit kieferorthopädisch. Keine Bewertungszahlen (die gehören zu PlanR).",
+    "q": [
+      "kzbv_bema_kurz"
+    ],
+    "positionen": [
+      {
+        "nr": "01k",
+        "kz": "",
+        "name": "Kieferorthopädische Untersuchung",
+        "teil": "kfo"
+      },
+      {
+        "nr": "5",
+        "kz": "",
+        "name": "Kieferorthopädische Behandlungsplanung",
+        "teil": "kfo"
+      },
+      {
+        "nr": "119",
+        "kz": "",
+        "name": "Umformung eines Kiefers (a–d nach Schwierigkeit)",
+        "teil": "kfo"
+      },
+      {
+        "nr": "120",
+        "kz": "",
+        "name": "Einstellung des Unterkiefers in den Regelbiss (a–d)",
+        "teil": "kfo"
+      },
+      {
+        "nr": "122a",
+        "kz": "",
+        "name": "KFO-Kontrolle des Behandlungsverlaufs",
+        "teil": "kfo"
+      },
+      {
+        "nr": "126a",
+        "kz": "",
+        "name": "Eingliedern eines Brackets",
+        "teil": "kfo"
+      },
+      {
+        "nr": "126b",
+        "kz": "",
+        "name": "Eingliedern eines Bandes",
+        "teil": "kfo"
+      },
+      {
+        "nr": "126d",
+        "kz": "",
+        "name": "Entfernen Band/Bracket/Attachment",
+        "teil": "kfo"
+      },
+      {
+        "nr": "128a",
+        "kz": "",
+        "name": "Konfektionierter Vollbogen",
+        "teil": "kfo"
+      },
+      {
+        "nr": "131a",
+        "kz": "",
+        "name": "Gaumennahterweiterungsapparatur",
+        "teil": "kfo"
+      },
+      {
+        "nr": "61",
+        "kz": "Dia",
+        "name": "Korrektur des Lippenbändchens bei Diastema",
+        "teil": "kch"
+      },
+      {
+        "nr": "63",
+        "kz": "FI",
+        "name": "Freilegung eines retinierten Zahnes zur KFO-Einstellung",
+        "teil": "kch"
+      },
+      {
+        "nr": "Ä935d",
+        "kz": "",
+        "name": "Orthopantomogramm",
+        "teil": "kch"
+      },
+      {
+        "nr": "UP1",
+        "kz": "",
+        "name": "Untersuchung zur Unterkieferprotrusionsschiene",
+        "teil": "kb"
+      },
+      {
+        "nr": "UP2",
+        "kz": "",
+        "name": "Abformung und Registrierung Startprotrusion",
+        "teil": "kb"
+      },
+      {
+        "nr": "UP3",
+        "kz": "",
+        "name": "Eingliedern einer Unterkieferprotrusionsschiene",
+        "teil": "kb"
+      },
+      {
+        "nr": "UP4",
+        "kz": "",
+        "name": "Nachadaption des Protrusionsgrads",
+        "teil": "kb"
+      }
+    ]
+  },
+  "praxissprache": {
+    "hinweis": "So sprechen Kieferorthopädinnen und Kieferorthopäden im Gespräch. Die Beispiele sind aus den Quellen abgeleitete typische Formulierungen; fachliche Durchsicht steht aus.",
+    "regeln": [
+      "KIG wird als Buchstabe plus Grad gesprochen: „D4“, „K3“, „E3“. Buchstaben: A Spalte, U Unterzahl, S Durchbruchsstörung, D distal/große Stufe, M mesial/umgekehrte Stufe, O offener Biss, T tiefer Biss, B Vorbeibiss, K Kreuzbiss, E Engstand, P Platzmangel. Leistungsanspruch der Kasse erst ab Grad 3.",
+      "Angle-Klassen werden als „Klasse eins/zwei/drei“ gesprochen, Klasse II mit Unterteilung „zwei eins“ (vorstehende Front) und „zwei zwei“ (Deckbiss).",
+      "Overjet (sagittale Stufe) und Overbite (vertikaler Überbiss) werden in Millimetern genannt: „Overjet sieben Millimeter“.",
+      "Zähne werden nach FDI gesprochen („dreiundzwanzig verlagert“ = Eckzahn oben links).",
+      "Apparaturen werden umgangssprachlich genannt: „feste Spange“/„Brackets“ = Multibracket, „lose Spange“/„Platte“ = herausnehmbare Apparatur, „Gummis“ = Elastics, „GNE“ = Gaumennahterweiterung, „Herbst“ = Herbst-Scharnier.",
+      "Bögen werden nach Material genannt: „NiTi“ am Anfang, „Stahl“ später."
+    ],
+    "pruefaelle": [
+      {
+        "gesagt": "KIG D4, Overjet sieben Millimeter",
+        "gemeint": "Kieferorthopädische Indikationsgruppe D (distale Bisslage) Grad 4, sagittale Frontzahnstufe 7 mm; Kassenleistung"
+      },
+      {
+        "gesagt": "das ist ne K3, Kreuzbiss rechts",
+        "gemeint": "KIG K Grad 3: Kreuzbiss (Kieferbreitenabweichung mit Kreuzbiss) rechts"
+      },
+      {
+        "gesagt": "E2, das zahlt die Kasse nicht",
+        "gemeint": "KIG E Grad 2 (Engstand unter 3 mm): kein Leistungsanspruch, Behandlung nur privat"
+      },
+      {
+        "gesagt": "Klasse zwei zwei mit Deckbiss",
+        "gemeint": "Angle-Klasse II/2: Distalbiss mit nach palatinal gekippten oberen Frontzähnen, tiefer Biss"
+      },
+      {
+        "gesagt": "heute NiTi rein, oben und unten",
+        "gemeint": "Bogenwechsel: Nickel-Titan-Bögen in Ober- und Unterkiefer eingesetzt",
+        "bema": "122a (Kontrolle des Behandlungsverlaufs)"
+      },
+      {
+        "gesagt": "Bracket an der zweiundzwanzig ist ab, neu kleben",
+        "gemeint": "Loses Bracket Zahn 22, Bracket neu eingegliedert",
+        "bema": "126a"
+      },
+      {
+        "gesagt": "GNE einsetzen und zweimal täglich drehen",
+        "gemeint": "Gaumennahterweiterungsapparatur eingegliedert, Dehnschraube zweimal täglich aktivieren",
+        "bema": "131a"
+      },
+      {
+        "gesagt": "Klasse-zwei-Gummis, Tag und Nacht",
+        "gemeint": "Intermaxilläre Elastics zur Korrektur der Klasse-II-Verzahnung, ganztägig tragen"
+      },
+      {
+        "gesagt": "dreiundzwanzig verlagert, Freilegung beim Chirurgen und dann anschlingen",
+        "gemeint": "Retinierter Eckzahn 23: chirurgische Freilegung zur kieferorthopädischen Einordnung",
+        "bema": "63 FI"
+      },
+      {
+        "gesagt": "FRS und OPG für die Planung",
+        "gemeint": "Fernröntgenseitenbild und Orthopantomogramm als Planungsunterlagen",
+        "bema": "Ä935d (OPG)"
+      },
+      {
+        "gesagt": "Retainer drei-drei unten kleben",
+        "gemeint": "Festsitzender Retainer im Unterkiefer von Eckzahn zu Eckzahn (33 bis 43)"
+      },
+      {
+        "gesagt": "ASR zwischen den Unterkieferfrontzähnen, dann Attachments",
+        "gemeint": "Approximale Schmelzreduktion an den unteren Frontzähnen, danach Kompositattachments für die Aligner"
+      },
+      {
+        "gesagt": "Spange raus, Entbänderung oben und unten",
+        "gemeint": "Entfernen der Multibracketapparatur in beiden Kiefern",
+        "bema": "126d"
+      },
+      {
+        "gesagt": "Frühbehandlung wegen Kreuzbiss, Platte mit Schraube",
+        "gemeint": "Kieferorthopädische Frühbehandlung bei Kreuzbiss mit Oberkiefer-Dehnplatte"
+      }
+    ]
+  }
+}

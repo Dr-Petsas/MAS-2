@@ -15,6 +15,7 @@
 
 import admin from "../firebase.js";
 import { chat, strongLlm } from "../mail/llm.js";
+import { istZahnFach, fachKontext } from "./fachwissen.js";
 import { inventsNumbers } from "../clara/summarize.js";
 import { writeTreatmentSummaryEvent } from "../clara/treatmentDoc.js";
 import { appendEvent } from "../brain/eventStore.js";
@@ -557,6 +558,30 @@ const _BENCH_CORRECT_SYSTEM = [
   "  keine Erklaerung, kein Vorspann.",
 ].join("\n");
 
+// Humanmedizin (Michael 11.12.2026): gleiche Regeln ohne Zahnschema, dazu die
+// Fachsprache der Praxis-Fachrichtung aus der Wissensdatenbank.
+function humanCorrectSystem(spec) {
+  const kontext = fachKontext(spec);
+  return [
+    "Du bist Korrektor fuer deutschsprachige aerztliche Diktate und Behandlungsgespraeche",
+    "(Spracherkennung im Behandlungszimmer). Du bekommst EIN Roh-Segment und gibst",
+    "NUR die bereinigte Fassung zurueck.",
+    "Regeln:",
+    "- Korrigiere offensichtliche Erkennungsfehler und hebe medizinische Begriffe in die",
+    "  korrekte Fachsprache der Fachrichtung (Liste unten), WENN der Sinn eindeutig ist.",
+    "  Patientensprache des Patienten bleibt erkennbar; der Arzt-Text wird Fachsprache.",
+    "- Korrekte deutsche Gross-/Kleinschreibung und sinnvolle Zeichensetzung.",
+    "- Gesprochene Zahlen und Messwerte als Ziffern mit Einheit: 'hundertvierzig zu",
+    "  neunzig' -> '140/90 mmHg', 'achtunddreissig vier' Fieber -> '38,4 °C'.",
+    "- SELBSTKORREKTUREN/VERSPRECHER AUFLOESEN: nur die zuletzt gemeinte Fassung,",
+    "  Fuellwoerter (aeh, aehm, halt, quasi) weg.",
+    "- ERFINDE NICHTS: keine zusaetzlichen Befunde, Diagnosen, Werte oder Medikamente.",
+    "  Im Zweifel nah am Original bleiben.",
+    "- Antworte AUSSCHLIESSLICH mit dem korrigierten Text.",
+    ...(kontext ? ["", kontext] : []),
+  ].join("\n");
+}
+
 /**
  * Live-Korrektur EINES Segments mit dem Bench-Prompt (qwen3.6 auf dem 5090).
  * Kontextzeilen (vorherige Segmente) helfen bei der Disambiguierung. Gibt den
@@ -567,14 +592,14 @@ const _BENCH_CORRECT_SYSTEM = [
  * @param {string[]} contextLines vorherige (Roh-)Segmente zur Orientierung.
  * @returns {Promise<{ok:boolean, text:string, model?:string, reason?:string}>}
  */
-export async function correctSegmentLive(text, contextLines = [], { timeoutMs = 30000 } = {}) {
+export async function correctSegmentLive(text, contextLines = [], { timeoutMs = 30000, spec = "" } = {}) {
   if (String(process.env.LENA_LLM_CORRECT || "1") === "0") return { ok: false, text: "", reason: "disabled" };
   const raw = String(text || "").trim();
   if (!raw || isJunkSegment(raw)) return { ok: false, text: "", reason: "empty" };
   const ctx = (contextLines || []).map((x) => String(x || "").trim()).filter(Boolean).slice(-5).join("\n");
   const s = strongLlm();
   const messages = [
-    { role: "system", content: _BENCH_CORRECT_SYSTEM },
+    { role: "system", content: istZahnFach(spec) ? _BENCH_CORRECT_SYSTEM : humanCorrectSystem(spec) },
     {
       role: "user",
       content: (ctx ? `Bisheriger Kontext (nur zur Orientierung, NICHT mit ausgeben):\n${ctx}\n\n` : "")
@@ -632,6 +657,25 @@ const _CLASSIFY_SYSTEM = [
   "Gib GENAU einen dieser Schluessel zurueck.",
 ].join("\n");
 
+function humanClassifySystem(spec) {
+  const kontext = fachKontext(spec, 3000);
+  return [
+    "Du ordnest EIN Segment aus einem aerztlichen Behandlungsgespraech GENAU EINER",
+    "Doku-Box zu. Antworte NUR mit dem Box-Schluessel (ein Wort, klein, ohne Punkt).",
+    "Box-Schluessel:",
+    "- anamnese: was der Patient an Vorgeschichte/Beschwerden BERICHTET (seit wann,",
+    "  Allergien, Medikamente, Vorerkrankungen, Rauchen, Schwangerschaft).",
+    "- befund: klinischer Ist-Zustand/Untersuchung, Messwerte, Labor, Bildgebung.",
+    "- diagnose: Beurteilung/Diagnose, auch Verdachtsdiagnose.",
+    "- therapie: durchgefuehrte Behandlung, Eingriff, verordnetes Medikament.",
+    "- aufklaerung: Aufklaerung/Einwilligung/Risiken besprochen, Patient einverstanden.",
+    "- procedere: Plan/naechste Schritte/Ueberweisung/Wiedervorstellung/Kontrolle.",
+    "- none: Smalltalk, Steuerbefehl, Geraetetest, Hoerfehler ohne Klinikbezug.",
+    "Gib GENAU einen dieser Schluessel zurueck.",
+    ...(kontext ? ["", "Zur Orientierung die Fachsprache der Praxis:", kontext] : []),
+  ].join("\n");
+}
+
 /**
  * Live-Klassifikation EINES Segments in eine Doku-Box (qwen3.6, 5090).
  * Kontextzeilen (vorherige Segmente) helfen bei der Zuordnung. Gibt den
@@ -642,13 +686,13 @@ const _CLASSIFY_SYSTEM = [
  * @param {string[]} contextLines vorherige Segmente zur Orientierung.
  * @returns {Promise<{ok:boolean, section:string, model?:string, reason?:string}>}
  */
-export async function classifySegmentLive(text, contextLines = [], { timeoutMs = 20000 } = {}) {
+export async function classifySegmentLive(text, contextLines = [], { timeoutMs = 20000, spec = "" } = {}) {
   if (String(process.env.LENA_LLM_CLASSIFY || "1") === "0") return { ok: false, section: "", reason: "disabled" };
   const raw = String(text || "").trim();
   if (!raw || isJunkSegment(raw)) return { ok: false, section: "", reason: "empty" };
   const ctx = (contextLines || []).map((x) => String(x || "").trim()).filter(Boolean).slice(-4).join("\n");
   const messages = [
-    { role: "system", content: _CLASSIFY_SYSTEM },
+    { role: "system", content: istZahnFach(spec) ? _CLASSIFY_SYSTEM : humanClassifySystem(spec) },
     {
       role: "user",
       content: (ctx ? `Bisheriger Kontext (nur zur Orientierung):\n${ctx}\n\n` : "")

@@ -1,0 +1,4781 @@
+{
+  "specialtyKey": "psychiatrie-psychotherapie",
+  "specialtyNameDe": "Psychiatrie und Psychotherapie",
+  "version": 1,
+  "stand": "2026-12-09",
+  "hinweis": "Erster Stand. Einträge aus den genannten Quellen zusammengestellt; fachliche Durchsicht durch eine Psychiaterin/einen Psychiater bzw. Psychotherapeutin/Psychotherapeuten steht aus. Keine Gebühren, keine Abrechnungsziffern, keine Dosierungen. ICD-Schlüssel stehen nur als Gesprächskürzel, nicht als Abrechnungsgrundlage.",
+  "quellen": {
+    "doccheck_psych": {
+      "titel": "DocCheck Flexikon, Fachgebiet Psychiatrie",
+      "url": "https://flexikon.doccheck.com/de/Kategorie:Psychiatrie"
+    },
+    "doccheck_pharma": {
+      "titel": "DocCheck Flexikon, Fachgebiet Pharmakologie",
+      "url": "https://flexikon.doccheck.com/de/Kategorie:Pharmakologie"
+    },
+    "doccheck_ppb": {
+      "titel": "DocCheck Flexikon, Psychopathologischer Befund (AMDP)",
+      "url": "https://flexikon.doccheck.com/de/Psychopathologischer_Befund"
+    },
+    "amboss_ppb": {
+      "titel": "AMBOSS, Psychopathologischer Befund",
+      "url": "https://www.amboss.com/de/wissen/Psychopathologischer_Befund"
+    },
+    "doccheck_psychopharmaka": {
+      "titel": "DocCheck Flexikon, Psychopharmaka",
+      "url": "https://flexikon.doccheck.com/de/Psychopharmaka"
+    },
+    "doccheck_antidepressiva": {
+      "titel": "DocCheck Flexikon, Antidepressiva",
+      "url": "https://flexikon.doccheck.com/de/Antidepressiva"
+    },
+    "onmeda_antidepressiva": {
+      "titel": "onmeda, Wirkstoffgruppe Antidepressiva",
+      "url": "https://www.onmeda.de/therapie/wirkstoffgruppen/antidepressiva-id205098/"
+    },
+    "onmeda_neuroleptika": {
+      "titel": "onmeda, Wirkstoffgruppe Neuroleptika",
+      "url": "https://www.onmeda.de/therapie/wirkstoffgruppen/neuroleptika-id205171/"
+    },
+    "wue_stimmung": {
+      "titel": "Universität Würzburg, Vorlesung Stimmungsstabilisatoren und Stimulanzien",
+      "url": "https://wuecampus.uni-wuerzburg.de/moodle/pluginfile.php/5412176/mod_resource/content/1/Stimmungsstabilisatoren%20und%20Stimulanzien.pdf"
+    },
+    "gb_psyche": {
+      "titel": "gesund.bund.de, Krankheiten Psyche (Übersicht)",
+      "url": "https://gesund.bund.de/themen/psyche"
+    },
+    "gb_depression": {
+      "titel": "gesund.bund.de, Depression",
+      "url": "https://gesund.bund.de/depression"
+    },
+    "gb_wochenbett": {
+      "titel": "gesund.bund.de, Wochenbettdepression",
+      "url": "https://gesund.bund.de/wochenbettdepression"
+    },
+    "gb_bipolar": {
+      "titel": "gesund.bund.de, Bipolare Störung",
+      "url": "https://gesund.bund.de/bipolare-stoerung"
+    },
+    "gb_gad": {
+      "titel": "gesund.bund.de, Generalisierte Angststörung",
+      "url": "https://gesund.bund.de/generalisierte-angststoerung"
+    },
+    "gb_zwang": {
+      "titel": "gesund.bund.de, Zwangsstörung",
+      "url": "https://gesund.bund.de/zwangsstoerung"
+    },
+    "gb_ptbs": {
+      "titel": "gesund.bund.de, Posttraumatische Belastungsstörung (PTBS)",
+      "url": "https://gesund.bund.de/posttraumatische-belastungsstoerung"
+    },
+    "gb_schizo": {
+      "titel": "gesund.bund.de, Schizophrenie",
+      "url": "https://gesund.bund.de/schizophrenie"
+    },
+    "gb_burnout": {
+      "titel": "gesund.bund.de, Burn-out-Syndrom",
+      "url": "https://gesund.bund.de/burn-out-syndrom"
+    },
+    "gb_ess": {
+      "titel": "gesund.bund.de, Essstörungen",
+      "url": "https://gesund.bund.de/essstoerungen"
+    },
+    "gb_autismus": {
+      "titel": "gesund.bund.de, Autismus",
+      "url": "https://gesund.bund.de/autismus"
+    },
+    "gb_adhs": {
+      "titel": "gesund.bund.de, ADHS",
+      "url": "https://gesund.bund.de/adhs"
+    },
+    "gb_schlaf": {
+      "titel": "gesund.bund.de, Schlafstörungen",
+      "url": "https://gesund.bund.de/schlafstoerungen"
+    },
+    "gb_funktionell": {
+      "titel": "gesund.bund.de, Unklare körperliche Beschwerden (funktionelle Körperbeschwerden)",
+      "url": "https://gesund.bund.de/funktionelle-beschwerden"
+    },
+    "gb_alzheimer": {
+      "titel": "gesund.bund.de, Alzheimer-Demenz",
+      "url": "https://gesund.bund.de/alzheimer-demenz"
+    },
+    "gb_arbeitsplatz": {
+      "titel": "gesund.bund.de, Psychische Gesundheit am Arbeitsplatz",
+      "url": "https://gesund.bund.de/psychische-gesundheit-am-arbeitsplatz"
+    },
+    "nvl_depression": {
+      "titel": "NVL-Programm, Patientenleitlinie Unipolare Depression (3. Auflage 2024)",
+      "url": "https://www.nvl-programm.de/themen/depression/patientenleitlinie/depression-pll_v3_2024.pdf"
+    },
+    "awmf_adhs": {
+      "titel": "S3-Leitlinie ADHS bei Kindern, Jugendlichen und Erwachsenen, Kurzfassung (AWMF 028-045, über DGPPN)",
+      "url": "https://www.dgppn.de/_Resources/Persistent/352a63526561b8e26f497ee2ad5ef392dcaa69c7/028-045l_S3_KF_Aufmerksamkeitsdefizit-Hyperaktivit%C3%A4tsstoerung-ADHS-Kinder-Jugendliche-Erwachsene_205-05.pdf"
+    },
+    "gba_ptrl": {
+      "titel": "G-BA, Psychotherapie-Richtlinie (Fassung in Kraft ab 17.06.2026)",
+      "url": "https://www.g-ba.de/downloads/62-492-4157/PT-RL_2026-03-19_iK-2026-06-17.pdf"
+    },
+    "gba_amb_pt": {
+      "titel": "G-BA, Ambulante Psychotherapie",
+      "url": "https://www.g-ba.de/themen/psychotherapie/ambulante-psychotherapie/"
+    },
+    "kbv_pt_faq": {
+      "titel": "KBV, Psychotherapie: Fragen und Antworten",
+      "url": "https://www.kbv.de/praxis/patientenversorgung/psychotherapie/faq-psychotherapie"
+    },
+    "bmg_sprechstunde": {
+      "titel": "BMG, Begriffe A–Z: Psychotherapeutische Sprechstunde",
+      "url": "https://www.bundesgesundheitsministerium.de/service/begriffe-von-a-z/p/psychotherapeutische-sprechstunde"
+    },
+    "kvbawue_wege": {
+      "titel": "KV Baden-Württemberg, Wege in die Psychotherapie",
+      "url": "https://www.kvbawue.de/patienten/praxissuche/wegweiser-psychotherapie"
+    },
+    "katalog": {
+      "titel": "Pickadoc Fachkatalog Psychiatrie und Psychotherapie (Besuchsgründe)",
+      "url": "docgendaweb/functions/src/data/landingpages-catalog/psychiatrie-psychotherapie.json"
+    }
+  },
+  "bereiche": {
+    "erst": "Erstvorstellung und Krise",
+    "prob": "Probatorik und Antragsverfahren",
+    "therapie": "Therapie und Verfahren",
+    "befund": "Psychopathologischer Befund",
+    "affektiv": "Depression, Burnout und bipolare Störung",
+    "angst": "Angst, Zwang und Trauma",
+    "adhs": "ADHS und Entwicklung",
+    "schlaf": "Schlafstörungen",
+    "ess": "Essstörungen",
+    "psychose": "Psychosen",
+    "sucht": "Sucht",
+    "med": "Medikamenten-Verlauf",
+    "fach": "Fachgespräche, Gutachten, Bescheinigungen",
+    "allg": "Allgemein"
+  },
+  "eintraege": [
+    {
+      "b": "Psychiatrisches Erstgespräch",
+      "k": "behandlung",
+      "r": [
+        "erst"
+      ],
+      "u": [
+        "erster Termin beim Psychiater",
+        "Erstgespräch",
+        "Erstvorstellung"
+      ],
+      "q": [
+        "katalog",
+        "doccheck_psych"
+      ]
+    },
+    {
+      "b": "Krisensprechstunde",
+      "k": "behandlung",
+      "r": [
+        "erst"
+      ],
+      "u": [
+        "akute Beratung",
+        "Notfalltermin",
+        "Krisengespräch",
+        "Krisenintervention"
+      ],
+      "q": [
+        "katalog",
+        "doccheck_psych"
+      ]
+    },
+    {
+      "b": "Psychotherapeutische Sprechstunde",
+      "k": "behandlung",
+      "r": [
+        "erst",
+        "prob"
+      ],
+      "u": [
+        "Sprechstunde",
+        "Erstgespräch beim Psychotherapeuten",
+        "diagnostisches Erstgespräch"
+      ],
+      "a": [
+        "PT-Sprechstunde"
+      ],
+      "q": [
+        "katalog",
+        "bmg_sprechstunde",
+        "gba_ptrl",
+        "kbv_pt_faq"
+      ]
+    },
+    {
+      "b": "Probatorische Sitzung",
+      "k": "behandlung",
+      "r": [
+        "prob"
+      ],
+      "u": [
+        "Probatorik",
+        "Probesitzung",
+        "Probestunde",
+        "Kennenlernstunde"
+      ],
+      "a": [
+        "Prob."
+      ],
+      "q": [
+        "katalog",
+        "gba_ptrl",
+        "gba_amb_pt",
+        "kbv_pt_faq"
+      ]
+    },
+    {
+      "b": "Einzeltherapie-Sitzung",
+      "k": "behandlung",
+      "r": [
+        "therapie"
+      ],
+      "u": [
+        "Einzelsitzung",
+        "Therapiestunde",
+        "Sitzung"
+      ],
+      "a": [
+        "ET"
+      ],
+      "q": [
+        "katalog",
+        "gba_ptrl"
+      ]
+    },
+    {
+      "b": "Doppelstunde",
+      "k": "behandlung",
+      "r": [
+        "therapie"
+      ],
+      "u": [
+        "Doppelsitzung",
+        "doppelte Stunde"
+      ],
+      "q": [
+        "katalog",
+        "gba_ptrl"
+      ]
+    },
+    {
+      "b": "Gruppentherapie",
+      "k": "behandlung",
+      "r": [
+        "therapie"
+      ],
+      "u": [
+        "Gruppe",
+        "Gruppensitzung",
+        "Therapiegruppe"
+      ],
+      "a": [
+        "GT"
+      ],
+      "q": [
+        "katalog",
+        "gba_ptrl"
+      ]
+    },
+    {
+      "b": "Eye Movement Desensitization and Reprocessing",
+      "k": "behandlung",
+      "r": [
+        "therapie",
+        "angst"
+      ],
+      "u": [
+        "EMDR",
+        "Augenbewegungstherapie",
+        "EMDR-Sitzung"
+      ],
+      "a": [
+        "EMDR"
+      ],
+      "q": [
+        "katalog",
+        "gb_ptbs",
+        "gba_ptrl"
+      ]
+    },
+    {
+      "b": "Depression-Sprechstunde",
+      "k": "behandlung",
+      "r": [
+        "affektiv"
+      ],
+      "u": [
+        "Termin wegen Depression"
+      ],
+      "q": [
+        "katalog",
+        "gb_depression"
+      ]
+    },
+    {
+      "b": "Angststörung-Sprechstunde",
+      "k": "behandlung",
+      "r": [
+        "angst"
+      ],
+      "u": [
+        "Termin wegen Angst"
+      ],
+      "q": [
+        "katalog",
+        "gb_gad"
+      ]
+    },
+    {
+      "b": "Burnout-Sprechstunde",
+      "k": "behandlung",
+      "r": [
+        "affektiv"
+      ],
+      "u": [
+        "Erschöpfungssprechstunde",
+        "Termin wegen Burnout"
+      ],
+      "q": [
+        "katalog",
+        "gb_burnout"
+      ]
+    },
+    {
+      "b": "ADHS-Abklärung bei Erwachsenen",
+      "k": "diagnostik",
+      "r": [
+        "adhs"
+      ],
+      "u": [
+        "ADHS-Diagnostik",
+        "ADHS testen lassen",
+        "ADS-Abklärung"
+      ],
+      "q": [
+        "katalog",
+        "gb_adhs",
+        "awmf_adhs"
+      ]
+    },
+    {
+      "b": "Schlafstörung-Sprechstunde",
+      "k": "behandlung",
+      "r": [
+        "schlaf"
+      ],
+      "u": [
+        "Termin wegen Schlafproblemen"
+      ],
+      "q": [
+        "katalog",
+        "gb_schlaf"
+      ]
+    },
+    {
+      "b": "Trauma-Sprechstunde",
+      "k": "behandlung",
+      "r": [
+        "angst"
+      ],
+      "u": [
+        "Traumasprechstunde",
+        "Termin nach belastendem Erlebnis"
+      ],
+      "q": [
+        "katalog",
+        "gb_ptbs"
+      ]
+    },
+    {
+      "b": "Essstörung-Sprechstunde",
+      "k": "behandlung",
+      "r": [
+        "ess"
+      ],
+      "u": [
+        "Termin wegen Essstörung"
+      ],
+      "q": [
+        "katalog",
+        "gb_ess"
+      ]
+    },
+    {
+      "b": "Antidepressiva-Verlauf",
+      "k": "behandlung",
+      "r": [
+        "med",
+        "affektiv"
+      ],
+      "u": [
+        "Medikamentenkontrolle",
+        "Kontrolle der Antidepressiva"
+      ],
+      "q": [
+        "katalog",
+        "nvl_depression"
+      ]
+    },
+    {
+      "b": "Schlafmedikation-Verlauf",
+      "k": "behandlung",
+      "r": [
+        "med",
+        "schlaf"
+      ],
+      "u": [
+        "Kontrolle Schlafmittel"
+      ],
+      "q": [
+        "katalog",
+        "gb_schlaf"
+      ]
+    },
+    {
+      "b": "Stimmungsstabilisator-Verlauf",
+      "k": "behandlung",
+      "r": [
+        "med",
+        "affektiv"
+      ],
+      "u": [
+        "Lithium-Kontrolle",
+        "Phasenprophylaxe-Kontrolle"
+      ],
+      "q": [
+        "katalog",
+        "wue_stimmung",
+        "gb_bipolar"
+      ]
+    },
+    {
+      "b": "Angehörigengespräch",
+      "k": "behandlung",
+      "r": [
+        "fach"
+      ],
+      "u": [
+        "Angehörigenberatung",
+        "Gespräch mit der Familie",
+        "Familiengespräch"
+      ],
+      "q": [
+        "katalog",
+        "gb_schizo",
+        "doccheck_psych"
+      ]
+    },
+    {
+      "b": "Bericht an den Gutachter",
+      "k": "behandlung",
+      "r": [
+        "fach",
+        "prob"
+      ],
+      "u": [
+        "Genehmigungsgutachten",
+        "Gutachterverfahren",
+        "Antrag auf Psychotherapie",
+        "Bericht an den Gutachter"
+      ],
+      "a": [
+        "PTV"
+      ],
+      "q": [
+        "katalog",
+        "gba_ptrl",
+        "kbv_pt_faq"
+      ]
+    },
+    {
+      "b": "Bescheinigung und Attest",
+      "k": "behandlung",
+      "r": [
+        "fach"
+      ],
+      "u": [
+        "Attest",
+        "Bescheinigung",
+        "Bericht",
+        "Befundbericht"
+      ],
+      "q": [
+        "katalog",
+        "kbv_pt_faq"
+      ]
+    },
+    {
+      "b": "Psychotherapeutische Akutbehandlung",
+      "k": "behandlung",
+      "r": [
+        "erst",
+        "therapie"
+      ],
+      "u": [
+        "Akutbehandlung",
+        "Akuttherapie"
+      ],
+      "q": [
+        "gba_ptrl",
+        "gba_amb_pt",
+        "kbv_pt_faq"
+      ]
+    },
+    {
+      "b": "Richtlinienpsychotherapie",
+      "k": "behandlung",
+      "r": [
+        "therapie",
+        "prob"
+      ],
+      "u": [
+        "Richtlinientherapie",
+        "Kassen-Psychotherapie"
+      ],
+      "q": [
+        "gba_ptrl",
+        "gba_amb_pt"
+      ]
+    },
+    {
+      "b": "Kurzzeittherapie",
+      "k": "behandlung",
+      "r": [
+        "therapie",
+        "prob"
+      ],
+      "u": [
+        "KZT",
+        "Kurzzeit"
+      ],
+      "a": [
+        "KZT",
+        "KZT 1",
+        "KZT 2"
+      ],
+      "q": [
+        "gba_ptrl",
+        "kbv_pt_faq"
+      ]
+    },
+    {
+      "b": "Langzeittherapie",
+      "k": "behandlung",
+      "r": [
+        "therapie",
+        "prob"
+      ],
+      "u": [
+        "LZT",
+        "Langzeit"
+      ],
+      "a": [
+        "LZT"
+      ],
+      "q": [
+        "gba_ptrl",
+        "kbv_pt_faq"
+      ]
+    },
+    {
+      "b": "Rezidivprophylaxe",
+      "k": "behandlung",
+      "r": [
+        "therapie"
+      ],
+      "u": [
+        "Rückfallvorbeugung",
+        "Erhaltungssitzungen"
+      ],
+      "q": [
+        "gba_ptrl",
+        "nvl_depression"
+      ]
+    },
+    {
+      "b": "Konsiliarbericht",
+      "k": "behandlung",
+      "r": [
+        "prob",
+        "fach"
+      ],
+      "u": [
+        "Konsil",
+        "ärztlicher Bericht vor der Therapie"
+      ],
+      "q": [
+        "kbv_pt_faq",
+        "gba_ptrl"
+      ]
+    },
+    {
+      "b": "Gutachterverfahren",
+      "k": "behandlung",
+      "r": [
+        "prob",
+        "fach"
+      ],
+      "u": [
+        "Gutachter",
+        "Antrag wird begutachtet"
+      ],
+      "q": [
+        "gba_ptrl",
+        "kbv_pt_faq"
+      ]
+    },
+    {
+      "b": "Anzeige der Akutbehandlung",
+      "k": "behandlung",
+      "r": [
+        "prob"
+      ],
+      "u": [
+        "Akutbehandlung anzeigen"
+      ],
+      "a": [
+        "PTV 12"
+      ],
+      "q": [
+        "kbv_pt_faq"
+      ]
+    },
+    {
+      "b": "Individuelle Patienteninformation",
+      "k": "behandlung",
+      "r": [
+        "prob",
+        "fach"
+      ],
+      "u": [
+        "Befundbogen aus der Sprechstunde"
+      ],
+      "a": [
+        "PTV 11"
+      ],
+      "q": [
+        "kbv_pt_faq"
+      ]
+    },
+    {
+      "b": "Antrag des Versicherten",
+      "k": "behandlung",
+      "r": [
+        "prob"
+      ],
+      "u": [
+        "Antrag an die Krankenkasse"
+      ],
+      "a": [
+        "PTV 1"
+      ],
+      "q": [
+        "kbv_pt_faq"
+      ]
+    },
+    {
+      "b": "Psychosomatische Grundversorgung",
+      "k": "behandlung",
+      "r": [
+        "therapie"
+      ],
+      "u": [
+        "Gesprächsbehandlung beim Hausarzt"
+      ],
+      "a": [
+        "PSGV"
+      ],
+      "q": [
+        "gba_ptrl"
+      ]
+    },
+    {
+      "b": "Terminservicestelle",
+      "k": "abkuerzung",
+      "r": [
+        "erst"
+      ],
+      "u": [
+        "TSS",
+        "116117",
+        "Termin über die Terminservicestelle"
+      ],
+      "a": [
+        "TSS"
+      ],
+      "q": [
+        "kvbawue_wege"
+      ]
+    },
+    {
+      "b": "Verhaltenstherapie",
+      "k": "behandlung",
+      "r": [
+        "therapie"
+      ],
+      "u": [
+        "VT",
+        "kognitive Verhaltenstherapie",
+        "KVT"
+      ],
+      "a": [
+        "VT",
+        "KVT"
+      ],
+      "q": [
+        "gba_ptrl",
+        "gba_amb_pt",
+        "nvl_depression"
+      ]
+    },
+    {
+      "b": "Tiefenpsychologisch fundierte Psychotherapie",
+      "k": "behandlung",
+      "r": [
+        "therapie"
+      ],
+      "u": [
+        "Tiefenpsychologie",
+        "TP",
+        "tiefenpsychologische Therapie"
+      ],
+      "a": [
+        "TP",
+        "TfP"
+      ],
+      "q": [
+        "gba_ptrl",
+        "gba_amb_pt"
+      ]
+    },
+    {
+      "b": "Analytische Psychotherapie",
+      "k": "behandlung",
+      "r": [
+        "therapie"
+      ],
+      "u": [
+        "Psychoanalyse",
+        "Analyse",
+        "AP"
+      ],
+      "a": [
+        "AP"
+      ],
+      "q": [
+        "gba_ptrl",
+        "gba_amb_pt"
+      ]
+    },
+    {
+      "b": "Systemische Therapie",
+      "k": "behandlung",
+      "r": [
+        "therapie"
+      ],
+      "u": [
+        "systemisch",
+        "Familientherapie"
+      ],
+      "a": [
+        "ST"
+      ],
+      "q": [
+        "gba_ptrl",
+        "gba_amb_pt"
+      ]
+    },
+    {
+      "b": "Expositionstherapie",
+      "k": "behandlung",
+      "r": [
+        "therapie",
+        "angst"
+      ],
+      "u": [
+        "Konfrontation",
+        "Exposition",
+        "Reizkonfrontation"
+      ],
+      "q": [
+        "gb_gad",
+        "gb_zwang",
+        "doccheck_psych"
+      ]
+    },
+    {
+      "b": "Exposition mit Reaktionsmanagement",
+      "k": "behandlung",
+      "r": [
+        "therapie",
+        "angst"
+      ],
+      "u": [
+        "Exposition mit Reaktionsverhinderung"
+      ],
+      "a": [
+        "ERP"
+      ],
+      "q": [
+        "gb_zwang"
+      ]
+    },
+    {
+      "b": "Traumafokussierte Psychotherapie",
+      "k": "behandlung",
+      "r": [
+        "therapie",
+        "angst"
+      ],
+      "u": [
+        "Traumatherapie",
+        "Traumakonfrontation"
+      ],
+      "q": [
+        "gb_ptbs"
+      ]
+    },
+    {
+      "b": "Psychoedukation",
+      "k": "behandlung",
+      "r": [
+        "therapie"
+      ],
+      "u": [
+        "Aufklärung über die Erkrankung"
+      ],
+      "q": [
+        "nvl_depression",
+        "gb_schizo"
+      ]
+    },
+    {
+      "b": "Entspannungsverfahren",
+      "k": "behandlung",
+      "r": [
+        "therapie"
+      ],
+      "u": [
+        "Progressive Muskelentspannung",
+        "PMR",
+        "autogenes Training",
+        "Entspannungsübungen"
+      ],
+      "a": [
+        "PMR",
+        "AT"
+      ],
+      "q": [
+        "gba_ptrl",
+        "gb_gad"
+      ]
+    },
+    {
+      "b": "Hypnotherapie",
+      "k": "behandlung",
+      "r": [
+        "therapie"
+      ],
+      "u": [
+        "Hypnose"
+      ],
+      "q": [
+        "gba_ptrl"
+      ]
+    },
+    {
+      "b": "Dialektisch-behaviorale Therapie",
+      "k": "behandlung",
+      "r": [
+        "therapie"
+      ],
+      "u": [
+        "DBT",
+        "Skillstraining",
+        "Skills"
+      ],
+      "a": [
+        "DBT"
+      ],
+      "q": [
+        "doccheck_psych"
+      ]
+    },
+    {
+      "b": "Schematherapie",
+      "k": "behandlung",
+      "r": [
+        "therapie"
+      ],
+      "u": [
+        "Schemata"
+      ],
+      "q": [
+        "doccheck_psych"
+      ]
+    },
+    {
+      "b": "Kognitive Verhaltenstherapie bei Insomnie",
+      "k": "behandlung",
+      "r": [
+        "therapie",
+        "schlaf"
+      ],
+      "u": [
+        "Schlaftherapie",
+        "Schlafhygiene",
+        "Schlafrestriktion"
+      ],
+      "a": [
+        "KVT-I",
+        "CBT-I"
+      ],
+      "q": [
+        "gb_schlaf"
+      ]
+    },
+    {
+      "b": "Schlafhygiene",
+      "k": "behandlung",
+      "r": [
+        "schlaf"
+      ],
+      "u": [
+        "Schlafregeln",
+        "gute Schlafgewohnheiten"
+      ],
+      "q": [
+        "gb_schlaf"
+      ]
+    },
+    {
+      "b": "Schlaftagebuch",
+      "k": "diagnostik",
+      "r": [
+        "schlaf"
+      ],
+      "u": [
+        "Schlafprotokoll"
+      ],
+      "q": [
+        "gb_schlaf"
+      ]
+    },
+    {
+      "b": "Elektrokonvulsionstherapie",
+      "k": "behandlung",
+      "r": [
+        "therapie",
+        "affektiv"
+      ],
+      "u": [
+        "EKT",
+        "Elektrokrampftherapie",
+        "Elektroschock"
+      ],
+      "a": [
+        "EKT"
+      ],
+      "q": [
+        "nvl_depression",
+        "doccheck_psych"
+      ]
+    },
+    {
+      "b": "Transkranielle Magnetstimulation",
+      "k": "behandlung",
+      "r": [
+        "therapie",
+        "affektiv"
+      ],
+      "u": [
+        "rTMS",
+        "Magnetstimulation"
+      ],
+      "a": [
+        "rTMS",
+        "TMS"
+      ],
+      "q": [
+        "nvl_depression"
+      ]
+    },
+    {
+      "b": "Lichttherapie",
+      "k": "behandlung",
+      "r": [
+        "therapie",
+        "affektiv"
+      ],
+      "u": [
+        "Tageslichtlampe",
+        "Lichtlampe"
+      ],
+      "q": [
+        "nvl_depression"
+      ]
+    },
+    {
+      "b": "Wachtherapie",
+      "k": "behandlung",
+      "r": [
+        "therapie",
+        "affektiv"
+      ],
+      "u": [
+        "Schlafentzugstherapie"
+      ],
+      "q": [
+        "nvl_depression"
+      ]
+    },
+    {
+      "b": "Digitale Gesundheitsanwendung",
+      "k": "behandlung",
+      "r": [
+        "therapie"
+      ],
+      "u": [
+        "DiGA",
+        "App auf Rezept"
+      ],
+      "a": [
+        "DiGA"
+      ],
+      "q": [
+        "nvl_depression"
+      ]
+    },
+    {
+      "b": "Soziotherapie",
+      "k": "behandlung",
+      "r": [
+        "therapie",
+        "psychose"
+      ],
+      "q": [
+        "gb_schizo",
+        "doccheck_psych"
+      ]
+    },
+    {
+      "b": "Ergotherapie",
+      "k": "behandlung",
+      "r": [
+        "therapie"
+      ],
+      "u": [
+        "Arbeitstherapie",
+        "Ergo"
+      ],
+      "q": [
+        "gb_schizo",
+        "doccheck_psych"
+      ]
+    },
+    {
+      "b": "Tagesklinik",
+      "k": "behandlung",
+      "r": [
+        "therapie"
+      ],
+      "u": [
+        "teilstationär",
+        "Tagesklinik"
+      ],
+      "a": [
+        "TK"
+      ],
+      "q": [
+        "nvl_depression"
+      ]
+    },
+    {
+      "b": "Stationäre psychiatrische Behandlung",
+      "k": "behandlung",
+      "r": [
+        "therapie",
+        "erst"
+      ],
+      "u": [
+        "Klinik",
+        "Einweisung",
+        "Psychiatrie stationär"
+      ],
+      "q": [
+        "nvl_depression",
+        "gb_schizo"
+      ]
+    },
+    {
+      "b": "Psychiatrische Institutsambulanz",
+      "k": "behandlung",
+      "r": [
+        "therapie"
+      ],
+      "u": [
+        "PIA",
+        "Ambulanz der Klinik"
+      ],
+      "a": [
+        "PIA"
+      ],
+      "q": [
+        "doccheck_psych"
+      ]
+    },
+    {
+      "b": "Stufenweise Wiedereingliederung",
+      "k": "behandlung",
+      "r": [
+        "fach",
+        "affektiv"
+      ],
+      "u": [
+        "Hamburger Modell",
+        "Wiedereingliederung"
+      ],
+      "q": [
+        "gb_arbeitsplatz",
+        "gb_burnout"
+      ]
+    },
+    {
+      "b": "Rehabilitation",
+      "k": "behandlung",
+      "r": [
+        "therapie",
+        "fach"
+      ],
+      "u": [
+        "Reha",
+        "psychosomatische Reha",
+        "Kur"
+      ],
+      "q": [
+        "gb_burnout",
+        "nvl_depression"
+      ]
+    },
+    {
+      "b": "Therapieziele",
+      "k": "behandlung",
+      "r": [
+        "therapie"
+      ],
+      "u": [
+        "Ziele für die Therapie"
+      ],
+      "q": [
+        "gba_ptrl"
+      ]
+    },
+    {
+      "b": "Hausaufgaben in der Therapie",
+      "k": "behandlung",
+      "r": [
+        "therapie"
+      ],
+      "u": [
+        "Hausaufgabe",
+        "Übung bis zur nächsten Stunde",
+        "Arbeitsblatt"
+      ],
+      "q": [
+        "nvl_depression"
+      ]
+    },
+    {
+      "b": "Aktivitätenaufbau",
+      "k": "behandlung",
+      "r": [
+        "therapie",
+        "affektiv"
+      ],
+      "u": [
+        "Wochenplan",
+        "angenehme Aktivitäten"
+      ],
+      "q": [
+        "nvl_depression"
+      ]
+    },
+    {
+      "b": "Kognitive Umstrukturierung",
+      "k": "behandlung",
+      "r": [
+        "therapie"
+      ],
+      "u": [
+        "Gedanken prüfen",
+        "Denkfehler bearbeiten"
+      ],
+      "q": [
+        "nvl_depression",
+        "doccheck_psych"
+      ]
+    },
+    {
+      "b": "Fünf-Spalten-Technik",
+      "k": "behandlung",
+      "r": [
+        "therapie"
+      ],
+      "u": [
+        "Gedankenprotokoll",
+        "Spaltenprotokoll"
+      ],
+      "q": [
+        "doccheck_psych"
+      ]
+    },
+    {
+      "b": "Notfallplan",
+      "k": "behandlung",
+      "r": [
+        "erst",
+        "affektiv"
+      ],
+      "u": [
+        "Krisenplan",
+        "Sicherheitsplan"
+      ],
+      "q": [
+        "nvl_depression"
+      ]
+    },
+    {
+      "b": "Psychopathologischer Befund",
+      "k": "befund",
+      "r": [
+        "befund"
+      ],
+      "u": [
+        "Psychobefund",
+        "psychischer Befund",
+        "AMDP"
+      ],
+      "a": [
+        "PPB",
+        "AMDP"
+      ],
+      "q": [
+        "doccheck_ppb",
+        "amboss_ppb"
+      ]
+    },
+    {
+      "b": "Bewusstsein",
+      "k": "befund",
+      "r": [
+        "befund"
+      ],
+      "u": [
+        "bewusstseinsklar",
+        "wach"
+      ],
+      "a": [
+        "wach, bewusstseinsklar"
+      ],
+      "q": [
+        "doccheck_ppb",
+        "amboss_ppb"
+      ]
+    },
+    {
+      "b": "Orientierung",
+      "k": "befund",
+      "r": [
+        "befund"
+      ],
+      "u": [
+        "allseits orientiert",
+        "zeitlich, örtlich, situativ und zur Person orientiert"
+      ],
+      "a": [
+        "z/ö/s/p"
+      ],
+      "q": [
+        "doccheck_ppb",
+        "amboss_ppb"
+      ]
+    },
+    {
+      "b": "Aufmerksamkeit und Gedächtnis",
+      "k": "befund",
+      "r": [
+        "befund"
+      ],
+      "u": [
+        "Konzentration",
+        "Merkfähigkeit",
+        "Auffassung"
+      ],
+      "q": [
+        "doccheck_ppb",
+        "amboss_ppb"
+      ]
+    },
+    {
+      "b": "Formales Denken",
+      "k": "befund",
+      "r": [
+        "befund",
+        "psychose"
+      ],
+      "u": [
+        "Gedankengang",
+        "Denkablauf"
+      ],
+      "q": [
+        "doccheck_ppb",
+        "amboss_ppb"
+      ]
+    },
+    {
+      "b": "Grübeln",
+      "k": "befund",
+      "r": [
+        "befund",
+        "affektiv"
+      ],
+      "u": [
+        "Gedankenkreisen",
+        "Gedankenkarussell",
+        "kann nicht abschalten"
+      ],
+      "q": [
+        "doccheck_ppb",
+        "gb_depression"
+      ]
+    },
+    {
+      "b": "Gedankenkreisen",
+      "k": "symptom",
+      "r": [
+        "affektiv",
+        "angst"
+      ],
+      "u": [
+        "Gedankenkarussell",
+        "Grübeln",
+        "Kopfkino"
+      ],
+      "q": [
+        "gb_gad",
+        "gb_depression"
+      ]
+    },
+    {
+      "b": "Denkhemmung",
+      "k": "befund",
+      "r": [
+        "befund",
+        "affektiv"
+      ],
+      "u": [
+        "verlangsamtes Denken",
+        "zähflüssiges Denken"
+      ],
+      "q": [
+        "doccheck_ppb"
+      ]
+    },
+    {
+      "b": "Ideenflucht",
+      "k": "befund",
+      "r": [
+        "befund",
+        "affektiv"
+      ],
+      "u": [
+        "springt von Thema zu Thema"
+      ],
+      "q": [
+        "doccheck_ppb",
+        "gb_bipolar"
+      ]
+    },
+    {
+      "b": "Inhaltliches Denken",
+      "k": "befund",
+      "r": [
+        "befund",
+        "psychose"
+      ],
+      "u": [
+        "Wahn",
+        "Denkinhalte"
+      ],
+      "q": [
+        "doccheck_ppb",
+        "amboss_ppb"
+      ]
+    },
+    {
+      "b": "Wahn",
+      "k": "symptom",
+      "r": [
+        "psychose"
+      ],
+      "u": [
+        "Verfolgungswahn",
+        "Wahnvorstellungen",
+        "fühlt sich verfolgt"
+      ],
+      "q": [
+        "gb_schizo",
+        "doccheck_ppb"
+      ]
+    },
+    {
+      "b": "Halluzination",
+      "k": "symptom",
+      "r": [
+        "psychose"
+      ],
+      "u": [
+        "Stimmenhören",
+        "hört Stimmen",
+        "sieht Dinge, die nicht da sind"
+      ],
+      "q": [
+        "gb_schizo",
+        "doccheck_ppb"
+      ]
+    },
+    {
+      "b": "Ich-Störung",
+      "k": "symptom",
+      "r": [
+        "psychose"
+      ],
+      "u": [
+        "Gedankeneingebung",
+        "Gedankenentzug",
+        "fremdgesteuert"
+      ],
+      "q": [
+        "doccheck_ppb",
+        "gb_schizo"
+      ]
+    },
+    {
+      "b": "Befürchtungen und Zwänge",
+      "k": "befund",
+      "r": [
+        "befund",
+        "angst"
+      ],
+      "u": [
+        "Zwangsgedanken",
+        "Zwangshandlungen"
+      ],
+      "q": [
+        "doccheck_ppb",
+        "gb_zwang"
+      ]
+    },
+    {
+      "b": "Affekt",
+      "k": "befund",
+      "r": [
+        "befund"
+      ],
+      "u": [
+        "Stimmung",
+        "Gefühlslage"
+      ],
+      "q": [
+        "doccheck_ppb",
+        "amboss_ppb"
+      ]
+    },
+    {
+      "b": "Affektive Schwingungsfähigkeit",
+      "k": "befund",
+      "r": [
+        "befund",
+        "affektiv"
+      ],
+      "u": [
+        "schwingungsfähig",
+        "eingeschränkt schwingungsfähig",
+        "affektstarr"
+      ],
+      "q": [
+        "doccheck_ppb",
+        "amboss_ppb"
+      ]
+    },
+    {
+      "b": "Gedrückte Stimmung",
+      "k": "befund",
+      "r": [
+        "befund",
+        "affektiv"
+      ],
+      "u": [
+        "niedergeschlagen",
+        "deprimiert",
+        "traurig",
+        "down"
+      ],
+      "q": [
+        "doccheck_ppb",
+        "gb_depression"
+      ]
+    },
+    {
+      "b": "Gefühl der Gefühllosigkeit",
+      "k": "symptom",
+      "r": [
+        "affektiv"
+      ],
+      "u": [
+        "fühle nichts mehr",
+        "innere Leere"
+      ],
+      "q": [
+        "doccheck_ppb",
+        "gb_depression"
+      ]
+    },
+    {
+      "b": "Antrieb",
+      "k": "befund",
+      "r": [
+        "befund"
+      ],
+      "u": [
+        "Energie",
+        "Schwung"
+      ],
+      "q": [
+        "doccheck_ppb",
+        "amboss_ppb"
+      ]
+    },
+    {
+      "b": "Antriebsminderung",
+      "k": "befund",
+      "r": [
+        "befund",
+        "affektiv"
+      ],
+      "u": [
+        "antriebslos",
+        "komme nicht aus dem Bett",
+        "kein Antrieb"
+      ],
+      "q": [
+        "doccheck_ppb",
+        "gb_depression"
+      ]
+    },
+    {
+      "b": "Psychomotorische Unruhe",
+      "k": "befund",
+      "r": [
+        "befund"
+      ],
+      "u": [
+        "innere Unruhe",
+        "kann nicht stillsitzen",
+        "getrieben"
+      ],
+      "q": [
+        "doccheck_ppb"
+      ]
+    },
+    {
+      "b": "Suizidalität",
+      "k": "befund",
+      "r": [
+        "befund",
+        "erst"
+      ],
+      "u": [
+        "Selbstmordgedanken",
+        "Lebensmüdigkeit",
+        "Todeswünsche",
+        "will nicht mehr leben"
+      ],
+      "q": [
+        "doccheck_ppb",
+        "amboss_ppb",
+        "nvl_depression"
+      ]
+    },
+    {
+      "b": "Absprachefähigkeit",
+      "k": "befund",
+      "r": [
+        "befund",
+        "erst"
+      ],
+      "u": [
+        "absprachefähig",
+        "glaubhaft distanziert",
+        "Non-Suizid-Vertrag"
+      ],
+      "q": [
+        "amboss_ppb",
+        "doccheck_ppb"
+      ]
+    },
+    {
+      "b": "Passive Todeswünsche",
+      "k": "befund",
+      "r": [
+        "befund",
+        "erst"
+      ],
+      "u": [
+        "wäre lieber tot",
+        "möchte einschlafen und nicht aufwachen"
+      ],
+      "q": [
+        "amboss_ppb",
+        "nvl_depression"
+      ]
+    },
+    {
+      "b": "Selbstverletzendes Verhalten",
+      "k": "symptom",
+      "r": [
+        "befund",
+        "angst"
+      ],
+      "u": [
+        "Ritzen",
+        "ritzt sich",
+        "selbstverletzend"
+      ],
+      "a": [
+        "SVV"
+      ],
+      "q": [
+        "doccheck_psych"
+      ]
+    },
+    {
+      "b": "Fremdgefährdung",
+      "k": "befund",
+      "r": [
+        "befund",
+        "erst"
+      ],
+      "u": [
+        "Gefahr für andere"
+      ],
+      "q": [
+        "doccheck_ppb"
+      ]
+    },
+    {
+      "b": "Krankheitseinsicht",
+      "k": "befund",
+      "r": [
+        "befund",
+        "psychose"
+      ],
+      "u": [
+        "sieht ein, dass er krank ist"
+      ],
+      "q": [
+        "doccheck_ppb"
+      ]
+    },
+    {
+      "b": "Zirkadiane Besonderheiten",
+      "k": "befund",
+      "r": [
+        "befund",
+        "affektiv"
+      ],
+      "u": [
+        "Morgentief",
+        "Abendhoch"
+      ],
+      "q": [
+        "doccheck_ppb",
+        "gb_depression"
+      ]
+    },
+    {
+      "b": "Sozialer Rückzug",
+      "k": "symptom",
+      "r": [
+        "affektiv",
+        "psychose"
+      ],
+      "u": [
+        "zieht sich zurück",
+        "meldet sich nicht mehr"
+      ],
+      "q": [
+        "gb_depression",
+        "gb_schizo"
+      ]
+    },
+    {
+      "b": "Beck-Depressions-Inventar",
+      "k": "diagnostik",
+      "r": [
+        "affektiv"
+      ],
+      "u": [
+        "BDI",
+        "BDI-II",
+        "Depressionsfragebogen"
+      ],
+      "a": [
+        "BDI-II"
+      ],
+      "q": [
+        "doccheck_psych"
+      ]
+    },
+    {
+      "b": "Patient Health Questionnaire",
+      "k": "diagnostik",
+      "r": [
+        "affektiv",
+        "angst"
+      ],
+      "u": [
+        "PHQ-9",
+        "Gesundheitsfragebogen"
+      ],
+      "a": [
+        "PHQ-9",
+        "PHQ-D"
+      ],
+      "q": [
+        "nvl_depression"
+      ]
+    },
+    {
+      "b": "Hamilton-Depressionsskala",
+      "k": "diagnostik",
+      "r": [
+        "affektiv"
+      ],
+      "u": [
+        "HAMD",
+        "Hamilton"
+      ],
+      "a": [
+        "HAMD"
+      ],
+      "q": [
+        "doccheck_psych"
+      ]
+    },
+    {
+      "b": "Generalized Anxiety Disorder Scale",
+      "k": "diagnostik",
+      "r": [
+        "angst"
+      ],
+      "u": [
+        "GAD-7",
+        "Angstfragebogen"
+      ],
+      "a": [
+        "GAD-7"
+      ],
+      "q": [
+        "doccheck_psych"
+      ]
+    },
+    {
+      "b": "Strukturiertes klinisches Interview",
+      "k": "diagnostik",
+      "r": [
+        "erst"
+      ],
+      "u": [
+        "SKID",
+        "strukturiertes Interview"
+      ],
+      "a": [
+        "SKID"
+      ],
+      "q": [
+        "doccheck_psych"
+      ]
+    },
+    {
+      "b": "ADHS-Selbstbeurteilungsskala",
+      "k": "diagnostik",
+      "r": [
+        "adhs"
+      ],
+      "u": [
+        "ADHS-Fragebogen",
+        "WURS-k",
+        "ASRS"
+      ],
+      "a": [
+        "WURS-k",
+        "ASRS",
+        "DIVA"
+      ],
+      "q": [
+        "awmf_adhs"
+      ]
+    },
+    {
+      "b": "Fremdanamnese",
+      "k": "diagnostik",
+      "r": [
+        "erst",
+        "adhs"
+      ],
+      "u": [
+        "Angaben von Angehörigen",
+        "Schulzeugnisse anschauen"
+      ],
+      "q": [
+        "awmf_adhs",
+        "doccheck_psych"
+      ]
+    },
+    {
+      "b": "ICD-10-Diagnose",
+      "k": "abkuerzung",
+      "r": [
+        "fach"
+      ],
+      "u": [
+        "Diagnoseschlüssel",
+        "F-Diagnose"
+      ],
+      "a": [
+        "F32",
+        "F33",
+        "F41",
+        "F43",
+        "F90"
+      ],
+      "q": [
+        "doccheck_psych"
+      ]
+    },
+    {
+      "b": "Testpsychologische Diagnostik",
+      "k": "diagnostik",
+      "r": [
+        "erst",
+        "adhs"
+      ],
+      "u": [
+        "Testung",
+        "psychologische Tests"
+      ],
+      "q": [
+        "awmf_adhs",
+        "doccheck_psych"
+      ]
+    },
+    {
+      "b": "Laborkontrolle unter Psychopharmaka",
+      "k": "diagnostik",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Blutbild",
+        "Leberwerte",
+        "Nierenwerte",
+        "Blutspiegel"
+      ],
+      "a": [
+        "BB",
+        "GOT",
+        "GPT",
+        "Krea",
+        "TSH"
+      ],
+      "q": [
+        "doccheck_psychopharmaka",
+        "wue_stimmung"
+      ]
+    },
+    {
+      "b": "EKG-Kontrolle",
+      "k": "diagnostik",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "EKG",
+        "Herzstromkurve",
+        "QTc"
+      ],
+      "a": [
+        "EKG",
+        "QTc"
+      ],
+      "q": [
+        "doccheck_psychopharmaka",
+        "onmeda_neuroleptika"
+      ]
+    },
+    {
+      "b": "Lithiumspiegel",
+      "k": "diagnostik",
+      "r": [
+        "med",
+        "affektiv"
+      ],
+      "u": [
+        "Lithiumwert",
+        "Spiegel"
+      ],
+      "a": [
+        "Li-Spiegel"
+      ],
+      "q": [
+        "wue_stimmung",
+        "gb_bipolar"
+      ]
+    },
+    {
+      "b": "Therapeutisches Drug-Monitoring",
+      "k": "diagnostik",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Spiegelbestimmung",
+        "Medikamentenspiegel"
+      ],
+      "a": [
+        "TDM"
+      ],
+      "q": [
+        "doccheck_psychopharmaka"
+      ]
+    },
+    {
+      "b": "Depression",
+      "k": "erkrankung",
+      "r": [
+        "affektiv"
+      ],
+      "u": [
+        "depressive Episode",
+        "Depri",
+        "depressiv",
+        "Schwermut"
+      ],
+      "q": [
+        "gb_depression",
+        "nvl_depression"
+      ]
+    },
+    {
+      "b": "Depressive Episode",
+      "k": "erkrankung",
+      "r": [
+        "affektiv"
+      ],
+      "u": [
+        "leichte, mittelgradige oder schwere Depression"
+      ],
+      "a": [
+        "F32"
+      ],
+      "q": [
+        "nvl_depression"
+      ]
+    },
+    {
+      "b": "Rezidivierende depressive Störung",
+      "k": "erkrankung",
+      "r": [
+        "affektiv"
+      ],
+      "u": [
+        "wiederkehrende Depression"
+      ],
+      "a": [
+        "F33"
+      ],
+      "q": [
+        "nvl_depression"
+      ]
+    },
+    {
+      "b": "Dysthymie",
+      "k": "erkrankung",
+      "r": [
+        "affektiv"
+      ],
+      "u": [
+        "chronische Verstimmung",
+        "anhaltende depressive Störung"
+      ],
+      "q": [
+        "nvl_depression",
+        "doccheck_psych"
+      ]
+    },
+    {
+      "b": "Wochenbettdepression",
+      "k": "erkrankung",
+      "r": [
+        "affektiv"
+      ],
+      "u": [
+        "postpartale Depression",
+        "Baby-Blues"
+      ],
+      "a": [
+        "PPD"
+      ],
+      "q": [
+        "gb_wochenbett"
+      ]
+    },
+    {
+      "b": "Bipolare Störung",
+      "k": "erkrankung",
+      "r": [
+        "affektiv"
+      ],
+      "u": [
+        "manisch-depressiv",
+        "Bipolar",
+        "himmelhoch jauchzend, zu Tode betrübt"
+      ],
+      "q": [
+        "gb_bipolar"
+      ]
+    },
+    {
+      "b": "Manie",
+      "k": "erkrankung",
+      "r": [
+        "affektiv"
+      ],
+      "u": [
+        "manische Phase",
+        "überdreht"
+      ],
+      "q": [
+        "gb_bipolar"
+      ]
+    },
+    {
+      "b": "Hypomanie",
+      "k": "erkrankung",
+      "r": [
+        "affektiv"
+      ],
+      "u": [
+        "leichte Manie"
+      ],
+      "q": [
+        "gb_bipolar"
+      ]
+    },
+    {
+      "b": "Burn-out-Syndrom",
+      "k": "erkrankung",
+      "r": [
+        "affektiv"
+      ],
+      "u": [
+        "Burnout",
+        "ausgebrannt",
+        "Erschöpfungssyndrom"
+      ],
+      "q": [
+        "gb_burnout"
+      ]
+    },
+    {
+      "b": "Erschöpfung",
+      "k": "symptom",
+      "r": [
+        "affektiv"
+      ],
+      "u": [
+        "Erschöpfung",
+        "kaputt",
+        "ausgelaugt",
+        "keine Kraft mehr"
+      ],
+      "q": [
+        "gb_burnout"
+      ]
+    },
+    {
+      "b": "Anhedonie",
+      "k": "symptom",
+      "r": [
+        "affektiv"
+      ],
+      "u": [
+        "Freudlosigkeit",
+        "keine Freude mehr",
+        "Interessenverlust"
+      ],
+      "q": [
+        "gb_depression",
+        "nvl_depression"
+      ]
+    },
+    {
+      "b": "Hoffnungslosigkeit",
+      "k": "symptom",
+      "r": [
+        "affektiv"
+      ],
+      "u": [
+        "sehe keinen Sinn",
+        "Perspektivlosigkeit"
+      ],
+      "q": [
+        "nvl_depression"
+      ]
+    },
+    {
+      "b": "Schuldgefühle",
+      "k": "symptom",
+      "r": [
+        "affektiv"
+      ],
+      "u": [
+        "Selbstvorwürfe",
+        "Gefühl der Wertlosigkeit"
+      ],
+      "q": [
+        "nvl_depression"
+      ]
+    },
+    {
+      "b": "Appetitverlust",
+      "k": "symptom",
+      "r": [
+        "affektiv"
+      ],
+      "u": [
+        "kein Appetit",
+        "keinen Hunger"
+      ],
+      "q": [
+        "nvl_depression"
+      ]
+    },
+    {
+      "b": "Remission",
+      "k": "befund",
+      "r": [
+        "affektiv"
+      ],
+      "u": [
+        "Beschwerdefreiheit",
+        "wieder gesund"
+      ],
+      "q": [
+        "nvl_depression"
+      ]
+    },
+    {
+      "b": "Rückfall",
+      "k": "befund",
+      "r": [
+        "affektiv"
+      ],
+      "u": [
+        "Rezidiv",
+        "neue Episode"
+      ],
+      "q": [
+        "nvl_depression"
+      ]
+    },
+    {
+      "b": "Generalisierte Angststörung",
+      "k": "erkrankung",
+      "r": [
+        "angst"
+      ],
+      "u": [
+        "ständige Sorgen",
+        "Sorgenkrankheit",
+        "GAS"
+      ],
+      "a": [
+        "GAS",
+        "GAD"
+      ],
+      "q": [
+        "gb_gad"
+      ]
+    },
+    {
+      "b": "Panikstörung",
+      "k": "erkrankung",
+      "r": [
+        "angst"
+      ],
+      "u": [
+        "Panikattacken"
+      ],
+      "q": [
+        "doccheck_psych"
+      ]
+    },
+    {
+      "b": "Panikattacke",
+      "k": "symptom",
+      "r": [
+        "angst"
+      ],
+      "u": [
+        "Panikanfall",
+        "Herzrasen und Todesangst"
+      ],
+      "q": [
+        "doccheck_psych"
+      ]
+    },
+    {
+      "b": "Agoraphobie",
+      "k": "erkrankung",
+      "r": [
+        "angst"
+      ],
+      "u": [
+        "Platzangst",
+        "Angst vor Menschenmengen"
+      ],
+      "q": [
+        "doccheck_psych"
+      ]
+    },
+    {
+      "b": "Soziale Phobie",
+      "k": "erkrankung",
+      "r": [
+        "angst"
+      ],
+      "u": [
+        "soziale Angst",
+        "Angst vor anderen Menschen"
+      ],
+      "q": [
+        "doccheck_psych"
+      ]
+    },
+    {
+      "b": "Spezifische Phobie",
+      "k": "erkrankung",
+      "r": [
+        "angst"
+      ],
+      "u": [
+        "Spinnenangst",
+        "Höhenangst",
+        "Flugangst"
+      ],
+      "q": [
+        "doccheck_psych"
+      ]
+    },
+    {
+      "b": "Hypochondrische Störung",
+      "k": "erkrankung",
+      "r": [
+        "angst"
+      ],
+      "u": [
+        "Krankheitsangst",
+        "Hypochondrie"
+      ],
+      "q": [
+        "doccheck_psych"
+      ]
+    },
+    {
+      "b": "Zwangsstörung",
+      "k": "erkrankung",
+      "r": [
+        "angst"
+      ],
+      "u": [
+        "Zwang",
+        "Kontrollzwang",
+        "Waschzwang"
+      ],
+      "q": [
+        "gb_zwang"
+      ]
+    },
+    {
+      "b": "Zwangsgedanken",
+      "k": "symptom",
+      "r": [
+        "angst"
+      ],
+      "u": [
+        "aufdrängende Gedanken"
+      ],
+      "q": [
+        "gb_zwang"
+      ]
+    },
+    {
+      "b": "Zwangshandlungen",
+      "k": "symptom",
+      "r": [
+        "angst"
+      ],
+      "u": [
+        "kontrollieren",
+        "ständig Händewaschen"
+      ],
+      "q": [
+        "gb_zwang"
+      ]
+    },
+    {
+      "b": "Posttraumatische Belastungsstörung",
+      "k": "erkrankung",
+      "r": [
+        "angst"
+      ],
+      "u": [
+        "PTBS",
+        "Trauma"
+      ],
+      "a": [
+        "PTBS"
+      ],
+      "q": [
+        "gb_ptbs"
+      ]
+    },
+    {
+      "b": "Komplexe posttraumatische Belastungsstörung",
+      "k": "erkrankung",
+      "r": [
+        "angst"
+      ],
+      "u": [
+        "komplexe PTBS",
+        "kPTBS"
+      ],
+      "a": [
+        "kPTBS"
+      ],
+      "q": [
+        "gb_ptbs"
+      ]
+    },
+    {
+      "b": "Akute Belastungsreaktion",
+      "k": "erkrankung",
+      "r": [
+        "angst",
+        "erst"
+      ],
+      "u": [
+        "Schock nach Ereignis",
+        "Nervenzusammenbruch"
+      ],
+      "q": [
+        "gb_ptbs",
+        "doccheck_psych"
+      ]
+    },
+    {
+      "b": "Anpassungsstörung",
+      "k": "erkrankung",
+      "r": [
+        "angst",
+        "affektiv"
+      ],
+      "u": [
+        "Reaktion auf Belastung",
+        "Trauerreaktion"
+      ],
+      "a": [
+        "F43.2"
+      ],
+      "q": [
+        "doccheck_psych"
+      ]
+    },
+    {
+      "b": "Flashback",
+      "k": "symptom",
+      "r": [
+        "angst"
+      ],
+      "u": [
+        "Nachhallerinnerung",
+        "Bilder kommen hoch",
+        "Intrusion"
+      ],
+      "q": [
+        "gb_ptbs"
+      ]
+    },
+    {
+      "b": "Vermeidungsverhalten",
+      "k": "symptom",
+      "r": [
+        "angst"
+      ],
+      "u": [
+        "meide Situationen",
+        "vermeiden"
+      ],
+      "q": [
+        "gb_ptbs",
+        "gb_gad"
+      ]
+    },
+    {
+      "b": "Übererregung",
+      "k": "symptom",
+      "r": [
+        "angst"
+      ],
+      "u": [
+        "Hyperarousal",
+        "schreckhaft",
+        "ständig auf der Hut"
+      ],
+      "q": [
+        "gb_ptbs"
+      ]
+    },
+    {
+      "b": "Dissoziation",
+      "k": "symptom",
+      "r": [
+        "angst"
+      ],
+      "u": [
+        "neben sich stehen",
+        "wie im Film",
+        "abgeschaltet"
+      ],
+      "q": [
+        "gb_ptbs",
+        "doccheck_psych"
+      ]
+    },
+    {
+      "b": "Funktionelle Körperbeschwerden",
+      "k": "erkrankung",
+      "r": [
+        "angst"
+      ],
+      "u": [
+        "somatoforme Störung",
+        "psychosomatisch",
+        "keine körperliche Ursache gefunden"
+      ],
+      "q": [
+        "gb_funktionell"
+      ]
+    },
+    {
+      "b": "Herzrasen",
+      "k": "symptom",
+      "r": [
+        "angst"
+      ],
+      "u": [
+        "Herzklopfen",
+        "Herz rast"
+      ],
+      "q": [
+        "gb_gad"
+      ]
+    },
+    {
+      "b": "Innere Unruhe",
+      "k": "symptom",
+      "r": [
+        "angst",
+        "affektiv"
+      ],
+      "u": [
+        "nervös",
+        "angespannt",
+        "zittrig"
+      ],
+      "q": [
+        "gb_gad"
+      ]
+    },
+    {
+      "b": "Aufmerksamkeitsdefizit-Hyperaktivitätsstörung",
+      "k": "erkrankung",
+      "r": [
+        "adhs"
+      ],
+      "u": [
+        "ADHS",
+        "ADS",
+        "Zappelphilipp"
+      ],
+      "a": [
+        "ADHS",
+        "ADS"
+      ],
+      "q": [
+        "gb_adhs",
+        "awmf_adhs"
+      ]
+    },
+    {
+      "b": "Unaufmerksamkeit",
+      "k": "symptom",
+      "r": [
+        "adhs"
+      ],
+      "u": [
+        "Konzentrationsprobleme",
+        "leicht ablenkbar",
+        "verliert Dinge"
+      ],
+      "q": [
+        "gb_adhs"
+      ]
+    },
+    {
+      "b": "Impulsivität",
+      "k": "symptom",
+      "r": [
+        "adhs"
+      ],
+      "u": [
+        "unüberlegt",
+        "platzt heraus"
+      ],
+      "q": [
+        "gb_adhs"
+      ]
+    },
+    {
+      "b": "Hyperaktivität",
+      "k": "symptom",
+      "r": [
+        "adhs"
+      ],
+      "u": [
+        "Zappeligkeit",
+        "kann nicht stillsitzen"
+      ],
+      "q": [
+        "gb_adhs"
+      ]
+    },
+    {
+      "b": "Autismus-Spektrum-Störung",
+      "k": "erkrankung",
+      "r": [
+        "adhs"
+      ],
+      "u": [
+        "Autismus",
+        "Asperger",
+        "Asperger-Syndrom"
+      ],
+      "a": [
+        "ASS"
+      ],
+      "q": [
+        "gb_autismus"
+      ]
+    },
+    {
+      "b": "Insomnie",
+      "k": "erkrankung",
+      "r": [
+        "schlaf"
+      ],
+      "u": [
+        "Schlaflosigkeit",
+        "Einschlafstörung",
+        "Durchschlafstörung",
+        "kann nicht schlafen"
+      ],
+      "q": [
+        "gb_schlaf"
+      ]
+    },
+    {
+      "b": "Frühes Erwachen",
+      "k": "symptom",
+      "r": [
+        "schlaf",
+        "affektiv"
+      ],
+      "u": [
+        "wache um vier auf",
+        "Früherwachen"
+      ],
+      "q": [
+        "gb_schlaf",
+        "nvl_depression"
+      ]
+    },
+    {
+      "b": "Albträume",
+      "k": "symptom",
+      "r": [
+        "schlaf",
+        "angst"
+      ],
+      "u": [
+        "schlechte Träume",
+        "Alpträume"
+      ],
+      "q": [
+        "gb_ptbs",
+        "gb_schlaf"
+      ]
+    },
+    {
+      "b": "Anorexia nervosa",
+      "k": "erkrankung",
+      "r": [
+        "ess"
+      ],
+      "u": [
+        "Magersucht",
+        "Anorexie"
+      ],
+      "a": [
+        "AN"
+      ],
+      "q": [
+        "gb_ess"
+      ]
+    },
+    {
+      "b": "Bulimia nervosa",
+      "k": "erkrankung",
+      "r": [
+        "ess"
+      ],
+      "u": [
+        "Bulimie",
+        "Ess-Brech-Sucht"
+      ],
+      "a": [
+        "BN"
+      ],
+      "q": [
+        "gb_ess"
+      ]
+    },
+    {
+      "b": "Binge-Eating-Störung",
+      "k": "erkrankung",
+      "r": [
+        "ess"
+      ],
+      "u": [
+        "Essattacken",
+        "Fressattacken",
+        "Binge Eating"
+      ],
+      "a": [
+        "BES"
+      ],
+      "q": [
+        "gb_ess"
+      ]
+    },
+    {
+      "b": "Body-Mass-Index",
+      "k": "diagnostik",
+      "r": [
+        "ess"
+      ],
+      "u": [
+        "BMI",
+        "Gewicht"
+      ],
+      "a": [
+        "BMI"
+      ],
+      "q": [
+        "gb_ess"
+      ]
+    },
+    {
+      "b": "Körperschemastörung",
+      "k": "symptom",
+      "r": [
+        "ess"
+      ],
+      "u": [
+        "fühlt sich zu dick"
+      ],
+      "q": [
+        "gb_ess"
+      ]
+    },
+    {
+      "b": "Kompensatorisches Verhalten",
+      "k": "symptom",
+      "r": [
+        "ess"
+      ],
+      "u": [
+        "Erbrechen nach dem Essen",
+        "Abführmittel",
+        "exzessiver Sport"
+      ],
+      "q": [
+        "gb_ess"
+      ]
+    },
+    {
+      "b": "Schizophrenie",
+      "k": "erkrankung",
+      "r": [
+        "psychose"
+      ],
+      "u": [
+        "Psychose",
+        "schizophrene Psychose"
+      ],
+      "a": [
+        "F20"
+      ],
+      "q": [
+        "gb_schizo"
+      ]
+    },
+    {
+      "b": "Akute Psychose",
+      "k": "erkrankung",
+      "r": [
+        "psychose",
+        "erst"
+      ],
+      "u": [
+        "psychotisch",
+        "Realitätsverlust"
+      ],
+      "q": [
+        "gb_schizo"
+      ]
+    },
+    {
+      "b": "Schizoaffektive Störung",
+      "k": "erkrankung",
+      "r": [
+        "psychose",
+        "affektiv"
+      ],
+      "q": [
+        "doccheck_psych"
+      ]
+    },
+    {
+      "b": "Positivsymptomatik",
+      "k": "symptom",
+      "r": [
+        "psychose"
+      ],
+      "u": [
+        "Wahn und Halluzinationen"
+      ],
+      "q": [
+        "gb_schizo"
+      ]
+    },
+    {
+      "b": "Negativsymptomatik",
+      "k": "symptom",
+      "r": [
+        "psychose"
+      ],
+      "u": [
+        "Antriebslosigkeit",
+        "Gefühlsarmut",
+        "Rückzug"
+      ],
+      "q": [
+        "gb_schizo"
+      ]
+    },
+    {
+      "b": "Prodromalphase",
+      "k": "befund",
+      "r": [
+        "psychose"
+      ],
+      "u": [
+        "Frühwarnzeichen",
+        "Vorboten"
+      ],
+      "q": [
+        "gb_schizo"
+      ]
+    },
+    {
+      "b": "Frühwarnzeichen",
+      "k": "befund",
+      "r": [
+        "psychose",
+        "affektiv"
+      ],
+      "u": [
+        "Warnzeichen für einen Rückfall"
+      ],
+      "q": [
+        "gb_schizo",
+        "gb_bipolar"
+      ]
+    },
+    {
+      "b": "Alkoholabhängigkeit",
+      "k": "erkrankung",
+      "r": [
+        "sucht"
+      ],
+      "u": [
+        "Alkoholsucht",
+        "Alkoholismus",
+        "trinkt zu viel"
+      ],
+      "a": [
+        "F10"
+      ],
+      "q": [
+        "doccheck_psych"
+      ]
+    },
+    {
+      "b": "Benzodiazepinabhängigkeit",
+      "k": "erkrankung",
+      "r": [
+        "sucht",
+        "med"
+      ],
+      "u": [
+        "Tablettenabhängigkeit",
+        "Beruhigungsmittelsucht"
+      ],
+      "q": [
+        "doccheck_psychopharmaka"
+      ]
+    },
+    {
+      "b": "Cannabiskonsum",
+      "k": "erkrankung",
+      "r": [
+        "sucht"
+      ],
+      "u": [
+        "Kiffen",
+        "Gras",
+        "THC"
+      ],
+      "a": [
+        "THC"
+      ],
+      "q": [
+        "doccheck_psych"
+      ]
+    },
+    {
+      "b": "Entzug",
+      "k": "behandlung",
+      "r": [
+        "sucht"
+      ],
+      "u": [
+        "Entgiftung",
+        "qualifizierter Entzug"
+      ],
+      "q": [
+        "doccheck_psych"
+      ]
+    },
+    {
+      "b": "Entwöhnung",
+      "k": "behandlung",
+      "r": [
+        "sucht"
+      ],
+      "u": [
+        "Langzeittherapie Sucht",
+        "Suchtreha"
+      ],
+      "q": [
+        "doccheck_psych"
+      ]
+    },
+    {
+      "b": "Craving",
+      "k": "symptom",
+      "r": [
+        "sucht"
+      ],
+      "u": [
+        "Suchtdruck",
+        "Verlangen"
+      ],
+      "q": [
+        "doccheck_psych"
+      ]
+    },
+    {
+      "b": "Borderline-Persönlichkeitsstörung",
+      "k": "erkrankung",
+      "r": [
+        "angst"
+      ],
+      "u": [
+        "Borderline",
+        "emotional instabile Persönlichkeitsstörung"
+      ],
+      "a": [
+        "BPS",
+        "F60.31"
+      ],
+      "q": [
+        "doccheck_psych"
+      ]
+    },
+    {
+      "b": "Psychische Erkrankung",
+      "k": "erkrankung",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "seelische Erkrankung",
+        "psychisch krank"
+      ],
+      "q": [
+        "gb_psyche",
+        "doccheck_psych"
+      ]
+    },
+    {
+      "b": "Persönlichkeitsstörung",
+      "k": "erkrankung",
+      "r": [
+        "allg"
+      ],
+      "a": [
+        "F60"
+      ],
+      "q": [
+        "doccheck_psych"
+      ]
+    },
+    {
+      "b": "Demenz",
+      "k": "erkrankung",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "Vergesslichkeit",
+        "Gedächtnisstörung"
+      ],
+      "q": [
+        "gb_alzheimer"
+      ]
+    },
+    {
+      "b": "Delir",
+      "k": "erkrankung",
+      "r": [
+        "allg",
+        "erst"
+      ],
+      "u": [
+        "Verwirrtheit",
+        "Durchgangssyndrom"
+      ],
+      "q": [
+        "doccheck_psych"
+      ]
+    },
+    {
+      "b": "Trauer",
+      "k": "symptom",
+      "r": [
+        "affektiv"
+      ],
+      "u": [
+        "Trauerfall",
+        "Verlust"
+      ],
+      "q": [
+        "doccheck_psych"
+      ]
+    },
+    {
+      "b": "Psychische Belastung am Arbeitsplatz",
+      "k": "befund",
+      "r": [
+        "affektiv",
+        "fach"
+      ],
+      "u": [
+        "Stress auf der Arbeit",
+        "Mobbing",
+        "Überlastung"
+      ],
+      "q": [
+        "gb_arbeitsplatz"
+      ]
+    },
+    {
+      "b": "Resilienz",
+      "k": "physiologie",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "psychische Widerstandskraft"
+      ],
+      "q": [
+        "gb_arbeitsplatz"
+      ]
+    },
+    {
+      "b": "Stress",
+      "k": "physiologie",
+      "r": [
+        "allg",
+        "affektiv"
+      ],
+      "u": [
+        "Druck",
+        "unter Strom stehen"
+      ],
+      "q": [
+        "gb_burnout",
+        "gb_arbeitsplatz"
+      ]
+    },
+    {
+      "b": "Serotonin",
+      "k": "physiologie",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Glückshormon",
+        "Botenstoff"
+      ],
+      "q": [
+        "doccheck_antidepressiva",
+        "gb_depression"
+      ]
+    },
+    {
+      "b": "Noradrenalin",
+      "k": "physiologie",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Botenstoff"
+      ],
+      "q": [
+        "doccheck_antidepressiva"
+      ]
+    },
+    {
+      "b": "Dopamin",
+      "k": "physiologie",
+      "r": [
+        "med",
+        "psychose",
+        "adhs"
+      ],
+      "u": [
+        "Botenstoff"
+      ],
+      "q": [
+        "onmeda_neuroleptika",
+        "awmf_adhs"
+      ]
+    },
+    {
+      "b": "Psychopharmaka",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Medikamente für die Psyche"
+      ],
+      "q": [
+        "doccheck_psychopharmaka"
+      ]
+    },
+    {
+      "b": "Antidepressiva",
+      "k": "medikament",
+      "r": [
+        "med",
+        "affektiv"
+      ],
+      "u": [
+        "Antidepressivum",
+        "Stimmungsaufheller"
+      ],
+      "a": [
+        "AD"
+      ],
+      "q": [
+        "doccheck_antidepressiva",
+        "onmeda_antidepressiva",
+        "nvl_depression"
+      ]
+    },
+    {
+      "b": "Selektive Serotonin-Wiederaufnahmehemmer",
+      "k": "medikament",
+      "r": [
+        "med",
+        "affektiv"
+      ],
+      "u": [
+        "SSRI"
+      ],
+      "a": [
+        "SSRI"
+      ],
+      "q": [
+        "doccheck_antidepressiva",
+        "onmeda_antidepressiva"
+      ]
+    },
+    {
+      "b": "Serotonin-Noradrenalin-Wiederaufnahmehemmer",
+      "k": "medikament",
+      "r": [
+        "med",
+        "affektiv"
+      ],
+      "u": [
+        "SNRI"
+      ],
+      "a": [
+        "SNRI"
+      ],
+      "q": [
+        "doccheck_antidepressiva",
+        "onmeda_antidepressiva"
+      ]
+    },
+    {
+      "b": "Trizyklische Antidepressiva",
+      "k": "medikament",
+      "r": [
+        "med",
+        "affektiv"
+      ],
+      "u": [
+        "Trizyklika",
+        "TZA"
+      ],
+      "a": [
+        "TZA"
+      ],
+      "q": [
+        "doccheck_antidepressiva",
+        "onmeda_antidepressiva"
+      ]
+    },
+    {
+      "b": "Neuroleptika",
+      "k": "medikament",
+      "r": [
+        "med",
+        "psychose"
+      ],
+      "u": [
+        "Antipsychotika",
+        "Neuroleptikum"
+      ],
+      "a": [
+        "NL"
+      ],
+      "q": [
+        "onmeda_neuroleptika",
+        "doccheck_psychopharmaka"
+      ]
+    },
+    {
+      "b": "Atypische Neuroleptika",
+      "k": "medikament",
+      "r": [
+        "med",
+        "psychose"
+      ],
+      "u": [
+        "Atypika",
+        "Antipsychotika der zweiten Generation"
+      ],
+      "q": [
+        "onmeda_neuroleptika"
+      ]
+    },
+    {
+      "b": "Depot-Neuroleptikum",
+      "k": "medikament",
+      "r": [
+        "med",
+        "psychose"
+      ],
+      "u": [
+        "Depotspritze",
+        "Depot"
+      ],
+      "q": [
+        "onmeda_neuroleptika",
+        "gb_schizo"
+      ]
+    },
+    {
+      "b": "Stimmungsstabilisatoren",
+      "k": "medikament",
+      "r": [
+        "med",
+        "affektiv"
+      ],
+      "u": [
+        "Phasenprophylaktika",
+        "Moodstabilizer",
+        "Phasenprophylaxe"
+      ],
+      "q": [
+        "wue_stimmung",
+        "gb_bipolar"
+      ]
+    },
+    {
+      "b": "Benzodiazepine",
+      "k": "medikament",
+      "r": [
+        "med",
+        "angst"
+      ],
+      "u": [
+        "Beruhigungsmittel",
+        "Benzos",
+        "Tranquilizer"
+      ],
+      "a": [
+        "BZD"
+      ],
+      "q": [
+        "doccheck_psychopharmaka"
+      ]
+    },
+    {
+      "b": "Hypnotika",
+      "k": "medikament",
+      "r": [
+        "med",
+        "schlaf"
+      ],
+      "u": [
+        "Schlafmittel",
+        "Schlaftabletten"
+      ],
+      "q": [
+        "gb_schlaf",
+        "doccheck_psychopharmaka"
+      ]
+    },
+    {
+      "b": "Z-Substanzen",
+      "k": "medikament",
+      "r": [
+        "med",
+        "schlaf"
+      ],
+      "u": [
+        "Z-Drugs",
+        "Zolpidem",
+        "Zopiclon"
+      ],
+      "q": [
+        "gb_schlaf",
+        "doccheck_psychopharmaka"
+      ]
+    },
+    {
+      "b": "Stimulanzien",
+      "k": "medikament",
+      "r": [
+        "med",
+        "adhs"
+      ],
+      "u": [
+        "ADHS-Medikamente"
+      ],
+      "q": [
+        "awmf_adhs",
+        "wue_stimmung"
+      ]
+    },
+    {
+      "b": "Absetzsymptome",
+      "k": "symptom",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Absetzerscheinungen",
+        "Entzugssymptome beim Absetzen"
+      ],
+      "q": [
+        "nvl_depression",
+        "doccheck_antidepressiva"
+      ]
+    },
+    {
+      "b": "Ausschleichen",
+      "k": "behandlung",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "langsam absetzen",
+        "Dosis reduzieren"
+      ],
+      "q": [
+        "nvl_depression"
+      ]
+    },
+    {
+      "b": "Aufdosierung",
+      "k": "behandlung",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "eindosieren",
+        "Dosis langsam steigern"
+      ],
+      "q": [
+        "doccheck_psychopharmaka"
+      ]
+    },
+    {
+      "b": "Nebenwirkungen",
+      "k": "befund",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "NW",
+        "unerwünschte Wirkungen"
+      ],
+      "a": [
+        "NW",
+        "UAW"
+      ],
+      "q": [
+        "doccheck_psychopharmaka"
+      ]
+    },
+    {
+      "b": "Gewichtszunahme",
+      "k": "befund",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "zugenommen"
+      ],
+      "q": [
+        "onmeda_neuroleptika"
+      ]
+    },
+    {
+      "b": "Extrapyramidal-motorische Störungen",
+      "k": "befund",
+      "r": [
+        "med",
+        "psychose"
+      ],
+      "u": [
+        "EPMS",
+        "EPS",
+        "Steifigkeit durch Medikamente"
+      ],
+      "a": [
+        "EPMS",
+        "EPS"
+      ],
+      "q": [
+        "onmeda_neuroleptika",
+        "doccheck_psychopharmaka"
+      ]
+    },
+    {
+      "b": "Spätdyskinesie",
+      "k": "befund",
+      "r": [
+        "med",
+        "psychose"
+      ],
+      "u": [
+        "tardive Dyskinesie",
+        "Bewegungsstörung als Spätfolge"
+      ],
+      "a": [
+        "TD"
+      ],
+      "q": [
+        "onmeda_neuroleptika"
+      ]
+    },
+    {
+      "b": "Sexuelle Funktionsstörung unter Medikamenten",
+      "k": "befund",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Libidoverlust",
+        "keine Lust mehr"
+      ],
+      "q": [
+        "doccheck_antidepressiva"
+      ]
+    },
+    {
+      "b": "Serotonin-Syndrom",
+      "k": "erkrankung",
+      "r": [
+        "med"
+      ],
+      "q": [
+        "doccheck_antidepressiva"
+      ]
+    },
+    {
+      "b": "Bedarfsmedikation",
+      "k": "behandlung",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "bei Bedarf",
+        "b. B.",
+        "Bedarfstablette"
+      ],
+      "a": [
+        "b. B.",
+        "PRN"
+      ],
+      "q": [
+        "doccheck_psychopharmaka"
+      ]
+    },
+    {
+      "b": "Off-Label-Use",
+      "k": "abkuerzung",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "außerhalb der Zulassung"
+      ],
+      "q": [
+        "doccheck_pharma"
+      ]
+    },
+    {
+      "b": "Sertralin",
+      "k": "medikament",
+      "r": [
+        "med",
+        "affektiv"
+      ],
+      "u": [
+        "Zoloft",
+        "SSRI"
+      ],
+      "q": [
+        "doccheck_antidepressiva",
+        "onmeda_antidepressiva"
+      ]
+    },
+    {
+      "b": "Citalopram",
+      "k": "medikament",
+      "r": [
+        "med",
+        "affektiv"
+      ],
+      "u": [
+        "Cipramil",
+        "SSRI"
+      ],
+      "q": [
+        "doccheck_antidepressiva",
+        "onmeda_antidepressiva"
+      ]
+    },
+    {
+      "b": "Escitalopram",
+      "k": "medikament",
+      "r": [
+        "med",
+        "affektiv",
+        "angst"
+      ],
+      "u": [
+        "Cipralex",
+        "SSRI"
+      ],
+      "q": [
+        "doccheck_antidepressiva",
+        "onmeda_antidepressiva"
+      ]
+    },
+    {
+      "b": "Fluoxetin",
+      "k": "medikament",
+      "r": [
+        "med",
+        "affektiv"
+      ],
+      "u": [
+        "Fluctin",
+        "Prozac",
+        "SSRI"
+      ],
+      "q": [
+        "doccheck_antidepressiva",
+        "onmeda_antidepressiva"
+      ]
+    },
+    {
+      "b": "Paroxetin",
+      "k": "medikament",
+      "r": [
+        "med",
+        "affektiv"
+      ],
+      "u": [
+        "Seroxat",
+        "SSRI"
+      ],
+      "q": [
+        "doccheck_antidepressiva",
+        "onmeda_antidepressiva"
+      ]
+    },
+    {
+      "b": "Fluvoxamin",
+      "k": "medikament",
+      "r": [
+        "med",
+        "angst"
+      ],
+      "u": [
+        "Fevarin",
+        "SSRI"
+      ],
+      "q": [
+        "doccheck_antidepressiva"
+      ]
+    },
+    {
+      "b": "Venlafaxin",
+      "k": "medikament",
+      "r": [
+        "med",
+        "affektiv",
+        "angst"
+      ],
+      "u": [
+        "Trevilor",
+        "SNRI"
+      ],
+      "q": [
+        "doccheck_antidepressiva",
+        "onmeda_antidepressiva"
+      ]
+    },
+    {
+      "b": "Duloxetin",
+      "k": "medikament",
+      "r": [
+        "med",
+        "affektiv",
+        "angst"
+      ],
+      "u": [
+        "Cymbalta",
+        "SNRI"
+      ],
+      "q": [
+        "doccheck_antidepressiva",
+        "onmeda_antidepressiva"
+      ]
+    },
+    {
+      "b": "Mirtazapin",
+      "k": "medikament",
+      "r": [
+        "med",
+        "affektiv",
+        "schlaf"
+      ],
+      "u": [
+        "Remergil",
+        "Mirta"
+      ],
+      "q": [
+        "doccheck_antidepressiva",
+        "onmeda_antidepressiva"
+      ]
+    },
+    {
+      "b": "Bupropion",
+      "k": "medikament",
+      "r": [
+        "med",
+        "affektiv"
+      ],
+      "u": [
+        "Elontril"
+      ],
+      "q": [
+        "doccheck_antidepressiva",
+        "onmeda_antidepressiva"
+      ]
+    },
+    {
+      "b": "Agomelatin",
+      "k": "medikament",
+      "r": [
+        "med",
+        "affektiv"
+      ],
+      "u": [
+        "Valdoxan"
+      ],
+      "q": [
+        "doccheck_antidepressiva",
+        "onmeda_antidepressiva"
+      ]
+    },
+    {
+      "b": "Vortioxetin",
+      "k": "medikament",
+      "r": [
+        "med",
+        "affektiv"
+      ],
+      "u": [
+        "Brintellix"
+      ],
+      "q": [
+        "doccheck_antidepressiva",
+        "onmeda_antidepressiva"
+      ]
+    },
+    {
+      "b": "Trazodon",
+      "k": "medikament",
+      "r": [
+        "med",
+        "affektiv",
+        "schlaf"
+      ],
+      "u": [
+        "Trittico"
+      ],
+      "q": [
+        "doccheck_antidepressiva",
+        "onmeda_antidepressiva"
+      ]
+    },
+    {
+      "b": "Amitriptylin",
+      "k": "medikament",
+      "r": [
+        "med",
+        "affektiv",
+        "schlaf"
+      ],
+      "u": [
+        "Saroten",
+        "Trizyklikum"
+      ],
+      "q": [
+        "doccheck_antidepressiva",
+        "onmeda_antidepressiva"
+      ]
+    },
+    {
+      "b": "Doxepin",
+      "k": "medikament",
+      "r": [
+        "med",
+        "affektiv",
+        "schlaf"
+      ],
+      "u": [
+        "Aponal",
+        "Trizyklikum"
+      ],
+      "q": [
+        "doccheck_antidepressiva",
+        "onmeda_antidepressiva"
+      ]
+    },
+    {
+      "b": "Clomipramin",
+      "k": "medikament",
+      "r": [
+        "med",
+        "angst"
+      ],
+      "u": [
+        "Anafranil",
+        "Trizyklikum"
+      ],
+      "q": [
+        "doccheck_antidepressiva"
+      ]
+    },
+    {
+      "b": "Opipramol",
+      "k": "medikament",
+      "r": [
+        "med",
+        "angst"
+      ],
+      "u": [
+        "Insidon"
+      ],
+      "q": [
+        "doccheck_antidepressiva",
+        "onmeda_antidepressiva"
+      ]
+    },
+    {
+      "b": "Tranylcypromin",
+      "k": "medikament",
+      "r": [
+        "med",
+        "affektiv"
+      ],
+      "u": [
+        "Jatrosom",
+        "MAO-Hemmer"
+      ],
+      "q": [
+        "doccheck_antidepressiva"
+      ]
+    },
+    {
+      "b": "Esketamin",
+      "k": "medikament",
+      "r": [
+        "med",
+        "affektiv"
+      ],
+      "u": [
+        "Spravato",
+        "Nasenspray gegen Depression"
+      ],
+      "q": [
+        "nvl_depression"
+      ]
+    },
+    {
+      "b": "Johanniskraut",
+      "k": "medikament",
+      "r": [
+        "med",
+        "affektiv"
+      ],
+      "u": [
+        "Laif",
+        "pflanzliches Antidepressivum",
+        "Hypericum"
+      ],
+      "q": [
+        "nvl_depression",
+        "onmeda_antidepressiva"
+      ]
+    },
+    {
+      "b": "Lithium",
+      "k": "medikament",
+      "r": [
+        "med",
+        "affektiv"
+      ],
+      "u": [
+        "Quilonum",
+        "Hypnorex",
+        "Lithiumsalze"
+      ],
+      "a": [
+        "Li"
+      ],
+      "q": [
+        "wue_stimmung",
+        "gb_bipolar"
+      ]
+    },
+    {
+      "b": "Valproinsäure",
+      "k": "medikament",
+      "r": [
+        "med",
+        "affektiv"
+      ],
+      "u": [
+        "Valproat",
+        "Ergenyl",
+        "Orfiril"
+      ],
+      "a": [
+        "VPA"
+      ],
+      "q": [
+        "wue_stimmung",
+        "doccheck_pharma"
+      ]
+    },
+    {
+      "b": "Lamotrigin",
+      "k": "medikament",
+      "r": [
+        "med",
+        "affektiv"
+      ],
+      "u": [
+        "Lamictal"
+      ],
+      "q": [
+        "wue_stimmung",
+        "gb_bipolar"
+      ]
+    },
+    {
+      "b": "Carbamazepin",
+      "k": "medikament",
+      "r": [
+        "med",
+        "affektiv"
+      ],
+      "u": [
+        "Tegretal",
+        "Timonil"
+      ],
+      "q": [
+        "wue_stimmung",
+        "doccheck_pharma"
+      ]
+    },
+    {
+      "b": "Quetiapin",
+      "k": "medikament",
+      "r": [
+        "med",
+        "psychose",
+        "affektiv"
+      ],
+      "u": [
+        "Seroquel"
+      ],
+      "q": [
+        "onmeda_neuroleptika",
+        "wue_stimmung"
+      ]
+    },
+    {
+      "b": "Olanzapin",
+      "k": "medikament",
+      "r": [
+        "med",
+        "psychose",
+        "affektiv"
+      ],
+      "u": [
+        "Zyprexa"
+      ],
+      "q": [
+        "onmeda_neuroleptika",
+        "wue_stimmung"
+      ]
+    },
+    {
+      "b": "Risperidon",
+      "k": "medikament",
+      "r": [
+        "med",
+        "psychose"
+      ],
+      "u": [
+        "Risperdal"
+      ],
+      "q": [
+        "onmeda_neuroleptika"
+      ]
+    },
+    {
+      "b": "Aripiprazol",
+      "k": "medikament",
+      "r": [
+        "med",
+        "psychose",
+        "affektiv"
+      ],
+      "u": [
+        "Abilify"
+      ],
+      "q": [
+        "onmeda_neuroleptika"
+      ]
+    },
+    {
+      "b": "Cariprazin",
+      "k": "medikament",
+      "r": [
+        "med",
+        "psychose"
+      ],
+      "u": [
+        "Reagila"
+      ],
+      "q": [
+        "onmeda_neuroleptika"
+      ]
+    },
+    {
+      "b": "Paliperidon",
+      "k": "medikament",
+      "r": [
+        "med",
+        "psychose"
+      ],
+      "u": [
+        "Invega",
+        "Xeplion",
+        "Depotspritze"
+      ],
+      "q": [
+        "onmeda_neuroleptika"
+      ]
+    },
+    {
+      "b": "Amisulprid",
+      "k": "medikament",
+      "r": [
+        "med",
+        "psychose"
+      ],
+      "u": [
+        "Solian"
+      ],
+      "q": [
+        "onmeda_neuroleptika"
+      ]
+    },
+    {
+      "b": "Ziprasidon",
+      "k": "medikament",
+      "r": [
+        "med",
+        "psychose"
+      ],
+      "u": [
+        "Zeldox"
+      ],
+      "q": [
+        "onmeda_neuroleptika"
+      ]
+    },
+    {
+      "b": "Clozapin",
+      "k": "medikament",
+      "r": [
+        "med",
+        "psychose"
+      ],
+      "u": [
+        "Leponex"
+      ],
+      "q": [
+        "onmeda_neuroleptika",
+        "doccheck_psychopharmaka"
+      ]
+    },
+    {
+      "b": "Haloperidol",
+      "k": "medikament",
+      "r": [
+        "med",
+        "psychose"
+      ],
+      "u": [
+        "Haldol"
+      ],
+      "q": [
+        "onmeda_neuroleptika",
+        "doccheck_psychopharmaka"
+      ]
+    },
+    {
+      "b": "Melperon",
+      "k": "medikament",
+      "r": [
+        "med",
+        "schlaf"
+      ],
+      "u": [
+        "Eunerpan",
+        "niederpotentes Neuroleptikum"
+      ],
+      "q": [
+        "onmeda_neuroleptika"
+      ]
+    },
+    {
+      "b": "Pipamperon",
+      "k": "medikament",
+      "r": [
+        "med",
+        "schlaf"
+      ],
+      "u": [
+        "Dipiperon"
+      ],
+      "q": [
+        "onmeda_neuroleptika"
+      ]
+    },
+    {
+      "b": "Promethazin",
+      "k": "medikament",
+      "r": [
+        "med",
+        "schlaf",
+        "angst"
+      ],
+      "u": [
+        "Atosil",
+        "niederpotentes Neuroleptikum"
+      ],
+      "q": [
+        "doccheck_psychopharmaka",
+        "onmeda_neuroleptika"
+      ]
+    },
+    {
+      "b": "Chlorprothixen",
+      "k": "medikament",
+      "r": [
+        "med",
+        "schlaf"
+      ],
+      "u": [
+        "Truxal"
+      ],
+      "q": [
+        "onmeda_neuroleptika"
+      ]
+    },
+    {
+      "b": "Lorazepam",
+      "k": "medikament",
+      "r": [
+        "med",
+        "angst",
+        "erst"
+      ],
+      "u": [
+        "Tavor",
+        "Benzo"
+      ],
+      "q": [
+        "doccheck_psychopharmaka"
+      ]
+    },
+    {
+      "b": "Diazepam",
+      "k": "medikament",
+      "r": [
+        "med",
+        "angst"
+      ],
+      "u": [
+        "Valium",
+        "Benzo"
+      ],
+      "q": [
+        "doccheck_psychopharmaka"
+      ]
+    },
+    {
+      "b": "Oxazepam",
+      "k": "medikament",
+      "r": [
+        "med",
+        "angst"
+      ],
+      "u": [
+        "Adumbran",
+        "Benzo"
+      ],
+      "q": [
+        "doccheck_psychopharmaka"
+      ]
+    },
+    {
+      "b": "Alprazolam",
+      "k": "medikament",
+      "r": [
+        "med",
+        "angst"
+      ],
+      "u": [
+        "Tafil",
+        "Xanax",
+        "Benzo"
+      ],
+      "q": [
+        "doccheck_psychopharmaka"
+      ]
+    },
+    {
+      "b": "Zolpidem",
+      "k": "medikament",
+      "r": [
+        "med",
+        "schlaf"
+      ],
+      "u": [
+        "Stilnox",
+        "Z-Substanz",
+        "Schlaftablette"
+      ],
+      "q": [
+        "gb_schlaf",
+        "doccheck_psychopharmaka"
+      ]
+    },
+    {
+      "b": "Zopiclon",
+      "k": "medikament",
+      "r": [
+        "med",
+        "schlaf"
+      ],
+      "u": [
+        "Ximovan",
+        "Z-Substanz",
+        "Schlaftablette"
+      ],
+      "q": [
+        "gb_schlaf",
+        "doccheck_psychopharmaka"
+      ]
+    },
+    {
+      "b": "Melatonin",
+      "k": "medikament",
+      "r": [
+        "med",
+        "schlaf"
+      ],
+      "u": [
+        "Circadin",
+        "Schlafhormon"
+      ],
+      "q": [
+        "gb_schlaf"
+      ]
+    },
+    {
+      "b": "Daridorexant",
+      "k": "medikament",
+      "r": [
+        "med",
+        "schlaf"
+      ],
+      "u": [
+        "Quviviq"
+      ],
+      "q": [
+        "gb_schlaf"
+      ]
+    },
+    {
+      "b": "Pregabalin",
+      "k": "medikament",
+      "r": [
+        "med",
+        "angst"
+      ],
+      "u": [
+        "Lyrica"
+      ],
+      "q": [
+        "doccheck_pharma",
+        "gb_gad"
+      ]
+    },
+    {
+      "b": "Hydroxyzin",
+      "k": "medikament",
+      "r": [
+        "med",
+        "angst"
+      ],
+      "u": [
+        "Atarax"
+      ],
+      "q": [
+        "doccheck_pharma"
+      ]
+    },
+    {
+      "b": "Methylphenidat",
+      "k": "medikament",
+      "r": [
+        "med",
+        "adhs"
+      ],
+      "u": [
+        "Ritalin",
+        "Medikinet",
+        "Concerta"
+      ],
+      "a": [
+        "MPH"
+      ],
+      "q": [
+        "awmf_adhs"
+      ]
+    },
+    {
+      "b": "Lisdexamfetamin",
+      "k": "medikament",
+      "r": [
+        "med",
+        "adhs"
+      ],
+      "u": [
+        "Elvanse"
+      ],
+      "q": [
+        "awmf_adhs"
+      ]
+    },
+    {
+      "b": "Dexamfetamin",
+      "k": "medikament",
+      "r": [
+        "med",
+        "adhs"
+      ],
+      "u": [
+        "Attentin"
+      ],
+      "q": [
+        "awmf_adhs"
+      ]
+    },
+    {
+      "b": "Atomoxetin",
+      "k": "medikament",
+      "r": [
+        "med",
+        "adhs"
+      ],
+      "u": [
+        "Strattera"
+      ],
+      "a": [
+        "ATX"
+      ],
+      "q": [
+        "awmf_adhs"
+      ]
+    },
+    {
+      "b": "Guanfacin",
+      "k": "medikament",
+      "r": [
+        "med",
+        "adhs"
+      ],
+      "u": [
+        "Intuniv"
+      ],
+      "q": [
+        "awmf_adhs"
+      ]
+    },
+    {
+      "b": "Naltrexon",
+      "k": "medikament",
+      "r": [
+        "med",
+        "sucht"
+      ],
+      "u": [
+        "Adepend"
+      ],
+      "q": [
+        "doccheck_pharma"
+      ]
+    },
+    {
+      "b": "Acamprosat",
+      "k": "medikament",
+      "r": [
+        "med",
+        "sucht"
+      ],
+      "u": [
+        "Campral"
+      ],
+      "q": [
+        "doccheck_pharma"
+      ]
+    },
+    {
+      "b": "Disulfiram",
+      "k": "medikament",
+      "r": [
+        "med",
+        "sucht"
+      ],
+      "u": [
+        "Antabus"
+      ],
+      "q": [
+        "doccheck_pharma"
+      ]
+    },
+    {
+      "b": "Nalmefen",
+      "k": "medikament",
+      "r": [
+        "med",
+        "sucht"
+      ],
+      "u": [
+        "Selincro"
+      ],
+      "q": [
+        "doccheck_pharma"
+      ]
+    },
+    {
+      "b": "Agomelatin-Leberwertkontrolle",
+      "k": "diagnostik",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Leberwerte unter Valdoxan"
+      ],
+      "q": [
+        "doccheck_antidepressiva"
+      ]
+    },
+    {
+      "b": "Blutbildkontrolle unter Clozapin",
+      "k": "diagnostik",
+      "r": [
+        "med",
+        "psychose"
+      ],
+      "u": [
+        "Leukozyten-Kontrolle",
+        "Blutbild unter Leponex"
+      ],
+      "a": [
+        "BB"
+      ],
+      "q": [
+        "onmeda_neuroleptika",
+        "doccheck_psychopharmaka"
+      ]
+    },
+    {
+      "b": "Arbeitsunfähigkeitsbescheinigung",
+      "k": "behandlung",
+      "r": [
+        "fach"
+      ],
+      "u": [
+        "Krankschreibung",
+        "AU",
+        "gelber Schein",
+        "krankgeschrieben"
+      ],
+      "a": [
+        "AU",
+        "eAU"
+      ],
+      "q": [
+        "kbv_pt_faq",
+        "gb_arbeitsplatz"
+      ]
+    },
+    {
+      "b": "Befundbericht",
+      "k": "behandlung",
+      "r": [
+        "fach"
+      ],
+      "u": [
+        "Bericht",
+        "Arztbrief"
+      ],
+      "q": [
+        "kbv_pt_faq"
+      ]
+    },
+    {
+      "b": "Gutachten für die Rentenversicherung",
+      "k": "behandlung",
+      "r": [
+        "fach"
+      ],
+      "u": [
+        "Rentengutachten",
+        "Erwerbsminderungsrente",
+        "EM-Rente"
+      ],
+      "a": [
+        "EM-Rente"
+      ],
+      "q": [
+        "gb_arbeitsplatz"
+      ]
+    },
+    {
+      "b": "Schwerbehindertenausweis",
+      "k": "behandlung",
+      "r": [
+        "fach"
+      ],
+      "u": [
+        "GdB",
+        "Grad der Behinderung",
+        "Schwerbehinderung"
+      ],
+      "a": [
+        "GdB"
+      ],
+      "q": [
+        "doccheck_psych"
+      ]
+    },
+    {
+      "b": "Rehaantrag",
+      "k": "behandlung",
+      "r": [
+        "fach"
+      ],
+      "u": [
+        "Antrag auf Reha",
+        "Kurantrag"
+      ],
+      "q": [
+        "gb_burnout"
+      ]
+    },
+    {
+      "b": "Schweigepflichtentbindung",
+      "k": "behandlung",
+      "r": [
+        "fach"
+      ],
+      "u": [
+        "Entbindung von der Schweigepflicht"
+      ],
+      "q": [
+        "doccheck_psych"
+      ]
+    },
+    {
+      "b": "Betreuung",
+      "k": "behandlung",
+      "r": [
+        "fach"
+      ],
+      "u": [
+        "gesetzliche Betreuung",
+        "Betreuer"
+      ],
+      "q": [
+        "doccheck_psych"
+      ]
+    },
+    {
+      "b": "Unterbringung",
+      "k": "behandlung",
+      "r": [
+        "fach",
+        "erst"
+      ],
+      "u": [
+        "Zwangseinweisung",
+        "PsychKG"
+      ],
+      "a": [
+        "PsychKG"
+      ],
+      "q": [
+        "doccheck_psych"
+      ]
+    },
+    {
+      "b": "Verdacht auf",
+      "k": "abkuerzung",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "Verdacht"
+      ],
+      "a": [
+        "V. a."
+      ],
+      "q": [
+        "doccheck_psych"
+      ]
+    },
+    {
+      "b": "Zustand nach",
+      "k": "abkuerzung",
+      "r": [
+        "allg"
+      ],
+      "a": [
+        "Z. n."
+      ],
+      "q": [
+        "doccheck_psych"
+      ]
+    },
+    {
+      "b": "Differenzialdiagnose",
+      "k": "abkuerzung",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "was es sonst sein könnte"
+      ],
+      "a": [
+        "DD"
+      ],
+      "q": [
+        "doccheck_psych"
+      ]
+    },
+    {
+      "b": "Ohne Befund",
+      "k": "abkuerzung",
+      "r": [
+        "befund"
+      ],
+      "u": [
+        "unauffällig"
+      ],
+      "a": [
+        "o. B.",
+        "unauff."
+      ],
+      "q": [
+        "doccheck_ppb"
+      ]
+    },
+    {
+      "b": "Psychiatrische Anamnese",
+      "k": "diagnostik",
+      "r": [
+        "erst"
+      ],
+      "u": [
+        "Vorgeschichte",
+        "bisherige Behandlungen",
+        "Biografie"
+      ],
+      "q": [
+        "doccheck_ppb",
+        "amboss_ppb"
+      ]
+    },
+    {
+      "b": "Biografische Anamnese",
+      "k": "diagnostik",
+      "r": [
+        "erst",
+        "prob"
+      ],
+      "u": [
+        "Lebensgeschichte",
+        "Kindheit",
+        "Biografie"
+      ],
+      "q": [
+        "gba_ptrl",
+        "amboss_ppb"
+      ]
+    },
+    {
+      "b": "Suchtanamnese",
+      "k": "diagnostik",
+      "r": [
+        "erst",
+        "sucht"
+      ],
+      "u": [
+        "Alkohol, Nikotin, Drogen"
+      ],
+      "a": [
+        "Nik.",
+        "Alk."
+      ],
+      "q": [
+        "amboss_ppb"
+      ]
+    },
+    {
+      "b": "Sozialanamnese",
+      "k": "diagnostik",
+      "r": [
+        "erst"
+      ],
+      "u": [
+        "Arbeit, Wohnen, Familie"
+      ],
+      "q": [
+        "amboss_ppb"
+      ]
+    },
+    {
+      "b": "Familienanamnese",
+      "k": "diagnostik",
+      "r": [
+        "erst"
+      ],
+      "u": [
+        "psychische Erkrankungen in der Familie"
+      ],
+      "a": [
+        "FA"
+      ],
+      "q": [
+        "amboss_ppb"
+      ]
+    }
+  ],
+  "praxissprache": {
+    "hinweis": "So sprechen Psychiaterinnen, Psychiater und Psychotherapeutinnen/-therapeuten im Gespräch und beim Diktat des Befundes. Das Sprachmodell soll Kürzel und Kurzformen erkennen.",
+    "regeln": [
+      "Der psychopathologische Befund wird in festen Wendungen diktiert: „wach, bewusstseinsklar, allseits orientiert“, „affektiv eingeschränkt schwingungsfähig“, „Antrieb gemindert“, „formal geordnet“, „kein Anhalt für Wahn oder Halluzinationen“.",
+      "Zur Suizidalität: „glaubhaft distanziert“ und „absprachefähig“ sind feste Formulierungen; „passive Todeswünsche“ ist von akuter Suizidalität zu unterscheiden.",
+      "Verfahren und Kontingente werden als Kürzel gesprochen: VT, TP, AP, ST (systemisch), KZT 1, KZT 2, LZT, Probatorik („Prob“), PTV 11, PTV 12.",
+      "Diagnosen werden oft als ICD-Schlüssel gesprochen: „F drei zwei Punkt eins“ = F32.1 (mittelgradige depressive Episode), „F vier drei Punkt eins“ = F43.1 (PTBS), „F neun null“ = F90 (ADHS).",
+      "Medikamente werden mit Handelsnamen genannt (Cipralex, Seroquel, Elvanse, Tavor); im Transkript bleibt der gesagte Name, das Modell ordnet den Wirkstoff zu.",
+      "Fragebögen werden als Kürzel genannt: BDI-II, PHQ-9, GAD-7, HAMD, WURS-k, ASRS."
+    ],
+    "pruefaelle": [
+      {
+        "gesagt": "wach, bewusstseinsklar, allseits orientiert, affektiv eingeschränkt schwingungsfähig",
+        "gemeint": "Psychopathologischer Befund: Bewusstsein klar, zeitlich, örtlich, situativ und zur Person orientiert, verminderte affektive Schwingungsfähigkeit"
+      },
+      {
+        "gesagt": "von Suizidalität glaubhaft distanziert, absprachefähig",
+        "gemeint": "Patient distanziert sich glaubwürdig von Suizidgedanken und kann verbindliche Absprachen zur Sicherheit treffen"
+      },
+      {
+        "gesagt": "F drei drei Punkt eins, wir bleiben bei Escitalopram",
+        "gemeint": "Rezidivierende depressive Störung, gegenwärtig mittelgradige Episode (F33.1); Escitalopram wird fortgeführt"
+      },
+      {
+        "gesagt": "Probatorik drei, danach KZT eins beantragen, Konsiliarbericht fehlt noch",
+        "gemeint": "Dritte probatorische Sitzung, danach Antrag auf Kurzzeittherapie (erstes Kontingent); der ärztliche Konsiliarbericht muss noch eingeholt werden"
+      },
+      {
+        "gesagt": "Umwandlung KZT in LZT, Bericht an den Gutachter",
+        "gemeint": "Umwandlung der Kurzzeittherapie in eine Langzeittherapie mit Bericht an den Gutachter"
+      },
+      {
+        "gesagt": "PTV elf mitgeben, Akutbehandlung mit PTV zwölf anzeigen",
+        "gemeint": "Individuelle Patienteninformation aus der Sprechstunde aushändigen und die psychotherapeutische Akutbehandlung der Krankenkasse anzeigen"
+      },
+      {
+        "gesagt": "Quetiapin abends, Li-Spiegel und Krea in drei Monaten",
+        "gemeint": "Quetiapin abends einnehmen; Lithiumspiegel und Kreatinin in drei Monaten kontrollieren"
+      },
+      {
+        "gesagt": "BDI zweiunddreißig, PHQ-neun neunzehn",
+        "gemeint": "Beck-Depressions-Inventar 32 Punkte, PHQ-9 19 Punkte (schwere Ausprägung)"
+      },
+      {
+        "gesagt": "V. a. ADHS, WURS-k und Fremdanamnese von der Mutter, Zeugnisse mitbringen",
+        "gemeint": "Verdacht auf ADHS: Wender-Utah-Rating-Scale (Kurzform), Angaben der Mutter einholen, Grundschulzeugnisse mitbringen lassen"
+      },
+      {
+        "gesagt": "Elvanse eindosieren, EKG und RR vorher",
+        "gemeint": "Lisdexamfetamin langsam aufdosieren, vorher EKG und Blutdruckmessung"
+      },
+      {
+        "gesagt": "Tavor nur b. B., nicht länger als zwei Wochen",
+        "gemeint": "Lorazepam nur bei Bedarf und höchstens zwei Wochen (Abhängigkeitsrisiko)"
+      },
+      {
+        "gesagt": "EMDR heute, Fokus Unfallbild, SUD von acht auf drei",
+        "gemeint": "EMDR-Sitzung zur Verarbeitung des Unfallbildes; subjektive Belastung (SUD-Skala) sank von 8 auf 3"
+      },
+      {
+        "gesagt": "Exposition mit Reaktionsmanagement, Hausaufgabe Türschloss nur einmal kontrollieren",
+        "gemeint": "Expositionsübung bei Kontrollzwang; Aufgabe bis zur nächsten Stunde: Türschloss nur einmal prüfen"
+      },
+      {
+        "gesagt": "AU bis Freitag, dann Hamburger Modell",
+        "gemeint": "Arbeitsunfähigkeit bis Freitag, danach stufenweise Wiedereingliederung"
+      }
+    ]
+  }
+}

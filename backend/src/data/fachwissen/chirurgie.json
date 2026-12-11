@@ -1,0 +1,5921 @@
+{
+  "specialtyKey": "chirurgie",
+  "specialtyNameDe": "Chirurgie",
+  "version": 1,
+  "stand": "2026-12-09",
+  "hinweis": "Erster Stand. Einträge aus den genannten Quellen zusammengestellt (überwiegend DocCheck Flexikon, ergänzt um AMBOSS, MSD Manual und Deutsches Ärzteblatt). Fachliche Durchsicht durch eine Chirurgin/einen Chirurgen steht aus. Keine Gebühren, keine Positionen, keine Dosierungen.",
+  "quellen": {
+    "katalog": {
+      "titel": "Pickadoc Fachkatalog Chirurgie (Besuchsgründe)",
+      "url": "docgendaweb/functions/src/data/landingpages-catalog/chirurgie.json"
+    },
+    "aebl_spange": {
+      "titel": "Deutsches Ärzteblatt, Konservative Behandlung eingewachsener Zehennägel mit Nagel-Korrekturspangen",
+      "url": "https://www.aerzteblatt.de/archiv/23206/Konservative-Behandlung-eingewachsener-Zehennaegel-mit-Nagel-Korrekturspangen"
+    },
+    "msd_nagel": {
+      "titel": "MSD Manual Profi-Ausgabe, Eingewachsener Zehennagel",
+      "url": "https://www.msdmanuals.com/de-de/profi/erkrankungen-der-haut/nagelerkrankungen/eingewachsener-zehennagel"
+    },
+    "amboss_periop": {
+      "titel": "AMBOSS, Perioperatives Management",
+      "url": "https://www.amboss.com/de/wissen/Perioperatives_Management"
+    },
+    "dc_abdomen": {
+      "titel": "DocCheck Flexikon: Abdomen",
+      "url": "https://flexikon.doccheck.com/de/Abdomen"
+    },
+    "dc_abstrich": {
+      "titel": "DocCheck Flexikon: Abstrich",
+      "url": "https://flexikon.doccheck.com/de/Abstrich"
+    },
+    "dc_abszess": {
+      "titel": "DocCheck Flexikon: Abszess",
+      "url": "https://flexikon.doccheck.com/de/Abszess"
+    },
+    "dc_abszessspaltung": {
+      "titel": "DocCheck Flexikon: Abszessspaltung",
+      "url": "https://flexikon.doccheck.com/de/Abszessspaltung"
+    },
+    "dc_acetylsalicylsaure": {
+      "titel": "DocCheck Flexikon: Acetylsalicylsäure",
+      "url": "https://flexikon.doccheck.com/de/Acetylsalicylsäure"
+    },
+    "dc_adrenalin": {
+      "titel": "DocCheck Flexikon: Adrenalin",
+      "url": "https://flexikon.doccheck.com/de/Adrenalin"
+    },
+    "dc_aktinische_keratose": {
+      "titel": "DocCheck Flexikon: Aktinische Keratose",
+      "url": "https://flexikon.doccheck.com/de/Aktinische_Keratose"
+    },
+    "dc_akutes_abdomen": {
+      "titel": "DocCheck Flexikon: Akutes Abdomen",
+      "url": "https://flexikon.doccheck.com/de/Akutes_Abdomen"
+    },
+    "dc_alginat": {
+      "titel": "DocCheck Flexikon: Alginat",
+      "url": "https://flexikon.doccheck.com/de/Alginat"
+    },
+    "dc_allergie": {
+      "titel": "DocCheck Flexikon: Allergie",
+      "url": "https://flexikon.doccheck.com/de/Allergie"
+    },
+    "dc_allgemeinanasthesie": {
+      "titel": "DocCheck Flexikon: Narkose",
+      "url": "https://flexikon.doccheck.com/de/Allgemeinanästhesie"
+    },
+    "dc_ambulante_operation": {
+      "titel": "DocCheck Flexikon: Ambulante Operation",
+      "url": "https://flexikon.doccheck.com/de/Ambulante_Operation"
+    },
+    "dc_amoxicillin": {
+      "titel": "DocCheck Flexikon: Amoxicillin",
+      "url": "https://flexikon.doccheck.com/de/Amoxicillin"
+    },
+    "dc_analabszess": {
+      "titel": "DocCheck Flexikon: Analabszess",
+      "url": "https://flexikon.doccheck.com/de/Analabszess"
+    },
+    "dc_analekzem": {
+      "titel": "DocCheck Flexikon: Analekzem",
+      "url": "https://flexikon.doccheck.com/de/Analekzem"
+    },
+    "dc_analfissur": {
+      "titel": "DocCheck Flexikon: Analfissur",
+      "url": "https://flexikon.doccheck.com/de/Analfissur"
+    },
+    "dc_analfistel": {
+      "titel": "DocCheck Flexikon: Analfistel",
+      "url": "https://flexikon.doccheck.com/de/Analfistel"
+    },
+    "dc_analkanal": {
+      "titel": "DocCheck Flexikon: Analkanal",
+      "url": "https://flexikon.doccheck.com/de/Analkanal"
+    },
+    "dc_analkarzinom": {
+      "titel": "DocCheck Flexikon: Analkarzinom",
+      "url": "https://flexikon.doccheck.com/de/Analkarzinom"
+    },
+    "dc_anamnese": {
+      "titel": "DocCheck Flexikon: Anamnese",
+      "url": "https://flexikon.doccheck.com/de/Anamnese"
+    },
+    "dc_antibiogramm": {
+      "titel": "DocCheck Flexikon: Antibiogramm",
+      "url": "https://flexikon.doccheck.com/de/Antibiogramm"
+    },
+    "dc_antibiotikaprophylaxe": {
+      "titel": "DocCheck Flexikon: Chemoprophylaxe",
+      "url": "https://flexikon.doccheck.com/de/Antibiotikaprophylaxe"
+    },
+    "dc_antikoagulation": {
+      "titel": "DocCheck Flexikon: Antikoagulation",
+      "url": "https://flexikon.doccheck.com/de/Antikoagulation"
+    },
+    "dc_anus": {
+      "titel": "DocCheck Flexikon: Anus",
+      "url": "https://flexikon.doccheck.com/de/Anus"
+    },
+    "dc_apixaban": {
+      "titel": "DocCheck Flexikon: Apixaban",
+      "url": "https://flexikon.doccheck.com/de/Apixaban"
+    },
+    "dc_appendektomie": {
+      "titel": "DocCheck Flexikon: Appendektomie",
+      "url": "https://flexikon.doccheck.com/de/Appendektomie"
+    },
+    "dc_appendizitis": {
+      "titel": "DocCheck Flexikon: Appendizitis",
+      "url": "https://flexikon.doccheck.com/de/Appendizitis"
+    },
+    "dc_arbeitsunfahigkeitsbescheinigung": {
+      "titel": "DocCheck Flexikon: Arbeitsunfähigkeitsbescheinigung",
+      "url": "https://flexikon.doccheck.com/de/Arbeitsunfähigkeitsbescheinigung"
+    },
+    "dc_arbeitsunfall": {
+      "titel": "DocCheck Flexikon: Arbeitsunfall",
+      "url": "https://flexikon.doccheck.com/de/Arbeitsunfall"
+    },
+    "dc_arztliche_aufklarung": {
+      "titel": "DocCheck Flexikon: Patientenaufklärung",
+      "url": "https://flexikon.doccheck.com/de/Ärztliche_Aufklärung"
+    },
+    "dc_arztliches_attest": {
+      "titel": "DocCheck Flexikon: Ärztliches Attest",
+      "url": "https://flexikon.doccheck.com/de/Ärztliches_Attest"
+    },
+    "dc_asa_klassifikation": {
+      "titel": "DocCheck Flexikon: ASA-Risikoklassifikation",
+      "url": "https://flexikon.doccheck.com/de/ASA-Klassifikation"
+    },
+    "dc_asepsis": {
+      "titel": "DocCheck Flexikon: Asepsis",
+      "url": "https://flexikon.doccheck.com/de/Asepsis"
+    },
+    "dc_atherom": {
+      "titel": "DocCheck Flexikon: Atherom",
+      "url": "https://flexikon.doccheck.com/de/Atherom"
+    },
+    "dc_basalzellkarzinom": {
+      "titel": "DocCheck Flexikon: Basalzellkarzinom",
+      "url": "https://flexikon.doccheck.com/de/Basalzellkarzinom"
+    },
+    "dc_bauchdecke": {
+      "titel": "DocCheck Flexikon: Bauchwand",
+      "url": "https://flexikon.doccheck.com/de/Bauchdecke"
+    },
+    "dc_benigne": {
+      "titel": "DocCheck Flexikon: Benigne",
+      "url": "https://flexikon.doccheck.com/de/Benigne"
+    },
+    "dc_betaubungsmittelrezept": {
+      "titel": "DocCheck Flexikon: Betäubungsmittelrezept",
+      "url": "https://flexikon.doccheck.com/de/Betäubungsmittelrezept"
+    },
+    "dc_biopsie": {
+      "titel": "DocCheck Flexikon: Biopsie",
+      "url": "https://flexikon.doccheck.com/de/Biopsie"
+    },
+    "dc_bisswunde": {
+      "titel": "DocCheck Flexikon: Bisswunde",
+      "url": "https://flexikon.doccheck.com/de/Bisswunde"
+    },
+    "dc_blutbild": {
+      "titel": "DocCheck Flexikon: Blutbild",
+      "url": "https://flexikon.doccheck.com/de/Blutbild"
+    },
+    "dc_bridging": {
+      "titel": "DocCheck Flexikon: Bridging",
+      "url": "https://flexikon.doccheck.com/de/Bridging"
+    },
+    "dc_bruchband": {
+      "titel": "DocCheck Flexikon: Bruchband",
+      "url": "https://flexikon.doccheck.com/de/Bruchband"
+    },
+    "dc_bruchpforte": {
+      "titel": "DocCheck Flexikon: Bruchpforte",
+      "url": "https://flexikon.doccheck.com/de/Bruchpforte"
+    },
+    "dc_bruchsack": {
+      "titel": "DocCheck Flexikon: Bruchsack",
+      "url": "https://flexikon.doccheck.com/de/Bruchsack"
+    },
+    "dc_c_reaktives_protein": {
+      "titel": "DocCheck Flexikon: C-reaktives Protein",
+      "url": "https://flexikon.doccheck.com/de/C-reaktives_Protein"
+    },
+    "dc_cefazolin": {
+      "titel": "DocCheck Flexikon: Cefazolin",
+      "url": "https://flexikon.doccheck.com/de/Cefazolin"
+    },
+    "dc_cefuroxim": {
+      "titel": "DocCheck Flexikon: Cefuroxim",
+      "url": "https://flexikon.doccheck.com/de/Cefuroxim"
+    },
+    "dc_chirurgie": {
+      "titel": "DocCheck Flexikon: Chirurgie",
+      "url": "https://flexikon.doccheck.com/de/Chirurgie"
+    },
+    "dc_cholezystektomie": {
+      "titel": "DocCheck Flexikon: Cholezystektomie",
+      "url": "https://flexikon.doccheck.com/de/Cholezystektomie"
+    },
+    "dc_cholezystolithiasis": {
+      "titel": "DocCheck Flexikon: Cholezystolithiasis",
+      "url": "https://flexikon.doccheck.com/de/Cholezystolithiasis"
+    },
+    "dc_chronische_wunde": {
+      "titel": "DocCheck Flexikon: Chronische Wunde",
+      "url": "https://flexikon.doccheck.com/de/Chronische_Wunde"
+    },
+    "dc_clavulansaure": {
+      "titel": "DocCheck Flexikon: Clavulansäure",
+      "url": "https://flexikon.doccheck.com/de/Clavulansäure"
+    },
+    "dc_clindamycin": {
+      "titel": "DocCheck Flexikon: Clindamycin",
+      "url": "https://flexikon.doccheck.com/de/Clindamycin"
+    },
+    "dc_clopidogrel": {
+      "titel": "DocCheck Flexikon: Clopidogrel",
+      "url": "https://flexikon.doccheck.com/de/Clopidogrel"
+    },
+    "dc_dabigatran": {
+      "titel": "DocCheck Flexikon: Dabigatran",
+      "url": "https://flexikon.doccheck.com/de/Dabigatran"
+    },
+    "dc_darmspiegelung": {
+      "titel": "DocCheck Flexikon: Darmspiegelung",
+      "url": "https://flexikon.doccheck.com/de/Darmspiegelung"
+    },
+    "dc_debridement": {
+      "titel": "DocCheck Flexikon: Débridement",
+      "url": "https://flexikon.doccheck.com/de/Débridement"
+    },
+    "dc_dekubitus": {
+      "titel": "DocCheck Flexikon: Dekubitus",
+      "url": "https://flexikon.doccheck.com/de/Dekubitus"
+    },
+    "dc_dermatofibrom": {
+      "titel": "DocCheck Flexikon: Dermatofibrom",
+      "url": "https://flexikon.doccheck.com/de/Dermatofibrom"
+    },
+    "dc_dermis": {
+      "titel": "DocCheck Flexikon: Dermis",
+      "url": "https://flexikon.doccheck.com/de/Dermis"
+    },
+    "dc_dexpanthenol": {
+      "titel": "DocCheck Flexikon: Dexpanthenol",
+      "url": "https://flexikon.doccheck.com/de/Dexpanthenol"
+    },
+    "dc_diabetisches_fusssyndrom": {
+      "titel": "DocCheck Flexikon: Diabetisches Fußsyndrom",
+      "url": "https://flexikon.doccheck.com/de/Diabetisches_Fußsyndrom"
+    },
+    "dc_diclofenac": {
+      "titel": "DocCheck Flexikon: Diclofenac",
+      "url": "https://flexikon.doccheck.com/de/Diclofenac"
+    },
+    "dc_differentialdiagnose": {
+      "titel": "DocCheck Flexikon: Differentialdiagnose",
+      "url": "https://flexikon.doccheck.com/de/Differentialdiagnose"
+    },
+    "dc_digital_rektale_untersuchung": {
+      "titel": "DocCheck Flexikon: Digital-rektale Untersuchung",
+      "url": "https://flexikon.doccheck.com/de/Digital-rektale_Untersuchung"
+    },
+    "dc_dignitat": {
+      "titel": "DocCheck Flexikon: Dignität",
+      "url": "https://flexikon.doccheck.com/de/Dignität"
+    },
+    "dc_diltiazem": {
+      "titel": "DocCheck Flexikon: Diltiazem",
+      "url": "https://flexikon.doccheck.com/de/Diltiazem"
+    },
+    "dc_donati_naht": {
+      "titel": "DocCheck Flexikon: Rückstichnaht nach Donati und McMillen",
+      "url": "https://flexikon.doccheck.com/de/Donati-Naht"
+    },
+    "dc_drainage": {
+      "titel": "DocCheck Flexikon: Drainage",
+      "url": "https://flexikon.doccheck.com/de/Drainage"
+    },
+    "dc_duplexsonografie": {
+      "titel": "DocCheck Flexikon: Duplex-Sonographie",
+      "url": "https://flexikon.doccheck.com/de/Duplexsonografie"
+    },
+    "dc_durchgangsarzt": {
+      "titel": "DocCheck Flexikon: Durchgangsarzt",
+      "url": "https://flexikon.doccheck.com/de/Durchgangsarzt"
+    },
+    "dc_edoxaban": {
+      "titel": "DocCheck Flexikon: Edoxaban",
+      "url": "https://flexikon.doccheck.com/de/Edoxaban"
+    },
+    "dc_einwilligung": {
+      "titel": "DocCheck Flexikon: Einwilligung",
+      "url": "https://flexikon.doccheck.com/de/Einwilligung"
+    },
+    "dc_einzelknopfnaht": {
+      "titel": "DocCheck Flexikon: Einzelknopfnaht",
+      "url": "https://flexikon.doccheck.com/de/Einzelknopfnaht"
+    },
+    "dc_elektrokardiogramm": {
+      "titel": "DocCheck Flexikon: Elektrokardiogramm",
+      "url": "https://flexikon.doccheck.com/de/Elektrokardiogramm"
+    },
+    "dc_elektrokauter": {
+      "titel": "DocCheck Flexikon: Kauterisation",
+      "url": "https://flexikon.doccheck.com/de/Elektrokauter"
+    },
+    "dc_emmert_plastik": {
+      "titel": "DocCheck Flexikon: Emmert-Plastik",
+      "url": "https://flexikon.doccheck.com/de/Emmert-Plastik"
+    },
+    "dc_enoxaparin": {
+      "titel": "DocCheck Flexikon: Enoxaparin",
+      "url": "https://flexikon.doccheck.com/de/Enoxaparin"
+    },
+    "dc_entzundungszeichen": {
+      "titel": "DocCheck Flexikon: Entzündung",
+      "url": "https://flexikon.doccheck.com/de/Entzündungszeichen"
+    },
+    "dc_epidermis": {
+      "titel": "DocCheck Flexikon: Epidermis",
+      "url": "https://flexikon.doccheck.com/de/Epidermis"
+    },
+    "dc_epidermoidzyste": {
+      "titel": "DocCheck Flexikon: Epidermoidzyste",
+      "url": "https://flexikon.doccheck.com/de/Epidermoidzyste"
+    },
+    "dc_epigastrische_hernie": {
+      "titel": "DocCheck Flexikon: Epigastrische Hernie",
+      "url": "https://flexikon.doccheck.com/de/Epigastrische_Hernie"
+    },
+    "dc_erysipel": {
+      "titel": "DocCheck Flexikon: Erysipel",
+      "url": "https://flexikon.doccheck.com/de/Erysipel"
+    },
+    "dc_exstirpation": {
+      "titel": "DocCheck Flexikon: Exstirpation",
+      "url": "https://flexikon.doccheck.com/de/Exstirpation"
+    },
+    "dc_exzision": {
+      "titel": "DocCheck Flexikon: Exzision",
+      "url": "https://flexikon.doccheck.com/de/Exzision"
+    },
+    "dc_exzisionsbiopsie": {
+      "titel": "DocCheck Flexikon: Exzisionsbiopsie",
+      "url": "https://flexikon.doccheck.com/de/Exzisionsbiopsie"
+    },
+    "dc_fadenzug": {
+      "titel": "DocCheck Flexikon: Fadenzug",
+      "url": "https://flexikon.doccheck.com/de/Fadenzug"
+    },
+    "dc_faszie": {
+      "titel": "DocCheck Flexikon: Faszie",
+      "url": "https://flexikon.doccheck.com/de/Faszie"
+    },
+    "dc_feinnadelpunktion": {
+      "titel": "DocCheck Flexikon: Feinnadelbiopsie",
+      "url": "https://flexikon.doccheck.com/de/Feinnadelpunktion"
+    },
+    "dc_femoralhernie": {
+      "titel": "DocCheck Flexikon: Schenkelhernie",
+      "url": "https://flexikon.doccheck.com/de/Femoralhernie"
+    },
+    "dc_fibrin": {
+      "titel": "DocCheck Flexikon: Fibrin",
+      "url": "https://flexikon.doccheck.com/de/Fibrin"
+    },
+    "dc_fibrom": {
+      "titel": "DocCheck Flexikon: Fibrom",
+      "url": "https://flexikon.doccheck.com/de/Fibrom"
+    },
+    "dc_fieber": {
+      "titel": "DocCheck Flexikon: Fieber",
+      "url": "https://flexikon.doccheck.com/de/Fieber"
+    },
+    "dc_flohsamen": {
+      "titel": "DocCheck Flexikon: Flohsamen",
+      "url": "https://flexikon.doccheck.com/de/Flohsamen"
+    },
+    "dc_flucloxacillin": {
+      "titel": "DocCheck Flexikon: Flucloxacillin",
+      "url": "https://flexikon.doccheck.com/de/Flucloxacillin"
+    },
+    "dc_fluktuation": {
+      "titel": "DocCheck Flexikon: Fluktuation",
+      "url": "https://flexikon.doccheck.com/de/Fluktuation"
+    },
+    "dc_follikulitis": {
+      "titel": "DocCheck Flexikon: Follikulitis",
+      "url": "https://flexikon.doccheck.com/de/Follikulitis"
+    },
+    "dc_fremdkorper": {
+      "titel": "DocCheck Flexikon: Fremdkörper",
+      "url": "https://flexikon.doccheck.com/de/Fremdkörper"
+    },
+    "dc_fremdkorperentfernung": {
+      "titel": "DocCheck Flexikon: Fremdkörperentfernung",
+      "url": "https://flexikon.doccheck.com/de/Fremdkörperentfernung"
+    },
+    "dc_furunkel": {
+      "titel": "DocCheck Flexikon: Furunkel",
+      "url": "https://flexikon.doccheck.com/de/Furunkel"
+    },
+    "dc_ganglion": {
+      "titel": "DocCheck Flexikon: Ganglion",
+      "url": "https://flexikon.doccheck.com/de/Ganglion"
+    },
+    "dc_gerinnung": {
+      "titel": "DocCheck Flexikon: Gerinnung",
+      "url": "https://flexikon.doccheck.com/de/Gerinnung"
+    },
+    "dc_glyceroltrinitrat": {
+      "titel": "DocCheck Flexikon: Nitroglycerin",
+      "url": "https://flexikon.doccheck.com/de/Glyceroltrinitrat"
+    },
+    "dc_granulationsgewebe": {
+      "titel": "DocCheck Flexikon: Granulationsgewebe",
+      "url": "https://flexikon.doccheck.com/de/Granulationsgewebe"
+    },
+    "dc_gummibandligatur": {
+      "titel": "DocCheck Flexikon: Gummibandligatur",
+      "url": "https://flexikon.doccheck.com/de/Gummibandligatur"
+    },
+    "dc_haarfollikel": {
+      "titel": "DocCheck Flexikon: Haarfollikel",
+      "url": "https://flexikon.doccheck.com/de/Haarfollikel"
+    },
+    "dc_hamangiom": {
+      "titel": "DocCheck Flexikon: Hämangiom",
+      "url": "https://flexikon.doccheck.com/de/Hämangiom"
+    },
+    "dc_hamatochezie": {
+      "titel": "DocCheck Flexikon: Hämatochezie",
+      "url": "https://flexikon.doccheck.com/de/Hämatochezie"
+    },
+    "dc_hamatom": {
+      "titel": "DocCheck Flexikon: Hämatom",
+      "url": "https://flexikon.doccheck.com/de/Hämatom"
+    },
+    "dc_hamoglobin": {
+      "titel": "DocCheck Flexikon: Hämoglobin",
+      "url": "https://flexikon.doccheck.com/de/Hämoglobin"
+    },
+    "dc_hamorrhoidalleiden": {
+      "titel": "DocCheck Flexikon: Hämorrhoiden",
+      "url": "https://flexikon.doccheck.com/de/Hämorrhoidalleiden"
+    },
+    "dc_hamorrhoidektomie": {
+      "titel": "DocCheck Flexikon: Hämorrhoidektomie",
+      "url": "https://flexikon.doccheck.com/de/Hämorrhoidektomie"
+    },
+    "dc_hamorrhoiden": {
+      "titel": "DocCheck Flexikon: Hämorrhoiden",
+      "url": "https://flexikon.doccheck.com/de/Hämorrhoiden"
+    },
+    "dc_hautdesinfektion": {
+      "titel": "DocCheck Flexikon: Hautdesinfektion",
+      "url": "https://flexikon.doccheck.com/de/Hautdesinfektion"
+    },
+    "dc_hautnaht": {
+      "titel": "DocCheck Flexikon: Hautnaht",
+      "url": "https://flexikon.doccheck.com/de/Hautnaht"
+    },
+    "dc_hauttransplantation": {
+      "titel": "DocCheck Flexikon: Hauttransplantation",
+      "url": "https://flexikon.doccheck.com/de/Hauttransplantation"
+    },
+    "dc_hautveranderung": {
+      "titel": "DocCheck Flexikon: Effloreszenz",
+      "url": "https://flexikon.doccheck.com/de/Hautveränderung"
+    },
+    "dc_hemithyreoidektomie": {
+      "titel": "DocCheck Flexikon: Hemithyreoidektomie",
+      "url": "https://flexikon.doccheck.com/de/Hemithyreoidektomie"
+    },
+    "dc_heparin": {
+      "titel": "DocCheck Flexikon: Heparin",
+      "url": "https://flexikon.doccheck.com/de/Heparin"
+    },
+    "dc_hernie": {
+      "titel": "DocCheck Flexikon: Hernie",
+      "url": "https://flexikon.doccheck.com/de/Hernie"
+    },
+    "dc_hernioplastik": {
+      "titel": "DocCheck Flexikon: Hernioplastik",
+      "url": "https://flexikon.doccheck.com/de/Hernioplastik"
+    },
+    "dc_hidradenitis_suppurativa": {
+      "titel": "DocCheck Flexikon: Hidradenitis suppurativa",
+      "url": "https://flexikon.doccheck.com/de/Hidradenitis_suppurativa"
+    },
+    "dc_histologie": {
+      "titel": "DocCheck Flexikon: Histologie",
+      "url": "https://flexikon.doccheck.com/de/Histologie"
+    },
+    "dc_hydrokolloid": {
+      "titel": "DocCheck Flexikon: Hydrokolloidverband",
+      "url": "https://flexikon.doccheck.com/de/Hydrokolloid"
+    },
+    "dc_hydrozele": {
+      "titel": "DocCheck Flexikon: Hydrozele",
+      "url": "https://flexikon.doccheck.com/de/Hydrozele"
+    },
+    "dc_hypertrophe_narbe": {
+      "titel": "DocCheck Flexikon: Narbenhypertrophie",
+      "url": "https://flexikon.doccheck.com/de/Hypertrophe_Narbe"
+    },
+    "dc_ibuprofen": {
+      "titel": "DocCheck Flexikon: Ibuprofen",
+      "url": "https://flexikon.doccheck.com/de/Ibuprofen"
+    },
+    "dc_ileus": {
+      "titel": "DocCheck Flexikon: Ileus",
+      "url": "https://flexikon.doccheck.com/de/Ileus"
+    },
+    "dc_indikation": {
+      "titel": "DocCheck Flexikon: Indikation",
+      "url": "https://flexikon.doccheck.com/de/Indikation"
+    },
+    "dc_infiltrationsanasthesie": {
+      "titel": "DocCheck Flexikon: Infiltrationsanästhesie",
+      "url": "https://flexikon.doccheck.com/de/Infiltrationsanästhesie"
+    },
+    "dc_inkarzeration": {
+      "titel": "DocCheck Flexikon: Inkarzeration",
+      "url": "https://flexikon.doccheck.com/de/Inkarzeration"
+    },
+    "dc_inr": {
+      "titel": "DocCheck Flexikon: INR",
+      "url": "https://flexikon.doccheck.com/de/INR"
+    },
+    "dc_intrakutannaht": {
+      "titel": "DocCheck Flexikon: Intrakutannaht nach Halsted und Chassaignac",
+      "url": "https://flexikon.doccheck.com/de/Intrakutannaht"
+    },
+    "dc_inzision": {
+      "titel": "DocCheck Flexikon: Inzision",
+      "url": "https://flexikon.doccheck.com/de/Inzision"
+    },
+    "dc_karbunkel": {
+      "titel": "DocCheck Flexikon: Karbunkel",
+      "url": "https://flexikon.doccheck.com/de/Karbunkel"
+    },
+    "dc_keloid": {
+      "titel": "DocCheck Flexikon: Keloid",
+      "url": "https://flexikon.doccheck.com/de/Keloid"
+    },
+    "dc_klammernaht": {
+      "titel": "DocCheck Flexikon: Klammernaht",
+      "url": "https://flexikon.doccheck.com/de/Klammernaht"
+    },
+    "dc_klemme": {
+      "titel": "DocCheck Flexikon: Klemme",
+      "url": "https://flexikon.doccheck.com/de/Klemme"
+    },
+    "dc_kompresse": {
+      "titel": "DocCheck Flexikon: Kompresse",
+      "url": "https://flexikon.doccheck.com/de/Kompresse"
+    },
+    "dc_kompressionstherapie": {
+      "titel": "DocCheck Flexikon: Kompressionstherapie",
+      "url": "https://flexikon.doccheck.com/de/Kompressionstherapie"
+    },
+    "dc_kontraindikation": {
+      "titel": "DocCheck Flexikon: Kontraindikation",
+      "url": "https://flexikon.doccheck.com/de/Kontraindikation"
+    },
+    "dc_kontusion": {
+      "titel": "DocCheck Flexikon: Kontusion",
+      "url": "https://flexikon.doccheck.com/de/Kontusion"
+    },
+    "dc_korperliche_untersuchung": {
+      "titel": "DocCheck Flexikon: Körperliche Untersuchung",
+      "url": "https://flexikon.doccheck.com/de/Körperliche_Untersuchung"
+    },
+    "dc_kreatinin": {
+      "titel": "DocCheck Flexikon: Kreatinin",
+      "url": "https://flexikon.doccheck.com/de/Kreatinin"
+    },
+    "dc_kurette": {
+      "titel": "DocCheck Flexikon: Kürette",
+      "url": "https://flexikon.doccheck.com/de/Kürette"
+    },
+    "dc_laborwert": {
+      "titel": "DocCheck Flexikon: Laborwert",
+      "url": "https://flexikon.doccheck.com/de/Laborwert"
+    },
+    "dc_laparoskopie": {
+      "titel": "DocCheck Flexikon: Laparoskopie",
+      "url": "https://flexikon.doccheck.com/de/Laparoskopie"
+    },
+    "dc_laparotomie": {
+      "titel": "DocCheck Flexikon: Laparotomie",
+      "url": "https://flexikon.doccheck.com/de/Laparotomie"
+    },
+    "dc_lappenplastik": {
+      "titel": "DocCheck Flexikon: Lappenplastik",
+      "url": "https://flexikon.doccheck.com/de/Lappenplastik"
+    },
+    "dc_latexallergie": {
+      "titel": "DocCheck Flexikon: Latexallergie",
+      "url": "https://flexikon.doccheck.com/de/Latexallergie"
+    },
+    "dc_leistenhernie": {
+      "titel": "DocCheck Flexikon: Leistenhernie",
+      "url": "https://flexikon.doccheck.com/de/Leistenhernie"
+    },
+    "dc_leistenkanal": {
+      "titel": "DocCheck Flexikon: Leistenkanal",
+      "url": "https://flexikon.doccheck.com/de/Leistenkanal"
+    },
+    "dc_leistenschmerz": {
+      "titel": "DocCheck Flexikon: Leistenschmerz",
+      "url": "https://flexikon.doccheck.com/de/Leistenschmerz"
+    },
+    "dc_leitungsanasthesie": {
+      "titel": "DocCheck Flexikon: Leitungsanästhesie",
+      "url": "https://flexikon.doccheck.com/de/Leitungsanästhesie"
+    },
+    "dc_leitungsanasthesie_nach_oberst": {
+      "titel": "DocCheck Flexikon: Leitungsanästhesie nach Oberst",
+      "url": "https://flexikon.doccheck.com/de/Leitungsanästhesie_nach_Oberst"
+    },
+    "dc_leukozyten": {
+      "titel": "DocCheck Flexikon: Leukozyt",
+      "url": "https://flexikon.doccheck.com/de/Leukozyten"
+    },
+    "dc_lidocain": {
+      "titel": "DocCheck Flexikon: Lidocain",
+      "url": "https://flexikon.doccheck.com/de/Lidocain"
+    },
+    "dc_lipom": {
+      "titel": "DocCheck Flexikon: Lipom",
+      "url": "https://flexikon.doccheck.com/de/Lipom"
+    },
+    "dc_lokalanasthesie": {
+      "titel": "DocCheck Flexikon: Lokalanästhesie",
+      "url": "https://flexikon.doccheck.com/de/Lokalanästhesie"
+    },
+    "dc_lungenembolie": {
+      "titel": "DocCheck Flexikon: Lungenembolie",
+      "url": "https://flexikon.doccheck.com/de/Lungenembolie"
+    },
+    "dc_lymphadenopathie": {
+      "titel": "DocCheck Flexikon: Lymphadenopathie",
+      "url": "https://flexikon.doccheck.com/de/Lymphadenopathie"
+    },
+    "dc_lymphknoten": {
+      "titel": "DocCheck Flexikon: Lymphknoten",
+      "url": "https://flexikon.doccheck.com/de/Lymphknoten"
+    },
+    "dc_lymphodem": {
+      "titel": "DocCheck Flexikon: Lymphödem",
+      "url": "https://flexikon.doccheck.com/de/Lymphödem"
+    },
+    "dc_macrogol": {
+      "titel": "DocCheck Flexikon: Polyethylenglykol",
+      "url": "https://flexikon.doccheck.com/de/Macrogol"
+    },
+    "dc_maligne": {
+      "titel": "DocCheck Flexikon: Maligne",
+      "url": "https://flexikon.doccheck.com/de/Maligne"
+    },
+    "dc_mariske": {
+      "titel": "DocCheck Flexikon: Mariske",
+      "url": "https://flexikon.doccheck.com/de/Mariske"
+    },
+    "dc_medizinischer_thromboseprophylaxestrumpf": {
+      "titel": "DocCheck Flexikon: Thromboseprophylaxestrumpf",
+      "url": "https://flexikon.doccheck.com/de/Medizinischer_Thromboseprophylaxestrumpf"
+    },
+    "dc_melanom": {
+      "titel": "DocCheck Flexikon: Melanom",
+      "url": "https://flexikon.doccheck.com/de/Melanom"
+    },
+    "dc_melanozytarer_navus": {
+      "titel": "DocCheck Flexikon: Melanozytärer Nävus",
+      "url": "https://flexikon.doccheck.com/de/Melanozytärer_Nävus"
+    },
+    "dc_mepivacain": {
+      "titel": "DocCheck Flexikon: Mepivacain",
+      "url": "https://flexikon.doccheck.com/de/Mepivacain"
+    },
+    "dc_metamizol": {
+      "titel": "DocCheck Flexikon: Metamizol",
+      "url": "https://flexikon.doccheck.com/de/Metamizol"
+    },
+    "dc_metformin": {
+      "titel": "DocCheck Flexikon: Metformin",
+      "url": "https://flexikon.doccheck.com/de/Metformin"
+    },
+    "dc_mrsa": {
+      "titel": "DocCheck Flexikon: MRSA",
+      "url": "https://flexikon.doccheck.com/de/MRSA"
+    },
+    "dc_mullbinde": {
+      "titel": "DocCheck Flexikon: Mullbinde",
+      "url": "https://flexikon.doccheck.com/de/Mullbinde"
+    },
+    "dc_musculus_sphincter_ani_externus": {
+      "titel": "DocCheck Flexikon: Musculus sphincter ani externus",
+      "url": "https://flexikon.doccheck.com/de/Musculus_sphincter_ani_externus"
+    },
+    "dc_musculus_sphincter_ani_internus": {
+      "titel": "DocCheck Flexikon: Musculus sphincter ani internus",
+      "url": "https://flexikon.doccheck.com/de/Musculus_sphincter_ani_internus"
+    },
+    "dc_nabelhernie": {
+      "titel": "DocCheck Flexikon: Nabelhernie",
+      "url": "https://flexikon.doccheck.com/de/Nabelhernie"
+    },
+    "dc_nachblutung": {
+      "titel": "DocCheck Flexikon: Nachblutung",
+      "url": "https://flexikon.doccheck.com/de/Nachblutung"
+    },
+    "dc_nadelhalter": {
+      "titel": "DocCheck Flexikon: Nadelhalter",
+      "url": "https://flexikon.doccheck.com/de/Nadelhalter"
+    },
+    "dc_nagelbett": {
+      "titel": "DocCheck Flexikon: Nagelbett",
+      "url": "https://flexikon.doccheck.com/de/Nagelbett"
+    },
+    "dc_nagelmatrix": {
+      "titel": "DocCheck Flexikon: Nagelmatrix",
+      "url": "https://flexikon.doccheck.com/de/Nagelmatrix"
+    },
+    "dc_nahtmaterial": {
+      "titel": "DocCheck Flexikon: Nahtmaterial",
+      "url": "https://flexikon.doccheck.com/de/Nahtmaterial"
+    },
+    "dc_narbe": {
+      "titel": "DocCheck Flexikon: Narbe",
+      "url": "https://flexikon.doccheck.com/de/Narbe"
+    },
+    "dc_narbenhernie": {
+      "titel": "DocCheck Flexikon: Narbenhernie",
+      "url": "https://flexikon.doccheck.com/de/Narbenhernie"
+    },
+    "dc_navus": {
+      "titel": "DocCheck Flexikon: Nävus",
+      "url": "https://flexikon.doccheck.com/de/Nävus"
+    },
+    "dc_nebenschilddruse": {
+      "titel": "DocCheck Flexikon: Nebenschilddrüse",
+      "url": "https://flexikon.doccheck.com/de/Nebenschilddrüse"
+    },
+    "dc_nekrose": {
+      "titel": "DocCheck Flexikon: Nekrose",
+      "url": "https://flexikon.doccheck.com/de/Nekrose"
+    },
+    "dc_nervus_laryngeus_recurrens": {
+      "titel": "DocCheck Flexikon: Nervus laryngeus recurrens",
+      "url": "https://flexikon.doccheck.com/de/Nervus_laryngeus_recurrens"
+    },
+    "dc_obstipation": {
+      "titel": "DocCheck Flexikon: Obstipation",
+      "url": "https://flexikon.doccheck.com/de/Obstipation"
+    },
+    "dc_octenidin": {
+      "titel": "DocCheck Flexikon: Octenidin",
+      "url": "https://flexikon.doccheck.com/de/Octenidin"
+    },
+    "dc_operation_nach_lichtenstein": {
+      "titel": "DocCheck Flexikon: Operation nach Lichtenstein",
+      "url": "https://flexikon.doccheck.com/de/Operation_nach_Lichtenstein"
+    },
+    "dc_operation_nach_shouldice": {
+      "titel": "DocCheck Flexikon: Operation nach Shouldice",
+      "url": "https://flexikon.doccheck.com/de/Operation_nach_Shouldice"
+    },
+    "dc_opioid": {
+      "titel": "DocCheck Flexikon: Opioid",
+      "url": "https://flexikon.doccheck.com/de/Opioid"
+    },
+    "dc_panaritium": {
+      "titel": "DocCheck Flexikon: Panaritium",
+      "url": "https://flexikon.doccheck.com/de/Panaritium"
+    },
+    "dc_pantoprazol": {
+      "titel": "DocCheck Flexikon: Pantoprazol",
+      "url": "https://flexikon.doccheck.com/de/Pantoprazol"
+    },
+    "dc_paracetamol": {
+      "titel": "DocCheck Flexikon: Paracetamol",
+      "url": "https://flexikon.doccheck.com/de/Paracetamol"
+    },
+    "dc_paronychie": {
+      "titel": "DocCheck Flexikon: Paronychie",
+      "url": "https://flexikon.doccheck.com/de/Paronychie"
+    },
+    "dc_partielle_thromboplastinzeit": {
+      "titel": "DocCheck Flexikon: Partielle Thromboplastinzeit",
+      "url": "https://flexikon.doccheck.com/de/Partielle_Thromboplastinzeit"
+    },
+    "dc_pathologie": {
+      "titel": "DocCheck Flexikon: Pathologie",
+      "url": "https://flexikon.doccheck.com/de/Pathologie"
+    },
+    "dc_perianalvenenthrombose": {
+      "titel": "DocCheck Flexikon: Perianalthrombose",
+      "url": "https://flexikon.doccheck.com/de/Perianalvenenthrombose"
+    },
+    "dc_peritoneum": {
+      "titel": "DocCheck Flexikon: Peritoneum",
+      "url": "https://flexikon.doccheck.com/de/Peritoneum"
+    },
+    "dc_pflaster": {
+      "titel": "DocCheck Flexikon: Pflaster",
+      "url": "https://flexikon.doccheck.com/de/Pflaster"
+    },
+    "dc_phenprocoumon": {
+      "titel": "DocCheck Flexikon: Phenprocoumon",
+      "url": "https://flexikon.doccheck.com/de/Phenprocoumon"
+    },
+    "dc_phlegmone": {
+      "titel": "DocCheck Flexikon: Phlegmone",
+      "url": "https://flexikon.doccheck.com/de/Phlegmone"
+    },
+    "dc_pilonidalsinus": {
+      "titel": "DocCheck Flexikon: Pilonidalsinus",
+      "url": "https://flexikon.doccheck.com/de/Pilonidalsinus"
+    },
+    "dc_pinzette": {
+      "titel": "DocCheck Flexikon: Pinzette",
+      "url": "https://flexikon.doccheck.com/de/Pinzette"
+    },
+    "dc_platzwunde": {
+      "titel": "DocCheck Flexikon: Platzwunde",
+      "url": "https://flexikon.doccheck.com/de/Platzwunde"
+    },
+    "dc_polihexanid": {
+      "titel": "DocCheck Flexikon: Polyhexanid",
+      "url": "https://flexikon.doccheck.com/de/Polihexanid"
+    },
+    "dc_postoperativ": {
+      "titel": "DocCheck Flexikon: Postoperativ",
+      "url": "https://flexikon.doccheck.com/de/Postoperativ"
+    },
+    "dc_postoperative_wundinfektion": {
+      "titel": "DocCheck Flexikon: Postoperative Wundinfektion",
+      "url": "https://flexikon.doccheck.com/de/Postoperative_Wundinfektion"
+    },
+    "dc_povidon_iod": {
+      "titel": "DocCheck Flexikon: Povidon-Iod",
+      "url": "https://flexikon.doccheck.com/de/Povidon-Iod"
+    },
+    "dc_prilocain": {
+      "titel": "DocCheck Flexikon: Prilocain",
+      "url": "https://flexikon.doccheck.com/de/Prilocain"
+    },
+    "dc_primare_wundheilung": {
+      "titel": "DocCheck Flexikon: Primärheilung",
+      "url": "https://flexikon.doccheck.com/de/Primäre_Wundheilung"
+    },
+    "dc_probeexzision": {
+      "titel": "DocCheck Flexikon: Probeexzision",
+      "url": "https://flexikon.doccheck.com/de/Probeexzision"
+    },
+    "dc_proktologie": {
+      "titel": "DocCheck Flexikon: Proktologie",
+      "url": "https://flexikon.doccheck.com/de/Proktologie"
+    },
+    "dc_proktoskopie": {
+      "titel": "DocCheck Flexikon: Proktoskopie",
+      "url": "https://flexikon.doccheck.com/de/Proktoskopie"
+    },
+    "dc_pruritus_ani": {
+      "titel": "DocCheck Flexikon: Pruritus ani",
+      "url": "https://flexikon.doccheck.com/de/Pruritus_ani"
+    },
+    "dc_pus": {
+      "titel": "DocCheck Flexikon: Eiter",
+      "url": "https://flexikon.doccheck.com/de/Pus"
+    },
+    "dc_quetschwunde": {
+      "titel": "DocCheck Flexikon: Quetschwunde",
+      "url": "https://flexikon.doccheck.com/de/Quetschwunde"
+    },
+    "dc_quick_wert": {
+      "titel": "DocCheck Flexikon: Quick-Wert",
+      "url": "https://flexikon.doccheck.com/de/Quick-Wert"
+    },
+    "dc_r_klassifikation": {
+      "titel": "DocCheck Flexikon: R-Klassifikation",
+      "url": "https://flexikon.doccheck.com/de/R-Klassifikation"
+    },
+    "dc_rektoskopie": {
+      "titel": "DocCheck Flexikon: Rektoskopie",
+      "url": "https://flexikon.doccheck.com/de/Rektoskopie"
+    },
+    "dc_rektum": {
+      "titel": "DocCheck Flexikon: Rektum",
+      "url": "https://flexikon.doccheck.com/de/Rektum"
+    },
+    "dc_rektusdiastase": {
+      "titel": "DocCheck Flexikon: Rektusdiastase",
+      "url": "https://flexikon.doccheck.com/de/Rektusdiastase"
+    },
+    "dc_resektion": {
+      "titel": "DocCheck Flexikon: Resektion",
+      "url": "https://flexikon.doccheck.com/de/Resektion"
+    },
+    "dc_rezept": {
+      "titel": "DocCheck Flexikon: Rezept",
+      "url": "https://flexikon.doccheck.com/de/Rezept"
+    },
+    "dc_rezidiv": {
+      "titel": "DocCheck Flexikon: Rezidiv",
+      "url": "https://flexikon.doccheck.com/de/Rezidiv"
+    },
+    "dc_rivaroxaban": {
+      "titel": "DocCheck Flexikon: Rivaroxaban",
+      "url": "https://flexikon.doccheck.com/de/Rivaroxaban"
+    },
+    "dc_rontgen_thorax": {
+      "titel": "DocCheck Flexikon: Röntgen-Thorax",
+      "url": "https://flexikon.doccheck.com/de/Röntgen-Thorax"
+    },
+    "dc_ropivacain": {
+      "titel": "DocCheck Flexikon: Ropivacain",
+      "url": "https://flexikon.doccheck.com/de/Ropivacain"
+    },
+    "dc_rotung": {
+      "titel": "DocCheck Flexikon: Rubor",
+      "url": "https://flexikon.doccheck.com/de/Rötung"
+    },
+    "dc_schaumverband": {
+      "titel": "DocCheck Flexikon: Polyschaumverband",
+      "url": "https://flexikon.doccheck.com/de/Schaumverband"
+    },
+    "dc_schere": {
+      "titel": "DocCheck Flexikon: Schere",
+      "url": "https://flexikon.doccheck.com/de/Schere"
+    },
+    "dc_schilddruse": {
+      "titel": "DocCheck Flexikon: Schilddrüse",
+      "url": "https://flexikon.doccheck.com/de/Schilddrüse"
+    },
+    "dc_schilddrusenknoten": {
+      "titel": "DocCheck Flexikon: Schilddrüsenknoten",
+      "url": "https://flexikon.doccheck.com/de/Schilddrüsenknoten"
+    },
+    "dc_schilddrusensonographie": {
+      "titel": "DocCheck Flexikon: Schilddrüsensonographie",
+      "url": "https://flexikon.doccheck.com/de/Schilddrüsensonographie"
+    },
+    "dc_schilddrusenzyste": {
+      "titel": "DocCheck Flexikon: Schilddrüsenzyste",
+      "url": "https://flexikon.doccheck.com/de/Schilddrüsenzyste"
+    },
+    "dc_schleimbeutelentzundung": {
+      "titel": "DocCheck Flexikon: Bursitis",
+      "url": "https://flexikon.doccheck.com/de/Schleimbeutelentzündung"
+    },
+    "dc_schmerzmittel": {
+      "titel": "DocCheck Flexikon: Analgetikum",
+      "url": "https://flexikon.doccheck.com/de/Schmerzmittel"
+    },
+    "dc_schnittwunde": {
+      "titel": "DocCheck Flexikon: Schnittwunde",
+      "url": "https://flexikon.doccheck.com/de/Schnittwunde"
+    },
+    "dc_schurfwunde": {
+      "titel": "DocCheck Flexikon: Schürfwunde",
+      "url": "https://flexikon.doccheck.com/de/Schürfwunde"
+    },
+    "dc_seborrhoische_keratose": {
+      "titel": "DocCheck Flexikon: Seborrhoische Keratose",
+      "url": "https://flexikon.doccheck.com/de/Seborrhoische_Keratose"
+    },
+    "dc_sedierung": {
+      "titel": "DocCheck Flexikon: Sedierung",
+      "url": "https://flexikon.doccheck.com/de/Sedierung"
+    },
+    "dc_sekundare_wundheilung": {
+      "titel": "DocCheck Flexikon: Sekundärheilung",
+      "url": "https://flexikon.doccheck.com/de/Sekundäre_Wundheilung"
+    },
+    "dc_serom": {
+      "titel": "DocCheck Flexikon: Serom",
+      "url": "https://flexikon.doccheck.com/de/Serom"
+    },
+    "dc_sicherheitsabstand": {
+      "titel": "DocCheck Flexikon: Sicherheitsabstand",
+      "url": "https://flexikon.doccheck.com/de/Sicherheitsabstand"
+    },
+    "dc_sitzbad": {
+      "titel": "DocCheck Flexikon: Sitzbad",
+      "url": "https://flexikon.doccheck.com/de/Sitzbad"
+    },
+    "dc_skalpell": {
+      "titel": "DocCheck Flexikon: Skalpell",
+      "url": "https://flexikon.doccheck.com/de/Skalpell"
+    },
+    "dc_sklerotherapie": {
+      "titel": "DocCheck Flexikon: Sklerotherapie",
+      "url": "https://flexikon.doccheck.com/de/Sklerotherapie"
+    },
+    "dc_sonografie": {
+      "titel": "DocCheck Flexikon: Sonografie",
+      "url": "https://flexikon.doccheck.com/de/Sonografie"
+    },
+    "dc_sphinkterotomie": {
+      "titel": "DocCheck Flexikon: Sphinkterotomie",
+      "url": "https://flexikon.doccheck.com/de/Sphinkterotomie"
+    },
+    "dc_spinalanasthesie": {
+      "titel": "DocCheck Flexikon: Spinalanästhesie",
+      "url": "https://flexikon.doccheck.com/de/Spinalanästhesie"
+    },
+    "dc_spinaliom": {
+      "titel": "DocCheck Flexikon: Kutanes Plattenepithelkarzinom",
+      "url": "https://flexikon.doccheck.com/de/Spinaliom"
+    },
+    "dc_stanzbiopsie": {
+      "titel": "DocCheck Flexikon: Stanzbiopsie",
+      "url": "https://flexikon.doccheck.com/de/Stanzbiopsie"
+    },
+    "dc_staphylococcus_aureus": {
+      "titel": "DocCheck Flexikon: Staphylococcus aureus",
+      "url": "https://flexikon.doccheck.com/de/Staphylococcus_aureus"
+    },
+    "dc_stapler": {
+      "titel": "DocCheck Flexikon: Stapler",
+      "url": "https://flexikon.doccheck.com/de/Stapler"
+    },
+    "dc_stapler_hamorrhoidopexie": {
+      "titel": "DocCheck Flexikon: Stapler-Hämorrhoidopexie nach Longo",
+      "url": "https://flexikon.doccheck.com/de/Stapler-Hämorrhoidopexie"
+    },
+    "dc_steinschnittlage": {
+      "titel": "DocCheck Flexikon: Steinschnittlage",
+      "url": "https://flexikon.doccheck.com/de/Steinschnittlage"
+    },
+    "dc_sterilitat": {
+      "titel": "DocCheck Flexikon: Sterilität",
+      "url": "https://flexikon.doccheck.com/de/Sterilität"
+    },
+    "dc_stichwunde": {
+      "titel": "DocCheck Flexikon: Stichwunde",
+      "url": "https://flexikon.doccheck.com/de/Stichwunde"
+    },
+    "dc_struma": {
+      "titel": "DocCheck Flexikon: Struma",
+      "url": "https://flexikon.doccheck.com/de/Struma"
+    },
+    "dc_stuhlinkontinenz": {
+      "titel": "DocCheck Flexikon: Stuhlinkontinenz",
+      "url": "https://flexikon.doccheck.com/de/Stuhlinkontinenz"
+    },
+    "dc_subkutannaht": {
+      "titel": "DocCheck Flexikon: Subkutannaht",
+      "url": "https://flexikon.doccheck.com/de/Subkutannaht"
+    },
+    "dc_subkutis": {
+      "titel": "DocCheck Flexikon: Subcutis",
+      "url": "https://flexikon.doccheck.com/de/Subkutis"
+    },
+    "dc_szintigrafie": {
+      "titel": "DocCheck Flexikon: Szintigraphie",
+      "url": "https://flexikon.doccheck.com/de/Szintigrafie"
+    },
+    "dc_talgdruse": {
+      "titel": "DocCheck Flexikon: Talgdrüse",
+      "url": "https://flexikon.doccheck.com/de/Talgdrüse"
+    },
+    "dc_tamponade": {
+      "titel": "DocCheck Flexikon: Tamponade",
+      "url": "https://flexikon.doccheck.com/de/Tamponade"
+    },
+    "dc_tapp": {
+      "titel": "DocCheck Flexikon: Transabdominale präperitoneale Netzimplantation",
+      "url": "https://flexikon.doccheck.com/de/TAPP"
+    },
+    "dc_tepp": {
+      "titel": "DocCheck Flexikon: Total extraperitoneale Hernioplastik",
+      "url": "https://flexikon.doccheck.com/de/TEPP"
+    },
+    "dc_tetanus": {
+      "titel": "DocCheck Flexikon: Tetanus",
+      "url": "https://flexikon.doccheck.com/de/Tetanus"
+    },
+    "dc_tetanusimpfung": {
+      "titel": "DocCheck Flexikon: Tetanus-Schutzimpfung",
+      "url": "https://flexikon.doccheck.com/de/Tetanusimpfung"
+    },
+    "dc_thrombose": {
+      "titel": "DocCheck Flexikon: Thrombose",
+      "url": "https://flexikon.doccheck.com/de/Thrombose"
+    },
+    "dc_thromboseprophylaxe": {
+      "titel": "DocCheck Flexikon: Thromboseprophylaxe",
+      "url": "https://flexikon.doccheck.com/de/Thromboseprophylaxe"
+    },
+    "dc_thyreoidektomie": {
+      "titel": "DocCheck Flexikon: Schilddrüsenresektion",
+      "url": "https://flexikon.doccheck.com/de/Thyreoidektomie"
+    },
+    "dc_thyreotropin": {
+      "titel": "DocCheck Flexikon: Thyrotropin",
+      "url": "https://flexikon.doccheck.com/de/Thyreotropin"
+    },
+    "dc_ti_rads": {
+      "titel": "DocCheck Flexikon: TIRADS",
+      "url": "https://flexikon.doccheck.com/de/TI-RADS"
+    },
+    "dc_tilidin": {
+      "titel": "DocCheck Flexikon: Tilidin",
+      "url": "https://flexikon.doccheck.com/de/Tilidin"
+    },
+    "dc_tramadol": {
+      "titel": "DocCheck Flexikon: Tramadol",
+      "url": "https://flexikon.doccheck.com/de/Tramadol"
+    },
+    "dc_trichilemmalzyste": {
+      "titel": "DocCheck Flexikon: Trichilemmalzyste",
+      "url": "https://flexikon.doccheck.com/de/Trichilemmalzyste"
+    },
+    "dc_uberwarmung": {
+      "titel": "DocCheck Flexikon: Calor",
+      "url": "https://flexikon.doccheck.com/de/Überwärmung"
+    },
+    "dc_uberweisung": {
+      "titel": "DocCheck Flexikon: Überweisung",
+      "url": "https://flexikon.doccheck.com/de/Überweisung"
+    },
+    "dc_ulcus_cruris": {
+      "titel": "DocCheck Flexikon: Ulcus cruris",
+      "url": "https://flexikon.doccheck.com/de/Ulcus_cruris"
+    },
+    "dc_ulcus_cruris_venosum": {
+      "titel": "DocCheck Flexikon: Ulcus cruris",
+      "url": "https://flexikon.doccheck.com/de/Ulcus_cruris_venosum"
+    },
+    "dc_unguis_incarnatus": {
+      "titel": "DocCheck Flexikon: Unguis incarnatus",
+      "url": "https://flexikon.doccheck.com/de/Unguis_incarnatus"
+    },
+    "dc_vakuumtherapie": {
+      "titel": "DocCheck Flexikon: Vakuumtherapie",
+      "url": "https://flexikon.doccheck.com/de/Vakuumtherapie"
+    },
+    "dc_valsalva_manover": {
+      "titel": "DocCheck Flexikon: Valsalva-Manöver",
+      "url": "https://flexikon.doccheck.com/de/Valsalva-Manöver"
+    },
+    "dc_verbandwechsel": {
+      "titel": "DocCheck Flexikon: Verbandwechsel",
+      "url": "https://flexikon.doccheck.com/de/Verbandwechsel"
+    },
+    "dc_verbrennung": {
+      "titel": "DocCheck Flexikon: Verbrennung",
+      "url": "https://flexikon.doccheck.com/de/Verbrennung"
+    },
+    "dc_verruca_vulgaris": {
+      "titel": "DocCheck Flexikon: Verruca vulgaris",
+      "url": "https://flexikon.doccheck.com/de/Verruca_vulgaris"
+    },
+    "dc_weichteiltumor": {
+      "titel": "DocCheck Flexikon: Weichteiltumor",
+      "url": "https://flexikon.doccheck.com/de/Weichteiltumor"
+    },
+    "dc_wundauflage": {
+      "titel": "DocCheck Flexikon: Wundauflage",
+      "url": "https://flexikon.doccheck.com/de/Wundauflage"
+    },
+    "dc_wunddehiszenz": {
+      "titel": "DocCheck Flexikon: Wunddehiszenz",
+      "url": "https://flexikon.doccheck.com/de/Wunddehiszenz"
+    },
+    "dc_wunde": {
+      "titel": "DocCheck Flexikon: Wunde",
+      "url": "https://flexikon.doccheck.com/de/Wunde"
+    },
+    "dc_wundhaken": {
+      "titel": "DocCheck Flexikon: Wundhaken",
+      "url": "https://flexikon.doccheck.com/de/Wundhaken"
+    },
+    "dc_wundheilung": {
+      "titel": "DocCheck Flexikon: Wundheilung",
+      "url": "https://flexikon.doccheck.com/de/Wundheilung"
+    },
+    "dc_wundheilungsstorung": {
+      "titel": "DocCheck Flexikon: Wundheilungsstörung",
+      "url": "https://flexikon.doccheck.com/de/Wundheilungsstörung"
+    },
+    "dc_wundnaht": {
+      "titel": "DocCheck Flexikon: Wundnaht",
+      "url": "https://flexikon.doccheck.com/de/Wundnaht"
+    },
+    "dc_wundnahtstreifen": {
+      "titel": "DocCheck Flexikon: Wundnahtstreifen",
+      "url": "https://flexikon.doccheck.com/de/Wundnahtstreifen"
+    },
+    "dc_wundrandexzision": {
+      "titel": "DocCheck Flexikon: Wundexzision",
+      "url": "https://flexikon.doccheck.com/de/Wundrandexzision"
+    },
+    "dc_wundschmerz": {
+      "titel": "DocCheck Flexikon: Wundschmerz",
+      "url": "https://flexikon.doccheck.com/de/Wundschmerz"
+    },
+    "dc_wundsekret": {
+      "titel": "DocCheck Flexikon: Exsudation",
+      "url": "https://flexikon.doccheck.com/de/Wundsekret"
+    },
+    "dc_wundspulung": {
+      "titel": "DocCheck Flexikon: Wundspülung",
+      "url": "https://flexikon.doccheck.com/de/Wundspülung"
+    },
+    "dc_wundversorgung": {
+      "titel": "DocCheck Flexikon: Wundversorgung",
+      "url": "https://flexikon.doccheck.com/de/Wundversorgung"
+    },
+    "dc_zustand_nach": {
+      "titel": "DocCheck Flexikon: Zustand nach",
+      "url": "https://flexikon.doccheck.com/de/Zustand_nach"
+    },
+    "dc_zweitmeinung": {
+      "titel": "DocCheck Flexikon: Zweitmeinung",
+      "url": "https://flexikon.doccheck.com/de/Zweitmeinung"
+    }
+  },
+  "bereiche": {
+    "beratung": "Beratung",
+    "ambop": "Ambulante OPs",
+    "hernie": "Hernien",
+    "prokto": "Proktologie",
+    "wunde": "Wunde",
+    "haut": "Haut und Weichteile",
+    "abszess": "Abszess",
+    "opvorb": "OP-Vorbereitung",
+    "postop": "Postoperativ",
+    "nachsorge": "Nachsorge",
+    "diagnostik": "Diagnostik (Schilddrüse, Sonographie)",
+    "verwaltung": "Verwaltung (AU, Attest, Rezept)"
+  },
+  "eintraege": [
+    {
+      "b": "Chirurgie",
+      "k": "abkuerzung",
+      "r": [
+        "beratung"
+      ],
+      "u": [
+        "Chirurg",
+        "chirurgische Sprechstunde"
+      ],
+      "q": [
+        "katalog",
+        "dc_chirurgie"
+      ]
+    },
+    {
+      "b": "Anamnese",
+      "k": "diagnostik",
+      "r": [
+        "beratung"
+      ],
+      "u": [
+        "Vorgeschichte",
+        "Krankengeschichte"
+      ],
+      "q": [
+        "katalog",
+        "dc_anamnese"
+      ]
+    },
+    {
+      "b": "Körperliche Untersuchung",
+      "k": "diagnostik",
+      "r": [
+        "beratung"
+      ],
+      "u": [
+        "Untersuchung",
+        "abtasten"
+      ],
+      "q": [
+        "katalog",
+        "dc_korperliche_untersuchung"
+      ]
+    },
+    {
+      "b": "Zweitmeinung",
+      "k": "abkuerzung",
+      "r": [
+        "beratung"
+      ],
+      "u": [
+        "zweite Meinung",
+        "Zweitmeinungsverfahren"
+      ],
+      "q": [
+        "katalog",
+        "dc_zweitmeinung"
+      ]
+    },
+    {
+      "b": "Indikation",
+      "k": "abkuerzung",
+      "r": [
+        "beratung"
+      ],
+      "u": [
+        "OP-Indikation",
+        "Heilanzeige",
+        "Grund für die OP"
+      ],
+      "q": [
+        "katalog",
+        "dc_indikation"
+      ]
+    },
+    {
+      "b": "Kontraindikation",
+      "k": "abkuerzung",
+      "r": [
+        "beratung",
+        "opvorb"
+      ],
+      "u": [
+        "Gegenanzeige"
+      ],
+      "q": [
+        "dc_kontraindikation"
+      ]
+    },
+    {
+      "b": "Differentialdiagnose",
+      "k": "abkuerzung",
+      "r": [
+        "beratung"
+      ],
+      "u": [
+        "DD"
+      ],
+      "a": [
+        "DD"
+      ],
+      "q": [
+        "dc_differentialdiagnose"
+      ]
+    },
+    {
+      "b": "Zustand nach",
+      "k": "abkuerzung",
+      "r": [
+        "beratung"
+      ],
+      "u": [
+        "Z. n."
+      ],
+      "a": [
+        "Z. n."
+      ],
+      "q": [
+        "dc_zustand_nach"
+      ]
+    },
+    {
+      "b": "Ambulante Operation",
+      "k": "behandlung",
+      "r": [
+        "ambop"
+      ],
+      "u": [
+        "ambulante OP",
+        "OP ohne Übernachtung",
+        "tageschirurgisch"
+      ],
+      "q": [
+        "katalog",
+        "dc_ambulante_operation"
+      ]
+    },
+    {
+      "b": "Lipom",
+      "k": "erkrankung",
+      "r": [
+        "ambop",
+        "haut"
+      ],
+      "u": [
+        "Fettgeschwulst",
+        "Fettknoten",
+        "Fettbeule"
+      ],
+      "q": [
+        "katalog",
+        "dc_lipom"
+      ]
+    },
+    {
+      "b": "Atherom",
+      "k": "erkrankung",
+      "r": [
+        "ambop",
+        "haut"
+      ],
+      "u": [
+        "Grützbeutel",
+        "Talgzyste",
+        "Balggeschwulst"
+      ],
+      "q": [
+        "katalog",
+        "dc_atherom"
+      ]
+    },
+    {
+      "b": "Epidermoidzyste",
+      "k": "erkrankung",
+      "r": [
+        "haut"
+      ],
+      "u": [
+        "Epidermiszyste",
+        "Grützbeutel"
+      ],
+      "q": [
+        "dc_epidermoidzyste"
+      ]
+    },
+    {
+      "b": "Trichilemmalzyste",
+      "k": "erkrankung",
+      "r": [
+        "haut"
+      ],
+      "u": [
+        "Grützbeutel am Kopf"
+      ],
+      "q": [
+        "dc_trichilemmalzyste"
+      ]
+    },
+    {
+      "b": "Exzision",
+      "k": "behandlung",
+      "r": [
+        "ambop",
+        "haut"
+      ],
+      "u": [
+        "Ausschneiden",
+        "herausschneiden",
+        "Entfernung"
+      ],
+      "q": [
+        "katalog",
+        "dc_exzision"
+      ]
+    },
+    {
+      "b": "Exstirpation",
+      "k": "behandlung",
+      "r": [
+        "ambop"
+      ],
+      "u": [
+        "vollständige Entfernung",
+        "Ausschälen"
+      ],
+      "q": [
+        "katalog",
+        "dc_exstirpation"
+      ]
+    },
+    {
+      "b": "Hernie",
+      "k": "erkrankung",
+      "r": [
+        "hernie"
+      ],
+      "u": [
+        "Bruch",
+        "Eingeweidebruch"
+      ],
+      "q": [
+        "katalog",
+        "dc_hernie"
+      ]
+    },
+    {
+      "b": "Leistenhernie",
+      "k": "erkrankung",
+      "r": [
+        "hernie"
+      ],
+      "u": [
+        "Leistenbruch",
+        "Bruch in der Leiste"
+      ],
+      "q": [
+        "katalog",
+        "dc_leistenhernie"
+      ]
+    },
+    {
+      "b": "Nabelhernie",
+      "k": "erkrankung",
+      "r": [
+        "hernie"
+      ],
+      "u": [
+        "Nabelbruch"
+      ],
+      "q": [
+        "katalog",
+        "dc_nabelhernie"
+      ]
+    },
+    {
+      "b": "Narbenhernie",
+      "k": "erkrankung",
+      "r": [
+        "hernie"
+      ],
+      "u": [
+        "Narbenbruch"
+      ],
+      "q": [
+        "katalog",
+        "dc_narbenhernie"
+      ]
+    },
+    {
+      "b": "Epigastrische Hernie",
+      "k": "erkrankung",
+      "r": [
+        "hernie"
+      ],
+      "u": [
+        "Oberbauchbruch",
+        "Hernia epigastrica"
+      ],
+      "q": [
+        "dc_epigastrische_hernie"
+      ]
+    },
+    {
+      "b": "Schenkelhernie",
+      "k": "erkrankung",
+      "r": [
+        "hernie"
+      ],
+      "u": [
+        "Schenkelbruch",
+        "Femoralhernie"
+      ],
+      "q": [
+        "dc_femoralhernie"
+      ]
+    },
+    {
+      "b": "Rektusdiastase",
+      "k": "befund",
+      "r": [
+        "hernie"
+      ],
+      "u": [
+        "Bauchmuskeln auseinander"
+      ],
+      "q": [
+        "dc_rektusdiastase"
+      ]
+    },
+    {
+      "b": "Inkarzeration",
+      "k": "erkrankung",
+      "r": [
+        "hernie"
+      ],
+      "u": [
+        "eingeklemmter Bruch",
+        "Einklemmung"
+      ],
+      "q": [
+        "dc_inkarzeration"
+      ]
+    },
+    {
+      "b": "Bruchsack",
+      "k": "anatomie",
+      "r": [
+        "hernie"
+      ],
+      "u": [],
+      "q": [
+        "dc_bruchsack"
+      ]
+    },
+    {
+      "b": "Bruchpforte",
+      "k": "anatomie",
+      "r": [
+        "hernie"
+      ],
+      "u": [
+        "Bruchlücke"
+      ],
+      "q": [
+        "dc_bruchpforte"
+      ]
+    },
+    {
+      "b": "Leistenkanal",
+      "k": "anatomie",
+      "r": [
+        "hernie"
+      ],
+      "u": [
+        "Canalis inguinalis"
+      ],
+      "q": [
+        "dc_leistenkanal"
+      ]
+    },
+    {
+      "b": "Hernioplastik",
+      "k": "behandlung",
+      "r": [
+        "hernie"
+      ],
+      "u": [
+        "Bruch-OP",
+        "Hernienoperation",
+        "Leistenbruch-OP"
+      ],
+      "q": [
+        "katalog",
+        "dc_hernioplastik"
+      ]
+    },
+    {
+      "b": "Operation nach Lichtenstein",
+      "k": "behandlung",
+      "r": [
+        "hernie"
+      ],
+      "u": [
+        "Lichtenstein",
+        "offene Netzplastik"
+      ],
+      "q": [
+        "katalog",
+        "dc_operation_nach_lichtenstein"
+      ]
+    },
+    {
+      "b": "TAPP",
+      "k": "behandlung",
+      "r": [
+        "hernie"
+      ],
+      "u": [
+        "laparoskopische Leistenbruch-OP",
+        "Schlüsselloch-OP"
+      ],
+      "a": [
+        "TAPP"
+      ],
+      "q": [
+        "katalog",
+        "dc_tapp"
+      ]
+    },
+    {
+      "b": "TEP",
+      "k": "behandlung",
+      "r": [
+        "hernie"
+      ],
+      "u": [
+        "total extraperitoneale Plastik"
+      ],
+      "a": [
+        "TEP"
+      ],
+      "q": [
+        "katalog",
+        "dc_tepp"
+      ]
+    },
+    {
+      "b": "Operation nach Shouldice",
+      "k": "behandlung",
+      "r": [
+        "hernie"
+      ],
+      "u": [
+        "Shouldice",
+        "Naht ohne Netz"
+      ],
+      "q": [
+        "dc_operation_nach_shouldice"
+      ]
+    },
+    {
+      "b": "Kunststoffnetz",
+      "k": "material",
+      "r": [
+        "hernie"
+      ],
+      "u": [
+        "Netz",
+        "Mesh"
+      ],
+      "q": [
+        "katalog",
+        "dc_operation_nach_lichtenstein"
+      ]
+    },
+    {
+      "b": "Laparoskopie",
+      "k": "behandlung",
+      "r": [
+        "hernie",
+        "opvorb"
+      ],
+      "u": [
+        "Bauchspiegelung",
+        "Schlüssellochchirurgie",
+        "minimalinvasiv"
+      ],
+      "q": [
+        "dc_laparoskopie"
+      ]
+    },
+    {
+      "b": "Laparotomie",
+      "k": "behandlung",
+      "r": [
+        "hernie"
+      ],
+      "u": [
+        "Bauchschnitt",
+        "offene OP"
+      ],
+      "q": [
+        "dc_laparotomie"
+      ]
+    },
+    {
+      "b": "Hämorrhoiden",
+      "k": "erkrankung",
+      "r": [
+        "prokto"
+      ],
+      "u": [
+        "Hämos",
+        "Goldene Ader"
+      ],
+      "q": [
+        "katalog",
+        "dc_hamorrhoiden"
+      ]
+    },
+    {
+      "b": "Hämorrhoidalleiden",
+      "k": "erkrankung",
+      "r": [
+        "prokto"
+      ],
+      "u": [
+        "vergrößerte Hämorrhoiden"
+      ],
+      "q": [
+        "katalog",
+        "dc_hamorrhoidalleiden"
+      ]
+    },
+    {
+      "b": "Mariske",
+      "k": "erkrankung",
+      "r": [
+        "prokto"
+      ],
+      "u": [
+        "Marisken",
+        "Hautläppchen am After",
+        "Analfalte"
+      ],
+      "q": [
+        "katalog",
+        "dc_mariske"
+      ]
+    },
+    {
+      "b": "Analfissur",
+      "k": "erkrankung",
+      "r": [
+        "prokto"
+      ],
+      "u": [
+        "Afterriss",
+        "Einriss am After",
+        "Analriss"
+      ],
+      "q": [
+        "katalog",
+        "dc_analfissur"
+      ]
+    },
+    {
+      "b": "Analfistel",
+      "k": "erkrankung",
+      "r": [
+        "prokto"
+      ],
+      "u": [
+        "Fistel am After"
+      ],
+      "q": [
+        "dc_analfistel"
+      ]
+    },
+    {
+      "b": "Analabszess",
+      "k": "erkrankung",
+      "r": [
+        "prokto",
+        "abszess"
+      ],
+      "u": [
+        "Abszess am After",
+        "perianaler Abszess"
+      ],
+      "q": [
+        "dc_analabszess"
+      ]
+    },
+    {
+      "b": "Perianalvenenthrombose",
+      "k": "erkrankung",
+      "r": [
+        "prokto"
+      ],
+      "u": [
+        "äußere Hämorrhoide",
+        "Blutgerinnsel am After",
+        "Analthrombose"
+      ],
+      "q": [
+        "dc_perianalvenenthrombose"
+      ]
+    },
+    {
+      "b": "Pruritus ani",
+      "k": "symptom",
+      "r": [
+        "prokto"
+      ],
+      "u": [
+        "Juckreiz am After",
+        "Afterjucken"
+      ],
+      "q": [
+        "dc_pruritus_ani"
+      ]
+    },
+    {
+      "b": "Analekzem",
+      "k": "erkrankung",
+      "r": [
+        "prokto"
+      ],
+      "u": [
+        "Ekzem am After"
+      ],
+      "q": [
+        "dc_analekzem"
+      ]
+    },
+    {
+      "b": "Analkarzinom",
+      "k": "erkrankung",
+      "r": [
+        "prokto"
+      ],
+      "u": [
+        "Analkrebs"
+      ],
+      "q": [
+        "dc_analkarzinom"
+      ]
+    },
+    {
+      "b": "Hämatochezie",
+      "k": "symptom",
+      "r": [
+        "prokto"
+      ],
+      "u": [
+        "Blut im Stuhl",
+        "hellrotes Blut",
+        "Blut am Toilettenpapier"
+      ],
+      "q": [
+        "dc_hamatochezie"
+      ]
+    },
+    {
+      "b": "Proktologie",
+      "k": "abkuerzung",
+      "r": [
+        "prokto"
+      ],
+      "u": [
+        "Enddarmsprechstunde",
+        "Proktologe"
+      ],
+      "q": [
+        "katalog",
+        "dc_proktologie"
+      ]
+    },
+    {
+      "b": "Proktoskopie",
+      "k": "diagnostik",
+      "r": [
+        "prokto"
+      ],
+      "u": [
+        "Enddarmspiegelung",
+        "Afterspiegelung"
+      ],
+      "q": [
+        "dc_proktoskopie"
+      ]
+    },
+    {
+      "b": "Rektoskopie",
+      "k": "diagnostik",
+      "r": [
+        "prokto"
+      ],
+      "u": [
+        "Mastdarmspiegelung"
+      ],
+      "q": [
+        "dc_rektoskopie"
+      ]
+    },
+    {
+      "b": "Digital-rektale Untersuchung",
+      "k": "diagnostik",
+      "r": [
+        "prokto"
+      ],
+      "u": [
+        "Tastuntersuchung",
+        "rektale Untersuchung"
+      ],
+      "a": [
+        "DRU"
+      ],
+      "q": [
+        "dc_digital_rektale_untersuchung"
+      ]
+    },
+    {
+      "b": "Gummibandligatur",
+      "k": "behandlung",
+      "r": [
+        "prokto"
+      ],
+      "u": [
+        "Gummiringligatur",
+        "Barron-Ligatur",
+        "Gummiband"
+      ],
+      "q": [
+        "dc_gummibandligatur"
+      ]
+    },
+    {
+      "b": "Sklerotherapie",
+      "k": "behandlung",
+      "r": [
+        "prokto"
+      ],
+      "u": [
+        "Verödung",
+        "veröden"
+      ],
+      "q": [
+        "dc_sklerotherapie"
+      ]
+    },
+    {
+      "b": "Hämorrhoidektomie",
+      "k": "behandlung",
+      "r": [
+        "prokto"
+      ],
+      "u": [
+        "Hämorrhoiden-OP",
+        "Milligan-Morgan"
+      ],
+      "q": [
+        "dc_hamorrhoidektomie"
+      ]
+    },
+    {
+      "b": "Stapler-Hämorrhoidopexie",
+      "k": "behandlung",
+      "r": [
+        "prokto"
+      ],
+      "u": [
+        "Longo",
+        "Longo-OP"
+      ],
+      "q": [
+        "dc_stapler_hamorrhoidopexie"
+      ]
+    },
+    {
+      "b": "Sphinkterotomie",
+      "k": "behandlung",
+      "r": [
+        "prokto"
+      ],
+      "u": [
+        "Schließmuskel einschneiden"
+      ],
+      "q": [
+        "dc_sphinkterotomie"
+      ]
+    },
+    {
+      "b": "Musculus sphincter ani internus",
+      "k": "anatomie",
+      "r": [
+        "prokto"
+      ],
+      "u": [
+        "innerer Schließmuskel"
+      ],
+      "q": [
+        "dc_musculus_sphincter_ani_internus"
+      ]
+    },
+    {
+      "b": "Musculus sphincter ani externus",
+      "k": "anatomie",
+      "r": [
+        "prokto"
+      ],
+      "u": [
+        "äußerer Schließmuskel"
+      ],
+      "q": [
+        "dc_musculus_sphincter_ani_externus"
+      ]
+    },
+    {
+      "b": "Anus",
+      "k": "anatomie",
+      "r": [
+        "prokto"
+      ],
+      "u": [
+        "After",
+        "Po",
+        "Darmausgang"
+      ],
+      "q": [
+        "dc_anus"
+      ]
+    },
+    {
+      "b": "Rektum",
+      "k": "anatomie",
+      "r": [
+        "prokto"
+      ],
+      "u": [
+        "Mastdarm",
+        "Enddarm"
+      ],
+      "q": [
+        "dc_rektum"
+      ]
+    },
+    {
+      "b": "Analkanal",
+      "k": "anatomie",
+      "r": [
+        "prokto"
+      ],
+      "u": [],
+      "q": [
+        "dc_analkanal"
+      ]
+    },
+    {
+      "b": "Steinschnittlage",
+      "k": "abkuerzung",
+      "r": [
+        "prokto"
+      ],
+      "u": [
+        "SSL",
+        "Uhrzeit in Steinschnittlage"
+      ],
+      "a": [
+        "SSL"
+      ],
+      "q": [
+        "dc_steinschnittlage"
+      ]
+    },
+    {
+      "b": "Obstipation",
+      "k": "symptom",
+      "r": [
+        "prokto"
+      ],
+      "u": [
+        "Verstopfung",
+        "harter Stuhl"
+      ],
+      "q": [
+        "dc_obstipation"
+      ]
+    },
+    {
+      "b": "Wunde",
+      "k": "befund",
+      "r": [
+        "wunde"
+      ],
+      "u": [
+        "Verletzung",
+        "offene Stelle"
+      ],
+      "q": [
+        "katalog",
+        "dc_wunde"
+      ]
+    },
+    {
+      "b": "Wundversorgung",
+      "k": "behandlung",
+      "r": [
+        "wunde"
+      ],
+      "u": [
+        "Wunde versorgen",
+        "Wunde nähen",
+        "Wundbehandlung"
+      ],
+      "q": [
+        "katalog",
+        "dc_wundversorgung"
+      ]
+    },
+    {
+      "b": "Platzwunde",
+      "k": "erkrankung",
+      "r": [
+        "wunde"
+      ],
+      "u": [
+        "aufgeplatzt"
+      ],
+      "q": [
+        "dc_platzwunde"
+      ]
+    },
+    {
+      "b": "Schnittwunde",
+      "k": "erkrankung",
+      "r": [
+        "wunde"
+      ],
+      "u": [
+        "Schnitt",
+        "geschnitten"
+      ],
+      "q": [
+        "dc_schnittwunde"
+      ]
+    },
+    {
+      "b": "Schürfwunde",
+      "k": "erkrankung",
+      "r": [
+        "wunde"
+      ],
+      "u": [
+        "aufgeschürft"
+      ],
+      "q": [
+        "dc_schurfwunde"
+      ]
+    },
+    {
+      "b": "Bisswunde",
+      "k": "erkrankung",
+      "r": [
+        "wunde"
+      ],
+      "u": [
+        "Hundebiss",
+        "Katzenbiss",
+        "Biss"
+      ],
+      "q": [
+        "dc_bisswunde"
+      ]
+    },
+    {
+      "b": "Stichwunde",
+      "k": "erkrankung",
+      "r": [
+        "wunde"
+      ],
+      "u": [
+        "Stich",
+        "reingestochen"
+      ],
+      "q": [
+        "dc_stichwunde"
+      ]
+    },
+    {
+      "b": "Riss-Quetsch-Wunde",
+      "k": "erkrankung",
+      "r": [
+        "wunde"
+      ],
+      "u": [
+        "RQW",
+        "Quetschwunde"
+      ],
+      "a": [
+        "RQW"
+      ],
+      "q": [
+        "dc_quetschwunde"
+      ]
+    },
+    {
+      "b": "Wundnaht",
+      "k": "behandlung",
+      "r": [
+        "wunde"
+      ],
+      "u": [
+        "Nähen",
+        "Naht",
+        "Stiche"
+      ],
+      "q": [
+        "dc_wundnaht"
+      ]
+    },
+    {
+      "b": "Einzelknopfnaht",
+      "k": "behandlung",
+      "r": [
+        "wunde"
+      ],
+      "u": [
+        "Einzelknopf",
+        "EKN"
+      ],
+      "a": [
+        "EKN"
+      ],
+      "q": [
+        "dc_einzelknopfnaht"
+      ]
+    },
+    {
+      "b": "Donati-Naht",
+      "k": "behandlung",
+      "r": [
+        "wunde"
+      ],
+      "u": [
+        "Donati",
+        "Rückstichnaht"
+      ],
+      "q": [
+        "dc_donati_naht"
+      ]
+    },
+    {
+      "b": "Intrakutannaht",
+      "k": "behandlung",
+      "r": [
+        "wunde"
+      ],
+      "u": [
+        "fortlaufende Intrakutannaht",
+        "Naht unter der Haut"
+      ],
+      "q": [
+        "dc_intrakutannaht"
+      ]
+    },
+    {
+      "b": "Steri-Strip",
+      "k": "material",
+      "r": [
+        "wunde"
+      ],
+      "u": [
+        "Klammerpflaster",
+        "Strips",
+        "Steri-Strips"
+      ],
+      "q": [
+        "dc_wundnahtstreifen"
+      ]
+    },
+    {
+      "b": "Hautklammer",
+      "k": "material",
+      "r": [
+        "wunde"
+      ],
+      "u": [
+        "Klammern",
+        "Tackern",
+        "Klammernaht"
+      ],
+      "q": [
+        "dc_klammernaht"
+      ]
+    },
+    {
+      "b": "Nahtmaterial",
+      "k": "material",
+      "r": [
+        "wunde"
+      ],
+      "u": [
+        "Faden",
+        "Fäden",
+        "resorbierbarer Faden"
+      ],
+      "q": [
+        "dc_nahtmaterial"
+      ]
+    },
+    {
+      "b": "Wundrandexzision",
+      "k": "behandlung",
+      "r": [
+        "wunde"
+      ],
+      "u": [
+        "Wundränder anfrischen",
+        "Friedrich-Wundausschneidung"
+      ],
+      "q": [
+        "dc_wundrandexzision"
+      ]
+    },
+    {
+      "b": "Débridement",
+      "k": "behandlung",
+      "r": [
+        "wunde"
+      ],
+      "u": [
+        "Wundreinigung",
+        "Wundtoilette"
+      ],
+      "q": [
+        "dc_debridement"
+      ]
+    },
+    {
+      "b": "Wundspülung",
+      "k": "behandlung",
+      "r": [
+        "wunde"
+      ],
+      "u": [
+        "Wunde ausspülen"
+      ],
+      "q": [
+        "dc_wundspulung"
+      ]
+    },
+    {
+      "b": "Tetanusimpfung",
+      "k": "behandlung",
+      "r": [
+        "wunde"
+      ],
+      "u": [
+        "Tetanusspritze",
+        "Tetanusauffrischung",
+        "Wundstarrkrampf-Impfung"
+      ],
+      "a": [
+        "Td",
+        "Tdap"
+      ],
+      "q": [
+        "dc_tetanusimpfung"
+      ]
+    },
+    {
+      "b": "Tetanus",
+      "k": "erkrankung",
+      "r": [
+        "wunde"
+      ],
+      "u": [
+        "Wundstarrkrampf"
+      ],
+      "q": [
+        "dc_tetanus"
+      ]
+    },
+    {
+      "b": "Wundheilung",
+      "k": "physiologie",
+      "r": [
+        "wunde",
+        "nachsorge"
+      ],
+      "u": [
+        "Heilung der Wunde",
+        "Wunde heilt"
+      ],
+      "q": [
+        "katalog",
+        "dc_wundheilung"
+      ]
+    },
+    {
+      "b": "Primäre Wundheilung",
+      "k": "physiologie",
+      "r": [
+        "wunde"
+      ],
+      "u": [
+        "p.p.",
+        "per primam"
+      ],
+      "a": [
+        "p.p."
+      ],
+      "q": [
+        "dc_primare_wundheilung"
+      ]
+    },
+    {
+      "b": "Sekundäre Wundheilung",
+      "k": "physiologie",
+      "r": [
+        "wunde"
+      ],
+      "u": [
+        "p.s.",
+        "per secundam",
+        "offene Wundbehandlung"
+      ],
+      "a": [
+        "p.s."
+      ],
+      "q": [
+        "dc_sekundare_wundheilung"
+      ]
+    },
+    {
+      "b": "Wundheilungsstörung",
+      "k": "erkrankung",
+      "r": [
+        "wunde",
+        "postop"
+      ],
+      "u": [
+        "Wunde heilt schlecht",
+        "Wunde geht auf"
+      ],
+      "q": [
+        "katalog",
+        "dc_wundheilungsstorung"
+      ]
+    },
+    {
+      "b": "Wunddehiszenz",
+      "k": "erkrankung",
+      "r": [
+        "wunde",
+        "postop"
+      ],
+      "u": [
+        "Wunde ist aufgegangen",
+        "Nahtdehiszenz"
+      ],
+      "q": [
+        "dc_wunddehiszenz"
+      ]
+    },
+    {
+      "b": "Serom",
+      "k": "erkrankung",
+      "r": [
+        "postop"
+      ],
+      "u": [
+        "Wasseransammlung",
+        "Flüssigkeit unter der Narbe"
+      ],
+      "q": [
+        "dc_serom"
+      ]
+    },
+    {
+      "b": "Hämatom",
+      "k": "erkrankung",
+      "r": [
+        "postop",
+        "wunde"
+      ],
+      "u": [
+        "Bluterguss",
+        "blauer Fleck"
+      ],
+      "q": [
+        "dc_hamatom"
+      ]
+    },
+    {
+      "b": "Postoperative Wundinfektion",
+      "k": "erkrankung",
+      "r": [
+        "postop"
+      ],
+      "u": [
+        "Wundinfektion",
+        "Wunde entzündet",
+        "Wunde eitert"
+      ],
+      "a": [
+        "SSI"
+      ],
+      "q": [
+        "dc_postoperative_wundinfektion"
+      ]
+    },
+    {
+      "b": "Chronische Wunde",
+      "k": "erkrankung",
+      "r": [
+        "wunde"
+      ],
+      "u": [
+        "Wunde heilt nicht",
+        "offenes Bein"
+      ],
+      "q": [
+        "katalog",
+        "dc_chronische_wunde"
+      ]
+    },
+    {
+      "b": "Ulcus cruris",
+      "k": "erkrankung",
+      "r": [
+        "wunde"
+      ],
+      "u": [
+        "offenes Bein",
+        "Unterschenkelgeschwür"
+      ],
+      "q": [
+        "dc_ulcus_cruris"
+      ]
+    },
+    {
+      "b": "Ulcus cruris venosum",
+      "k": "erkrankung",
+      "r": [
+        "wunde"
+      ],
+      "u": [
+        "venöses offenes Bein"
+      ],
+      "q": [
+        "dc_ulcus_cruris_venosum"
+      ]
+    },
+    {
+      "b": "Diabetisches Fußsyndrom",
+      "k": "erkrankung",
+      "r": [
+        "wunde"
+      ],
+      "u": [
+        "diabetischer Fuß",
+        "Zuckerfuß"
+      ],
+      "a": [
+        "DFS"
+      ],
+      "q": [
+        "dc_diabetisches_fusssyndrom"
+      ]
+    },
+    {
+      "b": "Dekubitus",
+      "k": "erkrankung",
+      "r": [
+        "wunde"
+      ],
+      "u": [
+        "Druckgeschwür",
+        "wundgelegen",
+        "Druckstelle"
+      ],
+      "q": [
+        "dc_dekubitus"
+      ]
+    },
+    {
+      "b": "Granulationsgewebe",
+      "k": "befund",
+      "r": [
+        "wunde"
+      ],
+      "u": [
+        "Granulation",
+        "rotes Gewebe in der Wunde"
+      ],
+      "q": [
+        "dc_granulationsgewebe"
+      ]
+    },
+    {
+      "b": "Fibrin",
+      "k": "befund",
+      "r": [
+        "wunde"
+      ],
+      "u": [
+        "Belag",
+        "gelber Belag"
+      ],
+      "q": [
+        "dc_fibrin"
+      ]
+    },
+    {
+      "b": "Nekrose",
+      "k": "befund",
+      "r": [
+        "wunde"
+      ],
+      "u": [
+        "abgestorbenes Gewebe",
+        "schwarze Stelle"
+      ],
+      "q": [
+        "dc_nekrose"
+      ]
+    },
+    {
+      "b": "Wundauflage",
+      "k": "material",
+      "r": [
+        "wunde",
+        "nachsorge"
+      ],
+      "u": [
+        "Pflaster",
+        "Kompresse",
+        "Wundverband"
+      ],
+      "q": [
+        "dc_wundauflage"
+      ]
+    },
+    {
+      "b": "Hydrokolloidverband",
+      "k": "material",
+      "r": [
+        "wunde"
+      ],
+      "u": [
+        "Hydrokolloid",
+        "Blasenpflaster"
+      ],
+      "q": [
+        "dc_hydrokolloid"
+      ]
+    },
+    {
+      "b": "Alginat",
+      "k": "material",
+      "r": [
+        "wunde"
+      ],
+      "u": [
+        "Alginatverband"
+      ],
+      "q": [
+        "dc_alginat"
+      ]
+    },
+    {
+      "b": "Schaumverband",
+      "k": "material",
+      "r": [
+        "wunde"
+      ],
+      "u": [
+        "Schaumstoffverband",
+        "Schaumkompresse"
+      ],
+      "q": [
+        "dc_schaumverband"
+      ]
+    },
+    {
+      "b": "Vakuumtherapie",
+      "k": "behandlung",
+      "r": [
+        "wunde"
+      ],
+      "u": [
+        "Vakuumverband",
+        "VAC",
+        "Unterdrucktherapie"
+      ],
+      "a": [
+        "NPWT",
+        "VAC"
+      ],
+      "q": [
+        "dc_vakuumtherapie"
+      ]
+    },
+    {
+      "b": "Kompressionstherapie",
+      "k": "behandlung",
+      "r": [
+        "wunde"
+      ],
+      "u": [
+        "Kompression",
+        "Kompressionsstrumpf",
+        "Wickeln"
+      ],
+      "q": [
+        "dc_kompressionstherapie"
+      ]
+    },
+    {
+      "b": "Polihexanid",
+      "k": "medikament",
+      "r": [
+        "wunde"
+      ],
+      "u": [
+        "Lavasept",
+        "Prontosan",
+        "Wundspüllösung"
+      ],
+      "q": [
+        "dc_polihexanid"
+      ]
+    },
+    {
+      "b": "Octenidin",
+      "k": "medikament",
+      "r": [
+        "wunde"
+      ],
+      "u": [
+        "Octenisept",
+        "Wunddesinfektion"
+      ],
+      "q": [
+        "dc_octenidin"
+      ]
+    },
+    {
+      "b": "Povidon-Iod",
+      "k": "medikament",
+      "r": [
+        "wunde"
+      ],
+      "u": [
+        "Betaisodona",
+        "Jod",
+        "Braunol"
+      ],
+      "q": [
+        "dc_povidon_iod"
+      ]
+    },
+    {
+      "b": "Dexpanthenol",
+      "k": "medikament",
+      "r": [
+        "wunde",
+        "nachsorge"
+      ],
+      "u": [
+        "Bepanthen",
+        "Wundsalbe"
+      ],
+      "q": [
+        "dc_dexpanthenol"
+      ]
+    },
+    {
+      "b": "Verbandwechsel",
+      "k": "behandlung",
+      "r": [
+        "nachsorge"
+      ],
+      "u": [
+        "Verband wechseln",
+        "VW"
+      ],
+      "a": [
+        "VW"
+      ],
+      "q": [
+        "katalog",
+        "dc_verbandwechsel"
+      ]
+    },
+    {
+      "b": "Fadenzug",
+      "k": "behandlung",
+      "r": [
+        "nachsorge"
+      ],
+      "u": [
+        "Fäden ziehen",
+        "Fäden raus",
+        "Nahtentfernung"
+      ],
+      "q": [
+        "katalog",
+        "dc_fadenzug"
+      ]
+    },
+    {
+      "b": "Narbe",
+      "k": "befund",
+      "r": [
+        "nachsorge"
+      ],
+      "u": [],
+      "q": [
+        "dc_narbe"
+      ]
+    },
+    {
+      "b": "Hypertrophe Narbe",
+      "k": "befund",
+      "r": [
+        "nachsorge"
+      ],
+      "u": [
+        "wulstige Narbe",
+        "dicke Narbe"
+      ],
+      "q": [
+        "dc_hypertrophe_narbe"
+      ]
+    },
+    {
+      "b": "Keloid",
+      "k": "erkrankung",
+      "r": [
+        "nachsorge"
+      ],
+      "u": [
+        "Wulstnarbe",
+        "Narbenwulst"
+      ],
+      "q": [
+        "dc_keloid"
+      ]
+    },
+    {
+      "b": "Abszess",
+      "k": "erkrankung",
+      "r": [
+        "abszess"
+      ],
+      "u": [
+        "Eiterbeule",
+        "Eitergeschwür",
+        "Eiterherd"
+      ],
+      "q": [
+        "katalog",
+        "dc_abszess"
+      ]
+    },
+    {
+      "b": "Furunkel",
+      "k": "erkrankung",
+      "r": [
+        "abszess"
+      ],
+      "u": [
+        "Eiterpickel",
+        "Blutschwür"
+      ],
+      "q": [
+        "dc_furunkel"
+      ]
+    },
+    {
+      "b": "Karbunkel",
+      "k": "erkrankung",
+      "r": [
+        "abszess"
+      ],
+      "u": [
+        "mehrere Furunkel zusammen"
+      ],
+      "q": [
+        "dc_karbunkel"
+      ]
+    },
+    {
+      "b": "Phlegmone",
+      "k": "erkrankung",
+      "r": [
+        "abszess"
+      ],
+      "u": [
+        "flächige Entzündung"
+      ],
+      "q": [
+        "dc_phlegmone"
+      ]
+    },
+    {
+      "b": "Erysipel",
+      "k": "erkrankung",
+      "r": [
+        "abszess"
+      ],
+      "u": [
+        "Wundrose",
+        "Rotlauf"
+      ],
+      "q": [
+        "dc_erysipel"
+      ]
+    },
+    {
+      "b": "Pilonidalsinus",
+      "k": "erkrankung",
+      "r": [
+        "abszess"
+      ],
+      "u": [
+        "Steißbeinfistel",
+        "Sinus pilonidalis",
+        "Haarnestgrübchen"
+      ],
+      "q": [
+        "dc_pilonidalsinus"
+      ]
+    },
+    {
+      "b": "Paronychie",
+      "k": "erkrankung",
+      "r": [
+        "abszess",
+        "haut"
+      ],
+      "u": [
+        "Nagelbettentzündung",
+        "Umlauf"
+      ],
+      "q": [
+        "dc_paronychie"
+      ]
+    },
+    {
+      "b": "Panaritium",
+      "k": "erkrankung",
+      "r": [
+        "abszess"
+      ],
+      "u": [
+        "Fingerentzündung",
+        "Umlauf",
+        "eitriger Finger"
+      ],
+      "q": [
+        "dc_panaritium"
+      ]
+    },
+    {
+      "b": "Acne inversa",
+      "k": "erkrankung",
+      "r": [
+        "abszess"
+      ],
+      "u": [
+        "Hidradenitis suppurativa",
+        "Abszesse in der Achsel"
+      ],
+      "q": [
+        "dc_hidradenitis_suppurativa"
+      ]
+    },
+    {
+      "b": "Inzision",
+      "k": "behandlung",
+      "r": [
+        "abszess"
+      ],
+      "u": [
+        "Aufschneiden",
+        "Schnitt",
+        "Abszess spalten"
+      ],
+      "q": [
+        "katalog",
+        "dc_inzision"
+      ]
+    },
+    {
+      "b": "Abszessspaltung",
+      "k": "behandlung",
+      "r": [
+        "abszess"
+      ],
+      "u": [
+        "Abszess aufmachen",
+        "Abszess eröffnen",
+        "Spaltung"
+      ],
+      "q": [
+        "katalog",
+        "dc_abszessspaltung"
+      ]
+    },
+    {
+      "b": "Drainage",
+      "k": "behandlung",
+      "r": [
+        "abszess",
+        "postop"
+      ],
+      "u": [
+        "Drain",
+        "Lasche"
+      ],
+      "q": [
+        "dc_drainage"
+      ]
+    },
+    {
+      "b": "Tamponade",
+      "k": "behandlung",
+      "r": [
+        "abszess"
+      ],
+      "u": [
+        "Streifen einlegen"
+      ],
+      "q": [
+        "dc_tamponade"
+      ]
+    },
+    {
+      "b": "Fluktuation",
+      "k": "befund",
+      "r": [
+        "abszess"
+      ],
+      "u": [
+        "schwappt",
+        "fluktuiert"
+      ],
+      "q": [
+        "dc_fluktuation"
+      ]
+    },
+    {
+      "b": "Rubor",
+      "k": "symptom",
+      "r": [
+        "abszess"
+      ],
+      "u": [
+        "Rötung",
+        "rot"
+      ],
+      "q": [
+        "dc_rotung"
+      ]
+    },
+    {
+      "b": "Calor",
+      "k": "symptom",
+      "r": [
+        "abszess"
+      ],
+      "u": [
+        "Überwärmung",
+        "heiß",
+        "warm"
+      ],
+      "q": [
+        "dc_uberwarmung"
+      ]
+    },
+    {
+      "b": "Entzündungszeichen",
+      "k": "befund",
+      "r": [
+        "abszess"
+      ],
+      "u": [
+        "Rötung Schwellung Überwärmung",
+        "Kardinalsymptome"
+      ],
+      "q": [
+        "dc_entzundungszeichen"
+      ]
+    },
+    {
+      "b": "Staphylococcus aureus",
+      "k": "erkrankung",
+      "r": [
+        "abszess"
+      ],
+      "u": [
+        "Staph aureus",
+        "Staphylokokken"
+      ],
+      "q": [
+        "dc_staphylococcus_aureus"
+      ]
+    },
+    {
+      "b": "MRSA",
+      "k": "erkrankung",
+      "r": [
+        "abszess",
+        "postop"
+      ],
+      "u": [
+        "Krankenhauskeim",
+        "multiresistenter Keim"
+      ],
+      "a": [
+        "MRSA"
+      ],
+      "q": [
+        "dc_mrsa"
+      ]
+    },
+    {
+      "b": "Abstrich",
+      "k": "diagnostik",
+      "r": [
+        "abszess"
+      ],
+      "u": [
+        "Wundabstrich",
+        "Keimbestimmung"
+      ],
+      "q": [
+        "dc_abstrich"
+      ]
+    },
+    {
+      "b": "Antibiogramm",
+      "k": "diagnostik",
+      "r": [
+        "abszess"
+      ],
+      "u": [
+        "Resistenzbestimmung"
+      ],
+      "q": [
+        "dc_antibiogramm"
+      ]
+    },
+    {
+      "b": "Cefuroxim",
+      "k": "medikament",
+      "r": [
+        "abszess"
+      ],
+      "u": [
+        "Elobact",
+        "Zinacef",
+        "Antibiotikum"
+      ],
+      "q": [
+        "dc_cefuroxim"
+      ]
+    },
+    {
+      "b": "Cefazolin",
+      "k": "medikament",
+      "r": [
+        "opvorb"
+      ],
+      "u": [
+        "Antibiotikum vor der OP"
+      ],
+      "q": [
+        "dc_cefazolin"
+      ]
+    },
+    {
+      "b": "Amoxicillin/Clavulansäure",
+      "k": "medikament",
+      "r": [
+        "abszess",
+        "wunde"
+      ],
+      "u": [
+        "Augmentan",
+        "Amoxiclav"
+      ],
+      "q": [
+        "dc_clavulansaure",
+        "dc_amoxicillin"
+      ]
+    },
+    {
+      "b": "Clindamycin",
+      "k": "medikament",
+      "r": [
+        "abszess"
+      ],
+      "u": [
+        "Sobelin",
+        "Antibiotikum"
+      ],
+      "q": [
+        "dc_clindamycin"
+      ]
+    },
+    {
+      "b": "Flucloxacillin",
+      "k": "medikament",
+      "r": [
+        "abszess"
+      ],
+      "u": [
+        "Staphylex"
+      ],
+      "q": [
+        "dc_flucloxacillin"
+      ]
+    },
+    {
+      "b": "Unguis incarnatus",
+      "k": "erkrankung",
+      "r": [
+        "haut"
+      ],
+      "u": [
+        "eingewachsener Zehennagel",
+        "eingewachsener Nagel",
+        "Nagel eingewachsen"
+      ],
+      "q": [
+        "katalog",
+        "dc_unguis_incarnatus"
+      ]
+    },
+    {
+      "b": "Emmert-Plastik",
+      "k": "behandlung",
+      "r": [
+        "haut",
+        "ambop"
+      ],
+      "u": [
+        "Keilexzision",
+        "Nagelkeil entfernen",
+        "Nagel-OP"
+      ],
+      "q": [
+        "katalog",
+        "dc_emmert_plastik"
+      ]
+    },
+    {
+      "b": "Nagelkorrekturspange",
+      "k": "material",
+      "r": [
+        "haut"
+      ],
+      "u": [
+        "Nagelspange",
+        "Spange"
+      ],
+      "q": [
+        "aebl_spange"
+      ]
+    },
+    {
+      "b": "Nagelbett",
+      "k": "anatomie",
+      "r": [
+        "haut"
+      ],
+      "u": [],
+      "q": [
+        "katalog",
+        "dc_nagelbett"
+      ]
+    },
+    {
+      "b": "Nagelmatrix",
+      "k": "anatomie",
+      "r": [
+        "haut"
+      ],
+      "u": [
+        "Nagelwurzel"
+      ],
+      "q": [
+        "dc_nagelmatrix"
+      ]
+    },
+    {
+      "b": "Phenolkaustik",
+      "k": "behandlung",
+      "r": [
+        "haut",
+        "ambop"
+      ],
+      "u": [
+        "Phenol",
+        "Nagelwurzel veröden"
+      ],
+      "q": [
+        "msd_nagel"
+      ]
+    },
+    {
+      "b": "Hautveränderung",
+      "k": "befund",
+      "r": [
+        "haut"
+      ],
+      "u": [
+        "Fleck",
+        "Knoten",
+        "Hautstelle",
+        "Muttermal"
+      ],
+      "q": [
+        "katalog",
+        "dc_hautveranderung"
+      ]
+    },
+    {
+      "b": "Naevus",
+      "k": "erkrankung",
+      "r": [
+        "haut"
+      ],
+      "u": [
+        "Muttermal",
+        "Leberfleck"
+      ],
+      "q": [
+        "dc_navus"
+      ]
+    },
+    {
+      "b": "Melanozytärer Nävus",
+      "k": "erkrankung",
+      "r": [
+        "haut"
+      ],
+      "u": [
+        "Muttermal",
+        "Leberfleck"
+      ],
+      "q": [
+        "dc_melanozytarer_navus"
+      ]
+    },
+    {
+      "b": "Malignes Melanom",
+      "k": "erkrankung",
+      "r": [
+        "haut"
+      ],
+      "u": [
+        "schwarzer Hautkrebs",
+        "Melanom"
+      ],
+      "q": [
+        "dc_melanom"
+      ]
+    },
+    {
+      "b": "Basalzellkarzinom",
+      "k": "erkrankung",
+      "r": [
+        "haut"
+      ],
+      "u": [
+        "weißer Hautkrebs",
+        "Basaliom"
+      ],
+      "q": [
+        "dc_basalzellkarzinom"
+      ]
+    },
+    {
+      "b": "Plattenepithelkarzinom der Haut",
+      "k": "erkrankung",
+      "r": [
+        "haut"
+      ],
+      "u": [
+        "Spinaliom",
+        "weißer Hautkrebs"
+      ],
+      "q": [
+        "dc_spinaliom"
+      ]
+    },
+    {
+      "b": "Aktinische Keratose",
+      "k": "erkrankung",
+      "r": [
+        "haut"
+      ],
+      "u": [
+        "Lichtschwiele",
+        "Vorstufe Hautkrebs"
+      ],
+      "q": [
+        "dc_aktinische_keratose"
+      ]
+    },
+    {
+      "b": "Seborrhoische Keratose",
+      "k": "erkrankung",
+      "r": [
+        "haut"
+      ],
+      "u": [
+        "Alterswarze",
+        "Alterswarzen"
+      ],
+      "q": [
+        "dc_seborrhoische_keratose"
+      ]
+    },
+    {
+      "b": "Fibrom",
+      "k": "erkrankung",
+      "r": [
+        "haut"
+      ],
+      "u": [
+        "Stielwarze",
+        "Hautanhängsel"
+      ],
+      "q": [
+        "dc_fibrom"
+      ]
+    },
+    {
+      "b": "Dermatofibrom",
+      "k": "erkrankung",
+      "r": [
+        "haut"
+      ],
+      "u": [
+        "Hautknötchen"
+      ],
+      "q": [
+        "dc_dermatofibrom"
+      ]
+    },
+    {
+      "b": "Hämangiom",
+      "k": "erkrankung",
+      "r": [
+        "haut"
+      ],
+      "u": [
+        "Blutschwamm"
+      ],
+      "q": [
+        "dc_hamangiom"
+      ]
+    },
+    {
+      "b": "Verruca vulgaris",
+      "k": "erkrankung",
+      "r": [
+        "haut"
+      ],
+      "u": [
+        "Warze",
+        "gemeine Warze"
+      ],
+      "q": [
+        "dc_verruca_vulgaris"
+      ]
+    },
+    {
+      "b": "Ganglion",
+      "k": "erkrankung",
+      "r": [
+        "haut",
+        "ambop"
+      ],
+      "u": [
+        "Überbein"
+      ],
+      "q": [
+        "dc_ganglion"
+      ]
+    },
+    {
+      "b": "Weichteiltumor",
+      "k": "erkrankung",
+      "r": [
+        "haut"
+      ],
+      "u": [
+        "Knoten unter der Haut",
+        "Weichteilknoten"
+      ],
+      "q": [
+        "dc_weichteiltumor"
+      ]
+    },
+    {
+      "b": "Sicherheitsabstand",
+      "k": "abkuerzung",
+      "r": [
+        "haut"
+      ],
+      "u": [
+        "im Gesunden"
+      ],
+      "q": [
+        "dc_sicherheitsabstand"
+      ]
+    },
+    {
+      "b": "Spindelexzision",
+      "k": "behandlung",
+      "r": [
+        "haut"
+      ],
+      "u": [
+        "Spindel",
+        "spindelförmig ausschneiden"
+      ],
+      "q": [
+        "dc_exzisionsbiopsie"
+      ]
+    },
+    {
+      "b": "Stanzbiopsie",
+      "k": "diagnostik",
+      "r": [
+        "haut"
+      ],
+      "u": [
+        "Stanze",
+        "Gewebeprobe"
+      ],
+      "q": [
+        "dc_stanzbiopsie"
+      ]
+    },
+    {
+      "b": "Biopsie",
+      "k": "diagnostik",
+      "r": [
+        "haut",
+        "postop"
+      ],
+      "u": [
+        "Gewebeprobe",
+        "Probe",
+        "PE"
+      ],
+      "a": [
+        "PE"
+      ],
+      "q": [
+        "dc_biopsie"
+      ]
+    },
+    {
+      "b": "Probeexzision",
+      "k": "diagnostik",
+      "r": [
+        "haut"
+      ],
+      "u": [
+        "PE",
+        "Probe entnehmen"
+      ],
+      "a": [
+        "PE"
+      ],
+      "q": [
+        "dc_probeexzision"
+      ]
+    },
+    {
+      "b": "Histologie",
+      "k": "diagnostik",
+      "r": [
+        "postop"
+      ],
+      "u": [
+        "Histo",
+        "feingewebliche Untersuchung",
+        "Gewebeuntersuchung"
+      ],
+      "a": [
+        "Histo"
+      ],
+      "q": [
+        "katalog",
+        "dc_histologie"
+      ]
+    },
+    {
+      "b": "Pathologie",
+      "k": "abkuerzung",
+      "r": [
+        "postop"
+      ],
+      "u": [
+        "Pathologe",
+        "Befund vom Pathologen"
+      ],
+      "q": [
+        "katalog",
+        "dc_pathologie"
+      ]
+    },
+    {
+      "b": "Resektionsrand",
+      "k": "befund",
+      "r": [
+        "postop"
+      ],
+      "u": [
+        "Schnittrand",
+        "R0",
+        "im Gesunden entfernt"
+      ],
+      "a": [
+        "R0",
+        "R1"
+      ],
+      "q": [
+        "katalog",
+        "dc_r_klassifikation"
+      ]
+    },
+    {
+      "b": "Benigne",
+      "k": "befund",
+      "r": [
+        "postop"
+      ],
+      "u": [
+        "gutartig"
+      ],
+      "q": [
+        "katalog",
+        "dc_benigne"
+      ]
+    },
+    {
+      "b": "Maligne",
+      "k": "befund",
+      "r": [
+        "postop"
+      ],
+      "u": [
+        "bösartig"
+      ],
+      "q": [
+        "katalog",
+        "dc_maligne"
+      ]
+    },
+    {
+      "b": "Dignität",
+      "k": "befund",
+      "r": [
+        "postop"
+      ],
+      "u": [
+        "gutartig oder bösartig"
+      ],
+      "q": [
+        "dc_dignitat"
+      ]
+    },
+    {
+      "b": "Nachresektion",
+      "k": "behandlung",
+      "r": [
+        "postop"
+      ],
+      "u": [
+        "Nachschneiden",
+        "Nachexzision"
+      ],
+      "q": [
+        "dc_resektion"
+      ]
+    },
+    {
+      "b": "Operationsaufklärung",
+      "k": "abkuerzung",
+      "r": [
+        "opvorb"
+      ],
+      "u": [
+        "Aufklärung",
+        "Aufklärungsbogen",
+        "Einwilligung",
+        "Aufklärungsgespräch"
+      ],
+      "q": [
+        "katalog",
+        "dc_arztliche_aufklarung",
+        "amboss_periop"
+      ]
+    },
+    {
+      "b": "Einwilligung",
+      "k": "abkuerzung",
+      "r": [
+        "opvorb"
+      ],
+      "u": [
+        "Unterschrift",
+        "Einverständniserklärung"
+      ],
+      "q": [
+        "katalog",
+        "dc_einwilligung"
+      ]
+    },
+    {
+      "b": "Präoperative Diagnostik",
+      "k": "diagnostik",
+      "r": [
+        "opvorb"
+      ],
+      "u": [
+        "OP-Vorbereitung",
+        "Voruntersuchung",
+        "präop"
+      ],
+      "a": [
+        "präop"
+      ],
+      "q": [
+        "katalog",
+        "amboss_periop"
+      ]
+    },
+    {
+      "b": "Narkosefähigkeit",
+      "k": "befund",
+      "r": [
+        "opvorb"
+      ],
+      "u": [
+        "narkosefähig",
+        "OP-fähig"
+      ],
+      "q": [
+        "katalog",
+        "amboss_periop"
+      ]
+    },
+    {
+      "b": "ASA-Klassifikation",
+      "k": "befund",
+      "r": [
+        "opvorb"
+      ],
+      "u": [
+        "ASA 1",
+        "ASA 2",
+        "ASA-Score"
+      ],
+      "a": [
+        "ASA"
+      ],
+      "q": [
+        "dc_asa_klassifikation"
+      ]
+    },
+    {
+      "b": "Blutbild",
+      "k": "diagnostik",
+      "r": [
+        "opvorb"
+      ],
+      "u": [
+        "Blutwerte",
+        "großes Blutbild",
+        "kleines Blutbild"
+      ],
+      "a": [
+        "BB"
+      ],
+      "q": [
+        "dc_blutbild"
+      ]
+    },
+    {
+      "b": "Blutgerinnung",
+      "k": "diagnostik",
+      "r": [
+        "opvorb"
+      ],
+      "u": [
+        "Gerinnungswerte",
+        "Quick",
+        "INR"
+      ],
+      "a": [
+        "Quick",
+        "INR",
+        "PTT"
+      ],
+      "q": [
+        "dc_gerinnung"
+      ]
+    },
+    {
+      "b": "Quick-Wert",
+      "k": "diagnostik",
+      "r": [
+        "opvorb"
+      ],
+      "u": [
+        "Quick"
+      ],
+      "a": [
+        "Quick"
+      ],
+      "q": [
+        "dc_quick_wert"
+      ]
+    },
+    {
+      "b": "INR",
+      "k": "diagnostik",
+      "r": [
+        "opvorb"
+      ],
+      "u": [
+        "INR-Wert"
+      ],
+      "a": [
+        "INR"
+      ],
+      "q": [
+        "dc_inr"
+      ]
+    },
+    {
+      "b": "Partielle Thromboplastinzeit",
+      "k": "diagnostik",
+      "r": [
+        "opvorb"
+      ],
+      "u": [
+        "PTT"
+      ],
+      "a": [
+        "PTT",
+        "aPTT"
+      ],
+      "q": [
+        "dc_partielle_thromboplastinzeit"
+      ]
+    },
+    {
+      "b": "C-reaktives Protein",
+      "k": "diagnostik",
+      "r": [
+        "opvorb",
+        "abszess"
+      ],
+      "u": [
+        "CRP",
+        "Entzündungswert"
+      ],
+      "a": [
+        "CRP"
+      ],
+      "q": [
+        "dc_c_reaktives_protein"
+      ]
+    },
+    {
+      "b": "Leukozyten",
+      "k": "diagnostik",
+      "r": [
+        "opvorb",
+        "abszess"
+      ],
+      "u": [
+        "weiße Blutkörperchen",
+        "Leukos"
+      ],
+      "a": [
+        "Leukos"
+      ],
+      "q": [
+        "dc_leukozyten"
+      ]
+    },
+    {
+      "b": "Hämoglobin",
+      "k": "diagnostik",
+      "r": [
+        "opvorb"
+      ],
+      "u": [
+        "Blutfarbstoff",
+        "Hb"
+      ],
+      "a": [
+        "Hb"
+      ],
+      "q": [
+        "dc_hamoglobin"
+      ]
+    },
+    {
+      "b": "Kreatinin",
+      "k": "diagnostik",
+      "r": [
+        "opvorb"
+      ],
+      "u": [
+        "Nierenwert"
+      ],
+      "q": [
+        "dc_kreatinin"
+      ]
+    },
+    {
+      "b": "Elektrokardiogramm",
+      "k": "diagnostik",
+      "r": [
+        "opvorb"
+      ],
+      "u": [
+        "EKG",
+        "Herzstromkurve"
+      ],
+      "a": [
+        "EKG"
+      ],
+      "q": [
+        "katalog",
+        "dc_elektrokardiogramm"
+      ]
+    },
+    {
+      "b": "Röntgen-Thorax",
+      "k": "diagnostik",
+      "r": [
+        "opvorb"
+      ],
+      "u": [
+        "Lungenröntgen",
+        "Röntgen der Lunge"
+      ],
+      "a": [
+        "Rö-Thorax"
+      ],
+      "q": [
+        "dc_rontgen_thorax"
+      ]
+    },
+    {
+      "b": "Nüchternheit",
+      "k": "abkuerzung",
+      "r": [
+        "opvorb"
+      ],
+      "u": [
+        "nüchtern",
+        "nichts essen vor der OP"
+      ],
+      "q": [
+        "amboss_periop"
+      ]
+    },
+    {
+      "b": "Lokalanästhesie",
+      "k": "behandlung",
+      "r": [
+        "opvorb",
+        "ambop"
+      ],
+      "u": [
+        "örtliche Betäubung",
+        "Betäubung",
+        "LA"
+      ],
+      "a": [
+        "LA"
+      ],
+      "q": [
+        "dc_lokalanasthesie"
+      ]
+    },
+    {
+      "b": "Infiltrationsanästhesie",
+      "k": "behandlung",
+      "r": [
+        "ambop"
+      ],
+      "u": [
+        "Betäubungsspritze",
+        "Umspritzen"
+      ],
+      "q": [
+        "dc_infiltrationsanasthesie"
+      ]
+    },
+    {
+      "b": "Leitungsanästhesie",
+      "k": "behandlung",
+      "r": [
+        "ambop"
+      ],
+      "u": [
+        "Leitungsblock",
+        "Oberst"
+      ],
+      "q": [
+        "dc_leitungsanasthesie"
+      ]
+    },
+    {
+      "b": "Oberst-Leitungsanästhesie",
+      "k": "behandlung",
+      "r": [
+        "ambop",
+        "haut"
+      ],
+      "u": [
+        "Oberst",
+        "Fingerblock"
+      ],
+      "q": [
+        "dc_leitungsanasthesie_nach_oberst"
+      ]
+    },
+    {
+      "b": "Allgemeinanästhesie",
+      "k": "behandlung",
+      "r": [
+        "opvorb"
+      ],
+      "u": [
+        "Vollnarkose",
+        "Narkose",
+        "ITN"
+      ],
+      "a": [
+        "ITN"
+      ],
+      "q": [
+        "dc_allgemeinanasthesie"
+      ]
+    },
+    {
+      "b": "Spinalanästhesie",
+      "k": "behandlung",
+      "r": [
+        "opvorb"
+      ],
+      "u": [
+        "Rückenmarksnarkose",
+        "Spinale"
+      ],
+      "q": [
+        "dc_spinalanasthesie"
+      ]
+    },
+    {
+      "b": "Sedierung",
+      "k": "behandlung",
+      "r": [
+        "opvorb"
+      ],
+      "u": [
+        "Dämmerschlaf"
+      ],
+      "q": [
+        "dc_sedierung"
+      ]
+    },
+    {
+      "b": "Lidocain",
+      "k": "medikament",
+      "r": [
+        "ambop"
+      ],
+      "u": [
+        "Xylocain",
+        "Betäubung"
+      ],
+      "q": [
+        "dc_lidocain"
+      ]
+    },
+    {
+      "b": "Mepivacain",
+      "k": "medikament",
+      "r": [
+        "ambop"
+      ],
+      "u": [
+        "Scandicain",
+        "Meaverin"
+      ],
+      "q": [
+        "dc_mepivacain"
+      ]
+    },
+    {
+      "b": "Prilocain",
+      "k": "medikament",
+      "r": [
+        "ambop"
+      ],
+      "u": [
+        "Xylonest"
+      ],
+      "q": [
+        "dc_prilocain"
+      ]
+    },
+    {
+      "b": "Ropivacain",
+      "k": "medikament",
+      "r": [
+        "ambop"
+      ],
+      "u": [
+        "Naropin"
+      ],
+      "q": [
+        "dc_ropivacain"
+      ]
+    },
+    {
+      "b": "Adrenalin",
+      "k": "medikament",
+      "r": [
+        "ambop"
+      ],
+      "u": [
+        "Suprarenin",
+        "Adrenalinzusatz"
+      ],
+      "q": [
+        "dc_adrenalin"
+      ]
+    },
+    {
+      "b": "Antikoagulation",
+      "k": "medikament",
+      "r": [
+        "opvorb"
+      ],
+      "u": [
+        "Blutverdünnung",
+        "Blutverdünner"
+      ],
+      "q": [
+        "katalog",
+        "dc_antikoagulation"
+      ]
+    },
+    {
+      "b": "Phenprocoumon",
+      "k": "medikament",
+      "r": [
+        "opvorb"
+      ],
+      "u": [
+        "Marcumar",
+        "Falithrom",
+        "Blutverdünner"
+      ],
+      "q": [
+        "dc_phenprocoumon"
+      ]
+    },
+    {
+      "b": "Acetylsalicylsäure",
+      "k": "medikament",
+      "r": [
+        "opvorb"
+      ],
+      "u": [
+        "Aspirin",
+        "ASS",
+        "Blutverdünner"
+      ],
+      "a": [
+        "ASS"
+      ],
+      "q": [
+        "dc_acetylsalicylsaure"
+      ]
+    },
+    {
+      "b": "Clopidogrel",
+      "k": "medikament",
+      "r": [
+        "opvorb"
+      ],
+      "u": [
+        "Plavix",
+        "Iscover"
+      ],
+      "q": [
+        "dc_clopidogrel"
+      ]
+    },
+    {
+      "b": "Apixaban",
+      "k": "medikament",
+      "r": [
+        "opvorb"
+      ],
+      "u": [
+        "Eliquis",
+        "Blutverdünner"
+      ],
+      "q": [
+        "dc_apixaban"
+      ]
+    },
+    {
+      "b": "Rivaroxaban",
+      "k": "medikament",
+      "r": [
+        "opvorb"
+      ],
+      "u": [
+        "Xarelto",
+        "Blutverdünner"
+      ],
+      "q": [
+        "dc_rivaroxaban"
+      ]
+    },
+    {
+      "b": "Edoxaban",
+      "k": "medikament",
+      "r": [
+        "opvorb"
+      ],
+      "u": [
+        "Lixiana"
+      ],
+      "q": [
+        "dc_edoxaban"
+      ]
+    },
+    {
+      "b": "Dabigatran",
+      "k": "medikament",
+      "r": [
+        "opvorb"
+      ],
+      "u": [
+        "Pradaxa"
+      ],
+      "q": [
+        "dc_dabigatran"
+      ]
+    },
+    {
+      "b": "Bridging",
+      "k": "behandlung",
+      "r": [
+        "opvorb"
+      ],
+      "u": [
+        "Überbrückung mit Heparin"
+      ],
+      "q": [
+        "dc_bridging"
+      ]
+    },
+    {
+      "b": "Heparin",
+      "k": "medikament",
+      "r": [
+        "opvorb",
+        "postop"
+      ],
+      "u": [
+        "Thrombosespritze",
+        "Heparinspritze"
+      ],
+      "q": [
+        "dc_heparin"
+      ]
+    },
+    {
+      "b": "Enoxaparin",
+      "k": "medikament",
+      "r": [
+        "postop"
+      ],
+      "u": [
+        "Clexane",
+        "Thrombosespritze"
+      ],
+      "q": [
+        "dc_enoxaparin"
+      ]
+    },
+    {
+      "b": "Thromboseprophylaxe",
+      "k": "behandlung",
+      "r": [
+        "postop"
+      ],
+      "u": [
+        "Thrombosespritze",
+        "Thrombosestrümpfe",
+        "Stützstrümpfe"
+      ],
+      "q": [
+        "dc_thromboseprophylaxe"
+      ]
+    },
+    {
+      "b": "Medizinischer Thromboseprophylaxestrumpf",
+      "k": "material",
+      "r": [
+        "postop"
+      ],
+      "u": [
+        "Thrombosestrümpfe",
+        "Stützstrümpfe",
+        "MTPS"
+      ],
+      "a": [
+        "MTPS"
+      ],
+      "q": [
+        "dc_medizinischer_thromboseprophylaxestrumpf"
+      ]
+    },
+    {
+      "b": "Metformin",
+      "k": "medikament",
+      "r": [
+        "opvorb"
+      ],
+      "u": [
+        "Glucophage",
+        "Zuckertablette"
+      ],
+      "q": [
+        "dc_metformin"
+      ]
+    },
+    {
+      "b": "Postoperativ",
+      "k": "abkuerzung",
+      "r": [
+        "postop"
+      ],
+      "u": [
+        "nach der OP",
+        "postop"
+      ],
+      "a": [
+        "postop"
+      ],
+      "q": [
+        "katalog",
+        "dc_postoperativ"
+      ]
+    },
+    {
+      "b": "Postoperativer Schmerz",
+      "k": "symptom",
+      "r": [
+        "postop"
+      ],
+      "u": [
+        "Wundschmerz",
+        "Schmerzen nach der OP"
+      ],
+      "q": [
+        "katalog",
+        "dc_wundschmerz"
+      ]
+    },
+    {
+      "b": "Analgetikum",
+      "k": "medikament",
+      "r": [
+        "verwaltung",
+        "postop"
+      ],
+      "u": [
+        "Schmerzmittel",
+        "Schmerztabletten"
+      ],
+      "q": [
+        "katalog",
+        "dc_schmerzmittel"
+      ]
+    },
+    {
+      "b": "Ibuprofen",
+      "k": "medikament",
+      "r": [
+        "verwaltung"
+      ],
+      "u": [
+        "Ibu",
+        "Nurofen",
+        "Dolormin"
+      ],
+      "q": [
+        "katalog",
+        "dc_ibuprofen"
+      ]
+    },
+    {
+      "b": "Metamizol",
+      "k": "medikament",
+      "r": [
+        "verwaltung"
+      ],
+      "u": [
+        "Novalgin",
+        "Novaminsulfon"
+      ],
+      "q": [
+        "katalog",
+        "dc_metamizol"
+      ]
+    },
+    {
+      "b": "Paracetamol",
+      "k": "medikament",
+      "r": [
+        "verwaltung"
+      ],
+      "u": [
+        "ben-u-ron"
+      ],
+      "q": [
+        "katalog",
+        "dc_paracetamol"
+      ]
+    },
+    {
+      "b": "Diclofenac",
+      "k": "medikament",
+      "r": [
+        "verwaltung"
+      ],
+      "u": [
+        "Voltaren",
+        "Diclo"
+      ],
+      "q": [
+        "katalog",
+        "dc_diclofenac"
+      ]
+    },
+    {
+      "b": "Tramadol",
+      "k": "medikament",
+      "r": [
+        "verwaltung"
+      ],
+      "u": [
+        "Tramal"
+      ],
+      "q": [
+        "katalog",
+        "dc_tramadol"
+      ]
+    },
+    {
+      "b": "Tilidin",
+      "k": "medikament",
+      "r": [
+        "verwaltung"
+      ],
+      "u": [
+        "Valoron"
+      ],
+      "q": [
+        "katalog",
+        "dc_tilidin"
+      ]
+    },
+    {
+      "b": "Pantoprazol",
+      "k": "medikament",
+      "r": [
+        "verwaltung"
+      ],
+      "u": [
+        "Pantozol",
+        "Magenschutz"
+      ],
+      "q": [
+        "dc_pantoprazol"
+      ]
+    },
+    {
+      "b": "Opioid",
+      "k": "medikament",
+      "r": [
+        "verwaltung"
+      ],
+      "u": [
+        "Opiat",
+        "starkes Schmerzmittel",
+        "BtM"
+      ],
+      "q": [
+        "dc_opioid"
+      ]
+    },
+    {
+      "b": "Betäubungsmittelrezept",
+      "k": "abkuerzung",
+      "r": [
+        "verwaltung"
+      ],
+      "u": [
+        "BtM-Rezept",
+        "gelbes Rezept"
+      ],
+      "a": [
+        "BtM"
+      ],
+      "q": [
+        "dc_betaubungsmittelrezept"
+      ]
+    },
+    {
+      "b": "Rezept",
+      "k": "abkuerzung",
+      "r": [
+        "verwaltung"
+      ],
+      "u": [
+        "Folgerezept",
+        "Verordnung"
+      ],
+      "q": [
+        "katalog",
+        "dc_rezept"
+      ]
+    },
+    {
+      "b": "Arbeitsunfähigkeitsbescheinigung",
+      "k": "abkuerzung",
+      "r": [
+        "verwaltung"
+      ],
+      "u": [
+        "AU",
+        "Krankschreibung",
+        "gelber Schein",
+        "eAU"
+      ],
+      "a": [
+        "AU",
+        "eAU"
+      ],
+      "q": [
+        "katalog",
+        "dc_arbeitsunfahigkeitsbescheinigung"
+      ]
+    },
+    {
+      "b": "Ärztliches Attest",
+      "k": "abkuerzung",
+      "r": [
+        "verwaltung"
+      ],
+      "u": [
+        "Attest",
+        "Bescheinigung"
+      ],
+      "q": [
+        "katalog",
+        "dc_arztliches_attest"
+      ]
+    },
+    {
+      "b": "Überweisung",
+      "k": "abkuerzung",
+      "r": [
+        "verwaltung"
+      ],
+      "u": [
+        "Überweisungsschein"
+      ],
+      "q": [
+        "dc_uberweisung"
+      ]
+    },
+    {
+      "b": "Arbeitsunfall",
+      "k": "abkuerzung",
+      "r": [
+        "wunde",
+        "verwaltung"
+      ],
+      "u": [
+        "BG-Unfall",
+        "Wegeunfall"
+      ],
+      "a": [
+        "BG"
+      ],
+      "q": [
+        "dc_arbeitsunfall"
+      ]
+    },
+    {
+      "b": "Durchgangsarzt",
+      "k": "abkuerzung",
+      "r": [
+        "wunde",
+        "verwaltung"
+      ],
+      "u": [
+        "D-Arzt",
+        "BG-Arzt"
+      ],
+      "a": [
+        "D-Arzt"
+      ],
+      "q": [
+        "dc_durchgangsarzt"
+      ]
+    },
+    {
+      "b": "Schilddrüse",
+      "k": "anatomie",
+      "r": [
+        "diagnostik"
+      ],
+      "u": [
+        "Glandula thyreoidea"
+      ],
+      "q": [
+        "katalog",
+        "dc_schilddruse"
+      ]
+    },
+    {
+      "b": "Schilddrüsensonographie",
+      "k": "diagnostik",
+      "r": [
+        "diagnostik"
+      ],
+      "u": [
+        "Schilddrüsenultraschall",
+        "Sono Schilddrüse"
+      ],
+      "q": [
+        "katalog",
+        "dc_schilddrusensonographie"
+      ]
+    },
+    {
+      "b": "Sonografie",
+      "k": "diagnostik",
+      "r": [
+        "diagnostik"
+      ],
+      "u": [
+        "Ultraschall",
+        "Sono",
+        "Schall"
+      ],
+      "a": [
+        "Sono"
+      ],
+      "q": [
+        "katalog",
+        "dc_sonografie"
+      ]
+    },
+    {
+      "b": "Struma",
+      "k": "erkrankung",
+      "r": [
+        "diagnostik"
+      ],
+      "u": [
+        "Kropf",
+        "vergrößerte Schilddrüse"
+      ],
+      "q": [
+        "katalog",
+        "dc_struma"
+      ]
+    },
+    {
+      "b": "Schilddrüsenknoten",
+      "k": "erkrankung",
+      "r": [
+        "diagnostik"
+      ],
+      "u": [
+        "Knoten in der Schilddrüse",
+        "heißer Knoten",
+        "kalter Knoten"
+      ],
+      "q": [
+        "katalog",
+        "dc_schilddrusenknoten"
+      ]
+    },
+    {
+      "b": "Schilddrüsenzyste",
+      "k": "erkrankung",
+      "r": [
+        "diagnostik"
+      ],
+      "u": [
+        "Zyste an der Schilddrüse"
+      ],
+      "q": [
+        "dc_schilddrusenzyste"
+      ]
+    },
+    {
+      "b": "TI-RADS",
+      "k": "befund",
+      "r": [
+        "diagnostik"
+      ],
+      "u": [
+        "TIRADS"
+      ],
+      "a": [
+        "TI-RADS"
+      ],
+      "q": [
+        "dc_ti_rads"
+      ]
+    },
+    {
+      "b": "Feinnadelpunktion",
+      "k": "diagnostik",
+      "r": [
+        "diagnostik"
+      ],
+      "u": [
+        "Punktion",
+        "Feinnadel"
+      ],
+      "a": [
+        "FNP"
+      ],
+      "q": [
+        "dc_feinnadelpunktion"
+      ]
+    },
+    {
+      "b": "Schilddrüsenszintigrafie",
+      "k": "diagnostik",
+      "r": [
+        "diagnostik"
+      ],
+      "u": [
+        "Szintigramm",
+        "Szinti"
+      ],
+      "q": [
+        "dc_szintigrafie"
+      ]
+    },
+    {
+      "b": "Thyreotropin",
+      "k": "diagnostik",
+      "r": [
+        "diagnostik"
+      ],
+      "u": [
+        "TSH",
+        "Schilddrüsenwert"
+      ],
+      "a": [
+        "TSH"
+      ],
+      "q": [
+        "dc_thyreotropin"
+      ]
+    },
+    {
+      "b": "Thyreoidektomie",
+      "k": "behandlung",
+      "r": [
+        "diagnostik"
+      ],
+      "u": [
+        "Schilddrüsen-OP",
+        "Schilddrüse raus"
+      ],
+      "q": [
+        "dc_thyreoidektomie"
+      ]
+    },
+    {
+      "b": "Hemithyreoidektomie",
+      "k": "behandlung",
+      "r": [
+        "diagnostik"
+      ],
+      "u": [
+        "halbe Schilddrüse entfernen",
+        "Hemi"
+      ],
+      "q": [
+        "dc_hemithyreoidektomie"
+      ]
+    },
+    {
+      "b": "Nervus laryngeus recurrens",
+      "k": "anatomie",
+      "r": [
+        "diagnostik"
+      ],
+      "u": [
+        "Stimmbandnerv",
+        "Rekurrens"
+      ],
+      "q": [
+        "dc_nervus_laryngeus_recurrens"
+      ]
+    },
+    {
+      "b": "Nebenschilddrüse",
+      "k": "anatomie",
+      "r": [
+        "diagnostik"
+      ],
+      "u": [
+        "Epithelkörperchen"
+      ],
+      "q": [
+        "dc_nebenschilddruse"
+      ]
+    },
+    {
+      "b": "Lymphknoten",
+      "k": "anatomie",
+      "r": [
+        "diagnostik"
+      ],
+      "u": [
+        "Drüsen"
+      ],
+      "q": [
+        "dc_lymphknoten"
+      ]
+    },
+    {
+      "b": "Lymphadenopathie",
+      "k": "befund",
+      "r": [
+        "diagnostik"
+      ],
+      "u": [
+        "geschwollene Lymphknoten",
+        "dicke Drüsen"
+      ],
+      "q": [
+        "dc_lymphadenopathie"
+      ]
+    },
+    {
+      "b": "Duplexsonografie",
+      "k": "diagnostik",
+      "r": [
+        "diagnostik"
+      ],
+      "u": [
+        "Duplex",
+        "Farbduplex"
+      ],
+      "q": [
+        "dc_duplexsonografie"
+      ]
+    },
+    {
+      "b": "Cholezystolithiasis",
+      "k": "erkrankung",
+      "r": [
+        "beratung"
+      ],
+      "u": [
+        "Gallensteine",
+        "Gallenblasensteine"
+      ],
+      "q": [
+        "dc_cholezystolithiasis"
+      ]
+    },
+    {
+      "b": "Cholezystektomie",
+      "k": "behandlung",
+      "r": [
+        "beratung"
+      ],
+      "u": [
+        "Gallen-OP",
+        "Gallenblase raus",
+        "Galle raus"
+      ],
+      "a": [
+        "CHE"
+      ],
+      "q": [
+        "dc_cholezystektomie"
+      ]
+    },
+    {
+      "b": "Appendizitis",
+      "k": "erkrankung",
+      "r": [
+        "beratung"
+      ],
+      "u": [
+        "Blinddarmentzündung",
+        "Blinddarm"
+      ],
+      "q": [
+        "dc_appendizitis"
+      ]
+    },
+    {
+      "b": "Appendektomie",
+      "k": "behandlung",
+      "r": [
+        "beratung"
+      ],
+      "u": [
+        "Blinddarm-OP"
+      ],
+      "a": [
+        "APPE"
+      ],
+      "q": [
+        "dc_appendektomie"
+      ]
+    },
+    {
+      "b": "Akutes Abdomen",
+      "k": "symptom",
+      "r": [
+        "beratung"
+      ],
+      "u": [
+        "akuter Bauch",
+        "starke Bauchschmerzen"
+      ],
+      "q": [
+        "dc_akutes_abdomen"
+      ]
+    },
+    {
+      "b": "Abdomen",
+      "k": "anatomie",
+      "r": [
+        "beratung"
+      ],
+      "u": [
+        "Bauch"
+      ],
+      "q": [
+        "dc_abdomen"
+      ]
+    },
+    {
+      "b": "Peritoneum",
+      "k": "anatomie",
+      "r": [
+        "hernie"
+      ],
+      "u": [
+        "Bauchfell"
+      ],
+      "q": [
+        "dc_peritoneum"
+      ]
+    },
+    {
+      "b": "Bauchwand",
+      "k": "anatomie",
+      "r": [
+        "hernie"
+      ],
+      "u": [
+        "Bauchdecke"
+      ],
+      "q": [
+        "dc_bauchdecke"
+      ]
+    },
+    {
+      "b": "Faszie",
+      "k": "anatomie",
+      "r": [
+        "hernie"
+      ],
+      "u": [
+        "Muskelhaut",
+        "Bindegewebshülle"
+      ],
+      "q": [
+        "dc_faszie"
+      ]
+    },
+    {
+      "b": "Subkutis",
+      "k": "anatomie",
+      "r": [
+        "haut"
+      ],
+      "u": [
+        "Unterhaut",
+        "Unterhautfettgewebe"
+      ],
+      "q": [
+        "dc_subkutis"
+      ]
+    },
+    {
+      "b": "Dermis",
+      "k": "anatomie",
+      "r": [
+        "haut"
+      ],
+      "u": [
+        "Lederhaut"
+      ],
+      "q": [
+        "dc_dermis"
+      ]
+    },
+    {
+      "b": "Epidermis",
+      "k": "anatomie",
+      "r": [
+        "haut"
+      ],
+      "u": [
+        "Oberhaut"
+      ],
+      "q": [
+        "dc_epidermis"
+      ]
+    },
+    {
+      "b": "Talgdrüse",
+      "k": "anatomie",
+      "r": [
+        "haut"
+      ],
+      "u": [],
+      "q": [
+        "dc_talgdruse"
+      ]
+    },
+    {
+      "b": "Haarfollikel",
+      "k": "anatomie",
+      "r": [
+        "haut"
+      ],
+      "u": [
+        "Haarwurzel",
+        "Haarbalg"
+      ],
+      "q": [
+        "dc_haarfollikel"
+      ]
+    },
+    {
+      "b": "Follikulitis",
+      "k": "erkrankung",
+      "r": [
+        "abszess"
+      ],
+      "u": [
+        "Haarbalgentzündung"
+      ],
+      "q": [
+        "dc_follikulitis"
+      ]
+    },
+    {
+      "b": "Skalpell",
+      "k": "instrument",
+      "r": [
+        "ambop"
+      ],
+      "u": [
+        "Messer",
+        "Klinge"
+      ],
+      "q": [
+        "dc_skalpell"
+      ]
+    },
+    {
+      "b": "Pinzette",
+      "k": "instrument",
+      "r": [
+        "ambop"
+      ],
+      "u": [
+        "chirurgische Pinzette",
+        "anatomische Pinzette"
+      ],
+      "q": [
+        "dc_pinzette"
+      ]
+    },
+    {
+      "b": "Nadelhalter",
+      "k": "instrument",
+      "r": [
+        "ambop",
+        "wunde"
+      ],
+      "u": [],
+      "q": [
+        "dc_nadelhalter"
+      ]
+    },
+    {
+      "b": "Schere",
+      "k": "instrument",
+      "r": [
+        "ambop"
+      ],
+      "u": [
+        "Präparierschere",
+        "Fadenschere"
+      ],
+      "q": [
+        "dc_schere"
+      ]
+    },
+    {
+      "b": "Klemme",
+      "k": "instrument",
+      "r": [
+        "ambop"
+      ],
+      "u": [
+        "Arterienklemme",
+        "Kocher",
+        "Péan"
+      ],
+      "q": [
+        "dc_klemme"
+      ]
+    },
+    {
+      "b": "Wundhaken",
+      "k": "instrument",
+      "r": [
+        "ambop"
+      ],
+      "u": [
+        "Haken",
+        "Langenbeck"
+      ],
+      "q": [
+        "dc_wundhaken"
+      ]
+    },
+    {
+      "b": "Elektrokauter",
+      "k": "instrument",
+      "r": [
+        "ambop"
+      ],
+      "u": [
+        "Kauter",
+        "Elektrochirurgie",
+        "Strom"
+      ],
+      "q": [
+        "dc_elektrokauter"
+      ]
+    },
+    {
+      "b": "Kürette",
+      "k": "instrument",
+      "r": [
+        "haut"
+      ],
+      "u": [
+        "scharfer Löffel",
+        "Kürettage"
+      ],
+      "q": [
+        "dc_kurette"
+      ]
+    },
+    {
+      "b": "Klammernahtgerät",
+      "k": "instrument",
+      "r": [
+        "prokto",
+        "hernie"
+      ],
+      "u": [
+        "Stapler"
+      ],
+      "q": [
+        "dc_stapler"
+      ]
+    },
+    {
+      "b": "Kompresse",
+      "k": "material",
+      "r": [
+        "nachsorge"
+      ],
+      "u": [
+        "Mullkompresse",
+        "Tupfer"
+      ],
+      "q": [
+        "dc_kompresse"
+      ]
+    },
+    {
+      "b": "Mullbinde",
+      "k": "material",
+      "r": [
+        "nachsorge"
+      ],
+      "u": [
+        "Binde"
+      ],
+      "q": [
+        "dc_mullbinde"
+      ]
+    },
+    {
+      "b": "Pflaster",
+      "k": "material",
+      "r": [
+        "nachsorge"
+      ],
+      "u": [
+        "Wundpflaster"
+      ],
+      "q": [
+        "dc_pflaster"
+      ]
+    },
+    {
+      "b": "Sterilität",
+      "k": "abkuerzung",
+      "r": [
+        "ambop"
+      ],
+      "u": [
+        "steril",
+        "keimfrei"
+      ],
+      "q": [
+        "dc_sterilitat"
+      ]
+    },
+    {
+      "b": "Asepsis",
+      "k": "abkuerzung",
+      "r": [
+        "ambop"
+      ],
+      "u": [
+        "aseptisch",
+        "keimfreies Arbeiten"
+      ],
+      "q": [
+        "dc_asepsis"
+      ]
+    },
+    {
+      "b": "Hautdesinfektion",
+      "k": "behandlung",
+      "r": [
+        "ambop"
+      ],
+      "u": [
+        "Desinfektion",
+        "Abdesinfizieren"
+      ],
+      "q": [
+        "dc_hautdesinfektion"
+      ]
+    },
+    {
+      "b": "Nachblutung",
+      "k": "erkrankung",
+      "r": [
+        "postop"
+      ],
+      "u": [
+        "Blutung nach der OP",
+        "blutet nach"
+      ],
+      "q": [
+        "dc_nachblutung"
+      ]
+    },
+    {
+      "b": "Wundschmerz",
+      "k": "symptom",
+      "r": [
+        "postop"
+      ],
+      "u": [
+        "Schmerzen an der Wunde"
+      ],
+      "q": [
+        "dc_wundschmerz"
+      ]
+    },
+    {
+      "b": "Fieber",
+      "k": "symptom",
+      "r": [
+        "postop",
+        "abszess"
+      ],
+      "u": [
+        "Temperatur",
+        "erhöhte Temperatur"
+      ],
+      "q": [
+        "dc_fieber"
+      ]
+    },
+    {
+      "b": "Lymphödem",
+      "k": "erkrankung",
+      "r": [
+        "postop"
+      ],
+      "u": [
+        "Schwellung",
+        "Lymphstau"
+      ],
+      "q": [
+        "dc_lymphodem"
+      ]
+    },
+    {
+      "b": "Thrombose",
+      "k": "erkrankung",
+      "r": [
+        "postop"
+      ],
+      "u": [
+        "Blutgerinnsel",
+        "Beinvenenthrombose"
+      ],
+      "a": [
+        "TVT"
+      ],
+      "q": [
+        "dc_thrombose"
+      ]
+    },
+    {
+      "b": "Lungenembolie",
+      "k": "erkrankung",
+      "r": [
+        "postop"
+      ],
+      "u": [
+        "Embolie"
+      ],
+      "a": [
+        "LE"
+      ],
+      "q": [
+        "dc_lungenembolie"
+      ]
+    },
+    {
+      "b": "Wundsekret",
+      "k": "befund",
+      "r": [
+        "postop"
+      ],
+      "u": [
+        "Sekret",
+        "Wunde nässt",
+        "nässende Wunde"
+      ],
+      "q": [
+        "dc_wundsekret"
+      ]
+    },
+    {
+      "b": "Pus",
+      "k": "befund",
+      "r": [
+        "abszess"
+      ],
+      "u": [
+        "Eiter"
+      ],
+      "q": [
+        "dc_pus"
+      ]
+    },
+    {
+      "b": "Rezidiv",
+      "k": "befund",
+      "r": [
+        "hernie",
+        "postop"
+      ],
+      "u": [
+        "Rückfall",
+        "wiedergekommen",
+        "Rezidivhernie"
+      ],
+      "q": [
+        "dc_rezidiv"
+      ]
+    },
+    {
+      "b": "Ileus",
+      "k": "erkrankung",
+      "r": [
+        "hernie"
+      ],
+      "u": [
+        "Darmverschluss"
+      ],
+      "q": [
+        "dc_ileus"
+      ]
+    },
+    {
+      "b": "Hydrozele",
+      "k": "erkrankung",
+      "r": [
+        "hernie"
+      ],
+      "u": [
+        "Wasserbruch"
+      ],
+      "q": [
+        "dc_hydrozele"
+      ]
+    },
+    {
+      "b": "Leistenschmerz",
+      "k": "symptom",
+      "r": [
+        "hernie"
+      ],
+      "u": [
+        "Schmerzen in der Leiste",
+        "Ziehen in der Leiste"
+      ],
+      "q": [
+        "dc_leistenschmerz"
+      ]
+    },
+    {
+      "b": "Valsalva-Manöver",
+      "k": "diagnostik",
+      "r": [
+        "hernie"
+      ],
+      "u": [
+        "Pressen",
+        "Husten lassen"
+      ],
+      "q": [
+        "dc_valsalva_manover"
+      ]
+    },
+    {
+      "b": "Bruchband",
+      "k": "material",
+      "r": [
+        "hernie"
+      ],
+      "u": [],
+      "q": [
+        "dc_bruchband"
+      ]
+    },
+    {
+      "b": "Laborwert",
+      "k": "diagnostik",
+      "r": [
+        "opvorb"
+      ],
+      "u": [
+        "Blutwerte",
+        "Labor"
+      ],
+      "q": [
+        "dc_laborwert"
+      ]
+    },
+    {
+      "b": "Allergie",
+      "k": "befund",
+      "r": [
+        "opvorb"
+      ],
+      "u": [
+        "Pflasterallergie"
+      ],
+      "q": [
+        "dc_allergie"
+      ]
+    },
+    {
+      "b": "Latexallergie",
+      "k": "befund",
+      "r": [
+        "opvorb"
+      ],
+      "u": [
+        "Latex"
+      ],
+      "q": [
+        "dc_latexallergie"
+      ]
+    },
+    {
+      "b": "Antibiotikaprophylaxe",
+      "k": "behandlung",
+      "r": [
+        "opvorb"
+      ],
+      "u": [
+        "Antibiotikum vorher",
+        "Single-Shot"
+      ],
+      "q": [
+        "dc_antibiotikaprophylaxe"
+      ]
+    },
+    {
+      "b": "Koloskopie",
+      "k": "diagnostik",
+      "r": [
+        "prokto"
+      ],
+      "u": [
+        "Darmspiegelung",
+        "große Darmspiegelung"
+      ],
+      "q": [
+        "dc_darmspiegelung"
+      ]
+    },
+    {
+      "b": "Stuhlinkontinenz",
+      "k": "symptom",
+      "r": [
+        "prokto"
+      ],
+      "u": [
+        "Stuhl nicht halten können"
+      ],
+      "q": [
+        "dc_stuhlinkontinenz"
+      ]
+    },
+    {
+      "b": "Macrogol",
+      "k": "medikament",
+      "r": [
+        "prokto"
+      ],
+      "u": [
+        "Movicol",
+        "Stuhlweichmacher",
+        "Abführmittel"
+      ],
+      "q": [
+        "dc_macrogol"
+      ]
+    },
+    {
+      "b": "Flohsamenschalen",
+      "k": "medikament",
+      "r": [
+        "prokto"
+      ],
+      "u": [
+        "Mucofalk",
+        "Flohsamen",
+        "Ballaststoffe"
+      ],
+      "q": [
+        "dc_flohsamen"
+      ]
+    },
+    {
+      "b": "Glyceroltrinitrat",
+      "k": "medikament",
+      "r": [
+        "prokto"
+      ],
+      "u": [
+        "Rectogesic",
+        "Nitrosalbe"
+      ],
+      "q": [
+        "dc_glyceroltrinitrat"
+      ]
+    },
+    {
+      "b": "Diltiazem",
+      "k": "medikament",
+      "r": [
+        "prokto"
+      ],
+      "u": [
+        "Diltiazem-Salbe"
+      ],
+      "q": [
+        "dc_diltiazem"
+      ]
+    },
+    {
+      "b": "Sitzbad",
+      "k": "behandlung",
+      "r": [
+        "prokto"
+      ],
+      "u": [
+        "Kamillesitzbad"
+      ],
+      "q": [
+        "dc_sitzbad"
+      ]
+    },
+    {
+      "b": "Hautnaht",
+      "k": "behandlung",
+      "r": [
+        "wunde"
+      ],
+      "u": [
+        "Hautfaden"
+      ],
+      "q": [
+        "dc_hautnaht"
+      ]
+    },
+    {
+      "b": "Subkutannaht",
+      "k": "behandlung",
+      "r": [
+        "wunde"
+      ],
+      "u": [],
+      "q": [
+        "dc_subkutannaht"
+      ]
+    },
+    {
+      "b": "Lappenplastik",
+      "k": "behandlung",
+      "r": [
+        "haut"
+      ],
+      "u": [
+        "Hautlappen",
+        "Verschiebeplastik"
+      ],
+      "q": [
+        "dc_lappenplastik"
+      ]
+    },
+    {
+      "b": "Hauttransplantation",
+      "k": "behandlung",
+      "r": [
+        "wunde"
+      ],
+      "u": [
+        "Hauttransplantat",
+        "Spalthaut",
+        "Hautverpflanzung"
+      ],
+      "q": [
+        "dc_hauttransplantation"
+      ]
+    },
+    {
+      "b": "Fremdkörper",
+      "k": "befund",
+      "r": [
+        "wunde"
+      ],
+      "u": [
+        "Splitter",
+        "Glassplitter",
+        "Holzsplitter"
+      ],
+      "a": [
+        "FK"
+      ],
+      "q": [
+        "dc_fremdkorper"
+      ]
+    },
+    {
+      "b": "Fremdkörperentfernung",
+      "k": "behandlung",
+      "r": [
+        "wunde"
+      ],
+      "u": [
+        "Splitter entfernen"
+      ],
+      "q": [
+        "dc_fremdkorperentfernung"
+      ]
+    },
+    {
+      "b": "Verbrennung",
+      "k": "erkrankung",
+      "r": [
+        "wunde"
+      ],
+      "u": [
+        "Brandwunde",
+        "verbrannt",
+        "Verbrühung"
+      ],
+      "q": [
+        "dc_verbrennung"
+      ]
+    },
+    {
+      "b": "Kontusion",
+      "k": "erkrankung",
+      "r": [
+        "wunde"
+      ],
+      "u": [
+        "Prellung"
+      ],
+      "q": [
+        "dc_kontusion"
+      ]
+    },
+    {
+      "b": "Bursitis",
+      "k": "erkrankung",
+      "r": [
+        "haut"
+      ],
+      "u": [
+        "Schleimbeutelentzündung"
+      ],
+      "q": [
+        "dc_schleimbeutelentzundung"
+      ]
+    }
+  ],
+  "praxissprache": {
+    "hinweis": "So sprechen Chirurgen im Gespräch. Das Sprachmodell soll die Kurzformen verstehen und richtig ausschreiben.",
+    "regeln": [
+      "Befunde am After werden als Uhrzeit in Steinschnittlage angegeben: „bei sieben Uhr in SSL“. Uhrzeit und Seite nie ergänzen.",
+      "„ex“ heißt entfernen: „Fäden ex“ = Fadenzug, „Drainage ex“ = Drainage entfernt.",
+      "Wundheilung wird mit Kürzeln beschrieben: p.p. (primär), p.s. (sekundär), „reizlos“ = keine Entzündungszeichen.",
+      "Histologie-Ergebnisse werden verkürzt gesprochen: „Histo benigne“, „R0“ = im Gesunden entfernt, „R1“ = Rand nicht frei.",
+      "Hernien-OPs werden mit Verfahrensnamen genannt: TAPP, TEP, Lichtenstein, Shouldice.",
+      "Medikamente werden oft mit Handelsnamen genannt (Marcumar, Clexane, Novalgin, Xarelto); im Transkript den genannten Namen beibehalten."
+    ],
+    "pruefaelle": [
+      {
+        "gesagt": "Leistenhernie rechts, wir machen ne TAPP",
+        "gemeint": "Leistenbruch rechts; geplant laparoskopische transabdominale präperitoneale Netzimplantation"
+      },
+      {
+        "gesagt": "Fäden ex am zehnten Tag beim Hausarzt",
+        "gemeint": "Fadenzug am 10. Tag beim Hausarzt"
+      },
+      {
+        "gesagt": "Wunde p.p. verheilt, reizlos",
+        "gemeint": "Wunde primär verheilt, keine Entzündungszeichen"
+      },
+      {
+        "gesagt": "RQW am Hinterkopf, drei Einzelknopf, Tetanus aufgefrischt",
+        "gemeint": "Riss-Quetsch-Wunde am Hinterkopf mit 3 Einzelknopfnähten versorgt; Tetanusimpfung aufgefrischt"
+      },
+      {
+        "gesagt": "Hämorrhoiden zweiten Grades, Gummibandligatur",
+        "gemeint": "Hämorrhoidalleiden Grad II; Behandlung mit Gummibandligatur"
+      },
+      {
+        "gesagt": "Mariske bei sieben Uhr in SSL",
+        "gemeint": "Mariske (Hautfalte am After) bei 7 Uhr in Steinschnittlage"
+      },
+      {
+        "gesagt": "Abszess gespalten, Lasche rein, VW morgen",
+        "gemeint": "Abszess eröffnet (Inzision), Drainage eingelegt; Verbandwechsel morgen"
+      },
+      {
+        "gesagt": "Histo: Lipom, R0",
+        "gemeint": "Histologie: gutartiges Lipom, vollständig im Gesunden entfernt"
+      },
+      {
+        "gesagt": "Atherom am Rücken, Exzision in LA",
+        "gemeint": "Grützbeutel am Rücken; Entfernung in örtlicher Betäubung"
+      },
+      {
+        "gesagt": "Unguis incarnatus Großzehe rechts lateral, Emmert",
+        "gemeint": "eingewachsener Zehennagel der rechten Großzehe außen; Emmert-Plastik (Keilexzision)"
+      },
+      {
+        "gesagt": "präop BB, Gerinnung, EKG, ASA zwei",
+        "gemeint": "vor der OP: Blutbild, Gerinnungswerte, EKG; Risikoeinstufung ASA II"
+      },
+      {
+        "gesagt": "Marcumar pausieren, Bridging mit Clexane",
+        "gemeint": "Phenprocoumon vor der OP absetzen, Überbrückung mit Enoxaparin"
+      },
+      {
+        "gesagt": "AU bis Freitag, Novalgin bei Bedarf",
+        "gemeint": "Arbeitsunfähigkeitsbescheinigung bis Freitag; Metamizol bei Bedarf"
+      }
+    ]
+  }
+}

@@ -1,0 +1,6650 @@
+{
+  "specialtyKey": "radiologie",
+  "specialtyNameDe": "Radiologie",
+  "version": 1,
+  "stand": "2026-12-09",
+  "hinweis": "Erster Stand. Einträge aus den genannten Quellen zusammengestellt (überwiegend DocCheck Flexikon, ergänzt um Mammographie-Screening-Programm, Krebsinformationsdienst, Patienteninformation Hirslanden und Wikipedia); belegbare Inhalte der Altdatei MAS-2 knowledge/radiologie.json sind übernommen. Fachliche Durchsicht durch eine Radiologin/einen Radiologen steht aus. Keine Gebühren, keine Positionen, keine Dosierungen.",
+  "quellen": {
+    "katalog": {
+      "titel": "Pickadoc Fachkatalog Radiologie (Besuchsgründe)",
+      "url": "docgendaweb/functions/src/data/landingpages-catalog/radiologie.json"
+    },
+    "wiki_offenesmrt": {
+      "titel": "Wikipedia, Offener Magnetresonanztomograph",
+      "url": "https://de.wikipedia.org/wiki/Offener_Magnetresonanztomograph"
+    },
+    "mammo_programm": {
+      "titel": "Kooperationsgemeinschaft Mammographie, Mammographie-Screening-Programm",
+      "url": "https://www.mammo-programm.de/de/fuer-frauen"
+    },
+    "kid_brust": {
+      "titel": "Krebsinformationsdienst (DKFZ), Informationsblatt Brustkrebs-Früherkennung",
+      "url": "https://www.krebsinformationsdienst.de/fileadmin/pdf-dateien/informationsblaetter/iblatt-brustkrebs-frueherkennung.pdf"
+    },
+    "hirslanden_fnp": {
+      "titel": "Hirslanden Klinik Linde, Patienteninformation CT-gesteuerte Punktion der Lunge",
+      "url": "https://www.hirslanden.ch/content/dam/klinik-linde/downloads/de/hirslanden-klinik-linde-patienteninfo-FNP-Lunge-de.pdf"
+    },
+    "wiki_pacs": {
+      "titel": "Wikipedia, Picture Archiving and Communication System",
+      "url": "https://de.wikipedia.org/wiki/Picture_Archiving_and_Communication_System"
+    },
+    "wiki_abk": {
+      "titel": "Wikipedia, Liste medizinischer Abkürzungen",
+      "url": "https://de.wikipedia.org/wiki/Liste_medizinischer_Abkürzungen"
+    },
+    "wiki_elasto": {
+      "titel": "Wikipedia, Elastographie",
+      "url": "https://de.wikipedia.org/wiki/Elastographie"
+    },
+    "dc_abdomen": {
+      "titel": "DocCheck Flexikon: Abdomen",
+      "url": "https://flexikon.doccheck.com/de/Abdomen"
+    },
+    "dc_abszess": {
+      "titel": "DocCheck Flexikon: Abszess",
+      "url": "https://flexikon.doccheck.com/de/Abszess"
+    },
+    "dc_acr_klassifikation": {
+      "titel": "DocCheck Flexikon: ACR-Klassifikation",
+      "url": "https://flexikon.doccheck.com/de/ACR-Klassifikation"
+    },
+    "dc_aneurysma": {
+      "titel": "DocCheck Flexikon: Aneurysma",
+      "url": "https://flexikon.doccheck.com/de/Aneurysma"
+    },
+    "dc_angiographie": {
+      "titel": "DocCheck Flexikon: Angiographie",
+      "url": "https://flexikon.doccheck.com/de/Angiographie"
+    },
+    "dc_aorta_abdominalis": {
+      "titel": "DocCheck Flexikon: Aorta abdominalis",
+      "url": "https://flexikon.doccheck.com/de/Aorta_abdominalis"
+    },
+    "dc_aortendissektion": {
+      "titel": "DocCheck Flexikon: Aortendissektion",
+      "url": "https://flexikon.doccheck.com/de/Aortendissektion"
+    },
+    "dc_apparent_diffusion_coefficient": {
+      "titel": "DocCheck Flexikon: Apparent Diffusion Coefficient",
+      "url": "https://flexikon.doccheck.com/de/Apparent_Diffusion_Coefficient"
+    },
+    "dc_appendizitis": {
+      "titel": "DocCheck Flexikon: Appendizitis",
+      "url": "https://flexikon.doccheck.com/de/Appendizitis"
+    },
+    "dc_architekturstorung": {
+      "titel": "DocCheck Flexikon: Architekturstörung",
+      "url": "https://flexikon.doccheck.com/de/Architekturstörung"
+    },
+    "dc_artefakt": {
+      "titel": "DocCheck Flexikon: Artefakt",
+      "url": "https://flexikon.doccheck.com/de/Artefakt"
+    },
+    "dc_arteria_carotis_communis": {
+      "titel": "DocCheck Flexikon: Arteria carotis communis",
+      "url": "https://flexikon.doccheck.com/de/Arteria_carotis_communis"
+    },
+    "dc_arteria_carotis_interna": {
+      "titel": "DocCheck Flexikon: Arteria carotis interna",
+      "url": "https://flexikon.doccheck.com/de/Arteria_carotis_interna"
+    },
+    "dc_arteriosklerose": {
+      "titel": "DocCheck Flexikon: Atherosklerose",
+      "url": "https://flexikon.doccheck.com/de/Arteriosklerose"
+    },
+    "dc_arthrose": {
+      "titel": "DocCheck Flexikon: Arthrose",
+      "url": "https://flexikon.doccheck.com/de/Arthrose"
+    },
+    "dc_arthrosonographie": {
+      "titel": "DocCheck Flexikon: Arthrosonografie",
+      "url": "https://flexikon.doccheck.com/de/Arthrosonographie"
+    },
+    "dc_aszites": {
+      "titel": "DocCheck Flexikon: Aszites",
+      "url": "https://flexikon.doccheck.com/de/Aszites"
+    },
+    "dc_atelektase": {
+      "titel": "DocCheck Flexikon: Atelektase",
+      "url": "https://flexikon.doccheck.com/de/Atelektase"
+    },
+    "dc_aufhellung": {
+      "titel": "DocCheck Flexikon: Aufhellung",
+      "url": "https://flexikon.doccheck.com/de/Aufhellung"
+    },
+    "dc_axial": {
+      "titel": "DocCheck Flexikon: Axial",
+      "url": "https://flexikon.doccheck.com/de/Axial"
+    },
+    "dc_axilla": {
+      "titel": "DocCheck Flexikon: Axilla",
+      "url": "https://flexikon.doccheck.com/de/Axilla"
+    },
+    "dc_baker_zyste": {
+      "titel": "DocCheck Flexikon: Baker-Zyste",
+      "url": "https://flexikon.doccheck.com/de/Baker-Zyste"
+    },
+    "dc_bandscheibenprotrusion": {
+      "titel": "DocCheck Flexikon: Bandscheibenprotrusion",
+      "url": "https://flexikon.doccheck.com/de/Bandscheibenprotrusion"
+    },
+    "dc_bandscheibenvorfall": {
+      "titel": "DocCheck Flexikon: Bandscheibenvorfall",
+      "url": "https://flexikon.doccheck.com/de/Bandscheibenvorfall"
+    },
+    "dc_bauchaortenaneurysma": {
+      "titel": "DocCheck Flexikon: Bauchaortenaneurysma",
+      "url": "https://flexikon.doccheck.com/de/Bauchaortenaneurysma"
+    },
+    "dc_becken": {
+      "titel": "DocCheck Flexikon: Becken",
+      "url": "https://flexikon.doccheck.com/de/Becken"
+    },
+    "dc_befund": {
+      "titel": "DocCheck Flexikon: Befund",
+      "url": "https://flexikon.doccheck.com/de/Befund"
+    },
+    "dc_bi_rads": {
+      "titel": "DocCheck Flexikon: Breast Imaging-Reporting and Data System",
+      "url": "https://flexikon.doccheck.com/de/BI-RADS"
+    },
+    "dc_biopsie": {
+      "titel": "DocCheck Flexikon: Biopsie",
+      "url": "https://flexikon.doccheck.com/de/Biopsie"
+    },
+    "dc_bleischurze": {
+      "titel": "DocCheck Flexikon: Bleischürze",
+      "url": "https://flexikon.doccheck.com/de/Bleischürze"
+    },
+    "dc_bronchiektasen": {
+      "titel": "DocCheck Flexikon: Bronchiektase",
+      "url": "https://flexikon.doccheck.com/de/Bronchiektasen"
+    },
+    "dc_brustwirbelsaule": {
+      "titel": "DocCheck Flexikon: Brustwirbelsäule",
+      "url": "https://flexikon.doccheck.com/de/Brustwirbelsäule"
+    },
+    "dc_bursitis": {
+      "titel": "DocCheck Flexikon: Bursitis",
+      "url": "https://flexikon.doccheck.com/de/Bursitis"
+    },
+    "dc_calcaneus": {
+      "titel": "DocCheck Flexikon: Calcaneus",
+      "url": "https://flexikon.doccheck.com/de/Calcaneus"
+    },
+    "dc_cauda_equina": {
+      "titel": "DocCheck Flexikon: Cauda equina",
+      "url": "https://flexikon.doccheck.com/de/Cauda_equina"
+    },
+    "dc_cct": {
+      "titel": "DocCheck Flexikon: CCT",
+      "url": "https://flexikon.doccheck.com/de/CCT"
+    },
+    "dc_cholezystolithiasis": {
+      "titel": "DocCheck Flexikon: Cholezystolithiasis",
+      "url": "https://flexikon.doccheck.com/de/Cholezystolithiasis"
+    },
+    "dc_chondromalazie": {
+      "titel": "DocCheck Flexikon: Chondromalazie",
+      "url": "https://flexikon.doccheck.com/de/Chondromalazie"
+    },
+    "dc_cobb_winkel": {
+      "titel": "DocCheck Flexikon: Cobb-Winkel",
+      "url": "https://flexikon.doccheck.com/de/Cobb-Winkel"
+    },
+    "dc_computertomographie": {
+      "titel": "DocCheck Flexikon: Computertomographie",
+      "url": "https://flexikon.doccheck.com/de/Computertomographie"
+    },
+    "dc_ct_abdomen": {
+      "titel": "DocCheck Flexikon: Abdomen-CT",
+      "url": "https://flexikon.doccheck.com/de/CT-Abdomen"
+    },
+    "dc_ct_angiographie": {
+      "titel": "DocCheck Flexikon: CT-Angiographie",
+      "url": "https://flexikon.doccheck.com/de/CT-Angiographie"
+    },
+    "dc_defakographie": {
+      "titel": "DocCheck Flexikon: Defäkographie",
+      "url": "https://flexikon.doccheck.com/de/Defäkographie"
+    },
+    "dc_dicom": {
+      "titel": "DocCheck Flexikon: DICOM",
+      "url": "https://flexikon.doccheck.com/de/DICOM"
+    },
+    "dc_differentialdiagnose": {
+      "titel": "DocCheck Flexikon: Differentialdiagnose",
+      "url": "https://flexikon.doccheck.com/de/Differentialdiagnose"
+    },
+    "dc_diffusionsgewichtete_bildgebung": {
+      "titel": "DocCheck Flexikon: DWI-Sequenz",
+      "url": "https://flexikon.doccheck.com/de/Diffusionsgewichtete_Bildgebung"
+    },
+    "dc_discus_ulnocarpalis": {
+      "titel": "DocCheck Flexikon: Discus articularis ulnocarpalis",
+      "url": "https://flexikon.doccheck.com/de/Discus_ulnocarpalis"
+    },
+    "dc_dislokation": {
+      "titel": "DocCheck Flexikon: Dislokation",
+      "url": "https://flexikon.doccheck.com/de/Dislokation"
+    },
+    "dc_distal": {
+      "titel": "DocCheck Flexikon: Distal",
+      "url": "https://flexikon.doccheck.com/de/Distal"
+    },
+    "dc_divertikulitis": {
+      "titel": "DocCheck Flexikon: Divertikulitis",
+      "url": "https://flexikon.doccheck.com/de/Divertikulitis"
+    },
+    "dc_dopplersonographie": {
+      "titel": "DocCheck Flexikon: Doppler-Sonographie",
+      "url": "https://flexikon.doccheck.com/de/Dopplersonographie"
+    },
+    "dc_dorsal": {
+      "titel": "DocCheck Flexikon: Dorsal",
+      "url": "https://flexikon.doccheck.com/de/Dorsal"
+    },
+    "dc_dual_rontgen_absorptiometrie": {
+      "titel": "DocCheck Flexikon: Dual-Röntgen-Absorptiometrie",
+      "url": "https://flexikon.doccheck.com/de/Dual-Röntgen-Absorptiometrie"
+    },
+    "dc_duplexsonographie": {
+      "titel": "DocCheck Flexikon: Duplex-Sonographie",
+      "url": "https://flexikon.doccheck.com/de/Duplexsonographie"
+    },
+    "dc_duralsack": {
+      "titel": "DocCheck Flexikon: Duralsack",
+      "url": "https://flexikon.doccheck.com/de/Duralsack"
+    },
+    "dc_durchleuchtung": {
+      "titel": "DocCheck Flexikon: Röntgendurchleuchtung",
+      "url": "https://flexikon.doccheck.com/de/Durchleuchtung"
+    },
+    "dc_echoarm": {
+      "titel": "DocCheck Flexikon: Hypoechogen",
+      "url": "https://flexikon.doccheck.com/de/Echoarm"
+    },
+    "dc_echofrei": {
+      "titel": "DocCheck Flexikon: Anechogen",
+      "url": "https://flexikon.doccheck.com/de/Echofrei"
+    },
+    "dc_echogenitat": {
+      "titel": "DocCheck Flexikon: Echogenität",
+      "url": "https://flexikon.doccheck.com/de/Echogenität"
+    },
+    "dc_echokardiographie": {
+      "titel": "DocCheck Flexikon: Echokardiographie",
+      "url": "https://flexikon.doccheck.com/de/Echokardiographie"
+    },
+    "dc_effektive_dosis": {
+      "titel": "DocCheck Flexikon: Effektive Dosis",
+      "url": "https://flexikon.doccheck.com/de/Effektive_Dosis"
+    },
+    "dc_endometriose": {
+      "titel": "DocCheck Flexikon: Endometriose",
+      "url": "https://flexikon.doccheck.com/de/Endometriose"
+    },
+    "dc_enhancement": {
+      "titel": "DocCheck Flexikon: Enhancement",
+      "url": "https://flexikon.doccheck.com/de/Enhancement"
+    },
+    "dc_epiduralhamatom": {
+      "titel": "DocCheck Flexikon: Epiduralhämatom",
+      "url": "https://flexikon.doccheck.com/de/Epiduralhämatom"
+    },
+    "dc_erosion": {
+      "titel": "DocCheck Flexikon: Erosion",
+      "url": "https://flexikon.doccheck.com/de/Erosion"
+    },
+    "dc_facetteninfiltration": {
+      "titel": "DocCheck Flexikon: Facetteninfiltration",
+      "url": "https://flexikon.doccheck.com/de/Facetteninfiltration"
+    },
+    "dc_feinnadelpunktion": {
+      "titel": "DocCheck Flexikon: Feinnadelbiopsie",
+      "url": "https://flexikon.doccheck.com/de/Feinnadelpunktion"
+    },
+    "dc_femur": {
+      "titel": "DocCheck Flexikon: Femur",
+      "url": "https://flexikon.doccheck.com/de/Femur"
+    },
+    "dc_fensterung": {
+      "titel": "DocCheck Flexikon: Fensterung",
+      "url": "https://flexikon.doccheck.com/de/Fensterung"
+    },
+    "dc_fettsuppression": {
+      "titel": "DocCheck Flexikon: Fettsättigung (MRT)",
+      "url": "https://flexikon.doccheck.com/de/Fettsuppression"
+    },
+    "dc_fibroadenom": {
+      "titel": "DocCheck Flexikon: Fibroadenom",
+      "url": "https://flexikon.doccheck.com/de/Fibroadenom"
+    },
+    "dc_fibula": {
+      "titel": "DocCheck Flexikon: Fibula",
+      "url": "https://flexikon.doccheck.com/de/Fibula"
+    },
+    "dc_fissur": {
+      "titel": "DocCheck Flexikon: Fissur",
+      "url": "https://flexikon.doccheck.com/de/Fissur"
+    },
+    "dc_flair": {
+      "titel": "DocCheck Flexikon: FLAIR",
+      "url": "https://flexikon.doccheck.com/de/FLAIR"
+    },
+    "dc_fraktur": {
+      "titel": "DocCheck Flexikon: Fraktur",
+      "url": "https://flexikon.doccheck.com/de/Fraktur"
+    },
+    "dc_frakturlinie": {
+      "titel": "DocCheck Flexikon: Frakturlinie",
+      "url": "https://flexikon.doccheck.com/de/Frakturlinie"
+    },
+    "dc_freie_luft": {
+      "titel": "DocCheck Flexikon: Pneumoperitoneum",
+      "url": "https://flexikon.doccheck.com/de/Freie_Luft"
+    },
+    "dc_fuss": {
+      "titel": "DocCheck Flexikon: Fuß",
+      "url": "https://flexikon.doccheck.com/de/Fuß"
+    },
+    "dc_gadobutrol": {
+      "titel": "DocCheck Flexikon: Gadobutrol",
+      "url": "https://flexikon.doccheck.com/de/Gadobutrol"
+    },
+    "dc_gadolinium": {
+      "titel": "DocCheck Flexikon: Gadolinium",
+      "url": "https://flexikon.doccheck.com/de/Gadolinium"
+    },
+    "dc_gadotersaure": {
+      "titel": "DocCheck Flexikon: Gadotersäure",
+      "url": "https://flexikon.doccheck.com/de/Gadotersäure"
+    },
+    "dc_gadoxetsaure": {
+      "titel": "DocCheck Flexikon: Gadoxetsäure",
+      "url": "https://flexikon.doccheck.com/de/Gadoxetsäure"
+    },
+    "dc_gallenblase": {
+      "titel": "DocCheck Flexikon: Gallenblase",
+      "url": "https://flexikon.doccheck.com/de/Gallenblase"
+    },
+    "dc_ganzbeinaufnahme": {
+      "titel": "DocCheck Flexikon: Ganzbeinaufnahme",
+      "url": "https://flexikon.doccheck.com/de/Ganzbeinaufnahme"
+    },
+    "dc_gehirn": {
+      "titel": "DocCheck Flexikon: Gehirn",
+      "url": "https://flexikon.doccheck.com/de/Gehirn"
+    },
+    "dc_gelenkerguss": {
+      "titel": "DocCheck Flexikon: Gelenkerguss",
+      "url": "https://flexikon.doccheck.com/de/Gelenkerguss"
+    },
+    "dc_gelenkspaltverschmalerung": {
+      "titel": "DocCheck Flexikon: Gelenkspaltverschmälerung",
+      "url": "https://flexikon.doccheck.com/de/Gelenkspaltverschmälerung"
+    },
+    "dc_gerollzyste": {
+      "titel": "DocCheck Flexikon: Geröllzyste",
+      "url": "https://flexikon.doccheck.com/de/Geröllzyste"
+    },
+    "dc_gicht": {
+      "titel": "DocCheck Flexikon: Gicht",
+      "url": "https://flexikon.doccheck.com/de/Gicht"
+    },
+    "dc_glomerulare_filtrationsrate": {
+      "titel": "DocCheck Flexikon: Glomeruläre Filtrationsrate",
+      "url": "https://flexikon.doccheck.com/de/Glomeruläre_Filtrationsrate"
+    },
+    "dc_hallux_valgus": {
+      "titel": "DocCheck Flexikon: Hallux valgus",
+      "url": "https://flexikon.doccheck.com/de/Hallux_valgus"
+    },
+    "dc_halswirbelsaule": {
+      "titel": "DocCheck Flexikon: Halswirbelsäule",
+      "url": "https://flexikon.doccheck.com/de/Halswirbelsäule"
+    },
+    "dc_hamatom": {
+      "titel": "DocCheck Flexikon: Hämatom",
+      "url": "https://flexikon.doccheck.com/de/Hämatom"
+    },
+    "dc_hand": {
+      "titel": "DocCheck Flexikon: Hand",
+      "url": "https://flexikon.doccheck.com/de/Hand"
+    },
+    "dc_harnblase": {
+      "titel": "DocCheck Flexikon: Harnblase",
+      "url": "https://flexikon.doccheck.com/de/Harnblase"
+    },
+    "dc_hashimoto_thyreoiditis": {
+      "titel": "DocCheck Flexikon: Hashimoto-Thyreoiditis",
+      "url": "https://flexikon.doccheck.com/de/Hashimoto-Thyreoiditis"
+    },
+    "dc_herzschatten": {
+      "titel": "DocCheck Flexikon: Herzschatten",
+      "url": "https://flexikon.doccheck.com/de/Herzschatten"
+    },
+    "dc_herzschrittmacher": {
+      "titel": "DocCheck Flexikon: Herzschrittmacher",
+      "url": "https://flexikon.doccheck.com/de/Herzschrittmacher"
+    },
+    "dc_hirnatrophie": {
+      "titel": "DocCheck Flexikon: Hirnatrophie",
+      "url": "https://flexikon.doccheck.com/de/Hirnatrophie"
+    },
+    "dc_hirninfarkt": {
+      "titel": "DocCheck Flexikon: Hirninfarkt",
+      "url": "https://flexikon.doccheck.com/de/Hirninfarkt"
+    },
+    "dc_hirnodem": {
+      "titel": "DocCheck Flexikon: Hirnödem",
+      "url": "https://flexikon.doccheck.com/de/Hirnödem"
+    },
+    "dc_hirntumor": {
+      "titel": "DocCheck Flexikon: Hirntumor",
+      "url": "https://flexikon.doccheck.com/de/Hirntumor"
+    },
+    "dc_hounsfield_einheit": {
+      "titel": "DocCheck Flexikon: Hounsfield-Skala",
+      "url": "https://flexikon.doccheck.com/de/Hounsfield-Einheit"
+    },
+    "dc_huftgelenk": {
+      "titel": "DocCheck Flexikon: Hüftgelenk",
+      "url": "https://flexikon.doccheck.com/de/Hüftgelenk"
+    },
+    "dc_huftkopfnekrose": {
+      "titel": "DocCheck Flexikon: Hüftkopfnekrose",
+      "url": "https://flexikon.doccheck.com/de/Hüftkopfnekrose"
+    },
+    "dc_humerus": {
+      "titel": "DocCheck Flexikon: Humerus",
+      "url": "https://flexikon.doccheck.com/de/Humerus"
+    },
+    "dc_hydronephrose": {
+      "titel": "DocCheck Flexikon: Hydronephrose",
+      "url": "https://flexikon.doccheck.com/de/Hydronephrose"
+    },
+    "dc_hyperintens": {
+      "titel": "DocCheck Flexikon: Hyperintens",
+      "url": "https://flexikon.doccheck.com/de/Hyperintens"
+    },
+    "dc_hyperthyreose": {
+      "titel": "DocCheck Flexikon: Hyperthyreose",
+      "url": "https://flexikon.doccheck.com/de/Hyperthyreose"
+    },
+    "dc_hypointens": {
+      "titel": "DocCheck Flexikon: Hypointens",
+      "url": "https://flexikon.doccheck.com/de/Hypointens"
+    },
+    "dc_i_v": {
+      "titel": "DocCheck Flexikon: Intravenös",
+      "url": "https://flexikon.doccheck.com/de/I.v."
+    },
+    "dc_ileus": {
+      "titel": "DocCheck Flexikon: Ileus",
+      "url": "https://flexikon.doccheck.com/de/Ileus"
+    },
+    "dc_iliosakralgelenk": {
+      "titel": "DocCheck Flexikon: Iliosakralgelenk",
+      "url": "https://flexikon.doccheck.com/de/Iliosakralgelenk"
+    },
+    "dc_impingement": {
+      "titel": "DocCheck Flexikon: Impingement",
+      "url": "https://flexikon.doccheck.com/de/Impingement"
+    },
+    "dc_infiltrat": {
+      "titel": "DocCheck Flexikon: Infiltrat",
+      "url": "https://flexikon.doccheck.com/de/Infiltrat"
+    },
+    "dc_interventionelle_radiologie": {
+      "titel": "DocCheck Flexikon: Interventionelle Radiologie",
+      "url": "https://flexikon.doccheck.com/de/Interventionelle_Radiologie"
+    },
+    "dc_intima_media_dicke": {
+      "titel": "DocCheck Flexikon: Intima-Media-Dicke",
+      "url": "https://flexikon.doccheck.com/de/Intima-Media-Dicke"
+    },
+    "dc_intrazerebrale_blutung": {
+      "titel": "DocCheck Flexikon: Intrazerebrale Blutung",
+      "url": "https://flexikon.doccheck.com/de/Intrazerebrale_Blutung"
+    },
+    "dc_inzidentalom": {
+      "titel": "DocCheck Flexikon: Inzidentalom",
+      "url": "https://flexikon.doccheck.com/de/Inzidentalom"
+    },
+    "dc_iohexol": {
+      "titel": "DocCheck Flexikon: Iohexol",
+      "url": "https://flexikon.doccheck.com/de/Iohexol"
+    },
+    "dc_iomeprol": {
+      "titel": "DocCheck Flexikon: Iomeprol",
+      "url": "https://flexikon.doccheck.com/de/Iomeprol"
+    },
+    "dc_iopromid": {
+      "titel": "DocCheck Flexikon: Iopromid",
+      "url": "https://flexikon.doccheck.com/de/Iopromid"
+    },
+    "dc_kalkaneussporn": {
+      "titel": "DocCheck Flexikon: Kalkaneussporn",
+      "url": "https://flexikon.doccheck.com/de/Kalkaneussporn"
+    },
+    "dc_kardiomegalie": {
+      "titel": "DocCheck Flexikon: Kardiomegalie",
+      "url": "https://flexikon.doccheck.com/de/Kardiomegalie"
+    },
+    "dc_karotisstenose": {
+      "titel": "DocCheck Flexikon: Carotisstenose",
+      "url": "https://flexikon.doccheck.com/de/Karotisstenose"
+    },
+    "dc_karpaltunnelsyndrom": {
+      "titel": "DocCheck Flexikon: Karpaltunnelsyndrom",
+      "url": "https://flexikon.doccheck.com/de/Karpaltunnelsyndrom"
+    },
+    "dc_kaudal": {
+      "titel": "DocCheck Flexikon: Kaudal",
+      "url": "https://flexikon.doccheck.com/de/Kaudal"
+    },
+    "dc_klaustrophobie": {
+      "titel": "DocCheck Flexikon: Klaustrophobie",
+      "url": "https://flexikon.doccheck.com/de/Klaustrophobie"
+    },
+    "dc_klavikula": {
+      "titel": "DocCheck Flexikon: Clavicula",
+      "url": "https://flexikon.doccheck.com/de/Klavikula"
+    },
+    "dc_kleines_becken": {
+      "titel": "DocCheck Flexikon: Kleines Becken",
+      "url": "https://flexikon.doccheck.com/de/Kleines_Becken"
+    },
+    "dc_kniegelenk": {
+      "titel": "DocCheck Flexikon: Kniegelenk",
+      "url": "https://flexikon.doccheck.com/de/Kniegelenk"
+    },
+    "dc_knochendichte": {
+      "titel": "DocCheck Flexikon: Knochendichte",
+      "url": "https://flexikon.doccheck.com/de/Knochendichte"
+    },
+    "dc_knochenmarkodem": {
+      "titel": "DocCheck Flexikon: Knochenmarködem",
+      "url": "https://flexikon.doccheck.com/de/Knochenmarködem"
+    },
+    "dc_knorpelschaden": {
+      "titel": "DocCheck Flexikon: Knorpelläsion",
+      "url": "https://flexikon.doccheck.com/de/Knorpelschaden"
+    },
+    "dc_konsolidierung": {
+      "titel": "DocCheck Flexikon: Konsolidierung",
+      "url": "https://flexikon.doccheck.com/de/Konsolidierung"
+    },
+    "dc_kontrastmittel": {
+      "titel": "DocCheck Flexikon: Kontrastmittel",
+      "url": "https://flexikon.doccheck.com/de/Kontrastmittel"
+    },
+    "dc_kontrastmittelallergie": {
+      "titel": "DocCheck Flexikon: Kontrastmittelreaktion",
+      "url": "https://flexikon.doccheck.com/de/Kontrastmittelallergie"
+    },
+    "dc_kontrastmittelnephropathie": {
+      "titel": "DocCheck Flexikon: Kontrastmittelnephropathie",
+      "url": "https://flexikon.doccheck.com/de/Kontrastmittelnephropathie"
+    },
+    "dc_koronar": {
+      "titel": "DocCheck Flexikon: Koronar",
+      "url": "https://flexikon.doccheck.com/de/Koronar"
+    },
+    "dc_kranial": {
+      "titel": "DocCheck Flexikon: Kranial",
+      "url": "https://flexikon.doccheck.com/de/Kranial"
+    },
+    "dc_kreatinin": {
+      "titel": "DocCheck Flexikon: Kreatinin",
+      "url": "https://flexikon.doccheck.com/de/Kreatinin"
+    },
+    "dc_kreuzbandruptur": {
+      "titel": "DocCheck Flexikon: Kreuzbandruptur",
+      "url": "https://flexikon.doccheck.com/de/Kreuzbandruptur"
+    },
+    "dc_labrum_glenoidale": {
+      "titel": "DocCheck Flexikon: Labrum glenoidale",
+      "url": "https://flexikon.doccheck.com/de/Labrum_glenoidale"
+    },
+    "dc_lasion": {
+      "titel": "DocCheck Flexikon: Läsion",
+      "url": "https://flexikon.doccheck.com/de/Läsion"
+    },
+    "dc_lateral": {
+      "titel": "DocCheck Flexikon: Lateral",
+      "url": "https://flexikon.doccheck.com/de/Lateral"
+    },
+    "dc_leber": {
+      "titel": "DocCheck Flexikon: Leber",
+      "url": "https://flexikon.doccheck.com/de/Leber"
+    },
+    "dc_leberfibrose": {
+      "titel": "DocCheck Flexikon: Leberfibrose",
+      "url": "https://flexikon.doccheck.com/de/Leberfibrose"
+    },
+    "dc_leberhamangiom": {
+      "titel": "DocCheck Flexikon: Leberhämangiom",
+      "url": "https://flexikon.doccheck.com/de/Leberhämangiom"
+    },
+    "dc_leberzirrhose": {
+      "titel": "DocCheck Flexikon: Leberzirrhose",
+      "url": "https://flexikon.doccheck.com/de/Leberzirrhose"
+    },
+    "dc_leberzyste": {
+      "titel": "DocCheck Flexikon: Leberzyste",
+      "url": "https://flexikon.doccheck.com/de/Leberzyste"
+    },
+    "dc_lendenwirbelsaule": {
+      "titel": "DocCheck Flexikon: Lendenwirbelsäule",
+      "url": "https://flexikon.doccheck.com/de/Lendenwirbelsäule"
+    },
+    "dc_liquor": {
+      "titel": "DocCheck Flexikon: Liquor",
+      "url": "https://flexikon.doccheck.com/de/Liquor"
+    },
+    "dc_lunge": {
+      "titel": "DocCheck Flexikon: Lunge",
+      "url": "https://flexikon.doccheck.com/de/Lunge"
+    },
+    "dc_lungenembolie": {
+      "titel": "DocCheck Flexikon: Lungenembolie",
+      "url": "https://flexikon.doccheck.com/de/Lungenembolie"
+    },
+    "dc_lungenemphysem": {
+      "titel": "DocCheck Flexikon: Lungenemphysem",
+      "url": "https://flexikon.doccheck.com/de/Lungenemphysem"
+    },
+    "dc_lungenfibrose": {
+      "titel": "DocCheck Flexikon: Lungenfibrose",
+      "url": "https://flexikon.doccheck.com/de/Lungenfibrose"
+    },
+    "dc_lungenkarzinom": {
+      "titel": "DocCheck Flexikon: Bronchialkarzinom",
+      "url": "https://flexikon.doccheck.com/de/Lungenkarzinom"
+    },
+    "dc_lungenlappen": {
+      "titel": "DocCheck Flexikon: Lungenlappen",
+      "url": "https://flexikon.doccheck.com/de/Lungenlappen"
+    },
+    "dc_lungenrundherd": {
+      "titel": "DocCheck Flexikon: Lungenrundherd",
+      "url": "https://flexikon.doccheck.com/de/Lungenrundherd"
+    },
+    "dc_lymphadenopathie": {
+      "titel": "DocCheck Flexikon: Lymphadenopathie",
+      "url": "https://flexikon.doccheck.com/de/Lymphadenopathie"
+    },
+    "dc_lymphknoten": {
+      "titel": "DocCheck Flexikon: Lymphknoten",
+      "url": "https://flexikon.doccheck.com/de/Lymphknoten"
+    },
+    "dc_magnetresonanztomographie": {
+      "titel": "DocCheck Flexikon: Kernspintomographie",
+      "url": "https://flexikon.doccheck.com/de/Magnetresonanztomographie"
+    },
+    "dc_mamma": {
+      "titel": "DocCheck Flexikon: Mamma",
+      "url": "https://flexikon.doccheck.com/de/Mamma"
+    },
+    "dc_mammakarzinom": {
+      "titel": "DocCheck Flexikon: Mammakarzinom",
+      "url": "https://flexikon.doccheck.com/de/Mammakarzinom"
+    },
+    "dc_mammasonographie": {
+      "titel": "DocCheck Flexikon: Mammasonographie",
+      "url": "https://flexikon.doccheck.com/de/Mammasonographie"
+    },
+    "dc_mammographie": {
+      "titel": "DocCheck Flexikon: Mammographie",
+      "url": "https://flexikon.doccheck.com/de/Mammographie"
+    },
+    "dc_mastopathie": {
+      "titel": "DocCheck Flexikon: Mastopathie",
+      "url": "https://flexikon.doccheck.com/de/Mastopathie"
+    },
+    "dc_medial": {
+      "titel": "DocCheck Flexikon: Medial",
+      "url": "https://flexikon.doccheck.com/de/Medial"
+    },
+    "dc_mediastinum": {
+      "titel": "DocCheck Flexikon: Mediastinum",
+      "url": "https://flexikon.doccheck.com/de/Mediastinum"
+    },
+    "dc_medizinisch_technischer_radiologieassistent": {
+      "titel": "DocCheck Flexikon: Medizinischer Technologe für Radiologie",
+      "url": "https://flexikon.doccheck.com/de/Medizinisch-technischer_Radiologieassistent"
+    },
+    "dc_mehrphasen_ct": {
+      "titel": "DocCheck Flexikon: Mehrphasen-CT",
+      "url": "https://flexikon.doccheck.com/de/Mehrphasen-CT"
+    },
+    "dc_meniskusdegeneration": {
+      "titel": "DocCheck Flexikon: Meniskusdegeneration",
+      "url": "https://flexikon.doccheck.com/de/Meniskusdegeneration"
+    },
+    "dc_meniskuslasion": {
+      "titel": "DocCheck Flexikon: Meniskusläsion",
+      "url": "https://flexikon.doccheck.com/de/Meniskusläsion"
+    },
+    "dc_metacarpus": {
+      "titel": "DocCheck Flexikon: Metacarpus",
+      "url": "https://flexikon.doccheck.com/de/Metacarpus"
+    },
+    "dc_metastase": {
+      "titel": "DocCheck Flexikon: Metastase",
+      "url": "https://flexikon.doccheck.com/de/Metastase"
+    },
+    "dc_metformin": {
+      "titel": "DocCheck Flexikon: Metformin",
+      "url": "https://flexikon.doccheck.com/de/Metformin"
+    },
+    "dc_mikroangiopathie": {
+      "titel": "DocCheck Flexikon: Mikroangiopathie",
+      "url": "https://flexikon.doccheck.com/de/Mikroangiopathie"
+    },
+    "dc_mikrokalk": {
+      "titel": "DocCheck Flexikon: Mikrokalzifikation",
+      "url": "https://flexikon.doccheck.com/de/Mikrokalk"
+    },
+    "dc_milchglastrubung": {
+      "titel": "DocCheck Flexikon: Milchglastrübung",
+      "url": "https://flexikon.doccheck.com/de/Milchglastrübung"
+    },
+    "dc_milz": {
+      "titel": "DocCheck Flexikon: Milz",
+      "url": "https://flexikon.doccheck.com/de/Milz"
+    },
+    "dc_mittellinienverlagerung": {
+      "titel": "DocCheck Flexikon: Mittellinienverlagerung",
+      "url": "https://flexikon.doccheck.com/de/Mittellinienverlagerung"
+    },
+    "dc_mr_angiographie": {
+      "titel": "DocCheck Flexikon: Magnetresonanzangiographie",
+      "url": "https://flexikon.doccheck.com/de/MR-Angiographie"
+    },
+    "dc_mrt_sequenz": {
+      "titel": "DocCheck Flexikon: MRT-Sequenz",
+      "url": "https://flexikon.doccheck.com/de/MRT-Sequenz"
+    },
+    "dc_multiplanare_reformation": {
+      "titel": "DocCheck Flexikon: Multiplanare Reformation",
+      "url": "https://flexikon.doccheck.com/de/Multiplanare_Reformation"
+    },
+    "dc_multiple_sklerose": {
+      "titel": "DocCheck Flexikon: Multiple Sklerose",
+      "url": "https://flexikon.doccheck.com/de/Multiple_Sklerose"
+    },
+    "dc_myelon": {
+      "titel": "DocCheck Flexikon: Rückenmark",
+      "url": "https://flexikon.doccheck.com/de/Myelon"
+    },
+    "dc_myom": {
+      "titel": "DocCheck Flexikon: Uterusmyom",
+      "url": "https://flexikon.doccheck.com/de/Myom"
+    },
+    "dc_nasennebenhohlen": {
+      "titel": "DocCheck Flexikon: Nasennebenhöhlen",
+      "url": "https://flexikon.doccheck.com/de/Nasennebenhöhlen"
+    },
+    "dc_nativ": {
+      "titel": "DocCheck Flexikon: Nativ",
+      "url": "https://flexikon.doccheck.com/de/Nativ"
+    },
+    "dc_natriumperchlorat": {
+      "titel": "DocCheck Flexikon: Perchlorat",
+      "url": "https://flexikon.doccheck.com/de/Natriumperchlorat"
+    },
+    "dc_nephrolithiasis": {
+      "titel": "DocCheck Flexikon: Nephrolithiasis",
+      "url": "https://flexikon.doccheck.com/de/Nephrolithiasis"
+    },
+    "dc_neuroforamen": {
+      "titel": "DocCheck Flexikon: Foramen intervertebrale",
+      "url": "https://flexikon.doccheck.com/de/Neuroforamen"
+    },
+    "dc_neuroforamenstenose": {
+      "titel": "DocCheck Flexikon: Neuroforamenstenose",
+      "url": "https://flexikon.doccheck.com/de/Neuroforamenstenose"
+    },
+    "dc_niere": {
+      "titel": "DocCheck Flexikon: Niere",
+      "url": "https://flexikon.doccheck.com/de/Niere"
+    },
+    "dc_nierenzyste": {
+      "titel": "DocCheck Flexikon: Nierenzyste",
+      "url": "https://flexikon.doccheck.com/de/Nierenzyste"
+    },
+    "dc_odem": {
+      "titel": "DocCheck Flexikon: Ödem",
+      "url": "https://flexikon.doccheck.com/de/Ödem"
+    },
+    "dc_okklusion": {
+      "titel": "DocCheck Flexikon: Okklusion",
+      "url": "https://flexikon.doccheck.com/de/Okklusion"
+    },
+    "dc_os_metatarsale": {
+      "titel": "DocCheck Flexikon: Os metatarsale",
+      "url": "https://flexikon.doccheck.com/de/Os_metatarsale"
+    },
+    "dc_os_scaphoideum": {
+      "titel": "DocCheck Flexikon: Os scaphoideum",
+      "url": "https://flexikon.doccheck.com/de/Os_scaphoideum"
+    },
+    "dc_osteochondrose": {
+      "titel": "DocCheck Flexikon: Osteochondrose",
+      "url": "https://flexikon.doccheck.com/de/Osteochondrose"
+    },
+    "dc_osteodensitometrie": {
+      "titel": "DocCheck Flexikon: Osteodensitometrie",
+      "url": "https://flexikon.doccheck.com/de/Osteodensitometrie"
+    },
+    "dc_osteolyse": {
+      "titel": "DocCheck Flexikon: Osteolyse",
+      "url": "https://flexikon.doccheck.com/de/Osteolyse"
+    },
+    "dc_osteopenie": {
+      "titel": "DocCheck Flexikon: Osteopenie",
+      "url": "https://flexikon.doccheck.com/de/Osteopenie"
+    },
+    "dc_osteophyt": {
+      "titel": "DocCheck Flexikon: Osteophyt",
+      "url": "https://flexikon.doccheck.com/de/Osteophyt"
+    },
+    "dc_osteoporose": {
+      "titel": "DocCheck Flexikon: Osteoporose",
+      "url": "https://flexikon.doccheck.com/de/Osteoporose"
+    },
+    "dc_ovar": {
+      "titel": "DocCheck Flexikon: Ovar",
+      "url": "https://flexikon.doccheck.com/de/Ovar"
+    },
+    "dc_p_a": {
+      "titel": "DocCheck Flexikon: P.a.",
+      "url": "https://flexikon.doccheck.com/de/P.a."
+    },
+    "dc_pankreas": {
+      "titel": "DocCheck Flexikon: Pankreas",
+      "url": "https://flexikon.doccheck.com/de/Pankreas"
+    },
+    "dc_patella": {
+      "titel": "DocCheck Flexikon: Patella",
+      "url": "https://flexikon.doccheck.com/de/Patella"
+    },
+    "dc_periradikulare_therapie": {
+      "titel": "DocCheck Flexikon: Periradikuläre Schmerztherapie",
+      "url": "https://flexikon.doccheck.com/de/Periradikuläre_Therapie"
+    },
+    "dc_phalanx": {
+      "titel": "DocCheck Flexikon: Phalanx",
+      "url": "https://flexikon.doccheck.com/de/Phalanx"
+    },
+    "dc_pi_rads": {
+      "titel": "DocCheck Flexikon: Prostate Imaging-Reporting and Data System",
+      "url": "https://flexikon.doccheck.com/de/PI-RADS"
+    },
+    "dc_plaque": {
+      "titel": "DocCheck Flexikon: Plaque",
+      "url": "https://flexikon.doccheck.com/de/Plaque"
+    },
+    "dc_pleuraerguss": {
+      "titel": "DocCheck Flexikon: Pleuraerguss",
+      "url": "https://flexikon.doccheck.com/de/Pleuraerguss"
+    },
+    "dc_pneumonie": {
+      "titel": "DocCheck Flexikon: Pneumonie",
+      "url": "https://flexikon.doccheck.com/de/Pneumonie"
+    },
+    "dc_pneumothorax": {
+      "titel": "DocCheck Flexikon: Pneumothorax",
+      "url": "https://flexikon.doccheck.com/de/Pneumothorax"
+    },
+    "dc_polytrauma": {
+      "titel": "DocCheck Flexikon: Polytrauma",
+      "url": "https://flexikon.doccheck.com/de/Polytrauma"
+    },
+    "dc_positronen_emissions_tomographie": {
+      "titel": "DocCheck Flexikon: Positronenemissionstomographie",
+      "url": "https://flexikon.doccheck.com/de/Positronen-Emissions-Tomographie"
+    },
+    "dc_projektionsradiographie": {
+      "titel": "DocCheck Flexikon: Projektionsradiographie",
+      "url": "https://flexikon.doccheck.com/de/Projektionsradiographie"
+    },
+    "dc_prostata": {
+      "titel": "DocCheck Flexikon: Prostata",
+      "url": "https://flexikon.doccheck.com/de/Prostata"
+    },
+    "dc_prostatakarzinom": {
+      "titel": "DocCheck Flexikon: Prostatakarzinom",
+      "url": "https://flexikon.doccheck.com/de/Prostatakarzinom"
+    },
+    "dc_proximal": {
+      "titel": "DocCheck Flexikon: Proximal",
+      "url": "https://flexikon.doccheck.com/de/Proximal"
+    },
+    "dc_punktion": {
+      "titel": "DocCheck Flexikon: Punktion",
+      "url": "https://flexikon.doccheck.com/de/Punktion"
+    },
+    "dc_radiologie": {
+      "titel": "DocCheck Flexikon: Radiologie",
+      "url": "https://flexikon.doccheck.com/de/Radiologie"
+    },
+    "dc_radius": {
+      "titel": "DocCheck Flexikon: Radius",
+      "url": "https://flexikon.doccheck.com/de/Radius"
+    },
+    "dc_raumforderung": {
+      "titel": "DocCheck Flexikon: Raumforderung",
+      "url": "https://flexikon.doccheck.com/de/Raumforderung"
+    },
+    "dc_recessus_costodiaphragmaticus": {
+      "titel": "DocCheck Flexikon: Recessus costodiaphragmaticus",
+      "url": "https://flexikon.doccheck.com/de/Recessus_costodiaphragmaticus"
+    },
+    "dc_rechtfertigende_indikation": {
+      "titel": "DocCheck Flexikon: Rechtfertigende Indikation",
+      "url": "https://flexikon.doccheck.com/de/Rechtfertigende_Indikation"
+    },
+    "dc_rektumkarzinom": {
+      "titel": "DocCheck Flexikon: Kolorektales Karzinom",
+      "url": "https://flexikon.doccheck.com/de/Rektumkarzinom"
+    },
+    "dc_restharn": {
+      "titel": "DocCheck Flexikon: Restharn",
+      "url": "https://flexikon.doccheck.com/de/Restharn"
+    },
+    "dc_rheumatoide_arthritis": {
+      "titel": "DocCheck Flexikon: Rheumatoide Arthritis",
+      "url": "https://flexikon.doccheck.com/de/Rheumatoide_Arthritis"
+    },
+    "dc_rippenfraktur": {
+      "titel": "DocCheck Flexikon: Rippenfraktur",
+      "url": "https://flexikon.doccheck.com/de/Rippenfraktur"
+    },
+    "dc_rontgen": {
+      "titel": "DocCheck Flexikon: Röntgen",
+      "url": "https://flexikon.doccheck.com/de/Röntgen"
+    },
+    "dc_rontgen_thorax": {
+      "titel": "DocCheck Flexikon: Röntgen-Thorax",
+      "url": "https://flexikon.doccheck.com/de/Röntgen-Thorax"
+    },
+    "dc_rontgenkontrastmittel": {
+      "titel": "DocCheck Flexikon: Röntgenkontrastmittel",
+      "url": "https://flexikon.doccheck.com/de/Röntgenkontrastmittel"
+    },
+    "dc_rontgenpass": {
+      "titel": "DocCheck Flexikon: Röntgenpass",
+      "url": "https://flexikon.doccheck.com/de/Röntgenpass"
+    },
+    "dc_rontgenstrahlung": {
+      "titel": "DocCheck Flexikon: Röntgenstrahlen",
+      "url": "https://flexikon.doccheck.com/de/Röntgenstrahlung"
+    },
+    "dc_rotatorenmanschettenruptur": {
+      "titel": "DocCheck Flexikon: Rotatorenmanschettenruptur",
+      "url": "https://flexikon.doccheck.com/de/Rotatorenmanschettenruptur"
+    },
+    "dc_rundherd": {
+      "titel": "DocCheck Flexikon: Rundherd",
+      "url": "https://flexikon.doccheck.com/de/Rundherd"
+    },
+    "dc_sagittal": {
+      "titel": "DocCheck Flexikon: Sagittal",
+      "url": "https://flexikon.doccheck.com/de/Sagittal"
+    },
+    "dc_sakroiliitis": {
+      "titel": "DocCheck Flexikon: Sakroiliitis",
+      "url": "https://flexikon.doccheck.com/de/Sakroiliitis"
+    },
+    "dc_schadel": {
+      "titel": "DocCheck Flexikon: Schädel",
+      "url": "https://flexikon.doccheck.com/de/Schädel"
+    },
+    "dc_schadel_hirn_trauma": {
+      "titel": "DocCheck Flexikon: Schädel-Hirn-Trauma",
+      "url": "https://flexikon.doccheck.com/de/Schädel-Hirn-Trauma"
+    },
+    "dc_schallkopf": {
+      "titel": "DocCheck Flexikon: Schallkopf",
+      "url": "https://flexikon.doccheck.com/de/Schallkopf"
+    },
+    "dc_schallschatten": {
+      "titel": "DocCheck Flexikon: Dorsale Schallauslöschung",
+      "url": "https://flexikon.doccheck.com/de/Schallschatten"
+    },
+    "dc_schilddruse": {
+      "titel": "DocCheck Flexikon: Schilddrüse",
+      "url": "https://flexikon.doccheck.com/de/Schilddrüse"
+    },
+    "dc_schilddrusenknoten": {
+      "titel": "DocCheck Flexikon: Schilddrüsenknoten",
+      "url": "https://flexikon.doccheck.com/de/Schilddrüsenknoten"
+    },
+    "dc_schilddrusensonographie": {
+      "titel": "DocCheck Flexikon: Schilddrüsensonographie",
+      "url": "https://flexikon.doccheck.com/de/Schilddrüsensonographie"
+    },
+    "dc_schlaganfall": {
+      "titel": "DocCheck Flexikon: Schlaganfall",
+      "url": "https://flexikon.doccheck.com/de/Schlaganfall"
+    },
+    "dc_schultergelenk": {
+      "titel": "DocCheck Flexikon: Schultergelenk",
+      "url": "https://flexikon.doccheck.com/de/Schultergelenk"
+    },
+    "dc_schwangerschaft": {
+      "titel": "DocCheck Flexikon: Schwangerschaft",
+      "url": "https://flexikon.doccheck.com/de/Schwangerschaft"
+    },
+    "dc_sequester": {
+      "titel": "DocCheck Flexikon: Sequester",
+      "url": "https://flexikon.doccheck.com/de/Sequester"
+    },
+    "dc_sievert": {
+      "titel": "DocCheck Flexikon: Sievert",
+      "url": "https://flexikon.doccheck.com/de/Sievert"
+    },
+    "dc_signal": {
+      "titel": "DocCheck Flexikon: Signal",
+      "url": "https://flexikon.doccheck.com/de/Signal"
+    },
+    "dc_sinterungsfraktur": {
+      "titel": "DocCheck Flexikon: Sinterungsfraktur",
+      "url": "https://flexikon.doccheck.com/de/Sinterungsfraktur"
+    },
+    "dc_sinusitis": {
+      "titel": "DocCheck Flexikon: Rhinosinusitis",
+      "url": "https://flexikon.doccheck.com/de/Sinusitis"
+    },
+    "dc_skaphoidfraktur": {
+      "titel": "DocCheck Flexikon: Skaphoidfraktur",
+      "url": "https://flexikon.doccheck.com/de/Skaphoidfraktur"
+    },
+    "dc_skelettszintigraphie": {
+      "titel": "DocCheck Flexikon: Skelettszintigraphie",
+      "url": "https://flexikon.doccheck.com/de/Skelettszintigraphie"
+    },
+    "dc_sklerose": {
+      "titel": "DocCheck Flexikon: Sklerose",
+      "url": "https://flexikon.doccheck.com/de/Sklerose"
+    },
+    "dc_skoliose": {
+      "titel": "DocCheck Flexikon: Skoliose",
+      "url": "https://flexikon.doccheck.com/de/Skoliose"
+    },
+    "dc_sonografie": {
+      "titel": "DocCheck Flexikon: Sonografie",
+      "url": "https://flexikon.doccheck.com/de/Sonografie"
+    },
+    "dc_spiegelbildung": {
+      "titel": "DocCheck Flexikon: Spiegelbildung",
+      "url": "https://flexikon.doccheck.com/de/Spiegelbildung"
+    },
+    "dc_spinalkanalstenose": {
+      "titel": "DocCheck Flexikon: Spinalkanalstenose",
+      "url": "https://flexikon.doccheck.com/de/Spinalkanalstenose"
+    },
+    "dc_spiral_ct": {
+      "titel": "DocCheck Flexikon: Spiral-CT",
+      "url": "https://flexikon.doccheck.com/de/Spiral-CT"
+    },
+    "dc_splenomegalie": {
+      "titel": "DocCheck Flexikon: Splenomegalie",
+      "url": "https://flexikon.doccheck.com/de/Splenomegalie"
+    },
+    "dc_spondylarthrose": {
+      "titel": "DocCheck Flexikon: Spondylarthrose",
+      "url": "https://flexikon.doccheck.com/de/Spondylarthrose"
+    },
+    "dc_spondylolisthesis": {
+      "titel": "DocCheck Flexikon: Spondylolisthesis",
+      "url": "https://flexikon.doccheck.com/de/Spondylolisthesis"
+    },
+    "dc_spondylophyt": {
+      "titel": "DocCheck Flexikon: Spondylophyt",
+      "url": "https://flexikon.doccheck.com/de/Spondylophyt"
+    },
+    "dc_stanzbiopsie": {
+      "titel": "DocCheck Flexikon: Stanzbiopsie",
+      "url": "https://flexikon.doccheck.com/de/Stanzbiopsie"
+    },
+    "dc_steatosis_hepatis": {
+      "titel": "DocCheck Flexikon: Fettleber",
+      "url": "https://flexikon.doccheck.com/de/Steatosis_hepatis"
+    },
+    "dc_stenose": {
+      "titel": "DocCheck Flexikon: Stenose",
+      "url": "https://flexikon.doccheck.com/de/Stenose"
+    },
+    "dc_stir": {
+      "titel": "DocCheck Flexikon: Short-Tau-Inversion-Recovery-Sequenz",
+      "url": "https://flexikon.doccheck.com/de/STIR"
+    },
+    "dc_strahlenexposition": {
+      "titel": "DocCheck Flexikon: Strahlenexposition",
+      "url": "https://flexikon.doccheck.com/de/Strahlenexposition"
+    },
+    "dc_strahlengang": {
+      "titel": "DocCheck Flexikon: Strahlengang",
+      "url": "https://flexikon.doccheck.com/de/Strahlengang"
+    },
+    "dc_strahlenschutz": {
+      "titel": "DocCheck Flexikon: Strahlenschutz",
+      "url": "https://flexikon.doccheck.com/de/Strahlenschutz"
+    },
+    "dc_struma": {
+      "titel": "DocCheck Flexikon: Struma",
+      "url": "https://flexikon.doccheck.com/de/Struma"
+    },
+    "dc_subarachnoidalblutung": {
+      "titel": "DocCheck Flexikon: Subarachnoidalblutung",
+      "url": "https://flexikon.doccheck.com/de/Subarachnoidalblutung"
+    },
+    "dc_subchondrale_sklerosierung": {
+      "titel": "DocCheck Flexikon: Subchondrale Sklerose",
+      "url": "https://flexikon.doccheck.com/de/Subchondrale_Sklerosierung"
+    },
+    "dc_subduralhamatom": {
+      "titel": "DocCheck Flexikon: Subduralhämatom",
+      "url": "https://flexikon.doccheck.com/de/Subduralhämatom"
+    },
+    "dc_supraspinatussehne": {
+      "titel": "DocCheck Flexikon: Musculus supraspinatus",
+      "url": "https://flexikon.doccheck.com/de/Supraspinatussehne"
+    },
+    "dc_synovitis": {
+      "titel": "DocCheck Flexikon: Synovitis",
+      "url": "https://flexikon.doccheck.com/de/Synovitis"
+    },
+    "dc_szintigraphie": {
+      "titel": "DocCheck Flexikon: Szintigraphie",
+      "url": "https://flexikon.doccheck.com/de/Szintigraphie"
+    },
+    "dc_t1_wichtung": {
+      "titel": "DocCheck Flexikon: T1-Wichtung",
+      "url": "https://flexikon.doccheck.com/de/T1-Wichtung"
+    },
+    "dc_t2_wichtung": {
+      "titel": "DocCheck Flexikon: T2-Wichtung",
+      "url": "https://flexikon.doccheck.com/de/T2-Wichtung"
+    },
+    "dc_t_score": {
+      "titel": "DocCheck Flexikon: T-Wert",
+      "url": "https://flexikon.doccheck.com/de/T-Score"
+    },
+    "dc_talus": {
+      "titel": "DocCheck Flexikon: Talus",
+      "url": "https://flexikon.doccheck.com/de/Talus"
+    },
+    "dc_tendinosis_calcarea": {
+      "titel": "DocCheck Flexikon: Tendinosis calcarea",
+      "url": "https://flexikon.doccheck.com/de/Tendinosis_calcarea"
+    },
+    "dc_tesla": {
+      "titel": "DocCheck Flexikon: Tesla",
+      "url": "https://flexikon.doccheck.com/de/Tesla"
+    },
+    "dc_thorax": {
+      "titel": "DocCheck Flexikon: Thorax",
+      "url": "https://flexikon.doccheck.com/de/Thorax"
+    },
+    "dc_thrombose": {
+      "titel": "DocCheck Flexikon: Thrombose",
+      "url": "https://flexikon.doccheck.com/de/Thrombose"
+    },
+    "dc_tibia": {
+      "titel": "DocCheck Flexikon: Tibia",
+      "url": "https://flexikon.doccheck.com/de/Tibia"
+    },
+    "dc_tirads": {
+      "titel": "DocCheck Flexikon: TIRADS",
+      "url": "https://flexikon.doccheck.com/de/TIRADS"
+    },
+    "dc_tomosynthese": {
+      "titel": "DocCheck Flexikon: Tomosynthese",
+      "url": "https://flexikon.doccheck.com/de/Tomosynthese"
+    },
+    "dc_transiente_elastographie": {
+      "titel": "DocCheck Flexikon: Transiente Elastographie",
+      "url": "https://flexikon.doccheck.com/de/Transiente_Elastographie"
+    },
+    "dc_traumaspirale": {
+      "titel": "DocCheck Flexikon: Traumaspirale",
+      "url": "https://flexikon.doccheck.com/de/Traumaspirale"
+    },
+    "dc_tsh": {
+      "titel": "DocCheck Flexikon: Thyrotropin",
+      "url": "https://flexikon.doccheck.com/de/TSH"
+    },
+    "dc_ulna": {
+      "titel": "DocCheck Flexikon: Ulna",
+      "url": "https://flexikon.doccheck.com/de/Ulna"
+    },
+    "dc_uterus": {
+      "titel": "DocCheck Flexikon: Uterus",
+      "url": "https://flexikon.doccheck.com/de/Uterus"
+    },
+    "dc_vakuumbiopsie": {
+      "titel": "DocCheck Flexikon: Saugbiopsie",
+      "url": "https://flexikon.doccheck.com/de/Vakuumbiopsie"
+    },
+    "dc_venenverweilkanule": {
+      "titel": "DocCheck Flexikon: Peripherer Venenkatheter",
+      "url": "https://flexikon.doccheck.com/de/Venenverweilkanüle"
+    },
+    "dc_ventral": {
+      "titel": "DocCheck Flexikon: Ventral",
+      "url": "https://flexikon.doccheck.com/de/Ventral"
+    },
+    "dc_ventrikel": {
+      "titel": "DocCheck Flexikon: Ventriculus",
+      "url": "https://flexikon.doccheck.com/de/Ventrikel"
+    },
+    "dc_verdacht_auf": {
+      "titel": "DocCheck Flexikon: Verdacht auf",
+      "url": "https://flexikon.doccheck.com/de/Verdacht_auf"
+    },
+    "dc_verkalkung": {
+      "titel": "DocCheck Flexikon: Kalzifikation",
+      "url": "https://flexikon.doccheck.com/de/Verkalkung"
+    },
+    "dc_verschattung": {
+      "titel": "DocCheck Flexikon: Verschattung",
+      "url": "https://flexikon.doccheck.com/de/Verschattung"
+    },
+    "dc_wirbelkorperfraktur": {
+      "titel": "DocCheck Flexikon: Wirbelkörperfraktur",
+      "url": "https://flexikon.doccheck.com/de/Wirbelkörperfraktur"
+    },
+    "dc_wirbelsaule": {
+      "titel": "DocCheck Flexikon: Wirbelsäule",
+      "url": "https://flexikon.doccheck.com/de/Wirbelsäule"
+    },
+    "dc_z_score": {
+      "titel": "DocCheck Flexikon: Z-Score",
+      "url": "https://flexikon.doccheck.com/de/Z-Score"
+    },
+    "dc_zufallsbefund": {
+      "titel": "DocCheck Flexikon: Zufallsbefund",
+      "url": "https://flexikon.doccheck.com/de/Zufallsbefund"
+    },
+    "dc_zustand_nach": {
+      "titel": "DocCheck Flexikon: Zustand nach",
+      "url": "https://flexikon.doccheck.com/de/Zustand_nach"
+    },
+    "dc_zwerchfell": {
+      "titel": "DocCheck Flexikon: Zwerchfell",
+      "url": "https://flexikon.doccheck.com/de/Zwerchfell"
+    },
+    "dc_zyste": {
+      "titel": "DocCheck Flexikon: Zyste",
+      "url": "https://flexikon.doccheck.com/de/Zyste"
+    }
+  },
+  "bereiche": {
+    "roentgen": "Röntgen",
+    "ct": "Computertomographie",
+    "mrt": "MRT / Kernspintomographie",
+    "mammo": "Mammographie",
+    "sono": "Ultraschall / Sonographie",
+    "dxa": "Knochendichte / DXA",
+    "spezial": "Spezial (Befund, Biopsie, Intervention)",
+    "km": "Kontrastmittel",
+    "strahl": "Strahlenschutz",
+    "allg": "Allgemein und Lagebezeichnungen"
+  },
+  "eintraege": [
+    {
+      "b": "Radiologie",
+      "k": "abkuerzung",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "Radiologe",
+        "Röntgenpraxis",
+        "Röntgen"
+      ],
+      "q": [
+        "katalog",
+        "dc_radiologie"
+      ]
+    },
+    {
+      "b": "Röntgenuntersuchung",
+      "k": "diagnostik",
+      "r": [
+        "roentgen"
+      ],
+      "u": [
+        "Röntgen",
+        "Röntgenbild",
+        "Aufnahme",
+        "röntgen lassen"
+      ],
+      "a": [
+        "Rö"
+      ],
+      "q": [
+        "katalog",
+        "dc_rontgen"
+      ]
+    },
+    {
+      "b": "Projektionsradiographie",
+      "k": "diagnostik",
+      "r": [
+        "roentgen"
+      ],
+      "u": [
+        "konventionelles Röntgen",
+        "Röntgenaufnahme"
+      ],
+      "q": [
+        "katalog",
+        "dc_projektionsradiographie"
+      ]
+    },
+    {
+      "b": "Röntgenstrahlung",
+      "k": "physiologie",
+      "r": [
+        "roentgen",
+        "strahl"
+      ],
+      "u": [
+        "Röntgenstrahlen",
+        "Strahlung"
+      ],
+      "q": [
+        "dc_rontgenstrahlung"
+      ]
+    },
+    {
+      "b": "Röntgen-Thorax",
+      "k": "diagnostik",
+      "r": [
+        "roentgen"
+      ],
+      "u": [
+        "Lungenröntgen",
+        "Röntgen der Lunge",
+        "Thoraxaufnahme"
+      ],
+      "a": [
+        "Rö-Thorax",
+        "Thorax p.a."
+      ],
+      "q": [
+        "katalog",
+        "dc_rontgen_thorax"
+      ]
+    },
+    {
+      "b": "Strahlengang",
+      "k": "abkuerzung",
+      "r": [
+        "roentgen"
+      ],
+      "u": [
+        "p.a.",
+        "a.p.",
+        "seitlich"
+      ],
+      "a": [
+        "p.a.",
+        "a.p."
+      ],
+      "q": [
+        "dc_strahlengang"
+      ]
+    },
+    {
+      "b": "Posterior-anterior",
+      "k": "abkuerzung",
+      "r": [
+        "roentgen"
+      ],
+      "u": [
+        "p.a.",
+        "von hinten nach vorne"
+      ],
+      "a": [
+        "p.a."
+      ],
+      "q": [
+        "dc_p_a"
+      ]
+    },
+    {
+      "b": "Anterior-posterior",
+      "k": "abkuerzung",
+      "r": [
+        "roentgen"
+      ],
+      "u": [
+        "a.p.",
+        "von vorne nach hinten"
+      ],
+      "a": [
+        "a.p."
+      ],
+      "q": [
+        "dc_strahlengang"
+      ]
+    },
+    {
+      "b": "Thorax",
+      "k": "anatomie",
+      "r": [
+        "roentgen",
+        "ct"
+      ],
+      "u": [
+        "Brustkorb",
+        "Brust"
+      ],
+      "q": [
+        "katalog",
+        "dc_thorax"
+      ]
+    },
+    {
+      "b": "Lunge",
+      "k": "anatomie",
+      "r": [
+        "roentgen",
+        "ct"
+      ],
+      "u": [
+        "Lungenflügel"
+      ],
+      "q": [
+        "dc_lunge"
+      ]
+    },
+    {
+      "b": "Lungenlappen",
+      "k": "anatomie",
+      "r": [
+        "roentgen",
+        "ct"
+      ],
+      "u": [
+        "Oberlappen",
+        "Mittellappen",
+        "Unterlappen"
+      ],
+      "a": [
+        "OL",
+        "ML",
+        "UL"
+      ],
+      "q": [
+        "dc_lungenlappen"
+      ]
+    },
+    {
+      "b": "Mediastinum",
+      "k": "anatomie",
+      "r": [
+        "ct"
+      ],
+      "u": [
+        "Mittelfellraum"
+      ],
+      "q": [
+        "dc_mediastinum"
+      ]
+    },
+    {
+      "b": "Herzschatten",
+      "k": "befund",
+      "r": [
+        "roentgen"
+      ],
+      "u": [
+        "Herzgröße",
+        "Herzsilhouette"
+      ],
+      "q": [
+        "dc_herzschatten"
+      ]
+    },
+    {
+      "b": "Kardiomegalie",
+      "k": "befund",
+      "r": [
+        "roentgen"
+      ],
+      "u": [
+        "vergrößertes Herz",
+        "Herzvergrößerung"
+      ],
+      "q": [
+        "dc_kardiomegalie"
+      ]
+    },
+    {
+      "b": "Zwerchfell",
+      "k": "anatomie",
+      "r": [
+        "roentgen"
+      ],
+      "u": [
+        "Diaphragma",
+        "Zwerchfellkuppe"
+      ],
+      "q": [
+        "dc_zwerchfell"
+      ]
+    },
+    {
+      "b": "Recessus costodiaphragmaticus",
+      "k": "anatomie",
+      "r": [
+        "roentgen"
+      ],
+      "u": [
+        "Randwinkel",
+        "Sinus phrenicocostalis",
+        "Zwerchfellrippenwinkel"
+      ],
+      "q": [
+        "dc_recessus_costodiaphragmaticus"
+      ]
+    },
+    {
+      "b": "Pleuraerguss",
+      "k": "befund",
+      "r": [
+        "roentgen",
+        "ct",
+        "sono"
+      ],
+      "u": [
+        "Wasser in der Lunge",
+        "Wasser auf der Lunge",
+        "Erguss"
+      ],
+      "q": [
+        "dc_pleuraerguss"
+      ]
+    },
+    {
+      "b": "Pneumothorax",
+      "k": "erkrankung",
+      "r": [
+        "roentgen",
+        "ct"
+      ],
+      "u": [
+        "Lungenkollaps",
+        "Pneu",
+        "eingefallene Lunge"
+      ],
+      "a": [
+        "Pneu"
+      ],
+      "q": [
+        "dc_pneumothorax"
+      ]
+    },
+    {
+      "b": "Pneumonie",
+      "k": "erkrankung",
+      "r": [
+        "roentgen",
+        "ct"
+      ],
+      "u": [
+        "Lungenentzündung"
+      ],
+      "q": [
+        "dc_pneumonie"
+      ]
+    },
+    {
+      "b": "Infiltrat",
+      "k": "befund",
+      "r": [
+        "roentgen",
+        "ct"
+      ],
+      "u": [
+        "Verschattung",
+        "Entzündungsherd"
+      ],
+      "q": [
+        "dc_infiltrat"
+      ]
+    },
+    {
+      "b": "Verschattung",
+      "k": "befund",
+      "r": [
+        "roentgen"
+      ],
+      "u": [
+        "Schatten auf der Lunge"
+      ],
+      "q": [
+        "dc_verschattung"
+      ]
+    },
+    {
+      "b": "Aufhellung",
+      "k": "befund",
+      "r": [
+        "roentgen"
+      ],
+      "u": [
+        "dunkle Stelle im Röntgenbild"
+      ],
+      "q": [
+        "dc_aufhellung"
+      ]
+    },
+    {
+      "b": "Atelektase",
+      "k": "befund",
+      "r": [
+        "roentgen",
+        "ct"
+      ],
+      "u": [
+        "nicht belüfteter Lungenabschnitt",
+        "zusammengefallene Lunge"
+      ],
+      "q": [
+        "dc_atelektase"
+      ]
+    },
+    {
+      "b": "Lungenemphysem",
+      "k": "erkrankung",
+      "r": [
+        "roentgen",
+        "ct"
+      ],
+      "u": [
+        "Überblähung",
+        "Emphysem"
+      ],
+      "q": [
+        "dc_lungenemphysem"
+      ]
+    },
+    {
+      "b": "Rundherd",
+      "k": "befund",
+      "r": [
+        "roentgen",
+        "ct"
+      ],
+      "u": [
+        "Knoten in der Lunge",
+        "Lungenknoten"
+      ],
+      "q": [
+        "dc_rundherd"
+      ]
+    },
+    {
+      "b": "Lungenrundherd",
+      "k": "befund",
+      "r": [
+        "ct"
+      ],
+      "u": [
+        "Lungenknoten",
+        "Nodulus"
+      ],
+      "q": [
+        "dc_lungenrundherd"
+      ]
+    },
+    {
+      "b": "Milchglastrübung",
+      "k": "befund",
+      "r": [
+        "ct"
+      ],
+      "u": [
+        "Milchglas",
+        "Milchglasinfiltrat",
+        "Ground Glass"
+      ],
+      "q": [
+        "dc_milchglastrubung"
+      ]
+    },
+    {
+      "b": "Konsolidierung",
+      "k": "befund",
+      "r": [
+        "ct"
+      ],
+      "u": [
+        "Verdichtung"
+      ],
+      "q": [
+        "dc_konsolidierung"
+      ]
+    },
+    {
+      "b": "Bronchiektase",
+      "k": "erkrankung",
+      "r": [
+        "ct"
+      ],
+      "u": [
+        "Bronchienerweiterung"
+      ],
+      "q": [
+        "dc_bronchiektasen"
+      ]
+    },
+    {
+      "b": "Lungenfibrose",
+      "k": "erkrankung",
+      "r": [
+        "ct"
+      ],
+      "u": [
+        "Lungenvernarbung"
+      ],
+      "q": [
+        "dc_lungenfibrose"
+      ]
+    },
+    {
+      "b": "Lungenembolie",
+      "k": "erkrankung",
+      "r": [
+        "ct"
+      ],
+      "u": [
+        "Embolie",
+        "Lungenarterienembolie"
+      ],
+      "a": [
+        "LE",
+        "LAE"
+      ],
+      "q": [
+        "dc_lungenembolie"
+      ]
+    },
+    {
+      "b": "Bronchialkarzinom",
+      "k": "erkrankung",
+      "r": [
+        "ct"
+      ],
+      "u": [
+        "Lungenkrebs"
+      ],
+      "a": [
+        "BC"
+      ],
+      "q": [
+        "dc_lungenkarzinom"
+      ]
+    },
+    {
+      "b": "Metastase",
+      "k": "befund",
+      "r": [
+        "ct",
+        "mrt"
+      ],
+      "u": [
+        "Tochtergeschwulst",
+        "Absiedlung",
+        "Metas"
+      ],
+      "q": [
+        "dc_metastase"
+      ]
+    },
+    {
+      "b": "Raumforderung",
+      "k": "befund",
+      "r": [
+        "ct",
+        "mrt",
+        "sono"
+      ],
+      "u": [
+        "Geschwulst",
+        "Tumor",
+        "Knoten"
+      ],
+      "a": [
+        "RF"
+      ],
+      "q": [
+        "dc_raumforderung"
+      ]
+    },
+    {
+      "b": "Läsion",
+      "k": "befund",
+      "r": [
+        "ct",
+        "mrt"
+      ],
+      "u": [
+        "Herd",
+        "Veränderung"
+      ],
+      "q": [
+        "dc_lasion"
+      ]
+    },
+    {
+      "b": "Kniegelenk",
+      "k": "anatomie",
+      "r": [
+        "roentgen",
+        "mrt"
+      ],
+      "u": [
+        "Knie"
+      ],
+      "q": [
+        "katalog",
+        "dc_kniegelenk"
+      ]
+    },
+    {
+      "b": "Wirbelsäule",
+      "k": "anatomie",
+      "r": [
+        "roentgen",
+        "ct",
+        "mrt"
+      ],
+      "u": [
+        "Rücken"
+      ],
+      "a": [
+        "WS"
+      ],
+      "q": [
+        "katalog",
+        "dc_wirbelsaule"
+      ]
+    },
+    {
+      "b": "Halswirbelsäule",
+      "k": "anatomie",
+      "r": [
+        "roentgen",
+        "ct",
+        "mrt"
+      ],
+      "u": [
+        "Nacken",
+        "HWS"
+      ],
+      "a": [
+        "HWS"
+      ],
+      "q": [
+        "katalog",
+        "dc_halswirbelsaule"
+      ]
+    },
+    {
+      "b": "Brustwirbelsäule",
+      "k": "anatomie",
+      "r": [
+        "roentgen",
+        "ct",
+        "mrt"
+      ],
+      "u": [
+        "BWS"
+      ],
+      "a": [
+        "BWS"
+      ],
+      "q": [
+        "katalog",
+        "dc_brustwirbelsaule"
+      ]
+    },
+    {
+      "b": "Lendenwirbelsäule",
+      "k": "anatomie",
+      "r": [
+        "roentgen",
+        "ct",
+        "mrt"
+      ],
+      "u": [
+        "Lende",
+        "LWS",
+        "Kreuz"
+      ],
+      "a": [
+        "LWS"
+      ],
+      "q": [
+        "katalog",
+        "dc_lendenwirbelsaule"
+      ]
+    },
+    {
+      "b": "Hand",
+      "k": "anatomie",
+      "r": [
+        "roentgen",
+        "mrt"
+      ],
+      "u": [
+        "Handgelenk"
+      ],
+      "q": [
+        "katalog",
+        "dc_hand"
+      ]
+    },
+    {
+      "b": "Fuß",
+      "k": "anatomie",
+      "r": [
+        "roentgen"
+      ],
+      "u": [
+        "Vorfuß",
+        "Rückfuß"
+      ],
+      "q": [
+        "katalog",
+        "dc_fuss"
+      ]
+    },
+    {
+      "b": "Schultergelenk",
+      "k": "anatomie",
+      "r": [
+        "roentgen",
+        "mrt"
+      ],
+      "u": [
+        "Schulter"
+      ],
+      "q": [
+        "katalog",
+        "dc_schultergelenk"
+      ]
+    },
+    {
+      "b": "Becken",
+      "k": "anatomie",
+      "r": [
+        "roentgen",
+        "mrt"
+      ],
+      "u": [
+        "Hüfte"
+      ],
+      "q": [
+        "katalog",
+        "dc_becken"
+      ]
+    },
+    {
+      "b": "Fraktur",
+      "k": "befund",
+      "r": [
+        "roentgen",
+        "ct"
+      ],
+      "u": [
+        "Bruch",
+        "Knochenbruch",
+        "Fx"
+      ],
+      "a": [
+        "Fx"
+      ],
+      "q": [
+        "dc_fraktur"
+      ]
+    },
+    {
+      "b": "Frakturspalt",
+      "k": "befund",
+      "r": [
+        "roentgen"
+      ],
+      "u": [
+        "Bruchlinie"
+      ],
+      "q": [
+        "dc_frakturlinie"
+      ]
+    },
+    {
+      "b": "Fissur",
+      "k": "befund",
+      "r": [
+        "roentgen"
+      ],
+      "u": [
+        "Haarriss",
+        "angebrochen"
+      ],
+      "q": [
+        "dc_fissur"
+      ]
+    },
+    {
+      "b": "Dislokation",
+      "k": "befund",
+      "r": [
+        "roentgen"
+      ],
+      "u": [
+        "verschoben",
+        "disloziert",
+        "Fehlstellung"
+      ],
+      "q": [
+        "dc_dislokation"
+      ]
+    },
+    {
+      "b": "Arthrose",
+      "k": "befund",
+      "r": [
+        "roentgen"
+      ],
+      "u": [
+        "Verschleiß",
+        "Gelenkverschleiß"
+      ],
+      "q": [
+        "dc_arthrose"
+      ]
+    },
+    {
+      "b": "Gelenkspaltverschmälerung",
+      "k": "befund",
+      "r": [
+        "roentgen"
+      ],
+      "u": [
+        "Gelenkspalt eng"
+      ],
+      "q": [
+        "dc_gelenkspaltverschmalerung"
+      ]
+    },
+    {
+      "b": "Osteophyt",
+      "k": "befund",
+      "r": [
+        "roentgen"
+      ],
+      "u": [
+        "Knochenanbau",
+        "Randzacke",
+        "Knochensporn"
+      ],
+      "q": [
+        "dc_osteophyt"
+      ]
+    },
+    {
+      "b": "Subchondrale Sklerosierung",
+      "k": "befund",
+      "r": [
+        "roentgen"
+      ],
+      "u": [
+        "Sklerosierung",
+        "Verdichtung"
+      ],
+      "q": [
+        "dc_subchondrale_sklerosierung"
+      ]
+    },
+    {
+      "b": "Geröllzyste",
+      "k": "befund",
+      "r": [
+        "roentgen"
+      ],
+      "u": [
+        "Zyste im Knochen"
+      ],
+      "q": [
+        "dc_gerollzyste"
+      ]
+    },
+    {
+      "b": "Osteolyse",
+      "k": "befund",
+      "r": [
+        "roentgen",
+        "ct"
+      ],
+      "u": [
+        "Knochenauflösung",
+        "Loch im Knochen"
+      ],
+      "q": [
+        "dc_osteolyse"
+      ]
+    },
+    {
+      "b": "Osteoporose",
+      "k": "erkrankung",
+      "r": [
+        "dxa",
+        "roentgen"
+      ],
+      "u": [
+        "Knochenschwund",
+        "brüchige Knochen"
+      ],
+      "q": [
+        "katalog",
+        "dc_osteoporose"
+      ]
+    },
+    {
+      "b": "Osteopenie",
+      "k": "befund",
+      "r": [
+        "dxa"
+      ],
+      "u": [
+        "verminderte Knochendichte",
+        "Vorstufe Osteoporose"
+      ],
+      "q": [
+        "katalog",
+        "dc_osteopenie"
+      ]
+    },
+    {
+      "b": "Knochendichte",
+      "k": "physiologie",
+      "r": [
+        "dxa"
+      ],
+      "u": [
+        "Knochenmasse"
+      ],
+      "a": [
+        "BMD"
+      ],
+      "q": [
+        "katalog",
+        "dc_knochendichte"
+      ]
+    },
+    {
+      "b": "Osteodensitometrie",
+      "k": "diagnostik",
+      "r": [
+        "dxa"
+      ],
+      "u": [
+        "Knochendichtemessung",
+        "DXA",
+        "DEXA"
+      ],
+      "a": [
+        "DXA",
+        "DEXA"
+      ],
+      "q": [
+        "katalog",
+        "dc_osteodensitometrie"
+      ]
+    },
+    {
+      "b": "Dual-Röntgen-Absorptiometrie",
+      "k": "diagnostik",
+      "r": [
+        "dxa"
+      ],
+      "u": [
+        "DXA",
+        "DEXA",
+        "Zwei-Spektren-Röntgen"
+      ],
+      "a": [
+        "DXA"
+      ],
+      "q": [
+        "katalog",
+        "dc_dual_rontgen_absorptiometrie"
+      ]
+    },
+    {
+      "b": "T-Score",
+      "k": "befund",
+      "r": [
+        "dxa"
+      ],
+      "u": [
+        "T-Wert"
+      ],
+      "a": [
+        "T-Score"
+      ],
+      "q": [
+        "katalog",
+        "dc_t_score"
+      ]
+    },
+    {
+      "b": "Z-Score",
+      "k": "befund",
+      "r": [
+        "dxa"
+      ],
+      "u": [
+        "Z-Wert"
+      ],
+      "a": [
+        "Z-Score"
+      ],
+      "q": [
+        "katalog",
+        "dc_z_score"
+      ]
+    },
+    {
+      "b": "Sinterungsfraktur",
+      "k": "erkrankung",
+      "r": [
+        "dxa",
+        "roentgen"
+      ],
+      "u": [
+        "Wirbelkörper eingebrochen",
+        "Sinterung"
+      ],
+      "q": [
+        "dc_sinterungsfraktur"
+      ]
+    },
+    {
+      "b": "Skoliose",
+      "k": "befund",
+      "r": [
+        "roentgen"
+      ],
+      "u": [
+        "seitliche Verkrümmung",
+        "schiefe Wirbelsäule"
+      ],
+      "q": [
+        "dc_skoliose"
+      ]
+    },
+    {
+      "b": "Cobb-Winkel",
+      "k": "befund",
+      "r": [
+        "roentgen"
+      ],
+      "u": [
+        "Cobb"
+      ],
+      "q": [
+        "dc_cobb_winkel"
+      ]
+    },
+    {
+      "b": "Spondylolisthesis",
+      "k": "befund",
+      "r": [
+        "roentgen",
+        "mrt"
+      ],
+      "u": [
+        "Wirbelgleiten",
+        "Gleitwirbel"
+      ],
+      "q": [
+        "dc_spondylolisthesis"
+      ]
+    },
+    {
+      "b": "Osteochondrose",
+      "k": "befund",
+      "r": [
+        "roentgen",
+        "mrt"
+      ],
+      "u": [
+        "Bandscheibenverschleiß"
+      ],
+      "q": [
+        "dc_osteochondrose"
+      ]
+    },
+    {
+      "b": "Spondylophyt",
+      "k": "befund",
+      "r": [
+        "roentgen"
+      ],
+      "u": [
+        "Knochenzacke am Wirbel",
+        "Randzacke"
+      ],
+      "q": [
+        "dc_spondylophyt"
+      ]
+    },
+    {
+      "b": "Spondylarthrose",
+      "k": "befund",
+      "r": [
+        "roentgen",
+        "mrt"
+      ],
+      "u": [
+        "Facettengelenksarthrose",
+        "Wirbelgelenksarthrose"
+      ],
+      "q": [
+        "dc_spondylarthrose"
+      ]
+    },
+    {
+      "b": "Bandscheibenvorfall",
+      "k": "befund",
+      "r": [
+        "mrt",
+        "ct"
+      ],
+      "u": [
+        "Prolaps"
+      ],
+      "a": [
+        "BSV",
+        "NPP"
+      ],
+      "q": [
+        "katalog",
+        "dc_bandscheibenvorfall"
+      ]
+    },
+    {
+      "b": "Bandscheibenprotrusion",
+      "k": "befund",
+      "r": [
+        "mrt"
+      ],
+      "u": [
+        "Vorwölbung der Bandscheibe",
+        "Protrusion"
+      ],
+      "q": [
+        "katalog",
+        "dc_bandscheibenprotrusion"
+      ]
+    },
+    {
+      "b": "Sequester",
+      "k": "befund",
+      "r": [
+        "mrt"
+      ],
+      "u": [
+        "freies Bandscheibenstück"
+      ],
+      "q": [
+        "dc_sequester"
+      ]
+    },
+    {
+      "b": "Spinalkanalstenose",
+      "k": "befund",
+      "r": [
+        "mrt",
+        "ct"
+      ],
+      "u": [
+        "enger Spinalkanal",
+        "Spinalkanalverengung"
+      ],
+      "q": [
+        "katalog",
+        "dc_spinalkanalstenose"
+      ]
+    },
+    {
+      "b": "Foramen intervertebrale",
+      "k": "anatomie",
+      "r": [
+        "mrt",
+        "ct"
+      ],
+      "u": [
+        "Neuroforamen",
+        "Nervenaustrittsloch"
+      ],
+      "q": [
+        "dc_neuroforamen"
+      ]
+    },
+    {
+      "b": "Neuroforamenstenose",
+      "k": "befund",
+      "r": [
+        "mrt"
+      ],
+      "u": [
+        "Foramenstenose",
+        "Nervenaustrittsöffnung eng"
+      ],
+      "q": [
+        "dc_neuroforamenstenose"
+      ]
+    },
+    {
+      "b": "Rückenmark",
+      "k": "anatomie",
+      "r": [
+        "mrt"
+      ],
+      "u": [
+        "Myelon"
+      ],
+      "q": [
+        "dc_myelon"
+      ]
+    },
+    {
+      "b": "Cauda equina",
+      "k": "anatomie",
+      "r": [
+        "mrt"
+      ],
+      "u": [
+        "Kauda",
+        "Pferdeschweif"
+      ],
+      "q": [
+        "dc_cauda_equina"
+      ]
+    },
+    {
+      "b": "Duralsack",
+      "k": "anatomie",
+      "r": [
+        "mrt"
+      ],
+      "u": [],
+      "q": [
+        "dc_duralsack"
+      ]
+    },
+    {
+      "b": "Computertomographie",
+      "k": "diagnostik",
+      "r": [
+        "ct"
+      ],
+      "u": [
+        "CT",
+        "Computertomografie",
+        "Röhre"
+      ],
+      "a": [
+        "CT"
+      ],
+      "q": [
+        "katalog",
+        "dc_computertomographie"
+      ]
+    },
+    {
+      "b": "Spiral-CT",
+      "k": "diagnostik",
+      "r": [
+        "ct"
+      ],
+      "u": [
+        "Mehrzeilen-CT",
+        "Multislice-CT"
+      ],
+      "a": [
+        "MSCT"
+      ],
+      "q": [
+        "dc_spiral_ct"
+      ]
+    },
+    {
+      "b": "Hounsfield-Einheit",
+      "k": "befund",
+      "r": [
+        "ct"
+      ],
+      "u": [
+        "Dichtewert",
+        "HE"
+      ],
+      "a": [
+        "HU",
+        "HE"
+      ],
+      "q": [
+        "dc_hounsfield_einheit"
+      ]
+    },
+    {
+      "b": "Fensterung",
+      "k": "abkuerzung",
+      "r": [
+        "ct"
+      ],
+      "u": [
+        "Lungenfenster",
+        "Knochenfenster",
+        "Weichteilfenster"
+      ],
+      "q": [
+        "dc_fensterung"
+      ]
+    },
+    {
+      "b": "Multiplanare Reformation",
+      "k": "abkuerzung",
+      "r": [
+        "ct"
+      ],
+      "u": [
+        "Rekonstruktion",
+        "MPR"
+      ],
+      "a": [
+        "MPR"
+      ],
+      "q": [
+        "dc_multiplanare_reformation"
+      ]
+    },
+    {
+      "b": "Axial",
+      "k": "abkuerzung",
+      "r": [
+        "ct",
+        "mrt"
+      ],
+      "u": [
+        "axial",
+        "transversal",
+        "quer"
+      ],
+      "q": [
+        "dc_axial"
+      ]
+    },
+    {
+      "b": "Sagittal",
+      "k": "abkuerzung",
+      "r": [
+        "ct",
+        "mrt"
+      ],
+      "u": [
+        "sagittal",
+        "von der Seite"
+      ],
+      "q": [
+        "dc_sagittal"
+      ]
+    },
+    {
+      "b": "Frontalebene",
+      "k": "abkuerzung",
+      "r": [
+        "ct",
+        "mrt"
+      ],
+      "u": [
+        "koronar",
+        "frontal",
+        "von vorne"
+      ],
+      "q": [
+        "dc_koronar"
+      ]
+    },
+    {
+      "b": "Kranial",
+      "k": "abkuerzung",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "kopfwärts",
+        "oben"
+      ],
+      "q": [
+        "dc_kranial"
+      ]
+    },
+    {
+      "b": "Kaudal",
+      "k": "abkuerzung",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "fußwärts",
+        "steißwärts",
+        "unten"
+      ],
+      "q": [
+        "dc_kaudal"
+      ]
+    },
+    {
+      "b": "Ventral",
+      "k": "abkuerzung",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "bauchwärts",
+        "vorne"
+      ],
+      "q": [
+        "dc_ventral"
+      ]
+    },
+    {
+      "b": "Dorsal",
+      "k": "abkuerzung",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "rückenwärts",
+        "hinten"
+      ],
+      "q": [
+        "dc_dorsal"
+      ]
+    },
+    {
+      "b": "Medial",
+      "k": "abkuerzung",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "zur Mitte hin"
+      ],
+      "q": [
+        "dc_medial"
+      ]
+    },
+    {
+      "b": "Lateral",
+      "k": "abkuerzung",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "seitlich",
+        "zur Seite hin"
+      ],
+      "q": [
+        "dc_lateral"
+      ]
+    },
+    {
+      "b": "Proximal",
+      "k": "abkuerzung",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "rumpfnah"
+      ],
+      "q": [
+        "dc_proximal"
+      ]
+    },
+    {
+      "b": "Distal",
+      "k": "abkuerzung",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "rumpffern"
+      ],
+      "q": [
+        "dc_distal"
+      ]
+    },
+    {
+      "b": "Abdomen",
+      "k": "anatomie",
+      "r": [
+        "ct",
+        "sono"
+      ],
+      "u": [
+        "Bauch",
+        "Bauchraum"
+      ],
+      "q": [
+        "katalog",
+        "dc_abdomen"
+      ]
+    },
+    {
+      "b": "Abdomen-CT",
+      "k": "diagnostik",
+      "r": [
+        "ct"
+      ],
+      "u": [
+        "CT vom Bauch",
+        "Bauch-CT"
+      ],
+      "q": [
+        "katalog",
+        "dc_ct_abdomen"
+      ]
+    },
+    {
+      "b": "Leber",
+      "k": "anatomie",
+      "r": [
+        "ct",
+        "sono"
+      ],
+      "u": [
+        "Hepar"
+      ],
+      "q": [
+        "katalog",
+        "dc_leber"
+      ]
+    },
+    {
+      "b": "Leberzyste",
+      "k": "befund",
+      "r": [
+        "sono",
+        "ct"
+      ],
+      "u": [
+        "Zyste in der Leber"
+      ],
+      "q": [
+        "dc_leberzyste"
+      ]
+    },
+    {
+      "b": "Leberhämangiom",
+      "k": "befund",
+      "r": [
+        "sono",
+        "ct",
+        "mrt"
+      ],
+      "u": [
+        "Blutschwamm in der Leber",
+        "Hämangiom"
+      ],
+      "q": [
+        "dc_leberhamangiom"
+      ]
+    },
+    {
+      "b": "Steatosis hepatis",
+      "k": "befund",
+      "r": [
+        "sono"
+      ],
+      "u": [
+        "Fettleber",
+        "verfettete Leber"
+      ],
+      "q": [
+        "katalog",
+        "dc_steatosis_hepatis"
+      ]
+    },
+    {
+      "b": "Leberzirrhose",
+      "k": "erkrankung",
+      "r": [
+        "sono",
+        "ct"
+      ],
+      "u": [
+        "Schrumpfleber",
+        "Zirrhose"
+      ],
+      "q": [
+        "dc_leberzirrhose"
+      ]
+    },
+    {
+      "b": "Gallenblase",
+      "k": "anatomie",
+      "r": [
+        "sono"
+      ],
+      "u": [
+        "Galle"
+      ],
+      "q": [
+        "katalog",
+        "dc_gallenblase"
+      ]
+    },
+    {
+      "b": "Cholezystolithiasis",
+      "k": "befund",
+      "r": [
+        "sono"
+      ],
+      "u": [
+        "Gallensteine",
+        "Gallenblasensteine"
+      ],
+      "q": [
+        "katalog",
+        "dc_cholezystolithiasis"
+      ]
+    },
+    {
+      "b": "Pankreas",
+      "k": "anatomie",
+      "r": [
+        "sono",
+        "ct"
+      ],
+      "u": [
+        "Bauchspeicheldrüse"
+      ],
+      "q": [
+        "katalog",
+        "dc_pankreas"
+      ]
+    },
+    {
+      "b": "Milz",
+      "k": "anatomie",
+      "r": [
+        "sono",
+        "ct"
+      ],
+      "u": [
+        "Lien"
+      ],
+      "q": [
+        "katalog",
+        "dc_milz"
+      ]
+    },
+    {
+      "b": "Splenomegalie",
+      "k": "befund",
+      "r": [
+        "sono"
+      ],
+      "u": [
+        "vergrößerte Milz",
+        "Milzvergrößerung"
+      ],
+      "q": [
+        "dc_splenomegalie"
+      ]
+    },
+    {
+      "b": "Niere",
+      "k": "anatomie",
+      "r": [
+        "sono",
+        "ct"
+      ],
+      "u": [],
+      "q": [
+        "katalog",
+        "dc_niere"
+      ]
+    },
+    {
+      "b": "Nierenzyste",
+      "k": "befund",
+      "r": [
+        "sono",
+        "ct"
+      ],
+      "u": [
+        "Zyste in der Niere"
+      ],
+      "q": [
+        "dc_nierenzyste"
+      ]
+    },
+    {
+      "b": "Nephrolithiasis",
+      "k": "befund",
+      "r": [
+        "sono",
+        "ct"
+      ],
+      "u": [
+        "Nierensteine",
+        "Nierenstein"
+      ],
+      "q": [
+        "dc_nephrolithiasis"
+      ]
+    },
+    {
+      "b": "Hydronephrose",
+      "k": "befund",
+      "r": [
+        "sono"
+      ],
+      "u": [
+        "Harnstau",
+        "Nierenstau",
+        "gestaute Niere"
+      ],
+      "q": [
+        "dc_hydronephrose"
+      ]
+    },
+    {
+      "b": "Harnblase",
+      "k": "anatomie",
+      "r": [
+        "sono"
+      ],
+      "u": [
+        "Blase"
+      ],
+      "q": [
+        "dc_harnblase"
+      ]
+    },
+    {
+      "b": "Restharn",
+      "k": "befund",
+      "r": [
+        "sono"
+      ],
+      "u": [
+        "Blase nicht leer"
+      ],
+      "q": [
+        "dc_restharn"
+      ]
+    },
+    {
+      "b": "Prostata",
+      "k": "anatomie",
+      "r": [
+        "sono",
+        "mrt"
+      ],
+      "u": [
+        "Vorsteherdrüse"
+      ],
+      "q": [
+        "dc_prostata"
+      ]
+    },
+    {
+      "b": "Aorta abdominalis",
+      "k": "anatomie",
+      "r": [
+        "sono",
+        "ct"
+      ],
+      "u": [
+        "Bauchschlagader",
+        "Bauchaorta"
+      ],
+      "q": [
+        "katalog",
+        "dc_aorta_abdominalis"
+      ]
+    },
+    {
+      "b": "Bauchaortenaneurysma",
+      "k": "erkrankung",
+      "r": [
+        "sono",
+        "ct"
+      ],
+      "u": [
+        "Aussackung der Bauchschlagader",
+        "Aortenaneurysma"
+      ],
+      "a": [
+        "BAA"
+      ],
+      "q": [
+        "katalog",
+        "dc_bauchaortenaneurysma"
+      ]
+    },
+    {
+      "b": "Aszites",
+      "k": "befund",
+      "r": [
+        "sono",
+        "ct"
+      ],
+      "u": [
+        "Bauchwasser",
+        "Wasser im Bauch"
+      ],
+      "q": [
+        "dc_aszites"
+      ]
+    },
+    {
+      "b": "Lymphknoten",
+      "k": "anatomie",
+      "r": [
+        "sono",
+        "ct"
+      ],
+      "u": [
+        "Drüsen"
+      ],
+      "a": [
+        "LK"
+      ],
+      "q": [
+        "dc_lymphknoten"
+      ]
+    },
+    {
+      "b": "Lymphadenopathie",
+      "k": "befund",
+      "r": [
+        "ct",
+        "sono"
+      ],
+      "u": [
+        "vergrößerte Lymphknoten"
+      ],
+      "q": [
+        "dc_lymphadenopathie"
+      ]
+    },
+    {
+      "b": "Appendizitis",
+      "k": "erkrankung",
+      "r": [
+        "ct",
+        "sono"
+      ],
+      "u": [
+        "Blinddarmentzündung"
+      ],
+      "q": [
+        "dc_appendizitis"
+      ]
+    },
+    {
+      "b": "Divertikulitis",
+      "k": "erkrankung",
+      "r": [
+        "ct"
+      ],
+      "u": [
+        "Divertikelentzündung"
+      ],
+      "q": [
+        "dc_divertikulitis"
+      ]
+    },
+    {
+      "b": "Ileus",
+      "k": "erkrankung",
+      "r": [
+        "ct",
+        "roentgen"
+      ],
+      "u": [
+        "Darmverschluss"
+      ],
+      "q": [
+        "dc_ileus"
+      ]
+    },
+    {
+      "b": "Spiegelbildung",
+      "k": "befund",
+      "r": [
+        "roentgen"
+      ],
+      "u": [
+        "Flüssigkeitsspiegel",
+        "Spiegel"
+      ],
+      "q": [
+        "dc_spiegelbildung"
+      ]
+    },
+    {
+      "b": "Freie Luft",
+      "k": "befund",
+      "r": [
+        "roentgen",
+        "ct"
+      ],
+      "u": [
+        "Luft im Bauch",
+        "Pneumoperitoneum"
+      ],
+      "q": [
+        "dc_freie_luft"
+      ]
+    },
+    {
+      "b": "Schädel",
+      "k": "anatomie",
+      "r": [
+        "ct",
+        "mrt"
+      ],
+      "u": [
+        "Kopf",
+        "Cranium"
+      ],
+      "q": [
+        "katalog",
+        "dc_schadel"
+      ]
+    },
+    {
+      "b": "Kraniale Computertomographie",
+      "k": "diagnostik",
+      "r": [
+        "ct"
+      ],
+      "u": [
+        "Kopf-CT",
+        "Schädel-CT",
+        "CCT"
+      ],
+      "a": [
+        "CCT"
+      ],
+      "q": [
+        "katalog",
+        "dc_cct"
+      ]
+    },
+    {
+      "b": "Gehirn",
+      "k": "anatomie",
+      "r": [
+        "ct",
+        "mrt"
+      ],
+      "u": [
+        "Hirn"
+      ],
+      "q": [
+        "katalog",
+        "dc_gehirn"
+      ]
+    },
+    {
+      "b": "Schlaganfall",
+      "k": "erkrankung",
+      "r": [
+        "ct",
+        "mrt"
+      ],
+      "u": [
+        "Hirninfarkt",
+        "Apoplex",
+        "Hirnschlag",
+        "Insult"
+      ],
+      "q": [
+        "dc_schlaganfall"
+      ]
+    },
+    {
+      "b": "Hirninfarkt",
+      "k": "erkrankung",
+      "r": [
+        "ct",
+        "mrt"
+      ],
+      "u": [
+        "ischämischer Schlaganfall",
+        "Infarkt"
+      ],
+      "q": [
+        "dc_hirninfarkt"
+      ]
+    },
+    {
+      "b": "Intrazerebrale Blutung",
+      "k": "erkrankung",
+      "r": [
+        "ct"
+      ],
+      "u": [
+        "Hirnblutung",
+        "Einblutung"
+      ],
+      "a": [
+        "ICB"
+      ],
+      "q": [
+        "dc_intrazerebrale_blutung"
+      ]
+    },
+    {
+      "b": "Subarachnoidalblutung",
+      "k": "erkrankung",
+      "r": [
+        "ct"
+      ],
+      "u": [
+        "Hirnblutung",
+        "SAB"
+      ],
+      "a": [
+        "SAB"
+      ],
+      "q": [
+        "dc_subarachnoidalblutung"
+      ]
+    },
+    {
+      "b": "Subduralhämatom",
+      "k": "erkrankung",
+      "r": [
+        "ct"
+      ],
+      "u": [
+        "Bluterguss unter der harten Hirnhaut"
+      ],
+      "a": [
+        "SDH"
+      ],
+      "q": [
+        "dc_subduralhamatom"
+      ]
+    },
+    {
+      "b": "Epiduralhämatom",
+      "k": "erkrankung",
+      "r": [
+        "ct"
+      ],
+      "u": [
+        "Bluterguss über der harten Hirnhaut"
+      ],
+      "a": [
+        "EDH"
+      ],
+      "q": [
+        "dc_epiduralhamatom"
+      ]
+    },
+    {
+      "b": "Hirnödem",
+      "k": "befund",
+      "r": [
+        "ct",
+        "mrt"
+      ],
+      "u": [
+        "Hirnschwellung"
+      ],
+      "q": [
+        "dc_hirnodem"
+      ]
+    },
+    {
+      "b": "Mittellinienverlagerung",
+      "k": "befund",
+      "r": [
+        "ct"
+      ],
+      "u": [
+        "Mittellinienshift"
+      ],
+      "q": [
+        "dc_mittellinienverlagerung"
+      ]
+    },
+    {
+      "b": "Hirnatrophie",
+      "k": "befund",
+      "r": [
+        "ct",
+        "mrt"
+      ],
+      "u": [
+        "Hirnschwund"
+      ],
+      "q": [
+        "dc_hirnatrophie"
+      ]
+    },
+    {
+      "b": "Mikroangiopathie",
+      "k": "befund",
+      "r": [
+        "mrt"
+      ],
+      "u": [
+        "Marklagerveränderungen",
+        "kleine Gefäßschäden"
+      ],
+      "q": [
+        "dc_mikroangiopathie"
+      ]
+    },
+    {
+      "b": "Multiple Sklerose",
+      "k": "erkrankung",
+      "r": [
+        "mrt"
+      ],
+      "u": [
+        "MS",
+        "Entmarkungskrankheit"
+      ],
+      "a": [
+        "MS"
+      ],
+      "q": [
+        "dc_multiple_sklerose"
+      ]
+    },
+    {
+      "b": "Hirntumor",
+      "k": "erkrankung",
+      "r": [
+        "mrt"
+      ],
+      "u": [
+        "Tumor im Kopf"
+      ],
+      "q": [
+        "dc_hirntumor"
+      ]
+    },
+    {
+      "b": "Liquor cerebrospinalis",
+      "k": "anatomie",
+      "r": [
+        "mrt"
+      ],
+      "u": [
+        "Nervenwasser",
+        "Hirnwasser"
+      ],
+      "q": [
+        "dc_liquor"
+      ]
+    },
+    {
+      "b": "Hirnventrikel",
+      "k": "anatomie",
+      "r": [
+        "ct",
+        "mrt"
+      ],
+      "u": [
+        "Hirnkammern",
+        "Ventrikel"
+      ],
+      "q": [
+        "dc_ventrikel"
+      ]
+    },
+    {
+      "b": "Nasennebenhöhlen",
+      "k": "anatomie",
+      "r": [
+        "ct"
+      ],
+      "u": [
+        "Nebenhöhlen",
+        "NNH"
+      ],
+      "a": [
+        "NNH"
+      ],
+      "q": [
+        "dc_nasennebenhohlen"
+      ]
+    },
+    {
+      "b": "Sinusitis",
+      "k": "erkrankung",
+      "r": [
+        "ct"
+      ],
+      "u": [
+        "Nebenhöhlenentzündung"
+      ],
+      "q": [
+        "dc_sinusitis"
+      ]
+    },
+    {
+      "b": "Polytrauma",
+      "k": "erkrankung",
+      "r": [
+        "ct"
+      ],
+      "u": [
+        "Mehrfachverletzung",
+        "Schwerverletzter"
+      ],
+      "q": [
+        "katalog",
+        "dc_polytrauma"
+      ]
+    },
+    {
+      "b": "Traumaspirale",
+      "k": "diagnostik",
+      "r": [
+        "ct"
+      ],
+      "u": [
+        "Ganzkörper-CT",
+        "Polytrauma-Spirale"
+      ],
+      "q": [
+        "katalog",
+        "dc_traumaspirale"
+      ]
+    },
+    {
+      "b": "Schädel-Hirn-Trauma",
+      "k": "erkrankung",
+      "r": [
+        "ct"
+      ],
+      "u": [
+        "Kopfverletzung",
+        "Gehirnerschütterung"
+      ],
+      "a": [
+        "SHT"
+      ],
+      "q": [
+        "katalog",
+        "dc_schadel_hirn_trauma"
+      ]
+    },
+    {
+      "b": "Magnetresonanztomographie",
+      "k": "diagnostik",
+      "r": [
+        "mrt"
+      ],
+      "u": [
+        "MRT",
+        "Kernspin",
+        "Kernspintomographie",
+        "Röhre",
+        "MR"
+      ],
+      "a": [
+        "MRT",
+        "MR"
+      ],
+      "q": [
+        "katalog",
+        "dc_magnetresonanztomographie"
+      ]
+    },
+    {
+      "b": "Tesla",
+      "k": "abkuerzung",
+      "r": [
+        "mrt"
+      ],
+      "u": [
+        "1,5 Tesla",
+        "3 Tesla",
+        "Feldstärke"
+      ],
+      "a": [
+        "T"
+      ],
+      "q": [
+        "dc_tesla"
+      ]
+    },
+    {
+      "b": "Offenes MRT",
+      "k": "diagnostik",
+      "r": [
+        "mrt"
+      ],
+      "u": [
+        "offener Kernspin",
+        "offene Röhre"
+      ],
+      "q": [
+        "wiki_offenesmrt"
+      ]
+    },
+    {
+      "b": "Klaustrophobie",
+      "k": "symptom",
+      "r": [
+        "mrt"
+      ],
+      "u": [
+        "Platzangst",
+        "Angst in der Röhre"
+      ],
+      "q": [
+        "dc_klaustrophobie"
+      ]
+    },
+    {
+      "b": "Herzschrittmacher",
+      "k": "material",
+      "r": [
+        "mrt"
+      ],
+      "u": [
+        "Schrittmacher"
+      ],
+      "a": [
+        "SM"
+      ],
+      "q": [
+        "dc_herzschrittmacher"
+      ]
+    },
+    {
+      "b": "T1-Wichtung",
+      "k": "abkuerzung",
+      "r": [
+        "mrt"
+      ],
+      "u": [
+        "T1",
+        "T1-gewichtet"
+      ],
+      "a": [
+        "T1"
+      ],
+      "q": [
+        "dc_t1_wichtung"
+      ]
+    },
+    {
+      "b": "T2-Wichtung",
+      "k": "abkuerzung",
+      "r": [
+        "mrt"
+      ],
+      "u": [
+        "T2",
+        "T2-gewichtet"
+      ],
+      "a": [
+        "T2"
+      ],
+      "q": [
+        "dc_t2_wichtung"
+      ]
+    },
+    {
+      "b": "FLAIR",
+      "k": "abkuerzung",
+      "r": [
+        "mrt"
+      ],
+      "u": [
+        "FLAIR-Sequenz"
+      ],
+      "a": [
+        "FLAIR"
+      ],
+      "q": [
+        "dc_flair"
+      ]
+    },
+    {
+      "b": "Diffusionsgewichtete Bildgebung",
+      "k": "abkuerzung",
+      "r": [
+        "mrt"
+      ],
+      "u": [
+        "Diffusion",
+        "DWI",
+        "Diffusionsstörung"
+      ],
+      "a": [
+        "DWI",
+        "ADC"
+      ],
+      "q": [
+        "dc_diffusionsgewichtete_bildgebung"
+      ]
+    },
+    {
+      "b": "STIR",
+      "k": "abkuerzung",
+      "r": [
+        "mrt"
+      ],
+      "u": [
+        "STIR-Sequenz",
+        "Fettunterdrückung"
+      ],
+      "a": [
+        "STIR"
+      ],
+      "q": [
+        "dc_stir"
+      ]
+    },
+    {
+      "b": "Fettsättigung",
+      "k": "abkuerzung",
+      "r": [
+        "mrt"
+      ],
+      "u": [
+        "Fettsat",
+        "Fettunterdrückung"
+      ],
+      "a": [
+        "FS"
+      ],
+      "q": [
+        "dc_fettsuppression"
+      ]
+    },
+    {
+      "b": "MRT-Sequenz",
+      "k": "abkuerzung",
+      "r": [
+        "mrt"
+      ],
+      "u": [
+        "Sequenz",
+        "Messung"
+      ],
+      "q": [
+        "dc_mrt_sequenz"
+      ]
+    },
+    {
+      "b": "Signalintensität",
+      "k": "befund",
+      "r": [
+        "mrt"
+      ],
+      "u": [
+        "hell",
+        "dunkel",
+        "hyperintens",
+        "hypointens"
+      ],
+      "q": [
+        "dc_signal"
+      ]
+    },
+    {
+      "b": "Hyperintens",
+      "k": "befund",
+      "r": [
+        "mrt"
+      ],
+      "u": [
+        "signalreich",
+        "hell"
+      ],
+      "q": [
+        "dc_hyperintens"
+      ]
+    },
+    {
+      "b": "Hypointens",
+      "k": "befund",
+      "r": [
+        "mrt"
+      ],
+      "u": [
+        "signalarm",
+        "dunkel"
+      ],
+      "q": [
+        "dc_hypointens"
+      ]
+    },
+    {
+      "b": "Knochenmarködem",
+      "k": "befund",
+      "r": [
+        "mrt"
+      ],
+      "u": [
+        "Bone bruise",
+        "Knochenprellung",
+        "Ödem im Knochen"
+      ],
+      "q": [
+        "dc_knochenmarkodem"
+      ]
+    },
+    {
+      "b": "Gelenkerguss",
+      "k": "befund",
+      "r": [
+        "mrt",
+        "sono"
+      ],
+      "u": [
+        "Erguss",
+        "Wasser im Gelenk"
+      ],
+      "q": [
+        "dc_gelenkerguss"
+      ]
+    },
+    {
+      "b": "Meniskusläsion",
+      "k": "befund",
+      "r": [
+        "mrt"
+      ],
+      "u": [
+        "Meniskusriss",
+        "Meniskusschaden"
+      ],
+      "q": [
+        "katalog",
+        "dc_meniskuslasion"
+      ]
+    },
+    {
+      "b": "Meniskusdegeneration",
+      "k": "befund",
+      "r": [
+        "mrt"
+      ],
+      "u": [
+        "Verschleiß des Meniskus",
+        "Grad I",
+        "Grad II"
+      ],
+      "q": [
+        "dc_meniskusdegeneration"
+      ]
+    },
+    {
+      "b": "Kreuzbandruptur",
+      "k": "befund",
+      "r": [
+        "mrt"
+      ],
+      "u": [
+        "Kreuzbandriss",
+        "VKB-Ruptur"
+      ],
+      "a": [
+        "VKB",
+        "HKB"
+      ],
+      "q": [
+        "katalog",
+        "dc_kreuzbandruptur"
+      ]
+    },
+    {
+      "b": "Knorpelläsion",
+      "k": "befund",
+      "r": [
+        "mrt"
+      ],
+      "u": [
+        "Knorpelschaden",
+        "Chondromalazie"
+      ],
+      "q": [
+        "katalog",
+        "dc_knorpelschaden"
+      ]
+    },
+    {
+      "b": "Chondromalazie",
+      "k": "befund",
+      "r": [
+        "mrt"
+      ],
+      "u": [
+        "Knorpelerweichung"
+      ],
+      "q": [
+        "dc_chondromalazie"
+      ]
+    },
+    {
+      "b": "Baker-Zyste",
+      "k": "befund",
+      "r": [
+        "mrt",
+        "sono"
+      ],
+      "u": [
+        "Bakerzyste",
+        "Zyste in der Kniekehle"
+      ],
+      "q": [
+        "dc_baker_zyste"
+      ]
+    },
+    {
+      "b": "Rotatorenmanschettenruptur",
+      "k": "befund",
+      "r": [
+        "mrt",
+        "sono"
+      ],
+      "u": [
+        "Sehnenriss in der Schulter",
+        "RM-Ruptur"
+      ],
+      "a": [
+        "RM"
+      ],
+      "q": [
+        "katalog",
+        "dc_rotatorenmanschettenruptur"
+      ]
+    },
+    {
+      "b": "Musculus supraspinatus",
+      "k": "anatomie",
+      "r": [
+        "mrt",
+        "sono"
+      ],
+      "u": [
+        "Supraspinatussehne"
+      ],
+      "a": [
+        "SSP"
+      ],
+      "q": [
+        "katalog",
+        "dc_supraspinatussehne"
+      ]
+    },
+    {
+      "b": "Impingement",
+      "k": "befund",
+      "r": [
+        "mrt"
+      ],
+      "u": [
+        "Engpass"
+      ],
+      "q": [
+        "katalog",
+        "dc_impingement"
+      ]
+    },
+    {
+      "b": "Labrum glenoidale",
+      "k": "anatomie",
+      "r": [
+        "mrt"
+      ],
+      "u": [
+        "Gelenklippe",
+        "Labrum"
+      ],
+      "q": [
+        "dc_labrum_glenoidale"
+      ]
+    },
+    {
+      "b": "Tendinosis calcarea",
+      "k": "befund",
+      "r": [
+        "roentgen",
+        "sono"
+      ],
+      "u": [
+        "Kalkschulter",
+        "Kalkdepot"
+      ],
+      "q": [
+        "dc_tendinosis_calcarea"
+      ]
+    },
+    {
+      "b": "Bursitis",
+      "k": "befund",
+      "r": [
+        "sono",
+        "mrt"
+      ],
+      "u": [
+        "Schleimbeutelentzündung"
+      ],
+      "q": [
+        "dc_bursitis"
+      ]
+    },
+    {
+      "b": "Discus ulnocarpalis",
+      "k": "anatomie",
+      "r": [
+        "mrt"
+      ],
+      "u": [
+        "TFCC",
+        "Diskus am Handgelenk"
+      ],
+      "a": [
+        "TFCC"
+      ],
+      "q": [
+        "katalog",
+        "dc_discus_ulnocarpalis"
+      ]
+    },
+    {
+      "b": "Skaphoidfraktur",
+      "k": "erkrankung",
+      "r": [
+        "mrt",
+        "ct",
+        "roentgen"
+      ],
+      "u": [
+        "Kahnbeinbruch"
+      ],
+      "q": [
+        "katalog",
+        "dc_skaphoidfraktur"
+      ]
+    },
+    {
+      "b": "Karpaltunnelsyndrom",
+      "k": "erkrankung",
+      "r": [
+        "sono",
+        "mrt"
+      ],
+      "u": [
+        "Karpaltunnel"
+      ],
+      "a": [
+        "KTS"
+      ],
+      "q": [
+        "katalog",
+        "dc_karpaltunnelsyndrom"
+      ]
+    },
+    {
+      "b": "Iliosakralgelenk",
+      "k": "anatomie",
+      "r": [
+        "mrt"
+      ],
+      "u": [
+        "ISG",
+        "Kreuzdarmbeingelenk"
+      ],
+      "a": [
+        "ISG"
+      ],
+      "q": [
+        "katalog",
+        "dc_iliosakralgelenk"
+      ]
+    },
+    {
+      "b": "Sakroiliitis",
+      "k": "befund",
+      "r": [
+        "mrt"
+      ],
+      "u": [
+        "ISG-Entzündung"
+      ],
+      "q": [
+        "katalog",
+        "dc_sakroiliitis"
+      ]
+    },
+    {
+      "b": "Hüftgelenk",
+      "k": "anatomie",
+      "r": [
+        "roentgen",
+        "mrt"
+      ],
+      "u": [
+        "Hüfte"
+      ],
+      "q": [
+        "katalog",
+        "dc_huftgelenk"
+      ]
+    },
+    {
+      "b": "Hüftkopfnekrose",
+      "k": "erkrankung",
+      "r": [
+        "mrt"
+      ],
+      "u": [
+        "Femurkopfnekrose"
+      ],
+      "q": [
+        "katalog",
+        "dc_huftkopfnekrose"
+      ]
+    },
+    {
+      "b": "Uterus",
+      "k": "anatomie",
+      "r": [
+        "mrt"
+      ],
+      "u": [
+        "Gebärmutter"
+      ],
+      "q": [
+        "katalog",
+        "dc_uterus"
+      ]
+    },
+    {
+      "b": "Myom",
+      "k": "befund",
+      "r": [
+        "mrt",
+        "sono"
+      ],
+      "u": [
+        "Muskelknoten der Gebärmutter"
+      ],
+      "q": [
+        "katalog",
+        "dc_myom"
+      ]
+    },
+    {
+      "b": "Mamma",
+      "k": "anatomie",
+      "r": [
+        "mammo",
+        "mrt",
+        "sono"
+      ],
+      "u": [
+        "Brust",
+        "Brustdrüse"
+      ],
+      "q": [
+        "katalog",
+        "dc_mamma"
+      ]
+    },
+    {
+      "b": "Mammographie",
+      "k": "diagnostik",
+      "r": [
+        "mammo"
+      ],
+      "u": [
+        "Mammografie",
+        "Bruströntgen",
+        "Mammo"
+      ],
+      "q": [
+        "katalog",
+        "dc_mammographie"
+      ]
+    },
+    {
+      "b": "Mammographie-Screening",
+      "k": "diagnostik",
+      "r": [
+        "mammo"
+      ],
+      "u": [
+        "Screening",
+        "Brustkrebsfrüherkennung",
+        "Einladung zum Screening"
+      ],
+      "q": [
+        "katalog",
+        "mammo_programm",
+        "kid_brust"
+      ]
+    },
+    {
+      "b": "Mammasonographie",
+      "k": "diagnostik",
+      "r": [
+        "mammo",
+        "sono"
+      ],
+      "u": [
+        "Brustultraschall",
+        "Ultraschall der Brust",
+        "Mamma-Sono"
+      ],
+      "q": [
+        "katalog",
+        "dc_mammasonographie"
+      ]
+    },
+    {
+      "b": "Mamma-MRT",
+      "k": "diagnostik",
+      "r": [
+        "mrt",
+        "mammo"
+      ],
+      "u": [
+        "MRT der Brust",
+        "Brust-MRT"
+      ],
+      "q": [
+        "katalog",
+        "kid_brust"
+      ]
+    },
+    {
+      "b": "Tomosynthese",
+      "k": "diagnostik",
+      "r": [
+        "mammo"
+      ],
+      "u": [
+        "3D-Mammographie"
+      ],
+      "q": [
+        "dc_tomosynthese"
+      ]
+    },
+    {
+      "b": "BI-RADS",
+      "k": "befund",
+      "r": [
+        "mammo"
+      ],
+      "u": [
+        "BIRADS",
+        "BI-RADS 1 bis 6"
+      ],
+      "a": [
+        "BI-RADS"
+      ],
+      "q": [
+        "katalog",
+        "dc_bi_rads"
+      ]
+    },
+    {
+      "b": "ACR-Klassifikation",
+      "k": "befund",
+      "r": [
+        "mammo"
+      ],
+      "u": [
+        "ACR A bis D",
+        "Brustdichte"
+      ],
+      "a": [
+        "ACR"
+      ],
+      "q": [
+        "katalog",
+        "dc_acr_klassifikation"
+      ]
+    },
+    {
+      "b": "Mammographische Dichte",
+      "k": "befund",
+      "r": [
+        "mammo"
+      ],
+      "u": [
+        "dichtes Brustgewebe",
+        "Brustdichte"
+      ],
+      "q": [
+        "dc_acr_klassifikation"
+      ]
+    },
+    {
+      "b": "Mikrokalk",
+      "k": "befund",
+      "r": [
+        "mammo"
+      ],
+      "u": [
+        "Mikroverkalkungen",
+        "Kalk in der Brust",
+        "Kalkspritzer"
+      ],
+      "q": [
+        "katalog",
+        "dc_mikrokalk"
+      ]
+    },
+    {
+      "b": "Mammakarzinom",
+      "k": "erkrankung",
+      "r": [
+        "mammo"
+      ],
+      "u": [
+        "Brustkrebs",
+        "Knoten in der Brust"
+      ],
+      "q": [
+        "katalog",
+        "dc_mammakarzinom"
+      ]
+    },
+    {
+      "b": "Fibroadenom",
+      "k": "befund",
+      "r": [
+        "mammo",
+        "sono"
+      ],
+      "u": [
+        "gutartiger Knoten in der Brust"
+      ],
+      "q": [
+        "dc_fibroadenom"
+      ]
+    },
+    {
+      "b": "Mastopathie",
+      "k": "befund",
+      "r": [
+        "mammo",
+        "sono"
+      ],
+      "u": [
+        "knotiges Brustgewebe",
+        "zystische Brust"
+      ],
+      "q": [
+        "dc_mastopathie"
+      ]
+    },
+    {
+      "b": "Mammazyste",
+      "k": "befund",
+      "r": [
+        "mammo",
+        "sono"
+      ],
+      "u": [
+        "Zyste in der Brust"
+      ],
+      "q": [
+        "dc_mastopathie"
+      ]
+    },
+    {
+      "b": "Architekturstörung",
+      "k": "befund",
+      "r": [
+        "mammo"
+      ],
+      "u": [],
+      "q": [
+        "dc_architekturstorung"
+      ]
+    },
+    {
+      "b": "Stanzbiopsie",
+      "k": "diagnostik",
+      "r": [
+        "mammo",
+        "spezial"
+      ],
+      "u": [
+        "Stanze",
+        "Gewebeprobe"
+      ],
+      "q": [
+        "katalog",
+        "dc_stanzbiopsie"
+      ]
+    },
+    {
+      "b": "Vakuumbiopsie",
+      "k": "diagnostik",
+      "r": [
+        "mammo"
+      ],
+      "u": [
+        "Vakuumstanze",
+        "VAB"
+      ],
+      "a": [
+        "VAB"
+      ],
+      "q": [
+        "dc_vakuumbiopsie"
+      ]
+    },
+    {
+      "b": "Axilla",
+      "k": "anatomie",
+      "r": [
+        "mammo",
+        "sono"
+      ],
+      "u": [
+        "Achselhöhle",
+        "Achsel"
+      ],
+      "q": [
+        "dc_axilla"
+      ]
+    },
+    {
+      "b": "Sonografie",
+      "k": "diagnostik",
+      "r": [
+        "sono"
+      ],
+      "u": [
+        "Ultraschall",
+        "Sono",
+        "Schall"
+      ],
+      "a": [
+        "US",
+        "Sono"
+      ],
+      "q": [
+        "katalog",
+        "dc_sonografie"
+      ]
+    },
+    {
+      "b": "Schallkopf",
+      "k": "instrument",
+      "r": [
+        "sono"
+      ],
+      "u": [
+        "Sonde",
+        "Linearschallkopf"
+      ],
+      "q": [
+        "dc_schallkopf"
+      ]
+    },
+    {
+      "b": "Echogenität",
+      "k": "befund",
+      "r": [
+        "sono"
+      ],
+      "u": [
+        "echoreich",
+        "echoarm",
+        "echofrei"
+      ],
+      "q": [
+        "dc_echogenitat"
+      ]
+    },
+    {
+      "b": "Echoarm",
+      "k": "befund",
+      "r": [
+        "sono"
+      ],
+      "u": [
+        "echoarm",
+        "dunkel im Ultraschall"
+      ],
+      "q": [
+        "dc_echoarm"
+      ]
+    },
+    {
+      "b": "Echofrei",
+      "k": "befund",
+      "r": [
+        "sono"
+      ],
+      "u": [
+        "echofrei",
+        "schwarz",
+        "flüssigkeitsgefüllt"
+      ],
+      "q": [
+        "dc_echofrei"
+      ]
+    },
+    {
+      "b": "Schallschatten",
+      "k": "befund",
+      "r": [
+        "sono"
+      ],
+      "u": [
+        "Schatten hinter Stein"
+      ],
+      "q": [
+        "dc_schallschatten"
+      ]
+    },
+    {
+      "b": "Dopplersonographie",
+      "k": "diagnostik",
+      "r": [
+        "sono"
+      ],
+      "u": [
+        "Doppler",
+        "Farbdoppler"
+      ],
+      "q": [
+        "katalog",
+        "dc_dopplersonographie"
+      ]
+    },
+    {
+      "b": "Duplexsonographie",
+      "k": "diagnostik",
+      "r": [
+        "sono"
+      ],
+      "u": [
+        "Duplex",
+        "farbcodierte Duplexsonographie"
+      ],
+      "a": [
+        "FKDS"
+      ],
+      "q": [
+        "katalog",
+        "dc_duplexsonographie"
+      ]
+    },
+    {
+      "b": "Schilddrüse",
+      "k": "anatomie",
+      "r": [
+        "sono"
+      ],
+      "u": [
+        "Glandula thyreoidea"
+      ],
+      "a": [
+        "SD"
+      ],
+      "q": [
+        "katalog",
+        "dc_schilddruse"
+      ]
+    },
+    {
+      "b": "Schilddrüsensonographie",
+      "k": "diagnostik",
+      "r": [
+        "sono"
+      ],
+      "u": [
+        "Schilddrüsenultraschall",
+        "Sono Schilddrüse"
+      ],
+      "q": [
+        "katalog",
+        "dc_schilddrusensonographie"
+      ]
+    },
+    {
+      "b": "Schilddrüsenvolumen",
+      "k": "befund",
+      "r": [
+        "sono"
+      ],
+      "u": [
+        "Volumen der Schilddrüse",
+        "Milliliter"
+      ],
+      "q": [
+        "katalog",
+        "dc_schilddrusensonographie"
+      ]
+    },
+    {
+      "b": "Struma",
+      "k": "befund",
+      "r": [
+        "sono"
+      ],
+      "u": [
+        "Kropf",
+        "vergrößerte Schilddrüse"
+      ],
+      "q": [
+        "katalog",
+        "dc_struma"
+      ]
+    },
+    {
+      "b": "Schilddrüsenknoten",
+      "k": "befund",
+      "r": [
+        "sono"
+      ],
+      "u": [
+        "Knoten in der Schilddrüse"
+      ],
+      "q": [
+        "katalog",
+        "dc_schilddrusenknoten"
+      ]
+    },
+    {
+      "b": "TIRADS",
+      "k": "befund",
+      "r": [
+        "sono"
+      ],
+      "u": [
+        "TI-RADS"
+      ],
+      "a": [
+        "TI-RADS"
+      ],
+      "q": [
+        "katalog",
+        "dc_tirads"
+      ]
+    },
+    {
+      "b": "Hashimoto-Thyreoiditis",
+      "k": "erkrankung",
+      "r": [
+        "sono"
+      ],
+      "u": [
+        "Hashimoto",
+        "Schilddrüsenentzündung"
+      ],
+      "q": [
+        "dc_hashimoto_thyreoiditis"
+      ]
+    },
+    {
+      "b": "Arteria carotis communis",
+      "k": "anatomie",
+      "r": [
+        "sono"
+      ],
+      "u": [
+        "Halsschlagader",
+        "Karotis"
+      ],
+      "a": [
+        "ACC"
+      ],
+      "q": [
+        "katalog",
+        "dc_arteria_carotis_communis"
+      ]
+    },
+    {
+      "b": "Arteria carotis interna",
+      "k": "anatomie",
+      "r": [
+        "sono"
+      ],
+      "u": [
+        "innere Halsschlagader"
+      ],
+      "a": [
+        "ACI"
+      ],
+      "q": [
+        "katalog",
+        "dc_arteria_carotis_interna"
+      ]
+    },
+    {
+      "b": "Karotisstenose",
+      "k": "befund",
+      "r": [
+        "sono"
+      ],
+      "u": [
+        "Verengung der Halsschlagader",
+        "Halsschlagader verengt"
+      ],
+      "q": [
+        "katalog",
+        "dc_karotisstenose"
+      ]
+    },
+    {
+      "b": "Intima-Media-Dicke",
+      "k": "befund",
+      "r": [
+        "sono"
+      ],
+      "u": [
+        "IMT",
+        "Gefäßwanddicke"
+      ],
+      "a": [
+        "IMT"
+      ],
+      "q": [
+        "katalog",
+        "dc_intima_media_dicke"
+      ]
+    },
+    {
+      "b": "Plaque",
+      "k": "befund",
+      "r": [
+        "sono"
+      ],
+      "u": [
+        "Ablagerung",
+        "Verkalkung in der Halsschlagader"
+      ],
+      "q": [
+        "katalog",
+        "dc_plaque"
+      ]
+    },
+    {
+      "b": "Arteriosklerose",
+      "k": "erkrankung",
+      "r": [
+        "sono"
+      ],
+      "u": [
+        "Gefäßverkalkung",
+        "Arterienverkalkung"
+      ],
+      "q": [
+        "katalog",
+        "dc_arteriosklerose"
+      ]
+    },
+    {
+      "b": "Stenose",
+      "k": "befund",
+      "r": [
+        "sono",
+        "ct"
+      ],
+      "u": [
+        "Verengung",
+        "Engstelle"
+      ],
+      "q": [
+        "dc_stenose"
+      ]
+    },
+    {
+      "b": "Gefäßverschluss",
+      "k": "befund",
+      "r": [
+        "sono",
+        "ct"
+      ],
+      "u": [
+        "Verschluss",
+        "Okklusion"
+      ],
+      "q": [
+        "dc_okklusion"
+      ]
+    },
+    {
+      "b": "Thrombose",
+      "k": "erkrankung",
+      "r": [
+        "sono"
+      ],
+      "u": [
+        "Blutgerinnsel"
+      ],
+      "a": [
+        "TVT"
+      ],
+      "q": [
+        "dc_thrombose"
+      ]
+    },
+    {
+      "b": "Gelenksonographie",
+      "k": "diagnostik",
+      "r": [
+        "sono"
+      ],
+      "u": [
+        "Gelenkultraschall",
+        "Sono Gelenk"
+      ],
+      "q": [
+        "katalog",
+        "dc_arthrosonographie"
+      ]
+    },
+    {
+      "b": "Synovitis",
+      "k": "befund",
+      "r": [
+        "sono",
+        "mrt"
+      ],
+      "u": [
+        "Gelenkschleimhautentzündung"
+      ],
+      "q": [
+        "katalog",
+        "dc_synovitis"
+      ]
+    },
+    {
+      "b": "Kontrastmittel",
+      "k": "material",
+      "r": [
+        "km"
+      ],
+      "u": [
+        "KM",
+        "Farbstoff"
+      ],
+      "a": [
+        "KM"
+      ],
+      "q": [
+        "dc_kontrastmittel"
+      ]
+    },
+    {
+      "b": "Röntgenkontrastmittel",
+      "k": "material",
+      "r": [
+        "km"
+      ],
+      "u": [
+        "jodhaltiges Kontrastmittel",
+        "Jodkontrastmittel"
+      ],
+      "q": [
+        "dc_rontgenkontrastmittel"
+      ]
+    },
+    {
+      "b": "Iopromid",
+      "k": "medikament",
+      "r": [
+        "km"
+      ],
+      "u": [
+        "Ultravist"
+      ],
+      "q": [
+        "dc_iopromid"
+      ]
+    },
+    {
+      "b": "Iomeprol",
+      "k": "medikament",
+      "r": [
+        "km"
+      ],
+      "u": [
+        "Imeron"
+      ],
+      "q": [
+        "dc_iomeprol"
+      ]
+    },
+    {
+      "b": "Iohexol",
+      "k": "medikament",
+      "r": [
+        "km"
+      ],
+      "u": [
+        "Omnipaque"
+      ],
+      "q": [
+        "dc_iohexol"
+      ]
+    },
+    {
+      "b": "Gadolinium",
+      "k": "material",
+      "r": [
+        "km"
+      ],
+      "u": [
+        "Gado",
+        "MRT-Kontrastmittel"
+      ],
+      "q": [
+        "dc_gadolinium"
+      ]
+    },
+    {
+      "b": "Gadobutrol",
+      "k": "medikament",
+      "r": [
+        "km"
+      ],
+      "u": [
+        "Gadovist"
+      ],
+      "q": [
+        "dc_gadobutrol"
+      ]
+    },
+    {
+      "b": "Gadotersäure",
+      "k": "medikament",
+      "r": [
+        "km"
+      ],
+      "u": [
+        "Dotarem",
+        "Clariscan"
+      ],
+      "q": [
+        "dc_gadotersaure"
+      ]
+    },
+    {
+      "b": "Gadoxetsäure",
+      "k": "medikament",
+      "r": [
+        "km"
+      ],
+      "u": [
+        "Primovist"
+      ],
+      "q": [
+        "dc_gadoxetsaure"
+      ]
+    },
+    {
+      "b": "Kontrastmittelallergie",
+      "k": "erkrankung",
+      "r": [
+        "km"
+      ],
+      "u": [
+        "KM-Allergie",
+        "Kontrastmittelunverträglichkeit",
+        "Jodallergie"
+      ],
+      "q": [
+        "dc_kontrastmittelallergie"
+      ]
+    },
+    {
+      "b": "Kontrastmittelinduzierte Nephropathie",
+      "k": "erkrankung",
+      "r": [
+        "km"
+      ],
+      "u": [
+        "Nierenschaden durch Kontrastmittel"
+      ],
+      "a": [
+        "CIN"
+      ],
+      "q": [
+        "dc_kontrastmittelnephropathie"
+      ]
+    },
+    {
+      "b": "Hyperthyreose",
+      "k": "erkrankung",
+      "r": [
+        "km"
+      ],
+      "u": [
+        "Schilddrüsenüberfunktion"
+      ],
+      "q": [
+        "dc_hyperthyreose"
+      ]
+    },
+    {
+      "b": "Natriumperchlorat",
+      "k": "medikament",
+      "r": [
+        "km"
+      ],
+      "u": [
+        "Irenat",
+        "Schilddrüsenblocker"
+      ],
+      "q": [
+        "dc_natriumperchlorat"
+      ]
+    },
+    {
+      "b": "Metformin",
+      "k": "medikament",
+      "r": [
+        "km"
+      ],
+      "u": [
+        "Glucophage",
+        "Zuckertabletten"
+      ],
+      "q": [
+        "dc_metformin"
+      ]
+    },
+    {
+      "b": "Kreatinin",
+      "k": "diagnostik",
+      "r": [
+        "km"
+      ],
+      "u": [
+        "Nierenwert",
+        "Krea"
+      ],
+      "a": [
+        "Krea"
+      ],
+      "q": [
+        "dc_kreatinin"
+      ]
+    },
+    {
+      "b": "Glomeruläre Filtrationsrate",
+      "k": "diagnostik",
+      "r": [
+        "km"
+      ],
+      "u": [
+        "GFR",
+        "eGFR",
+        "Nierenfunktion"
+      ],
+      "a": [
+        "GFR",
+        "eGFR"
+      ],
+      "q": [
+        "dc_glomerulare_filtrationsrate"
+      ]
+    },
+    {
+      "b": "TSH",
+      "k": "diagnostik",
+      "r": [
+        "km"
+      ],
+      "u": [
+        "Schilddrüsenwert"
+      ],
+      "a": [
+        "TSH"
+      ],
+      "q": [
+        "dc_tsh"
+      ]
+    },
+    {
+      "b": "Venenverweilkanüle",
+      "k": "instrument",
+      "r": [
+        "km"
+      ],
+      "u": [
+        "Zugang",
+        "Braunüle",
+        "Flexüle",
+        "Viggo"
+      ],
+      "q": [
+        "dc_venenverweilkanule"
+      ]
+    },
+    {
+      "b": "Arterielle Phase",
+      "k": "abkuerzung",
+      "r": [
+        "km",
+        "ct"
+      ],
+      "u": [
+        "arteriell",
+        "arterielle Phase"
+      ],
+      "q": [
+        "dc_mehrphasen_ct"
+      ]
+    },
+    {
+      "b": "Portalvenöse Phase",
+      "k": "abkuerzung",
+      "r": [
+        "km",
+        "ct"
+      ],
+      "u": [
+        "portalvenös",
+        "venöse Phase"
+      ],
+      "q": [
+        "dc_mehrphasen_ct"
+      ]
+    },
+    {
+      "b": "Nativ",
+      "k": "abkuerzung",
+      "r": [
+        "km"
+      ],
+      "u": [
+        "nativ",
+        "ohne Kontrastmittel"
+      ],
+      "q": [
+        "dc_nativ"
+      ]
+    },
+    {
+      "b": "Enhancement",
+      "k": "befund",
+      "r": [
+        "km",
+        "mrt"
+      ],
+      "u": [
+        "Kontrastmittelanreicherung",
+        "KM-Aufnahme",
+        "anreichernd"
+      ],
+      "q": [
+        "dc_enhancement"
+      ]
+    },
+    {
+      "b": "Positronen-Emissions-Tomographie",
+      "k": "diagnostik",
+      "r": [
+        "spezial"
+      ],
+      "u": [
+        "PET",
+        "PET-CT"
+      ],
+      "a": [
+        "PET"
+      ],
+      "q": [
+        "dc_positronen_emissions_tomographie"
+      ]
+    },
+    {
+      "b": "Szintigraphie",
+      "k": "diagnostik",
+      "r": [
+        "spezial"
+      ],
+      "u": [
+        "Szinti",
+        "Szintigramm"
+      ],
+      "q": [
+        "dc_szintigraphie"
+      ]
+    },
+    {
+      "b": "Skelettszintigraphie",
+      "k": "diagnostik",
+      "r": [
+        "spezial"
+      ],
+      "u": [
+        "Knochenszintigrafie",
+        "Knochenszinti"
+      ],
+      "q": [
+        "dc_skelettszintigraphie"
+      ]
+    },
+    {
+      "b": "Angiographie",
+      "k": "diagnostik",
+      "r": [
+        "spezial"
+      ],
+      "u": [
+        "Gefäßdarstellung",
+        "Angio"
+      ],
+      "q": [
+        "dc_angiographie"
+      ]
+    },
+    {
+      "b": "CT-Angiographie",
+      "k": "diagnostik",
+      "r": [
+        "ct",
+        "spezial"
+      ],
+      "u": [
+        "CTA",
+        "Gefäß-CT"
+      ],
+      "a": [
+        "CTA"
+      ],
+      "q": [
+        "dc_ct_angiographie"
+      ]
+    },
+    {
+      "b": "MR-Angiographie",
+      "k": "diagnostik",
+      "r": [
+        "mrt",
+        "spezial"
+      ],
+      "u": [
+        "MRA",
+        "Gefäß-MRT"
+      ],
+      "a": [
+        "MRA"
+      ],
+      "q": [
+        "dc_mr_angiographie"
+      ]
+    },
+    {
+      "b": "Durchleuchtung",
+      "k": "diagnostik",
+      "r": [
+        "roentgen"
+      ],
+      "u": [
+        "Röntgendurchleuchtung",
+        "Fluoroskopie"
+      ],
+      "q": [
+        "dc_durchleuchtung"
+      ]
+    },
+    {
+      "b": "Interventionelle Radiologie",
+      "k": "behandlung",
+      "r": [
+        "spezial"
+      ],
+      "u": [
+        "Intervention",
+        "minimalinvasiv unter Bildkontrolle"
+      ],
+      "q": [
+        "katalog",
+        "dc_interventionelle_radiologie"
+      ]
+    },
+    {
+      "b": "CT-gesteuerte Punktion",
+      "k": "behandlung",
+      "r": [
+        "spezial"
+      ],
+      "u": [
+        "CT-Punktion",
+        "CT-gesteuerte Biopsie",
+        "Gewebeprobe unter CT"
+      ],
+      "q": [
+        "katalog",
+        "hirslanden_fnp"
+      ]
+    },
+    {
+      "b": "Biopsie",
+      "k": "diagnostik",
+      "r": [
+        "spezial"
+      ],
+      "u": [
+        "Gewebeprobe",
+        "Probe"
+      ],
+      "q": [
+        "katalog",
+        "dc_biopsie"
+      ]
+    },
+    {
+      "b": "Punktion",
+      "k": "behandlung",
+      "r": [
+        "spezial"
+      ],
+      "u": [
+        "Nadel einstechen"
+      ],
+      "q": [
+        "katalog",
+        "dc_punktion"
+      ]
+    },
+    {
+      "b": "Feinnadelpunktion",
+      "k": "diagnostik",
+      "r": [
+        "sono",
+        "spezial"
+      ],
+      "u": [
+        "Feinnadelbiopsie"
+      ],
+      "a": [
+        "FNP"
+      ],
+      "q": [
+        "dc_feinnadelpunktion"
+      ]
+    },
+    {
+      "b": "Periradikuläre Therapie",
+      "k": "behandlung",
+      "r": [
+        "spezial"
+      ],
+      "u": [
+        "PRT",
+        "CT-gesteuerte Spritze an die Nervenwurzel"
+      ],
+      "a": [
+        "PRT"
+      ],
+      "q": [
+        "dc_periradikulare_therapie"
+      ]
+    },
+    {
+      "b": "Facetteninfiltration",
+      "k": "behandlung",
+      "r": [
+        "spezial"
+      ],
+      "u": [
+        "Facettenspritze"
+      ],
+      "q": [
+        "dc_facetteninfiltration"
+      ]
+    },
+    {
+      "b": "Pneumothorax nach Punktion",
+      "k": "erkrankung",
+      "r": [
+        "spezial"
+      ],
+      "u": [
+        "Lungenkollaps nach Punktion"
+      ],
+      "q": [
+        "hirslanden_fnp"
+      ]
+    },
+    {
+      "b": "Befund",
+      "k": "abkuerzung",
+      "r": [
+        "spezial"
+      ],
+      "u": [
+        "Bericht",
+        "Ergebnis"
+      ],
+      "q": [
+        "katalog",
+        "dc_befund"
+      ]
+    },
+    {
+      "b": "Befundbesprechung",
+      "k": "abkuerzung",
+      "r": [
+        "spezial"
+      ],
+      "u": [
+        "Besprechung",
+        "Ergebnis besprechen"
+      ],
+      "q": [
+        "katalog"
+      ]
+    },
+    {
+      "b": "Zufallsbefund",
+      "k": "befund",
+      "r": [
+        "spezial"
+      ],
+      "u": [
+        "Inzidentalom",
+        "zufällig gefunden"
+      ],
+      "q": [
+        "dc_zufallsbefund"
+      ]
+    },
+    {
+      "b": "Inzidentalom",
+      "k": "befund",
+      "r": [
+        "spezial"
+      ],
+      "u": [
+        "Zufallsbefund"
+      ],
+      "q": [
+        "dc_inzidentalom"
+      ]
+    },
+    {
+      "b": "Artefakt",
+      "k": "befund",
+      "r": [
+        "spezial"
+      ],
+      "u": [
+        "Bewegungsartefakt",
+        "Metallartefakt"
+      ],
+      "q": [
+        "dc_artefakt"
+      ]
+    },
+    {
+      "b": "PACS",
+      "k": "abkuerzung",
+      "r": [
+        "spezial"
+      ],
+      "u": [
+        "Bildarchiv"
+      ],
+      "a": [
+        "PACS"
+      ],
+      "q": [
+        "wiki_pacs"
+      ]
+    },
+    {
+      "b": "DICOM",
+      "k": "abkuerzung",
+      "r": [
+        "spezial"
+      ],
+      "u": [
+        "Bild-CD"
+      ],
+      "a": [
+        "DICOM"
+      ],
+      "q": [
+        "dc_dicom"
+      ]
+    },
+    {
+      "b": "Rechtfertigende Indikation",
+      "k": "abkuerzung",
+      "r": [
+        "strahl"
+      ],
+      "u": [
+        "Indikation",
+        "Rechtfertigung"
+      ],
+      "q": [
+        "dc_rechtfertigende_indikation"
+      ]
+    },
+    {
+      "b": "Strahlenschutz",
+      "k": "abkuerzung",
+      "r": [
+        "strahl"
+      ],
+      "u": [
+        "Bleischürze"
+      ],
+      "q": [
+        "dc_strahlenschutz"
+      ]
+    },
+    {
+      "b": "Strahlenexposition",
+      "k": "physiologie",
+      "r": [
+        "strahl"
+      ],
+      "u": [
+        "Strahlenbelastung",
+        "Strahlendosis"
+      ],
+      "q": [
+        "dc_strahlenexposition"
+      ]
+    },
+    {
+      "b": "Effektive Dosis",
+      "k": "physiologie",
+      "r": [
+        "strahl"
+      ],
+      "u": [
+        "Dosis",
+        "Millisievert"
+      ],
+      "a": [
+        "mSv"
+      ],
+      "q": [
+        "dc_effektive_dosis"
+      ]
+    },
+    {
+      "b": "Sievert",
+      "k": "abkuerzung",
+      "r": [
+        "strahl"
+      ],
+      "u": [
+        "Millisievert"
+      ],
+      "a": [
+        "Sv",
+        "mSv"
+      ],
+      "q": [
+        "dc_sievert"
+      ]
+    },
+    {
+      "b": "Bleischürze",
+      "k": "material",
+      "r": [
+        "strahl"
+      ],
+      "u": [
+        "Strahlenschutzschürze"
+      ],
+      "q": [
+        "dc_bleischurze"
+      ]
+    },
+    {
+      "b": "Röntgenpass",
+      "k": "abkuerzung",
+      "r": [
+        "strahl"
+      ],
+      "u": [],
+      "q": [
+        "dc_rontgenpass"
+      ]
+    },
+    {
+      "b": "Schwangerschaft",
+      "k": "befund",
+      "r": [
+        "strahl"
+      ],
+      "u": [
+        "schwanger",
+        "Gravidität"
+      ],
+      "q": [
+        "dc_schwangerschaft"
+      ]
+    },
+    {
+      "b": "Medizinisch-technischer Radiologieassistent",
+      "k": "abkuerzung",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "MTRA",
+        "MTR",
+        "Röntgenassistentin"
+      ],
+      "a": [
+        "MTRA",
+        "MTR"
+      ],
+      "q": [
+        "dc_medizinisch_technischer_radiologieassistent"
+      ]
+    },
+    {
+      "b": "Zustand nach",
+      "k": "abkuerzung",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "Z. n."
+      ],
+      "a": [
+        "Z. n."
+      ],
+      "q": [
+        "dc_zustand_nach"
+      ]
+    },
+    {
+      "b": "Differentialdiagnose",
+      "k": "abkuerzung",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "DD"
+      ],
+      "a": [
+        "DD"
+      ],
+      "q": [
+        "dc_differentialdiagnose"
+      ]
+    },
+    {
+      "b": "Verdacht auf",
+      "k": "abkuerzung",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "V. a.",
+        "Verdacht"
+      ],
+      "a": [
+        "V. a."
+      ],
+      "q": [
+        "dc_verdacht_auf",
+        "wiki_abk"
+      ]
+    },
+    {
+      "b": "Ödem",
+      "k": "befund",
+      "r": [
+        "mrt",
+        "ct"
+      ],
+      "u": [
+        "Wassereinlagerung",
+        "Schwellung"
+      ],
+      "q": [
+        "dc_odem"
+      ]
+    },
+    {
+      "b": "Hämatom",
+      "k": "befund",
+      "r": [
+        "ct",
+        "mrt",
+        "sono"
+      ],
+      "u": [
+        "Bluterguss"
+      ],
+      "q": [
+        "dc_hamatom"
+      ]
+    },
+    {
+      "b": "Zyste",
+      "k": "befund",
+      "r": [
+        "sono",
+        "ct",
+        "mrt"
+      ],
+      "u": [
+        "Hohlraum mit Flüssigkeit"
+      ],
+      "q": [
+        "dc_zyste"
+      ]
+    },
+    {
+      "b": "Verkalkung",
+      "k": "befund",
+      "r": [
+        "roentgen",
+        "ct"
+      ],
+      "u": [
+        "Kalk",
+        "verkalkt"
+      ],
+      "q": [
+        "dc_verkalkung"
+      ]
+    },
+    {
+      "b": "Sklerose",
+      "k": "befund",
+      "r": [
+        "roentgen",
+        "ct"
+      ],
+      "u": [
+        "Verhärtung",
+        "Verdichtung"
+      ],
+      "q": [
+        "dc_sklerose"
+      ]
+    },
+    {
+      "b": "Abszess",
+      "k": "befund",
+      "r": [
+        "ct",
+        "sono"
+      ],
+      "u": [
+        "Eiteransammlung"
+      ],
+      "q": [
+        "dc_abszess"
+      ]
+    },
+    {
+      "b": "Aneurysma",
+      "k": "befund",
+      "r": [
+        "ct",
+        "sono"
+      ],
+      "u": [
+        "Gefäßaussackung",
+        "Aussackung"
+      ],
+      "q": [
+        "dc_aneurysma"
+      ]
+    },
+    {
+      "b": "Aortendissektion",
+      "k": "erkrankung",
+      "r": [
+        "ct"
+      ],
+      "u": [
+        "Riss in der Hauptschlagader"
+      ],
+      "q": [
+        "dc_aortendissektion"
+      ]
+    },
+    {
+      "b": "Rippenfraktur",
+      "k": "erkrankung",
+      "r": [
+        "roentgen",
+        "ct"
+      ],
+      "u": [
+        "Rippenbruch",
+        "Rippe gebrochen"
+      ],
+      "q": [
+        "dc_rippenfraktur"
+      ]
+    },
+    {
+      "b": "Wirbelkörperfraktur",
+      "k": "erkrankung",
+      "r": [
+        "ct",
+        "roentgen"
+      ],
+      "u": [
+        "Wirbelbruch"
+      ],
+      "q": [
+        "katalog",
+        "dc_wirbelkorperfraktur"
+      ]
+    },
+    {
+      "b": "Clavicula",
+      "k": "anatomie",
+      "r": [
+        "roentgen"
+      ],
+      "u": [
+        "Schlüsselbein"
+      ],
+      "q": [
+        "dc_klavikula"
+      ]
+    },
+    {
+      "b": "Humerus",
+      "k": "anatomie",
+      "r": [
+        "roentgen"
+      ],
+      "u": [
+        "Oberarmknochen"
+      ],
+      "q": [
+        "katalog",
+        "dc_humerus"
+      ]
+    },
+    {
+      "b": "Radius",
+      "k": "anatomie",
+      "r": [
+        "roentgen"
+      ],
+      "u": [
+        "Speiche"
+      ],
+      "q": [
+        "katalog",
+        "dc_radius"
+      ]
+    },
+    {
+      "b": "Ulna",
+      "k": "anatomie",
+      "r": [
+        "roentgen"
+      ],
+      "u": [
+        "Elle"
+      ],
+      "q": [
+        "katalog",
+        "dc_ulna"
+      ]
+    },
+    {
+      "b": "Os scaphoideum",
+      "k": "anatomie",
+      "r": [
+        "roentgen",
+        "mrt"
+      ],
+      "u": [
+        "Kahnbein",
+        "Skaphoid"
+      ],
+      "q": [
+        "katalog",
+        "dc_os_scaphoideum"
+      ]
+    },
+    {
+      "b": "Metacarpus",
+      "k": "anatomie",
+      "r": [
+        "roentgen"
+      ],
+      "u": [
+        "Mittelhand",
+        "Mittelhandknochen"
+      ],
+      "q": [
+        "katalog",
+        "dc_metacarpus"
+      ]
+    },
+    {
+      "b": "Phalanx",
+      "k": "anatomie",
+      "r": [
+        "roentgen"
+      ],
+      "u": [
+        "Fingerglied",
+        "Zehenglied"
+      ],
+      "q": [
+        "katalog",
+        "dc_phalanx"
+      ]
+    },
+    {
+      "b": "Femur",
+      "k": "anatomie",
+      "r": [
+        "roentgen"
+      ],
+      "u": [
+        "Oberschenkelknochen"
+      ],
+      "q": [
+        "dc_femur"
+      ]
+    },
+    {
+      "b": "Patella",
+      "k": "anatomie",
+      "r": [
+        "roentgen",
+        "mrt"
+      ],
+      "u": [
+        "Kniescheibe"
+      ],
+      "q": [
+        "katalog",
+        "dc_patella"
+      ]
+    },
+    {
+      "b": "Tibia",
+      "k": "anatomie",
+      "r": [
+        "roentgen"
+      ],
+      "u": [
+        "Schienbein"
+      ],
+      "q": [
+        "katalog",
+        "dc_tibia"
+      ]
+    },
+    {
+      "b": "Fibula",
+      "k": "anatomie",
+      "r": [
+        "roentgen"
+      ],
+      "u": [
+        "Wadenbein"
+      ],
+      "q": [
+        "dc_fibula"
+      ]
+    },
+    {
+      "b": "Calcaneus",
+      "k": "anatomie",
+      "r": [
+        "roentgen"
+      ],
+      "u": [
+        "Fersenbein"
+      ],
+      "q": [
+        "katalog",
+        "dc_calcaneus"
+      ]
+    },
+    {
+      "b": "Talus",
+      "k": "anatomie",
+      "r": [
+        "roentgen"
+      ],
+      "u": [
+        "Sprungbein"
+      ],
+      "q": [
+        "katalog",
+        "dc_talus"
+      ]
+    },
+    {
+      "b": "Os metatarsale",
+      "k": "anatomie",
+      "r": [
+        "roentgen"
+      ],
+      "u": [
+        "Mittelfußknochen"
+      ],
+      "q": [
+        "katalog",
+        "dc_os_metatarsale"
+      ]
+    },
+    {
+      "b": "Hallux valgus",
+      "k": "befund",
+      "r": [
+        "roentgen"
+      ],
+      "u": [
+        "Ballenzeh",
+        "Ballen"
+      ],
+      "q": [
+        "katalog",
+        "dc_hallux_valgus"
+      ]
+    },
+    {
+      "b": "Kalkaneussporn",
+      "k": "befund",
+      "r": [
+        "roentgen"
+      ],
+      "u": [
+        "Fersensporn"
+      ],
+      "q": [
+        "katalog",
+        "dc_kalkaneussporn"
+      ]
+    },
+    {
+      "b": "Gicht",
+      "k": "erkrankung",
+      "r": [
+        "roentgen",
+        "ct"
+      ],
+      "u": [
+        "Gichtknoten",
+        "Harnsäure"
+      ],
+      "q": [
+        "dc_gicht"
+      ]
+    },
+    {
+      "b": "Rheumatoide Arthritis",
+      "k": "erkrankung",
+      "r": [
+        "roentgen",
+        "mrt",
+        "sono"
+      ],
+      "u": [
+        "Rheuma"
+      ],
+      "a": [
+        "RA"
+      ],
+      "q": [
+        "dc_rheumatoide_arthritis"
+      ]
+    },
+    {
+      "b": "Erosion",
+      "k": "befund",
+      "r": [
+        "roentgen",
+        "mrt"
+      ],
+      "u": [
+        "Usur",
+        "Knochenerosion"
+      ],
+      "q": [
+        "dc_erosion"
+      ]
+    },
+    {
+      "b": "Ganzbeinstandaufnahme",
+      "k": "diagnostik",
+      "r": [
+        "roentgen"
+      ],
+      "u": [
+        "Ganzbeinaufnahme",
+        "Beinachse",
+        "Ganzbein"
+      ],
+      "q": [
+        "dc_ganzbeinaufnahme"
+      ]
+    },
+    {
+      "b": "Defäkographie",
+      "k": "diagnostik",
+      "r": [
+        "mrt"
+      ],
+      "u": [
+        "MR-Defäkographie"
+      ],
+      "q": [
+        "katalog",
+        "dc_defakographie"
+      ]
+    },
+    {
+      "b": "Kleines Becken",
+      "k": "anatomie",
+      "r": [
+        "mrt"
+      ],
+      "u": [
+        "Becken",
+        "Unterleib"
+      ],
+      "q": [
+        "katalog",
+        "dc_kleines_becken"
+      ]
+    },
+    {
+      "b": "Rektumkarzinom",
+      "k": "erkrankung",
+      "r": [
+        "mrt"
+      ],
+      "u": [
+        "Enddarmkrebs"
+      ],
+      "q": [
+        "katalog",
+        "dc_rektumkarzinom"
+      ]
+    },
+    {
+      "b": "Endometriose",
+      "k": "erkrankung",
+      "r": [
+        "mrt"
+      ],
+      "u": [],
+      "q": [
+        "katalog",
+        "dc_endometriose"
+      ]
+    },
+    {
+      "b": "Ovar",
+      "k": "anatomie",
+      "r": [
+        "mrt",
+        "sono"
+      ],
+      "u": [
+        "Eierstock"
+      ],
+      "q": [
+        "katalog",
+        "dc_ovar"
+      ]
+    },
+    {
+      "b": "Prostatakarzinom",
+      "k": "erkrankung",
+      "r": [
+        "mrt"
+      ],
+      "u": [
+        "Prostatakrebs"
+      ],
+      "q": [
+        "dc_prostatakarzinom"
+      ]
+    },
+    {
+      "b": "PI-RADS",
+      "k": "befund",
+      "r": [
+        "mrt"
+      ],
+      "u": [
+        "PIRADS"
+      ],
+      "a": [
+        "PI-RADS"
+      ],
+      "q": [
+        "dc_pi_rads"
+      ]
+    },
+    {
+      "b": "Leberfibrose",
+      "k": "befund",
+      "r": [
+        "sono"
+      ],
+      "u": [
+        "Vernarbung der Leber"
+      ],
+      "q": [
+        "dc_leberfibrose"
+      ]
+    },
+    {
+      "b": "Elastographie",
+      "k": "diagnostik",
+      "r": [
+        "sono"
+      ],
+      "u": [
+        "Elastografie",
+        "Fibroscan",
+        "Scherwellen"
+      ],
+      "q": [
+        "dc_transiente_elastographie",
+        "wiki_elasto"
+      ]
+    },
+    {
+      "b": "Echokardiographie",
+      "k": "diagnostik",
+      "r": [
+        "sono"
+      ],
+      "u": [
+        "Herzultraschall",
+        "Echo"
+      ],
+      "q": [
+        "dc_echokardiographie"
+      ]
+    },
+    {
+      "b": "Apparent Diffusion Coefficient",
+      "k": "abkuerzung",
+      "r": [
+        "mrt"
+      ],
+      "u": [
+        "ADC-Karte",
+        "ADC"
+      ],
+      "a": [
+        "ADC"
+      ],
+      "q": [
+        "dc_apparent_diffusion_coefficient"
+      ]
+    },
+    {
+      "b": "Intravenös",
+      "k": "abkuerzung",
+      "r": [
+        "km"
+      ],
+      "u": [
+        "i.v.",
+        "in die Vene",
+        "über die Vene"
+      ],
+      "a": [
+        "i.v."
+      ],
+      "q": [
+        "dc_i_v"
+      ]
+    },
+    {
+      "b": "Röntgen-Knie",
+      "k": "diagnostik",
+      "r": [
+        "roentgen"
+      ],
+      "u": [
+        "Knie röntgen",
+        "Röntgen vom Knie"
+      ],
+      "q": [
+        "katalog",
+        "dc_rontgen"
+      ]
+    },
+    {
+      "b": "Röntgen-Wirbelsäule",
+      "k": "diagnostik",
+      "r": [
+        "roentgen"
+      ],
+      "u": [
+        "Rücken röntgen",
+        "LWS in zwei Ebenen",
+        "HWS in zwei Ebenen"
+      ],
+      "q": [
+        "katalog",
+        "dc_rontgen"
+      ]
+    },
+    {
+      "b": "Röntgen-Hand",
+      "k": "diagnostik",
+      "r": [
+        "roentgen"
+      ],
+      "u": [
+        "Hand röntgen",
+        "Handgelenk röntgen"
+      ],
+      "q": [
+        "katalog",
+        "dc_rontgen"
+      ]
+    },
+    {
+      "b": "Röntgen-Fuß",
+      "k": "diagnostik",
+      "r": [
+        "roentgen"
+      ],
+      "u": [
+        "Fuß röntgen",
+        "Sprunggelenk röntgen"
+      ],
+      "q": [
+        "katalog",
+        "dc_rontgen"
+      ]
+    },
+    {
+      "b": "Röntgen-Schulter",
+      "k": "diagnostik",
+      "r": [
+        "roentgen"
+      ],
+      "u": [
+        "Schulter röntgen"
+      ],
+      "q": [
+        "katalog",
+        "dc_rontgen"
+      ]
+    },
+    {
+      "b": "Röntgen-Becken",
+      "k": "diagnostik",
+      "r": [
+        "roentgen"
+      ],
+      "u": [
+        "Beckenübersicht",
+        "Becken röntgen",
+        "Hüfte röntgen"
+      ],
+      "a": [
+        "BÜS"
+      ],
+      "q": [
+        "katalog",
+        "dc_rontgen"
+      ]
+    },
+    {
+      "b": "CT-Thorax",
+      "k": "diagnostik",
+      "r": [
+        "ct"
+      ],
+      "u": [
+        "CT von der Lunge",
+        "Lungen-CT",
+        "CT Brustkorb"
+      ],
+      "q": [
+        "katalog",
+        "dc_computertomographie"
+      ]
+    },
+    {
+      "b": "CT-Schädel",
+      "k": "diagnostik",
+      "r": [
+        "ct"
+      ],
+      "u": [
+        "Kopf-CT",
+        "CCT",
+        "Schädel-CT"
+      ],
+      "a": [
+        "CCT"
+      ],
+      "q": [
+        "katalog",
+        "dc_cct"
+      ]
+    },
+    {
+      "b": "CT-Wirbelsäule",
+      "k": "diagnostik",
+      "r": [
+        "ct"
+      ],
+      "u": [
+        "CT vom Rücken",
+        "CT LWS",
+        "CT HWS"
+      ],
+      "q": [
+        "katalog",
+        "dc_computertomographie"
+      ]
+    },
+    {
+      "b": "CT-Polytrauma",
+      "k": "diagnostik",
+      "r": [
+        "ct"
+      ],
+      "u": [
+        "Ganzkörper-CT",
+        "Schockraum-CT",
+        "Traumaspirale"
+      ],
+      "q": [
+        "katalog",
+        "dc_traumaspirale"
+      ]
+    },
+    {
+      "b": "MRT-Knie",
+      "k": "diagnostik",
+      "r": [
+        "mrt"
+      ],
+      "u": [
+        "Kernspin vom Knie",
+        "Knie-MRT"
+      ],
+      "q": [
+        "katalog",
+        "dc_magnetresonanztomographie"
+      ]
+    },
+    {
+      "b": "MRT-Wirbelsäule",
+      "k": "diagnostik",
+      "r": [
+        "mrt"
+      ],
+      "u": [
+        "Kernspin vom Rücken",
+        "MRT LWS",
+        "MRT HWS"
+      ],
+      "q": [
+        "katalog",
+        "dc_magnetresonanztomographie"
+      ]
+    },
+    {
+      "b": "MRT-Schädel",
+      "k": "diagnostik",
+      "r": [
+        "mrt"
+      ],
+      "u": [
+        "Kopf-MRT",
+        "cMRT",
+        "MRT vom Kopf"
+      ],
+      "a": [
+        "cMRT"
+      ],
+      "q": [
+        "katalog",
+        "dc_magnetresonanztomographie"
+      ]
+    },
+    {
+      "b": "MRT-Schulter",
+      "k": "diagnostik",
+      "r": [
+        "mrt"
+      ],
+      "u": [
+        "Kernspin der Schulter",
+        "Schulter-MRT"
+      ],
+      "q": [
+        "katalog",
+        "dc_magnetresonanztomographie"
+      ]
+    },
+    {
+      "b": "MRT-Becken",
+      "k": "diagnostik",
+      "r": [
+        "mrt"
+      ],
+      "u": [
+        "MRT kleines Becken",
+        "Becken-MRT"
+      ],
+      "q": [
+        "katalog",
+        "dc_magnetresonanztomographie"
+      ]
+    },
+    {
+      "b": "MRT-Hand",
+      "k": "diagnostik",
+      "r": [
+        "mrt"
+      ],
+      "u": [
+        "Handgelenk-MRT",
+        "MRT vom Handgelenk"
+      ],
+      "q": [
+        "katalog",
+        "dc_magnetresonanztomographie"
+      ]
+    },
+    {
+      "b": "Mammographie-Diagnostik",
+      "k": "diagnostik",
+      "r": [
+        "mammo"
+      ],
+      "u": [
+        "kurative Mammographie",
+        "Abklärungsmammographie",
+        "Knoten abklären"
+      ],
+      "q": [
+        "katalog",
+        "dc_mammographie"
+      ]
+    },
+    {
+      "b": "Mammographie mit Sonographie",
+      "k": "diagnostik",
+      "r": [
+        "mammo",
+        "sono"
+      ],
+      "u": [
+        "Mammo plus Ultraschall",
+        "Mammographie und Brustultraschall"
+      ],
+      "q": [
+        "katalog",
+        "dc_mammasonographie"
+      ]
+    },
+    {
+      "b": "Sono-Abdomen",
+      "k": "diagnostik",
+      "r": [
+        "sono"
+      ],
+      "u": [
+        "Bauchultraschall",
+        "Ultraschall vom Bauch",
+        "Oberbauchsono"
+      ],
+      "q": [
+        "katalog",
+        "dc_sonografie"
+      ]
+    },
+    {
+      "b": "Sono-Halsgefäße",
+      "k": "diagnostik",
+      "r": [
+        "sono"
+      ],
+      "u": [
+        "Carotis-Doppler",
+        "Ultraschall der Halsschlagader",
+        "Karotis-Duplex"
+      ],
+      "q": [
+        "katalog",
+        "dc_duplexsonographie"
+      ]
+    },
+    {
+      "b": "Sono-Gelenke",
+      "k": "diagnostik",
+      "r": [
+        "sono"
+      ],
+      "u": [
+        "Gelenkultraschall",
+        "Schulter-Sono",
+        "Knie-Sono"
+      ],
+      "q": [
+        "katalog",
+        "dc_arthrosonographie"
+      ]
+    }
+  ],
+  "praxissprache": {
+    "hinweis": "So sprechen Radiologen im Gespräch und beim Befund. Das Sprachmodell soll die Kurzformen verstehen und richtig ausschreiben.",
+    "regeln": [
+      "Untersuchungen werden als Modalität plus Region gesprochen: „CT Thorax“, „MRT LWS“, „Rö Knie in zwei Ebenen“, „Mammo“, „Sono Abdomen“.",
+      "Kontrastmittel wird als „KM“ oder „mit/ohne Kontrast“ gesprochen; „nativ“ = ohne Kontrastmittel.",
+      "Klassifikationen werden mit Zahl gesprochen: BI-RADS 0–6, ACR A–D, TIRADS, PI-RADS. Zahl, Seite und Messwerte (mm, HU, T-Wert) nie ergänzen oder raten.",
+      "MRT-Sequenzen werden als Kürzel gesprochen: T1, T2, STIR, FLAIR, DWI, ADC; „hyperintens/hypointens“ = signalreich/signalarm.",
+      "Projektionen und Ebenen: p.a., a.p., seitlich; axial, koronar, sagittal."
+    ],
+    "pruefaelle": [
+      {
+        "gesagt": "CT Thorax mit KM, LE ausgeschlossen",
+        "gemeint": "Computertomographie des Brustkorbs mit Kontrastmittel; Lungenembolie ausgeschlossen"
+      },
+      {
+        "gesagt": "MRT LWS, Protrusion L vier fünf, Neuroforamen frei",
+        "gemeint": "MRT der Lendenwirbelsäule: Bandscheibenvorwölbung im Segment L4/L5, Nervenaustrittsöffnungen nicht eingeengt"
+      },
+      {
+        "gesagt": "Mammo BI-RADS zwei, ACR C",
+        "gemeint": "Mammographie: gutartiger Befund (BI-RADS 2), Brustdichte ACR C"
+      },
+      {
+        "gesagt": "Sono Schilddrüse, Knoten links, TIRADS drei",
+        "gemeint": "Schilddrüsenultraschall: Knoten im linken Lappen, Einstufung TIRADS 3"
+      },
+      {
+        "gesagt": "Rö Thorax p.a. und seitlich, Randwinkel frei",
+        "gemeint": "Röntgen des Brustkorbs von hinten nach vorne und seitlich; Zwerchfell-Rippen-Winkel frei, kein Erguss"
+      },
+      {
+        "gesagt": "DXA, T-Score minus zwei Komma sieben an der LWS",
+        "gemeint": "Knochendichtemessung: T-Wert −2,7 an der Lendenwirbelsäule"
+      },
+      {
+        "gesagt": "cMRT, keine Diffusionsstörung, keine ICB",
+        "gemeint": "MRT des Schädels: keine Diffusionsrestriktion (DWI), keine intrazerebrale Blutung"
+      },
+      {
+        "gesagt": "STIR hyperintens, Knochenmarködem medialer Femurkondylus",
+        "gemeint": "in der STIR-Sequenz signalreich: Knochenmarködem am inneren Oberschenkelknorren"
+      },
+      {
+        "gesagt": "vor dem KM brauch ich Krea und TSH",
+        "gemeint": "vor jodhaltigem Kontrastmittel Kreatinin (Nierenfunktion) und TSH (Schilddrüse) bestimmen"
+      },
+      {
+        "gesagt": "Milchglas beidseits basal",
+        "gemeint": "Milchglastrübungen in beiden Lungenunterfeldern"
+      },
+      {
+        "gesagt": "Dichte um null HU, also Zyste",
+        "gemeint": "Dichte um 0 Hounsfield-Einheiten (flüssigkeitsäquivalent), vereinbar mit Zyste"
+      },
+      {
+        "gesagt": "Mammo plus Sono, dann ggf. Stanze",
+        "gemeint": "Mammographie mit Ultraschall der Brust, bei Bedarf anschließend Stanzbiopsie"
+      },
+      {
+        "gesagt": "Nativ-CT Schädel, Mittellinie nicht verlagert",
+        "gemeint": "Computertomographie des Schädels ohne Kontrastmittel; keine Mittellinienverlagerung"
+      }
+    ]
+  }
+}

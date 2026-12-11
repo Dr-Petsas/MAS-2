@@ -1,0 +1,6371 @@
+{
+  "specialtyKey": "gynaekologie",
+  "specialtyNameDe": "Gynäkologie und Geburtshilfe",
+  "version": 1,
+  "stand": "2026-12-09",
+  "hinweis": "Erster Stand. Einträge aus den genannten Quellen zusammengestellt; fachliche Durchsicht durch eine Frauenärztin/einen Frauenarzt steht aus. Keine Gebühren, keine Abrechnungspositionen, keine Dosierungen. Handelsnamen nur als Erkennungshilfe.",
+  "quellen": {
+    "katalog": {
+      "titel": "Pickadoc Fachkatalog Gynäkologie (Besuchsgründe)",
+      "url": "docgendaweb/functions/src/data/landingpages-catalog/gynaekologie.json"
+    },
+    "doccheck_gyn": {
+      "titel": "DocCheck Flexikon, Kategorie Gynäkologie (rund 1.170 Artikel)",
+      "url": "https://flexikon.doccheck.com/de/Kategorie:Gyn%C3%A4kologie"
+    },
+    "doccheck": {
+      "titel": "DocCheck Flexikon, Einzelartikel zum jeweiligen Fachbegriff bzw. Wirkstoff (mit Handelsnamen)",
+      "url": "https://flexikon.doccheck.com/de/"
+    },
+    "doccheck_mutterpass": {
+      "titel": "DocCheck Flexikon, Mutterpass",
+      "url": "https://flexikon.doccheck.com/de/Mutterpass"
+    },
+    "doccheck_muenchen3": {
+      "titel": "DocCheck Flexikon, Münchner Nomenklatur III",
+      "url": "https://flexikon.doccheck.com/de/M%C3%BCnchner_Nomenklatur_III"
+    },
+    "gba_mutterpass": {
+      "titel": "G-BA, Mutterpass (Muster, Stand 2020)",
+      "url": "https://www.g-ba.de/downloads/83-691-594/2020-02-20_G-BA_Mutterpass_web.pdf"
+    },
+    "desired_mutterpass": {
+      "titel": "desired.de, Was steht im Mutterpass? Die wichtigsten Abkürzungen",
+      "url": "https://www.desired.de/eltern-kind/was-steht-im-mutterpass-die-wichtigsten-abkuerzungen-und-daten--01HF6PBDSNECWNQJQQN0RQHAH9"
+    },
+    "wikibooks_ss": {
+      "titel": "Wikibooks, Babybuch: Schwangerschaft",
+      "url": "https://de.wikibooks.org/wiki/Babybuch:_Schwangerschaft"
+    },
+    "amboss_ssvorsorge": {
+      "titel": "AMBOSS, Vorsorgeuntersuchungen in der Schwangerschaft",
+      "url": "https://www.amboss.com/de/wissen/Vorsorgeuntersuchungen_in_der_Schwangerschaft"
+    },
+    "tk_mutterpass": {
+      "titel": "Techniker Krankenkasse, Der Mutterpass",
+      "url": "https://www.tk.de/techniker/gesundheit-und-medizin/schwangerschaft-und-geburt/schwangerenvorsorge/der-mutterpass-2009440"
+    },
+    "tue_pap": {
+      "titel": "Universitätsklinikum Tübingen, Pap-Tabelle (Befundgruppen mit Empfehlung)",
+      "url": "https://www.medizin.uni-tuebingen.de/files/view/dw4N3LmVAKjBywKga2bj5o90/Pap-Tabelle.pdf"
+    },
+    "au_pap_hpv": {
+      "titel": "Apotheken Umschau, Gebärmutterhalskrebs früh erkennen: Ablauf von Pap- und HPV-Test",
+      "url": "https://www.apotheken-umschau.de/krankheiten-symptome/krebs/gebaermutterhalskrebs-frueh-erkennen-vorsorge-ablauf-von-pap-und-hpv-test-772315.html"
+    },
+    "aok_kolposkopie": {
+      "titel": "AOK, Kolposkopie: Ablauf und Bedeutung der Scheidenspiegelung",
+      "url": "https://www.aok.de/pk/magazin/koerper-psyche/krebs/kolposkopie-ablauf-und-bedeutung-der-scheidenspiegelung/"
+    },
+    "msd_verhuetung": {
+      "titel": "MSD Manual (Ausgabe für Patienten), Übersicht über Empfängnisverhütung",
+      "url": "https://www.msdmanuals.com/de/heim/gesundheitsprobleme-von-frauen/familienplanung/übersicht-über-empfängnisverhütung"
+    },
+    "msd_endometriose": {
+      "titel": "MSD Manual (Ausgabe für Patienten), Endometriose",
+      "url": "https://www.msdmanuals.com/de/heim/kurzinformationen-gesundheitsprobleme-von-frauen/endometriose/endometriose"
+    },
+    "gesund_wechseljahre": {
+      "titel": "gesund.bund.de, Wechseljahre",
+      "url": "https://gesund.bund.de/wechseljahre"
+    },
+    "dak_hrt": {
+      "titel": "DAK, Hormonersatztherapie in den Wechseljahren",
+      "url": "https://www.dak.de/dak/gesundheit/erkrankungen/frauengesundheit/wechseljahre-special/hormonersatztherapie_65290"
+    }
+  },
+  "bereiche": {
+    "vorsorge": "Vorsorge",
+    "schwangerschaft": "Schwangerschaft und Geburtshilfe",
+    "kinderwunsch": "Kinderwunsch",
+    "verhuetung": "Verhütung",
+    "endometriose": "Endometriose und Zyklus",
+    "wechseljahre": "Wechseljahre",
+    "infektionen": "Infektionen",
+    "teenager": "Teenager",
+    "eingriffe": "Eingriffe",
+    "brust": "Brust",
+    "allg": "Allgemein, Anatomie und Anamnese"
+  },
+  "eintraege": [
+    {
+      "b": "Uterus",
+      "k": "anatomie",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "Gebärmutter"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Cervix uteri",
+      "k": "anatomie",
+      "r": [
+        "allg",
+        "vorsorge"
+      ],
+      "u": [
+        "Gebärmutterhals",
+        "Zervix"
+      ],
+      "a": [
+        "Cx"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Portio",
+      "k": "anatomie",
+      "r": [
+        "allg",
+        "vorsorge"
+      ],
+      "u": [
+        "Portio vaginalis",
+        "äußerer Muttermund"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Muttermund",
+      "k": "anatomie",
+      "r": [
+        "allg",
+        "schwangerschaft"
+      ],
+      "u": [
+        "MuMu",
+        "äußerer Muttermund",
+        "innerer Muttermund"
+      ],
+      "q": [
+        "doccheck_gyn",
+        "desired_mutterpass"
+      ]
+    },
+    {
+      "b": "Vagina",
+      "k": "anatomie",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "Scheide"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Vulva",
+      "k": "anatomie",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "äußeres Genital",
+        "Scham"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Labien",
+      "k": "anatomie",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "Schamlippen",
+        "innere Schamlippen",
+        "äußere Schamlippen"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Ovar",
+      "k": "anatomie",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "Eierstock",
+        "Eierstöcke"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Eileiter",
+      "k": "anatomie",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "Tube",
+        "Tuben",
+        "Tuba uterina"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Adnexe",
+      "k": "anatomie",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "Eierstöcke und Eileiter",
+        "Anhangsgebilde"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Endometrium",
+      "k": "anatomie",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "Gebärmutterschleimhaut",
+        "Schleimhaut"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Myometrium",
+      "k": "anatomie",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "Gebärmuttermuskulatur"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Cavum uteri",
+      "k": "anatomie",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "Gebärmutterhöhle"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Fundus uteri",
+      "k": "anatomie",
+      "r": [
+        "allg",
+        "schwangerschaft"
+      ],
+      "u": [
+        "Gebärmutterkuppe",
+        "Fundus"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Douglas-Raum",
+      "k": "anatomie",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "Douglas",
+        "Excavatio rectouterina"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Introitus vaginae",
+      "k": "anatomie",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "Scheideneingang"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Hymen",
+      "k": "anatomie",
+      "r": [
+        "allg",
+        "teenager"
+      ],
+      "u": [
+        "Jungfernhäutchen"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Klitoris",
+      "k": "anatomie",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "Kitzler",
+        "Clitoris"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Perineum",
+      "k": "anatomie",
+      "r": [
+        "allg",
+        "schwangerschaft"
+      ],
+      "u": [
+        "Damm"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Beckenboden",
+      "k": "anatomie",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "Beckenbodenmuskulatur"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Mamma",
+      "k": "anatomie",
+      "r": [
+        "brust"
+      ],
+      "u": [
+        "Brust",
+        "Brustdrüse"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Mamille",
+      "k": "anatomie",
+      "r": [
+        "brust"
+      ],
+      "u": [
+        "Brustwarze",
+        "Brustwarzenhof",
+        "Areola"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Axilla",
+      "k": "anatomie",
+      "r": [
+        "brust"
+      ],
+      "u": [
+        "Achselhöhle",
+        "Achsel"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Corpus luteum",
+      "k": "physiologie",
+      "r": [
+        "kinderwunsch",
+        "allg"
+      ],
+      "u": [
+        "Gelbkörper"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Ovarialfollikel",
+      "k": "physiologie",
+      "r": [
+        "kinderwunsch"
+      ],
+      "u": [
+        "Follikel",
+        "Eibläschen"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Plazenta",
+      "k": "anatomie",
+      "r": [
+        "schwangerschaft"
+      ],
+      "u": [
+        "Mutterkuchen",
+        "Nachgeburt"
+      ],
+      "q": [
+        "doccheck",
+        "desired_mutterpass"
+      ]
+    },
+    {
+      "b": "Nabelschnur",
+      "k": "anatomie",
+      "r": [
+        "schwangerschaft"
+      ],
+      "u": [
+        "Nabelschnurumschlingung"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Fruchtwasser",
+      "k": "anatomie",
+      "r": [
+        "schwangerschaft"
+      ],
+      "u": [
+        "Fruchtwassermenge"
+      ],
+      "q": [
+        "doccheck",
+        "desired_mutterpass"
+      ]
+    },
+    {
+      "b": "Fruchtblase",
+      "k": "anatomie",
+      "r": [
+        "schwangerschaft"
+      ],
+      "u": [
+        "Fruchtsack"
+      ],
+      "a": [
+        "FS"
+      ],
+      "q": [
+        "desired_mutterpass"
+      ]
+    },
+    {
+      "b": "Menstruation",
+      "k": "physiologie",
+      "r": [
+        "endometriose",
+        "allg"
+      ],
+      "u": [
+        "Periode",
+        "Regel",
+        "Regelblutung",
+        "Tage",
+        "die Tage",
+        "Blutung"
+      ],
+      "a": [
+        "Mens"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Menstruationszyklus",
+      "k": "physiologie",
+      "r": [
+        "endometriose",
+        "allg"
+      ],
+      "u": [
+        "Zyklus",
+        "Zykluslänge",
+        "Zyklustag"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Letzte Periode",
+      "k": "physiologie",
+      "r": [
+        "schwangerschaft",
+        "allg"
+      ],
+      "u": [
+        "letzte Regel",
+        "erster Tag der letzten Periode"
+      ],
+      "a": [
+        "LP"
+      ],
+      "q": [
+        "gba_mutterpass",
+        "wikibooks_ss"
+      ]
+    },
+    {
+      "b": "Ovulation",
+      "k": "physiologie",
+      "r": [
+        "kinderwunsch",
+        "verhuetung"
+      ],
+      "u": [
+        "Eisprung"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Menarche",
+      "k": "physiologie",
+      "r": [
+        "teenager"
+      ],
+      "u": [
+        "erste Regel",
+        "erste Periode",
+        "erste Blutung"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Thelarche",
+      "k": "physiologie",
+      "r": [
+        "teenager"
+      ],
+      "u": [
+        "Brustentwicklung"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Tanner-Stadium",
+      "k": "befund",
+      "r": [
+        "teenager"
+      ],
+      "u": [
+        "Pubertätsstadium"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Pubertas tarda",
+      "k": "erkrankung",
+      "r": [
+        "teenager"
+      ],
+      "u": [
+        "verspätete Pubertät"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Klimakterium",
+      "k": "physiologie",
+      "r": [
+        "wechseljahre"
+      ],
+      "u": [
+        "Wechseljahre",
+        "Wechsel"
+      ],
+      "q": [
+        "doccheck_gyn",
+        "gesund_wechseljahre"
+      ]
+    },
+    {
+      "b": "Perimenopause",
+      "k": "physiologie",
+      "r": [
+        "wechseljahre"
+      ],
+      "u": [
+        "Übergangsphase",
+        "Beginn der Wechseljahre"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Menopause",
+      "k": "physiologie",
+      "r": [
+        "wechseljahre"
+      ],
+      "u": [
+        "letzte Regelblutung"
+      ],
+      "q": [
+        "doccheck_gyn",
+        "gesund_wechseljahre"
+      ]
+    },
+    {
+      "b": "Postmenopause",
+      "k": "physiologie",
+      "r": [
+        "wechseljahre"
+      ],
+      "u": [
+        "nach den Wechseljahren",
+        "postmenopausal"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Fluor genitalis",
+      "k": "symptom",
+      "r": [
+        "infektionen"
+      ],
+      "u": [
+        "Ausfluss",
+        "Scheidenausfluss",
+        "Weißfluss",
+        "Fluor albus"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Zervixschleim",
+      "k": "physiologie",
+      "r": [
+        "kinderwunsch",
+        "verhuetung"
+      ],
+      "u": [
+        "Spinnbarkeit",
+        "Schleim"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Gravida",
+      "k": "abkuerzung",
+      "r": [
+        "schwangerschaft",
+        "allg"
+      ],
+      "u": [
+        "Anzahl der Schwangerschaften",
+        "erste Schwangerschaft",
+        "zweite Schwangerschaft"
+      ],
+      "a": [
+        "G",
+        "G1",
+        "G2"
+      ],
+      "q": [
+        "desired_mutterpass"
+      ]
+    },
+    {
+      "b": "Para",
+      "k": "abkuerzung",
+      "r": [
+        "schwangerschaft",
+        "allg"
+      ],
+      "u": [
+        "Anzahl der Geburten"
+      ],
+      "a": [
+        "P",
+        "P0",
+        "P1"
+      ],
+      "q": [
+        "desired_mutterpass"
+      ]
+    },
+    {
+      "b": "Primigravida",
+      "k": "befund",
+      "r": [
+        "schwangerschaft"
+      ],
+      "u": [
+        "Erstschwangere"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Nullipara",
+      "k": "befund",
+      "r": [
+        "schwangerschaft"
+      ],
+      "u": [
+        "noch kein Kind geboren"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Primipara",
+      "k": "befund",
+      "r": [
+        "schwangerschaft"
+      ],
+      "u": [
+        "Erstgebärende"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Multipara",
+      "k": "befund",
+      "r": [
+        "schwangerschaft"
+      ],
+      "u": [
+        "Mehrgebärende"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Zustand nach",
+      "k": "abkuerzung",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "Zustand nach Kaiserschnitt",
+        "Zustand nach Konisation"
+      ],
+      "a": [
+        "Z.n."
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "ohne Befund",
+      "k": "abkuerzung",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "unauffällig",
+        "alles in Ordnung"
+      ],
+      "a": [
+        "o.B."
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Estradiol",
+      "k": "diagnostik",
+      "r": [
+        "kinderwunsch",
+        "wechseljahre"
+      ],
+      "u": [
+        "Östrogen",
+        "Östradiol"
+      ],
+      "a": [
+        "E2"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Progesteron",
+      "k": "diagnostik",
+      "r": [
+        "kinderwunsch",
+        "schwangerschaft"
+      ],
+      "u": [
+        "Gelbkörperhormon"
+      ],
+      "a": [
+        "P4"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Follikelstimulierendes Hormon",
+      "k": "diagnostik",
+      "r": [
+        "kinderwunsch",
+        "wechseljahre"
+      ],
+      "u": [
+        "FSH-Wert"
+      ],
+      "a": [
+        "FSH"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Luteinisierendes Hormon",
+      "k": "diagnostik",
+      "r": [
+        "kinderwunsch"
+      ],
+      "u": [
+        "LH-Wert",
+        "LH-Peak"
+      ],
+      "a": [
+        "LH"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "LH/FSH-Quotient",
+      "k": "diagnostik",
+      "r": [
+        "kinderwunsch"
+      ],
+      "u": [
+        "LH-FSH-Verhältnis"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Anti-Müller-Hormon",
+      "k": "diagnostik",
+      "r": [
+        "kinderwunsch"
+      ],
+      "u": [
+        "Eizellreserve",
+        "ovarielle Reserve"
+      ],
+      "a": [
+        "AMH"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Prolaktin",
+      "k": "diagnostik",
+      "r": [
+        "kinderwunsch",
+        "endometriose"
+      ],
+      "u": [
+        "Milchbildungshormon"
+      ],
+      "a": [
+        "PRL"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Humanes Choriongonadotropin",
+      "k": "diagnostik",
+      "r": [
+        "schwangerschaft",
+        "kinderwunsch"
+      ],
+      "u": [
+        "Schwangerschaftshormon",
+        "Beta-hCG",
+        "hCG-Wert"
+      ],
+      "a": [
+        "hCG",
+        "β-hCG"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Hormonstatus",
+      "k": "diagnostik",
+      "r": [
+        "kinderwunsch",
+        "wechseljahre"
+      ],
+      "u": [
+        "Hormonstatus Besprechung",
+        "Hormonwerte",
+        "Hormonbestimmung",
+        "Hormonspiegel"
+      ],
+      "q": [
+        "katalog",
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Thyreoidea-stimulierendes Hormon",
+      "k": "diagnostik",
+      "r": [
+        "kinderwunsch",
+        "schwangerschaft"
+      ],
+      "u": [
+        "Schilddrüsenwert"
+      ],
+      "a": [
+        "TSH"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Testosteron",
+      "k": "diagnostik",
+      "r": [
+        "kinderwunsch"
+      ],
+      "u": [
+        "männliche Hormone",
+        "Androgene"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Cancer-Antigen 125",
+      "k": "diagnostik",
+      "r": [
+        "eingriffe"
+      ],
+      "u": [
+        "Tumormarker Eierstock"
+      ],
+      "a": [
+        "CA 125"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Cancer-Antigen 15-3",
+      "k": "diagnostik",
+      "r": [
+        "brust"
+      ],
+      "u": [
+        "Tumormarker Brust"
+      ],
+      "a": [
+        "CA 15-3"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "BRCA-Gen",
+      "k": "diagnostik",
+      "r": [
+        "brust",
+        "vorsorge"
+      ],
+      "u": [
+        "Brustkrebsgen",
+        "BRCA1",
+        "BRCA2",
+        "Gentest"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Krebsfrüherkennungsuntersuchung der Frau",
+      "k": "diagnostik",
+      "r": [
+        "vorsorge"
+      ],
+      "u": [
+        "Krebsvorsorge",
+        "Vorsorge",
+        "Vorsorgeuntersuchung",
+        "jährliche Untersuchung"
+      ],
+      "q": [
+        "katalog",
+        "au_pap_hpv"
+      ]
+    },
+    {
+      "b": "Gynäkologische Untersuchung",
+      "k": "diagnostik",
+      "r": [
+        "vorsorge",
+        "allg"
+      ],
+      "u": [
+        "Untersuchung auf dem Stuhl",
+        "Frauenarztuntersuchung"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Spekulumeinstellung",
+      "k": "diagnostik",
+      "r": [
+        "vorsorge"
+      ],
+      "u": [
+        "Spiegeleinstellung",
+        "Spiegel",
+        "Spekulum"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Bimanuelle Palpation",
+      "k": "diagnostik",
+      "r": [
+        "vorsorge"
+      ],
+      "u": [
+        "Tastuntersuchung",
+        "Abtasten",
+        "bimanuelle Untersuchung"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "PAP-Test",
+      "k": "diagnostik",
+      "r": [
+        "vorsorge"
+      ],
+      "u": [
+        "PAP / HPV-Abstrich",
+        "Pap-Abstrich",
+        "Krebsabstrich",
+        "Zellabstrich",
+        "Abstrich"
+      ],
+      "a": [
+        "Pap"
+      ],
+      "q": [
+        "katalog",
+        "doccheck_gyn",
+        "au_pap_hpv"
+      ]
+    },
+    {
+      "b": "Portioabstrich",
+      "k": "diagnostik",
+      "r": [
+        "vorsorge"
+      ],
+      "u": [
+        "Abstrich vom Muttermund",
+        "Zervixabstrich"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "HPV-Test",
+      "k": "diagnostik",
+      "r": [
+        "vorsorge"
+      ],
+      "u": [
+        "HPV-Abstrich",
+        "HPV-Testung",
+        "Humane Papillomviren"
+      ],
+      "a": [
+        "HPV",
+        "HR-HPV"
+      ],
+      "q": [
+        "katalog",
+        "au_pap_hpv"
+      ]
+    },
+    {
+      "b": "Ko-Testung",
+      "k": "diagnostik",
+      "r": [
+        "vorsorge"
+      ],
+      "u": [
+        "Kombiuntersuchung",
+        "Pap und HPV zusammen",
+        "Kombination aus Pap-Abstrich und HPV-Test"
+      ],
+      "q": [
+        "au_pap_hpv"
+      ]
+    },
+    {
+      "b": "Münchner Nomenklatur III",
+      "k": "befund",
+      "r": [
+        "vorsorge"
+      ],
+      "u": [
+        "Pap-Gruppe",
+        "Pap-Befund",
+        "Pap-Klassifikation"
+      ],
+      "a": [
+        "München III"
+      ],
+      "q": [
+        "doccheck_muenchen3",
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Pap 0",
+      "k": "befund",
+      "r": [
+        "vorsorge"
+      ],
+      "u": [
+        "unzureichendes Material",
+        "nicht beurteilbar"
+      ],
+      "a": [
+        "Pap 0"
+      ],
+      "q": [
+        "doccheck_muenchen3",
+        "tue_pap"
+      ]
+    },
+    {
+      "b": "Pap I",
+      "k": "befund",
+      "r": [
+        "vorsorge"
+      ],
+      "u": [
+        "unauffälliger Abstrich",
+        "Pap eins"
+      ],
+      "a": [
+        "Pap I"
+      ],
+      "q": [
+        "doccheck_muenchen3",
+        "tue_pap"
+      ]
+    },
+    {
+      "b": "Pap II-a",
+      "k": "befund",
+      "r": [
+        "vorsorge"
+      ],
+      "u": [
+        "Pap zwei a",
+        "unauffällig bei auffälliger Vorgeschichte"
+      ],
+      "a": [
+        "Pap II-a"
+      ],
+      "q": [
+        "doccheck_muenchen3",
+        "tue_pap"
+      ]
+    },
+    {
+      "b": "Pap II",
+      "k": "befund",
+      "r": [
+        "vorsorge"
+      ],
+      "u": [
+        "Pap zwei",
+        "leicht veränderte Zellen"
+      ],
+      "a": [
+        "Pap II-p",
+        "Pap II-g",
+        "Pap II-e"
+      ],
+      "q": [
+        "doccheck_muenchen3",
+        "tue_pap"
+      ]
+    },
+    {
+      "b": "Pap III",
+      "k": "befund",
+      "r": [
+        "vorsorge"
+      ],
+      "u": [
+        "Pap drei",
+        "unklarer Befund"
+      ],
+      "a": [
+        "Pap III-p",
+        "Pap III-g",
+        "Pap III-e",
+        "Pap III-x"
+      ],
+      "q": [
+        "doccheck_muenchen3",
+        "tue_pap"
+      ]
+    },
+    {
+      "b": "Pap IIID1",
+      "k": "befund",
+      "r": [
+        "vorsorge"
+      ],
+      "u": [
+        "Pap drei D eins",
+        "leichte Dysplasie"
+      ],
+      "a": [
+        "Pap IIID1"
+      ],
+      "q": [
+        "doccheck_muenchen3",
+        "tue_pap"
+      ]
+    },
+    {
+      "b": "Pap IIID2",
+      "k": "befund",
+      "r": [
+        "vorsorge"
+      ],
+      "u": [
+        "Pap drei D zwei",
+        "mittelgradige Dysplasie"
+      ],
+      "a": [
+        "Pap IIID2"
+      ],
+      "q": [
+        "doccheck_muenchen3",
+        "tue_pap"
+      ]
+    },
+    {
+      "b": "Pap IVa",
+      "k": "befund",
+      "r": [
+        "vorsorge"
+      ],
+      "u": [
+        "Pap vier a",
+        "schwere Dysplasie",
+        "Carcinoma in situ"
+      ],
+      "a": [
+        "Pap IVa-p",
+        "Pap IVa-g"
+      ],
+      "q": [
+        "doccheck_muenchen3",
+        "tue_pap"
+      ]
+    },
+    {
+      "b": "Pap IVb",
+      "k": "befund",
+      "r": [
+        "vorsorge"
+      ],
+      "u": [
+        "Pap vier b",
+        "Invasion nicht auszuschließen"
+      ],
+      "a": [
+        "Pap IVb-p",
+        "Pap IVb-g"
+      ],
+      "q": [
+        "doccheck_muenchen3",
+        "tue_pap"
+      ]
+    },
+    {
+      "b": "Pap V",
+      "k": "befund",
+      "r": [
+        "vorsorge"
+      ],
+      "u": [
+        "Pap fünf",
+        "Zellen eines invasiven Karzinoms"
+      ],
+      "a": [
+        "Pap V-p",
+        "Pap V-g",
+        "Pap V-e",
+        "Pap V-x"
+      ],
+      "q": [
+        "doccheck_muenchen3",
+        "tue_pap"
+      ]
+    },
+    {
+      "b": "Zervikale intraepitheliale Neoplasie",
+      "k": "befund",
+      "r": [
+        "vorsorge",
+        "eingriffe"
+      ],
+      "u": [
+        "Dysplasie",
+        "Krebsvorstufe",
+        "Zellveränderung am Muttermund"
+      ],
+      "a": [
+        "CIN 1",
+        "CIN 2",
+        "CIN 3",
+        "CIN"
+      ],
+      "q": [
+        "doccheck_muenchen3",
+        "tue_pap"
+      ]
+    },
+    {
+      "b": "Zervixkarzinom",
+      "k": "erkrankung",
+      "r": [
+        "vorsorge",
+        "eingriffe"
+      ],
+      "u": [
+        "Gebärmutterhalskrebs"
+      ],
+      "q": [
+        "doccheck_gyn",
+        "au_pap_hpv"
+      ]
+    },
+    {
+      "b": "Koilozytose",
+      "k": "befund",
+      "r": [
+        "vorsorge"
+      ],
+      "u": [
+        "HPV-typische Zellveränderung"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Papanicolaou-Färbung",
+      "k": "diagnostik",
+      "r": [
+        "vorsorge"
+      ],
+      "u": [
+        "Pap-Färbung"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Transvaginaler Ultraschall",
+      "k": "diagnostik",
+      "r": [
+        "vorsorge",
+        "schwangerschaft",
+        "kinderwunsch"
+      ],
+      "u": [
+        "Vaginalultraschall",
+        "Ultraschall über die Scheide",
+        "Vaginalsonografie",
+        "vaginaler Ultraschall"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Abdominalsonografie",
+      "k": "diagnostik",
+      "r": [
+        "schwangerschaft"
+      ],
+      "u": [
+        "Ultraschall über den Bauch",
+        "Bauchultraschall"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Gynäkologische Vorsorge in den Wechseljahren",
+      "k": "diagnostik",
+      "r": [
+        "vorsorge",
+        "wechseljahre"
+      ],
+      "u": [
+        "Krebsvorsorge Wechseljahre",
+        "Vorsorge nach der Menopause"
+      ],
+      "q": [
+        "katalog",
+        "gesund_wechseljahre"
+      ]
+    },
+    {
+      "b": "Postmenopausale Blutung",
+      "k": "symptom",
+      "r": [
+        "wechseljahre",
+        "vorsorge"
+      ],
+      "u": [
+        "Blutung nach den Wechseljahren",
+        "Blutung nach der Menopause"
+      ],
+      "a": [
+        "PMB"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Endometriumkarzinom",
+      "k": "erkrankung",
+      "r": [
+        "eingriffe",
+        "wechseljahre"
+      ],
+      "u": [
+        "Gebärmutterkrebs",
+        "Gebärmutterschleimhautkrebs",
+        "Korpuskarzinom"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Endometriumhyperplasie",
+      "k": "befund",
+      "r": [
+        "wechseljahre",
+        "eingriffe"
+      ],
+      "u": [
+        "verdickte Schleimhaut",
+        "hoch aufgebaute Schleimhaut"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Ovarialkarzinom",
+      "k": "erkrankung",
+      "r": [
+        "eingriffe"
+      ],
+      "u": [
+        "Eierstockkrebs"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Ovarialzyste",
+      "k": "erkrankung",
+      "r": [
+        "endometriose",
+        "eingriffe"
+      ],
+      "u": [
+        "Zyste am Eierstock",
+        "Eierstockzyste"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Funktionelle Ovarialzyste",
+      "k": "befund",
+      "r": [
+        "endometriose"
+      ],
+      "u": [
+        "Follikelzyste",
+        "Gelbkörperzyste",
+        "Corpus-luteum-Zyste"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Dermoidzyste",
+      "k": "erkrankung",
+      "r": [
+        "eingriffe"
+      ],
+      "u": [
+        "Dermoid",
+        "Teratom"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Adnextumor",
+      "k": "befund",
+      "r": [
+        "eingriffe"
+      ],
+      "u": [
+        "Raumforderung am Eierstock",
+        "Unterbauchtumor"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Uterus myomatosus",
+      "k": "erkrankung",
+      "r": [
+        "endometriose",
+        "eingriffe"
+      ],
+      "u": [
+        "Myom",
+        "Myome",
+        "Gebärmuttermyom",
+        "Muskelknoten"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Endometriumpolyp",
+      "k": "befund",
+      "r": [
+        "endometriose",
+        "eingriffe"
+      ],
+      "u": [
+        "Polyp",
+        "Schleimhautpolyp",
+        "Korpuspolyp"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Descensus uteri",
+      "k": "erkrankung",
+      "r": [
+        "allg",
+        "eingriffe"
+      ],
+      "u": [
+        "Gebärmuttersenkung",
+        "Senkung"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Prolaps uteri",
+      "k": "erkrankung",
+      "r": [
+        "allg",
+        "eingriffe"
+      ],
+      "u": [
+        "Gebärmuttervorfall",
+        "Vorfall"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Zystozele",
+      "k": "befund",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "Blasensenkung",
+        "Senkung der Blase"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Rektozele",
+      "k": "befund",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "Senkung des Enddarms"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Stressinkontinenz",
+      "k": "erkrankung",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "Belastungsinkontinenz",
+        "Urinverlust beim Husten",
+        "Blasenschwäche"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Pessar",
+      "k": "material",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "Ring",
+        "Würfelpessar",
+        "Ringpessar"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Beckenbodentraining",
+      "k": "behandlung",
+      "r": [
+        "allg",
+        "schwangerschaft"
+      ],
+      "u": [
+        "Beckenbodengymnastik",
+        "Rückbildungsgymnastik"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Lichen sclerosus vulvae",
+      "k": "erkrankung",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "Lichen",
+        "Lichen sclerosus"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Pruritus vulvae",
+      "k": "symptom",
+      "r": [
+        "infektionen"
+      ],
+      "u": [
+        "Juckreiz im Intimbereich",
+        "Juckreiz an der Scheide"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Bartholin-Zyste",
+      "k": "erkrankung",
+      "r": [
+        "infektionen",
+        "eingriffe"
+      ],
+      "u": [
+        "Bartholinzyste",
+        "Schwellung an der Schamlippe"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Bartholinitis",
+      "k": "erkrankung",
+      "r": [
+        "infektionen"
+      ],
+      "u": [
+        "Bartholin-Abszess",
+        "Entzündung der Bartholin-Drüse"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Dyspareunie",
+      "k": "symptom",
+      "r": [
+        "endometriose"
+      ],
+      "u": [
+        "Schmerzen beim Geschlechtsverkehr",
+        "Schmerzen beim Sex",
+        "Kohabitationsschmerz"
+      ],
+      "q": [
+        "doccheck_gyn",
+        "msd_endometriose"
+      ]
+    },
+    {
+      "b": "Mammasonografie",
+      "k": "diagnostik",
+      "r": [
+        "brust",
+        "vorsorge"
+      ],
+      "u": [
+        "Brustultraschall",
+        "Ultraschall der Brust",
+        "Mamma-Sono"
+      ],
+      "a": [
+        "Mamma-Sono"
+      ],
+      "q": [
+        "katalog",
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Mammografie",
+      "k": "diagnostik",
+      "r": [
+        "brust",
+        "vorsorge"
+      ],
+      "u": [
+        "Mammographie-Befundbesprechung",
+        "Mammographie",
+        "Mammo",
+        "Röntgen der Brust",
+        "Mammographie-Screening"
+      ],
+      "q": [
+        "katalog",
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "ACR-Klassifikation",
+      "k": "befund",
+      "r": [
+        "brust"
+      ],
+      "u": [
+        "Brustdichte",
+        "Dichte des Drüsengewebes"
+      ],
+      "a": [
+        "ACR 1",
+        "ACR 2",
+        "ACR 3",
+        "ACR 4"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "BI-RADS",
+      "k": "befund",
+      "r": [
+        "brust"
+      ],
+      "u": [
+        "BI-RADS-Kategorie"
+      ],
+      "a": [
+        "BI-RADS 1",
+        "BI-RADS 2",
+        "BI-RADS 3",
+        "BI-RADS 4",
+        "BI-RADS 5"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Digitale Brusttomosynthese",
+      "k": "diagnostik",
+      "r": [
+        "brust"
+      ],
+      "u": [
+        "Tomosynthese",
+        "3D-Mammographie"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Mammapalpation",
+      "k": "diagnostik",
+      "r": [
+        "brust",
+        "vorsorge"
+      ],
+      "u": [
+        "Abtasten der Brust",
+        "Tastuntersuchung der Brust",
+        "Brust abtasten"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Mammatumor",
+      "k": "befund",
+      "r": [
+        "brust",
+        "eingriffe"
+      ],
+      "u": [
+        "Knoten in der Brust",
+        "Knoten",
+        "Verhärtung in der Brust",
+        "Raumforderung"
+      ],
+      "q": [
+        "katalog",
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Mammakarzinom",
+      "k": "erkrankung",
+      "r": [
+        "brust"
+      ],
+      "u": [
+        "Brustkrebs",
+        "Mamma-Ca"
+      ],
+      "a": [
+        "Mamma-Ca"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Duktales Carcinoma in situ",
+      "k": "befund",
+      "r": [
+        "brust"
+      ],
+      "u": [
+        "Krebsvorstufe in der Brust"
+      ],
+      "a": [
+        "DCIS"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Fibroadenom der Mamma",
+      "k": "erkrankung",
+      "r": [
+        "brust"
+      ],
+      "u": [
+        "Fibroadenom",
+        "gutartiger Knoten"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Mastopathie",
+      "k": "erkrankung",
+      "r": [
+        "brust"
+      ],
+      "u": [
+        "knotige Brust",
+        "Zysten in der Brust"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Mastodynie",
+      "k": "symptom",
+      "r": [
+        "brust"
+      ],
+      "u": [
+        "Brustschmerzen",
+        "Spannen in der Brust",
+        "Brustspannen"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Mastitis",
+      "k": "erkrankung",
+      "r": [
+        "brust"
+      ],
+      "u": [
+        "Brustentzündung"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Mastitis puerperalis",
+      "k": "erkrankung",
+      "r": [
+        "brust",
+        "schwangerschaft"
+      ],
+      "u": [
+        "Brustentzündung in der Stillzeit",
+        "Milchstau mit Entzündung"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Galaktorrhoe",
+      "k": "symptom",
+      "r": [
+        "brust"
+      ],
+      "u": [
+        "Milchfluss aus der Brust",
+        "Absonderung aus der Brustwarze"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Mikrokalzifikation",
+      "k": "befund",
+      "r": [
+        "brust"
+      ],
+      "u": [
+        "Mikrokalk",
+        "Kalk in der Brust"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Stanzbiopsie der Brust",
+      "k": "diagnostik",
+      "r": [
+        "brust",
+        "eingriffe"
+      ],
+      "u": [
+        "Stanze",
+        "Gewebeprobe aus der Brust",
+        "Biopsie"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Brusterhaltende Therapie",
+      "k": "behandlung",
+      "r": [
+        "brust",
+        "eingriffe"
+      ],
+      "u": [
+        "brusterhaltende Operation"
+      ],
+      "a": [
+        "BET"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Lumpektomie",
+      "k": "behandlung",
+      "r": [
+        "brust",
+        "eingriffe"
+      ],
+      "u": [
+        "Knotenentfernung"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Mastektomie",
+      "k": "behandlung",
+      "r": [
+        "brust",
+        "eingriffe"
+      ],
+      "u": [
+        "Brustentfernung",
+        "Brustamputation",
+        "Ablatio mammae"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Sentinel-Lymphonodektomie",
+      "k": "behandlung",
+      "r": [
+        "brust",
+        "eingriffe"
+      ],
+      "u": [
+        "Wächterlymphknoten-Entfernung",
+        "Sentinel"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "HER2/neu",
+      "k": "befund",
+      "r": [
+        "brust"
+      ],
+      "u": [
+        "HER2-Status",
+        "HER2-positiv",
+        "HER2-negativ"
+      ],
+      "a": [
+        "HER2"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Tamoxifen",
+      "k": "medikament",
+      "r": [
+        "brust"
+      ],
+      "u": [
+        "Antihormontherapie",
+        "Nolvadex"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Aromatasehemmer",
+      "k": "medikament",
+      "r": [
+        "brust"
+      ],
+      "u": [
+        "Antihormontherapie",
+        "Letrozol",
+        "Anastrozol",
+        "Exemestan"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Schwangerschaftstest",
+      "k": "diagnostik",
+      "r": [
+        "schwangerschaft"
+      ],
+      "u": [
+        "SS-Test",
+        "Urintest",
+        "Bluttest auf Schwangerschaft"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Erstuntersuchung in der Schwangerschaft",
+      "k": "diagnostik",
+      "r": [
+        "schwangerschaft"
+      ],
+      "u": [
+        "Schwangerschaft Ersttermin",
+        "Feststellung der Schwangerschaft",
+        "Schwangerschaftsfeststellung"
+      ],
+      "q": [
+        "katalog",
+        "amboss_ssvorsorge"
+      ]
+    },
+    {
+      "b": "Schwangerschaftsvorsorge",
+      "k": "diagnostik",
+      "r": [
+        "schwangerschaft"
+      ],
+      "u": [
+        "Schwangerschaft Vorsorge",
+        "Vorsorgeuntersuchung",
+        "Schwangerenvorsorge",
+        "Mutterschaftsvorsorge"
+      ],
+      "q": [
+        "katalog",
+        "doccheck_gyn",
+        "amboss_ssvorsorge"
+      ]
+    },
+    {
+      "b": "Schwangerschaft",
+      "k": "physiologie",
+      "r": [
+        "schwangerschaft"
+      ],
+      "u": [
+        "schwanger",
+        "Gravidität"
+      ],
+      "a": [
+        "SS"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Schwangerschaftswoche",
+      "k": "abkuerzung",
+      "r": [
+        "schwangerschaft"
+      ],
+      "u": [
+        "Woche",
+        "zwölf plus drei",
+        "in der zwanzigsten Woche"
+      ],
+      "a": [
+        "SSW"
+      ],
+      "q": [
+        "doccheck_gyn",
+        "tk_mutterpass"
+      ]
+    },
+    {
+      "b": "Trimester",
+      "k": "physiologie",
+      "r": [
+        "schwangerschaft"
+      ],
+      "u": [
+        "erstes Drittel",
+        "Schwangerschaftsdrittel"
+      ],
+      "a": [
+        "1. Trimenon",
+        "2. Trimenon",
+        "3. Trimenon"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Entbindungstermin",
+      "k": "abkuerzung",
+      "r": [
+        "schwangerschaft"
+      ],
+      "u": [
+        "Geburtstermin",
+        "errechneter Termin",
+        "Termin",
+        "ET"
+      ],
+      "a": [
+        "ET"
+      ],
+      "q": [
+        "doccheck_gyn",
+        "gba_mutterpass"
+      ]
+    },
+    {
+      "b": "Naegele-Regel",
+      "k": "diagnostik",
+      "r": [
+        "schwangerschaft"
+      ],
+      "u": [
+        "Terminberechnung"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Mutterpass",
+      "k": "abkuerzung",
+      "r": [
+        "schwangerschaft"
+      ],
+      "u": [
+        "Mutterpass",
+        "Pass"
+      ],
+      "q": [
+        "doccheck_mutterpass",
+        "gba_mutterpass"
+      ]
+    },
+    {
+      "b": "Gravidogramm",
+      "k": "befund",
+      "r": [
+        "schwangerschaft"
+      ],
+      "u": [
+        "Tabelle im Mutterpass",
+        "Verlaufsbogen"
+      ],
+      "q": [
+        "doccheck_mutterpass",
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Risikoschwangerschaft",
+      "k": "befund",
+      "r": [
+        "schwangerschaft"
+      ],
+      "u": [
+        "Risiko-Schwangerschaft",
+        "Katalog B",
+        "Risikonummer"
+      ],
+      "q": [
+        "doccheck_gyn",
+        "doccheck_mutterpass"
+      ]
+    },
+    {
+      "b": "Fundusstand",
+      "k": "befund",
+      "r": [
+        "schwangerschaft"
+      ],
+      "u": [
+        "Stand der Gebärmutter",
+        "Höhe der Gebärmutter"
+      ],
+      "q": [
+        "doccheck_gyn",
+        "desired_mutterpass"
+      ]
+    },
+    {
+      "b": "Symphysen-Fundus-Abstand",
+      "k": "befund",
+      "r": [
+        "schwangerschaft"
+      ],
+      "u": [
+        "Symphysen-Fundus-Abstand"
+      ],
+      "a": [
+        "SFA"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Kindslage",
+      "k": "befund",
+      "r": [
+        "schwangerschaft"
+      ],
+      "u": [
+        "Lage des Kindes",
+        "Lage"
+      ],
+      "q": [
+        "doccheck_gyn",
+        "doccheck_mutterpass"
+      ]
+    },
+    {
+      "b": "Schädellage",
+      "k": "befund",
+      "r": [
+        "schwangerschaft"
+      ],
+      "u": [
+        "Kopflage",
+        "Kopf unten"
+      ],
+      "a": [
+        "SL"
+      ],
+      "q": [
+        "desired_mutterpass"
+      ]
+    },
+    {
+      "b": "Beckenendlage",
+      "k": "befund",
+      "r": [
+        "schwangerschaft"
+      ],
+      "u": [
+        "Steißlage",
+        "Po unten"
+      ],
+      "a": [
+        "BEL"
+      ],
+      "q": [
+        "desired_mutterpass"
+      ]
+    },
+    {
+      "b": "Querlage",
+      "k": "befund",
+      "r": [
+        "schwangerschaft"
+      ],
+      "u": [
+        "liegt quer"
+      ],
+      "a": [
+        "QL"
+      ],
+      "q": [
+        "desired_mutterpass",
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Kindliche Herztöne",
+      "k": "befund",
+      "r": [
+        "schwangerschaft"
+      ],
+      "u": [
+        "Herztöne",
+        "Herzschlag des Kindes",
+        "Herzaktion",
+        "Herzchen schlägt"
+      ],
+      "q": [
+        "doccheck_mutterpass"
+      ]
+    },
+    {
+      "b": "Kindsbewegungen",
+      "k": "befund",
+      "r": [
+        "schwangerschaft"
+      ],
+      "u": [
+        "das Kind bewegt sich",
+        "Tritte"
+      ],
+      "q": [
+        "doccheck_mutterpass"
+      ]
+    },
+    {
+      "b": "Leopold-Handgriffe",
+      "k": "diagnostik",
+      "r": [
+        "schwangerschaft"
+      ],
+      "u": [
+        "Leopold",
+        "Abtasten des Bauches"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Blutdruck",
+      "k": "diagnostik",
+      "r": [
+        "schwangerschaft"
+      ],
+      "u": [
+        "Blutdruck messen"
+      ],
+      "a": [
+        "RR",
+        "RR syst.",
+        "RR diast."
+      ],
+      "q": [
+        "wikibooks_ss",
+        "doccheck_mutterpass"
+      ]
+    },
+    {
+      "b": "Hämoglobin",
+      "k": "diagnostik",
+      "r": [
+        "schwangerschaft"
+      ],
+      "u": [
+        "Blutfarbstoff",
+        "Eisenwert"
+      ],
+      "a": [
+        "Hb"
+      ],
+      "q": [
+        "wikibooks_ss",
+        "doccheck_mutterpass"
+      ]
+    },
+    {
+      "b": "Urinuntersuchung in der Schwangerschaft",
+      "k": "diagnostik",
+      "r": [
+        "schwangerschaft"
+      ],
+      "u": [
+        "Urin",
+        "Eiweiß im Urin",
+        "Zucker im Urin",
+        "Urinstreifen"
+      ],
+      "q": [
+        "doccheck_mutterpass"
+      ]
+    },
+    {
+      "b": "Gewichtskontrolle",
+      "k": "diagnostik",
+      "r": [
+        "schwangerschaft"
+      ],
+      "u": [
+        "Gewicht",
+        "Gewichtszunahme"
+      ],
+      "q": [
+        "doccheck_mutterpass"
+      ]
+    },
+    {
+      "b": "Blutgruppe und Rhesusfaktor",
+      "k": "diagnostik",
+      "r": [
+        "schwangerschaft"
+      ],
+      "u": [
+        "Blutgruppe",
+        "Rhesus positiv",
+        "Rhesus negativ",
+        "Rh-negativ"
+      ],
+      "a": [
+        "Rh"
+      ],
+      "q": [
+        "doccheck_mutterpass"
+      ]
+    },
+    {
+      "b": "Antikörpersuchtest",
+      "k": "diagnostik",
+      "r": [
+        "schwangerschaft"
+      ],
+      "u": [
+        "Antikörpertest",
+        "AK-Suchtest"
+      ],
+      "q": [
+        "doccheck_mutterpass"
+      ]
+    },
+    {
+      "b": "Rhesus-Inkompatibilität",
+      "k": "erkrankung",
+      "r": [
+        "schwangerschaft"
+      ],
+      "u": [
+        "Rhesus-Unverträglichkeit"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Röteln-Antikörpertest",
+      "k": "diagnostik",
+      "r": [
+        "schwangerschaft"
+      ],
+      "u": [
+        "Rötelntiter",
+        "Röteln-Immunität"
+      ],
+      "q": [
+        "doccheck_mutterpass"
+      ]
+    },
+    {
+      "b": "Lues-Such-Reaktion",
+      "k": "diagnostik",
+      "r": [
+        "schwangerschaft",
+        "infektionen"
+      ],
+      "u": [
+        "Syphilistest"
+      ],
+      "a": [
+        "LSR"
+      ],
+      "q": [
+        "doccheck_mutterpass",
+        "tk_mutterpass"
+      ]
+    },
+    {
+      "b": "HBs-Antigen",
+      "k": "diagnostik",
+      "r": [
+        "schwangerschaft",
+        "infektionen"
+      ],
+      "u": [
+        "Hepatitis-B-Test"
+      ],
+      "a": [
+        "HBsAg"
+      ],
+      "q": [
+        "doccheck_mutterpass"
+      ]
+    },
+    {
+      "b": "HIV-Test in der Schwangerschaft",
+      "k": "diagnostik",
+      "r": [
+        "schwangerschaft",
+        "infektionen"
+      ],
+      "u": [
+        "HIV-Test"
+      ],
+      "a": [
+        "HIV"
+      ],
+      "q": [
+        "amboss_ssvorsorge"
+      ]
+    },
+    {
+      "b": "Toxoplasmose",
+      "k": "erkrankung",
+      "r": [
+        "schwangerschaft"
+      ],
+      "u": [
+        "Toxoplasmose-Test"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Zytomegalie",
+      "k": "erkrankung",
+      "r": [
+        "schwangerschaft"
+      ],
+      "u": [
+        "CMV",
+        "Zytomegalievirus"
+      ],
+      "a": [
+        "CMV"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Parvovirus B19",
+      "k": "erkrankung",
+      "r": [
+        "schwangerschaft"
+      ],
+      "u": [
+        "Ringelröteln"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Streptokokken der Gruppe B",
+      "k": "diagnostik",
+      "r": [
+        "schwangerschaft",
+        "infektionen"
+      ],
+      "u": [
+        "B-Streptokokken",
+        "GBS-Abstrich"
+      ],
+      "a": [
+        "GBS"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Ultraschall-Screening in der Schwangerschaft",
+      "k": "diagnostik",
+      "r": [
+        "schwangerschaft"
+      ],
+      "u": [
+        "erstes Screening",
+        "zweites Screening",
+        "drittes Screening",
+        "Basis-Ultraschall",
+        "erweiterter Ultraschall"
+      ],
+      "a": [
+        "I. Screening",
+        "II. Screening",
+        "III. Screening"
+      ],
+      "q": [
+        "doccheck_mutterpass",
+        "gba_mutterpass"
+      ]
+    },
+    {
+      "b": "Fetometrie",
+      "k": "diagnostik",
+      "r": [
+        "schwangerschaft"
+      ],
+      "u": [
+        "Biometrie",
+        "Vermessung des Kindes",
+        "Größe des Kindes"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Scheitel-Steiß-Länge",
+      "k": "befund",
+      "r": [
+        "schwangerschaft"
+      ],
+      "u": [
+        "Scheitel-Steiß-Länge"
+      ],
+      "a": [
+        "SSL",
+        "CRL"
+      ],
+      "q": [
+        "doccheck_gyn",
+        "desired_mutterpass"
+      ]
+    },
+    {
+      "b": "Biparietaler Durchmesser",
+      "k": "befund",
+      "r": [
+        "schwangerschaft"
+      ],
+      "u": [
+        "Kopfbreite"
+      ],
+      "a": [
+        "BPD"
+      ],
+      "q": [
+        "doccheck_gyn",
+        "desired_mutterpass"
+      ]
+    },
+    {
+      "b": "Frontookzipitaler Durchmesser",
+      "k": "befund",
+      "r": [
+        "schwangerschaft"
+      ],
+      "u": [
+        "Kopflänge"
+      ],
+      "a": [
+        "FOD"
+      ],
+      "q": [
+        "doccheck_gyn",
+        "desired_mutterpass"
+      ]
+    },
+    {
+      "b": "Kopfumfang",
+      "k": "befund",
+      "r": [
+        "schwangerschaft"
+      ],
+      "u": [
+        "Umfang des Kopfes"
+      ],
+      "a": [
+        "KU"
+      ],
+      "q": [
+        "desired_mutterpass"
+      ]
+    },
+    {
+      "b": "Abdomentransversaldurchmesser",
+      "k": "befund",
+      "r": [
+        "schwangerschaft"
+      ],
+      "u": [
+        "Bauchdurchmesser"
+      ],
+      "a": [
+        "ATD"
+      ],
+      "q": [
+        "desired_mutterpass"
+      ]
+    },
+    {
+      "b": "Femurlänge",
+      "k": "befund",
+      "r": [
+        "schwangerschaft"
+      ],
+      "u": [
+        "Oberschenkellänge"
+      ],
+      "a": [
+        "FL"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Fetale Wachstumsrestriktion",
+      "k": "befund",
+      "r": [
+        "schwangerschaft"
+      ],
+      "u": [
+        "Wachstumsverzögerung",
+        "Kind zu klein"
+      ],
+      "a": [
+        "IUGR",
+        "FGR"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Makrosomie",
+      "k": "befund",
+      "r": [
+        "schwangerschaft"
+      ],
+      "u": [
+        "großes Kind",
+        "Kind zu schwer"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Vorderwandplazenta",
+      "k": "befund",
+      "r": [
+        "schwangerschaft"
+      ],
+      "u": [
+        "Plazenta vorne"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Hinterwandplazenta",
+      "k": "befund",
+      "r": [
+        "schwangerschaft"
+      ],
+      "u": [
+        "Plazenta hinten"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Placenta praevia",
+      "k": "erkrankung",
+      "r": [
+        "schwangerschaft"
+      ],
+      "u": [
+        "tiefliegende Plazenta",
+        "Plazenta vor dem Muttermund"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Plazentainsuffizienz",
+      "k": "erkrankung",
+      "r": [
+        "schwangerschaft"
+      ],
+      "u": [
+        "Plazenta-Insuffizienz",
+        "Unterversorgung des Kindes"
+      ],
+      "q": [
+        "doccheck_gyn",
+        "desired_mutterpass"
+      ]
+    },
+    {
+      "b": "Oligohydramnion",
+      "k": "befund",
+      "r": [
+        "schwangerschaft"
+      ],
+      "u": [
+        "zu wenig Fruchtwasser",
+        "Oligohydramnie"
+      ],
+      "q": [
+        "doccheck",
+        "desired_mutterpass"
+      ]
+    },
+    {
+      "b": "Polyhydramnion",
+      "k": "befund",
+      "r": [
+        "schwangerschaft"
+      ],
+      "u": [
+        "zu viel Fruchtwasser",
+        "Hydramnion"
+      ],
+      "q": [
+        "doccheck_gyn",
+        "desired_mutterpass"
+      ]
+    },
+    {
+      "b": "Dopplersonografie in der Schwangerschaft",
+      "k": "diagnostik",
+      "r": [
+        "schwangerschaft"
+      ],
+      "u": [
+        "Doppler",
+        "Durchblutungsmessung",
+        "Notching"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Pränataldiagnostik",
+      "k": "diagnostik",
+      "r": [
+        "schwangerschaft"
+      ],
+      "u": [
+        "vorgeburtliche Untersuchung",
+        "Feindiagnostik",
+        "Organscreening",
+        "Feinultraschall"
+      ],
+      "a": [
+        "PND"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Ersttrimesterscreening",
+      "k": "diagnostik",
+      "r": [
+        "schwangerschaft"
+      ],
+      "u": [
+        "Ersttrimester-Screening",
+        "Nackenfaltenmessung",
+        "ETS"
+      ],
+      "a": [
+        "ETS"
+      ],
+      "q": [
+        "katalog",
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Nackentransparenz",
+      "k": "befund",
+      "r": [
+        "schwangerschaft"
+      ],
+      "u": [
+        "Nackenfalte",
+        "Nackenfaltendicke"
+      ],
+      "a": [
+        "NT"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "PAPP-A",
+      "k": "diagnostik",
+      "r": [
+        "schwangerschaft"
+      ],
+      "u": [
+        "Schwangerschaftsprotein im Blut"
+      ],
+      "a": [
+        "PAPP-A"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Nicht-invasiver Pränataltest",
+      "k": "diagnostik",
+      "r": [
+        "schwangerschaft"
+      ],
+      "u": [
+        "NIPT",
+        "Bluttest auf Trisomien",
+        "Harmony-Test",
+        "Praena-Test"
+      ],
+      "a": [
+        "NIPT"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Trisomie 21",
+      "k": "erkrankung",
+      "r": [
+        "schwangerschaft"
+      ],
+      "u": [
+        "Down-Syndrom"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Amniozentese",
+      "k": "diagnostik",
+      "r": [
+        "schwangerschaft"
+      ],
+      "u": [
+        "Fruchtwasseruntersuchung",
+        "Fruchtwasserpunktion"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Chorionzottenbiopsie",
+      "k": "diagnostik",
+      "r": [
+        "schwangerschaft"
+      ],
+      "u": [
+        "Chorionbiopsie"
+      ],
+      "a": [
+        "CVS"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Präeklampsie-Screening",
+      "k": "diagnostik",
+      "r": [
+        "schwangerschaft"
+      ],
+      "u": [
+        "sFlt-1/PlGF-Quotient",
+        "Präeklampsie-Test"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Kardiotokografie",
+      "k": "diagnostik",
+      "r": [
+        "schwangerschaft"
+      ],
+      "u": [
+        "CTG-Kontrolle",
+        "CTG",
+        "Herzton-Wehen-Schreiber",
+        "Wehenschreiber",
+        "ans CTG"
+      ],
+      "a": [
+        "CTG"
+      ],
+      "q": [
+        "katalog",
+        "doccheck_gyn",
+        "tk_mutterpass"
+      ]
+    },
+    {
+      "b": "Non-Stress-Test",
+      "k": "diagnostik",
+      "r": [
+        "schwangerschaft"
+      ],
+      "u": [
+        "Ruhe-CTG"
+      ],
+      "a": [
+        "NST"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Wehen",
+      "k": "physiologie",
+      "r": [
+        "schwangerschaft"
+      ],
+      "u": [
+        "Wehentätigkeit",
+        "Kontraktionen",
+        "Senkwehen",
+        "Übungswehen",
+        "Vorwehen",
+        "Eröffnungswehen"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Vorzeitige Wehen",
+      "k": "symptom",
+      "r": [
+        "schwangerschaft"
+      ],
+      "u": [
+        "zu frühe Wehen",
+        "vorzeitige Wehentätigkeit"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Tokolyse",
+      "k": "behandlung",
+      "r": [
+        "schwangerschaft"
+      ],
+      "u": [
+        "Wehenhemmung",
+        "Wehenhemmer"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Zervixinsuffizienz",
+      "k": "erkrankung",
+      "r": [
+        "schwangerschaft"
+      ],
+      "u": [
+        "verkürzter Gebärmutterhals",
+        "Gebärmutterhalsschwäche",
+        "Zervixlänge verkürzt"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Cerclage",
+      "k": "behandlung",
+      "r": [
+        "schwangerschaft"
+      ],
+      "u": [
+        "Muttermundumschlingung"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Emesis gravidarum",
+      "k": "symptom",
+      "r": [
+        "schwangerschaft"
+      ],
+      "u": [
+        "Schwangerschaftsübelkeit",
+        "Morgenübelkeit",
+        "Übelkeit"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Hyperemesis gravidarum",
+      "k": "erkrankung",
+      "r": [
+        "schwangerschaft"
+      ],
+      "u": [
+        "starkes Schwangerschaftserbrechen"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Schwangerschaftsdiabetes",
+      "k": "erkrankung",
+      "r": [
+        "schwangerschaft"
+      ],
+      "u": [
+        "Gestationsdiabetes",
+        "Zucker in der Schwangerschaft"
+      ],
+      "a": [
+        "GDM"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Oraler Glukosetoleranztest",
+      "k": "diagnostik",
+      "r": [
+        "schwangerschaft"
+      ],
+      "u": [
+        "Zuckertest",
+        "Zuckerbelastungstest",
+        "Vortest",
+        "Glukosetest"
+      ],
+      "a": [
+        "oGTT"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Schwangerschaftsanämie",
+      "k": "erkrankung",
+      "r": [
+        "schwangerschaft"
+      ],
+      "u": [
+        "Blutarmut",
+        "Eisenmangel",
+        "niedriger Hb"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Schwangerschaftshypertonie",
+      "k": "erkrankung",
+      "r": [
+        "schwangerschaft"
+      ],
+      "u": [
+        "Bluthochdruck in der Schwangerschaft"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Präeklampsie",
+      "k": "erkrankung",
+      "r": [
+        "schwangerschaft"
+      ],
+      "u": [
+        "Schwangerschaftsvergiftung",
+        "Gestose",
+        "EPH-Gestose"
+      ],
+      "q": [
+        "doccheck",
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "HELLP-Syndrom",
+      "k": "erkrankung",
+      "r": [
+        "schwangerschaft"
+      ],
+      "u": [
+        "HELLP"
+      ],
+      "a": [
+        "HELLP"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Eklampsie",
+      "k": "erkrankung",
+      "r": [
+        "schwangerschaft"
+      ],
+      "u": [
+        "Krampfanfall in der Schwangerschaft"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Schwangerschaftsödem",
+      "k": "symptom",
+      "r": [
+        "schwangerschaft"
+      ],
+      "u": [
+        "Wasser in den Beinen",
+        "Wassereinlagerungen",
+        "geschwollene Füße",
+        "Ödeme"
+      ],
+      "q": [
+        "doccheck_gyn",
+        "doccheck_mutterpass"
+      ]
+    },
+    {
+      "b": "Varikosis",
+      "k": "symptom",
+      "r": [
+        "schwangerschaft"
+      ],
+      "u": [
+        "Krampfadern",
+        "Varizen"
+      ],
+      "q": [
+        "doccheck_mutterpass"
+      ]
+    },
+    {
+      "b": "Schwangerschaftscholestase",
+      "k": "erkrankung",
+      "r": [
+        "schwangerschaft"
+      ],
+      "u": [
+        "Juckreiz in der Schwangerschaft",
+        "Gallenstau"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Symphysenlockerung",
+      "k": "symptom",
+      "r": [
+        "schwangerschaft"
+      ],
+      "u": [
+        "Schmerzen am Schambein",
+        "Schambeinschmerzen"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Striae gravidarum",
+      "k": "symptom",
+      "r": [
+        "schwangerschaft"
+      ],
+      "u": [
+        "Schwangerschaftsstreifen",
+        "Dehnungsstreifen"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Linea nigra",
+      "k": "befund",
+      "r": [
+        "schwangerschaft"
+      ],
+      "u": [
+        "dunkle Linie am Bauch"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Abort",
+      "k": "erkrankung",
+      "r": [
+        "schwangerschaft"
+      ],
+      "u": [
+        "Fehlgeburt",
+        "Abgang"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Abortus imminens",
+      "k": "erkrankung",
+      "r": [
+        "schwangerschaft"
+      ],
+      "u": [
+        "drohende Fehlgeburt",
+        "Blutung in der Frühschwangerschaft"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Missed Abortion",
+      "k": "erkrankung",
+      "r": [
+        "schwangerschaft"
+      ],
+      "u": [
+        "verhaltene Fehlgeburt",
+        "keine Herzaktion mehr"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Habitueller Abort",
+      "k": "erkrankung",
+      "r": [
+        "schwangerschaft",
+        "kinderwunsch"
+      ],
+      "u": [
+        "wiederholte Fehlgeburten"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Extrauteringravidität",
+      "k": "erkrankung",
+      "r": [
+        "schwangerschaft"
+      ],
+      "u": [
+        "Eileiterschwangerschaft",
+        "Bauchhöhlenschwangerschaft"
+      ],
+      "a": [
+        "EUG"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Blasenmole",
+      "k": "erkrankung",
+      "r": [
+        "schwangerschaft"
+      ],
+      "u": [
+        "Molenschwangerschaft"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Mehrlingsschwangerschaft",
+      "k": "befund",
+      "r": [
+        "schwangerschaft"
+      ],
+      "u": [
+        "Zwillinge",
+        "Zwillingsschwangerschaft"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Frühgeburt",
+      "k": "erkrankung",
+      "r": [
+        "schwangerschaft"
+      ],
+      "u": [
+        "zu früh geboren",
+        "Frühchen"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Terminüberschreitung",
+      "k": "befund",
+      "r": [
+        "schwangerschaft"
+      ],
+      "u": [
+        "über dem Termin",
+        "Übertragung"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Schwangerschaftsabbruch",
+      "k": "behandlung",
+      "r": [
+        "schwangerschaft"
+      ],
+      "u": [
+        "Abbruch",
+        "Abtreibung"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Mutterschutz",
+      "k": "abkuerzung",
+      "r": [
+        "schwangerschaft"
+      ],
+      "u": [
+        "Mutterschutzfrist",
+        "Mutterschutzgesetz"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Geburt",
+      "k": "physiologie",
+      "r": [
+        "schwangerschaft"
+      ],
+      "u": [
+        "Entbindung",
+        "Spontangeburt",
+        "normale Geburt"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Blasensprung",
+      "k": "befund",
+      "r": [
+        "schwangerschaft"
+      ],
+      "u": [
+        "Fruchtblase geplatzt",
+        "Fruchtwasserabgang",
+        "vorzeitiger Blasensprung"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Geburtseinleitung",
+      "k": "behandlung",
+      "r": [
+        "schwangerschaft"
+      ],
+      "u": [
+        "Einleitung",
+        "einleiten"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Sectio caesarea",
+      "k": "behandlung",
+      "r": [
+        "schwangerschaft"
+      ],
+      "u": [
+        "Kaiserschnitt",
+        "Sectio",
+        "geplanter Kaiserschnitt"
+      ],
+      "a": [
+        "Sectio"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Periduralanästhesie",
+      "k": "behandlung",
+      "r": [
+        "schwangerschaft"
+      ],
+      "u": [
+        "PDA",
+        "Rückenmarksbetäubung"
+      ],
+      "a": [
+        "PDA"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Saugglocke",
+      "k": "instrument",
+      "r": [
+        "schwangerschaft"
+      ],
+      "u": [
+        "Vakuumextraktion",
+        "Saugglockengeburt"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Dammriss",
+      "k": "befund",
+      "r": [
+        "schwangerschaft"
+      ],
+      "u": [
+        "Riss",
+        "Dammverletzung"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Episiotomie",
+      "k": "behandlung",
+      "r": [
+        "schwangerschaft"
+      ],
+      "u": [
+        "Dammschnitt"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Nachgeburt",
+      "k": "physiologie",
+      "r": [
+        "schwangerschaft"
+      ],
+      "u": [
+        "Nachgeburtsphase",
+        "Plazentageburt"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Postpartale Hämorrhagie",
+      "k": "erkrankung",
+      "r": [
+        "schwangerschaft"
+      ],
+      "u": [
+        "starke Blutung nach der Geburt",
+        "Nachblutung"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Apgar-Score",
+      "k": "befund",
+      "r": [
+        "schwangerschaft"
+      ],
+      "u": [
+        "Apgar-Zahl",
+        "Apgar"
+      ],
+      "q": [
+        "desired_mutterpass"
+      ]
+    },
+    {
+      "b": "Wochenbett",
+      "k": "physiologie",
+      "r": [
+        "schwangerschaft"
+      ],
+      "u": [
+        "Puerperium",
+        "nach der Geburt"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Nachuntersuchung im Wochenbett",
+      "k": "diagnostik",
+      "r": [
+        "schwangerschaft"
+      ],
+      "u": [
+        "Wochenbett-Nachkontrolle",
+        "Abschlussuntersuchung nach der Geburt",
+        "Nachsorge nach der Geburt"
+      ],
+      "q": [
+        "katalog",
+        "gba_mutterpass"
+      ]
+    },
+    {
+      "b": "Lochien",
+      "k": "physiologie",
+      "r": [
+        "schwangerschaft"
+      ],
+      "u": [
+        "Wochenfluss"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Subinvolutio uteri puerperalis",
+      "k": "erkrankung",
+      "r": [
+        "schwangerschaft"
+      ],
+      "u": [
+        "Rückbildungsstörung der Gebärmutter"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Nachwehen",
+      "k": "symptom",
+      "r": [
+        "schwangerschaft"
+      ],
+      "u": [
+        "Nachwehe",
+        "Rückbildungswehen"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Milcheinschuss",
+      "k": "physiologie",
+      "r": [
+        "schwangerschaft",
+        "brust"
+      ],
+      "u": [
+        "Milch schießt ein"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Stillzeit",
+      "k": "physiologie",
+      "r": [
+        "schwangerschaft",
+        "brust"
+      ],
+      "u": [
+        "Stillen",
+        "stillt noch"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Abstillen",
+      "k": "behandlung",
+      "r": [
+        "schwangerschaft",
+        "brust"
+      ],
+      "u": [
+        "Abstillen",
+        "Abstilltablette"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Postpartale Depression",
+      "k": "erkrankung",
+      "r": [
+        "schwangerschaft"
+      ],
+      "u": [
+        "Wochenbettdepression",
+        "Babyblues"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Puerperalfieber",
+      "k": "erkrankung",
+      "r": [
+        "schwangerschaft"
+      ],
+      "u": [
+        "Wochenbettfieber"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Kinderwunschberatung",
+      "k": "diagnostik",
+      "r": [
+        "kinderwunsch"
+      ],
+      "u": [
+        "Kinderwunsch Erstberatung",
+        "Kinderwunsch",
+        "unerfüllter Kinderwunsch"
+      ],
+      "q": [
+        "katalog",
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Sterilität",
+      "k": "erkrankung",
+      "r": [
+        "kinderwunsch"
+      ],
+      "u": [
+        "Unfruchtbarkeit",
+        "Infertilität",
+        "klappt nicht mit dem Schwangerwerden"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Fertilitätsdiagnostik",
+      "k": "diagnostik",
+      "r": [
+        "kinderwunsch"
+      ],
+      "u": [
+        "Fruchtbarkeitsuntersuchung"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Zyklusmonitoring",
+      "k": "diagnostik",
+      "r": [
+        "kinderwunsch"
+      ],
+      "u": [
+        "Zyklusmonitoring",
+        "Follikelmessung",
+        "Follikulometrie",
+        "Ultraschall im Zyklus"
+      ],
+      "q": [
+        "katalog",
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Basaltemperaturmessung",
+      "k": "diagnostik",
+      "r": [
+        "kinderwunsch",
+        "verhuetung"
+      ],
+      "u": [
+        "Temperaturmethode",
+        "Basaltemperatur",
+        "Temperaturkurve"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Symptothermale Methode",
+      "k": "behandlung",
+      "r": [
+        "verhuetung",
+        "kinderwunsch"
+      ],
+      "u": [
+        "NFP",
+        "natürliche Familienplanung"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Polyzystisches Ovarialsyndrom",
+      "k": "erkrankung",
+      "r": [
+        "kinderwunsch",
+        "endometriose"
+      ],
+      "u": [
+        "PCO-Syndrom",
+        "PCOS",
+        "polyzystische Ovarien"
+      ],
+      "a": [
+        "PCOS",
+        "PCO"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Hirsutismus",
+      "k": "symptom",
+      "r": [
+        "kinderwunsch"
+      ],
+      "u": [
+        "vermehrte Behaarung",
+        "Bartwuchs"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Gelbkörperschwäche",
+      "k": "erkrankung",
+      "r": [
+        "kinderwunsch"
+      ],
+      "u": [
+        "Lutealinsuffizienz",
+        "Gelbkörperinsuffizienz"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Anovulation",
+      "k": "befund",
+      "r": [
+        "kinderwunsch"
+      ],
+      "u": [
+        "kein Eisprung"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Hyperprolaktinämie",
+      "k": "erkrankung",
+      "r": [
+        "kinderwunsch"
+      ],
+      "u": [
+        "erhöhtes Prolaktin"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Prämature Ovarialinsuffizienz",
+      "k": "erkrankung",
+      "r": [
+        "kinderwunsch",
+        "wechseljahre"
+      ],
+      "u": [
+        "vorzeitige Wechseljahre",
+        "Climacterium praecox"
+      ],
+      "a": [
+        "POI"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Ovarielles Hyperstimulationssyndrom",
+      "k": "erkrankung",
+      "r": [
+        "kinderwunsch"
+      ],
+      "u": [
+        "Überstimulation"
+      ],
+      "a": [
+        "OHSS"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Ovulationsinduktion",
+      "k": "behandlung",
+      "r": [
+        "kinderwunsch"
+      ],
+      "u": [
+        "Eisprung auslösen",
+        "Stimulation",
+        "Hormonstimulation"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Clomifen",
+      "k": "medikament",
+      "r": [
+        "kinderwunsch"
+      ],
+      "u": [
+        "Clomifen",
+        "Clomhexal",
+        "Eisprungtablette"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Letrozol",
+      "k": "medikament",
+      "r": [
+        "kinderwunsch",
+        "brust"
+      ],
+      "u": [
+        "Femara"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Intrauterine Insemination",
+      "k": "behandlung",
+      "r": [
+        "kinderwunsch"
+      ],
+      "u": [
+        "Insemination",
+        "Samenübertragung"
+      ],
+      "a": [
+        "IUI"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "In-vitro-Fertilisation",
+      "k": "behandlung",
+      "r": [
+        "kinderwunsch"
+      ],
+      "u": [
+        "künstliche Befruchtung",
+        "Reagenzglasbefruchtung"
+      ],
+      "a": [
+        "IVF"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Intrazytoplasmatische Spermieninjektion",
+      "k": "behandlung",
+      "r": [
+        "kinderwunsch"
+      ],
+      "u": [
+        "Spermieninjektion"
+      ],
+      "a": [
+        "ICSI"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Eizellentnahme",
+      "k": "behandlung",
+      "r": [
+        "kinderwunsch"
+      ],
+      "u": [
+        "Punktion",
+        "Follikelpunktion",
+        "transvaginale Follikelpunktion"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Embryotransfer",
+      "k": "behandlung",
+      "r": [
+        "kinderwunsch"
+      ],
+      "u": [
+        "Transfer",
+        "Einsetzen der Embryonen"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Kryokonservierung",
+      "k": "behandlung",
+      "r": [
+        "kinderwunsch"
+      ],
+      "u": [
+        "Einfrieren",
+        "Social Egg Freezing",
+        "Eizellen einfrieren"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Hysterosalpingo-Kontrastsonographie",
+      "k": "diagnostik",
+      "r": [
+        "kinderwunsch"
+      ],
+      "u": [
+        "Eileiterdurchgängigkeitsprüfung",
+        "Eileiterprüfung"
+      ],
+      "a": [
+        "HyCoSy"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Hysterosalpingographie",
+      "k": "diagnostik",
+      "r": [
+        "kinderwunsch"
+      ],
+      "u": [
+        "Röntgen der Eileiter"
+      ],
+      "a": [
+        "HSG"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Spermiogramm des Partners",
+      "k": "diagnostik",
+      "r": [
+        "kinderwunsch"
+      ],
+      "u": [
+        "Spermiogramm",
+        "Samenanalyse"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Präimplantationsdiagnostik",
+      "k": "diagnostik",
+      "r": [
+        "kinderwunsch"
+      ],
+      "u": [
+        "PID"
+      ],
+      "a": [
+        "PID"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Folsäure",
+      "k": "medikament",
+      "r": [
+        "kinderwunsch",
+        "schwangerschaft"
+      ],
+      "u": [
+        "Folsäure",
+        "Folio"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Kontrazeption",
+      "k": "behandlung",
+      "r": [
+        "verhuetung"
+      ],
+      "u": [
+        "Verhuetungsberatung",
+        "Verhütungsberatung",
+        "Verhütung",
+        "Empfängnisverhütung"
+      ],
+      "q": [
+        "katalog",
+        "doccheck_gyn",
+        "msd_verhuetung"
+      ]
+    },
+    {
+      "b": "Orales Kontrazeptivum",
+      "k": "medikament",
+      "r": [
+        "verhuetung"
+      ],
+      "u": [
+        "die Pille",
+        "Antibabypille",
+        "Mikropille",
+        "Kombipille",
+        "Pille"
+      ],
+      "a": [
+        "KOK"
+      ],
+      "q": [
+        "doccheck_gyn",
+        "msd_verhuetung"
+      ]
+    },
+    {
+      "b": "Pillenwechsel",
+      "k": "behandlung",
+      "r": [
+        "verhuetung"
+      ],
+      "u": [
+        "Pillenwechsel Beratung",
+        "andere Pille",
+        "Wechsel der Pille"
+      ],
+      "q": [
+        "katalog",
+        "msd_verhuetung"
+      ]
+    },
+    {
+      "b": "Minipille",
+      "k": "medikament",
+      "r": [
+        "verhuetung"
+      ],
+      "u": [
+        "Gestagenpille",
+        "östrogenfreie Pille",
+        "Cerazette"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Ethinylestradiol",
+      "k": "medikament",
+      "r": [
+        "verhuetung"
+      ],
+      "u": [
+        "Östrogenanteil der Pille"
+      ],
+      "a": [
+        "EE"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Levonorgestrel",
+      "k": "medikament",
+      "r": [
+        "verhuetung"
+      ],
+      "u": [
+        "Microlut",
+        "Mirena",
+        "Pille danach"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Dienogest",
+      "k": "medikament",
+      "r": [
+        "verhuetung",
+        "endometriose"
+      ],
+      "u": [
+        "Visanne",
+        "Valette",
+        "Climodien"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Drospirenon",
+      "k": "medikament",
+      "r": [
+        "verhuetung"
+      ],
+      "u": [
+        "Yasmin",
+        "Yaz"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Desogestrel",
+      "k": "medikament",
+      "r": [
+        "verhuetung"
+      ],
+      "u": [
+        "Cerazette"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Chlormadinonacetat",
+      "k": "medikament",
+      "r": [
+        "verhuetung"
+      ],
+      "u": [
+        "Belara"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Nomegestrolacetat",
+      "k": "medikament",
+      "r": [
+        "verhuetung"
+      ],
+      "u": [
+        "Zoely"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Intrauterinpessar",
+      "k": "material",
+      "r": [
+        "verhuetung"
+      ],
+      "u": [
+        "Spirale einsetzen",
+        "Spirale",
+        "Kupferspirale",
+        "Kupfer-IUP"
+      ],
+      "a": [
+        "IUP"
+      ],
+      "q": [
+        "katalog",
+        "doccheck_gyn",
+        "msd_verhuetung"
+      ]
+    },
+    {
+      "b": "Intrauterinsystem",
+      "k": "material",
+      "r": [
+        "verhuetung"
+      ],
+      "u": [
+        "Hormonspirale",
+        "Mirena",
+        "Kyleena",
+        "Jaydess"
+      ],
+      "a": [
+        "IUS",
+        "LNG-IUS"
+      ],
+      "q": [
+        "doccheck_gyn",
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Kupferkette",
+      "k": "material",
+      "r": [
+        "verhuetung"
+      ],
+      "u": [
+        "GyneFix"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Kupferperlenball",
+      "k": "material",
+      "r": [
+        "verhuetung"
+      ],
+      "u": [
+        "Kupferball",
+        "IUB Ballerine"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Spiralenkontrolle",
+      "k": "diagnostik",
+      "r": [
+        "verhuetung"
+      ],
+      "u": [
+        "Spiralenkontrolle",
+        "Lagekontrolle der Spirale",
+        "Fäden sichtbar",
+        "Spirale sitzt"
+      ],
+      "q": [
+        "katalog",
+        "msd_verhuetung"
+      ]
+    },
+    {
+      "b": "Spiralenentfernung",
+      "k": "behandlung",
+      "r": [
+        "verhuetung"
+      ],
+      "u": [
+        "Spirale ziehen",
+        "Spirale raus"
+      ],
+      "q": [
+        "msd_verhuetung"
+      ]
+    },
+    {
+      "b": "Etonogestrel-Implantat",
+      "k": "material",
+      "r": [
+        "verhuetung"
+      ],
+      "u": [
+        "Hormonstäbchen",
+        "Verhütungsstäbchen",
+        "Implanon"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "NuvaRing",
+      "k": "material",
+      "r": [
+        "verhuetung"
+      ],
+      "u": [
+        "Vaginalring",
+        "Verhütungsring",
+        "Ring"
+      ],
+      "q": [
+        "doccheck_gyn",
+        "msd_verhuetung"
+      ]
+    },
+    {
+      "b": "Verhütungspflaster",
+      "k": "material",
+      "r": [
+        "verhuetung"
+      ],
+      "u": [
+        "Pflaster",
+        "Evra"
+      ],
+      "q": [
+        "msd_verhuetung"
+      ]
+    },
+    {
+      "b": "Dreimonatsspritze",
+      "k": "medikament",
+      "r": [
+        "verhuetung"
+      ],
+      "u": [
+        "Depotspritze",
+        "Medroxyprogesteronacetat",
+        "Sayana"
+      ],
+      "q": [
+        "msd_verhuetung"
+      ]
+    },
+    {
+      "b": "Postkoitalpille",
+      "k": "medikament",
+      "r": [
+        "verhuetung"
+      ],
+      "u": [
+        "Pille danach",
+        "Notfallverhütung",
+        "Notfallpille"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Ulipristalacetat",
+      "k": "medikament",
+      "r": [
+        "verhuetung"
+      ],
+      "u": [
+        "ellaOne",
+        "Pille danach"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Kondom",
+      "k": "material",
+      "r": [
+        "verhuetung"
+      ],
+      "u": [
+        "Präservativ",
+        "Gummi"
+      ],
+      "q": [
+        "msd_verhuetung"
+      ]
+    },
+    {
+      "b": "Diaphragma",
+      "k": "material",
+      "r": [
+        "verhuetung"
+      ],
+      "u": [
+        "Scheidendiaphragma"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Sterilisation der Frau",
+      "k": "behandlung",
+      "r": [
+        "verhuetung",
+        "eingriffe"
+      ],
+      "u": [
+        "Tubensterilisation",
+        "Eileiter durchtrennen",
+        "Sterilisation"
+      ],
+      "q": [
+        "msd_verhuetung"
+      ]
+    },
+    {
+      "b": "Pearl-Index",
+      "k": "abkuerzung",
+      "r": [
+        "verhuetung"
+      ],
+      "u": [
+        "Sicherheit der Verhütung"
+      ],
+      "a": [
+        "PI"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Zwischenblutung",
+      "k": "symptom",
+      "r": [
+        "verhuetung",
+        "endometriose"
+      ],
+      "u": [
+        "Durchbruchblutung",
+        "Schmierblutung",
+        "Spotting"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Endometriose",
+      "k": "erkrankung",
+      "r": [
+        "endometriose"
+      ],
+      "u": [
+        "Endometriose Erstberatung",
+        "Endo",
+        "Endometrioseherde"
+      ],
+      "q": [
+        "katalog",
+        "doccheck_gyn",
+        "msd_endometriose"
+      ]
+    },
+    {
+      "b": "Adenomyosis uteri",
+      "k": "erkrankung",
+      "r": [
+        "endometriose"
+      ],
+      "u": [
+        "Adenomyose",
+        "Endometriose in der Gebärmutterwand"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Endometriom",
+      "k": "erkrankung",
+      "r": [
+        "endometriose"
+      ],
+      "u": [
+        "Schokoladenzyste",
+        "Endometriosezyste"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "ENZIAN-Klassifikation",
+      "k": "befund",
+      "r": [
+        "endometriose"
+      ],
+      "u": [
+        "ENZIAN"
+      ],
+      "a": [
+        "ENZIAN"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "rASRM-Klassifikation",
+      "k": "befund",
+      "r": [
+        "endometriose"
+      ],
+      "u": [
+        "rASRM-Stadium"
+      ],
+      "a": [
+        "rASRM"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Dysmenorrhö",
+      "k": "symptom",
+      "r": [
+        "endometriose"
+      ],
+      "u": [
+        "Starke Regelschmerzen",
+        "Regelschmerzen",
+        "Periodenschmerzen",
+        "Unterleibskrämpfe",
+        "Menstruationsbeschwerden"
+      ],
+      "q": [
+        "katalog",
+        "doccheck_gyn",
+        "msd_endometriose"
+      ]
+    },
+    {
+      "b": "Chronischer Unterbauchschmerz",
+      "k": "symptom",
+      "r": [
+        "endometriose"
+      ],
+      "u": [
+        "Unterleibsschmerzen",
+        "Bauchweh unten",
+        "Beckenschmerzen"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Mittelschmerz",
+      "k": "symptom",
+      "r": [
+        "endometriose"
+      ],
+      "u": [
+        "Schmerzen beim Eisprung",
+        "Eisprungschmerz"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Prämenstruelles Syndrom",
+      "k": "symptom",
+      "r": [
+        "endometriose"
+      ],
+      "u": [
+        "PMS",
+        "Beschwerden vor der Periode"
+      ],
+      "a": [
+        "PMS"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Zyklusstörung",
+      "k": "symptom",
+      "r": [
+        "endometriose"
+      ],
+      "u": [
+        "Zyklusstoerung abklaeren",
+        "Zyklusstörung abklären",
+        "unregelmäßige Periode",
+        "unregelmäßiger Zyklus"
+      ],
+      "q": [
+        "katalog",
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Amenorrhö",
+      "k": "symptom",
+      "r": [
+        "endometriose"
+      ],
+      "u": [
+        "Ausbleiben der Regel",
+        "keine Periode mehr",
+        "Regel bleibt aus"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Oligomenorrhö",
+      "k": "symptom",
+      "r": [
+        "endometriose"
+      ],
+      "u": [
+        "seltene Regel",
+        "zu lange Zyklen"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Polymenorrhö",
+      "k": "symptom",
+      "r": [
+        "endometriose"
+      ],
+      "u": [
+        "zu häufige Regel",
+        "zu kurze Zyklen"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Hypermenorrhö",
+      "k": "symptom",
+      "r": [
+        "endometriose"
+      ],
+      "u": [
+        "starke Regel",
+        "starke Blutung",
+        "sehr starke Periode"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Hypomenorrhö",
+      "k": "symptom",
+      "r": [
+        "endometriose"
+      ],
+      "u": [
+        "schwache Regel"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Menorrhagie",
+      "k": "symptom",
+      "r": [
+        "endometriose"
+      ],
+      "u": [
+        "verlängerte starke Regel"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Metrorrhagie",
+      "k": "symptom",
+      "r": [
+        "endometriose"
+      ],
+      "u": [
+        "Blutung außerhalb der Regel",
+        "Dauerblutung"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "GnRH-Analogon",
+      "k": "medikament",
+      "r": [
+        "endometriose"
+      ],
+      "u": [
+        "künstliche Wechseljahre",
+        "Leuprorelin",
+        "Enantone-Gyn",
+        "Spritze gegen Endometriose"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Relugolix",
+      "k": "medikament",
+      "r": [
+        "endometriose"
+      ],
+      "u": [
+        "Ryeqo"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Ibuprofen",
+      "k": "medikament",
+      "r": [
+        "endometriose"
+      ],
+      "u": [
+        "Schmerzmittel",
+        "Ibu"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Laparoskopie",
+      "k": "behandlung",
+      "r": [
+        "eingriffe",
+        "endometriose",
+        "kinderwunsch"
+      ],
+      "u": [
+        "Bauchspiegelung",
+        "Pelviskopie",
+        "Schlüssellochoperation"
+      ],
+      "a": [
+        "LSK"
+      ],
+      "q": [
+        "doccheck_gyn",
+        "msd_endometriose"
+      ]
+    },
+    {
+      "b": "Hysteroskopie",
+      "k": "behandlung",
+      "r": [
+        "eingriffe",
+        "kinderwunsch"
+      ],
+      "u": [
+        "Gebärmutterspiegelung"
+      ],
+      "a": [
+        "HSK"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Abrasio uteri",
+      "k": "behandlung",
+      "r": [
+        "eingriffe"
+      ],
+      "u": [
+        "Ausschabung",
+        "Kürettage",
+        "fraktionierte Abrasio"
+      ],
+      "a": [
+        "Abrasio"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Saugkürettage",
+      "k": "behandlung",
+      "r": [
+        "eingriffe",
+        "schwangerschaft"
+      ],
+      "u": [
+        "Absaugung",
+        "Ausschabung nach Fehlgeburt"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Endometriumablation",
+      "k": "behandlung",
+      "r": [
+        "eingriffe",
+        "endometriose"
+      ],
+      "u": [
+        "Verödung der Gebärmutterschleimhaut",
+        "Goldnetz"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Hysterektomie",
+      "k": "behandlung",
+      "r": [
+        "eingriffe"
+      ],
+      "u": [
+        "Gebärmutterentfernung",
+        "Gebärmutter raus",
+        "Totaloperation"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Laparoskopische suprazervikale Hysterektomie",
+      "k": "behandlung",
+      "r": [
+        "eingriffe"
+      ],
+      "u": [
+        "Gebärmutterentfernung mit Erhalt des Gebärmutterhalses"
+      ],
+      "a": [
+        "LASH"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Myomenukleation",
+      "k": "behandlung",
+      "r": [
+        "eingriffe"
+      ],
+      "u": [
+        "Myomentfernung",
+        "Myom-OP"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Adnektomie",
+      "k": "behandlung",
+      "r": [
+        "eingriffe"
+      ],
+      "u": [
+        "Entfernung von Eierstock und Eileiter"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Salpingektomie",
+      "k": "behandlung",
+      "r": [
+        "eingriffe",
+        "verhuetung"
+      ],
+      "u": [
+        "Eileiterentfernung"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Ovarialtorsion",
+      "k": "erkrankung",
+      "r": [
+        "eingriffe"
+      ],
+      "u": [
+        "Eierstockverdrehung"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Wechseljahresberatung",
+      "k": "diagnostik",
+      "r": [
+        "wechseljahre"
+      ],
+      "u": [
+        "Wechseljahresberatung",
+        "Beratung zu den Wechseljahren"
+      ],
+      "q": [
+        "katalog",
+        "gesund_wechseljahre"
+      ]
+    },
+    {
+      "b": "Wechseljahresbeschwerden",
+      "k": "symptom",
+      "r": [
+        "wechseljahre"
+      ],
+      "u": [
+        "klimakterische Beschwerden",
+        "Beschwerden im Wechsel"
+      ],
+      "q": [
+        "gesund_wechseljahre"
+      ]
+    },
+    {
+      "b": "Hitzewallung",
+      "k": "symptom",
+      "r": [
+        "wechseljahre"
+      ],
+      "u": [
+        "fliegende Hitze",
+        "Hitzewallungen",
+        "Hitzeschübe",
+        "vasomotorische Symptome"
+      ],
+      "a": [
+        "VMS"
+      ],
+      "q": [
+        "doccheck_gyn",
+        "gesund_wechseljahre"
+      ]
+    },
+    {
+      "b": "Nachtschweiß",
+      "k": "symptom",
+      "r": [
+        "wechseljahre"
+      ],
+      "u": [
+        "nächtliches Schwitzen",
+        "Schweißausbrüche"
+      ],
+      "q": [
+        "gesund_wechseljahre"
+      ]
+    },
+    {
+      "b": "Schlafstörungen in den Wechseljahren",
+      "k": "symptom",
+      "r": [
+        "wechseljahre"
+      ],
+      "u": [
+        "kann nicht schlafen",
+        "Durchschlafstörung"
+      ],
+      "q": [
+        "gesund_wechseljahre"
+      ]
+    },
+    {
+      "b": "Stimmungsschwankungen",
+      "k": "symptom",
+      "r": [
+        "wechseljahre"
+      ],
+      "u": [
+        "Reizbarkeit",
+        "depressive Verstimmung"
+      ],
+      "q": [
+        "gesund_wechseljahre"
+      ]
+    },
+    {
+      "b": "Vaginale Atrophie",
+      "k": "befund",
+      "r": [
+        "wechseljahre"
+      ],
+      "u": [
+        "Scheidentrockenheit",
+        "trockene Scheide",
+        "Colpitis senilis"
+      ],
+      "q": [
+        "doccheck_gyn",
+        "gesund_wechseljahre"
+      ]
+    },
+    {
+      "b": "Hormonersatztherapie",
+      "k": "behandlung",
+      "r": [
+        "wechseljahre"
+      ],
+      "u": [
+        "Hormontherapie Kontrolle",
+        "Hormontherapie",
+        "Hormone",
+        "HRT",
+        "HET"
+      ],
+      "a": [
+        "HRT",
+        "HET"
+      ],
+      "q": [
+        "katalog",
+        "doccheck_gyn",
+        "dak_hrt"
+      ]
+    },
+    {
+      "b": "Estradiol als Medikament",
+      "k": "medikament",
+      "r": [
+        "wechseljahre"
+      ],
+      "u": [
+        "Estrogel",
+        "Gynokadin",
+        "Östrogengel",
+        "Östrogenpflaster"
+      ],
+      "q": [
+        "doccheck",
+        "dak_hrt"
+      ]
+    },
+    {
+      "b": "Progesteron als Medikament",
+      "k": "medikament",
+      "r": [
+        "wechseljahre",
+        "kinderwunsch"
+      ],
+      "u": [
+        "Utrogest",
+        "Gelbkörperhormon-Kapseln"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Estriol",
+      "k": "medikament",
+      "r": [
+        "wechseljahre"
+      ],
+      "u": [
+        "Ovestin",
+        "Östrogencreme",
+        "Scheidenzäpfchen"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Tibolon",
+      "k": "medikament",
+      "r": [
+        "wechseljahre"
+      ],
+      "u": [
+        "Liviella"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Fezolinetant",
+      "k": "medikament",
+      "r": [
+        "wechseljahre"
+      ],
+      "u": [
+        "Veoza",
+        "hormonfreies Mittel gegen Hitzewallungen"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Traubensilberkerze",
+      "k": "medikament",
+      "r": [
+        "wechseljahre"
+      ],
+      "u": [
+        "Remifemin",
+        "pflanzlich"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Mönchspfeffer",
+      "k": "medikament",
+      "r": [
+        "endometriose"
+      ],
+      "u": [
+        "Agnus castus"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Osteoporose",
+      "k": "erkrankung",
+      "r": [
+        "wechseljahre"
+      ],
+      "u": [
+        "Osteoporose-Risiko Beratung",
+        "Knochenschwund",
+        "Osteoporose-Risiko"
+      ],
+      "q": [
+        "katalog",
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Knochendichtemessung",
+      "k": "diagnostik",
+      "r": [
+        "wechseljahre"
+      ],
+      "u": [
+        "Knochendichte",
+        "DXA",
+        "DEXA"
+      ],
+      "a": [
+        "DXA"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Vitamin D",
+      "k": "medikament",
+      "r": [
+        "wechseljahre"
+      ],
+      "u": [
+        "Vitamin D3",
+        "Calcium und Vitamin D"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Kolpitis",
+      "k": "erkrankung",
+      "r": [
+        "infektionen"
+      ],
+      "u": [
+        "Scheidenentzündung",
+        "Vaginitis",
+        "Vaginale Infektion",
+        "Scheideninfektion"
+      ],
+      "q": [
+        "katalog",
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Vulvovaginalcandidose",
+      "k": "erkrankung",
+      "r": [
+        "infektionen"
+      ],
+      "u": [
+        "Scheidenpilz",
+        "Pilzinfektion",
+        "Pilz",
+        "Candida"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Bakterielle Vaginose",
+      "k": "erkrankung",
+      "r": [
+        "infektionen"
+      ],
+      "u": [
+        "Aminkolpitis",
+        "Fischgeruch",
+        "Gardnerella"
+      ],
+      "a": [
+        "BV"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Clue Cells",
+      "k": "befund",
+      "r": [
+        "infektionen"
+      ],
+      "u": [
+        "Schlüsselzellen"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Amsel-Kriterien",
+      "k": "befund",
+      "r": [
+        "infektionen"
+      ],
+      "u": [
+        "Amsel"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Nativpräparat",
+      "k": "diagnostik",
+      "r": [
+        "infektionen"
+      ],
+      "u": [
+        "Abstrich unter dem Mikroskop",
+        "Mikroskopie"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Vaginaler pH-Wert",
+      "k": "diagnostik",
+      "r": [
+        "infektionen"
+      ],
+      "u": [
+        "pH-Wert der Scheide",
+        "pH-Messung"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Döderlein-Stäbchen",
+      "k": "physiologie",
+      "r": [
+        "infektionen"
+      ],
+      "u": [
+        "Milchsäurebakterien",
+        "Scheidenflora",
+        "Laktobazillen"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Trichomoniasis",
+      "k": "erkrankung",
+      "r": [
+        "infektionen"
+      ],
+      "u": [
+        "Trichomonaden",
+        "Trichomonadenkolpitis"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Chlamydien-Infektion",
+      "k": "erkrankung",
+      "r": [
+        "infektionen"
+      ],
+      "u": [
+        "Chlamydien-Test",
+        "Chlamydien",
+        "Chlamydia trachomatis"
+      ],
+      "q": [
+        "katalog",
+        "doccheck_mutterpass"
+      ]
+    },
+    {
+      "b": "Gonorrhö",
+      "k": "erkrankung",
+      "r": [
+        "infektionen"
+      ],
+      "u": [
+        "Tripper",
+        "Gonokokken"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Syphilis",
+      "k": "erkrankung",
+      "r": [
+        "infektionen"
+      ],
+      "u": [
+        "Lues"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Herpes genitalis",
+      "k": "erkrankung",
+      "r": [
+        "infektionen"
+      ],
+      "u": [
+        "Genitalherpes",
+        "Bläschen im Intimbereich"
+      ],
+      "a": [
+        "HSV"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Condylomata acuminata",
+      "k": "erkrankung",
+      "r": [
+        "infektionen"
+      ],
+      "u": [
+        "Feigwarzen",
+        "Genitalwarzen",
+        "Kondylome"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "HPV-Infektion",
+      "k": "erkrankung",
+      "r": [
+        "infektionen",
+        "vorsorge"
+      ],
+      "u": [
+        "HPV",
+        "Papillomviren",
+        "HPV positiv"
+      ],
+      "a": [
+        "HPV"
+      ],
+      "q": [
+        "au_pap_hpv"
+      ]
+    },
+    {
+      "b": "Mycoplasma genitalium",
+      "k": "erkrankung",
+      "r": [
+        "infektionen"
+      ],
+      "u": [
+        "Mykoplasmen"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Screening auf sexuell übertragbare Infektionen",
+      "k": "diagnostik",
+      "r": [
+        "infektionen"
+      ],
+      "u": [
+        "STD-Screening",
+        "STD-Test",
+        "STI-Test",
+        "Test auf Geschlechtskrankheiten"
+      ],
+      "a": [
+        "STD",
+        "STI"
+      ],
+      "q": [
+        "katalog",
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Adnexitis",
+      "k": "erkrankung",
+      "r": [
+        "infektionen"
+      ],
+      "u": [
+        "Eileiterentzündung",
+        "Eierstockentzündung",
+        "Unterleibsentzündung"
+      ],
+      "a": [
+        "PID"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Pelvic Inflammatory Disease",
+      "k": "erkrankung",
+      "r": [
+        "infektionen"
+      ],
+      "u": [
+        "aufsteigende Infektion"
+      ],
+      "a": [
+        "PID"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Endometritis",
+      "k": "erkrankung",
+      "r": [
+        "infektionen"
+      ],
+      "u": [
+        "Gebärmutterschleimhautentzündung"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Zystitis",
+      "k": "erkrankung",
+      "r": [
+        "infektionen"
+      ],
+      "u": [
+        "Blasenentzündung",
+        "Harnwegsinfekt"
+      ],
+      "a": [
+        "HWI"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Asymptomatische Bakteriurie",
+      "k": "befund",
+      "r": [
+        "infektionen",
+        "schwangerschaft"
+      ],
+      "u": [
+        "Bakterien im Urin ohne Beschwerden"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Clotrimazol",
+      "k": "medikament",
+      "r": [
+        "infektionen"
+      ],
+      "u": [
+        "Canesten",
+        "KadeFungin",
+        "Scheidenzäpfchen gegen Pilz"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Fluconazol",
+      "k": "medikament",
+      "r": [
+        "infektionen"
+      ],
+      "u": [
+        "Pilztablette"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Metronidazol",
+      "k": "medikament",
+      "r": [
+        "infektionen"
+      ],
+      "u": [
+        "Arilin",
+        "Vagimid"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Clindamycin",
+      "k": "medikament",
+      "r": [
+        "infektionen"
+      ],
+      "u": [
+        "Clindamycin-Vaginalcreme"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Dequaliniumchlorid",
+      "k": "medikament",
+      "r": [
+        "infektionen"
+      ],
+      "u": [
+        "Fluomizin"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Doxycyclin",
+      "k": "medikament",
+      "r": [
+        "infektionen"
+      ],
+      "u": [
+        "Antibiotikum gegen Chlamydien"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Aciclovir",
+      "k": "medikament",
+      "r": [
+        "infektionen"
+      ],
+      "u": [
+        "Zovirax",
+        "Herpesmittel"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Imiquimod",
+      "k": "medikament",
+      "r": [
+        "infektionen"
+      ],
+      "u": [
+        "Aldara"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Erstbesuch in der Frauenarztpraxis",
+      "k": "diagnostik",
+      "r": [
+        "teenager"
+      ],
+      "u": [
+        "Erstes Gespraech Teenager",
+        "erstes Gespräch",
+        "erster Frauenarztbesuch",
+        "Mädchensprechstunde"
+      ],
+      "q": [
+        "katalog",
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "HPV-Impfung",
+      "k": "behandlung",
+      "r": [
+        "teenager",
+        "vorsorge"
+      ],
+      "u": [
+        "HPV-Impfberatung",
+        "HPV-Impfung",
+        "Impfung gegen Gebärmutterhalskrebs",
+        "Gardasil",
+        "Gardasil 9",
+        "Cervarix"
+      ],
+      "q": [
+        "katalog",
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Kolposkopie",
+      "k": "diagnostik",
+      "r": [
+        "eingriffe",
+        "vorsorge"
+      ],
+      "u": [
+        "Kolposkopie",
+        "Lupenuntersuchung",
+        "Scheidenspiegelung",
+        "Kolpo"
+      ],
+      "q": [
+        "katalog",
+        "doccheck_gyn",
+        "aok_kolposkopie"
+      ]
+    },
+    {
+      "b": "Kolposkop",
+      "k": "instrument",
+      "r": [
+        "eingriffe"
+      ],
+      "u": [
+        "Lupenmikroskop",
+        "Kolposkop"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Essigsäuretest",
+      "k": "diagnostik",
+      "r": [
+        "eingriffe",
+        "vorsorge"
+      ],
+      "u": [
+        "Essigprobe",
+        "Essig",
+        "essigweiß"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Schiller-Jodprobe",
+      "k": "diagnostik",
+      "r": [
+        "eingriffe",
+        "vorsorge"
+      ],
+      "u": [
+        "Jodprobe",
+        "Schiller-Probe"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Transformationszone",
+      "k": "anatomie",
+      "r": [
+        "eingriffe",
+        "vorsorge"
+      ],
+      "u": [
+        "Übergangszone",
+        "TZ"
+      ],
+      "a": [
+        "TZ"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Portioektopie",
+      "k": "befund",
+      "r": [
+        "eingriffe",
+        "vorsorge"
+      ],
+      "u": [
+        "Ektopie",
+        "Ektropium"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Probeexzision",
+      "k": "diagnostik",
+      "r": [
+        "eingriffe"
+      ],
+      "u": [
+        "Gewebeprobe",
+        "Knipsbiopsie",
+        "Biopsie"
+      ],
+      "a": [
+        "PE"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Konisation",
+      "k": "behandlung",
+      "r": [
+        "eingriffe"
+      ],
+      "u": [
+        "Konisation",
+        "Kegelschnitt",
+        "Schlingenkonisation",
+        "LEEP",
+        "LLETZ"
+      ],
+      "q": [
+        "katalog",
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Kugelzange",
+      "k": "instrument",
+      "r": [
+        "eingriffe"
+      ],
+      "u": [
+        "Kugelzange"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Hegar-Stift",
+      "k": "instrument",
+      "r": [
+        "eingriffe"
+      ],
+      "u": [
+        "Hegarstift",
+        "Dilatator"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Spekulum",
+      "k": "instrument",
+      "r": [
+        "vorsorge",
+        "eingriffe"
+      ],
+      "u": [
+        "Spiegel",
+        "Entenschnabel"
+      ],
+      "q": [
+        "doccheck_gyn"
+      ]
+    },
+    {
+      "b": "Kürette",
+      "k": "instrument",
+      "r": [
+        "eingriffe"
+      ],
+      "u": [
+        "Kürette",
+        "Löffel"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    }
+  ],
+  "praxissprache": {
+    "hinweis": "So sprechen Frauenärztinnen und Frauenärzte im Gespräch und beim Diktat. Das Sprachmodell soll die Kurzformen verstehen und in den Fachbegriff übersetzen.",
+    "regeln": [
+      "Schwangerschaftsalter wird als „Woche plus Tage“ gesprochen: „zwölf plus drei“ = 12+3 SSW (12 vollendete Wochen und 3 Tage).",
+      "Pap-Gruppen werden mit römischen Zahlen und Zusatzbuchstaben gesprochen: „Pap zwei a“ = Pap II-a, „drei D zwei“ = Pap IIID2 (Münchner Nomenklatur III).",
+      "Gravida/Para werden als Buchstabe mit Zahl gesprochen: „zweite Gravida, erste Para“ oder „G2 P1“.",
+      "Kindslagen werden als Kürzel gesprochen: SL (Schädellage), BEL (Beckenendlage), QL (Querlage).",
+      "Mutterpass-Kürzel werden buchstabiert: SSL, BPD, FOD, KU, ATD, FL, CTG, LSR, ET.",
+      "Hormone und Marker werden buchstabiert: FSH, LH, AMH, E2, hCG, TSH, CA 125.",
+      "Seiten werden kurz gesagt: „re“ (rechts), „li“ (links), „bds“ (beidseits). Befunde an der Portio und an der Brust werden mit Uhrzeiten verortet („bei sechs Uhr“).",
+      "„o.B.“ heißt ohne Befund, „Z.n.“ heißt Zustand nach („Z.n. Sectio“)."
+    ],
+    "pruefaelle": [
+      {
+        "gesagt": "Pap zwei a, HPV negativ, nächste Vorsorge in drei Jahren",
+        "gemeint": "Zytologie Pap II-a (Münchner Nomenklatur III), HPV-Test negativ, nächste Ko-Testung in drei Jahren"
+      },
+      {
+        "gesagt": "Pap drei D zwei, wir machen eine Kolpo",
+        "gemeint": "Pap IIID2 (mittelgradige Dysplasie), Abklärung durch Kolposkopie"
+      },
+      {
+        "gesagt": "Kolpo: essigweiß bei sechs Uhr, PE genommen",
+        "gemeint": "Kolposkopie: essigweißes Areal an der Portio bei 6 Uhr, Probeexzision (Knipsbiopsie) entnommen"
+      },
+      {
+        "gesagt": "CIN drei, Konisation in Schlinge",
+        "gemeint": "Zervikale intraepitheliale Neoplasie Grad 3, Schlingenkonisation (LEEP/LLETZ)"
+      },
+      {
+        "gesagt": "zwölf plus drei, SSL passt, Herzaktion positiv",
+        "gemeint": "12+3 SSW, Scheitel-Steiß-Länge zeitgerecht, kindliche Herzaktion nachweisbar"
+      },
+      {
+        "gesagt": "G drei P zwei, Z.n. Sectio",
+        "gemeint": "dritte Schwangerschaft, zwei vorherige Geburten, Zustand nach Kaiserschnitt"
+      },
+      {
+        "gesagt": "BEL in der vierunddreißigsten",
+        "gemeint": "Beckenendlage in der 34. Schwangerschaftswoche"
+      },
+      {
+        "gesagt": "BPD und FOD zeitgerecht, Fruchtwasser normal",
+        "gemeint": "Biparietaler und frontookzipitaler Durchmesser entsprechen dem Schwangerschaftsalter, Fruchtwassermenge normal"
+      },
+      {
+        "gesagt": "CTG unauffällig, keine Wehentätigkeit",
+        "gemeint": "Kardiotokografie ohne Auffälligkeiten, keine Kontraktionen"
+      },
+      {
+        "gesagt": "oGTT in der vierundzwanzigsten",
+        "gemeint": "oraler Glukosetoleranztest (Test auf Schwangerschaftsdiabetes) in der 24. SSW"
+      },
+      {
+        "gesagt": "Rhesus negativ, Anti-D in der achtundzwanzigsten",
+        "gemeint": "Rhesusfaktor negativ, Rhesusprophylaxe in der 28. SSW"
+      },
+      {
+        "gesagt": "Mirena liegt zentral, Fäden sichtbar",
+        "gemeint": "Spiralenkontrolle: Hormonspirale (Levonorgestrel-IUS) korrekt im Cavum uteri, Rückholfäden an der Portio sichtbar"
+      },
+      {
+        "gesagt": "Clue Cells positiv, pH erhöht, wir geben Metronidazol",
+        "gemeint": "Nativpräparat mit Schlüsselzellen und erhöhtem vaginalem pH (bakterielle Vaginose), Behandlung mit Metronidazol"
+      },
+      {
+        "gesagt": "Mamma-Sono bds o.B., BI-RADS zwei",
+        "gemeint": "Brustultraschall beidseits ohne Befund, BI-RADS-Kategorie 2 (gutartig)"
+      },
+      {
+        "gesagt": "HRT mit Estrogel und Utrogest weiter",
+        "gemeint": "Hormonersatztherapie mit Estradiol-Gel und Progesteron unverändert fortführen"
+      }
+    ]
+  }
+}

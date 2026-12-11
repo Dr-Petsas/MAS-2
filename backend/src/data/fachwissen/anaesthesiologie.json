@@ -1,0 +1,5850 @@
+{
+  "specialtyKey": "anaesthesiologie",
+  "specialtyNameDe": "Anästhesiologie",
+  "version": 1,
+  "stand": "2026-12-09",
+  "hinweis": "Erster Stand. Einträge aus den genannten Quellen zusammengestellt; fachliche Durchsicht durch eine Anästhesistin/einen Anästhesisten steht aus. Keine Dosierungen, keine Gebühren, keine Abrechnungsziffern.",
+  "quellen": {
+    "katalog": {
+      "titel": "Pickadoc Fachkatalog Anästhesiologie (Besuchsgründe)",
+      "url": "docgendaweb/functions/src/data/landingpages-catalog/anaesthesiologie.json"
+    },
+    "doccheck_ana": {
+      "titel": "DocCheck Flexikon, Kategorie Anästhesiologie (Fachbegriffe A–Z)",
+      "url": "https://flexikon.doccheck.com/de/Kategorie:An%C3%A4sthesiologie"
+    },
+    "gv_vor_narkose": {
+      "titel": "gesundheit.gv.at, Vor der Narkose",
+      "url": "https://www.gesundheit.gv.at/gesundheitsleistungen/narkose/vor-der-narkose.html"
+    },
+    "amboss_praeop": {
+      "titel": "AMBOSS, Präoperative Evaluation und Aufklärung in der Anästhesiologie",
+      "url": "https://www.amboss.com/de/wissen/Pr%C3%A4operative_Evaluation_und_Aufkl%C3%A4rung_in_der_An%C3%A4sthesiologie"
+    },
+    "tk_narkose": {
+      "titel": "Techniker Krankenkasse, Was ist eine Vollnarkose?",
+      "url": "https://www.tk.de/techniker/krankheit-und-behandlungen/erkrankungen/behandlungen-und-medizin/operationen/anaesthesie-betaeubung-und-narkose-2016348"
+    },
+    "tue_pda": {
+      "titel": "Universitätsklinikum Tübingen, Muster-Aufklärung PDA/Spinalanästhesie",
+      "url": "https://www.medizin.uni-tuebingen.de/files/view/3Pe5bvXLRl1V1DKmOo68BzGg/Muster%20Aufkl%C3%A4rung%20PDA.pdf"
+    },
+    "fulda_prt": {
+      "titel": "Klinikum Fulda, Patientenaufklärung Schmerztherapie Facette/PRT",
+      "url": "https://klinikum-fulda.de/wp-content/uploads/2017/03/RAD-PIN-Patientenaufklaerung-Schmerztherapie-Facette-PRT-02-0.pdf"
+    },
+    "dgss_flyer": {
+      "titel": "Deutsche Schmerzgesellschaft, Patientenflyer Schmerzen",
+      "url": "https://www.schmerzgesellschaft.de/fileadmin/2021/pdf/DS_Flyer_Patienten_Schmerzen_Cewe_20012021_Screen.pdf"
+    },
+    "wob_mmst": {
+      "titel": "Klinikum Wolfsburg, Patienteninformation Multimodale Schmerztherapie",
+      "url": "https://www.klinikum.wolfsburg.de/fileadmin/user_upload/Flyer_und_Co/Multimodale_Schmerztherapie/Patienteninfo_Multimodale_Schmerztherapie.pdf"
+    },
+    "thieme_allergie": {
+      "titel": "Aktuelle Dermatologie 2021; 47(04): 155–158, Abklärung perioperativer Arzneimittelreaktionen",
+      "url": "https://thieme-connect.de/products/ejournals/html/10.1055/a-1320-4492"
+    },
+    "ai_kinder_allergie": {
+      "titel": "Anästhesiologie & Intensivmedizin 2015, Allergie und Anaphylaxie in der Kinderanästhesie",
+      "url": "https://www.ai-online.info/images/ai-ausgabe/2015/03-2015/2015_3_126-134_Allergie%20und%20Anaphylaxie%20in%20der%20Kinderanaesthesie.pdf"
+    },
+    "doccheck_spirometrie": {
+      "titel": "DocCheck Flexikon, Spirometrie",
+      "url": "https://flexikon.doccheck.com/de/Spirometrie"
+    },
+    "doccheck_bodyplethys": {
+      "titel": "DocCheck Flexikon, Bodyplethysmographie",
+      "url": "https://flexikon.doccheck.com/de/Bodyplethysmographie"
+    },
+    "doccheck_propofol": {
+      "titel": "DocCheck Flexikon, Propofol",
+      "url": "https://flexikon.doccheck.com/de/Propofol"
+    },
+    "doccheck_midazolam": {
+      "titel": "DocCheck Flexikon, Midazolam",
+      "url": "https://flexikon.doccheck.com/de/Midazolam"
+    },
+    "doccheck_remifentanil": {
+      "titel": "DocCheck Flexikon, Remifentanil",
+      "url": "https://flexikon.doccheck.com/de/Remifentanil"
+    },
+    "doccheck_sufentanil": {
+      "titel": "DocCheck Flexikon, Sufentanil",
+      "url": "https://flexikon.doccheck.com/de/Sufentanil"
+    },
+    "doccheck_fentanyl": {
+      "titel": "DocCheck Flexikon, Fentanyl",
+      "url": "https://flexikon.doccheck.com/de/Fentanyl"
+    },
+    "doccheck_rocuronium": {
+      "titel": "DocCheck Flexikon, Rocuronium",
+      "url": "https://flexikon.doccheck.com/de/Rocuronium"
+    },
+    "doccheck_sugammadex": {
+      "titel": "DocCheck Flexikon, Sugammadex",
+      "url": "https://flexikon.doccheck.com/de/Sugammadex"
+    },
+    "doccheck_etomidat": {
+      "titel": "DocCheck Flexikon, Etomidat",
+      "url": "https://flexikon.doccheck.com/de/Etomidat"
+    },
+    "doccheck_ketamin": {
+      "titel": "DocCheck Flexikon, Ketamin",
+      "url": "https://flexikon.doccheck.com/de/Ketamin"
+    },
+    "doccheck_esketamin": {
+      "titel": "DocCheck Flexikon, Esketamin",
+      "url": "https://flexikon.doccheck.com/de/Esketamin"
+    },
+    "doccheck_sevofluran": {
+      "titel": "DocCheck Flexikon, Sevofluran",
+      "url": "https://flexikon.doccheck.com/de/Sevofluran"
+    },
+    "doccheck_desfluran": {
+      "titel": "DocCheck Flexikon, Desfluran",
+      "url": "https://flexikon.doccheck.com/de/Desfluran"
+    },
+    "doccheck_akrinor": {
+      "titel": "DocCheck Flexikon, Theodrenalin-Cafedrin",
+      "url": "https://flexikon.doccheck.com/de/Theodrenalin-Cafedrin"
+    },
+    "doccheck_bupivacain": {
+      "titel": "DocCheck Flexikon, Bupivacain",
+      "url": "https://flexikon.doccheck.com/de/Bupivacain"
+    },
+    "doccheck_ropivacain": {
+      "titel": "DocCheck Flexikon, Ropivacain",
+      "url": "https://flexikon.doccheck.com/de/Ropivacain"
+    },
+    "doccheck_prilocain": {
+      "titel": "DocCheck Flexikon, Prilocain",
+      "url": "https://flexikon.doccheck.com/de/Prilocain"
+    },
+    "doccheck_ondansetron": {
+      "titel": "DocCheck Flexikon, Ondansetron",
+      "url": "https://flexikon.doccheck.com/de/Ondansetron"
+    },
+    "doccheck_dimenhydrinat": {
+      "titel": "DocCheck Flexikon, Dimenhydrinat",
+      "url": "https://flexikon.doccheck.com/de/Dimenhydrinat"
+    },
+    "doccheck_dexa": {
+      "titel": "DocCheck Flexikon, Dexamethason",
+      "url": "https://flexikon.doccheck.com/de/Dexamethason"
+    },
+    "doccheck_naloxon": {
+      "titel": "DocCheck Flexikon, Naloxon",
+      "url": "https://flexikon.doccheck.com/de/Naloxon"
+    },
+    "doccheck_piritramid": {
+      "titel": "DocCheck Flexikon, Piritramid",
+      "url": "https://flexikon.doccheck.com/de/Piritramid"
+    },
+    "doccheck_morphin": {
+      "titel": "DocCheck Flexikon, Morphin",
+      "url": "https://flexikon.doccheck.com/de/Morphin"
+    },
+    "doccheck_oxycodon": {
+      "titel": "DocCheck Flexikon, Oxycodon",
+      "url": "https://flexikon.doccheck.com/de/Oxycodon"
+    },
+    "doccheck_hydromorphon": {
+      "titel": "DocCheck Flexikon, Hydromorphon",
+      "url": "https://flexikon.doccheck.com/de/Hydromorphon"
+    },
+    "doccheck_tilidin": {
+      "titel": "DocCheck Flexikon, Tilidin",
+      "url": "https://flexikon.doccheck.com/de/Tilidin"
+    },
+    "doccheck_tramadol": {
+      "titel": "DocCheck Flexikon, Tramadol",
+      "url": "https://flexikon.doccheck.com/de/Tramadol"
+    },
+    "doccheck_metamizol": {
+      "titel": "DocCheck Flexikon, Metamizol (Novalgin)",
+      "url": "https://flexikon.doccheck.com/de/Novalgin%C2%AE"
+    },
+    "doccheck_ibuprofen": {
+      "titel": "DocCheck Flexikon, Ibuprofen",
+      "url": "https://flexikon.doccheck.com/de/Ibuprofen"
+    },
+    "doccheck_paracetamol": {
+      "titel": "DocCheck Flexikon, Paracetamol",
+      "url": "https://flexikon.doccheck.com/de/Paracetamol"
+    },
+    "doccheck_diclofenac": {
+      "titel": "DocCheck Flexikon, Diclofenac",
+      "url": "https://flexikon.doccheck.com/de/Diclofenac"
+    },
+    "doccheck_etoricoxib": {
+      "titel": "DocCheck Flexikon, Etoricoxib",
+      "url": "https://flexikon.doccheck.com/de/Etoricoxib"
+    },
+    "doccheck_pregabalin": {
+      "titel": "DocCheck Flexikon, Pregabalin",
+      "url": "https://flexikon.doccheck.com/de/Pregabalin"
+    },
+    "doccheck_gabapentin": {
+      "titel": "DocCheck Flexikon, Gabapentin",
+      "url": "https://flexikon.doccheck.com/de/Gabapentin"
+    },
+    "doccheck_amitriptylin": {
+      "titel": "DocCheck Flexikon, Amitriptylin",
+      "url": "https://flexikon.doccheck.com/de/Amitriptylin"
+    },
+    "doccheck_rivaroxaban": {
+      "titel": "DocCheck Flexikon, Rivaroxaban",
+      "url": "https://flexikon.doccheck.com/de/Rivaroxaban"
+    },
+    "doccheck_apixaban": {
+      "titel": "DocCheck Flexikon, Apixaban",
+      "url": "https://flexikon.doccheck.com/de/Apixaban"
+    },
+    "doccheck_phenprocoumon": {
+      "titel": "DocCheck Flexikon, Phenprocoumon",
+      "url": "https://flexikon.doccheck.com/de/Phenprocoumon"
+    },
+    "doccheck_clopidogrel": {
+      "titel": "DocCheck Flexikon, Clopidogrel",
+      "url": "https://flexikon.doccheck.com/de/Clopidogrel"
+    },
+    "doccheck_ass": {
+      "titel": "DocCheck Flexikon, Acetylsalicylsäure",
+      "url": "https://flexikon.doccheck.com/de/Acetylsalicyls%C3%A4ure"
+    },
+    "doccheck_semaglutid": {
+      "titel": "DocCheck Flexikon, Semaglutid",
+      "url": "https://flexikon.doccheck.com/de/Semaglutid"
+    },
+    "doccheck_empagliflozin": {
+      "titel": "DocCheck Flexikon, Empagliflozin",
+      "url": "https://flexikon.doccheck.com/de/Empagliflozin"
+    }
+  },
+  "bereiche": {
+    "praemed": "Prämedikation",
+    "verfahren": "Anästhesie-Verfahren",
+    "schmerz": "Schmerztherapie",
+    "diag": "Diagnostik",
+    "nach": "Nachsorge",
+    "atemweg": "Atemweg und Beatmung",
+    "monitor": "Überwachung",
+    "med": "Medikamente",
+    "risiko": "Vorerkrankungen und Risiken",
+    "kinder": "Kinderanästhesie",
+    "allg": "Allgemein und Ablauf"
+  },
+  "eintraege": [
+    {
+      "b": "Prämedikation",
+      "k": "behandlung",
+      "r": [
+        "praemed"
+      ],
+      "u": [
+        "Narkosevorgespräch",
+        "Narkosegespräch",
+        "Prämedikationsgespräch",
+        "Prämed",
+        "Vorgespräch mit dem Narkosearzt"
+      ],
+      "a": [
+        "Prämed"
+      ],
+      "q": [
+        "katalog",
+        "doccheck_ana",
+        "gv_vor_narkose"
+      ]
+    },
+    {
+      "b": "Prämedikation ambulant",
+      "k": "behandlung",
+      "r": [
+        "praemed"
+      ],
+      "u": [
+        "Narkosegespräch für ambulante OP",
+        "ambulante Narkose"
+      ],
+      "q": [
+        "katalog"
+      ]
+    },
+    {
+      "b": "Prämedikation Risikopatient",
+      "k": "behandlung",
+      "r": [
+        "praemed",
+        "risiko"
+      ],
+      "u": [
+        "Risikopatient",
+        "Narkosegespräch bei Vorerkrankungen"
+      ],
+      "q": [
+        "katalog",
+        "amboss_praeop"
+      ]
+    },
+    {
+      "b": "Prämedikation Kind",
+      "k": "behandlung",
+      "r": [
+        "praemed",
+        "kinder"
+      ],
+      "u": [
+        "Narkosegespräch für das Kind",
+        "Kindernarkose besprechen"
+      ],
+      "q": [
+        "katalog",
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Prämedikation Folgetermin",
+      "k": "behandlung",
+      "r": [
+        "praemed"
+      ],
+      "u": [
+        "Folgetermin Narkosegespräch",
+        "zweites Narkosegespräch"
+      ],
+      "q": [
+        "katalog"
+      ]
+    },
+    {
+      "b": "Beratung Vollnarkose",
+      "k": "behandlung",
+      "r": [
+        "verfahren"
+      ],
+      "u": [
+        "Beratung Narkose",
+        "Fragen zur Vollnarkose"
+      ],
+      "q": [
+        "katalog",
+        "tk_narkose"
+      ]
+    },
+    {
+      "b": "Beratung Regionalanästhesie",
+      "k": "behandlung",
+      "r": [
+        "verfahren"
+      ],
+      "u": [
+        "Teilnarkose",
+        "nur einen Körperteil betäuben",
+        "Beratung Regionalanästhesie"
+      ],
+      "q": [
+        "katalog",
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Beratung Sedierung",
+      "k": "behandlung",
+      "r": [
+        "verfahren"
+      ],
+      "u": [
+        "Dämmerschlaf",
+        "Beruhigungsspritze",
+        "Beratung Sedierung"
+      ],
+      "q": [
+        "katalog",
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Schmerzkatheter-Beratung",
+      "k": "behandlung",
+      "r": [
+        "verfahren",
+        "schmerz"
+      ],
+      "u": [
+        "Schmerzkatheter",
+        "Katheter gegen Schmerzen nach der OP"
+      ],
+      "q": [
+        "katalog",
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "PCA-Schmerzpumpe-Beratung",
+      "k": "behandlung",
+      "r": [
+        "verfahren",
+        "schmerz"
+      ],
+      "u": [
+        "Schmerzpumpe",
+        "PCA-Pumpe",
+        "Knopf für Schmerzmittel"
+      ],
+      "a": [
+        "PCA"
+      ],
+      "q": [
+        "katalog",
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Akutschmerz-Sprechstunde",
+      "k": "behandlung",
+      "r": [
+        "schmerz"
+      ],
+      "u": [
+        "Akutschmerz",
+        "akute Schmerzen"
+      ],
+      "q": [
+        "katalog",
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Erstvorstellung chronische Schmerzen",
+      "k": "behandlung",
+      "r": [
+        "schmerz"
+      ],
+      "u": [
+        "Schmerzsprechstunde",
+        "chronische Schmerzen",
+        "Schmerzambulanz"
+      ],
+      "q": [
+        "katalog",
+        "dgss_flyer"
+      ]
+    },
+    {
+      "b": "Verlaufskontrolle Schmerztherapie",
+      "k": "behandlung",
+      "r": [
+        "schmerz"
+      ],
+      "u": [
+        "Schmerz Verlaufskontrolle",
+        "Kontrolle Schmerztherapie"
+      ],
+      "q": [
+        "katalog"
+      ]
+    },
+    {
+      "b": "Schmerz-Injektion",
+      "k": "behandlung",
+      "r": [
+        "schmerz"
+      ],
+      "u": [
+        "Spritze gegen Schmerzen",
+        "Infiltration",
+        "Schmerzspritze"
+      ],
+      "q": [
+        "katalog",
+        "fulda_prt"
+      ]
+    },
+    {
+      "b": "Präoperatives EKG",
+      "k": "diagnostik",
+      "r": [
+        "diag",
+        "praemed"
+      ],
+      "u": [
+        "EKG vor der OP",
+        "Herzstromkurve"
+      ],
+      "a": [
+        "EKG"
+      ],
+      "q": [
+        "katalog",
+        "amboss_praeop",
+        "gv_vor_narkose"
+      ]
+    },
+    {
+      "b": "Präoperatives Labor",
+      "k": "diagnostik",
+      "r": [
+        "diag",
+        "praemed"
+      ],
+      "u": [
+        "Blutabnahme vor der OP",
+        "Blutwerte",
+        "Laboruntersuchung"
+      ],
+      "q": [
+        "katalog",
+        "amboss_praeop",
+        "gv_vor_narkose"
+      ]
+    },
+    {
+      "b": "Lungenfunktionsprüfung",
+      "k": "diagnostik",
+      "r": [
+        "diag"
+      ],
+      "u": [
+        "Lungenfunktion",
+        "Lufu",
+        "Lungentest"
+      ],
+      "a": [
+        "LuFu"
+      ],
+      "q": [
+        "katalog",
+        "doccheck_spirometrie"
+      ]
+    },
+    {
+      "b": "Anästhesie-Nachgespräch",
+      "k": "behandlung",
+      "r": [
+        "nach"
+      ],
+      "u": [
+        "Nachgespräch",
+        "Gespräch nach der Narkose"
+      ],
+      "q": [
+        "katalog"
+      ]
+    },
+    {
+      "b": "Allergie-Abklärung (perioperativ)",
+      "k": "diagnostik",
+      "r": [
+        "nach",
+        "risiko"
+      ],
+      "u": [
+        "Allergie gegen Narkosemittel abklären",
+        "Allergietest nach Narkose",
+        "Hauttest"
+      ],
+      "q": [
+        "katalog",
+        "thieme_allergie"
+      ]
+    },
+    {
+      "b": "Zweitmeinung Anästhesie",
+      "k": "behandlung",
+      "r": [
+        "nach"
+      ],
+      "u": [
+        "Zweitmeinung"
+      ],
+      "q": [
+        "katalog"
+      ]
+    },
+    {
+      "b": "Anästhesiologie",
+      "k": "abkuerzung",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "Anästhesie",
+        "Narkoseabteilung",
+        "Anästhesist",
+        "Narkosearzt"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Facharzt für Anästhesiologie",
+      "k": "abkuerzung",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "Anästhesist",
+        "Anästhesistin",
+        "Narkosearzt",
+        "Narkoseärztin"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Anästhesietechnischer Assistent",
+      "k": "abkuerzung",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "ATA",
+        "Anästhesiepflege"
+      ],
+      "a": [
+        "ATA"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Präanästhesie-Ambulanz",
+      "k": "abkuerzung",
+      "r": [
+        "praemed"
+      ],
+      "u": [
+        "Anästhesie-Ambulanz",
+        "Prämedikationsambulanz"
+      ],
+      "q": [
+        "gv_vor_narkose"
+      ]
+    },
+    {
+      "b": "Anästhesie-Fragebogen",
+      "k": "diagnostik",
+      "r": [
+        "praemed"
+      ],
+      "u": [
+        "Narkosefragebogen",
+        "Anamnesebogen",
+        "Aufklärungsbogen"
+      ],
+      "q": [
+        "amboss_praeop"
+      ]
+    },
+    {
+      "b": "Anästhesiologische Aufklärung",
+      "k": "behandlung",
+      "r": [
+        "praemed"
+      ],
+      "u": [
+        "Aufklärung",
+        "Narkoseaufklärung",
+        "Einwilligung",
+        "Unterschrift unter den Bogen"
+      ],
+      "q": [
+        "amboss_praeop",
+        "gv_vor_narkose"
+      ]
+    },
+    {
+      "b": "Narkoseprotokoll",
+      "k": "abkuerzung",
+      "r": [
+        "nach",
+        "allg"
+      ],
+      "u": [
+        "Narkoseprotokoll",
+        "Protokoll"
+      ],
+      "q": [
+        "amboss_praeop",
+        "thieme_allergie"
+      ]
+    },
+    {
+      "b": "Anästhesieausweis",
+      "k": "abkuerzung",
+      "r": [
+        "praemed",
+        "risiko"
+      ],
+      "u": [
+        "Anästhesiepass",
+        "Narkosepass"
+      ],
+      "q": [
+        "gv_vor_narkose"
+      ]
+    },
+    {
+      "b": "Allergiepass",
+      "k": "abkuerzung",
+      "r": [
+        "praemed",
+        "risiko"
+      ],
+      "u": [
+        "Allergiepass",
+        "Allergieausweis"
+      ],
+      "q": [
+        "gv_vor_narkose"
+      ]
+    },
+    {
+      "b": "Schrittmacherausweis",
+      "k": "abkuerzung",
+      "r": [
+        "praemed",
+        "risiko"
+      ],
+      "u": [
+        "Schrittmacherpass",
+        "Herzschrittmacher"
+      ],
+      "q": [
+        "gv_vor_narkose"
+      ]
+    },
+    {
+      "b": "Präoperative Nüchternheit",
+      "k": "abkuerzung",
+      "r": [
+        "praemed"
+      ],
+      "u": [
+        "nüchtern",
+        "nüchtern bleiben",
+        "sechs Stunden nichts essen",
+        "zwei Stunden vorher nur Wasser",
+        "nicht rauchen"
+      ],
+      "q": [
+        "gv_vor_narkose",
+        "tk_narkose",
+        "amboss_praeop"
+      ]
+    },
+    {
+      "b": "Klare Flüssigkeit",
+      "k": "abkuerzung",
+      "r": [
+        "praemed"
+      ],
+      "u": [
+        "Wasser",
+        "klare Flüssigkeit",
+        "ein Glas Wasser"
+      ],
+      "q": [
+        "gv_vor_narkose"
+      ]
+    },
+    {
+      "b": "Dauermedikation",
+      "k": "befund",
+      "r": [
+        "praemed"
+      ],
+      "u": [
+        "Medikamente weiter nehmen",
+        "Tabletten am OP-Tag",
+        "absetzen"
+      ],
+      "q": [
+        "gv_vor_narkose",
+        "amboss_praeop"
+      ]
+    },
+    {
+      "b": "Medikamentöse Prämedikation",
+      "k": "behandlung",
+      "r": [
+        "praemed"
+      ],
+      "u": [
+        "Beruhigungstablette",
+        "Tablette vor der OP",
+        "Pille vorher"
+      ],
+      "q": [
+        "amboss_praeop",
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Herausnehmbarer Zahnersatz",
+      "k": "befund",
+      "r": [
+        "praemed",
+        "atemweg"
+      ],
+      "u": [
+        "Prothese rausnehmen",
+        "Gebiss raus",
+        "Zahnersatz"
+      ],
+      "q": [
+        "gv_vor_narkose"
+      ]
+    },
+    {
+      "b": "Lockere Zähne",
+      "k": "befund",
+      "r": [
+        "praemed",
+        "atemweg"
+      ],
+      "u": [
+        "Wackelzahn",
+        "lockere Zähne",
+        "Zahnschaden"
+      ],
+      "q": [
+        "gv_vor_narkose",
+        "amboss_praeop"
+      ]
+    },
+    {
+      "b": "Ablegen von Schmuck, Nagellack und Kontaktlinsen",
+      "k": "abkuerzung",
+      "r": [
+        "praemed"
+      ],
+      "u": [
+        "Schmuck ablegen",
+        "Nagellack entfernen",
+        "Kontaktlinsen raus",
+        "Hörgerät ablegen"
+      ],
+      "q": [
+        "gv_vor_narkose"
+      ]
+    },
+    {
+      "b": "Ambulante Narkose",
+      "k": "abkuerzung",
+      "r": [
+        "allg",
+        "verfahren"
+      ],
+      "u": [
+        "ambulant",
+        "am selben Tag nach Hause",
+        "Begleitperson"
+      ],
+      "q": [
+        "gv_vor_narkose",
+        "katalog"
+      ]
+    },
+    {
+      "b": "OP-Schleuse",
+      "k": "abkuerzung",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "Schleuse",
+        "Umlagerung"
+      ],
+      "q": [
+        "gv_vor_narkose"
+      ]
+    },
+    {
+      "b": "Aufwachraum",
+      "k": "abkuerzung",
+      "r": [
+        "nach",
+        "monitor"
+      ],
+      "u": [
+        "Aufwachraum",
+        "AWR"
+      ],
+      "a": [
+        "AWR"
+      ],
+      "q": [
+        "doccheck_ana",
+        "gv_vor_narkose",
+        "tk_narkose"
+      ]
+    },
+    {
+      "b": "Team-Time-Out",
+      "k": "abkuerzung",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "Team-Time-Out",
+        "Checkliste vor dem Schnitt"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Checkliste (OP-Sicherheit)",
+      "k": "abkuerzung",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "Checkliste",
+        "Sicherheitscheckliste"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Eigenblutspende",
+      "k": "behandlung",
+      "r": [
+        "praemed"
+      ],
+      "u": [
+        "Eigenblut",
+        "eigenes Blut spenden"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "ASA-Risikoklassifikation",
+      "k": "abkuerzung",
+      "r": [
+        "praemed",
+        "risiko"
+      ],
+      "u": [
+        "ASA",
+        "ASA eins",
+        "ASA zwei",
+        "ASA drei"
+      ],
+      "a": [
+        "ASA I",
+        "ASA II",
+        "ASA III",
+        "ASA IV"
+      ],
+      "q": [
+        "doccheck_ana",
+        "amboss_praeop"
+      ]
+    },
+    {
+      "b": "Mallampati-Klassifikation",
+      "k": "diagnostik",
+      "r": [
+        "praemed",
+        "atemweg"
+      ],
+      "u": [
+        "Mallampati",
+        "Mund auf, Zunge raus"
+      ],
+      "a": [
+        "Mallampati I–IV"
+      ],
+      "q": [
+        "doccheck_ana",
+        "amboss_praeop"
+      ]
+    },
+    {
+      "b": "Thyreomentaler Abstand",
+      "k": "diagnostik",
+      "r": [
+        "praemed",
+        "atemweg"
+      ],
+      "u": [
+        "Abstand Kinn zu Kehlkopf"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "El-Ganzouri Risk Index",
+      "k": "diagnostik",
+      "r": [
+        "praemed",
+        "atemweg"
+      ],
+      "u": [
+        "EGRI"
+      ],
+      "a": [
+        "EGRI"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Klassifikation nach Cormack und Lehane",
+      "k": "diagnostik",
+      "r": [
+        "atemweg"
+      ],
+      "u": [
+        "Cormack-Lehane",
+        "Cormack eins"
+      ],
+      "a": [
+        "C/L"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Schwieriger Atemweg",
+      "k": "befund",
+      "r": [
+        "atemweg",
+        "risiko"
+      ],
+      "u": [
+        "schwierige Intubation",
+        "schwieriger Atemweg"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Aspirationsrisiko",
+      "k": "befund",
+      "r": [
+        "praemed",
+        "risiko"
+      ],
+      "u": [
+        "nicht nüchtern",
+        "voller Magen",
+        "Aspirationsgefahr"
+      ],
+      "q": [
+        "doccheck_ana",
+        "gv_vor_narkose"
+      ]
+    },
+    {
+      "b": "Apfel-Score",
+      "k": "abkuerzung",
+      "r": [
+        "praemed",
+        "risiko"
+      ],
+      "u": [
+        "Apfel-Score",
+        "PONV-Risiko"
+      ],
+      "q": [
+        "doccheck_ana",
+        "amboss_praeop"
+      ]
+    },
+    {
+      "b": "Revised Cardiac Risk Index",
+      "k": "abkuerzung",
+      "r": [
+        "praemed",
+        "risiko"
+      ],
+      "u": [
+        "Lee-Index",
+        "RCRI"
+      ],
+      "a": [
+        "RCRI"
+      ],
+      "q": [
+        "amboss_praeop"
+      ]
+    },
+    {
+      "b": "MICA-Score",
+      "k": "abkuerzung",
+      "r": [
+        "praemed",
+        "risiko"
+      ],
+      "u": [
+        "MICA"
+      ],
+      "a": [
+        "MICA"
+      ],
+      "q": [
+        "amboss_praeop"
+      ]
+    },
+    {
+      "b": "ARISCAT-Score",
+      "k": "abkuerzung",
+      "r": [
+        "praemed",
+        "risiko"
+      ],
+      "u": [
+        "ARISCAT"
+      ],
+      "a": [
+        "ARISCAT"
+      ],
+      "q": [
+        "amboss_praeop"
+      ]
+    },
+    {
+      "b": "STOP-BANG",
+      "k": "abkuerzung",
+      "r": [
+        "praemed",
+        "risiko"
+      ],
+      "u": [
+        "STOP-BANG",
+        "Schlafapnoe-Fragebogen"
+      ],
+      "a": [
+        "STOP-BANG"
+      ],
+      "q": [
+        "amboss_praeop"
+      ]
+    },
+    {
+      "b": "NYHA-Klassifikation",
+      "k": "abkuerzung",
+      "r": [
+        "praemed",
+        "risiko"
+      ],
+      "u": [
+        "NYHA",
+        "NYHA zwei",
+        "Luftnot bei Belastung"
+      ],
+      "a": [
+        "NYHA I–IV"
+      ],
+      "q": [
+        "amboss_praeop"
+      ]
+    },
+    {
+      "b": "Metabolisches Äquivalent",
+      "k": "abkuerzung",
+      "r": [
+        "praemed",
+        "risiko"
+      ],
+      "u": [
+        "METs",
+        "zwei Stockwerke Treppen steigen",
+        "Belastbarkeit"
+      ],
+      "a": [
+        "MET"
+      ],
+      "q": [
+        "amboss_praeop"
+      ]
+    },
+    {
+      "b": "Nutritional Risk Screening",
+      "k": "abkuerzung",
+      "r": [
+        "praemed",
+        "risiko"
+      ],
+      "u": [
+        "NRS 2002",
+        "Mangelernährung"
+      ],
+      "a": [
+        "NRS 2002"
+      ],
+      "q": [
+        "amboss_praeop"
+      ]
+    },
+    {
+      "b": "Narkoserisiko",
+      "k": "befund",
+      "r": [
+        "praemed",
+        "risiko"
+      ],
+      "u": [
+        "Narkoserisiko",
+        "Risiko der Narkose"
+      ],
+      "q": [
+        "doccheck_ana",
+        "gv_vor_narkose"
+      ]
+    },
+    {
+      "b": "Idealgewicht",
+      "k": "befund",
+      "r": [
+        "praemed"
+      ],
+      "u": [
+        "Körpergewicht",
+        "Gewicht und Größe"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Obstruktive Schlafapnoe",
+      "k": "erkrankung",
+      "r": [
+        "risiko"
+      ],
+      "u": [
+        "Schlafapnoe",
+        "Schnarchen mit Atemaussetzern",
+        "CPAP-Maske nachts"
+      ],
+      "a": [
+        "OSAS"
+      ],
+      "q": [
+        "amboss_praeop"
+      ]
+    },
+    {
+      "b": "Herzinsuffizienz",
+      "k": "erkrankung",
+      "r": [
+        "risiko"
+      ],
+      "u": [
+        "Herzschwäche",
+        "Wasser in den Beinen",
+        "Luftnot"
+      ],
+      "q": [
+        "amboss_praeop"
+      ]
+    },
+    {
+      "b": "Koronare Herzkrankheit",
+      "k": "erkrankung",
+      "r": [
+        "risiko"
+      ],
+      "u": [
+        "KHK",
+        "Stent",
+        "Herzinfarkt gehabt"
+      ],
+      "a": [
+        "KHK"
+      ],
+      "q": [
+        "amboss_praeop"
+      ]
+    },
+    {
+      "b": "Arterielle Hypertonie",
+      "k": "erkrankung",
+      "r": [
+        "risiko"
+      ],
+      "u": [
+        "Bluthochdruck",
+        "hoher Blutdruck"
+      ],
+      "q": [
+        "amboss_praeop"
+      ]
+    },
+    {
+      "b": "Asthma bronchiale",
+      "k": "erkrankung",
+      "r": [
+        "risiko",
+        "diag"
+      ],
+      "u": [
+        "Asthma",
+        "Spray",
+        "Asthmaspray"
+      ],
+      "q": [
+        "doccheck_spirometrie"
+      ]
+    },
+    {
+      "b": "Chronisch obstruktive Lungenerkrankung",
+      "k": "erkrankung",
+      "r": [
+        "risiko",
+        "diag"
+      ],
+      "u": [
+        "COPD",
+        "Raucherlunge"
+      ],
+      "a": [
+        "COPD"
+      ],
+      "q": [
+        "doccheck_spirometrie"
+      ]
+    },
+    {
+      "b": "Diabetes mellitus",
+      "k": "erkrankung",
+      "r": [
+        "risiko"
+      ],
+      "u": [
+        "Zucker",
+        "Diabetes",
+        "Zuckerkrank"
+      ],
+      "q": [
+        "amboss_praeop"
+      ]
+    },
+    {
+      "b": "Infekt der oberen Atemwege",
+      "k": "erkrankung",
+      "r": [
+        "risiko",
+        "kinder"
+      ],
+      "u": [
+        "Erkältung",
+        "Schnupfen",
+        "Husten"
+      ],
+      "q": [
+        "gv_vor_narkose"
+      ]
+    },
+    {
+      "b": "Maligne Hyperthermie",
+      "k": "erkrankung",
+      "r": [
+        "risiko"
+      ],
+      "u": [
+        "MH",
+        "Narkosefieber",
+        "MH-Veranlagung"
+      ],
+      "a": [
+        "MH"
+      ],
+      "q": [
+        "doccheck_ana",
+        "doccheck_sevofluran"
+      ]
+    },
+    {
+      "b": "Pseudocholinesterase-Mangel",
+      "k": "erkrankung",
+      "r": [
+        "risiko"
+      ],
+      "u": [
+        "Cholinesterasemangel",
+        "wacht nach Muskelentspannung nicht auf"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Anaphylaxie",
+      "k": "erkrankung",
+      "r": [
+        "risiko",
+        "nach"
+      ],
+      "u": [
+        "allergischer Schock",
+        "schwere Allergie",
+        "Anaphylaxie"
+      ],
+      "q": [
+        "doccheck_ana",
+        "thieme_allergie"
+      ]
+    },
+    {
+      "b": "Latexallergie",
+      "k": "erkrankung",
+      "r": [
+        "risiko",
+        "kinder"
+      ],
+      "u": [
+        "Latexallergie",
+        "Allergie gegen Gummihandschuhe"
+      ],
+      "q": [
+        "ai_kinder_allergie",
+        "thieme_allergie"
+      ]
+    },
+    {
+      "b": "Allergie gegen Muskelrelaxanzien",
+      "k": "erkrankung",
+      "r": [
+        "risiko",
+        "nach"
+      ],
+      "u": [
+        "Allergie gegen Muskelentspanner"
+      ],
+      "q": [
+        "thieme_allergie"
+      ]
+    },
+    {
+      "b": "Allergie gegen Lokalanästhetika",
+      "k": "erkrankung",
+      "r": [
+        "risiko"
+      ],
+      "u": [
+        "Allergie gegen Betäubungsspritze"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Antikoagulation",
+      "k": "befund",
+      "r": [
+        "risiko",
+        "med"
+      ],
+      "u": [
+        "Blutverdünner",
+        "Gerinnungshemmer",
+        "nimmt Blutverdünner"
+      ],
+      "q": [
+        "amboss_praeop"
+      ]
+    },
+    {
+      "b": "Regionalanästhesie unter Antikoagulation",
+      "k": "befund",
+      "r": [
+        "risiko",
+        "verfahren"
+      ],
+      "u": [
+        "Rückenspritze mit Blutverdünner",
+        "Pause vor der Spinalen"
+      ],
+      "q": [
+        "amboss_praeop"
+      ]
+    },
+    {
+      "b": "Schwangerschaft (präoperativ)",
+      "k": "befund",
+      "r": [
+        "praemed"
+      ],
+      "u": [
+        "schwanger",
+        "Schwangerschaftstest"
+      ],
+      "q": [
+        "amboss_praeop"
+      ]
+    },
+    {
+      "b": "Alkohol- und Drogenkonsum",
+      "k": "befund",
+      "r": [
+        "praemed",
+        "risiko"
+      ],
+      "u": [
+        "Alkohol",
+        "Drogen",
+        "trinkt regelmäßig"
+      ],
+      "q": [
+        "amboss_praeop",
+        "gv_vor_narkose"
+      ]
+    },
+    {
+      "b": "Rauchen (präoperativ)",
+      "k": "befund",
+      "r": [
+        "praemed",
+        "risiko"
+      ],
+      "u": [
+        "Raucher",
+        "vorher nicht rauchen"
+      ],
+      "q": [
+        "gv_vor_narkose"
+      ]
+    },
+    {
+      "b": "Elektrokardiogramm",
+      "k": "diagnostik",
+      "r": [
+        "diag"
+      ],
+      "u": [
+        "EKG",
+        "Herzstromkurve"
+      ],
+      "a": [
+        "EKG"
+      ],
+      "q": [
+        "amboss_praeop",
+        "gv_vor_narkose"
+      ]
+    },
+    {
+      "b": "Kardiale Biomarker",
+      "k": "diagnostik",
+      "r": [
+        "diag"
+      ],
+      "u": [
+        "Troponin",
+        "BNP"
+      ],
+      "q": [
+        "amboss_praeop"
+      ]
+    },
+    {
+      "b": "Röntgen-Thorax",
+      "k": "diagnostik",
+      "r": [
+        "diag"
+      ],
+      "u": [
+        "Lungenröntgen",
+        "Röntgen der Lunge"
+      ],
+      "a": [
+        "Rö-Thorax"
+      ],
+      "q": [
+        "amboss_praeop",
+        "gv_vor_narkose"
+      ]
+    },
+    {
+      "b": "Kardiale Belastungstests",
+      "k": "diagnostik",
+      "r": [
+        "diag"
+      ],
+      "u": [
+        "Belastungs-EKG",
+        "Herzultraschall",
+        "Echo"
+      ],
+      "q": [
+        "amboss_praeop"
+      ]
+    },
+    {
+      "b": "Blutgasanalyse",
+      "k": "diagnostik",
+      "r": [
+        "diag",
+        "monitor"
+      ],
+      "u": [
+        "BGA",
+        "Blutgase"
+      ],
+      "a": [
+        "BGA"
+      ],
+      "q": [
+        "amboss_praeop"
+      ]
+    },
+    {
+      "b": "Blutdruckmessung",
+      "k": "diagnostik",
+      "r": [
+        "diag",
+        "monitor"
+      ],
+      "u": [
+        "Blutdruck",
+        "RR",
+        "Manschette"
+      ],
+      "a": [
+        "RR"
+      ],
+      "q": [
+        "amboss_praeop",
+        "gv_vor_narkose"
+      ]
+    },
+    {
+      "b": "Spirometrie",
+      "k": "diagnostik",
+      "r": [
+        "diag"
+      ],
+      "u": [
+        "Lungenfunktion",
+        "Pusten ins Gerät",
+        "kleine Lungenfunktion"
+      ],
+      "q": [
+        "doccheck_spirometrie"
+      ]
+    },
+    {
+      "b": "Einsekundenkapazität",
+      "k": "diagnostik",
+      "r": [
+        "diag"
+      ],
+      "u": [
+        "FEV1",
+        "Einsekundenwert"
+      ],
+      "a": [
+        "FEV1"
+      ],
+      "q": [
+        "doccheck_spirometrie"
+      ]
+    },
+    {
+      "b": "Bodyplethysmographie",
+      "k": "diagnostik",
+      "r": [
+        "diag"
+      ],
+      "u": [
+        "großer Lungenfunktionstest",
+        "Bodybox"
+      ],
+      "q": [
+        "doccheck_bodyplethys"
+      ]
+    },
+    {
+      "b": "Bedside-Test",
+      "k": "diagnostik",
+      "r": [
+        "diag"
+      ],
+      "u": [
+        "Bedside",
+        "Blutgruppentest am Bett"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Gerinnungsdiagnostik",
+      "k": "diagnostik",
+      "r": [
+        "diag",
+        "risiko"
+      ],
+      "u": [
+        "Gerinnung",
+        "Quick",
+        "INR",
+        "PTT"
+      ],
+      "a": [
+        "INR",
+        "PTT"
+      ],
+      "q": [
+        "amboss_praeop",
+        "doccheck_phenprocoumon"
+      ]
+    },
+    {
+      "b": "Schwangerschaftstest",
+      "k": "diagnostik",
+      "r": [
+        "diag"
+      ],
+      "u": [
+        "Schwangerschaftstest"
+      ],
+      "q": [
+        "amboss_praeop"
+      ]
+    },
+    {
+      "b": "Ultraschall (präoperativ)",
+      "k": "diagnostik",
+      "r": [
+        "diag"
+      ],
+      "u": [
+        "Ultraschall",
+        "Sono"
+      ],
+      "q": [
+        "gv_vor_narkose"
+      ]
+    },
+    {
+      "b": "Allgemeinanästhesie",
+      "k": "behandlung",
+      "r": [
+        "verfahren"
+      ],
+      "u": [
+        "Vollnarkose",
+        "Narkose",
+        "schlafen legen",
+        "tief schlafen"
+      ],
+      "a": [
+        "ITN"
+      ],
+      "q": [
+        "doccheck_ana",
+        "tk_narkose",
+        "gv_vor_narkose"
+      ]
+    },
+    {
+      "b": "Intubationsnarkose",
+      "k": "behandlung",
+      "r": [
+        "verfahren",
+        "atemweg"
+      ],
+      "u": [
+        "ITN",
+        "Narkose mit Schlauch",
+        "Intubation"
+      ],
+      "a": [
+        "ITN"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Larynxmaskennarkose",
+      "k": "behandlung",
+      "r": [
+        "verfahren",
+        "atemweg"
+      ],
+      "u": [
+        "Larynxmaske",
+        "Kehlkopfmaske",
+        "LMA"
+      ],
+      "a": [
+        "LMA"
+      ],
+      "q": [
+        "doccheck_ana",
+        "gv_vor_narkose"
+      ]
+    },
+    {
+      "b": "Maskennarkose",
+      "k": "behandlung",
+      "r": [
+        "verfahren",
+        "atemweg"
+      ],
+      "u": [
+        "Maske",
+        "Narkose mit Maske"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Balancierte Anästhesie",
+      "k": "behandlung",
+      "r": [
+        "verfahren"
+      ],
+      "u": [
+        "balancierte Narkose"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Totale intravenöse Anästhesie",
+      "k": "behandlung",
+      "r": [
+        "verfahren"
+      ],
+      "u": [
+        "TIVA",
+        "Narkose über die Vene",
+        "ohne Gas"
+      ],
+      "a": [
+        "TIVA"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Inhalationsnarkose",
+      "k": "behandlung",
+      "r": [
+        "verfahren"
+      ],
+      "u": [
+        "Gasnarkose",
+        "Narkosegas"
+      ],
+      "q": [
+        "doccheck_ana",
+        "gv_vor_narkose"
+      ]
+    },
+    {
+      "b": "Kurznarkose",
+      "k": "behandlung",
+      "r": [
+        "verfahren"
+      ],
+      "u": [
+        "kurze Narkose"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Analgosedierung",
+      "k": "behandlung",
+      "r": [
+        "verfahren"
+      ],
+      "u": [
+        "Dämmerschlaf mit Schmerzmittel",
+        "Sedierung"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Prozedurale Sedierung",
+      "k": "behandlung",
+      "r": [
+        "verfahren"
+      ],
+      "u": [
+        "Sedierung bei Untersuchung",
+        "Schlafspritze",
+        "Dämmerschlaf"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Sedierung",
+      "k": "behandlung",
+      "r": [
+        "verfahren"
+      ],
+      "u": [
+        "Dämmerschlaf",
+        "Beruhigungsmittel",
+        "leichter Schlaf"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Regionalanästhesie",
+      "k": "behandlung",
+      "r": [
+        "verfahren"
+      ],
+      "u": [
+        "Teilnarkose",
+        "Regionale",
+        "Betäubung eines Körperteils"
+      ],
+      "q": [
+        "doccheck_ana",
+        "gv_vor_narkose"
+      ]
+    },
+    {
+      "b": "Spinalanästhesie",
+      "k": "behandlung",
+      "r": [
+        "verfahren"
+      ],
+      "u": [
+        "Spinale",
+        "Rückenmarksnarkose",
+        "Spritze in den Rücken"
+      ],
+      "a": [
+        "SPA"
+      ],
+      "q": [
+        "doccheck_ana",
+        "tue_pda"
+      ]
+    },
+    {
+      "b": "Periduralanästhesie",
+      "k": "behandlung",
+      "r": [
+        "verfahren",
+        "schmerz"
+      ],
+      "u": [
+        "PDA",
+        "Epiduralanästhesie",
+        "Rückenmarkskatheter",
+        "Periduralkatheter"
+      ],
+      "a": [
+        "PDA",
+        "PDK"
+      ],
+      "q": [
+        "doccheck_ana",
+        "tue_pda",
+        "gv_vor_narkose"
+      ]
+    },
+    {
+      "b": "Kombinierte Spinal- und Periduralanästhesie",
+      "k": "behandlung",
+      "r": [
+        "verfahren"
+      ],
+      "u": [
+        "CSE",
+        "Kombi aus Spinale und PDA"
+      ],
+      "a": [
+        "CSE"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Sattelblock",
+      "k": "behandlung",
+      "r": [
+        "verfahren"
+      ],
+      "u": [
+        "Sattelblock"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Kaudalanästhesie",
+      "k": "behandlung",
+      "r": [
+        "verfahren",
+        "kinder"
+      ],
+      "u": [
+        "Kaudalblock",
+        "Kaudale"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Plexusanästhesie",
+      "k": "behandlung",
+      "r": [
+        "verfahren"
+      ],
+      "u": [
+        "Plexus",
+        "Armbetäubung",
+        "Arm wird betäubt"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Interskalenäre Plexusblockade",
+      "k": "behandlung",
+      "r": [
+        "verfahren"
+      ],
+      "u": [
+        "Interskalenärer Block",
+        "ISB",
+        "Schulterblock"
+      ],
+      "a": [
+        "ISB"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Supraklavikuläre Plexusblockade",
+      "k": "behandlung",
+      "r": [
+        "verfahren"
+      ],
+      "u": [
+        "supraklavikulärer Block"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Infraklavikuläre Plexusblockade",
+      "k": "behandlung",
+      "r": [
+        "verfahren"
+      ],
+      "u": [
+        "infraklavikulärer Block",
+        "VIP"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Axilläre Plexusblockade",
+      "k": "behandlung",
+      "r": [
+        "verfahren"
+      ],
+      "u": [
+        "axillärer Block",
+        "Betäubung in der Achsel"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Femoralisblock",
+      "k": "behandlung",
+      "r": [
+        "verfahren"
+      ],
+      "u": [
+        "Femoralis",
+        "Betäubung am Oberschenkel"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Adduktorenkanalblock",
+      "k": "behandlung",
+      "r": [
+        "verfahren"
+      ],
+      "u": [
+        "Adduktorenkanalblock"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Fascia-iliaca-Block",
+      "k": "behandlung",
+      "r": [
+        "verfahren"
+      ],
+      "u": [
+        "Fascia-iliaca"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Poplitealblock",
+      "k": "behandlung",
+      "r": [
+        "verfahren"
+      ],
+      "u": [
+        "Ischiadikus in der Kniekehle",
+        "Poplitealblock"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Ischiadikusblockade",
+      "k": "behandlung",
+      "r": [
+        "verfahren"
+      ],
+      "u": [
+        "Ischiadikusblock",
+        "Ischiasnerv betäuben"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "TAP-Block",
+      "k": "behandlung",
+      "r": [
+        "verfahren",
+        "schmerz"
+      ],
+      "u": [
+        "TAP",
+        "Bauchwandblock"
+      ],
+      "a": [
+        "TAP"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Erector-Spinae-Plane-Block",
+      "k": "behandlung",
+      "r": [
+        "verfahren",
+        "schmerz"
+      ],
+      "u": [
+        "ESP-Block",
+        "ESP"
+      ],
+      "a": [
+        "ESP"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "PECS-Block",
+      "k": "behandlung",
+      "r": [
+        "verfahren"
+      ],
+      "u": [
+        "PECS"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Paravertebralblockade",
+      "k": "behandlung",
+      "r": [
+        "verfahren",
+        "schmerz"
+      ],
+      "u": [
+        "Paravertebralblock",
+        "PVB"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Quadratus-lumborum-Block",
+      "k": "behandlung",
+      "r": [
+        "verfahren"
+      ],
+      "u": [
+        "QL-Block"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "PENG-Blockade",
+      "k": "behandlung",
+      "r": [
+        "verfahren"
+      ],
+      "u": [
+        "PENG-Block"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Intravenöse Regionalanästhesie",
+      "k": "behandlung",
+      "r": [
+        "verfahren"
+      ],
+      "u": [
+        "Bier-Block",
+        "IVRA"
+      ],
+      "a": [
+        "IVRA"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Ultraschallgeführte Regionalanästhesie",
+      "k": "behandlung",
+      "r": [
+        "verfahren"
+      ],
+      "u": [
+        "unter Ultraschall",
+        "Nerv mit Ultraschall suchen"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Nervenstimulator",
+      "k": "instrument",
+      "r": [
+        "verfahren"
+      ],
+      "u": [
+        "Nervenstimulator",
+        "Stimulationskanüle"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Lokalanästhesie",
+      "k": "behandlung",
+      "r": [
+        "verfahren"
+      ],
+      "u": [
+        "örtliche Betäubung",
+        "Betäubungsspritze",
+        "LA"
+      ],
+      "a": [
+        "LA"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Infiltrationsanästhesie",
+      "k": "behandlung",
+      "r": [
+        "verfahren"
+      ],
+      "u": [
+        "Betäubung ins Gewebe",
+        "örtlich betäuben"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Leitungsanästhesie",
+      "k": "behandlung",
+      "r": [
+        "verfahren"
+      ],
+      "u": [
+        "Leitung",
+        "Nerv betäuben"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Leitungsanästhesie nach Oberst",
+      "k": "behandlung",
+      "r": [
+        "verfahren"
+      ],
+      "u": [
+        "Oberst",
+        "Fingerblock"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Tumeszenzanästhesie",
+      "k": "behandlung",
+      "r": [
+        "verfahren"
+      ],
+      "u": [
+        "Tumeszenz"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Feldblockanästhesie",
+      "k": "behandlung",
+      "r": [
+        "verfahren"
+      ],
+      "u": [
+        "Feldblock"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Kombinationsanästhesie",
+      "k": "behandlung",
+      "r": [
+        "verfahren"
+      ],
+      "u": [
+        "Narkose plus Regionale",
+        "Kombination"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Geburtshilfliche Analgesie und Anästhesie",
+      "k": "behandlung",
+      "r": [
+        "verfahren",
+        "schmerz"
+      ],
+      "u": [
+        "PDA unter der Geburt",
+        "Schmerzmittel bei der Geburt"
+      ],
+      "q": [
+        "doccheck_ana",
+        "tue_pda"
+      ]
+    },
+    {
+      "b": "Narkoseeinleitung",
+      "k": "behandlung",
+      "r": [
+        "verfahren"
+      ],
+      "u": [
+        "Einleitung",
+        "Einschlafen",
+        "einleiten"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Maskeneinleitung",
+      "k": "behandlung",
+      "r": [
+        "verfahren",
+        "kinder"
+      ],
+      "u": [
+        "Einschlafen über die Maske",
+        "Gas einatmen"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Blitzeinleitung",
+      "k": "behandlung",
+      "r": [
+        "verfahren",
+        "risiko"
+      ],
+      "u": [
+        "RSI",
+        "Rapid Sequence Induction",
+        "Ileuseinleitung"
+      ],
+      "a": [
+        "RSI"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Präoxygenierung",
+      "k": "behandlung",
+      "r": [
+        "verfahren",
+        "atemweg"
+      ],
+      "u": [
+        "Sauerstoff vorher einatmen",
+        "tief durchatmen über die Maske"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Narkoseaufrechterhaltung",
+      "k": "behandlung",
+      "r": [
+        "verfahren"
+      ],
+      "u": [
+        "Narkose aufrechterhalten"
+      ],
+      "q": [
+        "doccheck_ana",
+        "tk_narkose"
+      ]
+    },
+    {
+      "b": "Narkoseausleitung",
+      "k": "behandlung",
+      "r": [
+        "verfahren",
+        "nach"
+      ],
+      "u": [
+        "Ausleitung",
+        "Aufwachen",
+        "aufwecken"
+      ],
+      "q": [
+        "doccheck_ana",
+        "tk_narkose"
+      ]
+    },
+    {
+      "b": "Niedrigflussnarkose",
+      "k": "behandlung",
+      "r": [
+        "verfahren"
+      ],
+      "u": [
+        "Low-Flow",
+        "Niedrigfluss"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Untersuchung in Narkose",
+      "k": "behandlung",
+      "r": [
+        "verfahren"
+      ],
+      "u": [
+        "UIN",
+        "Untersuchung im Schlaf"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Neuroleptanalgesie",
+      "k": "behandlung",
+      "r": [
+        "verfahren"
+      ],
+      "u": [
+        "NLA"
+      ],
+      "a": [
+        "NLA"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Kontrollierte Hypotension",
+      "k": "behandlung",
+      "r": [
+        "verfahren"
+      ],
+      "u": [
+        "Blutdruck gezielt senken"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Wärmemanagement",
+      "k": "behandlung",
+      "r": [
+        "verfahren",
+        "monitor"
+      ],
+      "u": [
+        "Wärmedecke",
+        "Wärmen",
+        "Warmluftdecke"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Fast-Track-Chirurgie",
+      "k": "abkuerzung",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "Fast Track",
+        "schnell wieder fit"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Intubation",
+      "k": "behandlung",
+      "r": [
+        "atemweg"
+      ],
+      "u": [
+        "Schlauch in die Luftröhre",
+        "intubieren",
+        "Tubus legen"
+      ],
+      "q": [
+        "doccheck_ana",
+        "gv_vor_narkose"
+      ]
+    },
+    {
+      "b": "Endotrachealtubus",
+      "k": "instrument",
+      "r": [
+        "atemweg"
+      ],
+      "u": [
+        "Tubus",
+        "Beatmungsschlauch",
+        "Schlauch"
+      ],
+      "q": [
+        "doccheck_ana",
+        "gv_vor_narkose"
+      ]
+    },
+    {
+      "b": "Cuff",
+      "k": "instrument",
+      "r": [
+        "atemweg"
+      ],
+      "u": [
+        "Cuff",
+        "Blockmanschette"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Larynxmaske",
+      "k": "instrument",
+      "r": [
+        "atemweg"
+      ],
+      "u": [
+        "Kehlkopfmaske",
+        "Larynxmaske"
+      ],
+      "a": [
+        "LMA"
+      ],
+      "q": [
+        "gv_vor_narkose",
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Supraglottische Atemwegshilfe",
+      "k": "instrument",
+      "r": [
+        "atemweg"
+      ],
+      "u": [
+        "SGA",
+        "Larynxtubus"
+      ],
+      "a": [
+        "SGA"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Larynxtubus",
+      "k": "instrument",
+      "r": [
+        "atemweg"
+      ],
+      "u": [
+        "Larynxtubus",
+        "LT"
+      ],
+      "a": [
+        "LT"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Laryngoskop",
+      "k": "instrument",
+      "r": [
+        "atemweg"
+      ],
+      "u": [
+        "Laryngoskop",
+        "Spatel"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Macintosh-Spatel",
+      "k": "instrument",
+      "r": [
+        "atemweg"
+      ],
+      "u": [
+        "Mac-Spatel",
+        "Macintosh"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Video-Laryngoskop",
+      "k": "instrument",
+      "r": [
+        "atemweg"
+      ],
+      "u": [
+        "Videolaryngoskop",
+        "Kamera zum Intubieren"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Fiberoptische Intubation",
+      "k": "behandlung",
+      "r": [
+        "atemweg",
+        "risiko"
+      ],
+      "u": [
+        "Wachintubation",
+        "fiberoptisch",
+        "mit der Kamera durch die Nase"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Guedel-Tubus",
+      "k": "instrument",
+      "r": [
+        "atemweg"
+      ],
+      "u": [
+        "Guedel",
+        "Mundrohr"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Wendl-Tubus",
+      "k": "instrument",
+      "r": [
+        "atemweg"
+      ],
+      "u": [
+        "Wendl",
+        "Nasenrohr"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Führungsstab",
+      "k": "instrument",
+      "r": [
+        "atemweg"
+      ],
+      "u": [
+        "Führungsstab",
+        "Mandrin"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Magensonde",
+      "k": "instrument",
+      "r": [
+        "atemweg"
+      ],
+      "u": [
+        "Magenschlauch",
+        "Magensonde"
+      ],
+      "q": [
+        "gv_vor_narkose",
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Beatmung",
+      "k": "behandlung",
+      "r": [
+        "atemweg"
+      ],
+      "u": [
+        "beatmen",
+        "Beatmung"
+      ],
+      "q": [
+        "doccheck_ana",
+        "tk_narkose"
+      ]
+    },
+    {
+      "b": "Maskenbeatmung",
+      "k": "behandlung",
+      "r": [
+        "atemweg"
+      ],
+      "u": [
+        "Maske drauf",
+        "mit der Maske beatmen"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "C-Griff",
+      "k": "behandlung",
+      "r": [
+        "atemweg"
+      ],
+      "u": [
+        "C-Griff"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Esmarch-Handgriff",
+      "k": "behandlung",
+      "r": [
+        "atemweg"
+      ],
+      "u": [
+        "Esmarch",
+        "Kiefer vorziehen"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Beatmungsgerät",
+      "k": "instrument",
+      "r": [
+        "atemweg"
+      ],
+      "u": [
+        "Beatmungsmaschine",
+        "Respirator"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Narkosegerät",
+      "k": "instrument",
+      "r": [
+        "atemweg",
+        "monitor"
+      ],
+      "u": [
+        "Narkosegerät"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Vapor",
+      "k": "instrument",
+      "r": [
+        "atemweg"
+      ],
+      "u": [
+        "Verdampfer"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Atemkalk",
+      "k": "material",
+      "r": [
+        "atemweg"
+      ],
+      "u": [
+        "Atemkalk"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "HME-Filter",
+      "k": "material",
+      "r": [
+        "atemweg"
+      ],
+      "u": [
+        "Beatmungsfilter",
+        "feuchte Nase"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "PEEP",
+      "k": "abkuerzung",
+      "r": [
+        "atemweg"
+      ],
+      "u": [
+        "PEEP",
+        "positiver endexspiratorischer Druck"
+      ],
+      "a": [
+        "PEEP"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Lungenprotektive Beatmung",
+      "k": "behandlung",
+      "r": [
+        "atemweg"
+      ],
+      "u": [
+        "lungenschonende Beatmung"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Volumenkontrollierte Beatmung",
+      "k": "behandlung",
+      "r": [
+        "atemweg"
+      ],
+      "u": [
+        "VCV",
+        "volumenkontrolliert"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Druckkontrollierte Beatmung",
+      "k": "behandlung",
+      "r": [
+        "atemweg"
+      ],
+      "u": [
+        "PCV",
+        "druckkontrolliert"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "CPAP",
+      "k": "behandlung",
+      "r": [
+        "atemweg",
+        "risiko"
+      ],
+      "u": [
+        "CPAP",
+        "CPAP-Maske"
+      ],
+      "a": [
+        "CPAP"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Nicht-invasive Beatmung",
+      "k": "behandlung",
+      "r": [
+        "atemweg"
+      ],
+      "u": [
+        "NIV",
+        "Maskenbeatmung ohne Schlauch"
+      ],
+      "a": [
+        "NIV"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "High-Flow-Sauerstofftherapie",
+      "k": "behandlung",
+      "r": [
+        "atemweg"
+      ],
+      "u": [
+        "High Flow",
+        "Nasenbrille mit viel Sauerstoff"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Sauerstoff-Nasensonde",
+      "k": "material",
+      "r": [
+        "atemweg",
+        "nach"
+      ],
+      "u": [
+        "Nasenbrille",
+        "Sauerstoffbrille"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Extubation",
+      "k": "behandlung",
+      "r": [
+        "atemweg",
+        "nach"
+      ],
+      "u": [
+        "Schlauch raus",
+        "extubieren"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Koniotomie",
+      "k": "behandlung",
+      "r": [
+        "atemweg"
+      ],
+      "u": [
+        "Luftröhrenschnitt im Notfall",
+        "Koniotomie"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "CICO",
+      "k": "abkuerzung",
+      "r": [
+        "atemweg"
+      ],
+      "u": [
+        "cannot intubate, cannot oxygenate"
+      ],
+      "a": [
+        "CICO"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Aspiration",
+      "k": "erkrankung",
+      "r": [
+        "atemweg",
+        "risiko"
+      ],
+      "u": [
+        "verschluckt",
+        "Mageninhalt in der Lunge",
+        "Aspiration"
+      ],
+      "q": [
+        "doccheck_ana",
+        "gv_vor_narkose"
+      ]
+    },
+    {
+      "b": "Mendelson-Syndrom",
+      "k": "erkrankung",
+      "r": [
+        "atemweg",
+        "risiko"
+      ],
+      "u": [
+        "Aspirationspneumonie",
+        "Lungenentzündung durch Aspiration"
+      ],
+      "q": [
+        "doccheck_ana",
+        "gv_vor_narkose"
+      ]
+    },
+    {
+      "b": "Laryngospasmus",
+      "k": "erkrankung",
+      "r": [
+        "atemweg"
+      ],
+      "u": [
+        "Stimmritzenkrampf",
+        "Kehlkopfkrampf"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Fehlintubation",
+      "k": "befund",
+      "r": [
+        "atemweg"
+      ],
+      "u": [
+        "Tubus in der Speiseröhre"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Intubationsschaden",
+      "k": "erkrankung",
+      "r": [
+        "atemweg",
+        "nach"
+      ],
+      "u": [
+        "Zahnschaden",
+        "Halsschmerzen nach dem Schlauch",
+        "Heiserkeit"
+      ],
+      "q": [
+        "doccheck_ana",
+        "amboss_praeop"
+      ]
+    },
+    {
+      "b": "Sellick-Handgriff",
+      "k": "behandlung",
+      "r": [
+        "atemweg"
+      ],
+      "u": [
+        "Krikoiddruck"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "BURP-Manöver",
+      "k": "behandlung",
+      "r": [
+        "atemweg"
+      ],
+      "u": [
+        "BURP"
+      ],
+      "a": [
+        "BURP"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Schnüffelposition",
+      "k": "behandlung",
+      "r": [
+        "atemweg"
+      ],
+      "u": [
+        "Kopf überstrecken",
+        "verbesserte Jackson-Position"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Apnoische Oxygenierung",
+      "k": "behandlung",
+      "r": [
+        "atemweg"
+      ],
+      "u": [
+        "Sauerstoff ohne Atmung"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Jet-Ventilation",
+      "k": "behandlung",
+      "r": [
+        "atemweg"
+      ],
+      "u": [
+        "Jet",
+        "Jetbeatmung"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Trachealkanüle",
+      "k": "instrument",
+      "r": [
+        "atemweg"
+      ],
+      "u": [
+        "Kanüle im Hals",
+        "Tracheostoma"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Überwachungsmonitor",
+      "k": "instrument",
+      "r": [
+        "monitor"
+      ],
+      "u": [
+        "Monitor",
+        "Überwachungsgeräte"
+      ],
+      "q": [
+        "doccheck_ana",
+        "gv_vor_narkose"
+      ]
+    },
+    {
+      "b": "Pulsoximetrie",
+      "k": "diagnostik",
+      "r": [
+        "monitor"
+      ],
+      "u": [
+        "Fingerclip",
+        "Sauerstoffsättigung",
+        "Sättigung"
+      ],
+      "a": [
+        "SpO2"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Sauerstoffsättigung",
+      "k": "physiologie",
+      "r": [
+        "monitor"
+      ],
+      "u": [
+        "Sättigung",
+        "Sauerstoffgehalt",
+        "SpO2"
+      ],
+      "a": [
+        "SpO2"
+      ],
+      "q": [
+        "doccheck_ana",
+        "gv_vor_narkose"
+      ]
+    },
+    {
+      "b": "Kapnographie",
+      "k": "diagnostik",
+      "r": [
+        "monitor"
+      ],
+      "u": [
+        "CO2-Messung",
+        "etCO2",
+        "endtidales CO2"
+      ],
+      "a": [
+        "etCO2"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Relaxometrie",
+      "k": "diagnostik",
+      "r": [
+        "monitor"
+      ],
+      "u": [
+        "TOF",
+        "Train-of-Four",
+        "Relaxometrie"
+      ],
+      "a": [
+        "TOF"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Narkosetiefe",
+      "k": "diagnostik",
+      "r": [
+        "monitor"
+      ],
+      "u": [
+        "wie tief der Patient schläft",
+        "Narkosetiefe"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Neuromonitoring",
+      "k": "diagnostik",
+      "r": [
+        "monitor"
+      ],
+      "u": [
+        "Neuromonitoring",
+        "Nervenüberwachung"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Zentraler Venenkatheter",
+      "k": "instrument",
+      "r": [
+        "monitor"
+      ],
+      "u": [
+        "ZVK",
+        "zentraler Zugang",
+        "Zugang in eine herznahe Vene"
+      ],
+      "a": [
+        "ZVK"
+      ],
+      "q": [
+        "doccheck_ana",
+        "gv_vor_narkose"
+      ]
+    },
+    {
+      "b": "Zentraler Venendruck",
+      "k": "diagnostik",
+      "r": [
+        "monitor"
+      ],
+      "u": [
+        "ZVD"
+      ],
+      "a": [
+        "ZVD"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Periphere Venenpunktion",
+      "k": "behandlung",
+      "r": [
+        "monitor",
+        "allg"
+      ],
+      "u": [
+        "Zugang legen",
+        "Braunüle",
+        "Viggo",
+        "Nadel in den Arm"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Zerebraloxymetrie",
+      "k": "diagnostik",
+      "r": [
+        "monitor"
+      ],
+      "u": [
+        "NIRS",
+        "Hirnsauerstoff"
+      ],
+      "a": [
+        "NIRS"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Klebeelektroden",
+      "k": "material",
+      "r": [
+        "monitor"
+      ],
+      "u": [
+        "Elektroden",
+        "EKG-Kleber"
+      ],
+      "q": [
+        "gv_vor_narkose"
+      ]
+    },
+    {
+      "b": "Glasgow Coma Scale",
+      "k": "abkuerzung",
+      "r": [
+        "monitor",
+        "nach"
+      ],
+      "u": [
+        "GCS",
+        "Glasgow"
+      ],
+      "a": [
+        "GCS"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Richmond Agitation-Sedation Scale",
+      "k": "abkuerzung",
+      "r": [
+        "monitor",
+        "nach"
+      ],
+      "u": [
+        "RASS"
+      ],
+      "a": [
+        "RASS"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Ramsay-Skala",
+      "k": "abkuerzung",
+      "r": [
+        "monitor"
+      ],
+      "u": [
+        "Ramsay"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Post-Anesthetic Recovery Score",
+      "k": "abkuerzung",
+      "r": [
+        "nach"
+      ],
+      "u": [
+        "Aldrete-Score",
+        "PARS",
+        "Verlegungsfähigkeit"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Postoperative Übelkeit und Erbrechen",
+      "k": "symptom",
+      "r": [
+        "nach"
+      ],
+      "u": [
+        "PONV",
+        "Übelkeit nach der Narkose",
+        "Erbrechen nach der OP",
+        "Brechreiz"
+      ],
+      "a": [
+        "PONV"
+      ],
+      "q": [
+        "doccheck_ana",
+        "gv_vor_narkose"
+      ]
+    },
+    {
+      "b": "Postoperatives Shivering",
+      "k": "symptom",
+      "r": [
+        "nach"
+      ],
+      "u": [
+        "Kältezittern",
+        "Zittern nach der Narkose",
+        "Shivering"
+      ],
+      "q": [
+        "doccheck_ana",
+        "gv_vor_narkose"
+      ]
+    },
+    {
+      "b": "Postoperatives Delir",
+      "k": "erkrankung",
+      "r": [
+        "nach",
+        "risiko"
+      ],
+      "u": [
+        "Verwirrtheit nach der OP",
+        "Durchgangssyndrom",
+        "Delir"
+      ],
+      "a": [
+        "POD"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Emergence-Delir",
+      "k": "erkrankung",
+      "r": [
+        "nach",
+        "kinder"
+      ],
+      "u": [
+        "Aufwachdelir",
+        "Kind schreit beim Aufwachen"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Postoperative kognitive Dysfunktion",
+      "k": "erkrankung",
+      "r": [
+        "nach"
+      ],
+      "u": [
+        "POCD",
+        "vergesslich nach der Narkose"
+      ],
+      "a": [
+        "POCD"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Postspinaler Kopfschmerz",
+      "k": "erkrankung",
+      "r": [
+        "nach"
+      ],
+      "u": [
+        "Kopfschmerzen nach der Spinalen",
+        "Kopfschmerzen im Stehen",
+        "postpunktioneller Kopfschmerz"
+      ],
+      "a": [
+        "PDPH"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Blood-Patch",
+      "k": "behandlung",
+      "r": [
+        "nach"
+      ],
+      "u": [
+        "Eigenblutpatch",
+        "Blutpflaster"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Orthostatischer Kopfschmerz",
+      "k": "symptom",
+      "r": [
+        "nach"
+      ],
+      "u": [
+        "Kopfschmerz beim Aufstehen"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Transiente neurologische Symptome",
+      "k": "symptom",
+      "r": [
+        "nach"
+      ],
+      "u": [
+        "TNS",
+        "Rückenschmerzen nach der Spinalen"
+      ],
+      "a": [
+        "TNS"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Awareness",
+      "k": "erkrankung",
+      "r": [
+        "nach",
+        "risiko"
+      ],
+      "u": [
+        "Wachheit in Narkose",
+        "während der OP aufgewacht"
+      ],
+      "q": [
+        "doccheck_ana",
+        "amboss_praeop"
+      ]
+    },
+    {
+      "b": "Atemdepression",
+      "k": "erkrankung",
+      "r": [
+        "nach",
+        "med"
+      ],
+      "u": [
+        "Atmung zu flach",
+        "atmet zu wenig"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Medikamentenüberhang",
+      "k": "befund",
+      "r": [
+        "nach"
+      ],
+      "u": [
+        "Überhang",
+        "noch nicht ganz wach"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Relaxansüberhang",
+      "k": "befund",
+      "r": [
+        "nach"
+      ],
+      "u": [
+        "Restrelaxierung",
+        "Muskeln noch schwach"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Lagerungsschaden",
+      "k": "erkrankung",
+      "r": [
+        "nach"
+      ],
+      "u": [
+        "Druckstelle",
+        "Lagerungsschaden",
+        "Nerv durch Lagerung gedrückt"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Lokalanästhetika-Intoxikation",
+      "k": "erkrankung",
+      "r": [
+        "nach",
+        "risiko"
+      ],
+      "u": [
+        "LAST",
+        "Vergiftung durch Betäubungsmittel"
+      ],
+      "a": [
+        "LAST"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Lipid-Rescue",
+      "k": "behandlung",
+      "r": [
+        "nach"
+      ],
+      "u": [
+        "Lipidrescue",
+        "Fettemulsion bei Vergiftung"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Propofol-Infusionssyndrom",
+      "k": "erkrankung",
+      "r": [
+        "nach"
+      ],
+      "u": [
+        "PRIS"
+      ],
+      "a": [
+        "PRIS"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Liquorverlust-Syndrom",
+      "k": "erkrankung",
+      "r": [
+        "nach"
+      ],
+      "u": [
+        "Liquorverlust"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Negativdruck-Lungenödem",
+      "k": "erkrankung",
+      "r": [
+        "nach"
+      ],
+      "u": [
+        "Lungenödem nach Laryngospasmus"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Halsschmerzen nach Intubation",
+      "k": "symptom",
+      "r": [
+        "nach"
+      ],
+      "u": [
+        "Halsschmerzen",
+        "Kratzen im Hals",
+        "heiser"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Schutzreflexe",
+      "k": "physiologie",
+      "r": [
+        "nach",
+        "atemweg"
+      ],
+      "u": [
+        "Hustenreflex",
+        "Schluckreflex",
+        "Schutzreflexe"
+      ],
+      "q": [
+        "gv_vor_narkose"
+      ]
+    },
+    {
+      "b": "Aufwachphase",
+      "k": "physiologie",
+      "r": [
+        "nach"
+      ],
+      "u": [
+        "Aufwachen",
+        "nach dem Aufwachen müde"
+      ],
+      "q": [
+        "tk_narkose",
+        "gv_vor_narkose"
+      ]
+    },
+    {
+      "b": "Kinderanästhesie",
+      "k": "behandlung",
+      "r": [
+        "kinder"
+      ],
+      "u": [
+        "Kindernarkose",
+        "Narkose beim Kind"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Kinderanästhesist",
+      "k": "abkuerzung",
+      "r": [
+        "kinder"
+      ],
+      "u": [
+        "Kinderanästhesist"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "FLACC-Skala",
+      "k": "abkuerzung",
+      "r": [
+        "kinder",
+        "schmerz"
+      ],
+      "u": [
+        "FLACC"
+      ],
+      "a": [
+        "FLACC"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "KUS-Skala",
+      "k": "abkuerzung",
+      "r": [
+        "kinder",
+        "schmerz"
+      ],
+      "u": [
+        "KUSS",
+        "kindliche Unbehagens- und Schmerzskala"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Faces Pain Scale-Revised",
+      "k": "abkuerzung",
+      "r": [
+        "kinder",
+        "schmerz"
+      ],
+      "u": [
+        "Gesichterskala",
+        "FPS-R"
+      ],
+      "a": [
+        "FPS-R"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Smiley-Analogskala",
+      "k": "abkuerzung",
+      "r": [
+        "kinder",
+        "schmerz"
+      ],
+      "u": [
+        "Smiley-Skala"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Schmerztherapie",
+      "k": "behandlung",
+      "r": [
+        "schmerz"
+      ],
+      "u": [
+        "Schmerzbehandlung",
+        "Schmerztherapie"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Spezielle Schmerztherapie",
+      "k": "abkuerzung",
+      "r": [
+        "schmerz"
+      ],
+      "u": [
+        "Schmerztherapeut",
+        "Schmerzmediziner",
+        "Schmerzambulanz"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Akuter Schmerz",
+      "k": "symptom",
+      "r": [
+        "schmerz"
+      ],
+      "u": [
+        "akute Schmerzen",
+        "Schmerzen nach der OP"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Chronischer Schmerz",
+      "k": "erkrankung",
+      "r": [
+        "schmerz"
+      ],
+      "u": [
+        "chronische Schmerzen",
+        "Dauerschmerzen",
+        "Schmerzen seit Monaten"
+      ],
+      "q": [
+        "doccheck_ana",
+        "dgss_flyer"
+      ]
+    },
+    {
+      "b": "Neuropathischer Schmerz",
+      "k": "erkrankung",
+      "r": [
+        "schmerz"
+      ],
+      "u": [
+        "Nervenschmerzen",
+        "brennende Schmerzen",
+        "elektrisierend"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Noziplastischer Schmerz",
+      "k": "erkrankung",
+      "r": [
+        "schmerz"
+      ],
+      "u": [
+        "noziplastisch"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Phantomschmerz",
+      "k": "erkrankung",
+      "r": [
+        "schmerz"
+      ],
+      "u": [
+        "Phantomschmerzen",
+        "Schmerz im fehlenden Bein"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Komplexes regionales Schmerzsyndrom",
+      "k": "erkrankung",
+      "r": [
+        "schmerz"
+      ],
+      "u": [
+        "CRPS",
+        "Morbus Sudeck",
+        "Sudeck"
+      ],
+      "a": [
+        "CRPS"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Durchbruchschmerzen",
+      "k": "symptom",
+      "r": [
+        "schmerz"
+      ],
+      "u": [
+        "Schmerzspitzen",
+        "Durchbruchschmerz"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Breakthrough Cancer Pain",
+      "k": "symptom",
+      "r": [
+        "schmerz"
+      ],
+      "u": [
+        "Tumordurchbruchschmerz"
+      ],
+      "a": [
+        "BTcP"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Spontanschmerz",
+      "k": "symptom",
+      "r": [
+        "schmerz"
+      ],
+      "u": [
+        "Schmerz in Ruhe"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Berührungsschmerz",
+      "k": "symptom",
+      "r": [
+        "schmerz"
+      ],
+      "u": [
+        "Allodynie",
+        "tut schon bei Berührung weh"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Hyperpathie",
+      "k": "symptom",
+      "r": [
+        "schmerz"
+      ],
+      "u": [
+        "Hyperpathie"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Sympathisch unterhaltener Schmerz",
+      "k": "erkrankung",
+      "r": [
+        "schmerz"
+      ],
+      "u": [
+        "SMP"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Facettensyndrom",
+      "k": "erkrankung",
+      "r": [
+        "schmerz"
+      ],
+      "u": [
+        "Facettengelenk",
+        "Wirbelgelenkschmerz",
+        "Verschleiß der kleinen Wirbelgelenke"
+      ],
+      "q": [
+        "fulda_prt"
+      ]
+    },
+    {
+      "b": "Nervenwurzelreizung",
+      "k": "erkrankung",
+      "r": [
+        "schmerz"
+      ],
+      "u": [
+        "eingeklemmter Nerv",
+        "ausstrahlende Schmerzen ins Bein"
+      ],
+      "q": [
+        "fulda_prt"
+      ]
+    },
+    {
+      "b": "Schmerzanamnese",
+      "k": "diagnostik",
+      "r": [
+        "schmerz"
+      ],
+      "u": [
+        "Schmerzfragebogen",
+        "Schmerzgeschichte"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Schmerztagebuch",
+      "k": "diagnostik",
+      "r": [
+        "schmerz"
+      ],
+      "u": [
+        "Schmerztagebuch"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Numerische Rating-Skala",
+      "k": "abkuerzung",
+      "r": [
+        "schmerz",
+        "nach"
+      ],
+      "u": [
+        "NRS",
+        "Schmerz von null bis zehn"
+      ],
+      "a": [
+        "NRS"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Visuelle Analogskala",
+      "k": "abkuerzung",
+      "r": [
+        "schmerz"
+      ],
+      "u": [
+        "VAS",
+        "Schmerzlineal"
+      ],
+      "a": [
+        "VAS"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Schmerzintensität",
+      "k": "befund",
+      "r": [
+        "schmerz"
+      ],
+      "u": [
+        "wie stark der Schmerz ist"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Behavioral Pain Scale",
+      "k": "abkuerzung",
+      "r": [
+        "schmerz"
+      ],
+      "u": [
+        "BPS"
+      ],
+      "a": [
+        "BPS"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "WHO-Stufenschema",
+      "k": "abkuerzung",
+      "r": [
+        "schmerz",
+        "med"
+      ],
+      "u": [
+        "WHO-Stufe eins",
+        "Stufenschema"
+      ],
+      "a": [
+        "WHO I–III"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Multimodale Schmerztherapie",
+      "k": "behandlung",
+      "r": [
+        "schmerz"
+      ],
+      "u": [
+        "multimodal",
+        "Schmerzprogramm",
+        "Tagesklinik Schmerz"
+      ],
+      "a": [
+        "MMST"
+      ],
+      "q": [
+        "dgss_flyer",
+        "wob_mmst",
+        "gv_vor_narkose"
+      ]
+    },
+    {
+      "b": "Patientenkontrollierte Analgesie",
+      "k": "behandlung",
+      "r": [
+        "schmerz"
+      ],
+      "u": [
+        "PCA",
+        "Schmerzpumpe",
+        "selbst auf den Knopf drücken"
+      ],
+      "a": [
+        "PCA",
+        "PCIA",
+        "PCEA"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Basalrate",
+      "k": "abkuerzung",
+      "r": [
+        "schmerz"
+      ],
+      "u": [
+        "Basalrate",
+        "Grundrate der Pumpe"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Schmerzkatheter",
+      "k": "instrument",
+      "r": [
+        "schmerz",
+        "verfahren"
+      ],
+      "u": [
+        "Katheter",
+        "Schmerzkatheter"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Präemptive Analgesie",
+      "k": "behandlung",
+      "r": [
+        "schmerz"
+      ],
+      "u": [
+        "Schmerzmittel schon vor der OP"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Co-Analgetikum",
+      "k": "medikament",
+      "r": [
+        "schmerz",
+        "med"
+      ],
+      "u": [
+        "Co-Analgetikum",
+        "Begleitmedikament gegen Schmerzen"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Opioidrotation",
+      "k": "behandlung",
+      "r": [
+        "schmerz"
+      ],
+      "u": [
+        "Opioidwechsel"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Therapeutische Lokalanästhesie",
+      "k": "behandlung",
+      "r": [
+        "schmerz"
+      ],
+      "u": [
+        "Neuraltherapie",
+        "Quaddeln"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Periradikuläre Therapie",
+      "k": "behandlung",
+      "r": [
+        "schmerz"
+      ],
+      "u": [
+        "PRT",
+        "Spritze an die Nervenwurzel",
+        "CT-gesteuerte Spritze"
+      ],
+      "a": [
+        "PRT"
+      ],
+      "q": [
+        "fulda_prt"
+      ]
+    },
+    {
+      "b": "Facetteninfiltration",
+      "k": "behandlung",
+      "r": [
+        "schmerz"
+      ],
+      "u": [
+        "Facettenspritze",
+        "Spritze ins Wirbelgelenk"
+      ],
+      "q": [
+        "fulda_prt"
+      ]
+    },
+    {
+      "b": "Epidurale Infiltration",
+      "k": "behandlung",
+      "r": [
+        "schmerz"
+      ],
+      "u": [
+        "epidurale Spritze",
+        "Spritze in den Wirbelkanal"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Stellatumblockade",
+      "k": "behandlung",
+      "r": [
+        "schmerz"
+      ],
+      "u": [
+        "Stellatum",
+        "GLOA"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Ganglienblockade",
+      "k": "behandlung",
+      "r": [
+        "schmerz"
+      ],
+      "u": [
+        "Ganglienblockade"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Plexus-coeliacus-Blockade",
+      "k": "behandlung",
+      "r": [
+        "schmerz"
+      ],
+      "u": [
+        "Zöliakusblockade"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Pudendusblock",
+      "k": "behandlung",
+      "r": [
+        "schmerz",
+        "verfahren"
+      ],
+      "u": [
+        "Pudendus"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Head-Zone",
+      "k": "anatomie",
+      "r": [
+        "schmerz"
+      ],
+      "u": [
+        "Head-Zonen"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Nozizeption",
+      "k": "physiologie",
+      "r": [
+        "schmerz"
+      ],
+      "u": [
+        "Schmerzwahrnehmung"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Schmerzschwelle",
+      "k": "physiologie",
+      "r": [
+        "schmerz"
+      ],
+      "u": [
+        "Schmerzempfindlichkeit"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Spezialisierte ambulante Palliativversorgung",
+      "k": "abkuerzung",
+      "r": [
+        "schmerz"
+      ],
+      "u": [
+        "SAPV",
+        "Palliativteam"
+      ],
+      "a": [
+        "SAPV"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Fentanylpflaster",
+      "k": "medikament",
+      "r": [
+        "schmerz",
+        "med"
+      ],
+      "u": [
+        "Schmerzpflaster",
+        "Durogesic",
+        "Fentanyl-Pflaster"
+      ],
+      "a": [
+        "TTS"
+      ],
+      "q": [
+        "doccheck_fentanyl",
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Propofol",
+      "k": "medikament",
+      "r": [
+        "med",
+        "verfahren"
+      ],
+      "u": [
+        "Disoprivan",
+        "Recofol",
+        "Narkosemittel"
+      ],
+      "q": [
+        "doccheck_propofol"
+      ]
+    },
+    {
+      "b": "Etomidat",
+      "k": "medikament",
+      "r": [
+        "med",
+        "verfahren"
+      ],
+      "u": [
+        "Hypnomidate",
+        "Etomidat-Lipuro"
+      ],
+      "q": [
+        "doccheck_etomidat"
+      ]
+    },
+    {
+      "b": "Thiopental",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Trapanal",
+        "Thiopental"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Methohexital",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Brevimytal"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Ketamin",
+      "k": "medikament",
+      "r": [
+        "med",
+        "verfahren"
+      ],
+      "u": [
+        "Ketamin",
+        "Ketamin-hameln",
+        "Ketamin Inresa"
+      ],
+      "q": [
+        "doccheck_ketamin"
+      ]
+    },
+    {
+      "b": "Esketamin",
+      "k": "medikament",
+      "r": [
+        "med",
+        "schmerz"
+      ],
+      "u": [
+        "Ketanest S",
+        "Ketanest",
+        "Esketamin"
+      ],
+      "q": [
+        "doccheck_esketamin"
+      ]
+    },
+    {
+      "b": "Midazolam",
+      "k": "medikament",
+      "r": [
+        "med",
+        "praemed"
+      ],
+      "u": [
+        "Dormicum",
+        "Beruhigungssaft",
+        "Beruhigungstablette"
+      ],
+      "q": [
+        "doccheck_midazolam"
+      ]
+    },
+    {
+      "b": "Remimazolam",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Byfavo"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Dexmedetomidin",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Dexdor"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Flumazenil",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Anexate",
+        "Gegenmittel für Benzodiazepine"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Sevofluran",
+      "k": "medikament",
+      "r": [
+        "med",
+        "verfahren"
+      ],
+      "u": [
+        "Sevorane",
+        "Sevo",
+        "Narkosegas"
+      ],
+      "q": [
+        "doccheck_sevofluran"
+      ]
+    },
+    {
+      "b": "Desfluran",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Suprane",
+        "Des",
+        "Narkosegas"
+      ],
+      "q": [
+        "doccheck_desfluran"
+      ]
+    },
+    {
+      "b": "Lachgas",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Lachgas",
+        "Distickstoffmonoxid"
+      ],
+      "a": [
+        "N2O"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Sufentanil",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Sufenta",
+        "Sufenta-Perfusor"
+      ],
+      "q": [
+        "doccheck_sufentanil"
+      ]
+    },
+    {
+      "b": "Remifentanil",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Ultiva",
+        "Remi"
+      ],
+      "q": [
+        "doccheck_remifentanil"
+      ]
+    },
+    {
+      "b": "Fentanyl",
+      "k": "medikament",
+      "r": [
+        "med",
+        "schmerz"
+      ],
+      "u": [
+        "Fentanyl",
+        "Durogesic",
+        "Abstral",
+        "Actiq",
+        "Effentora"
+      ],
+      "q": [
+        "doccheck_fentanyl"
+      ]
+    },
+    {
+      "b": "Rocuronium",
+      "k": "medikament",
+      "r": [
+        "med",
+        "atemweg"
+      ],
+      "u": [
+        "Esmeron",
+        "Roc",
+        "Muskelrelaxans"
+      ],
+      "q": [
+        "doccheck_rocuronium"
+      ]
+    },
+    {
+      "b": "Mivacurium",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Mivacron"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Succinylcholin",
+      "k": "medikament",
+      "r": [
+        "med",
+        "atemweg"
+      ],
+      "u": [
+        "Succi",
+        "Lysthenon"
+      ],
+      "q": [
+        "doccheck_ana",
+        "thieme_allergie"
+      ]
+    },
+    {
+      "b": "Muskelrelaxanzien",
+      "k": "medikament",
+      "r": [
+        "med",
+        "atemweg"
+      ],
+      "u": [
+        "Muskelentspannung",
+        "Relaxans",
+        "Relaxierung"
+      ],
+      "q": [
+        "doccheck_ana",
+        "thieme_allergie"
+      ]
+    },
+    {
+      "b": "Sugammadex",
+      "k": "medikament",
+      "r": [
+        "med",
+        "nach"
+      ],
+      "u": [
+        "Bridion",
+        "Antagonisierung von Rocuronium"
+      ],
+      "q": [
+        "doccheck_sugammadex"
+      ]
+    },
+    {
+      "b": "Neostigmin",
+      "k": "medikament",
+      "r": [
+        "med",
+        "nach"
+      ],
+      "u": [
+        "Neostigmin",
+        "Antagonisierung"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Decurarisierung",
+      "k": "behandlung",
+      "r": [
+        "nach"
+      ],
+      "u": [
+        "Antagonisierung",
+        "Relaxans aufheben"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Theodrenalin-Cafedrin",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Akrinor",
+        "Kreislaufmittel"
+      ],
+      "q": [
+        "doccheck_akrinor"
+      ]
+    },
+    {
+      "b": "Katecholamine",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Noradrenalin",
+        "Arterenol",
+        "Kreislaufunterstützung"
+      ],
+      "q": [
+        "doccheck_ana",
+        "gv_vor_narkose"
+      ]
+    },
+    {
+      "b": "Landiolol",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Rapibloc"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Ondansetron",
+      "k": "medikament",
+      "r": [
+        "med",
+        "nach"
+      ],
+      "u": [
+        "Zofran",
+        "Mittel gegen Übelkeit"
+      ],
+      "q": [
+        "doccheck_ondansetron"
+      ]
+    },
+    {
+      "b": "Dimenhydrinat",
+      "k": "medikament",
+      "r": [
+        "med",
+        "nach"
+      ],
+      "u": [
+        "Vomex",
+        "Vomex A",
+        "Vomacur"
+      ],
+      "q": [
+        "doccheck_dimenhydrinat"
+      ]
+    },
+    {
+      "b": "Dexamethason",
+      "k": "medikament",
+      "r": [
+        "med",
+        "nach"
+      ],
+      "u": [
+        "Fortecortin",
+        "Cortison",
+        "gegen Übelkeit nach der OP"
+      ],
+      "q": [
+        "doccheck_dexa"
+      ]
+    },
+    {
+      "b": "Naloxon",
+      "k": "medikament",
+      "r": [
+        "med",
+        "nach"
+      ],
+      "u": [
+        "Narcanti",
+        "Nyxoid",
+        "Gegenmittel für Opioide"
+      ],
+      "q": [
+        "doccheck_naloxon"
+      ]
+    },
+    {
+      "b": "Lidocain",
+      "k": "medikament",
+      "r": [
+        "med",
+        "verfahren"
+      ],
+      "u": [
+        "Xylocain",
+        "Lidocain"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Prilocain",
+      "k": "medikament",
+      "r": [
+        "med",
+        "verfahren"
+      ],
+      "u": [
+        "Xylonest",
+        "EMLA"
+      ],
+      "q": [
+        "doccheck_prilocain"
+      ]
+    },
+    {
+      "b": "Bupivacain",
+      "k": "medikament",
+      "r": [
+        "med",
+        "verfahren"
+      ],
+      "u": [
+        "Carbostesin",
+        "Bucain",
+        "Bupivacain hyperbar"
+      ],
+      "q": [
+        "doccheck_bupivacain"
+      ]
+    },
+    {
+      "b": "Ropivacain",
+      "k": "medikament",
+      "r": [
+        "med",
+        "verfahren",
+        "schmerz"
+      ],
+      "u": [
+        "Naropin",
+        "Ropi"
+      ],
+      "q": [
+        "doccheck_ropivacain"
+      ]
+    },
+    {
+      "b": "Articain",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Ultracain"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Tetracain",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Tetracain"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Metamizol",
+      "k": "medikament",
+      "r": [
+        "med",
+        "schmerz"
+      ],
+      "u": [
+        "Novalgin",
+        "Novaminsulfon",
+        "Berlosin",
+        "Schmerztropfen"
+      ],
+      "q": [
+        "doccheck_metamizol"
+      ]
+    },
+    {
+      "b": "Paracetamol",
+      "k": "medikament",
+      "r": [
+        "med",
+        "schmerz"
+      ],
+      "u": [
+        "ben-u-ron",
+        "Perfalgan"
+      ],
+      "q": [
+        "doccheck_paracetamol"
+      ]
+    },
+    {
+      "b": "Ibuprofen",
+      "k": "medikament",
+      "r": [
+        "med",
+        "schmerz"
+      ],
+      "u": [
+        "Ibu",
+        "Aktren",
+        "Neuralgin extra"
+      ],
+      "q": [
+        "doccheck_ibuprofen"
+      ]
+    },
+    {
+      "b": "Diclofenac",
+      "k": "medikament",
+      "r": [
+        "med",
+        "schmerz"
+      ],
+      "u": [
+        "Voltaren",
+        "Diclac",
+        "Diclo"
+      ],
+      "q": [
+        "doccheck_diclofenac"
+      ]
+    },
+    {
+      "b": "Etoricoxib",
+      "k": "medikament",
+      "r": [
+        "med",
+        "schmerz"
+      ],
+      "u": [
+        "Arcoxia",
+        "Exinef"
+      ],
+      "q": [
+        "doccheck_etoricoxib"
+      ]
+    },
+    {
+      "b": "Piritramid",
+      "k": "medikament",
+      "r": [
+        "med",
+        "schmerz",
+        "nach"
+      ],
+      "u": [
+        "Dipidolor",
+        "Dipi"
+      ],
+      "q": [
+        "doccheck_piritramid"
+      ]
+    },
+    {
+      "b": "Morphin",
+      "k": "medikament",
+      "r": [
+        "med",
+        "schmerz"
+      ],
+      "u": [
+        "MST",
+        "Sevredol",
+        "Oramorph",
+        "Morphium"
+      ],
+      "q": [
+        "doccheck_morphin"
+      ]
+    },
+    {
+      "b": "Oxycodon",
+      "k": "medikament",
+      "r": [
+        "med",
+        "schmerz"
+      ],
+      "u": [
+        "Oxygesic",
+        "Oxy"
+      ],
+      "q": [
+        "doccheck_oxycodon"
+      ]
+    },
+    {
+      "b": "Oxycodon mit Naloxon",
+      "k": "medikament",
+      "r": [
+        "med",
+        "schmerz"
+      ],
+      "u": [
+        "Oxycomp"
+      ],
+      "q": [
+        "doccheck_naloxon"
+      ]
+    },
+    {
+      "b": "Hydromorphon",
+      "k": "medikament",
+      "r": [
+        "med",
+        "schmerz"
+      ],
+      "u": [
+        "Palladon",
+        "Dilaudid",
+        "Hydal"
+      ],
+      "q": [
+        "doccheck_hydromorphon"
+      ]
+    },
+    {
+      "b": "Tilidin mit Naloxon",
+      "k": "medikament",
+      "r": [
+        "med",
+        "schmerz"
+      ],
+      "u": [
+        "Valoron",
+        "Tilidin",
+        "Tilicomp",
+        "Tilidin-Tropfen"
+      ],
+      "q": [
+        "doccheck_tilidin",
+        "doccheck_naloxon"
+      ]
+    },
+    {
+      "b": "Tramadol",
+      "k": "medikament",
+      "r": [
+        "med",
+        "schmerz"
+      ],
+      "u": [
+        "Tramal",
+        "Tramadolor",
+        "T-long"
+      ],
+      "q": [
+        "doccheck_tramadol"
+      ]
+    },
+    {
+      "b": "Buprenorphin",
+      "k": "medikament",
+      "r": [
+        "med",
+        "schmerz"
+      ],
+      "u": [
+        "Temgesic",
+        "Buprenorphin-Pflaster"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Nalbuphin",
+      "k": "medikament",
+      "r": [
+        "med",
+        "schmerz"
+      ],
+      "u": [
+        "Nalpain"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Pregabalin",
+      "k": "medikament",
+      "r": [
+        "med",
+        "schmerz"
+      ],
+      "u": [
+        "Lyrica",
+        "Algecia",
+        "Pregabador"
+      ],
+      "q": [
+        "doccheck_pregabalin"
+      ]
+    },
+    {
+      "b": "Gabapentin",
+      "k": "medikament",
+      "r": [
+        "med",
+        "schmerz"
+      ],
+      "u": [
+        "Neurontin",
+        "Gabagamma"
+      ],
+      "q": [
+        "doccheck_gabapentin"
+      ]
+    },
+    {
+      "b": "Amitriptylin",
+      "k": "medikament",
+      "r": [
+        "med",
+        "schmerz"
+      ],
+      "u": [
+        "Saroten",
+        "Amineurin",
+        "Tryptizol"
+      ],
+      "q": [
+        "doccheck_amitriptylin"
+      ]
+    },
+    {
+      "b": "Opioide",
+      "k": "medikament",
+      "r": [
+        "med",
+        "schmerz"
+      ],
+      "u": [
+        "Opiate",
+        "starkes Schmerzmittel",
+        "Betäubungsmittel",
+        "BtM"
+      ],
+      "a": [
+        "BtM"
+      ],
+      "q": [
+        "doccheck_morphin",
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Acetylsalicylsäure",
+      "k": "medikament",
+      "r": [
+        "med",
+        "risiko"
+      ],
+      "u": [
+        "ASS",
+        "Aspirin",
+        "Blutverdünner"
+      ],
+      "a": [
+        "ASS"
+      ],
+      "q": [
+        "doccheck_ass",
+        "amboss_praeop"
+      ]
+    },
+    {
+      "b": "Clopidogrel",
+      "k": "medikament",
+      "r": [
+        "med",
+        "risiko"
+      ],
+      "u": [
+        "Plavix",
+        "Iscover",
+        "Blutverdünner"
+      ],
+      "q": [
+        "doccheck_clopidogrel"
+      ]
+    },
+    {
+      "b": "Phenprocoumon",
+      "k": "medikament",
+      "r": [
+        "med",
+        "risiko"
+      ],
+      "u": [
+        "Marcumar",
+        "Falithrom",
+        "Blutverdünner"
+      ],
+      "q": [
+        "doccheck_phenprocoumon"
+      ]
+    },
+    {
+      "b": "Rivaroxaban",
+      "k": "medikament",
+      "r": [
+        "med",
+        "risiko"
+      ],
+      "u": [
+        "Xarelto",
+        "Blutverdünner"
+      ],
+      "q": [
+        "doccheck_rivaroxaban"
+      ]
+    },
+    {
+      "b": "Apixaban",
+      "k": "medikament",
+      "r": [
+        "med",
+        "risiko"
+      ],
+      "u": [
+        "Eliquis",
+        "Blutverdünner"
+      ],
+      "q": [
+        "doccheck_apixaban"
+      ]
+    },
+    {
+      "b": "Bridging",
+      "k": "behandlung",
+      "r": [
+        "praemed",
+        "risiko"
+      ],
+      "u": [
+        "Überbrückung mit Heparinspritzen",
+        "Thrombosespritzen statt Marcumar"
+      ],
+      "q": [
+        "doccheck_phenprocoumon",
+        "amboss_praeop"
+      ]
+    },
+    {
+      "b": "Semaglutid",
+      "k": "medikament",
+      "r": [
+        "med",
+        "risiko"
+      ],
+      "u": [
+        "Ozempic",
+        "Wegovy",
+        "Rybelsus",
+        "Abnehmspritze"
+      ],
+      "q": [
+        "doccheck_semaglutid"
+      ]
+    },
+    {
+      "b": "Empagliflozin",
+      "k": "medikament",
+      "r": [
+        "med",
+        "risiko"
+      ],
+      "u": [
+        "Jardiance",
+        "Zuckertablette"
+      ],
+      "q": [
+        "doccheck_empagliflozin"
+      ]
+    },
+    {
+      "b": "Antihistaminika-Prophylaxe",
+      "k": "behandlung",
+      "r": [
+        "praemed",
+        "risiko"
+      ],
+      "u": [
+        "Allergieprophylaxe vor der Narkose"
+      ],
+      "q": [
+        "amboss_praeop"
+      ]
+    },
+    {
+      "b": "Atemwege",
+      "k": "anatomie",
+      "r": [
+        "atemweg"
+      ],
+      "u": [
+        "Luftwege",
+        "Atemwege"
+      ],
+      "q": [
+        "doccheck_ana",
+        "gv_vor_narkose"
+      ]
+    },
+    {
+      "b": "Spinalraum",
+      "k": "anatomie",
+      "r": [
+        "verfahren"
+      ],
+      "u": [
+        "Spinalraum",
+        "Nervenwasser",
+        "Liquor"
+      ],
+      "q": [
+        "tue_pda",
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Periduralraum",
+      "k": "anatomie",
+      "r": [
+        "verfahren"
+      ],
+      "u": [
+        "Epiduralraum",
+        "Periduralraum"
+      ],
+      "q": [
+        "doccheck_ana",
+        "tue_pda"
+      ]
+    },
+    {
+      "b": "Lendenwirbelsäule",
+      "k": "anatomie",
+      "r": [
+        "verfahren"
+      ],
+      "u": [
+        "LWS",
+        "unterer Rücken"
+      ],
+      "a": [
+        "LWS"
+      ],
+      "q": [
+        "tue_pda"
+      ]
+    },
+    {
+      "b": "Plexus brachialis",
+      "k": "anatomie",
+      "r": [
+        "verfahren"
+      ],
+      "u": [
+        "Armnervengeflecht"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Minimale alveoläre Konzentration",
+      "k": "physiologie",
+      "r": [
+        "verfahren"
+      ],
+      "u": [
+        "MAC"
+      ],
+      "a": [
+        "MAC"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Narkosestadien nach Guedel",
+      "k": "physiologie",
+      "r": [
+        "verfahren"
+      ],
+      "u": [
+        "Narkosestadien",
+        "Exzitationsstadium"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Herzminutenvolumen",
+      "k": "physiologie",
+      "r": [
+        "monitor"
+      ],
+      "u": [
+        "HMV"
+      ],
+      "a": [
+        "HMV"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Okulokardialer Reflex",
+      "k": "physiologie",
+      "r": [
+        "kinder",
+        "monitor"
+      ],
+      "u": [
+        "Bradykardie bei Augen-OP"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Hyperkapnie",
+      "k": "befund",
+      "r": [
+        "monitor"
+      ],
+      "u": [
+        "zu viel CO2"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Hämorrhagischer Schock",
+      "k": "erkrankung",
+      "r": [
+        "risiko"
+      ],
+      "u": [
+        "Blutungsschock",
+        "viel Blut verloren"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Massentransfusion",
+      "k": "behandlung",
+      "r": [
+        "risiko"
+      ],
+      "u": [
+        "viele Blutkonserven"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Reanimation",
+      "k": "behandlung",
+      "r": [
+        "risiko"
+      ],
+      "u": [
+        "Wiederbelebung",
+        "Herzdruckmassage",
+        "CPR"
+      ],
+      "a": [
+        "CPR"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    },
+    {
+      "b": "Automatisierter Externer Defibrillator",
+      "k": "instrument",
+      "r": [
+        "risiko"
+      ],
+      "u": [
+        "AED",
+        "Defi"
+      ],
+      "a": [
+        "AED"
+      ],
+      "q": [
+        "doccheck_ana"
+      ]
+    }
+  ],
+  "praxissprache": {
+    "hinweis": "So sprechen Anästhesistinnen und Anästhesisten im Prämedikations- und Schmerzgespräch. Typische Formulierungen aus den Quellen abgeleitet; fachliche Durchsicht steht aus.",
+    "regeln": [
+      "Verfahren werden abgekürzt: „ITN“ (Intubationsnarkose), „LMA“ (Larynxmaske), „TIVA“ (totale intravenöse Anästhesie), „Spinale“ bzw. „SPA“, „PDA“/„PDK“, „Plexus“, „ISB“ (interskalenär).",
+      "Risikoeinstufung wird als „ASA zwei“, „Mallampati drei“, „NYHA zwei“, „Apfel drei“ gesprochen.",
+      "Wirkstoffe werden oft verkürzt: „Sufenta“, „Remi“, „Roc“, „Succi“, „Dipi“, „Novalgin“, „Sevo“, „Des“.",
+      "Nüchternheit: „sechs Stunden nichts essen, bis zwei Stunden vorher klares Wasser“.",
+      "Blutverdünner werden mit Handelsnamen genannt (Xarelto, Eliquis, Marcumar, ASS, Plavix); „Bridging“ = Überbrückung mit Heparin."
+    ],
+    "pruefaelle": [
+      {
+        "gesagt": "ASA zwei, Mallampati zwei, ITN geplant",
+        "gemeint": "ASA-Risikoklasse II, Mallampati-Klasse II, geplante Intubationsnarkose"
+      },
+      {
+        "gesagt": "LMA reicht, TIVA mit Propofol und Remi",
+        "gemeint": "Atemwegssicherung mit Larynxmaske, totale intravenöse Anästhesie mit Propofol und Remifentanil"
+      },
+      {
+        "gesagt": "Apfel drei, also PONV-Prophylaxe mit Dexa und Zofran",
+        "gemeint": "Apfel-Score 3 (hohes Risiko für Übelkeit/Erbrechen), Prophylaxe mit Dexamethason und Ondansetron"
+      },
+      {
+        "gesagt": "Xarelto zwei Tage vorher pausieren, dann Spinale möglich",
+        "gemeint": "Rivaroxaban vor der Spinalanästhesie pausieren (Regionalanästhesie unter Antikoagulation)"
+      },
+      {
+        "gesagt": "Ozempic eine Woche vorher weglassen, wegen Aspiration",
+        "gemeint": "Semaglutid vor elektiver Narkose absetzen, da verzögerte Magenentleerung das Aspirationsrisiko erhöht"
+      },
+      {
+        "gesagt": "Jardiance am OP-Tag nicht nehmen",
+        "gemeint": "SGLT2-Hemmer Empagliflozin perioperativ pausieren (Ketoazidoserisiko)"
+      },
+      {
+        "gesagt": "STOP-BANG fünf, hat er ein CPAP?",
+        "gemeint": "Hohes Risiko für obstruktive Schlafapnoe; Frage nach nächtlicher CPAP-Therapie"
+      },
+      {
+        "gesagt": "ISB plus Larynxmaske, Schmerzkatheter bleibt zwei Tage",
+        "gemeint": "Interskalenäre Plexusblockade kombiniert mit Larynxmaskennarkose, Schmerzkatheter für zwei Tage"
+      },
+      {
+        "gesagt": "PDK auf Höhe Th acht, PCEA",
+        "gemeint": "Periduralkatheter thorakal (Th8), patientenkontrollierte epidurale Analgesie"
+      },
+      {
+        "gesagt": "Midazolam-Saft zur Prämed beim Kind, Maskeneinleitung mit Sevo",
+        "gemeint": "Orale Prämedikation mit Midazolam, Narkoseeinleitung über die Maske mit Sevofluran"
+      },
+      {
+        "gesagt": "NRS sieben, Dipi zwei Milligramm, Novalgin dazu",
+        "gemeint": "Schmerzintensität 7/10 auf der numerischen Rating-Skala, Gabe von Piritramid und Metamizol"
+      },
+      {
+        "gesagt": "postspinaler Kopfschmerz, wenn nicht besser, Blood-Patch",
+        "gemeint": "Kopfschmerz nach Spinalanästhesie (lageabhängig), bei Persistenz epiduraler Eigenblutpatch"
+      },
+      {
+        "gesagt": "Facette L4/L5 links und PRT L5",
+        "gemeint": "Facetteninfiltration Segment L4/L5 links und periradikuläre Therapie an der Nervenwurzel L5"
+      },
+      {
+        "gesagt": "chronischer Rücken, Tilidin reicht nicht, Lyrica einschleichen",
+        "gemeint": "Chronischer Rückenschmerz, Opioid Tilidin/Naloxon unzureichend, zusätzlich Pregabalin langsam aufdosieren"
+      },
+      {
+        "gesagt": "Anaphylaxie unter Roc, Allergologie in vier Wochen",
+        "gemeint": "Anaphylaktische Reaktion auf Rocuronium; allergologische Abklärung frühestens vier Wochen nach dem Ereignis"
+      }
+    ]
+  }
+}

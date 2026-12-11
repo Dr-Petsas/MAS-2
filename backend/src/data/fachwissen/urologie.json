@@ -1,0 +1,5591 @@
+{
+  "specialtyKey": "urologie",
+  "specialtyNameDe": "Urologie",
+  "version": 1,
+  "stand": "2026-12-09",
+  "hinweis": "Erster Stand. Einträge aus den genannten Quellen zusammengestellt; fachliche Durchsicht durch eine Urologin/einen Urologen steht aus. Keine Gebühren, keine Abrechnungspositionen, keine Dosierungen. Handelsnamen nur als Erkennungshilfe.",
+  "quellen": {
+    "katalog": {
+      "titel": "Pickadoc Fachkatalog Urologie (Besuchsgründe)",
+      "url": "docgendaweb/functions/src/data/landingpages-catalog/urologie.json"
+    },
+    "doccheck_uro": {
+      "titel": "DocCheck Flexikon, Kategorie Urologie (rund 770 Artikel)",
+      "url": "https://flexikon.doccheck.com/de/Kategorie:Urologie"
+    },
+    "doccheck": {
+      "titel": "DocCheck Flexikon, Einzelartikel zum jeweiligen Fachbegriff bzw. Wirkstoff (mit Handelsnamen)",
+      "url": "https://flexikon.doccheck.com/de/"
+    },
+    "doccheck_tamsulosin": {
+      "titel": "DocCheck Flexikon, Tamsulosin",
+      "url": "https://flexikon.doccheck.com/de/Tamsulosin"
+    },
+    "doccheck_pivmecillinam": {
+      "titel": "DocCheck Flexikon, Pivmecillinam",
+      "url": "https://flexikon.doccheck.com/de/Pivmecillinam"
+    },
+    "doccheck_mirabegron": {
+      "titel": "DocCheck Flexikon, Mirabegron",
+      "url": "https://flexikon.doccheck.com/de/Mirabegron"
+    },
+    "doccheck_vasektomie": {
+      "titel": "DocCheck Flexikon, Vasektomie",
+      "url": "https://flexikon.doccheck.com/de/Vasektomie"
+    },
+    "amboss_bps": {
+      "titel": "AMBOSS, Benignes Prostatasyndrom",
+      "url": "https://www.amboss.com/de/wissen/benignes-prostatasyndrom/"
+    },
+    "gv_bph": {
+      "titel": "gesundheit.gv.at, Gutartige Prostatavergrößerung",
+      "url": "https://www.gesundheit.gv.at/krankheiten/sexualorgane/maennliche-sexualorgane/gutartige-prostatavergroesserung.html"
+    },
+    "gv_bph_therapie": {
+      "titel": "gesundheit.gv.at, Prostatavergrößerung: Therapie",
+      "url": "https://www.gesundheit.gv.at/krankheiten/sexualorgane/maennliche-sexualorgane/prostatavergroesserung-therapie.html"
+    },
+    "msd_uro": {
+      "titel": "MSD Manual (Ausgabe für medizinische Fachkreise), Beurteilung des Patienten mit urologischen Problemen",
+      "url": "https://www.msdmanuals.com/de/profi/urogenitaltrakt/vorgehen-beim-patienten-mit-urologischen-beschwerden/beurteilung-des-patienten-mit-urologischen-problemen"
+    },
+    "gv_vasektomie": {
+      "titel": "gesundheit.gv.at, Vasektomie",
+      "url": "https://www.gesundheit.gv.at/leben/sexualitaet/verhuetung/verhuetungsmittel-methoden/vasektomie.html"
+    },
+    "au_vasektomie": {
+      "titel": "Apotheken Umschau, Sterilisation des Mannes: die Vasektomie",
+      "url": "https://www.apotheken-umschau.de/therapie/therapiearten/sterilisation-des-mannes-die-vasektomie-745357.html"
+    }
+  },
+  "bereiche": {
+    "prostata": "Prostata",
+    "vorsorge": "Vorsorge",
+    "blase": "Blase und Inkontinenz",
+    "steine": "Steine",
+    "infektionen": "Infektionen",
+    "andrologie": "Andrologie",
+    "sexualmedizin": "Sexualmedizin",
+    "tumornachsorge": "Tumornachsorge",
+    "eingriffe": "Eingriffe",
+    "diagnostik": "Diagnostik",
+    "allg": "Allgemein, Anatomie und Anamnese"
+  },
+  "eintraege": [
+    {
+      "b": "Niere",
+      "k": "anatomie",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "Nieren"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Nierenbecken",
+      "k": "anatomie",
+      "r": [
+        "allg",
+        "steine"
+      ],
+      "u": [
+        "Pyelon"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Nierenkelch",
+      "k": "anatomie",
+      "r": [
+        "allg",
+        "steine"
+      ],
+      "u": [
+        "Kelch",
+        "Unterkelch",
+        "Oberkelch"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Ureter",
+      "k": "anatomie",
+      "r": [
+        "allg",
+        "steine"
+      ],
+      "u": [
+        "Harnleiter"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Harnblase",
+      "k": "anatomie",
+      "r": [
+        "allg",
+        "blase"
+      ],
+      "u": [
+        "Blase"
+      ],
+      "a": [
+        "Vesica"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Trigonum vesicae",
+      "k": "anatomie",
+      "r": [
+        "blase"
+      ],
+      "u": [
+        "Blasendreieck",
+        "Trigonum"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Blasenhals",
+      "k": "anatomie",
+      "r": [
+        "blase",
+        "prostata"
+      ],
+      "u": [
+        "Blasenausgang"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Urethra",
+      "k": "anatomie",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "Harnröhre"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Musculus sphincter urethrae externus",
+      "k": "anatomie",
+      "r": [
+        "blase"
+      ],
+      "u": [
+        "Schließmuskel",
+        "äußerer Schließmuskel",
+        "Sphinkter"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Prostata",
+      "k": "anatomie",
+      "r": [
+        "prostata"
+      ],
+      "u": [
+        "Vorsteherdrüse"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Bläschendrüse",
+      "k": "anatomie",
+      "r": [
+        "andrologie"
+      ],
+      "u": [
+        "Samenbläschen",
+        "Samenblase"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Hoden",
+      "k": "anatomie",
+      "r": [
+        "andrologie",
+        "vorsorge"
+      ],
+      "u": [
+        "Testis",
+        "Testikel",
+        "Eier"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Nebenhoden",
+      "k": "anatomie",
+      "r": [
+        "andrologie"
+      ],
+      "u": [
+        "Epididymis"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Ductus deferens",
+      "k": "anatomie",
+      "r": [
+        "andrologie",
+        "eingriffe"
+      ],
+      "u": [
+        "Samenleiter"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Samenstrang",
+      "k": "anatomie",
+      "r": [
+        "andrologie"
+      ],
+      "u": [
+        "Funiculus spermaticus"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Skrotum",
+      "k": "anatomie",
+      "r": [
+        "andrologie"
+      ],
+      "u": [
+        "Hodensack"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Penis",
+      "k": "anatomie",
+      "r": [
+        "sexualmedizin"
+      ],
+      "u": [
+        "Glied"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Glans penis",
+      "k": "anatomie",
+      "r": [
+        "sexualmedizin"
+      ],
+      "u": [
+        "Eichel"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Präputium",
+      "k": "anatomie",
+      "r": [
+        "sexualmedizin"
+      ],
+      "u": [
+        "Vorhaut"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Frenulum praeputii",
+      "k": "anatomie",
+      "r": [
+        "sexualmedizin"
+      ],
+      "u": [
+        "Vorhautbändchen",
+        "Bändchen"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Corpus cavernosum penis",
+      "k": "anatomie",
+      "r": [
+        "sexualmedizin"
+      ],
+      "u": [
+        "Schwellkörper"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Beckenboden",
+      "k": "anatomie",
+      "r": [
+        "blase"
+      ],
+      "u": [
+        "Beckenbodenmuskulatur"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Unterer Harntrakt",
+      "k": "anatomie",
+      "r": [
+        "blase"
+      ],
+      "u": [
+        "Blase und Harnröhre"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Oberer Harntrakt",
+      "k": "anatomie",
+      "r": [
+        "steine"
+      ],
+      "u": [
+        "Nieren und Harnleiter"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Miktion",
+      "k": "physiologie",
+      "r": [
+        "blase"
+      ],
+      "u": [
+        "Wasserlassen",
+        "Pinkeln",
+        "auf Toilette gehen",
+        "Harnlassen"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Harnstrahl",
+      "k": "physiologie",
+      "r": [
+        "blase",
+        "prostata"
+      ],
+      "u": [
+        "Strahl",
+        "schwacher Strahl",
+        "Harnstrahl abgeschwächt"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Harnblasenkapazität",
+      "k": "physiologie",
+      "r": [
+        "blase"
+      ],
+      "u": [
+        "Blasenfüllung",
+        "Fassungsvermögen der Blase"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Diurese",
+      "k": "physiologie",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "Urinausscheidung",
+        "Urinmenge"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Ejakulation",
+      "k": "physiologie",
+      "r": [
+        "andrologie",
+        "sexualmedizin"
+      ],
+      "u": [
+        "Samenerguss",
+        "Erguss"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Ejakulatvolumen",
+      "k": "befund",
+      "r": [
+        "andrologie"
+      ],
+      "u": [
+        "Spermamenge"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Erektion",
+      "k": "physiologie",
+      "r": [
+        "sexualmedizin"
+      ],
+      "u": [
+        "Steife",
+        "Gliedsteife"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Kontinenz",
+      "k": "physiologie",
+      "r": [
+        "blase"
+      ],
+      "u": [
+        "dicht sein",
+        "Wasser halten können"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Testosteron",
+      "k": "physiologie",
+      "r": [
+        "andrologie",
+        "sexualmedizin"
+      ],
+      "u": [
+        "männliches Hormon",
+        "Testo"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Pollakisurie",
+      "k": "symptom",
+      "r": [
+        "blase"
+      ],
+      "u": [
+        "Haeufiges Wasserlassen",
+        "häufiges Wasserlassen",
+        "muss ständig aufs Klo",
+        "häufiger Harndrang"
+      ],
+      "q": [
+        "katalog",
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Nykturie",
+      "k": "symptom",
+      "r": [
+        "blase",
+        "prostata"
+      ],
+      "u": [
+        "nachts raus müssen",
+        "nächtliches Wasserlassen",
+        "nachts aufs Klo"
+      ],
+      "q": [
+        "doccheck_uro",
+        "msd_uro"
+      ]
+    },
+    {
+      "b": "Imperativer Harndrang",
+      "k": "symptom",
+      "r": [
+        "blase"
+      ],
+      "u": [
+        "plötzlicher Harndrang",
+        "Drang",
+        "schafft es nicht bis zur Toilette"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Dysurie",
+      "k": "symptom",
+      "r": [
+        "infektionen",
+        "blase"
+      ],
+      "u": [
+        "Brennen beim Wasserlassen",
+        "Schmerzen beim Wasserlassen"
+      ],
+      "q": [
+        "doccheck_uro",
+        "msd_uro"
+      ]
+    },
+    {
+      "b": "Algurie",
+      "k": "symptom",
+      "r": [
+        "infektionen"
+      ],
+      "u": [
+        "schmerzhaftes Wasserlassen"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Strangurie",
+      "k": "symptom",
+      "r": [
+        "blase"
+      ],
+      "u": [
+        "Harnzwang",
+        "schmerzhafter Harndrang"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Hämaturie",
+      "k": "symptom",
+      "r": [
+        "tumornachsorge",
+        "steine"
+      ],
+      "u": [
+        "Blut im Urin",
+        "blutiger Urin",
+        "roter Urin"
+      ],
+      "q": [
+        "doccheck_uro",
+        "msd_uro"
+      ]
+    },
+    {
+      "b": "Makrohämaturie",
+      "k": "befund",
+      "r": [
+        "tumornachsorge",
+        "steine"
+      ],
+      "u": [
+        "sichtbares Blut im Urin"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Mikrohämaturie",
+      "k": "befund",
+      "r": [
+        "tumornachsorge",
+        "steine"
+      ],
+      "u": [
+        "Blut im Urin nur im Test",
+        "Erys im Urin"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Harnverhaltung",
+      "k": "symptom",
+      "r": [
+        "prostata",
+        "blase"
+      ],
+      "u": [
+        "Harnverhalt",
+        "kann nicht Wasser lassen",
+        "Blase voll und nichts kommt"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Harnträufeln",
+      "k": "symptom",
+      "r": [
+        "prostata",
+        "blase"
+      ],
+      "u": [
+        "Nachträufeln",
+        "Nachtröpfeln",
+        "Tröpfeln"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Stakkatomiktion",
+      "k": "symptom",
+      "r": [
+        "prostata"
+      ],
+      "u": [
+        "unterbrochener Strahl",
+        "stotternder Strahl"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Startverzögerung",
+      "k": "symptom",
+      "r": [
+        "prostata"
+      ],
+      "u": [
+        "dauert bis es läuft",
+        "verzögerter Beginn"
+      ],
+      "q": [
+        "amboss_bps"
+      ]
+    },
+    {
+      "b": "Restharngefühl",
+      "k": "symptom",
+      "r": [
+        "prostata",
+        "blase"
+      ],
+      "u": [
+        "Blase wird nicht leer",
+        "Gefühl unvollständiger Entleerung"
+      ],
+      "q": [
+        "amboss_bps"
+      ]
+    },
+    {
+      "b": "Lower Urinary Tract Symptoms",
+      "k": "symptom",
+      "r": [
+        "prostata",
+        "blase"
+      ],
+      "u": [
+        "Beschwerden beim Wasserlassen",
+        "Blasenbeschwerden",
+        "Blasenbeschwerden Verlauf"
+      ],
+      "a": [
+        "LUTS"
+      ],
+      "q": [
+        "katalog",
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Flankenschmerz",
+      "k": "symptom",
+      "r": [
+        "steine",
+        "infektionen"
+      ],
+      "u": [
+        "Schmerzen in der Seite",
+        "Nierenschmerzen",
+        "Klopfschmerz"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Nierenkolik",
+      "k": "symptom",
+      "r": [
+        "steine"
+      ],
+      "u": [
+        "Kolik",
+        "Steinkolik",
+        "krampfartige Schmerzen in der Flanke"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Harnleiterkolik",
+      "k": "symptom",
+      "r": [
+        "steine"
+      ],
+      "u": [
+        "Harnleiterkolik"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Hämospermie",
+      "k": "symptom",
+      "r": [
+        "andrologie"
+      ],
+      "u": [
+        "Blut im Sperma",
+        "Blut im Samen"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Pneumaturie",
+      "k": "symptom",
+      "r": [
+        "blase"
+      ],
+      "u": [
+        "Luft im Urin"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Fluor urethralis",
+      "k": "symptom",
+      "r": [
+        "infektionen"
+      ],
+      "u": [
+        "Ausfluss aus der Harnröhre",
+        "Ausfluss aus dem Penis"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Akutes Skrotum",
+      "k": "symptom",
+      "r": [
+        "andrologie"
+      ],
+      "u": [
+        "plötzliche Hodenschmerzen",
+        "dicker Hoden"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Suprapubischer Schmerz",
+      "k": "symptom",
+      "r": [
+        "blase",
+        "infektionen"
+      ],
+      "u": [
+        "Schmerzen über dem Schambein",
+        "Unterbauchschmerzen"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Enuresis",
+      "k": "symptom",
+      "r": [
+        "blase"
+      ],
+      "u": [
+        "Bettnässen",
+        "Einnässen"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Kavaliersschmerzen",
+      "k": "symptom",
+      "r": [
+        "sexualmedizin"
+      ],
+      "u": [
+        "Hodenschmerzen nach Erregung"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Benigne Prostatahyperplasie",
+      "k": "erkrankung",
+      "r": [
+        "prostata"
+      ],
+      "u": [
+        "gutartige Prostatavergrößerung",
+        "vergrößerte Prostata",
+        "Prostatavergrößerung"
+      ],
+      "a": [
+        "BPH"
+      ],
+      "q": [
+        "doccheck_uro",
+        "gv_bph"
+      ]
+    },
+    {
+      "b": "Benignes Prostatasyndrom",
+      "k": "erkrankung",
+      "r": [
+        "prostata"
+      ],
+      "u": [
+        "Prostatabeschwerden",
+        "Prostataleiden"
+      ],
+      "a": [
+        "BPS"
+      ],
+      "q": [
+        "amboss_bps"
+      ]
+    },
+    {
+      "b": "Blasenauslassobstruktion",
+      "k": "befund",
+      "r": [
+        "prostata",
+        "blase"
+      ],
+      "u": [
+        "Abflussbehinderung",
+        "Engstelle am Blasenausgang"
+      ],
+      "a": [
+        "BOO"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Prostatitis",
+      "k": "erkrankung",
+      "r": [
+        "prostata",
+        "infektionen"
+      ],
+      "u": [
+        "Prostatitis Verdacht",
+        "Prostataentzündung"
+      ],
+      "q": [
+        "katalog",
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Chronische bakterielle Prostatitis",
+      "k": "erkrankung",
+      "r": [
+        "prostata",
+        "infektionen"
+      ],
+      "u": [
+        "chronische Prostataentzündung"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Chronisches Beckenschmerzsyndrom",
+      "k": "erkrankung",
+      "r": [
+        "prostata"
+      ],
+      "u": [
+        "chronische Prostatitis ohne Bakterien",
+        "Beckenschmerz"
+      ],
+      "a": [
+        "CPPS"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Prostatakarzinom",
+      "k": "erkrankung",
+      "r": [
+        "prostata",
+        "tumornachsorge"
+      ],
+      "u": [
+        "Prostatakrebs",
+        "Prostata-Ca"
+      ],
+      "a": [
+        "PCa"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Kastrationsresistentes Prostatakarzinom",
+      "k": "erkrankung",
+      "r": [
+        "tumornachsorge"
+      ],
+      "u": [
+        "hormonresistenter Prostatakrebs"
+      ],
+      "a": [
+        "CRPC",
+        "mCRPC"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Hormonsensitives Prostatakarzinom",
+      "k": "erkrankung",
+      "r": [
+        "tumornachsorge"
+      ],
+      "u": [
+        "hormonempfindlicher Prostatakrebs"
+      ],
+      "a": [
+        "mHSPC"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Prostatastein",
+      "k": "befund",
+      "r": [
+        "prostata"
+      ],
+      "u": [
+        "Verkalkung in der Prostata"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Prostatakrebs-Früherkennung",
+      "k": "diagnostik",
+      "r": [
+        "prostata",
+        "vorsorge"
+      ],
+      "u": [
+        "Prostatavorsorge",
+        "Krebsvorsorge",
+        "Vorsorge beim Urologen",
+        "Prostatacheck"
+      ],
+      "q": [
+        "katalog",
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Digital-rektale Untersuchung",
+      "k": "diagnostik",
+      "r": [
+        "prostata",
+        "vorsorge"
+      ],
+      "u": [
+        "Tastuntersuchung",
+        "Abtasten der Prostata",
+        "rektale Untersuchung"
+      ],
+      "a": [
+        "DRU"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Prostataspezifisches Antigen",
+      "k": "diagnostik",
+      "r": [
+        "prostata",
+        "tumornachsorge"
+      ],
+      "u": [
+        "PSA-Besprechung",
+        "PSA-Wert",
+        "PSA",
+        "Prostatawert"
+      ],
+      "a": [
+        "PSA"
+      ],
+      "q": [
+        "katalog",
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Freies PSA",
+      "k": "diagnostik",
+      "r": [
+        "prostata"
+      ],
+      "u": [
+        "PSA-Quotient",
+        "freies zu Gesamt-PSA"
+      ],
+      "a": [
+        "fPSA",
+        "f/t-PSA"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "PSA-Dichte",
+      "k": "diagnostik",
+      "r": [
+        "prostata"
+      ],
+      "u": [
+        "PSA bezogen auf Prostatavolumen"
+      ],
+      "a": [
+        "PSAD"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "PSA-Anstieg",
+      "k": "befund",
+      "r": [
+        "tumornachsorge"
+      ],
+      "u": [
+        "PSA steigt",
+        "PSA-Rezidiv",
+        "biochemisches Rezidiv"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "PCA3-Test",
+      "k": "diagnostik",
+      "r": [
+        "prostata"
+      ],
+      "u": [
+        "Urintest auf Prostatakrebs"
+      ],
+      "a": [
+        "PCA3"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Transrektale Sonographie",
+      "k": "diagnostik",
+      "r": [
+        "prostata"
+      ],
+      "u": [
+        "Prostata-Ultraschall",
+        "Ultraschall durch den Enddarm",
+        "Prostatasono"
+      ],
+      "a": [
+        "TRUS"
+      ],
+      "q": [
+        "katalog",
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Prostatavolumen",
+      "k": "befund",
+      "r": [
+        "prostata"
+      ],
+      "u": [
+        "Größe der Prostata",
+        "Prostatagröße"
+      ],
+      "q": [
+        "amboss_bps"
+      ]
+    },
+    {
+      "b": "Multiparametrische MRT der Prostata",
+      "k": "diagnostik",
+      "r": [
+        "prostata"
+      ],
+      "u": [
+        "Prostata-MRT",
+        "MRT der Prostata"
+      ],
+      "a": [
+        "mpMRT"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Prostate Imaging-Reporting and Data System",
+      "k": "befund",
+      "r": [
+        "prostata"
+      ],
+      "u": [
+        "PI-RADS",
+        "PI-RADS drei",
+        "PI-RADS vier"
+      ],
+      "a": [
+        "PI-RADS"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "MRT-gesteuerte Fusionsbiopsie",
+      "k": "diagnostik",
+      "r": [
+        "prostata",
+        "eingriffe"
+      ],
+      "u": [
+        "MRT-Fusionsbiopsie",
+        "Fusionsbiopsie",
+        "Fusion"
+      ],
+      "q": [
+        "katalog",
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Prostatabiopsie",
+      "k": "diagnostik",
+      "r": [
+        "prostata",
+        "eingriffe"
+      ],
+      "u": [
+        "Stanzbiopsie",
+        "Gewebeprobe aus der Prostata",
+        "Stanzen"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Transperineale Biopsie",
+      "k": "diagnostik",
+      "r": [
+        "prostata",
+        "eingriffe"
+      ],
+      "u": [
+        "Biopsie über den Damm"
+      ],
+      "a": [
+        "transperineal"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Gleason-Score",
+      "k": "befund",
+      "r": [
+        "prostata",
+        "tumornachsorge"
+      ],
+      "u": [
+        "Gleason",
+        "Gleason drei plus vier"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "ISUP-Graduierung",
+      "k": "befund",
+      "r": [
+        "prostata",
+        "tumornachsorge"
+      ],
+      "u": [
+        "ISUP-Grad",
+        "Grade Group"
+      ],
+      "a": [
+        "ISUP"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "D'Amico-Klassifikation",
+      "k": "befund",
+      "r": [
+        "prostata"
+      ],
+      "u": [
+        "Risikogruppe niedrig mittel hoch"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "TNM-Klassifikation",
+      "k": "befund",
+      "r": [
+        "tumornachsorge"
+      ],
+      "u": [
+        "Tumorstadium",
+        "T-Stadium"
+      ],
+      "a": [
+        "TNM",
+        "pT2",
+        "pN0",
+        "M0"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "PSMA-PET-CT",
+      "k": "diagnostik",
+      "r": [
+        "tumornachsorge"
+      ],
+      "u": [
+        "PSMA-PET",
+        "PSMA"
+      ],
+      "a": [
+        "PSMA"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Knochenszintigrafie",
+      "k": "diagnostik",
+      "r": [
+        "tumornachsorge"
+      ],
+      "u": [
+        "Skelettszintigrafie",
+        "Knochenszinti"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "International Prostate Symptom Score",
+      "k": "diagnostik",
+      "r": [
+        "prostata"
+      ],
+      "u": [
+        "Prostata-Fragebogen",
+        "Symptomfragebogen"
+      ],
+      "a": [
+        "IPSS"
+      ],
+      "q": [
+        "doccheck_uro",
+        "amboss_bps"
+      ]
+    },
+    {
+      "b": "Active Surveillance",
+      "k": "behandlung",
+      "r": [
+        "prostata",
+        "tumornachsorge"
+      ],
+      "u": [
+        "aktive Überwachung",
+        "abwarten und beobachten"
+      ],
+      "a": [
+        "AS"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Watchful Waiting",
+      "k": "behandlung",
+      "r": [
+        "prostata"
+      ],
+      "u": [
+        "kontrolliertes Zuwarten"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Radikale Prostatektomie",
+      "k": "behandlung",
+      "r": [
+        "eingriffe",
+        "tumornachsorge"
+      ],
+      "u": [
+        "Prostata raus",
+        "Prostataentfernung",
+        "Prostata-OP"
+      ],
+      "a": [
+        "RPE"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Roboterassistierte Prostatektomie",
+      "k": "behandlung",
+      "r": [
+        "eingriffe",
+        "tumornachsorge"
+      ],
+      "u": [
+        "Da-Vinci-OP",
+        "Roboter-OP"
+      ],
+      "a": [
+        "RARP"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Transurethrale Prostataresektion",
+      "k": "behandlung",
+      "r": [
+        "eingriffe",
+        "prostata"
+      ],
+      "u": [
+        "Prostatahobelung",
+        "Hobelung",
+        "Ausschälung",
+        "Prostata-OP durch die Harnröhre"
+      ],
+      "a": [
+        "TUR-P",
+        "TURP"
+      ],
+      "q": [
+        "doccheck_uro",
+        "gv_bph_therapie"
+      ]
+    },
+    {
+      "b": "Holmium-Laserenukleation der Prostata",
+      "k": "behandlung",
+      "r": [
+        "eingriffe",
+        "prostata"
+      ],
+      "u": [
+        "Laser-OP der Prostata",
+        "Laserenukleation"
+      ],
+      "a": [
+        "HoLEP"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Greenlight-Laser",
+      "k": "behandlung",
+      "r": [
+        "eingriffe",
+        "prostata"
+      ],
+      "u": [
+        "Laservaporisation",
+        "Greenlight"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Transurethrale Inzision der Prostata",
+      "k": "behandlung",
+      "r": [
+        "eingriffe",
+        "prostata"
+      ],
+      "u": [
+        "Prostataeinschnitt"
+      ],
+      "a": [
+        "TUIP"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Prostata-Arterien-Embolisation",
+      "k": "behandlung",
+      "r": [
+        "eingriffe",
+        "prostata"
+      ],
+      "u": [
+        "Embolisation",
+        "Verödung der Prostataarterien"
+      ],
+      "a": [
+        "PAE"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Strahlentherapie der Prostata",
+      "k": "behandlung",
+      "r": [
+        "tumornachsorge"
+      ],
+      "u": [
+        "Bestrahlung",
+        "Radiatio"
+      ],
+      "a": [
+        "RT"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Seed-Implantation",
+      "k": "behandlung",
+      "r": [
+        "tumornachsorge"
+      ],
+      "u": [
+        "Brachytherapie",
+        "Seeds",
+        "LDR-Brachytherapie"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Hochintensiver fokussierter Ultraschall",
+      "k": "behandlung",
+      "r": [
+        "tumornachsorge"
+      ],
+      "u": [
+        "HIFU"
+      ],
+      "a": [
+        "HIFU"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Androgendeprivationstherapie",
+      "k": "behandlung",
+      "r": [
+        "tumornachsorge"
+      ],
+      "u": [
+        "Hormonentzugstherapie",
+        "Hormontherapie",
+        "Hormonspritze",
+        "Dreimonatsspritze"
+      ],
+      "a": [
+        "ADT"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Pelvine Lymphadenektomie",
+      "k": "behandlung",
+      "r": [
+        "eingriffe",
+        "tumornachsorge"
+      ],
+      "u": [
+        "Lymphknotenentfernung im Becken"
+      ],
+      "a": [
+        "LAE"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Prostatakrebs-Nachsorge",
+      "k": "diagnostik",
+      "r": [
+        "tumornachsorge"
+      ],
+      "u": [
+        "Prostatakrebs-Nachsorge",
+        "Nachsorge nach Prostata-OP",
+        "PSA-Kontrolle"
+      ],
+      "q": [
+        "katalog",
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Postoperative Harninkontinenz",
+      "k": "erkrankung",
+      "r": [
+        "tumornachsorge",
+        "blase"
+      ],
+      "u": [
+        "Inkontinenz nach Prostata-OP",
+        "Vorlagen nach OP"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Harninkontinenz",
+      "k": "erkrankung",
+      "r": [
+        "blase"
+      ],
+      "u": [
+        "Inkontinenz-Abklaerung",
+        "Inkontinenz-Abklärung",
+        "Inkontinenz",
+        "Blasenschwäche",
+        "ungewollter Urinverlust"
+      ],
+      "q": [
+        "katalog",
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Stressinkontinenz",
+      "k": "erkrankung",
+      "r": [
+        "blase"
+      ],
+      "u": [
+        "Belastungsinkontinenz",
+        "Urinverlust beim Husten oder Niesen"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Urgeinkontinenz",
+      "k": "erkrankung",
+      "r": [
+        "blase"
+      ],
+      "u": [
+        "Dranginkontinenz",
+        "Urinverlust bei Harndrang"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Mischinkontinenz",
+      "k": "erkrankung",
+      "r": [
+        "blase"
+      ],
+      "u": [
+        "gemischte Inkontinenz"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Überlaufinkontinenz",
+      "k": "erkrankung",
+      "r": [
+        "blase",
+        "prostata"
+      ],
+      "u": [
+        "Überlaufblase",
+        "Ischuria paradoxa"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Reflexinkontinenz",
+      "k": "erkrankung",
+      "r": [
+        "blase"
+      ],
+      "u": [
+        "Reflexblase"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Überaktive Blase",
+      "k": "erkrankung",
+      "r": [
+        "blase"
+      ],
+      "u": [
+        "Reizblase",
+        "hyperaktive Blase"
+      ],
+      "a": [
+        "OAB"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Interstitielle Zystitis",
+      "k": "erkrankung",
+      "r": [
+        "blase"
+      ],
+      "u": [
+        "Blasenschmerzsyndrom",
+        "chronische Blasenentzündung ohne Keime"
+      ],
+      "a": [
+        "IC",
+        "BPS/IC"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Neurogene Blasenentleerungsstörung",
+      "k": "erkrankung",
+      "r": [
+        "blase"
+      ],
+      "u": [
+        "neurogene Blase"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Hypoaktive Blase",
+      "k": "erkrankung",
+      "r": [
+        "blase"
+      ],
+      "u": [
+        "schwache Blase",
+        "Detrusorschwäche"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Balkenblase",
+      "k": "befund",
+      "r": [
+        "blase",
+        "prostata"
+      ],
+      "u": [
+        "Trabekulierung",
+        "Balkenblase"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Harnblasendivertikel",
+      "k": "befund",
+      "r": [
+        "blase"
+      ],
+      "u": [
+        "Blasendivertikel",
+        "Aussackung der Blase"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Restharn",
+      "k": "befund",
+      "r": [
+        "blase",
+        "prostata"
+      ],
+      "u": [
+        "Restharnmessung",
+        "Restharn",
+        "Urin bleibt in der Blase"
+      ],
+      "a": [
+        "RH"
+      ],
+      "q": [
+        "katalog",
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Restharnsonographie",
+      "k": "diagnostik",
+      "r": [
+        "blase",
+        "prostata"
+      ],
+      "u": [
+        "Restharnmessung",
+        "Ultraschall nach dem Wasserlassen"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Miktionstagebuch",
+      "k": "diagnostik",
+      "r": [
+        "blase"
+      ],
+      "u": [
+        "Trink- und Miktionsprotokoll",
+        "Blasentagebuch",
+        "Toilettenprotokoll"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Pad-Test",
+      "k": "diagnostik",
+      "r": [
+        "blase"
+      ],
+      "u": [
+        "Vorlagentest",
+        "Vorlagenwiegetest"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Uroflowmetrie",
+      "k": "diagnostik",
+      "r": [
+        "diagnostik",
+        "prostata"
+      ],
+      "u": [
+        "Uroflowmetrie",
+        "Harnstrahlmessung",
+        "Flow",
+        "Flowmessung"
+      ],
+      "a": [
+        "Qmax"
+      ],
+      "q": [
+        "katalog",
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Maximaler Harnfluss",
+      "k": "befund",
+      "r": [
+        "diagnostik",
+        "prostata"
+      ],
+      "u": [
+        "maximale Flussrate",
+        "Qmax"
+      ],
+      "a": [
+        "Qmax"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Urodynamisches Untersuchungsverfahren",
+      "k": "diagnostik",
+      "r": [
+        "diagnostik",
+        "blase"
+      ],
+      "u": [
+        "Urodynamik",
+        "Blasendruckmessung",
+        "Blasenfunktionsuntersuchung"
+      ],
+      "a": [
+        "UDS"
+      ],
+      "q": [
+        "katalog",
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Zystomanometrie",
+      "k": "diagnostik",
+      "r": [
+        "diagnostik",
+        "blase"
+      ],
+      "u": [
+        "Blasendruckmessung"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Druck-Fluss-Messung",
+      "k": "diagnostik",
+      "r": [
+        "diagnostik",
+        "blase"
+      ],
+      "u": [
+        "Druck-Fluss-Studie"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Videourodynamik",
+      "k": "diagnostik",
+      "r": [
+        "diagnostik",
+        "blase"
+      ],
+      "u": [
+        "Video-Urodynamik"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Beckenbodentraining",
+      "k": "behandlung",
+      "r": [
+        "blase"
+      ],
+      "u": [
+        "Beckenbodengymnastik",
+        "Kontinenztraining"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Blasentraining",
+      "k": "behandlung",
+      "r": [
+        "blase"
+      ],
+      "u": [
+        "Toilettentraining",
+        "Blase trainieren"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Intermittierender Selbstkatheterismus",
+      "k": "behandlung",
+      "r": [
+        "blase"
+      ],
+      "u": [
+        "Selbstkatheterisierung",
+        "sich selbst katheterisieren"
+      ],
+      "a": [
+        "ISK"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Tension-free Vaginal Tape",
+      "k": "behandlung",
+      "r": [
+        "blase",
+        "eingriffe"
+      ],
+      "u": [
+        "Bandeinlage",
+        "Schlinge",
+        "TVT-Band"
+      ],
+      "a": [
+        "TVT"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Transobturatorisches Band",
+      "k": "behandlung",
+      "r": [
+        "blase",
+        "eingriffe"
+      ],
+      "u": [
+        "TOT-Band"
+      ],
+      "a": [
+        "TOT"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Botulinumtoxin-Injektion in die Blase",
+      "k": "behandlung",
+      "r": [
+        "blase",
+        "eingriffe"
+      ],
+      "u": [
+        "Botox in die Blase"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Sakrale Neuromodulation",
+      "k": "behandlung",
+      "r": [
+        "blase",
+        "eingriffe"
+      ],
+      "u": [
+        "Blasenschrittmacher"
+      ],
+      "a": [
+        "SNM"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Künstlicher Schließmuskel",
+      "k": "material",
+      "r": [
+        "blase",
+        "eingriffe"
+      ],
+      "u": [
+        "künstlicher Sphinkter",
+        "AMS 800"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Zystozele",
+      "k": "befund",
+      "r": [
+        "blase"
+      ],
+      "u": [
+        "Blasensenkung"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Urolithiasis",
+      "k": "erkrankung",
+      "r": [
+        "steine"
+      ],
+      "u": [
+        "Harnsteine",
+        "Harnsteinleiden",
+        "Steinleiden"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Nephrolithiasis",
+      "k": "erkrankung",
+      "r": [
+        "steine"
+      ],
+      "u": [
+        "Nierenstein akut",
+        "Nierenstein",
+        "Nierensteine",
+        "Steine in der Niere"
+      ],
+      "q": [
+        "katalog",
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Ureterolithiasis",
+      "k": "erkrankung",
+      "r": [
+        "steine"
+      ],
+      "u": [
+        "Harnleiterstein",
+        "Stein im Harnleiter"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Zystolithiasis",
+      "k": "erkrankung",
+      "r": [
+        "steine",
+        "blase"
+      ],
+      "u": [
+        "Blasenstein"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Unterkelchstein",
+      "k": "befund",
+      "r": [
+        "steine"
+      ],
+      "u": [
+        "Stein im unteren Kelch"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Nierenbeckenstein",
+      "k": "befund",
+      "r": [
+        "steine"
+      ],
+      "u": [
+        "Stein im Nierenbecken"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Ausgussstein",
+      "k": "befund",
+      "r": [
+        "steine"
+      ],
+      "u": [
+        "Korallenstein"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Calciumoxalatstein",
+      "k": "befund",
+      "r": [
+        "steine"
+      ],
+      "u": [
+        "Kalziumoxalatstein",
+        "Oxalatstein"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Harnsäurestein",
+      "k": "befund",
+      "r": [
+        "steine"
+      ],
+      "u": [
+        "Uratstein"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Struvitstein",
+      "k": "befund",
+      "r": [
+        "steine",
+        "infektionen"
+      ],
+      "u": [
+        "Infektstein"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Zystinstein",
+      "k": "befund",
+      "r": [
+        "steine"
+      ],
+      "u": [
+        "Cystinstein"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Steinanalyse",
+      "k": "diagnostik",
+      "r": [
+        "steine"
+      ],
+      "u": [
+        "Steinuntersuchung"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Harnstau",
+      "k": "befund",
+      "r": [
+        "steine"
+      ],
+      "u": [
+        "Stauungsniere",
+        "Hydronephrose",
+        "aufgestaute Niere"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Native Computertomografie",
+      "k": "diagnostik",
+      "r": [
+        "steine",
+        "diagnostik"
+      ],
+      "u": [
+        "Low-Dose-CT",
+        "Stein-CT",
+        "CT ohne Kontrastmittel"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "CT-Urographie",
+      "k": "diagnostik",
+      "r": [
+        "diagnostik",
+        "tumornachsorge"
+      ],
+      "u": [
+        "Uro-CT",
+        "CT mit Kontrastmittel der Harnwege"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Ausscheidungsurographie",
+      "k": "diagnostik",
+      "r": [
+        "diagnostik",
+        "steine"
+      ],
+      "u": [
+        "Urogramm",
+        "Röntgen mit Kontrastmittel"
+      ],
+      "a": [
+        "AUG",
+        "IVP"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Nierenleeraufnahme",
+      "k": "diagnostik",
+      "r": [
+        "steine"
+      ],
+      "u": [
+        "Leeraufnahme",
+        "Abdomen-Übersicht"
+      ],
+      "a": [
+        "NLA"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Extrakorporale Stoßwellenlithotripsie",
+      "k": "behandlung",
+      "r": [
+        "steine",
+        "eingriffe"
+      ],
+      "u": [
+        "Stosswellentherapie ESWL",
+        "Stoßwellentherapie",
+        "Steinzertrümmerung",
+        "Zertrümmern"
+      ],
+      "a": [
+        "ESWL"
+      ],
+      "q": [
+        "katalog",
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Ureteroskopie",
+      "k": "behandlung",
+      "r": [
+        "steine",
+        "eingriffe"
+      ],
+      "u": [
+        "Harnleiterspiegelung",
+        "Ureterorenoskopie",
+        "Steinentfernung mit der Schlinge"
+      ],
+      "a": [
+        "URS"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Perkutane Nephrolitholapaxie",
+      "k": "behandlung",
+      "r": [
+        "steine",
+        "eingriffe"
+      ],
+      "u": [
+        "Steinentfernung durch die Haut"
+      ],
+      "a": [
+        "PCNL"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "DJ-Harnleiterschiene",
+      "k": "material",
+      "r": [
+        "steine",
+        "eingriffe"
+      ],
+      "u": [
+        "Doppel-J",
+        "DJ",
+        "Harnleiterschiene",
+        "Schiene",
+        "Stent"
+      ],
+      "a": [
+        "DJ"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Perkutane Nephrostomie",
+      "k": "behandlung",
+      "r": [
+        "steine",
+        "eingriffe"
+      ],
+      "u": [
+        "Nierenfistel",
+        "Nierenkatheter durch die Haut"
+      ],
+      "a": [
+        "PCN"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Medikamentöse expulsive Therapie",
+      "k": "behandlung",
+      "r": [
+        "steine"
+      ],
+      "u": [
+        "Steinaustreibung mit Medikament"
+      ],
+      "a": [
+        "MET"
+      ],
+      "q": [
+        "doccheck_tamsulosin"
+      ]
+    },
+    {
+      "b": "Harnsteinmetaphylaxe",
+      "k": "behandlung",
+      "r": [
+        "steine"
+      ],
+      "u": [
+        "Stein Nachkontrolle",
+        "Steinprophylaxe",
+        "Vorbeugung neuer Steine",
+        "viel trinken"
+      ],
+      "q": [
+        "katalog",
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Harnalkalisierung",
+      "k": "behandlung",
+      "r": [
+        "steine"
+      ],
+      "u": [
+        "Urin alkalisieren"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Harnwegsinfekt",
+      "k": "erkrankung",
+      "r": [
+        "infektionen"
+      ],
+      "u": [
+        "Harnwegsinfekt",
+        "Harnwegsinfektion",
+        "Blaseninfekt"
+      ],
+      "a": [
+        "HWI"
+      ],
+      "q": [
+        "katalog",
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Zystitis",
+      "k": "erkrankung",
+      "r": [
+        "infektionen"
+      ],
+      "u": [
+        "Blasenentzündung",
+        "Wiederkehrende Blasenentzuendung",
+        "wiederkehrende Blasenentzündung"
+      ],
+      "q": [
+        "katalog",
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Rezidivierende Harnwegsinfektion",
+      "k": "erkrankung",
+      "r": [
+        "infektionen"
+      ],
+      "u": [
+        "Wiederkehrende Blasenentzuendung",
+        "ständig Blasenentzündung",
+        "rezidivierender HWI"
+      ],
+      "a": [
+        "rHWI"
+      ],
+      "q": [
+        "katalog",
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Honeymoon-Zystitis",
+      "k": "erkrankung",
+      "r": [
+        "infektionen"
+      ],
+      "u": [
+        "Blasenentzündung nach Geschlechtsverkehr"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Pyelonephritis",
+      "k": "erkrankung",
+      "r": [
+        "infektionen"
+      ],
+      "u": [
+        "Nierenbeckenentzündung"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Urosepsis",
+      "k": "erkrankung",
+      "r": [
+        "infektionen"
+      ],
+      "u": [
+        "Blutvergiftung über die Harnwege"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Urethritis",
+      "k": "erkrankung",
+      "r": [
+        "infektionen"
+      ],
+      "u": [
+        "Harnröhrenentzündung"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Epididymitis",
+      "k": "erkrankung",
+      "r": [
+        "infektionen",
+        "andrologie"
+      ],
+      "u": [
+        "Nebenhodenentzuendung",
+        "Nebenhodenentzündung"
+      ],
+      "q": [
+        "katalog",
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Orchitis",
+      "k": "erkrankung",
+      "r": [
+        "infektionen",
+        "andrologie"
+      ],
+      "u": [
+        "Hodenentzündung"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Epididymoorchitis",
+      "k": "erkrankung",
+      "r": [
+        "infektionen",
+        "andrologie"
+      ],
+      "u": [
+        "Hoden- und Nebenhodenentzündung"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Fournier-Gangrän",
+      "k": "erkrankung",
+      "r": [
+        "infektionen"
+      ],
+      "u": [
+        "Fournier"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Balanitis",
+      "k": "erkrankung",
+      "r": [
+        "infektionen",
+        "sexualmedizin"
+      ],
+      "u": [
+        "Eichelentzündung"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Balanoposthitis",
+      "k": "erkrankung",
+      "r": [
+        "infektionen",
+        "sexualmedizin"
+      ],
+      "u": [
+        "Eichel- und Vorhautentzündung"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Asymptomatische Bakteriurie",
+      "k": "befund",
+      "r": [
+        "infektionen"
+      ],
+      "u": [
+        "Bakterien im Urin ohne Beschwerden"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Katheterassoziierter Harnwegsinfekt",
+      "k": "erkrankung",
+      "r": [
+        "infektionen"
+      ],
+      "u": [
+        "Infekt durch Katheter"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Gonorrhö",
+      "k": "erkrankung",
+      "r": [
+        "infektionen"
+      ],
+      "u": [
+        "Tripper"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Chlamydien-Infektion",
+      "k": "erkrankung",
+      "r": [
+        "infektionen"
+      ],
+      "u": [
+        "Chlamydien"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Herpes genitalis",
+      "k": "erkrankung",
+      "r": [
+        "infektionen"
+      ],
+      "u": [
+        "Genitalherpes"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Condylomata acuminata",
+      "k": "erkrankung",
+      "r": [
+        "infektionen"
+      ],
+      "u": [
+        "Feigwarzen",
+        "Genitalwarzen"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Urinstatus",
+      "k": "diagnostik",
+      "r": [
+        "infektionen",
+        "diagnostik"
+      ],
+      "u": [
+        "Urinuntersuchung",
+        "Urin-Stix",
+        "Stix",
+        "Teststreifen",
+        "Urinstreifen"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Urinteststreifen",
+      "k": "instrument",
+      "r": [
+        "infektionen",
+        "diagnostik"
+      ],
+      "u": [
+        "Stix",
+        "Combur-Test"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Nitrit",
+      "k": "befund",
+      "r": [
+        "infektionen"
+      ],
+      "u": [
+        "Nitrit positiv"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Leukozyturie",
+      "k": "befund",
+      "r": [
+        "infektionen"
+      ],
+      "u": [
+        "Leukos im Urin",
+        "weiße Blutkörperchen im Urin"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Erythrozyturie",
+      "k": "befund",
+      "r": [
+        "infektionen",
+        "tumornachsorge"
+      ],
+      "u": [
+        "Erys im Urin",
+        "rote Blutkörperchen im Urin"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Pyurie",
+      "k": "befund",
+      "r": [
+        "infektionen"
+      ],
+      "u": [
+        "Eiter im Urin"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Urinsediment",
+      "k": "diagnostik",
+      "r": [
+        "infektionen",
+        "diagnostik"
+      ],
+      "u": [
+        "Sediment"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Urinkultur",
+      "k": "diagnostik",
+      "r": [
+        "infektionen"
+      ],
+      "u": [
+        "Urinkultur-Besprechung",
+        "Urinkultur",
+        "Kultur",
+        "Keimbestimmung",
+        "Antibiogramm"
+      ],
+      "q": [
+        "katalog",
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Eintauchnährboden",
+      "k": "instrument",
+      "r": [
+        "infektionen"
+      ],
+      "u": [
+        "Uricult"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Mittelstrahlurin",
+      "k": "diagnostik",
+      "r": [
+        "infektionen"
+      ],
+      "u": [
+        "Mittelstrahl",
+        "sauberer Urin"
+      ],
+      "a": [
+        "MSU"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Katheterurin",
+      "k": "diagnostik",
+      "r": [
+        "infektionen"
+      ],
+      "u": [
+        "Urin über Katheter"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Blasenpunktionsurin",
+      "k": "diagnostik",
+      "r": [
+        "infektionen"
+      ],
+      "u": [
+        "Urin aus Blasenpunktion"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Dreigläserprobe",
+      "k": "diagnostik",
+      "r": [
+        "infektionen",
+        "prostata"
+      ],
+      "u": [
+        "Drei-Gläser-Probe"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Viergläserprobe",
+      "k": "diagnostik",
+      "r": [
+        "infektionen",
+        "prostata"
+      ],
+      "u": [
+        "Vier-Gläser-Probe",
+        "Meares-Stamey"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Prostataexprimat",
+      "k": "diagnostik",
+      "r": [
+        "infektionen",
+        "prostata"
+      ],
+      "u": [
+        "Prostatasekret"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Harnröhrenabstrich",
+      "k": "diagnostik",
+      "r": [
+        "infektionen"
+      ],
+      "u": [
+        "Abstrich aus der Harnröhre"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Andrologie",
+      "k": "abkuerzung",
+      "r": [
+        "andrologie"
+      ],
+      "u": [
+        "Männerheilkunde"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Spermiogramm",
+      "k": "diagnostik",
+      "r": [
+        "andrologie"
+      ],
+      "u": [
+        "Spermiogramm",
+        "Samenanalyse",
+        "Samenuntersuchung"
+      ],
+      "q": [
+        "katalog",
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Normozoospermie",
+      "k": "befund",
+      "r": [
+        "andrologie"
+      ],
+      "u": [
+        "normales Spermiogramm"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Oligozoospermie",
+      "k": "befund",
+      "r": [
+        "andrologie"
+      ],
+      "u": [
+        "zu wenig Spermien",
+        "Oligospermie"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Asthenozoospermie",
+      "k": "befund",
+      "r": [
+        "andrologie"
+      ],
+      "u": [
+        "schlecht bewegliche Spermien"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Teratozoospermie",
+      "k": "befund",
+      "r": [
+        "andrologie"
+      ],
+      "u": [
+        "viele fehlgeformte Spermien"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Oligoasthenoteratozoospermie",
+      "k": "befund",
+      "r": [
+        "andrologie"
+      ],
+      "u": [
+        "OAT-Syndrom"
+      ],
+      "a": [
+        "OAT"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Azoospermie",
+      "k": "befund",
+      "r": [
+        "andrologie"
+      ],
+      "u": [
+        "keine Spermien"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Kryptozoospermie",
+      "k": "befund",
+      "r": [
+        "andrologie"
+      ],
+      "u": [
+        "nur vereinzelte Spermien"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Spermienmotilität",
+      "k": "befund",
+      "r": [
+        "andrologie"
+      ],
+      "u": [
+        "Beweglichkeit der Spermien"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Männliche Infertilität",
+      "k": "erkrankung",
+      "r": [
+        "andrologie"
+      ],
+      "u": [
+        "Kinderwunsch Mann",
+        "Zeugungsunfähigkeit",
+        "Unfruchtbarkeit beim Mann"
+      ],
+      "q": [
+        "katalog",
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Hodenbiopsie",
+      "k": "diagnostik",
+      "r": [
+        "andrologie",
+        "eingriffe"
+      ],
+      "u": [
+        "Hodengewebsentnahme",
+        "TESE"
+      ],
+      "a": [
+        "TESE"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Hormonstatus des Mannes",
+      "k": "diagnostik",
+      "r": [
+        "andrologie"
+      ],
+      "u": [
+        "Hormonstatus Mann",
+        "Testosteron",
+        "LH",
+        "FSH",
+        "Hormonwerte"
+      ],
+      "q": [
+        "katalog",
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Hypogonadismus",
+      "k": "erkrankung",
+      "r": [
+        "andrologie",
+        "sexualmedizin"
+      ],
+      "u": [
+        "Testosteronmangel",
+        "Hodenunterfunktion"
+      ],
+      "q": [
+        "katalog",
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Altershypogonadismus",
+      "k": "erkrankung",
+      "r": [
+        "andrologie",
+        "sexualmedizin"
+      ],
+      "u": [
+        "Andropause",
+        "Wechseljahre des Mannes",
+        "Late-Onset-Hypogonadismus"
+      ],
+      "a": [
+        "LOH"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Varikozele",
+      "k": "erkrankung",
+      "r": [
+        "andrologie"
+      ],
+      "u": [
+        "Krampfader am Hoden",
+        "Krampfaderbruch"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Hydrocele testis",
+      "k": "erkrankung",
+      "r": [
+        "andrologie"
+      ],
+      "u": [
+        "Wasserbruch",
+        "Hydrozele",
+        "Hydro"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Spermatozele",
+      "k": "erkrankung",
+      "r": [
+        "andrologie"
+      ],
+      "u": [
+        "Samenzyste",
+        "Nebenhodenzyste"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Hodentorsion",
+      "k": "erkrankung",
+      "r": [
+        "andrologie"
+      ],
+      "u": [
+        "Hodenverdrehung"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Hodenatrophie",
+      "k": "befund",
+      "r": [
+        "andrologie"
+      ],
+      "u": [
+        "kleiner Hoden"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Maldescensus testis",
+      "k": "erkrankung",
+      "r": [
+        "andrologie"
+      ],
+      "u": [
+        "Hodenhochstand",
+        "Kryptorchismus",
+        "Leistenhoden",
+        "Pendelhoden"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Erektile Dysfunktion",
+      "k": "erkrankung",
+      "r": [
+        "sexualmedizin"
+      ],
+      "u": [
+        "Erektile Dysfunktion",
+        "Erektionsstörung",
+        "Potenzstörung",
+        "Impotenz",
+        "klappt nicht mehr"
+      ],
+      "a": [
+        "ED"
+      ],
+      "q": [
+        "katalog",
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "IIEF-5",
+      "k": "diagnostik",
+      "r": [
+        "sexualmedizin"
+      ],
+      "u": [
+        "Erektions-Fragebogen"
+      ],
+      "a": [
+        "IIEF-5"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Erection Hardness Score",
+      "k": "diagnostik",
+      "r": [
+        "sexualmedizin"
+      ],
+      "u": [
+        "Härtegrad der Erektion"
+      ],
+      "a": [
+        "EHS"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Ejakulationsstörung",
+      "k": "erkrankung",
+      "r": [
+        "sexualmedizin"
+      ],
+      "u": [
+        "Störung des Samenergusses"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Ejaculatio praecox",
+      "k": "erkrankung",
+      "r": [
+        "sexualmedizin"
+      ],
+      "u": [
+        "vorzeitiger Samenerguss",
+        "kommt zu früh"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Retrograde Ejakulation",
+      "k": "befund",
+      "r": [
+        "sexualmedizin",
+        "prostata"
+      ],
+      "u": [
+        "trockener Orgasmus",
+        "Samenerguss in die Blase"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Induratio penis plastica",
+      "k": "erkrankung",
+      "r": [
+        "sexualmedizin"
+      ],
+      "u": [
+        "Penisverkrümmung",
+        "Peyronie",
+        "Morbus Peyronie"
+      ],
+      "a": [
+        "IPP"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Penisdeviation",
+      "k": "befund",
+      "r": [
+        "sexualmedizin"
+      ],
+      "u": [
+        "krummer Penis"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Priapismus",
+      "k": "erkrankung",
+      "r": [
+        "sexualmedizin"
+      ],
+      "u": [
+        "Dauererektion"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Phimose",
+      "k": "erkrankung",
+      "r": [
+        "sexualmedizin"
+      ],
+      "u": [
+        "Vorhautverengung",
+        "Vorhaut geht nicht zurück"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Paraphimose",
+      "k": "erkrankung",
+      "r": [
+        "sexualmedizin"
+      ],
+      "u": [
+        "Spanischer Kragen",
+        "eingeklemmte Vorhaut"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Frenulum breve",
+      "k": "erkrankung",
+      "r": [
+        "sexualmedizin"
+      ],
+      "u": [
+        "kurzes Vorhautbändchen"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Lichen sclerosus",
+      "k": "erkrankung",
+      "r": [
+        "sexualmedizin"
+      ],
+      "u": [
+        "Lichen"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Intrakavernöse Injektion",
+      "k": "behandlung",
+      "r": [
+        "sexualmedizin"
+      ],
+      "u": [
+        "Schwellkörperinjektion",
+        "Spritze in den Penis"
+      ],
+      "a": [
+        "SKAT"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Schwellkörperprothetik",
+      "k": "behandlung",
+      "r": [
+        "sexualmedizin",
+        "eingriffe"
+      ],
+      "u": [
+        "Penisprothese",
+        "Schwellkörperimplantat"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Vakuumerektionshilfe",
+      "k": "material",
+      "r": [
+        "sexualmedizin"
+      ],
+      "u": [
+        "Vakuumpumpe",
+        "Penispumpe"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Testosterontherapie",
+      "k": "behandlung",
+      "r": [
+        "sexualmedizin",
+        "andrologie"
+      ],
+      "u": [
+        "Testosteronersatz",
+        "Testosterongel",
+        "Testosteronspritze"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Krebsfrüherkennung beim Mann",
+      "k": "diagnostik",
+      "r": [
+        "vorsorge"
+      ],
+      "u": [
+        "Krebsvorsorge",
+        "Vorsorge",
+        "Männervorsorge"
+      ],
+      "q": [
+        "katalog",
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Nieren- und Blasensonografie",
+      "k": "diagnostik",
+      "r": [
+        "vorsorge",
+        "diagnostik"
+      ],
+      "u": [
+        "Nieren- und Blasenultraschall",
+        "Ultraschall von Nieren und Blase",
+        "Nierensono"
+      ],
+      "q": [
+        "katalog",
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Hodensonografie",
+      "k": "diagnostik",
+      "r": [
+        "vorsorge",
+        "andrologie"
+      ],
+      "u": [
+        "Hodenultraschall",
+        "Hodenkontrolle"
+      ],
+      "q": [
+        "katalog",
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Hodenselbstuntersuchung",
+      "k": "diagnostik",
+      "r": [
+        "vorsorge"
+      ],
+      "u": [
+        "Hoden abtasten",
+        "Hodenkontrolle"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Hodentumor",
+      "k": "erkrankung",
+      "r": [
+        "vorsorge",
+        "tumornachsorge"
+      ],
+      "u": [
+        "Hodenkrebs",
+        "Knoten am Hoden"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Seminom",
+      "k": "erkrankung",
+      "r": [
+        "tumornachsorge"
+      ],
+      "u": [
+        "Seminom"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Nichtseminom",
+      "k": "erkrankung",
+      "r": [
+        "tumornachsorge"
+      ],
+      "u": [
+        "nichtseminomatöser Keimzelltumor"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Harnblasenkarzinom",
+      "k": "erkrankung",
+      "r": [
+        "tumornachsorge"
+      ],
+      "u": [
+        "Blasenkrebs",
+        "Blasentumor",
+        "Harnblasentumor"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Urothelzellkarzinom",
+      "k": "erkrankung",
+      "r": [
+        "tumornachsorge"
+      ],
+      "u": [
+        "Urothelkarzinom"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Nicht-muskelinvasives Harnblasenkarzinom",
+      "k": "erkrankung",
+      "r": [
+        "tumornachsorge"
+      ],
+      "u": [
+        "oberflächlicher Blasenkrebs"
+      ],
+      "a": [
+        "NMIBC"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Blasenkrebs-Nachsorge",
+      "k": "diagnostik",
+      "r": [
+        "tumornachsorge"
+      ],
+      "u": [
+        "Blasenkrebs-Nachsorge",
+        "Nachsorge-Zysto",
+        "Kontrollzystoskopie"
+      ],
+      "q": [
+        "katalog",
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Urinzytologie",
+      "k": "diagnostik",
+      "r": [
+        "tumornachsorge"
+      ],
+      "u": [
+        "Zytologie",
+        "Urin auf Tumorzellen"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Nierenzellkarzinom",
+      "k": "erkrankung",
+      "r": [
+        "tumornachsorge"
+      ],
+      "u": [
+        "Nierenkrebs",
+        "Nierentumor"
+      ],
+      "a": [
+        "NZK"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Nierenzyste",
+      "k": "befund",
+      "r": [
+        "diagnostik"
+      ],
+      "u": [
+        "Zyste an der Niere"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Renales Angiomyolipom",
+      "k": "befund",
+      "r": [
+        "diagnostik"
+      ],
+      "u": [
+        "Angiomyolipom"
+      ],
+      "a": [
+        "AML"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Peniskarzinom",
+      "k": "erkrankung",
+      "r": [
+        "tumornachsorge"
+      ],
+      "u": [
+        "Peniskrebs"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Zystoskopie",
+      "k": "diagnostik",
+      "r": [
+        "tumornachsorge",
+        "diagnostik"
+      ],
+      "u": [
+        "Zystoskopie",
+        "Blasenspiegelung",
+        "Zysto",
+        "Blasenspiegel"
+      ],
+      "q": [
+        "katalog",
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Zystoskop",
+      "k": "instrument",
+      "r": [
+        "diagnostik"
+      ],
+      "u": [
+        "flexibles Zystoskop",
+        "starres Zystoskop"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Photodynamische Diagnostik",
+      "k": "diagnostik",
+      "r": [
+        "tumornachsorge"
+      ],
+      "u": [
+        "Blaulicht-Zystoskopie",
+        "Hexvix"
+      ],
+      "a": [
+        "PDD"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Transurethrale Blasenresektion",
+      "k": "behandlung",
+      "r": [
+        "tumornachsorge",
+        "eingriffe"
+      ],
+      "u": [
+        "Blasentumorentfernung",
+        "Abtragung des Blasentumors"
+      ],
+      "a": [
+        "TUR-B",
+        "TURB"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Nachresektion",
+      "k": "behandlung",
+      "r": [
+        "tumornachsorge",
+        "eingriffe"
+      ],
+      "u": [
+        "Second-Look-TUR",
+        "Re-TUR"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Blaseninstillation",
+      "k": "behandlung",
+      "r": [
+        "tumornachsorge"
+      ],
+      "u": [
+        "Instillation",
+        "Blasenspülung mit Medikament",
+        "Frühinstillation"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "BCG-Instillation",
+      "k": "behandlung",
+      "r": [
+        "tumornachsorge"
+      ],
+      "u": [
+        "BCG",
+        "BCG-Therapie"
+      ],
+      "a": [
+        "BCG"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Mitomycin C",
+      "k": "medikament",
+      "r": [
+        "tumornachsorge"
+      ],
+      "u": [
+        "Mitomycin",
+        "Instillation mit Mitomycin"
+      ],
+      "a": [
+        "MMC"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Radikale Zystektomie",
+      "k": "behandlung",
+      "r": [
+        "tumornachsorge",
+        "eingriffe"
+      ],
+      "u": [
+        "Blasenentfernung"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Ileum-Conduit",
+      "k": "behandlung",
+      "r": [
+        "tumornachsorge",
+        "eingriffe"
+      ],
+      "u": [
+        "Conduit",
+        "Urostoma",
+        "Beutel"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Neoblase",
+      "k": "behandlung",
+      "r": [
+        "tumornachsorge",
+        "eingriffe"
+      ],
+      "u": [
+        "Ersatzblase aus Darm",
+        "Studer-Neoblase"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Radikale Nephrektomie",
+      "k": "behandlung",
+      "r": [
+        "tumornachsorge",
+        "eingriffe"
+      ],
+      "u": [
+        "Nierenentfernung",
+        "Niere raus"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Nierenteilresektion",
+      "k": "behandlung",
+      "r": [
+        "tumornachsorge",
+        "eingriffe"
+      ],
+      "u": [
+        "organerhaltende Nierenoperation",
+        "Teilentfernung der Niere"
+      ],
+      "a": [
+        "NTR"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Orchiektomie",
+      "k": "behandlung",
+      "r": [
+        "tumornachsorge",
+        "eingriffe"
+      ],
+      "u": [
+        "Hodenentfernung",
+        "Ablatio testis"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Retroperitoneale Lymphadenektomie",
+      "k": "behandlung",
+      "r": [
+        "tumornachsorge",
+        "eingriffe"
+      ],
+      "u": [
+        "Lymphknotenentfernung am Bauch"
+      ],
+      "a": [
+        "RLA"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Vasektomie",
+      "k": "behandlung",
+      "r": [
+        "eingriffe"
+      ],
+      "u": [
+        "Vasektomie",
+        "Sterilisation des Mannes",
+        "Samenleiterdurchtrennung"
+      ],
+      "q": [
+        "katalog",
+        "doccheck_vasektomie",
+        "gv_vasektomie"
+      ]
+    },
+    {
+      "b": "Vasektomie-Beratung",
+      "k": "diagnostik",
+      "r": [
+        "eingriffe"
+      ],
+      "u": [
+        "Vasektomie-Beratung",
+        "Vorgespräch Vasektomie"
+      ],
+      "q": [
+        "katalog",
+        "gv_vasektomie",
+        "au_vasektomie"
+      ]
+    },
+    {
+      "b": "Kontrollspermiogramm nach Vasektomie",
+      "k": "diagnostik",
+      "r": [
+        "eingriffe",
+        "andrologie"
+      ],
+      "u": [
+        "Spermiogramm nach Sterilisation",
+        "Kontrolle nach Vasektomie"
+      ],
+      "q": [
+        "au_vasektomie"
+      ]
+    },
+    {
+      "b": "Post-Vasektomie-Syndrom",
+      "k": "erkrankung",
+      "r": [
+        "eingriffe"
+      ],
+      "u": [
+        "Schmerzen nach Vasektomie"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Refertilisierung",
+      "k": "behandlung",
+      "r": [
+        "eingriffe",
+        "andrologie"
+      ],
+      "u": [
+        "Rückgängigmachen der Vasektomie",
+        "Vasovasostomie"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Zirkumzision",
+      "k": "behandlung",
+      "r": [
+        "eingriffe",
+        "sexualmedizin"
+      ],
+      "u": [
+        "Beschneidung",
+        "Vorhautentfernung"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Frenuloplastik",
+      "k": "behandlung",
+      "r": [
+        "eingriffe",
+        "sexualmedizin"
+      ],
+      "u": [
+        "Bändchenplastik",
+        "Bändchen durchtrennen"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Hydrozelenoperation",
+      "k": "behandlung",
+      "r": [
+        "eingriffe",
+        "andrologie"
+      ],
+      "u": [
+        "Wasserbruch-OP",
+        "Hydrozelenresektion"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Orchidopexie",
+      "k": "behandlung",
+      "r": [
+        "eingriffe",
+        "andrologie"
+      ],
+      "u": [
+        "Hodenfixierung",
+        "Hoden herunterholen"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Urethrotomie",
+      "k": "behandlung",
+      "r": [
+        "eingriffe"
+      ],
+      "u": [
+        "Harnröhrenschlitzung",
+        "Sachse"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Harnröhrenstriktur",
+      "k": "erkrankung",
+      "r": [
+        "eingriffe",
+        "blase"
+      ],
+      "u": [
+        "Harnröhrenverengung",
+        "Striktur"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Meatusstenose",
+      "k": "erkrankung",
+      "r": [
+        "eingriffe"
+      ],
+      "u": [
+        "Verengung der Harnröhrenmündung"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Urethroplastik",
+      "k": "behandlung",
+      "r": [
+        "eingriffe"
+      ],
+      "u": [
+        "Harnröhrenplastik",
+        "Mundschleimhautplastik"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Hypospadie",
+      "k": "erkrankung",
+      "r": [
+        "eingriffe"
+      ],
+      "u": [
+        "Harnröhrenmündung an der Unterseite"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Laparoskopische Chirurgie",
+      "k": "behandlung",
+      "r": [
+        "eingriffe"
+      ],
+      "u": [
+        "Schlüssellochchirurgie",
+        "Bauchspiegelung"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Wundkontrolle nach Eingriff",
+      "k": "diagnostik",
+      "r": [
+        "eingriffe"
+      ],
+      "u": [
+        "Wundkontrolle nach Eingriff",
+        "Wundkontrolle",
+        "Nachkontrolle nach OP"
+      ],
+      "q": [
+        "katalog",
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Fadenzug",
+      "k": "behandlung",
+      "r": [
+        "eingriffe"
+      ],
+      "u": [
+        "Fäden ziehen",
+        "Fäden raus"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Lokalanästhesie",
+      "k": "behandlung",
+      "r": [
+        "eingriffe"
+      ],
+      "u": [
+        "örtliche Betäubung",
+        "Betäubung"
+      ],
+      "a": [
+        "LA"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Steinschnittlage",
+      "k": "befund",
+      "r": [
+        "eingriffe",
+        "diagnostik"
+      ],
+      "u": [
+        "Untersuchungsstuhl",
+        "Beine in die Schalen"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Resektoskop",
+      "k": "instrument",
+      "r": [
+        "eingriffe"
+      ],
+      "u": [
+        "Resektionsschlinge"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Ureterorenoskop",
+      "k": "instrument",
+      "r": [
+        "eingriffe",
+        "steine"
+      ],
+      "u": [
+        "URS-Gerät",
+        "Harnleiterspiegel"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Blasenkatheter",
+      "k": "material",
+      "r": [
+        "blase",
+        "eingriffe"
+      ],
+      "u": [
+        "Katheter",
+        "Dauerkatheter",
+        "Blasenkatheter legen"
+      ],
+      "a": [
+        "DK"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Transurethraler Dauerkatheter",
+      "k": "material",
+      "r": [
+        "blase"
+      ],
+      "u": [
+        "Katheter durch die Harnröhre"
+      ],
+      "a": [
+        "DK"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Suprapubischer Blasenkatheter",
+      "k": "material",
+      "r": [
+        "blase",
+        "eingriffe"
+      ],
+      "u": [
+        "Bauchdeckenkatheter",
+        "Katheter durch die Bauchdecke"
+      ],
+      "a": [
+        "SPK"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Katheterwechsel",
+      "k": "behandlung",
+      "r": [
+        "blase"
+      ],
+      "u": [
+        "Katheter wechseln",
+        "SPK-Wechsel",
+        "DK-Wechsel"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Einmalkatheter",
+      "k": "material",
+      "r": [
+        "blase"
+      ],
+      "u": [
+        "Einmalkatheterisierung"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Tiemann-Katheter",
+      "k": "material",
+      "r": [
+        "blase"
+      ],
+      "u": [
+        "Tiemann"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Nelaton-Katheter",
+      "k": "material",
+      "r": [
+        "blase"
+      ],
+      "u": [
+        "Nelaton"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Spülkatheter",
+      "k": "material",
+      "r": [
+        "blase",
+        "eingriffe"
+      ],
+      "u": [
+        "Dreiwegekatheter",
+        "Spülkatheter"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Blasenspülung",
+      "k": "behandlung",
+      "r": [
+        "blase",
+        "eingriffe"
+      ],
+      "u": [
+        "Spülung",
+        "Dauerspülung"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Blasentamponade",
+      "k": "erkrankung",
+      "r": [
+        "blase",
+        "eingriffe"
+      ],
+      "u": [
+        "Blutgerinnsel in der Blase"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Urologische Sonografie",
+      "k": "diagnostik",
+      "r": [
+        "diagnostik"
+      ],
+      "u": [
+        "Ultraschall",
+        "Sono",
+        "Sonografie"
+      ],
+      "q": [
+        "doccheck",
+        "msd_uro"
+      ]
+    },
+    {
+      "b": "Miktionszystourethrographie",
+      "k": "diagnostik",
+      "r": [
+        "diagnostik"
+      ],
+      "u": [
+        "Röntgen beim Wasserlassen"
+      ],
+      "a": [
+        "MCU"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Retrograde Urographie",
+      "k": "diagnostik",
+      "r": [
+        "diagnostik",
+        "steine"
+      ],
+      "u": [
+        "retrograde Darstellung",
+        "retrograde Pyelographie"
+      ],
+      "a": [
+        "RPG"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Urethrographie",
+      "k": "diagnostik",
+      "r": [
+        "diagnostik"
+      ],
+      "u": [
+        "Harnröhrendarstellung"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Nierenszintigrafie",
+      "k": "diagnostik",
+      "r": [
+        "diagnostik"
+      ],
+      "u": [
+        "Nierenfunktionsszintigrafie",
+        "MAG3"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Kreatinin",
+      "k": "diagnostik",
+      "r": [
+        "diagnostik"
+      ],
+      "u": [
+        "Nierenwert",
+        "Kreatininwert"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Glomeruläre Filtrationsrate",
+      "k": "diagnostik",
+      "r": [
+        "diagnostik"
+      ],
+      "u": [
+        "Nierenfunktion",
+        "GFR"
+      ],
+      "a": [
+        "eGFR",
+        "GFR"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Vesikorenaler Reflux",
+      "k": "erkrankung",
+      "r": [
+        "diagnostik",
+        "infektionen"
+      ],
+      "u": [
+        "Rückfluss in die Niere",
+        "Reflux"
+      ],
+      "a": [
+        "VUR"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Ureterabgangsstenose",
+      "k": "erkrankung",
+      "r": [
+        "diagnostik"
+      ],
+      "u": [
+        "Nierenbeckenabgangsenge"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Nierenbeckenplastik",
+      "k": "behandlung",
+      "r": [
+        "eingriffe"
+      ],
+      "u": [
+        "Pyeloplastik",
+        "Anderson-Hynes"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Tamsulosin",
+      "k": "medikament",
+      "r": [
+        "prostata",
+        "steine"
+      ],
+      "u": [
+        "Alpha-Blocker",
+        "Omnic",
+        "Alna",
+        "Prostatatablette"
+      ],
+      "q": [
+        "doccheck_tamsulosin"
+      ]
+    },
+    {
+      "b": "Silodosin",
+      "k": "medikament",
+      "r": [
+        "prostata"
+      ],
+      "u": [
+        "Urorec",
+        "Alpha-Blocker"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Alfuzosin",
+      "k": "medikament",
+      "r": [
+        "prostata"
+      ],
+      "u": [
+        "Urion",
+        "Alpha-Blocker"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Finasterid",
+      "k": "medikament",
+      "r": [
+        "prostata"
+      ],
+      "u": [
+        "Proscar",
+        "5-Alpha-Reduktase-Hemmer"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Dutasterid",
+      "k": "medikament",
+      "r": [
+        "prostata"
+      ],
+      "u": [
+        "Avodart",
+        "5-Alpha-Reduktase-Hemmer"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Sägepalmenfrüchte",
+      "k": "medikament",
+      "r": [
+        "prostata"
+      ],
+      "u": [
+        "Sägepalme",
+        "pflanzliches Prostatamittel",
+        "Prostagutt"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Afrikanischer Pflaumenbaum",
+      "k": "medikament",
+      "r": [
+        "prostata"
+      ],
+      "u": [
+        "Pygeum africanum"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Sildenafil",
+      "k": "medikament",
+      "r": [
+        "sexualmedizin"
+      ],
+      "u": [
+        "Viagra",
+        "Potenzmittel",
+        "blaue Pille",
+        "PDE-5-Hemmer"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Tadalafil",
+      "k": "medikament",
+      "r": [
+        "sexualmedizin",
+        "prostata"
+      ],
+      "u": [
+        "Cialis",
+        "PDE-5-Hemmer",
+        "Potenzmittel"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Vardenafil",
+      "k": "medikament",
+      "r": [
+        "sexualmedizin"
+      ],
+      "u": [
+        "Levitra",
+        "PDE-5-Hemmer"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Avanafil",
+      "k": "medikament",
+      "r": [
+        "sexualmedizin"
+      ],
+      "u": [
+        "Spedra",
+        "PDE-5-Hemmer"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Alprostadil",
+      "k": "medikament",
+      "r": [
+        "sexualmedizin"
+      ],
+      "u": [
+        "Caverject",
+        "Schwellkörperspritze"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Testosteronpräparat",
+      "k": "medikament",
+      "r": [
+        "andrologie",
+        "sexualmedizin"
+      ],
+      "u": [
+        "Testogel",
+        "Nebido",
+        "Testosterongel",
+        "Testosteronspritze"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Solifenacin",
+      "k": "medikament",
+      "r": [
+        "blase"
+      ],
+      "u": [
+        "Vesikur",
+        "Blasentablette",
+        "Anticholinergikum"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Trospiumchlorid",
+      "k": "medikament",
+      "r": [
+        "blase"
+      ],
+      "u": [
+        "Spasmex",
+        "Anticholinergikum"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Oxybutynin",
+      "k": "medikament",
+      "r": [
+        "blase"
+      ],
+      "u": [
+        "Dridase",
+        "Anticholinergikum"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Fesoterodin",
+      "k": "medikament",
+      "r": [
+        "blase"
+      ],
+      "u": [
+        "Toviaz",
+        "Anticholinergikum"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Mirabegron",
+      "k": "medikament",
+      "r": [
+        "blase"
+      ],
+      "u": [
+        "Betmiga",
+        "Beta-3-Agonist"
+      ],
+      "q": [
+        "doccheck_mirabegron"
+      ]
+    },
+    {
+      "b": "Vibegron",
+      "k": "medikament",
+      "r": [
+        "blase"
+      ],
+      "u": [
+        "Beta-3-Agonist"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Desmopressin",
+      "k": "medikament",
+      "r": [
+        "blase"
+      ],
+      "u": [
+        "Minirin",
+        "Mittel gegen nächtliches Wasserlassen"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Fosfomycin",
+      "k": "medikament",
+      "r": [
+        "infektionen"
+      ],
+      "u": [
+        "Monuril",
+        "Einmal-Antibiotikum",
+        "Granulat gegen Blasenentzündung"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Nitrofurantoin",
+      "k": "medikament",
+      "r": [
+        "infektionen"
+      ],
+      "u": [
+        "Furadantin"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Pivmecillinam",
+      "k": "medikament",
+      "r": [
+        "infektionen"
+      ],
+      "u": [
+        "X-Systo"
+      ],
+      "q": [
+        "doccheck_pivmecillinam"
+      ]
+    },
+    {
+      "b": "Nitroxolin",
+      "k": "medikament",
+      "r": [
+        "infektionen"
+      ],
+      "u": [
+        "Nitroxolin forte"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Trimethoprim",
+      "k": "medikament",
+      "r": [
+        "infektionen"
+      ],
+      "u": [
+        "Antibiotikum"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Cotrimoxazol",
+      "k": "medikament",
+      "r": [
+        "infektionen"
+      ],
+      "u": [
+        "Cotrim"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Ciprofloxacin",
+      "k": "medikament",
+      "r": [
+        "infektionen",
+        "prostata"
+      ],
+      "u": [
+        "Cipro",
+        "Ciprobay",
+        "Chinolon"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Levofloxacin",
+      "k": "medikament",
+      "r": [
+        "infektionen",
+        "prostata"
+      ],
+      "u": [
+        "Tavanic",
+        "Chinolon"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Cefpodoxim",
+      "k": "medikament",
+      "r": [
+        "infektionen"
+      ],
+      "u": [
+        "Cephalosporin"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Methenaminhippurat",
+      "k": "medikament",
+      "r": [
+        "infektionen"
+      ],
+      "u": [
+        "Methenamin"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "D-Mannose",
+      "k": "medikament",
+      "r": [
+        "infektionen"
+      ],
+      "u": [
+        "Mannose"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "StroVac",
+      "k": "medikament",
+      "r": [
+        "infektionen"
+      ],
+      "u": [
+        "Blasenimpfung",
+        "Impfung gegen Blasenentzündung"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "OM-89",
+      "k": "medikament",
+      "r": [
+        "infektionen"
+      ],
+      "u": [
+        "Uro-Vaxom",
+        "Immuntherapie gegen Harnwegsinfekte"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Kalium-Natrium-Hydrogencitrat",
+      "k": "medikament",
+      "r": [
+        "steine"
+      ],
+      "u": [
+        "Uralyt-U",
+        "Citrat"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Allopurinol",
+      "k": "medikament",
+      "r": [
+        "steine"
+      ],
+      "u": [
+        "Zyloric",
+        "Harnsäuresenker"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Butylscopolamin",
+      "k": "medikament",
+      "r": [
+        "steine"
+      ],
+      "u": [
+        "Buscopan",
+        "krampflösend"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Metamizol",
+      "k": "medikament",
+      "r": [
+        "steine"
+      ],
+      "u": [
+        "Novalgin",
+        "Novaminsulfon"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Diclofenac",
+      "k": "medikament",
+      "r": [
+        "steine"
+      ],
+      "u": [
+        "Voltaren"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Lidocain-Gel",
+      "k": "medikament",
+      "r": [
+        "eingriffe",
+        "blase"
+      ],
+      "u": [
+        "Instillagel",
+        "Gleitgel mit Betäubung"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Leuprorelin",
+      "k": "medikament",
+      "r": [
+        "tumornachsorge"
+      ],
+      "u": [
+        "Trenantone",
+        "Eligard",
+        "Dreimonatsspritze",
+        "Hormonspritze"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Goserelin",
+      "k": "medikament",
+      "r": [
+        "tumornachsorge"
+      ],
+      "u": [
+        "Zoladex"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Degarelix",
+      "k": "medikament",
+      "r": [
+        "tumornachsorge"
+      ],
+      "u": [
+        "Firmagon"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Relugolix",
+      "k": "medikament",
+      "r": [
+        "tumornachsorge"
+      ],
+      "u": [
+        "Orgovyx"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Bicalutamid",
+      "k": "medikament",
+      "r": [
+        "tumornachsorge"
+      ],
+      "u": [
+        "Casodex",
+        "Antiandrogen"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Abirateron",
+      "k": "medikament",
+      "r": [
+        "tumornachsorge"
+      ],
+      "u": [
+        "Zytiga"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Enzalutamid",
+      "k": "medikament",
+      "r": [
+        "tumornachsorge"
+      ],
+      "u": [
+        "Xtandi"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Apalutamid",
+      "k": "medikament",
+      "r": [
+        "tumornachsorge"
+      ],
+      "u": [
+        "Erleada"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Darolutamid",
+      "k": "medikament",
+      "r": [
+        "tumornachsorge"
+      ],
+      "u": [
+        "Nubeqa"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Docetaxel",
+      "k": "medikament",
+      "r": [
+        "tumornachsorge"
+      ],
+      "u": [
+        "Taxotere",
+        "Chemotherapie"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Lutetium-177-PSMA",
+      "k": "medikament",
+      "r": [
+        "tumornachsorge"
+      ],
+      "u": [
+        "Pluvicto",
+        "PSMA-Therapie",
+        "Lu-PSMA"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Radium-223-dichlorid",
+      "k": "medikament",
+      "r": [
+        "tumornachsorge"
+      ],
+      "u": [
+        "Xofigo"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Pentosanpolysulfat",
+      "k": "medikament",
+      "r": [
+        "blase"
+      ],
+      "u": [
+        "elmiron"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Urologe",
+      "k": "abkuerzung",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "Uro",
+        "Urologin",
+        "Facharzt für Urologie"
+      ],
+      "a": [
+        "Uro"
+      ],
+      "q": [
+        "doccheck_uro"
+      ]
+    },
+    {
+      "b": "Zustand nach",
+      "k": "abkuerzung",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "Zustand nach TUR-P",
+        "Zustand nach Prostatektomie"
+      ],
+      "a": [
+        "Z.n."
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "ohne Befund",
+      "k": "abkuerzung",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "unauffällig"
+      ],
+      "a": [
+        "o.B."
+      ],
+      "q": [
+        "doccheck"
+      ]
+    }
+  ],
+  "praxissprache": {
+    "hinweis": "So sprechen Urologinnen und Urologen im Gespräch und beim Diktat. Das Sprachmodell soll die Kurzformen verstehen und in den Fachbegriff übersetzen.",
+    "regeln": [
+      "Eingriffe werden als Buchstabenkürzel gesprochen: „TUR-P“, „TUR-B“, „URS“, „ESWL“, „PCNL“, „HoLEP“, „RPE“.",
+      "Katheter werden nach Art abgekürzt: DK (transurethraler Dauerkatheter), SPK (suprapubischer Katheter), ISK (intermittierender Selbstkatheterismus), DJ (Doppel-J-Harnleiterschiene).",
+      "Laborwerte werden als Zahl mit Komma gesprochen: „PSA vier Komma zwei“ = 4,2 ng/ml. Restharn und Harnfluss werden in Millilitern bzw. Millilitern pro Sekunde genannt (Qmax).",
+      "Teststreifenbefunde werden in Plus-Stufen gesprochen: „Leukos drei plus“, „Nitrit positiv“, „Erys zwei plus“.",
+      "Gleason-Score wird als Summe gesprochen: „drei plus vier“ = Gleason 3+4=7; ISUP-Grad als Zahl.",
+      "Steine werden nach Ort und Größe beschrieben: „Unterkelchstein rechts, acht Millimeter“.",
+      "Seiten: „re“, „li“, „bds“. „o.B.“ = ohne Befund, „Z.n.“ = Zustand nach."
+    ],
+    "pruefaelle": [
+      {
+        "gesagt": "PSA vier Komma zwei, Quotient niedrig, wir machen ein mpMRT und dann Fusion",
+        "gemeint": "PSA 4,2 ng/ml, niedriger Quotient aus freiem und Gesamt-PSA; multiparametrische MRT der Prostata, danach MRT-Fusionsbiopsie"
+      },
+      {
+        "gesagt": "PI-RADS vier links apikal",
+        "gemeint": "MRT-Befund PI-RADS 4 im linken Apex der Prostata"
+      },
+      {
+        "gesagt": "Gleason drei plus vier, ISUP zwei, Active Surveillance besprochen",
+        "gemeint": "Gleason-Score 3+4=7, ISUP-Grad 2; aktive Überwachung besprochen"
+      },
+      {
+        "gesagt": "Restharn hundertzwanzig, Qmax acht",
+        "gemeint": "Restharn 120 ml, maximaler Harnfluss 8 ml/s in der Uroflowmetrie"
+      },
+      {
+        "gesagt": "IPSS achtzehn, Tamsulosin weiter",
+        "gemeint": "International Prostate Symptom Score 18 (mittelschwere Beschwerden), Alpha-Blocker Tamsulosin fortführen"
+      },
+      {
+        "gesagt": "Z.n. TUR-P, jetzt wieder Strahl schwach",
+        "gemeint": "Zustand nach transurethraler Prostataresektion, erneut abgeschwächter Harnstrahl"
+      },
+      {
+        "gesagt": "Unterkelchstein rechts acht Millimeter, ESWL",
+        "gemeint": "Nierenstein im unteren Kelch rechts, 8 mm, extrakorporale Stoßwellenlithotripsie"
+      },
+      {
+        "gesagt": "DJ links, URS in zwei Wochen, dann DJ raus",
+        "gemeint": "Doppel-J-Harnleiterschiene links, Ureteroskopie in zwei Wochen, danach Schienenentfernung"
+      },
+      {
+        "gesagt": "Stix: Nitrit positiv, Leukos drei plus, Kultur anlegen",
+        "gemeint": "Urinteststreifen: Nitrit positiv, deutliche Leukozyturie; Urinkultur mit Antibiogramm"
+      },
+      {
+        "gesagt": "zweite Blasenentzündung im Quartal, wir geben X-Systo",
+        "gemeint": "rezidivierende Zystitis, Behandlung mit Pivmecillinam"
+      },
+      {
+        "gesagt": "Zysto nach TUR-B unauffällig, nächste in drei Monaten",
+        "gemeint": "Kontrollzystoskopie nach transurethraler Blasentumorresektion ohne Befund, nächste Kontrolle in drei Monaten"
+      },
+      {
+        "gesagt": "sechste BCG heute",
+        "gemeint": "sechste BCG-Instillation in die Harnblase"
+      },
+      {
+        "gesagt": "SPK-Wechsel, läuft gut",
+        "gemeint": "Wechsel des suprapubischen Blasenkatheters, Katheter fördert gut"
+      },
+      {
+        "gesagt": "Spermiogramm: OAT, Testo niedrig",
+        "gemeint": "Spermiogramm mit Oligoasthenoteratozoospermie, Testosteron erniedrigt"
+      },
+      {
+        "gesagt": "Hoden rechts sonografisch Hydro, kein Tumor",
+        "gemeint": "Hodensonografie rechts: Hydrozele, kein Hinweis auf Hodentumor"
+      }
+    ]
+  }
+}

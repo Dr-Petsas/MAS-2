@@ -1,0 +1,5622 @@
+{
+  "specialtyKey": "kinder-jugendmedizin",
+  "specialtyNameDe": "Kinder- und Jugendmedizin",
+  "version": 1,
+  "stand": "2026-12-09",
+  "hinweis": "Erster Stand. Einträge aus den genannten Quellen zusammengestellt; fachliche Durchsicht durch eine Kinder- und Jugendärztin/einen Kinder- und Jugendarzt steht aus. Impfzeitpunkte ändern sich mit den STIKO-Empfehlungen (Stand der Quellen: 2025). Keine Gebühren, keine Abrechnungsziffern, keine Dosierungen.",
+  "quellen": {
+    "doccheck_paed": {
+      "titel": "DocCheck Flexikon, Fachgebiet Kinderheilkunde",
+      "url": "https://flexikon.doccheck.com/de/Kategorie:Kinderheilkunde"
+    },
+    "doccheck_pharma": {
+      "titel": "DocCheck Flexikon, Fachgebiet Pharmakologie",
+      "url": "https://flexikon.doccheck.com/de/Kategorie:Pharmakologie"
+    },
+    "doccheck_vorsorge": {
+      "titel": "DocCheck Flexikon, Vorsorgeuntersuchungen im Kindesalter",
+      "url": "https://flexikon.doccheck.com/de/P%C3%A4diatrische_Vorsorgeuntersuchungen"
+    },
+    "amboss_vorsorge": {
+      "titel": "AMBOSS, Kindervorsorgeuntersuchungen",
+      "url": "https://www.amboss.com/de/wissen/kindervorsorgeuntersuchungen/"
+    },
+    "amboss_stiko": {
+      "titel": "AMBOSS, Impfempfehlungen der STIKO",
+      "url": "https://www.amboss.com/de/wissen/Impfempfehlungen_der_STIKO"
+    },
+    "gb_u": {
+      "titel": "gesund.bund.de, Gesundheitsuntersuchungen für Kinder und Jugendliche",
+      "url": "https://gesund.bund.de/gesundheitsuntersuchungen-kinder-jugendliche"
+    },
+    "gba_kinder": {
+      "titel": "G-BA, Früherkennung bei Kindern",
+      "url": "https://www.g-ba.de/institution/themenschwerpunkte/frueherkennung/kinder/"
+    },
+    "bvkj_paedcheck": {
+      "titel": "BVKJ Service GmbH, Vorsorgeuntersuchungen U10, U11 und J2 (Paed.Check)",
+      "url": "https://www.bvkj-service-gmbh.de/selektivvertraege/vorsorgeuntersuchungen-u10-u11-j2"
+    },
+    "kim_vorsorge": {
+      "titel": "kinderaerzte-im-netz.de (BVKJ), Vorsorge (Übersicht)",
+      "url": "https://www.kinderaerzte-im-netz.de/vorsorge/"
+    },
+    "kim_u1": {
+      "titel": "kinderaerzte-im-netz.de (BVKJ), U1",
+      "url": "https://www.kinderaerzte-im-netz.de/vorsorge/baby-u1-bis-u6/u1-erste-vorsorge/"
+    },
+    "kim_u2": {
+      "titel": "kinderaerzte-im-netz.de (BVKJ), U2",
+      "url": "https://www.kinderaerzte-im-netz.de/vorsorge/baby-u1-bis-u6/u2-zweite-vorsorge/"
+    },
+    "kim_u3": {
+      "titel": "kinderaerzte-im-netz.de (BVKJ), U3",
+      "url": "https://www.kinderaerzte-im-netz.de/vorsorge/baby-u1-bis-u6/u3-dritte-vorsorge/"
+    },
+    "kim_u4": {
+      "titel": "kinderaerzte-im-netz.de (BVKJ), U4",
+      "url": "https://www.kinderaerzte-im-netz.de/vorsorge/baby-u1-bis-u6/u4-vierte-vorsorge/"
+    },
+    "kim_u5": {
+      "titel": "kinderaerzte-im-netz.de (BVKJ), U5",
+      "url": "https://www.kinderaerzte-im-netz.de/vorsorge/baby-u1-bis-u6/u5-fuenfte-vorsorge/"
+    },
+    "kim_u6": {
+      "titel": "kinderaerzte-im-netz.de (BVKJ), U6",
+      "url": "https://www.kinderaerzte-im-netz.de/vorsorge/baby-u1-bis-u6/u6-sechste-vorsorge/"
+    },
+    "kim_u7": {
+      "titel": "kinderaerzte-im-netz.de (BVKJ), U7",
+      "url": "https://www.kinderaerzte-im-netz.de/vorsorge/kleinkind-u7-bis-u9/u7-siebte-vorsorge/"
+    },
+    "kim_u7a": {
+      "titel": "kinderaerzte-im-netz.de (BVKJ), U7a",
+      "url": "https://www.kinderaerzte-im-netz.de/vorsorge/kleinkind-u7-bis-u9/u7a-vorsorge-im-kindergartenalter/"
+    },
+    "kim_u8": {
+      "titel": "kinderaerzte-im-netz.de (BVKJ), U8",
+      "url": "https://www.kinderaerzte-im-netz.de/vorsorge/kleinkind-u7-bis-u9/u8-vorsorge-von-kopf-bis-fuss/"
+    },
+    "kim_u9": {
+      "titel": "kinderaerzte-im-netz.de (BVKJ), U9",
+      "url": "https://www.kinderaerzte-im-netz.de/vorsorge/kleinkind-u7-bis-u9/u9-vorsorge-im-letzten-kindergartenjahr/"
+    },
+    "kim_u10": {
+      "titel": "kinderaerzte-im-netz.de (BVKJ), U10",
+      "url": "https://www.kinderaerzte-im-netz.de/vorsorge/schulkind-u10-bis-u11/u10-vorsorge-im-grundschulalter/"
+    },
+    "kim_u11": {
+      "titel": "kinderaerzte-im-netz.de (BVKJ), U11",
+      "url": "https://www.kinderaerzte-im-netz.de/vorsorge/schulkind-u10-bis-u11/u11-vorsorge-in-einer-wichtigen-schulphase/"
+    },
+    "kim_j1": {
+      "titel": "kinderaerzte-im-netz.de (BVKJ), J1",
+      "url": "https://www.kinderaerzte-im-netz.de/vorsorge/teenager-j1-bis-j2/j1-wichtige-vorsorge-fuer-jugendliche/"
+    },
+    "kim_j2": {
+      "titel": "kinderaerzte-im-netz.de (BVKJ), J2",
+      "url": "https://www.kinderaerzte-im-netz.de/vorsorge/teenager-j1-bis-j2/j2-bald-erwachsen/"
+    },
+    "kim_impfen": {
+      "titel": "kinderaerzte-im-netz.de (BVKJ), Impfen",
+      "url": "https://www.kinderaerzte-im-netz.de/impfen/"
+    },
+    "kim_impfkalender": {
+      "titel": "kinderaerzte-im-netz.de (BVKJ), Impfkalender",
+      "url": "https://www.kinderaerzte-im-netz.de/impfen/impfkalender/"
+    },
+    "kim_impfreaktion": {
+      "titel": "kinderaerzte-im-netz.de (BVKJ), Impfreaktionen",
+      "url": "https://www.kinderaerzte-im-netz.de/impfen/impfreaktionen/"
+    },
+    "kim_impffragen": {
+      "titel": "kinderaerzte-im-netz.de (BVKJ), Fragen zu den empfohlenen Impfungen",
+      "url": "https://www.kinderaerzte-im-netz.de/impfen/haeufige-fragen/fragen-zu-den-empfohlenen-impfungen/"
+    },
+    "kim_immun": {
+      "titel": "kinderaerzte-im-netz.de (BVKJ), Aktive und passive Immunisierung",
+      "url": "https://www.kinderaerzte-im-netz.de/impfen/aktive-und-passive-immunisierung/"
+    },
+    "kim_fieber": {
+      "titel": "kinderaerzte-im-netz.de (BVKJ), Fieber",
+      "url": "https://www.kinderaerzte-im-netz.de/krankheiten/fieber/"
+    },
+    "kim_husten": {
+      "titel": "kinderaerzte-im-netz.de (BVKJ), Husten",
+      "url": "https://www.kinderaerzte-im-netz.de/krankheiten/husten/"
+    },
+    "kim_bronchitis": {
+      "titel": "kinderaerzte-im-netz.de (BVKJ), Bronchitis",
+      "url": "https://www.kinderaerzte-im-netz.de/krankheiten/bronchitis/"
+    },
+    "kim_pseudokrupp": {
+      "titel": "kinderaerzte-im-netz.de (BVKJ), Pseudokrupp",
+      "url": "https://www.kinderaerzte-im-netz.de/krankheiten/pseudokrupp-stenosierende-laryngitis/"
+    },
+    "kim_rsv": {
+      "titel": "kinderaerzte-im-netz.de (BVKJ), RSV",
+      "url": "https://www.kinderaerzte-im-netz.de/krankheiten/respiratorisches-synzytial-virus-rsv/"
+    },
+    "kim_pneumonie": {
+      "titel": "kinderaerzte-im-netz.de (BVKJ), Lungenentzündung",
+      "url": "https://www.kinderaerzte-im-netz.de/krankheiten/lungenentzuendung-pneumonie/was-ist-eine-lungenentzuendung-pneumonie/"
+    },
+    "kim_erkaeltung": {
+      "titel": "kinderaerzte-im-netz.de (BVKJ), Erkältung",
+      "url": "https://www.kinderaerzte-im-netz.de/krankheiten/erkaeltung-grippaler-infekt/"
+    },
+    "kim_grippe": {
+      "titel": "kinderaerzte-im-netz.de (BVKJ), Grippe",
+      "url": "https://www.kinderaerzte-im-netz.de/krankheiten/grippe-influenza/was-ist-eine-grippe-influenza/"
+    },
+    "kim_otitis": {
+      "titel": "kinderaerzte-im-netz.de (BVKJ), Mittelohrentzündung",
+      "url": "https://www.kinderaerzte-im-netz.de/krankheiten/mittelohrentzuendung-otitis-media/was-ist-eine-mittelohrentzuendung-otitis-media/"
+    },
+    "kim_angina": {
+      "titel": "kinderaerzte-im-netz.de (BVKJ), Mandelentzündung",
+      "url": "https://www.kinderaerzte-im-netz.de/krankheiten/halsschmerzen-mandelentzuendung-angina/was-ist-eine-mandelentzuendung/"
+    },
+    "kim_sinusitis": {
+      "titel": "kinderaerzte-im-netz.de (BVKJ), Nasennebenhöhlenentzündung",
+      "url": "https://www.kinderaerzte-im-netz.de/krankheiten/nasennebenhoehlenentzuendung-sinusitis/"
+    },
+    "kim_scharlach": {
+      "titel": "kinderaerzte-im-netz.de (BVKJ), Scharlach",
+      "url": "https://www.kinderaerzte-im-netz.de/krankheiten/scharlach/"
+    },
+    "kim_dreitage": {
+      "titel": "kinderaerzte-im-netz.de (BVKJ), Drei-Tage-Fieber",
+      "url": "https://www.kinderaerzte-im-netz.de/krankheiten/drei-tage-fieber/"
+    },
+    "kim_windpocken": {
+      "titel": "kinderaerzte-im-netz.de (BVKJ), Windpocken",
+      "url": "https://www.kinderaerzte-im-netz.de/krankheiten/windpocken-varizellen/was-sind-windpocken-varizellen/"
+    },
+    "kim_masern": {
+      "titel": "kinderaerzte-im-netz.de (BVKJ), Masern",
+      "url": "https://www.kinderaerzte-im-netz.de/krankheiten/masern/was-sind-masern/"
+    },
+    "kim_mumps": {
+      "titel": "kinderaerzte-im-netz.de (BVKJ), Mumps",
+      "url": "https://www.kinderaerzte-im-netz.de/krankheiten/mumps-parotitis-epidemica/was-ist-mumps-parotitis-epidemica/"
+    },
+    "kim_roeteln": {
+      "titel": "kinderaerzte-im-netz.de (BVKJ), Röteln",
+      "url": "https://www.kinderaerzte-im-netz.de/krankheiten/roeteln-rubella/was-sind-roeteln-rubella/"
+    },
+    "kim_ringelroeteln": {
+      "titel": "kinderaerzte-im-netz.de (BVKJ), Ringelröteln",
+      "url": "https://www.kinderaerzte-im-netz.de/krankheiten/ringelroeteln-erythema-infectiosum/"
+    },
+    "kim_keuchhusten": {
+      "titel": "kinderaerzte-im-netz.de (BVKJ), Keuchhusten",
+      "url": "https://www.kinderaerzte-im-netz.de/krankheiten/keuchhusten-pertussis/was-ist-keuchhusten-pertussis/"
+    },
+    "kim_pfeiffer": {
+      "titel": "kinderaerzte-im-netz.de (BVKJ), Pfeiffersches Drüsenfieber",
+      "url": "https://www.kinderaerzte-im-netz.de/krankheiten/pfeiffersches-druesenfieber/"
+    },
+    "kim_meningitis": {
+      "titel": "kinderaerzte-im-netz.de (BVKJ), Hirnhautentzündung",
+      "url": "https://www.kinderaerzte-im-netz.de/krankheiten/hirnhautentzuendung-meningitis/"
+    },
+    "kim_borreliose": {
+      "titel": "kinderaerzte-im-netz.de (BVKJ), Borreliose",
+      "url": "https://www.kinderaerzte-im-netz.de/krankheiten/borreliose-lyme-krankheit/was-ist-borreliose/"
+    },
+    "kim_fsme": {
+      "titel": "kinderaerzte-im-netz.de (BVKJ), FSME",
+      "url": "https://www.kinderaerzte-im-netz.de/krankheiten/fsme-fruehsommer-meningo-enzephalitis/was-ist-fsme-eine-fruehsommer-meningo-enzephalitis/"
+    },
+    "kim_herpes": {
+      "titel": "kinderaerzte-im-netz.de (BVKJ), Herpes simplex",
+      "url": "https://www.kinderaerzte-im-netz.de/krankheiten/herpes-simplex/was-ist-herpes/"
+    },
+    "kim_impetigo": {
+      "titel": "kinderaerzte-im-netz.de (BVKJ), Borkenflechte",
+      "url": "https://www.kinderaerzte-im-netz.de/krankheiten/borkenflechte-impetigo-contagiosa-grindflechte/"
+    },
+    "kim_laeuse": {
+      "titel": "kinderaerzte-im-netz.de (BVKJ), Kopflausbefall",
+      "url": "https://www.kinderaerzte-im-netz.de/krankheiten/kopflausebefall-pedikulose/was-ist-kopflausbefall-pedikulose/"
+    },
+    "kim_kraetze": {
+      "titel": "kinderaerzte-im-netz.de (BVKJ), Krätze",
+      "url": "https://www.kinderaerzte-im-netz.de/krankheiten/kraetze-skabies/was-ist-kraetze/"
+    },
+    "kim_wuermer": {
+      "titel": "kinderaerzte-im-netz.de (BVKJ), Wurmerkrankungen",
+      "url": "https://www.kinderaerzte-im-netz.de/krankheiten/wurmerkrankungen/"
+    },
+    "kim_mundsoor": {
+      "titel": "kinderaerzte-im-netz.de (BVKJ), Mundsoor",
+      "url": "https://www.kinderaerzte-im-netz.de/krankheiten/mundsoor/"
+    },
+    "kim_windel": {
+      "titel": "kinderaerzte-im-netz.de (BVKJ), Windeldermatitis/Windelsoor",
+      "url": "https://www.kinderaerzte-im-netz.de/krankheiten/windeldermatitis-windelsoor/"
+    },
+    "kim_bauch": {
+      "titel": "kinderaerzte-im-netz.de (BVKJ), Bauchschmerzen",
+      "url": "https://www.kinderaerzte-im-netz.de/krankheiten/bauchschmerzen/"
+    },
+    "kim_durchfall": {
+      "titel": "kinderaerzte-im-netz.de (BVKJ), Durchfallerkrankung",
+      "url": "https://www.kinderaerzte-im-netz.de/krankheiten/durchfallerkrankung-diarrhoee/"
+    },
+    "kim_rota": {
+      "titel": "kinderaerzte-im-netz.de (BVKJ), Rotavirus-Infektion",
+      "url": "https://www.kinderaerzte-im-netz.de/krankheiten/rotavirus-infektion/was-ist-eine-rotavirus-infektion/"
+    },
+    "kim_verstopfung": {
+      "titel": "kinderaerzte-im-netz.de (BVKJ), Verstopfung",
+      "url": "https://www.kinderaerzte-im-netz.de/krankheiten/verstopfung/was-ist-eine-verstopfung/"
+    },
+    "kim_blinddarm": {
+      "titel": "kinderaerzte-im-netz.de (BVKJ), Blinddarmentzündung",
+      "url": "https://www.kinderaerzte-im-netz.de/krankheiten/blinddarmentzuendung/"
+    },
+    "kim_zoeliakie": {
+      "titel": "kinderaerzte-im-netz.de (BVKJ), Zöliakie",
+      "url": "https://www.kinderaerzte-im-netz.de/krankheiten/zoeliakie/"
+    },
+    "kim_schreibaby": {
+      "titel": "kinderaerzte-im-netz.de (BVKJ), Schreibaby/Regulationsstörung",
+      "url": "https://www.kinderaerzte-im-netz.de/krankheiten/schreibaby-regulationsstoerung-veraltet-dreimonatskoliken/was-ist-ein-schreibaby/"
+    },
+    "kim_ikterus": {
+      "titel": "kinderaerzte-im-netz.de (BVKJ), Neugeborenen-Gelbsucht",
+      "url": "https://www.kinderaerzte-im-netz.de/krankheiten/neugeborenen-gelbsucht-neugeborenen-ikterus/"
+    },
+    "kim_huefte": {
+      "titel": "kinderaerzte-im-netz.de (BVKJ), Hüftgelenksdysplasie",
+      "url": "https://www.kinderaerzte-im-netz.de/krankheiten/hueftgelenksdysplasie-und-hueftgelenksluxation/was-ist-eine-hueftgelenksdysplasie-und-hueftgelenksluxation/"
+    },
+    "kim_hoden": {
+      "titel": "kinderaerzte-im-netz.de (BVKJ), Hodenhochstand",
+      "url": "https://www.kinderaerzte-im-netz.de/krankheiten/hodenhochstand-maldescensus-testis/was-ist-ein-hodenhochstand-maldescensus-testis/"
+    },
+    "kim_phimose": {
+      "titel": "kinderaerzte-im-netz.de (BVKJ), Phimose",
+      "url": "https://www.kinderaerzte-im-netz.de/krankheiten/vorhautverengung-phimose/"
+    },
+    "kim_nabelbruch": {
+      "titel": "kinderaerzte-im-netz.de (BVKJ), Nabelbruch",
+      "url": "https://www.kinderaerzte-im-netz.de/krankheiten/nabelbruch-hernia-umbilicales/"
+    },
+    "kim_leistenbruch": {
+      "titel": "kinderaerzte-im-netz.de (BVKJ), Leistenbruch",
+      "url": "https://www.kinderaerzte-im-netz.de/krankheiten/leistenbruch-inguinalhernie-lat-hernia-inguinalis/"
+    },
+    "kim_storchenbiss": {
+      "titel": "kinderaerzte-im-netz.de (BVKJ), Storchenbiss/Feuermal",
+      "url": "https://www.kinderaerzte-im-netz.de/krankheiten/storchenbiss-feuermal/"
+    },
+    "kim_haemangiom": {
+      "titel": "kinderaerzte-im-netz.de (BVKJ), Blutschwämmchen",
+      "url": "https://www.kinderaerzte-im-netz.de/krankheiten/haemangiom-blutschwaemmchen/"
+    },
+    "kim_sids": {
+      "titel": "kinderaerzte-im-netz.de (BVKJ), Plötzlicher Kindstod (SIDS)",
+      "url": "https://www.kinderaerzte-im-netz.de/krankheiten/ploetzlicher-kindstod-anscheinend-lebensbedrohliches-ereignis/was-ist-der-ploetzliche-kindstod-sids-und-das-anscheinend-lebensbedrohliche-ereignis-ale/"
+    },
+    "kim_hoer": {
+      "titel": "kinderaerzte-im-netz.de (BVKJ), Hörstörung",
+      "url": "https://www.kinderaerzte-im-netz.de/krankheiten/hoerstoerung/was-ist-eine-hoerstroerung/"
+    },
+    "kim_asthma": {
+      "titel": "kinderaerzte-im-netz.de (BVKJ), Asthma bronchiale",
+      "url": "https://www.kinderaerzte-im-netz.de/krankheiten/asthma-bronchiale/was-ist-asthma/"
+    },
+    "kim_allergie": {
+      "titel": "kinderaerzte-im-netz.de (BVKJ), Allergien",
+      "url": "https://www.kinderaerzte-im-netz.de/krankheiten/allergien/was-sind-allergien/"
+    },
+    "kim_heuschnupfen": {
+      "titel": "kinderaerzte-im-netz.de (BVKJ), Heuschnupfen",
+      "url": "https://www.kinderaerzte-im-netz.de/krankheiten/heuschnupfen-pollenallergie/"
+    },
+    "kim_milbe": {
+      "titel": "kinderaerzte-im-netz.de (BVKJ), Hausstaubmilbenallergie",
+      "url": "https://www.kinderaerzte-im-netz.de/krankheiten/hausstaubmilbenallergie/was-ist-eine-hausstaubmilbenallergie/"
+    },
+    "kim_nahrung": {
+      "titel": "kinderaerzte-im-netz.de (BVKJ), Lebensmittelallergie",
+      "url": "https://www.kinderaerzte-im-netz.de/krankheiten/lebensmittelallergie-nahrungsmittelallergie/was-ist-eine-lebensmittelallergie-nahrungsmittelallergie/"
+    },
+    "kim_insekt": {
+      "titel": "kinderaerzte-im-netz.de (BVKJ), Insektengiftallergie",
+      "url": "https://www.kinderaerzte-im-netz.de/krankheiten/insektengiftallergie/was-ist-eine-insektengiftallergie/"
+    },
+    "kim_neurodermitis": {
+      "titel": "kinderaerzte-im-netz.de (BVKJ), Neurodermitis",
+      "url": "https://www.kinderaerzte-im-netz.de/krankheiten/neurodermitis-atopisches-ekzem/was-ist-eine-neurodermitis/"
+    },
+    "kim_adhs": {
+      "titel": "kinderaerzte-im-netz.de (BVKJ), ADHS",
+      "url": "https://www.kinderaerzte-im-netz.de/krankheiten/adhs-aufmerksamkeits-defizit-hyperaktivitaets-stoerung/was-ist-adhs/"
+    },
+    "kim_konzentration": {
+      "titel": "kinderaerzte-im-netz.de (BVKJ), Konzentrationsstörungen",
+      "url": "https://www.kinderaerzte-im-netz.de/krankheiten/konzentrationsstoerungen/was-sind-konzentrationsstoerungen/"
+    },
+    "kim_autismus": {
+      "titel": "kinderaerzte-im-netz.de (BVKJ), Autismus",
+      "url": "https://www.kinderaerzte-im-netz.de/krankheiten/autismus-autistische-stoerungen/"
+    },
+    "kim_tourette": {
+      "titel": "kinderaerzte-im-netz.de (BVKJ), Tourette-Syndrom",
+      "url": "https://www.kinderaerzte-im-netz.de/krankheiten/tourette-syndrom-ticstoerung/was-ist-ein-tourette-syndrom-ticstoerung/"
+    },
+    "kim_einnaessen": {
+      "titel": "kinderaerzte-im-netz.de (BVKJ), Einnässen",
+      "url": "https://www.kinderaerzte-im-netz.de/krankheiten/einnaessen-enuresis-inkontinenz/was-ist-enuresis-inkontinenz/"
+    },
+    "kim_einkoten": {
+      "titel": "kinderaerzte-im-netz.de (BVKJ), Einkoten",
+      "url": "https://www.kinderaerzte-im-netz.de/krankheiten/einkoten-enkopresis/was-ist-einkoten-enkopresis/"
+    },
+    "kim_epilepsie": {
+      "titel": "kinderaerzte-im-netz.de (BVKJ), Epilepsie",
+      "url": "https://www.kinderaerzte-im-netz.de/krankheiten/epilepsie/was-ist-epilepsie/"
+    },
+    "kim_kopfschmerz": {
+      "titel": "kinderaerzte-im-netz.de (BVKJ), Kopfschmerzen/Migräne",
+      "url": "https://www.kinderaerzte-im-netz.de/krankheiten/kopfschmerzen-migraene/was-sind-kopfschmerzen-was-ist-migraene/"
+    },
+    "kim_commotio": {
+      "titel": "kinderaerzte-im-netz.de (BVKJ), Gehirnerschütterung",
+      "url": "https://www.kinderaerzte-im-netz.de/krankheiten/gehirnerschuetterung-commotio-cerebri-schaedel-hirn-trauma-sht/was-ist-eine-gehirnerschuetterung/"
+    },
+    "kim_adipositas": {
+      "titel": "kinderaerzte-im-netz.de (BVKJ), Übergewicht",
+      "url": "https://www.kinderaerzte-im-netz.de/krankheiten/uebergewicht-fettsucht-adipositas/was-ist-uebergewicht/"
+    },
+    "kim_kleinwuchs": {
+      "titel": "kinderaerzte-im-netz.de (BVKJ), Kleinwuchs",
+      "url": "https://www.kinderaerzte-im-netz.de/krankheiten/kleinwuchs-wachstumsstoerungen/was-ist-kleinwuchs/"
+    },
+    "kim_diabetes": {
+      "titel": "kinderaerzte-im-netz.de (BVKJ), Diabetes mellitus",
+      "url": "https://www.kinderaerzte-im-netz.de/krankheiten/diabetes-mellitus-zuckererkrankung/was-ist-diabetes/"
+    },
+    "kim_hypothyreose": {
+      "titel": "kinderaerzte-im-netz.de (BVKJ), Schilddrüsenunterfunktion",
+      "url": "https://www.kinderaerzte-im-netz.de/krankheiten/schilddruesenunterfunktion-hypothyreose/was-ist-eine-schilddruesenunterfunktion/"
+    },
+    "kim_akne": {
+      "titel": "kinderaerzte-im-netz.de (BVKJ), Akne",
+      "url": "https://www.kinderaerzte-im-netz.de/krankheiten/akne/was-ist-akne/"
+    },
+    "kim_depression": {
+      "titel": "kinderaerzte-im-netz.de (BVKJ), Depressionen",
+      "url": "https://www.kinderaerzte-im-netz.de/krankheiten/depressionen/"
+    },
+    "kim_magersucht": {
+      "titel": "kinderaerzte-im-netz.de (BVKJ), Magersucht",
+      "url": "https://www.kinderaerzte-im-netz.de/krankheiten/magersucht-anorexia-nervosa/"
+    },
+    "kim_skoliose": {
+      "titel": "kinderaerzte-im-netz.de (BVKJ), Skoliose",
+      "url": "https://www.kinderaerzte-im-netz.de/krankheiten/skoliose/"
+    },
+    "kim_bluthochdruck": {
+      "titel": "kinderaerzte-im-netz.de (BVKJ), Bluthochdruck",
+      "url": "https://www.kinderaerzte-im-netz.de/krankheiten/bluthochdruck-hypertonie/was-ist-bluthochdruck-hypertonie/"
+    },
+    "kim_herzfehler": {
+      "titel": "kinderaerzte-im-netz.de (BVKJ), Angeborene Herzfehler",
+      "url": "https://www.kinderaerzte-im-netz.de/krankheiten/herzfehler-angeborene/"
+    },
+    "kim_schlaf": {
+      "titel": "kinderaerzte-im-netz.de (BVKJ), KinderPraxis-Ratgeber Schlafstörungen",
+      "url": "https://www.kinderaerzte-im-netz.de/fileadmin/pdf/kinderpraxis/kp0113.pdf"
+    },
+    "gb_otitis": {
+      "titel": "gesund.bund.de, Akute Mittelohrentzündung",
+      "url": "https://gesund.bund.de/akute-mittelohrentzuendung"
+    },
+    "gb_hfmk": {
+      "titel": "gesund.bund.de, Hand-Fuß-Mund-Krankheit",
+      "url": "https://gesund.bund.de/hand-fuss-mund-krankheit-hfmk"
+    },
+    "gb_fieber_kinder": {
+      "titel": "gesund.bund.de, Fieber bei Kindern",
+      "url": "https://gesund.bund.de/fieber-bei-kindern"
+    },
+    "msd_fieberkrampf": {
+      "titel": "MSD Manual Ausgabe für Patienten, Fieberkrämpfe",
+      "url": "https://www.msdmanuals.com/de/heim/gesundheitsprobleme-von-kindern/neurologische-st%C3%B6rungen-bei-kindern/fieberkr%C3%A4mpfe"
+    },
+    "awmf_adhs": {
+      "titel": "S3-Leitlinie ADHS bei Kindern, Jugendlichen und Erwachsenen, Kurzfassung (AWMF 028-045, über DGPPN)",
+      "url": "https://www.dgppn.de/_Resources/Persistent/352a63526561b8e26f497ee2ad5ef392dcaa69c7/028-045l_S3_KF_Aufmerksamkeitsdefizit-Hyperaktivit%C3%A4tsstoerung-ADHS-Kinder-Jugendliche-Erwachsene_205-05.pdf"
+    },
+    "katalog": {
+      "titel": "Pickadoc Fachkatalog Kinder- und Jugendmedizin (Besuchsgründe)",
+      "url": "docgendaweb/functions/src/data/landingpages-catalog/kinder-jugendmedizin.json"
+    }
+  },
+  "bereiche": {
+    "vorsorge": "Vorsorgeuntersuchungen (U1–U11, J1, J2)",
+    "neugeb": "Neugeborenes und Säugling",
+    "akut": "Akut (Infekte, Fieber, Schmerzen)",
+    "kinderkr": "Kinderkrankheiten und Ausschläge",
+    "impf": "Impfungen",
+    "allergie": "Allergie, Asthma, Neurodermitis",
+    "entw": "Entwicklung und Verhalten",
+    "labor": "Labor und Diagnostik",
+    "attest": "Atteste und Bescheinigungen",
+    "chronisch": "Chronische Erkrankungen und Jugendmedizin",
+    "allg": "Allgemein"
+  },
+  "eintraege": [
+    {
+      "b": "Säuglingsvorsorge U2 bis U6",
+      "k": "diagnostik",
+      "r": [
+        "vorsorge",
+        "neugeb"
+      ],
+      "u": [
+        "U-Untersuchung",
+        "Vorsorge",
+        "Babyvorsorge"
+      ],
+      "a": [
+        "U2",
+        "U3",
+        "U4",
+        "U5",
+        "U6"
+      ],
+      "q": [
+        "katalog",
+        "kim_vorsorge",
+        "amboss_vorsorge"
+      ]
+    },
+    {
+      "b": "U1",
+      "k": "diagnostik",
+      "r": [
+        "vorsorge",
+        "neugeb"
+      ],
+      "u": [
+        "Neugeborenen-Erstuntersuchung",
+        "erste Vorsorge direkt nach der Geburt"
+      ],
+      "a": [
+        "U1"
+      ],
+      "q": [
+        "kim_u1",
+        "amboss_vorsorge"
+      ]
+    },
+    {
+      "b": "U2",
+      "k": "diagnostik",
+      "r": [
+        "vorsorge",
+        "neugeb"
+      ],
+      "u": [
+        "Neugeborenen-Basisuntersuchung",
+        "zweite Vorsorge"
+      ],
+      "a": [
+        "U2"
+      ],
+      "q": [
+        "kim_u2",
+        "amboss_vorsorge"
+      ]
+    },
+    {
+      "b": "U3",
+      "k": "diagnostik",
+      "r": [
+        "vorsorge",
+        "neugeb"
+      ],
+      "u": [
+        "dritte Vorsorge",
+        "Vorsorge mit Hüftultraschall"
+      ],
+      "a": [
+        "U3"
+      ],
+      "q": [
+        "kim_u3",
+        "amboss_vorsorge"
+      ]
+    },
+    {
+      "b": "U4",
+      "k": "diagnostik",
+      "r": [
+        "vorsorge",
+        "neugeb"
+      ],
+      "u": [
+        "vierte Vorsorge"
+      ],
+      "a": [
+        "U4"
+      ],
+      "q": [
+        "kim_u4",
+        "amboss_vorsorge"
+      ]
+    },
+    {
+      "b": "U5",
+      "k": "diagnostik",
+      "r": [
+        "vorsorge",
+        "neugeb"
+      ],
+      "u": [
+        "fünfte Vorsorge"
+      ],
+      "a": [
+        "U5"
+      ],
+      "q": [
+        "kim_u5",
+        "amboss_vorsorge"
+      ]
+    },
+    {
+      "b": "U6",
+      "k": "diagnostik",
+      "r": [
+        "vorsorge",
+        "neugeb"
+      ],
+      "u": [
+        "sechste Vorsorge",
+        "Einjahresvorsorge"
+      ],
+      "a": [
+        "U6"
+      ],
+      "q": [
+        "kim_u6",
+        "amboss_vorsorge"
+      ]
+    },
+    {
+      "b": "U7",
+      "k": "diagnostik",
+      "r": [
+        "vorsorge"
+      ],
+      "u": [
+        "Zweijahresvorsorge",
+        "siebte Vorsorge"
+      ],
+      "a": [
+        "U7"
+      ],
+      "q": [
+        "katalog",
+        "kim_u7",
+        "amboss_vorsorge"
+      ]
+    },
+    {
+      "b": "U7a",
+      "k": "diagnostik",
+      "r": [
+        "vorsorge"
+      ],
+      "u": [
+        "Dreijahresvorsorge",
+        "Vorsorge im Kindergartenalter"
+      ],
+      "a": [
+        "U7a"
+      ],
+      "q": [
+        "katalog",
+        "kim_u7a",
+        "amboss_vorsorge"
+      ]
+    },
+    {
+      "b": "U8",
+      "k": "diagnostik",
+      "r": [
+        "vorsorge"
+      ],
+      "u": [
+        "Vierjahresvorsorge"
+      ],
+      "a": [
+        "U8"
+      ],
+      "q": [
+        "katalog",
+        "kim_u8",
+        "amboss_vorsorge"
+      ]
+    },
+    {
+      "b": "U9",
+      "k": "diagnostik",
+      "r": [
+        "vorsorge"
+      ],
+      "u": [
+        "Vorschuluntersuchung",
+        "Vorsorge vor der Einschulung",
+        "Fünfjahresvorsorge"
+      ],
+      "a": [
+        "U9"
+      ],
+      "q": [
+        "katalog",
+        "kim_u9",
+        "amboss_vorsorge"
+      ]
+    },
+    {
+      "b": "U10 und U11",
+      "k": "diagnostik",
+      "r": [
+        "vorsorge"
+      ],
+      "u": [
+        "Grundschulvorsorge",
+        "Vorsorge im Schulalter"
+      ],
+      "a": [
+        "U10",
+        "U11"
+      ],
+      "q": [
+        "katalog",
+        "kim_u10",
+        "kim_u11",
+        "bvkj_paedcheck"
+      ]
+    },
+    {
+      "b": "U10",
+      "k": "diagnostik",
+      "r": [
+        "vorsorge"
+      ],
+      "u": [
+        "Vorsorge mit sieben bis acht Jahren"
+      ],
+      "a": [
+        "U10"
+      ],
+      "q": [
+        "kim_u10",
+        "bvkj_paedcheck"
+      ]
+    },
+    {
+      "b": "U11",
+      "k": "diagnostik",
+      "r": [
+        "vorsorge"
+      ],
+      "u": [
+        "Vorsorge mit neun bis zehn Jahren"
+      ],
+      "a": [
+        "U11"
+      ],
+      "q": [
+        "kim_u11",
+        "bvkj_paedcheck"
+      ]
+    },
+    {
+      "b": "J1",
+      "k": "diagnostik",
+      "r": [
+        "vorsorge",
+        "chronisch"
+      ],
+      "u": [
+        "Jugenduntersuchung",
+        "Jugendvorsorge",
+        "Teenager-Vorsorge"
+      ],
+      "a": [
+        "J1"
+      ],
+      "q": [
+        "katalog",
+        "kim_j1",
+        "amboss_vorsorge"
+      ]
+    },
+    {
+      "b": "J2",
+      "k": "diagnostik",
+      "r": [
+        "vorsorge",
+        "chronisch"
+      ],
+      "u": [
+        "zweite Jugenduntersuchung"
+      ],
+      "a": [
+        "J2"
+      ],
+      "q": [
+        "katalog",
+        "kim_j2",
+        "bvkj_paedcheck"
+      ]
+    },
+    {
+      "b": "Gelbes Kinderuntersuchungsheft",
+      "k": "material",
+      "r": [
+        "vorsorge"
+      ],
+      "u": [
+        "gelbes Heft",
+        "U-Heft",
+        "Vorsorgeheft"
+      ],
+      "q": [
+        "gb_u",
+        "gba_kinder"
+      ]
+    },
+    {
+      "b": "Teilnahmekarte",
+      "k": "material",
+      "r": [
+        "vorsorge"
+      ],
+      "u": [
+        "Karte zum Heraustrennen",
+        "Bestätigung der U-Untersuchung"
+      ],
+      "q": [
+        "gba_kinder"
+      ]
+    },
+    {
+      "b": "Vorsorge- und Impferinnerung",
+      "k": "behandlung",
+      "r": [
+        "vorsorge",
+        "impf"
+      ],
+      "u": [
+        "Erinnerung an die U",
+        "Recall"
+      ],
+      "q": [
+        "kim_impfen",
+        "gb_u"
+      ]
+    },
+    {
+      "b": "Grünes Heft",
+      "k": "material",
+      "r": [
+        "vorsorge"
+      ],
+      "u": [
+        "grünes Heft",
+        "Paed.plus"
+      ],
+      "q": [
+        "kim_vorsorge"
+      ]
+    },
+    {
+      "b": "U0",
+      "k": "diagnostik",
+      "r": [
+        "vorsorge"
+      ],
+      "u": [
+        "Vorsorge vor der Geburt",
+        "pränatales Kinderarztgespräch"
+      ],
+      "a": [
+        "U0"
+      ],
+      "q": [
+        "kim_vorsorge"
+      ]
+    },
+    {
+      "b": "Apgar-Score",
+      "k": "diagnostik",
+      "r": [
+        "neugeb"
+      ],
+      "u": [
+        "Apgar",
+        "Apgar-Wert"
+      ],
+      "a": [
+        "APGAR"
+      ],
+      "q": [
+        "amboss_vorsorge",
+        "kim_u1"
+      ]
+    },
+    {
+      "b": "Nabelschnur-pH",
+      "k": "diagnostik",
+      "r": [
+        "neugeb"
+      ],
+      "u": [
+        "Nabelschnurblut"
+      ],
+      "a": [
+        "pH"
+      ],
+      "q": [
+        "amboss_vorsorge"
+      ]
+    },
+    {
+      "b": "Erweitertes Neugeborenen-Screening",
+      "k": "diagnostik",
+      "r": [
+        "neugeb",
+        "labor"
+      ],
+      "u": [
+        "Stoffwechseltest",
+        "Fersenblut",
+        "Guthrie-Test",
+        "Neugeborenenscreening"
+      ],
+      "a": [
+        "NGS"
+      ],
+      "q": [
+        "amboss_vorsorge",
+        "gba_kinder"
+      ]
+    },
+    {
+      "b": "Mukoviszidose-Screening",
+      "k": "diagnostik",
+      "r": [
+        "neugeb",
+        "labor"
+      ],
+      "u": [
+        "CF-Screening"
+      ],
+      "a": [
+        "CF-Screening"
+      ],
+      "q": [
+        "amboss_vorsorge"
+      ]
+    },
+    {
+      "b": "Neugeborenen-Hörscreening",
+      "k": "diagnostik",
+      "r": [
+        "neugeb"
+      ],
+      "u": [
+        "Hörtest beim Baby",
+        "Hörscreening"
+      ],
+      "a": [
+        "TEOAE",
+        "AABR"
+      ],
+      "q": [
+        "amboss_vorsorge",
+        "kim_hoer"
+      ]
+    },
+    {
+      "b": "Pulsoxymetrie-Screening",
+      "k": "diagnostik",
+      "r": [
+        "neugeb"
+      ],
+      "u": [
+        "Sauerstoffmessung am Fuß",
+        "Herzfehler-Screening"
+      ],
+      "a": [
+        "SpO2"
+      ],
+      "q": [
+        "amboss_vorsorge"
+      ]
+    },
+    {
+      "b": "Hüftsonografie",
+      "k": "diagnostik",
+      "r": [
+        "neugeb",
+        "vorsorge"
+      ],
+      "u": [
+        "Hüftultraschall",
+        "Hüftschall",
+        "Ultraschall der Hüfte"
+      ],
+      "a": [
+        "Graf-Typ"
+      ],
+      "q": [
+        "kim_u2",
+        "kim_u3",
+        "kim_huefte"
+      ]
+    },
+    {
+      "b": "Brückner-Test",
+      "k": "diagnostik",
+      "r": [
+        "vorsorge"
+      ],
+      "u": [
+        "Durchleuchtungstest der Augen",
+        "Rotreflex"
+      ],
+      "q": [
+        "amboss_vorsorge"
+      ]
+    },
+    {
+      "b": "Fundusrotreflex",
+      "k": "diagnostik",
+      "r": [
+        "neugeb"
+      ],
+      "u": [
+        "roter Reflex",
+        "Rotreflex"
+      ],
+      "q": [
+        "amboss_vorsorge"
+      ]
+    },
+    {
+      "b": "Sehtest",
+      "k": "diagnostik",
+      "r": [
+        "vorsorge"
+      ],
+      "u": [
+        "Sehscreening",
+        "Augen testen",
+        "Sehtafel"
+      ],
+      "q": [
+        "amboss_vorsorge",
+        "kim_u7a"
+      ]
+    },
+    {
+      "b": "Hörtest",
+      "k": "diagnostik",
+      "r": [
+        "vorsorge"
+      ],
+      "u": [
+        "Audiometrie",
+        "Ohren testen"
+      ],
+      "a": [
+        "Audio"
+      ],
+      "q": [
+        "amboss_vorsorge",
+        "kim_u8"
+      ]
+    },
+    {
+      "b": "Urinuntersuchung",
+      "k": "diagnostik",
+      "r": [
+        "vorsorge",
+        "labor"
+      ],
+      "u": [
+        "Urinprobe",
+        "Urinstreifen"
+      ],
+      "a": [
+        "U-Status",
+        "Stix"
+      ],
+      "q": [
+        "amboss_vorsorge"
+      ]
+    },
+    {
+      "b": "Somatogramm",
+      "k": "diagnostik",
+      "r": [
+        "vorsorge"
+      ],
+      "u": [
+        "Wachstumskurve",
+        "Perzentilen",
+        "Größe und Gewicht"
+      ],
+      "a": [
+        "Perz."
+      ],
+      "q": [
+        "doccheck_vorsorge",
+        "kim_kleinwuchs"
+      ]
+    },
+    {
+      "b": "Perzentile",
+      "k": "befund",
+      "r": [
+        "vorsorge"
+      ],
+      "u": [
+        "Perzentilenkurve",
+        "liegt auf der 50er-Perzentile"
+      ],
+      "a": [
+        "P3",
+        "P50",
+        "P97"
+      ],
+      "q": [
+        "doccheck_vorsorge",
+        "kim_kleinwuchs",
+        "kim_adipositas"
+      ]
+    },
+    {
+      "b": "Kopfumfang",
+      "k": "befund",
+      "r": [
+        "vorsorge",
+        "neugeb"
+      ],
+      "u": [
+        "KU",
+        "Kopfumfang messen"
+      ],
+      "a": [
+        "KU"
+      ],
+      "q": [
+        "doccheck_vorsorge"
+      ]
+    },
+    {
+      "b": "Länge und Gewicht",
+      "k": "befund",
+      "r": [
+        "vorsorge"
+      ],
+      "u": [
+        "Körperlänge",
+        "Körpergröße",
+        "wiegen und messen"
+      ],
+      "q": [
+        "doccheck_vorsorge"
+      ]
+    },
+    {
+      "b": "Entwicklungsdiagnostik",
+      "k": "diagnostik",
+      "r": [
+        "vorsorge",
+        "entw"
+      ],
+      "u": [
+        "Entwicklungstest",
+        "Entwicklungsstand"
+      ],
+      "q": [
+        "amboss_vorsorge",
+        "kim_vorsorge"
+      ]
+    },
+    {
+      "b": "Meilensteine der Entwicklung",
+      "k": "befund",
+      "r": [
+        "entw",
+        "vorsorge"
+      ],
+      "u": [
+        "Grenzsteine",
+        "was kann das Kind schon"
+      ],
+      "q": [
+        "amboss_vorsorge"
+      ]
+    },
+    {
+      "b": "Kopfkontrolle",
+      "k": "befund",
+      "r": [
+        "entw",
+        "neugeb"
+      ],
+      "u": [
+        "hält den Kopf"
+      ],
+      "q": [
+        "amboss_vorsorge"
+      ]
+    },
+    {
+      "b": "Soziales Lächeln",
+      "k": "befund",
+      "r": [
+        "entw",
+        "neugeb"
+      ],
+      "u": [
+        "lächelt zurück",
+        "erstes Lächeln"
+      ],
+      "q": [
+        "amboss_vorsorge"
+      ]
+    },
+    {
+      "b": "Pinzettengriff",
+      "k": "befund",
+      "r": [
+        "entw"
+      ],
+      "u": [
+        "greift mit Daumen und Zeigefinger"
+      ],
+      "q": [
+        "amboss_vorsorge"
+      ]
+    },
+    {
+      "b": "Freies Laufen",
+      "k": "befund",
+      "r": [
+        "entw"
+      ],
+      "u": [
+        "läuft frei",
+        "erste Schritte"
+      ],
+      "q": [
+        "amboss_vorsorge",
+        "kim_u7"
+      ]
+    },
+    {
+      "b": "Silbenketten",
+      "k": "befund",
+      "r": [
+        "entw"
+      ],
+      "u": [
+        "brabbeln",
+        "plappern",
+        "da-da-da"
+      ],
+      "q": [
+        "amboss_vorsorge"
+      ]
+    },
+    {
+      "b": "Neugeborenenreflexe",
+      "k": "befund",
+      "r": [
+        "neugeb"
+      ],
+      "u": [
+        "Moro-Reflex",
+        "Greifreflex",
+        "Saugreflex",
+        "frühkindliche Reflexe"
+      ],
+      "q": [
+        "amboss_vorsorge",
+        "doccheck_paed"
+      ]
+    },
+    {
+      "b": "Hodenlage",
+      "k": "befund",
+      "r": [
+        "vorsorge",
+        "neugeb"
+      ],
+      "u": [
+        "Hoden im Sack",
+        "Hodenstand"
+      ],
+      "q": [
+        "amboss_vorsorge",
+        "kim_hoden"
+      ]
+    },
+    {
+      "b": "Femoralispulse",
+      "k": "befund",
+      "r": [
+        "neugeb"
+      ],
+      "u": [
+        "Leistenpulse"
+      ],
+      "q": [
+        "amboss_vorsorge"
+      ]
+    },
+    {
+      "b": "Pubertätsstadium nach Tanner",
+      "k": "befund",
+      "r": [
+        "vorsorge",
+        "chronisch"
+      ],
+      "u": [
+        "Tanner-Stadium",
+        "Pubertätsentwicklung"
+      ],
+      "a": [
+        "Tanner",
+        "PH",
+        "B"
+      ],
+      "q": [
+        "amboss_vorsorge",
+        "kim_j1"
+      ]
+    },
+    {
+      "b": "Blutdruckmessung",
+      "k": "diagnostik",
+      "r": [
+        "vorsorge",
+        "chronisch"
+      ],
+      "u": [
+        "Blutdruck",
+        "RR"
+      ],
+      "a": [
+        "RR"
+      ],
+      "q": [
+        "amboss_vorsorge",
+        "kim_bluthochdruck"
+      ]
+    },
+    {
+      "b": "Elternfragebogen",
+      "k": "diagnostik",
+      "r": [
+        "vorsorge"
+      ],
+      "u": [
+        "Fragebogen für die Eltern"
+      ],
+      "q": [
+        "kim_vorsorge"
+      ]
+    },
+    {
+      "b": "Beratung zur Unfallverhütung",
+      "k": "behandlung",
+      "r": [
+        "vorsorge"
+      ],
+      "u": [
+        "Unfallprophylaxe",
+        "Sicherheit zu Hause"
+      ],
+      "q": [
+        "kim_vorsorge",
+        "kim_u2"
+      ]
+    },
+    {
+      "b": "Beratung zur Zahngesundheit",
+      "k": "behandlung",
+      "r": [
+        "vorsorge"
+      ],
+      "u": [
+        "Zähneputzen",
+        "Zahnarztverweis"
+      ],
+      "q": [
+        "kim_u6",
+        "amboss_vorsorge"
+      ]
+    },
+    {
+      "b": "Stuhlfarbkarte",
+      "k": "material",
+      "r": [
+        "neugeb"
+      ],
+      "u": [
+        "Farbkarte für den Stuhl",
+        "heller Stuhl"
+      ],
+      "q": [
+        "kim_u2"
+      ]
+    },
+    {
+      "b": "Vitamin-K-Prophylaxe",
+      "k": "behandlung",
+      "r": [
+        "neugeb"
+      ],
+      "u": [
+        "Vitamin-K-Tropfen",
+        "Konakion"
+      ],
+      "a": [
+        "Vit. K"
+      ],
+      "q": [
+        "kim_u2",
+        "amboss_vorsorge"
+      ]
+    },
+    {
+      "b": "Vitamin-D-Prophylaxe",
+      "k": "behandlung",
+      "r": [
+        "neugeb"
+      ],
+      "u": [
+        "Vitamin-D-Tablette",
+        "Rachitisprophylaxe",
+        "Vigantoletten",
+        "D-Fluoretten"
+      ],
+      "a": [
+        "Vit. D"
+      ],
+      "q": [
+        "kim_u2"
+      ]
+    },
+    {
+      "b": "Fluoridprophylaxe",
+      "k": "behandlung",
+      "r": [
+        "neugeb"
+      ],
+      "u": [
+        "Fluortablette",
+        "D-Fluoretten"
+      ],
+      "q": [
+        "kim_u2"
+      ]
+    },
+    {
+      "b": "Neugeborenenikterus",
+      "k": "erkrankung",
+      "r": [
+        "neugeb"
+      ],
+      "u": [
+        "Neugeborenengelbsucht",
+        "Gelbsucht",
+        "Baby ist gelb"
+      ],
+      "q": [
+        "kim_ikterus",
+        "amboss_vorsorge"
+      ]
+    },
+    {
+      "b": "Bilirubin",
+      "k": "diagnostik",
+      "r": [
+        "neugeb",
+        "labor"
+      ],
+      "u": [
+        "Gelbsuchtwert",
+        "Bili"
+      ],
+      "a": [
+        "Bili"
+      ],
+      "q": [
+        "kim_ikterus"
+      ]
+    },
+    {
+      "b": "Fototherapie",
+      "k": "behandlung",
+      "r": [
+        "neugeb"
+      ],
+      "u": [
+        "Blaulicht",
+        "unter die Lampe"
+      ],
+      "q": [
+        "kim_ikterus"
+      ]
+    },
+    {
+      "b": "Hüftdysplasie",
+      "k": "erkrankung",
+      "r": [
+        "neugeb"
+      ],
+      "u": [
+        "Hüftreifungsstörung",
+        "Hüfte nicht ausgereift",
+        "Hüftluxation"
+      ],
+      "q": [
+        "kim_huefte"
+      ]
+    },
+    {
+      "b": "Spreizhose",
+      "k": "material",
+      "r": [
+        "neugeb"
+      ],
+      "u": [
+        "Spreizhöschen",
+        "breit wickeln"
+      ],
+      "q": [
+        "kim_huefte"
+      ]
+    },
+    {
+      "b": "Regulationsstörung",
+      "k": "erkrankung",
+      "r": [
+        "neugeb",
+        "entw"
+      ],
+      "u": [
+        "Schreibaby",
+        "exzessives Schreien",
+        "Dreimonatskoliken",
+        "Bauchkrämpfe beim Baby"
+      ],
+      "q": [
+        "kim_schreibaby"
+      ]
+    },
+    {
+      "b": "Dreimonatskoliken",
+      "k": "symptom",
+      "r": [
+        "neugeb"
+      ],
+      "u": [
+        "Koliken",
+        "Blähungen beim Baby",
+        "Bauchweh beim Baby"
+      ],
+      "q": [
+        "kim_schreibaby"
+      ]
+    },
+    {
+      "b": "Spucken",
+      "k": "symptom",
+      "r": [
+        "neugeb"
+      ],
+      "u": [
+        "Speikind",
+        "spuckt nach dem Trinken",
+        "Reflux"
+      ],
+      "q": [
+        "doccheck_paed"
+      ]
+    },
+    {
+      "b": "Mundsoor",
+      "k": "erkrankung",
+      "r": [
+        "neugeb"
+      ],
+      "u": [
+        "Soor",
+        "weiße Beläge im Mund",
+        "Pilz im Mund"
+      ],
+      "q": [
+        "kim_mundsoor"
+      ]
+    },
+    {
+      "b": "Windeldermatitis",
+      "k": "erkrankung",
+      "r": [
+        "neugeb"
+      ],
+      "u": [
+        "wunder Po",
+        "Windelausschlag",
+        "Windelsoor"
+      ],
+      "q": [
+        "kim_windel"
+      ]
+    },
+    {
+      "b": "Storchenbiss",
+      "k": "befund",
+      "r": [
+        "neugeb"
+      ],
+      "u": [
+        "Feuermal",
+        "Engelskuss",
+        "roter Fleck im Nacken"
+      ],
+      "q": [
+        "kim_storchenbiss"
+      ]
+    },
+    {
+      "b": "Hämangiom",
+      "k": "befund",
+      "r": [
+        "neugeb"
+      ],
+      "u": [
+        "Blutschwämmchen",
+        "Erdbeerfleck"
+      ],
+      "q": [
+        "kim_haemangiom"
+      ]
+    },
+    {
+      "b": "Nabelbruch",
+      "k": "erkrankung",
+      "r": [
+        "neugeb"
+      ],
+      "u": [
+        "Nabelhernie",
+        "Nabel steht raus"
+      ],
+      "q": [
+        "kim_nabelbruch"
+      ]
+    },
+    {
+      "b": "Leistenbruch",
+      "k": "erkrankung",
+      "r": [
+        "neugeb"
+      ],
+      "u": [
+        "Leistenhernie",
+        "Beule in der Leiste"
+      ],
+      "q": [
+        "kim_leistenbruch"
+      ]
+    },
+    {
+      "b": "Hodenhochstand",
+      "k": "erkrankung",
+      "r": [
+        "neugeb",
+        "vorsorge"
+      ],
+      "u": [
+        "Pendelhoden",
+        "Hoden nicht im Hodensack",
+        "Leistenhoden"
+      ],
+      "q": [
+        "kim_hoden"
+      ]
+    },
+    {
+      "b": "Phimose",
+      "k": "erkrankung",
+      "r": [
+        "neugeb",
+        "chronisch"
+      ],
+      "u": [
+        "Vorhautverengung",
+        "Vorhaut geht nicht zurück"
+      ],
+      "q": [
+        "kim_phimose"
+      ]
+    },
+    {
+      "b": "Plötzlicher Kindstod",
+      "k": "erkrankung",
+      "r": [
+        "neugeb"
+      ],
+      "u": [
+        "SIDS",
+        "Krippentod"
+      ],
+      "a": [
+        "SIDS"
+      ],
+      "q": [
+        "kim_sids"
+      ]
+    },
+    {
+      "b": "Anscheinend lebensbedrohliches Ereignis",
+      "k": "erkrankung",
+      "r": [
+        "neugeb"
+      ],
+      "u": [
+        "ALE",
+        "Atemaussetzer beim Baby"
+      ],
+      "a": [
+        "ALE",
+        "BRUE"
+      ],
+      "q": [
+        "kim_sids"
+      ]
+    },
+    {
+      "b": "Schlafsack und Rückenlage",
+      "k": "behandlung",
+      "r": [
+        "neugeb"
+      ],
+      "u": [
+        "Baby auf dem Rücken schlafen lassen",
+        "SIDS-Prophylaxe"
+      ],
+      "q": [
+        "kim_sids",
+        "kim_u2"
+      ]
+    },
+    {
+      "b": "Stillen",
+      "k": "physiologie",
+      "r": [
+        "neugeb"
+      ],
+      "u": [
+        "Muttermilch",
+        "stillen",
+        "Brust geben"
+      ],
+      "q": [
+        "kim_u2"
+      ]
+    },
+    {
+      "b": "Säuglingsnahrung",
+      "k": "material",
+      "r": [
+        "neugeb"
+      ],
+      "u": [
+        "Fläschchen",
+        "Pre-Nahrung",
+        "Milchpulver",
+        "Flaschennahrung"
+      ],
+      "a": [
+        "Pre",
+        "HA-Nahrung"
+      ],
+      "q": [
+        "kim_u2",
+        "kim_allergie"
+      ]
+    },
+    {
+      "b": "Beikost",
+      "k": "physiologie",
+      "r": [
+        "neugeb"
+      ],
+      "u": [
+        "Brei",
+        "Breikost",
+        "Zufüttern"
+      ],
+      "q": [
+        "kim_u4",
+        "kim_u5"
+      ]
+    },
+    {
+      "b": "Zahnen",
+      "k": "physiologie",
+      "r": [
+        "neugeb"
+      ],
+      "u": [
+        "Zähnchen kommen",
+        "zahnt",
+        "Zahndurchbruch"
+      ],
+      "q": [
+        "kim_u6"
+      ]
+    },
+    {
+      "b": "Fontanelle",
+      "k": "anatomie",
+      "r": [
+        "neugeb"
+      ],
+      "u": [
+        "weiche Stelle am Kopf"
+      ],
+      "q": [
+        "doccheck_paed"
+      ]
+    },
+    {
+      "b": "Frühgeborenes",
+      "k": "befund",
+      "r": [
+        "neugeb"
+      ],
+      "u": [
+        "Frühchen",
+        "zu früh geboren"
+      ],
+      "a": [
+        "FG",
+        "SSW"
+      ],
+      "q": [
+        "amboss_stiko",
+        "doccheck_paed"
+      ]
+    },
+    {
+      "b": "Fieber",
+      "k": "symptom",
+      "r": [
+        "akut"
+      ],
+      "u": [
+        "Temperatur",
+        "hohes Fieber",
+        "glüht",
+        "heiß"
+      ],
+      "q": [
+        "katalog",
+        "kim_fieber",
+        "gb_fieber_kinder"
+      ]
+    },
+    {
+      "b": "Fiebermessung",
+      "k": "diagnostik",
+      "r": [
+        "akut"
+      ],
+      "u": [
+        "rektal messen",
+        "im Po messen",
+        "Ohrthermometer",
+        "Stirnthermometer"
+      ],
+      "q": [
+        "kim_fieber",
+        "gb_fieber_kinder"
+      ]
+    },
+    {
+      "b": "Fieberkrampf",
+      "k": "erkrankung",
+      "r": [
+        "akut"
+      ],
+      "u": [
+        "Krampfanfall bei Fieber",
+        "Fieberanfall"
+      ],
+      "q": [
+        "msd_fieberkrampf"
+      ]
+    },
+    {
+      "b": "Husten",
+      "k": "symptom",
+      "r": [
+        "akut"
+      ],
+      "u": [
+        "Reizhusten",
+        "bellender Husten",
+        "verschleimter Husten",
+        "Schleimhusten"
+      ],
+      "q": [
+        "katalog",
+        "kim_husten"
+      ]
+    },
+    {
+      "b": "Bronchitis",
+      "k": "erkrankung",
+      "r": [
+        "akut"
+      ],
+      "u": [
+        "Bronchitis",
+        "Husten mit Schleim"
+      ],
+      "q": [
+        "katalog",
+        "kim_bronchitis"
+      ]
+    },
+    {
+      "b": "Obstruktive Bronchitis",
+      "k": "erkrankung",
+      "r": [
+        "akut",
+        "allergie"
+      ],
+      "u": [
+        "spastische Bronchitis",
+        "giemende Atmung",
+        "pfeift beim Atmen"
+      ],
+      "q": [
+        "kim_bronchitis",
+        "kim_asthma"
+      ]
+    },
+    {
+      "b": "Bronchiolitis",
+      "k": "erkrankung",
+      "r": [
+        "akut"
+      ],
+      "u": [
+        "RSV-Bronchiolitis",
+        "Entzündung der kleinen Atemwege"
+      ],
+      "q": [
+        "kim_rsv"
+      ]
+    },
+    {
+      "b": "RSV-Infektion",
+      "k": "erkrankung",
+      "r": [
+        "akut"
+      ],
+      "u": [
+        "RSV",
+        "RS-Virus"
+      ],
+      "a": [
+        "RSV"
+      ],
+      "q": [
+        "kim_rsv"
+      ]
+    },
+    {
+      "b": "Pseudokrupp",
+      "k": "erkrankung",
+      "r": [
+        "akut"
+      ],
+      "u": [
+        "Krupp",
+        "bellender Husten",
+        "Kruppanfall",
+        "stenosierende Laryngitis"
+      ],
+      "q": [
+        "kim_pseudokrupp"
+      ]
+    },
+    {
+      "b": "Stridor",
+      "k": "symptom",
+      "r": [
+        "akut"
+      ],
+      "u": [
+        "pfeifendes Einatemgeräusch",
+        "ziehendes Atemgeräusch"
+      ],
+      "q": [
+        "kim_pseudokrupp"
+      ]
+    },
+    {
+      "b": "Lungenentzündung",
+      "k": "erkrankung",
+      "r": [
+        "akut"
+      ],
+      "u": [
+        "Pneumonie"
+      ],
+      "q": [
+        "kim_pneumonie"
+      ]
+    },
+    {
+      "b": "Erkältung",
+      "k": "erkrankung",
+      "r": [
+        "akut"
+      ],
+      "u": [
+        "grippaler Infekt",
+        "Schnupfen",
+        "Infekt",
+        "Rotznase",
+        "verschnupft"
+      ],
+      "a": [
+        "Infekt der oberen Atemwege"
+      ],
+      "q": [
+        "kim_erkaeltung"
+      ]
+    },
+    {
+      "b": "Influenza",
+      "k": "erkrankung",
+      "r": [
+        "akut"
+      ],
+      "u": [
+        "echte Grippe",
+        "Grippe"
+      ],
+      "q": [
+        "kim_grippe"
+      ]
+    },
+    {
+      "b": "COVID-19",
+      "k": "erkrankung",
+      "r": [
+        "akut"
+      ],
+      "u": [
+        "Corona"
+      ],
+      "a": [
+        "SARS-CoV-2"
+      ],
+      "q": [
+        "kim_impffragen"
+      ]
+    },
+    {
+      "b": "Akute Mittelohrentzündung",
+      "k": "erkrankung",
+      "r": [
+        "akut"
+      ],
+      "u": [
+        "Mittelohrentzündung",
+        "Ohrenentzündung",
+        "Ohrenweh",
+        "Ohrenschmerzen"
+      ],
+      "a": [
+        "AOM",
+        "OMA"
+      ],
+      "q": [
+        "katalog",
+        "kim_otitis",
+        "gb_otitis"
+      ]
+    },
+    {
+      "b": "Ohrenschmerzen",
+      "k": "symptom",
+      "r": [
+        "akut"
+      ],
+      "u": [
+        "Ohrenweh",
+        "Ohr tut weh",
+        "fasst sich ans Ohr"
+      ],
+      "q": [
+        "katalog",
+        "kim_otitis",
+        "gb_otitis"
+      ]
+    },
+    {
+      "b": "Paukenerguss",
+      "k": "befund",
+      "r": [
+        "akut"
+      ],
+      "u": [
+        "Flüssigkeit hinter dem Trommelfell",
+        "Erguss"
+      ],
+      "q": [
+        "gb_otitis",
+        "kim_otitis"
+      ]
+    },
+    {
+      "b": "Paukenröhrchen",
+      "k": "behandlung",
+      "r": [
+        "akut"
+      ],
+      "u": [
+        "Röhrchen im Trommelfell"
+      ],
+      "q": [
+        "kim_otitis"
+      ]
+    },
+    {
+      "b": "Otoskopie",
+      "k": "diagnostik",
+      "r": [
+        "akut"
+      ],
+      "u": [
+        "in die Ohren schauen",
+        "Ohrspiegelung"
+      ],
+      "q": [
+        "kim_otitis"
+      ]
+    },
+    {
+      "b": "Trommelfell",
+      "k": "anatomie",
+      "r": [
+        "akut"
+      ],
+      "u": [
+        "Trommelfell gerötet",
+        "vorgewölbt"
+      ],
+      "a": [
+        "TF"
+      ],
+      "q": [
+        "kim_otitis",
+        "gb_otitis"
+      ]
+    },
+    {
+      "b": "Tonsillitis",
+      "k": "erkrankung",
+      "r": [
+        "akut"
+      ],
+      "u": [
+        "Mandelentzündung",
+        "Angina",
+        "Halsschmerzen mit Belägen"
+      ],
+      "q": [
+        "kim_angina"
+      ]
+    },
+    {
+      "b": "Halsschmerzen",
+      "k": "symptom",
+      "r": [
+        "akut"
+      ],
+      "u": [
+        "Halsweh",
+        "Hals tut weh",
+        "Schluckbeschwerden"
+      ],
+      "q": [
+        "kim_angina"
+      ]
+    },
+    {
+      "b": "Streptokokken-Schnelltest",
+      "k": "diagnostik",
+      "r": [
+        "akut",
+        "labor"
+      ],
+      "u": [
+        "Strep-Test",
+        "Rachenabstrich",
+        "Abstrich"
+      ],
+      "a": [
+        "Strep-A-Test"
+      ],
+      "q": [
+        "kim_scharlach",
+        "kim_angina"
+      ]
+    },
+    {
+      "b": "Sinusitis",
+      "k": "erkrankung",
+      "r": [
+        "akut"
+      ],
+      "u": [
+        "Nasennebenhöhlenentzündung",
+        "Nebenhöhlen"
+      ],
+      "q": [
+        "kim_sinusitis"
+      ]
+    },
+    {
+      "b": "Bauchschmerzen",
+      "k": "symptom",
+      "r": [
+        "akut"
+      ],
+      "u": [
+        "Bauchweh",
+        "Bauch tut weh",
+        "Magenschmerzen"
+      ],
+      "q": [
+        "katalog",
+        "kim_bauch"
+      ]
+    },
+    {
+      "b": "Funktionelle Bauchschmerzen",
+      "k": "erkrankung",
+      "r": [
+        "akut",
+        "entw"
+      ],
+      "u": [
+        "Nabelkoliken",
+        "Bauchweh ohne Befund"
+      ],
+      "q": [
+        "kim_bauch"
+      ]
+    },
+    {
+      "b": "Gastroenteritis",
+      "k": "erkrankung",
+      "r": [
+        "akut"
+      ],
+      "u": [
+        "Magen-Darm",
+        "Brechdurchfall",
+        "Magen-Darm-Grippe",
+        "Magen-Darm-Infekt"
+      ],
+      "a": [
+        "GE"
+      ],
+      "q": [
+        "kim_durchfall"
+      ]
+    },
+    {
+      "b": "Durchfall",
+      "k": "symptom",
+      "r": [
+        "akut"
+      ],
+      "u": [
+        "Dünnpfiff",
+        "flüssiger Stuhl"
+      ],
+      "q": [
+        "kim_durchfall"
+      ]
+    },
+    {
+      "b": "Erbrechen",
+      "k": "symptom",
+      "r": [
+        "akut"
+      ],
+      "u": [
+        "Spucken",
+        "Brechen",
+        "übergeben",
+        "kotzen"
+      ],
+      "q": [
+        "kim_durchfall",
+        "kim_rota"
+      ]
+    },
+    {
+      "b": "Dehydratation",
+      "k": "befund",
+      "r": [
+        "akut"
+      ],
+      "u": [
+        "Austrocknung",
+        "trinkt nicht",
+        "trockene Windeln"
+      ],
+      "q": [
+        "kim_durchfall",
+        "kim_rota"
+      ]
+    },
+    {
+      "b": "Rotavirus-Infektion",
+      "k": "erkrankung",
+      "r": [
+        "akut",
+        "impf"
+      ],
+      "u": [
+        "Rotaviren",
+        "Rota"
+      ],
+      "q": [
+        "kim_rota"
+      ]
+    },
+    {
+      "b": "Obstipation",
+      "k": "erkrankung",
+      "r": [
+        "akut",
+        "entw"
+      ],
+      "u": [
+        "Verstopfung",
+        "harter Stuhl"
+      ],
+      "q": [
+        "kim_verstopfung"
+      ]
+    },
+    {
+      "b": "Appendizitis",
+      "k": "erkrankung",
+      "r": [
+        "akut"
+      ],
+      "u": [
+        "Blinddarmentzündung",
+        "Blinddarm"
+      ],
+      "q": [
+        "kim_blinddarm"
+      ]
+    },
+    {
+      "b": "Kopfschmerzen bei Kindern",
+      "k": "symptom",
+      "r": [
+        "akut",
+        "entw"
+      ],
+      "u": [
+        "Kopfweh",
+        "Kopf tut weh",
+        "Migräne bei Kindern"
+      ],
+      "q": [
+        "kim_kopfschmerz"
+      ]
+    },
+    {
+      "b": "Gehirnerschütterung",
+      "k": "erkrankung",
+      "r": [
+        "akut"
+      ],
+      "u": [
+        "Commotio",
+        "auf den Kopf gefallen",
+        "Schädel-Hirn-Trauma"
+      ],
+      "a": [
+        "SHT"
+      ],
+      "q": [
+        "kim_commotio"
+      ]
+    },
+    {
+      "b": "Harnwegsinfekt",
+      "k": "erkrankung",
+      "r": [
+        "akut"
+      ],
+      "u": [
+        "Blasenentzündung",
+        "brennt beim Pipi"
+      ],
+      "a": [
+        "HWI"
+      ],
+      "q": [
+        "doccheck_paed"
+      ]
+    },
+    {
+      "b": "Hautausschlag",
+      "k": "symptom",
+      "r": [
+        "akut",
+        "kinderkr"
+      ],
+      "u": [
+        "Ausschlag",
+        "rote Flecken",
+        "Pickelchen",
+        "Exanthem"
+      ],
+      "a": [
+        "Exanthem"
+      ],
+      "q": [
+        "katalog",
+        "kim_dreitage",
+        "kim_scharlach"
+      ]
+    },
+    {
+      "b": "Bindehautentzündung",
+      "k": "erkrankung",
+      "r": [
+        "akut"
+      ],
+      "u": [
+        "Konjunktivitis",
+        "verklebte Augen",
+        "rotes Auge"
+      ],
+      "q": [
+        "doccheck_paed"
+      ]
+    },
+    {
+      "b": "Zeckenstich",
+      "k": "befund",
+      "r": [
+        "akut"
+      ],
+      "u": [
+        "Zeckenbiss",
+        "Zecke"
+      ],
+      "q": [
+        "kim_borreliose",
+        "kim_fsme"
+      ]
+    },
+    {
+      "b": "Wanderröte",
+      "k": "befund",
+      "r": [
+        "akut"
+      ],
+      "u": [
+        "Erythema migrans",
+        "roter Ring nach Zeckenstich"
+      ],
+      "a": [
+        "EM"
+      ],
+      "q": [
+        "kim_borreliose"
+      ]
+    },
+    {
+      "b": "Meningitis",
+      "k": "erkrankung",
+      "r": [
+        "akut"
+      ],
+      "u": [
+        "Hirnhautentzündung"
+      ],
+      "q": [
+        "kim_meningitis"
+      ]
+    },
+    {
+      "b": "Scharlach",
+      "k": "erkrankung",
+      "r": [
+        "kinderkr"
+      ],
+      "u": [
+        "Himbeerzunge",
+        "Scharlachausschlag"
+      ],
+      "q": [
+        "kim_scharlach"
+      ]
+    },
+    {
+      "b": "Exanthema subitum",
+      "k": "erkrankung",
+      "r": [
+        "kinderkr"
+      ],
+      "u": [
+        "Drei-Tage-Fieber",
+        "Dreitagefieber"
+      ],
+      "a": [
+        "HHV-6"
+      ],
+      "q": [
+        "kim_dreitage"
+      ]
+    },
+    {
+      "b": "Windpocken",
+      "k": "erkrankung",
+      "r": [
+        "kinderkr",
+        "impf"
+      ],
+      "u": [
+        "Varizellen"
+      ],
+      "q": [
+        "kim_windpocken"
+      ]
+    },
+    {
+      "b": "Masern",
+      "k": "erkrankung",
+      "r": [
+        "kinderkr",
+        "impf"
+      ],
+      "u": [
+        "Masern"
+      ],
+      "q": [
+        "kim_masern"
+      ]
+    },
+    {
+      "b": "Mumps",
+      "k": "erkrankung",
+      "r": [
+        "kinderkr",
+        "impf"
+      ],
+      "u": [
+        "Ziegenpeter",
+        "dicke Backe"
+      ],
+      "q": [
+        "kim_mumps"
+      ]
+    },
+    {
+      "b": "Röteln",
+      "k": "erkrankung",
+      "r": [
+        "kinderkr",
+        "impf"
+      ],
+      "u": [
+        "Rubella"
+      ],
+      "q": [
+        "kim_roeteln"
+      ]
+    },
+    {
+      "b": "Ringelröteln",
+      "k": "erkrankung",
+      "r": [
+        "kinderkr"
+      ],
+      "u": [
+        "Erythema infectiosum",
+        "Ohrfeigengesicht"
+      ],
+      "a": [
+        "Parvovirus B19"
+      ],
+      "q": [
+        "kim_ringelroeteln"
+      ]
+    },
+    {
+      "b": "Keuchhusten",
+      "k": "erkrankung",
+      "r": [
+        "kinderkr",
+        "impf"
+      ],
+      "u": [
+        "Pertussis",
+        "Stickhusten"
+      ],
+      "q": [
+        "kim_keuchhusten"
+      ]
+    },
+    {
+      "b": "Hand-Fuß-Mund-Krankheit",
+      "k": "erkrankung",
+      "r": [
+        "kinderkr"
+      ],
+      "u": [
+        "HFMK",
+        "Hand-Mund-Fuß"
+      ],
+      "a": [
+        "HFMK"
+      ],
+      "q": [
+        "gb_hfmk"
+      ]
+    },
+    {
+      "b": "Pfeiffersches Drüsenfieber",
+      "k": "erkrankung",
+      "r": [
+        "kinderkr"
+      ],
+      "u": [
+        "Mononukleose",
+        "Kusskrankheit",
+        "Pfeiffer"
+      ],
+      "a": [
+        "EBV"
+      ],
+      "q": [
+        "kim_pfeiffer"
+      ]
+    },
+    {
+      "b": "Herpes labialis",
+      "k": "erkrankung",
+      "r": [
+        "kinderkr"
+      ],
+      "u": [
+        "Lippenherpes",
+        "Fieberbläschen"
+      ],
+      "a": [
+        "HSV"
+      ],
+      "q": [
+        "kim_herpes"
+      ]
+    },
+    {
+      "b": "Stomatitis aphthosa",
+      "k": "erkrankung",
+      "r": [
+        "kinderkr"
+      ],
+      "u": [
+        "Mundfäule"
+      ],
+      "q": [
+        "kim_herpes"
+      ]
+    },
+    {
+      "b": "Impetigo contagiosa",
+      "k": "erkrankung",
+      "r": [
+        "kinderkr"
+      ],
+      "u": [
+        "Borkenflechte",
+        "Grindflechte",
+        "Eiterflechte"
+      ],
+      "q": [
+        "kim_impetigo"
+      ]
+    },
+    {
+      "b": "Kopflausbefall",
+      "k": "erkrankung",
+      "r": [
+        "kinderkr"
+      ],
+      "u": [
+        "Läuse",
+        "Kopfläuse",
+        "Nissen"
+      ],
+      "q": [
+        "kim_laeuse"
+      ]
+    },
+    {
+      "b": "Krätze",
+      "k": "erkrankung",
+      "r": [
+        "kinderkr"
+      ],
+      "u": [
+        "Skabies",
+        "Milben"
+      ],
+      "q": [
+        "kim_kraetze"
+      ]
+    },
+    {
+      "b": "Madenwürmer",
+      "k": "erkrankung",
+      "r": [
+        "kinderkr"
+      ],
+      "u": [
+        "Würmer",
+        "Oxyuren",
+        "juckender Po"
+      ],
+      "q": [
+        "kim_wuermer"
+      ]
+    },
+    {
+      "b": "Wiederzulassung zur Gemeinschaftseinrichtung",
+      "k": "behandlung",
+      "r": [
+        "kinderkr",
+        "attest"
+      ],
+      "u": [
+        "darf wieder in die Kita",
+        "Gesundschreibung",
+        "Kita-Wiederzulassung"
+      ],
+      "q": [
+        "kim_scharlach",
+        "kim_laeuse"
+      ]
+    },
+    {
+      "b": "Standardimpfung",
+      "k": "behandlung",
+      "r": [
+        "impf"
+      ],
+      "u": [
+        "Impfung",
+        "Pieks",
+        "Spritze",
+        "Impftermin"
+      ],
+      "q": [
+        "katalog",
+        "amboss_stiko",
+        "kim_impfkalender"
+      ]
+    },
+    {
+      "b": "Impfberatung",
+      "k": "behandlung",
+      "r": [
+        "impf"
+      ],
+      "u": [
+        "Beratung zum Impfen",
+        "Impfaufklärung"
+      ],
+      "q": [
+        "katalog",
+        "kim_impfen"
+      ]
+    },
+    {
+      "b": "HPV-Impfung",
+      "k": "behandlung",
+      "r": [
+        "impf",
+        "chronisch"
+      ],
+      "u": [
+        "Gebärmutterhalskrebs-Impfung",
+        "HPV",
+        "Humane Papillomviren"
+      ],
+      "a": [
+        "HPV",
+        "Gardasil 9"
+      ],
+      "q": [
+        "katalog",
+        "amboss_stiko",
+        "kim_impffragen"
+      ]
+    },
+    {
+      "b": "Impfpasskontrolle",
+      "k": "behandlung",
+      "r": [
+        "impf"
+      ],
+      "u": [
+        "Impfpasscheck",
+        "Impfbuch kontrollieren",
+        "Impfausweis anschauen"
+      ],
+      "q": [
+        "katalog",
+        "kim_impfen"
+      ]
+    },
+    {
+      "b": "Impfpass",
+      "k": "material",
+      "r": [
+        "impf"
+      ],
+      "u": [
+        "Impfausweis",
+        "Impfbuch",
+        "gelber Impfpass"
+      ],
+      "q": [
+        "kim_impfen"
+      ]
+    },
+    {
+      "b": "STIKO-Impfkalender",
+      "k": "abkuerzung",
+      "r": [
+        "impf"
+      ],
+      "u": [
+        "Impfkalender",
+        "STIKO-Empfehlung"
+      ],
+      "a": [
+        "STIKO"
+      ],
+      "q": [
+        "amboss_stiko",
+        "kim_impfkalender"
+      ]
+    },
+    {
+      "b": "Sechsfachimpfung",
+      "k": "behandlung",
+      "r": [
+        "impf"
+      ],
+      "u": [
+        "Sechsfach",
+        "6-fach",
+        "Sechsfachimpfstoff"
+      ],
+      "a": [
+        "DTaP-IPV-Hib-HepB",
+        "6-fach"
+      ],
+      "q": [
+        "amboss_stiko"
+      ]
+    },
+    {
+      "b": "Diphtherie",
+      "k": "erkrankung",
+      "r": [
+        "impf"
+      ],
+      "a": [
+        "D",
+        "d"
+      ],
+      "q": [
+        "amboss_stiko"
+      ]
+    },
+    {
+      "b": "Tetanus",
+      "k": "erkrankung",
+      "r": [
+        "impf"
+      ],
+      "u": [
+        "Wundstarrkrampf"
+      ],
+      "a": [
+        "T"
+      ],
+      "q": [
+        "amboss_stiko"
+      ]
+    },
+    {
+      "b": "Pertussis",
+      "k": "erkrankung",
+      "r": [
+        "impf"
+      ],
+      "u": [
+        "Keuchhusten"
+      ],
+      "a": [
+        "aP",
+        "ap"
+      ],
+      "q": [
+        "amboss_stiko",
+        "kim_keuchhusten"
+      ]
+    },
+    {
+      "b": "Poliomyelitis",
+      "k": "erkrankung",
+      "r": [
+        "impf"
+      ],
+      "u": [
+        "Kinderlähmung",
+        "Polio"
+      ],
+      "a": [
+        "IPV"
+      ],
+      "q": [
+        "amboss_stiko"
+      ]
+    },
+    {
+      "b": "Haemophilus influenzae Typ b",
+      "k": "erkrankung",
+      "r": [
+        "impf"
+      ],
+      "u": [
+        "Hib"
+      ],
+      "a": [
+        "Hib"
+      ],
+      "q": [
+        "amboss_stiko"
+      ]
+    },
+    {
+      "b": "Hepatitis B",
+      "k": "erkrankung",
+      "r": [
+        "impf"
+      ],
+      "u": [
+        "Gelbsucht-Impfung"
+      ],
+      "a": [
+        "HepB",
+        "HB"
+      ],
+      "q": [
+        "amboss_stiko"
+      ]
+    },
+    {
+      "b": "Pneumokokken-Impfung",
+      "k": "behandlung",
+      "r": [
+        "impf"
+      ],
+      "u": [
+        "Pneumokokken"
+      ],
+      "a": [
+        "PCV",
+        "PCV13",
+        "PCV15"
+      ],
+      "q": [
+        "amboss_stiko"
+      ]
+    },
+    {
+      "b": "Rotavirus-Impfung",
+      "k": "behandlung",
+      "r": [
+        "impf"
+      ],
+      "u": [
+        "Schluckimpfung",
+        "Rota-Impfung",
+        "Rota"
+      ],
+      "a": [
+        "RV"
+      ],
+      "q": [
+        "amboss_stiko",
+        "kim_rota"
+      ]
+    },
+    {
+      "b": "Meningokokken-B-Impfung",
+      "k": "behandlung",
+      "r": [
+        "impf"
+      ],
+      "u": [
+        "MenB",
+        "Meningokokken B"
+      ],
+      "a": [
+        "MenB"
+      ],
+      "q": [
+        "amboss_stiko"
+      ]
+    },
+    {
+      "b": "Meningokokken-ACWY-Impfung",
+      "k": "behandlung",
+      "r": [
+        "impf"
+      ],
+      "u": [
+        "MenACWY",
+        "Meningokokken ACWY"
+      ],
+      "a": [
+        "MenACWY"
+      ],
+      "q": [
+        "amboss_stiko"
+      ]
+    },
+    {
+      "b": "MMR-Impfung",
+      "k": "behandlung",
+      "r": [
+        "impf"
+      ],
+      "u": [
+        "MMR",
+        "Masern-Mumps-Röteln",
+        "Masernimpfung"
+      ],
+      "a": [
+        "MMR"
+      ],
+      "q": [
+        "amboss_stiko",
+        "kim_masern"
+      ]
+    },
+    {
+      "b": "MMRV-Impfung",
+      "k": "behandlung",
+      "r": [
+        "impf"
+      ],
+      "u": [
+        "MMRV",
+        "Masern-Mumps-Röteln-Windpocken",
+        "Vierfachimpfung"
+      ],
+      "a": [
+        "MMRV"
+      ],
+      "q": [
+        "amboss_stiko"
+      ]
+    },
+    {
+      "b": "Varizellen-Impfung",
+      "k": "behandlung",
+      "r": [
+        "impf"
+      ],
+      "u": [
+        "Windpockenimpfung"
+      ],
+      "a": [
+        "V"
+      ],
+      "q": [
+        "amboss_stiko",
+        "kim_windpocken"
+      ]
+    },
+    {
+      "b": "Tdap-IPV-Auffrischung",
+      "k": "behandlung",
+      "r": [
+        "impf"
+      ],
+      "u": [
+        "Auffrischung Tetanus, Diphtherie, Keuchhusten, Polio",
+        "Vierfach-Auffrischung"
+      ],
+      "a": [
+        "Tdap",
+        "Tdap-IPV"
+      ],
+      "q": [
+        "amboss_stiko"
+      ]
+    },
+    {
+      "b": "Influenza-Impfung",
+      "k": "behandlung",
+      "r": [
+        "impf"
+      ],
+      "u": [
+        "Grippeimpfung",
+        "Grippe-Nasenspray"
+      ],
+      "q": [
+        "amboss_stiko",
+        "kim_grippe"
+      ]
+    },
+    {
+      "b": "FSME-Impfung",
+      "k": "behandlung",
+      "r": [
+        "impf"
+      ],
+      "u": [
+        "Zeckenimpfung"
+      ],
+      "a": [
+        "FSME"
+      ],
+      "q": [
+        "kim_fsme"
+      ]
+    },
+    {
+      "b": "RSV-Prophylaxe",
+      "k": "behandlung",
+      "r": [
+        "impf",
+        "neugeb"
+      ],
+      "u": [
+        "RSV-Spritze",
+        "RSV-Antikörper",
+        "RSV-Immunisierung",
+        "Beyfortus"
+      ],
+      "a": [
+        "Nirsevimab"
+      ],
+      "q": [
+        "kim_impfkalender",
+        "amboss_stiko",
+        "kim_rsv"
+      ]
+    },
+    {
+      "b": "Grundimmunisierung",
+      "k": "behandlung",
+      "r": [
+        "impf"
+      ],
+      "u": [
+        "Grundimpfung"
+      ],
+      "a": [
+        "G1",
+        "G2",
+        "G3"
+      ],
+      "q": [
+        "amboss_stiko"
+      ]
+    },
+    {
+      "b": "Auffrischimpfung",
+      "k": "behandlung",
+      "r": [
+        "impf"
+      ],
+      "u": [
+        "Booster",
+        "Auffrischung"
+      ],
+      "a": [
+        "A"
+      ],
+      "q": [
+        "amboss_stiko"
+      ]
+    },
+    {
+      "b": "Nachholimpfung",
+      "k": "behandlung",
+      "r": [
+        "impf"
+      ],
+      "u": [
+        "Impfung nachholen"
+      ],
+      "a": [
+        "N"
+      ],
+      "q": [
+        "amboss_stiko"
+      ]
+    },
+    {
+      "b": "Lebendimpfstoff",
+      "k": "material",
+      "r": [
+        "impf"
+      ],
+      "u": [
+        "Lebendimpfung"
+      ],
+      "q": [
+        "amboss_stiko",
+        "kim_immun"
+      ]
+    },
+    {
+      "b": "Totimpfstoff",
+      "k": "material",
+      "r": [
+        "impf"
+      ],
+      "u": [
+        "Totimpfung"
+      ],
+      "q": [
+        "amboss_stiko",
+        "kim_immun"
+      ]
+    },
+    {
+      "b": "Passive Immunisierung",
+      "k": "behandlung",
+      "r": [
+        "impf"
+      ],
+      "u": [
+        "Antikörpergabe"
+      ],
+      "q": [
+        "kim_immun",
+        "amboss_stiko"
+      ]
+    },
+    {
+      "b": "Impfreaktion",
+      "k": "befund",
+      "r": [
+        "impf"
+      ],
+      "u": [
+        "Rötung an der Einstichstelle",
+        "Fieber nach der Impfung",
+        "geschwollenes Bein nach der Impfung"
+      ],
+      "q": [
+        "kim_impfreaktion"
+      ]
+    },
+    {
+      "b": "Impfmasern",
+      "k": "befund",
+      "r": [
+        "impf"
+      ],
+      "u": [
+        "Ausschlag nach MMR-Impfung"
+      ],
+      "q": [
+        "kim_impfreaktion"
+      ]
+    },
+    {
+      "b": "Masernschutzgesetz",
+      "k": "abkuerzung",
+      "r": [
+        "impf",
+        "attest"
+      ],
+      "u": [
+        "Masernnachweis",
+        "Masern-Impfpflicht für Kita und Schule"
+      ],
+      "q": [
+        "kim_masern",
+        "kim_impffragen"
+      ]
+    },
+    {
+      "b": "Titerbestimmung",
+      "k": "diagnostik",
+      "r": [
+        "impf",
+        "labor"
+      ],
+      "u": [
+        "Antikörper bestimmen",
+        "Titer"
+      ],
+      "q": [
+        "kim_impffragen"
+      ]
+    },
+    {
+      "b": "Intramuskuläre Injektion",
+      "k": "behandlung",
+      "r": [
+        "impf"
+      ],
+      "u": [
+        "in den Oberschenkel",
+        "in den Oberarm"
+      ],
+      "a": [
+        "i. m."
+      ],
+      "q": [
+        "kim_impfen"
+      ]
+    },
+    {
+      "b": "Asthma bronchiale",
+      "k": "erkrankung",
+      "r": [
+        "allergie"
+      ],
+      "u": [
+        "Asthma",
+        "Atemnot",
+        "pfeifende Atmung",
+        "Lufthunger"
+      ],
+      "q": [
+        "katalog",
+        "kim_asthma"
+      ]
+    },
+    {
+      "b": "Asthma-Verdacht",
+      "k": "befund",
+      "r": [
+        "allergie"
+      ],
+      "u": [
+        "Verdacht auf Asthma"
+      ],
+      "a": [
+        "V. a. Asthma"
+      ],
+      "q": [
+        "katalog",
+        "kim_asthma"
+      ]
+    },
+    {
+      "b": "Lungenfunktionsprüfung",
+      "k": "diagnostik",
+      "r": [
+        "allergie",
+        "labor"
+      ],
+      "u": [
+        "Lufu",
+        "Pusten",
+        "Spirometrie"
+      ],
+      "a": [
+        "LuFu",
+        "FEV1"
+      ],
+      "q": [
+        "kim_asthma"
+      ]
+    },
+    {
+      "b": "Peak-Flow-Messung",
+      "k": "diagnostik",
+      "r": [
+        "allergie"
+      ],
+      "u": [
+        "Peak-Flow",
+        "Pustemessung zu Hause"
+      ],
+      "a": [
+        "PEF"
+      ],
+      "q": [
+        "kim_asthma"
+      ]
+    },
+    {
+      "b": "Allergietest",
+      "k": "diagnostik",
+      "r": [
+        "allergie",
+        "labor"
+      ],
+      "u": [
+        "Allergietest",
+        "Pricktest",
+        "Hauttest"
+      ],
+      "a": [
+        "Prick"
+      ],
+      "q": [
+        "katalog",
+        "kim_allergie"
+      ]
+    },
+    {
+      "b": "Spezifisches IgE",
+      "k": "diagnostik",
+      "r": [
+        "allergie",
+        "labor"
+      ],
+      "u": [
+        "Bluttest auf Allergie",
+        "RAST"
+      ],
+      "a": [
+        "sIgE",
+        "IgE"
+      ],
+      "q": [
+        "kim_allergie"
+      ]
+    },
+    {
+      "b": "Provokationstest",
+      "k": "diagnostik",
+      "r": [
+        "allergie"
+      ],
+      "u": [
+        "Provokation"
+      ],
+      "q": [
+        "kim_nahrung"
+      ]
+    },
+    {
+      "b": "Atopisches Ekzem",
+      "k": "erkrankung",
+      "r": [
+        "allergie"
+      ],
+      "u": [
+        "Neurodermitis",
+        "Milchschorf",
+        "trockene juckende Haut",
+        "Ekzem"
+      ],
+      "a": [
+        "AD"
+      ],
+      "q": [
+        "katalog",
+        "kim_neurodermitis"
+      ]
+    },
+    {
+      "b": "Neurodermitis-Schulung",
+      "k": "behandlung",
+      "r": [
+        "allergie"
+      ],
+      "u": [
+        "Neurodermitis-Beratung",
+        "Hautpflegeschulung"
+      ],
+      "q": [
+        "katalog",
+        "kim_neurodermitis"
+      ]
+    },
+    {
+      "b": "Basispflege",
+      "k": "behandlung",
+      "r": [
+        "allergie"
+      ],
+      "u": [
+        "Eincremen",
+        "rückfettende Creme",
+        "Pflegecreme"
+      ],
+      "q": [
+        "kim_neurodermitis"
+      ]
+    },
+    {
+      "b": "Juckreiz",
+      "k": "symptom",
+      "r": [
+        "allergie"
+      ],
+      "u": [
+        "kratzt sich",
+        "juckt"
+      ],
+      "a": [
+        "Pruritus"
+      ],
+      "q": [
+        "kim_neurodermitis"
+      ]
+    },
+    {
+      "b": "Inhalationstechnik",
+      "k": "behandlung",
+      "r": [
+        "allergie"
+      ],
+      "u": [
+        "richtig inhalieren",
+        "Inhalationsschulung"
+      ],
+      "q": [
+        "katalog",
+        "kim_asthma"
+      ]
+    },
+    {
+      "b": "Inhalationshilfe",
+      "k": "instrument",
+      "r": [
+        "allergie"
+      ],
+      "u": [
+        "Spacer",
+        "Vorschaltkammer",
+        "Aerochamber",
+        "Maske zum Inhalieren"
+      ],
+      "q": [
+        "kim_asthma"
+      ]
+    },
+    {
+      "b": "Dosieraerosol",
+      "k": "instrument",
+      "r": [
+        "allergie"
+      ],
+      "u": [
+        "Spray",
+        "Asthmaspray",
+        "Pumpspray"
+      ],
+      "a": [
+        "DA"
+      ],
+      "q": [
+        "kim_asthma"
+      ]
+    },
+    {
+      "b": "Pulverinhalator",
+      "k": "instrument",
+      "r": [
+        "allergie"
+      ],
+      "u": [
+        "Diskus",
+        "Turbohaler",
+        "Pulverinhalator"
+      ],
+      "q": [
+        "kim_asthma"
+      ]
+    },
+    {
+      "b": "Vernebler",
+      "k": "instrument",
+      "r": [
+        "allergie",
+        "akut"
+      ],
+      "u": [
+        "Inhaliergerät",
+        "Feuchtinhalation",
+        "Pari-Boy"
+      ],
+      "q": [
+        "kim_asthma"
+      ]
+    },
+    {
+      "b": "Asthmaschulung",
+      "k": "behandlung",
+      "r": [
+        "allergie"
+      ],
+      "u": [
+        "Asthmaschule"
+      ],
+      "q": [
+        "kim_asthma"
+      ]
+    },
+    {
+      "b": "Heuschnupfen",
+      "k": "erkrankung",
+      "r": [
+        "allergie"
+      ],
+      "u": [
+        "Pollenallergie",
+        "allergischer Schnupfen",
+        "Heuschnupfen"
+      ],
+      "q": [
+        "kim_heuschnupfen"
+      ]
+    },
+    {
+      "b": "Hausstaubmilbenallergie",
+      "k": "erkrankung",
+      "r": [
+        "allergie"
+      ],
+      "u": [
+        "Milbenallergie",
+        "Hausstauballergie"
+      ],
+      "q": [
+        "kim_milbe"
+      ]
+    },
+    {
+      "b": "Nahrungsmittelallergie",
+      "k": "erkrankung",
+      "r": [
+        "allergie"
+      ],
+      "u": [
+        "Lebensmittelallergie",
+        "Erdnussallergie",
+        "Kuhmilchallergie"
+      ],
+      "q": [
+        "kim_nahrung"
+      ]
+    },
+    {
+      "b": "Insektengiftallergie",
+      "k": "erkrankung",
+      "r": [
+        "allergie"
+      ],
+      "u": [
+        "Wespenallergie",
+        "Bienenallergie"
+      ],
+      "q": [
+        "kim_insekt"
+      ]
+    },
+    {
+      "b": "Anaphylaxie",
+      "k": "erkrankung",
+      "r": [
+        "allergie"
+      ],
+      "u": [
+        "allergischer Schock",
+        "schwere allergische Reaktion"
+      ],
+      "q": [
+        "kim_insekt",
+        "kim_nahrung"
+      ]
+    },
+    {
+      "b": "Adrenalin-Autoinjektor",
+      "k": "instrument",
+      "r": [
+        "allergie"
+      ],
+      "u": [
+        "Notfallpen",
+        "Adrenalinpen",
+        "Notfallset"
+      ],
+      "q": [
+        "kim_insekt",
+        "kim_nahrung"
+      ]
+    },
+    {
+      "b": "Hyposensibilisierung",
+      "k": "behandlung",
+      "r": [
+        "allergie"
+      ],
+      "u": [
+        "spezifische Immuntherapie",
+        "Allergieimpfung",
+        "SIT",
+        "Desensibilisierung"
+      ],
+      "a": [
+        "SIT",
+        "AIT",
+        "SLIT",
+        "SCIT"
+      ],
+      "q": [
+        "kim_heuschnupfen",
+        "kim_insekt"
+      ]
+    },
+    {
+      "b": "Nesselsucht",
+      "k": "erkrankung",
+      "r": [
+        "allergie"
+      ],
+      "u": [
+        "Urtikaria",
+        "Quaddeln"
+      ],
+      "q": [
+        "kim_allergie"
+      ]
+    },
+    {
+      "b": "Sprachentwicklungsverzögerung",
+      "k": "erkrankung",
+      "r": [
+        "entw"
+      ],
+      "u": [
+        "spricht noch nicht",
+        "Late Talker",
+        "spricht zu wenig",
+        "Sprachstörung"
+      ],
+      "a": [
+        "SEV",
+        "SES"
+      ],
+      "q": [
+        "katalog",
+        "amboss_vorsorge",
+        "kim_u7a"
+      ]
+    },
+    {
+      "b": "Logopädie",
+      "k": "behandlung",
+      "r": [
+        "entw"
+      ],
+      "u": [
+        "Sprachtherapie",
+        "Sprachförderung"
+      ],
+      "q": [
+        "kim_u9",
+        "kim_hoer"
+      ]
+    },
+    {
+      "b": "ADHS-Verdacht",
+      "k": "befund",
+      "r": [
+        "entw"
+      ],
+      "u": [
+        "Verdacht auf ADHS",
+        "ADS",
+        "Zappelphilipp"
+      ],
+      "a": [
+        "V. a. ADHS"
+      ],
+      "q": [
+        "katalog",
+        "kim_adhs",
+        "awmf_adhs"
+      ]
+    },
+    {
+      "b": "Aufmerksamkeitsdefizit-Hyperaktivitätsstörung",
+      "k": "erkrankung",
+      "r": [
+        "entw"
+      ],
+      "u": [
+        "ADHS",
+        "ADS",
+        "hyperaktiv"
+      ],
+      "a": [
+        "ADHS",
+        "ADS"
+      ],
+      "q": [
+        "kim_adhs",
+        "awmf_adhs"
+      ]
+    },
+    {
+      "b": "Konzentrationsstörung",
+      "k": "symptom",
+      "r": [
+        "entw"
+      ],
+      "u": [
+        "kann sich nicht konzentrieren",
+        "unaufmerksam in der Schule"
+      ],
+      "q": [
+        "kim_konzentration"
+      ]
+    },
+    {
+      "b": "Schlafstörungen bei Kindern",
+      "k": "erkrankung",
+      "r": [
+        "entw"
+      ],
+      "u": [
+        "schläft nicht durch",
+        "Einschlafprobleme",
+        "wacht nachts auf",
+        "Schlafprobleme"
+      ],
+      "q": [
+        "katalog",
+        "kim_schlaf"
+      ]
+    },
+    {
+      "b": "Enuresis",
+      "k": "erkrankung",
+      "r": [
+        "entw"
+      ],
+      "u": [
+        "Einnässen",
+        "Bettnässen",
+        "macht ins Bett",
+        "nachts nass"
+      ],
+      "q": [
+        "katalog",
+        "kim_einnaessen"
+      ]
+    },
+    {
+      "b": "Enkopresis",
+      "k": "erkrankung",
+      "r": [
+        "entw"
+      ],
+      "u": [
+        "Einkoten",
+        "macht in die Hose"
+      ],
+      "q": [
+        "katalog",
+        "kim_einkoten"
+      ]
+    },
+    {
+      "b": "Klingelhose",
+      "k": "instrument",
+      "r": [
+        "entw"
+      ],
+      "u": [
+        "Weckapparat",
+        "Klingelmatte",
+        "Alarmsystem"
+      ],
+      "q": [
+        "kim_einnaessen"
+      ]
+    },
+    {
+      "b": "Miktionsprotokoll",
+      "k": "diagnostik",
+      "r": [
+        "entw"
+      ],
+      "u": [
+        "Trink- und Pipi-Protokoll",
+        "Blasentagebuch"
+      ],
+      "q": [
+        "kim_einnaessen"
+      ]
+    },
+    {
+      "b": "Autismus-Spektrum-Störung",
+      "k": "erkrankung",
+      "r": [
+        "entw"
+      ],
+      "u": [
+        "Autismus",
+        "autistisch"
+      ],
+      "a": [
+        "ASS"
+      ],
+      "q": [
+        "kim_autismus"
+      ]
+    },
+    {
+      "b": "Ticstörung",
+      "k": "erkrankung",
+      "r": [
+        "entw"
+      ],
+      "u": [
+        "Tics",
+        "Tourette",
+        "Blinzeltic"
+      ],
+      "q": [
+        "kim_tourette"
+      ]
+    },
+    {
+      "b": "Umschriebene Entwicklungsstörung",
+      "k": "erkrankung",
+      "r": [
+        "entw"
+      ],
+      "u": [
+        "Entwicklungsverzögerung",
+        "motorische Entwicklungsstörung"
+      ],
+      "a": [
+        "UEMF"
+      ],
+      "q": [
+        "amboss_vorsorge",
+        "doccheck_paed"
+      ]
+    },
+    {
+      "b": "Frühförderung",
+      "k": "behandlung",
+      "r": [
+        "entw"
+      ],
+      "u": [
+        "Frühförderstelle",
+        "Förderung"
+      ],
+      "q": [
+        "kim_vorsorge"
+      ]
+    },
+    {
+      "b": "Sozialpädiatrisches Zentrum",
+      "k": "behandlung",
+      "r": [
+        "entw"
+      ],
+      "u": [
+        "SPZ"
+      ],
+      "a": [
+        "SPZ"
+      ],
+      "q": [
+        "doccheck_paed"
+      ]
+    },
+    {
+      "b": "Ergotherapie",
+      "k": "behandlung",
+      "r": [
+        "entw"
+      ],
+      "u": [
+        "Ergo"
+      ],
+      "q": [
+        "kim_adhs"
+      ]
+    },
+    {
+      "b": "Elterntraining",
+      "k": "behandlung",
+      "r": [
+        "entw"
+      ],
+      "u": [
+        "Elternschulung"
+      ],
+      "q": [
+        "kim_adhs",
+        "awmf_adhs"
+      ]
+    },
+    {
+      "b": "Medienkonsum",
+      "k": "befund",
+      "r": [
+        "entw",
+        "vorsorge"
+      ],
+      "u": [
+        "Bildschirmzeit",
+        "Handyzeit"
+      ],
+      "q": [
+        "kim_u9",
+        "kim_j1"
+      ]
+    },
+    {
+      "b": "Trotzphase",
+      "k": "physiologie",
+      "r": [
+        "entw"
+      ],
+      "u": [
+        "Autonomiephase",
+        "Wutanfälle"
+      ],
+      "q": [
+        "kim_u7"
+      ]
+    },
+    {
+      "b": "Sauberkeitsentwicklung",
+      "k": "physiologie",
+      "r": [
+        "entw"
+      ],
+      "u": [
+        "trocken werden",
+        "Windel weglassen",
+        "Töpfchen"
+      ],
+      "q": [
+        "kim_einnaessen"
+      ]
+    },
+    {
+      "b": "Blutabnahme",
+      "k": "diagnostik",
+      "r": [
+        "labor"
+      ],
+      "u": [
+        "Blut abnehmen",
+        "Piks in die Vene",
+        "Blutentnahme"
+      ],
+      "a": [
+        "BE"
+      ],
+      "q": [
+        "katalog",
+        "doccheck_paed"
+      ]
+    },
+    {
+      "b": "Kapilläre Blutentnahme",
+      "k": "diagnostik",
+      "r": [
+        "labor"
+      ],
+      "u": [
+        "Blut aus dem Finger",
+        "Fersenblut",
+        "Piks in den Finger"
+      ],
+      "q": [
+        "amboss_vorsorge",
+        "doccheck_paed"
+      ]
+    },
+    {
+      "b": "Betäubungspflaster",
+      "k": "material",
+      "r": [
+        "labor"
+      ],
+      "u": [
+        "Emla-Pflaster",
+        "Betäubungscreme"
+      ],
+      "a": [
+        "EMLA"
+      ],
+      "q": [
+        "doccheck_pharma"
+      ]
+    },
+    {
+      "b": "C-reaktives Protein",
+      "k": "diagnostik",
+      "r": [
+        "labor",
+        "akut"
+      ],
+      "u": [
+        "CRP",
+        "Entzündungswert"
+      ],
+      "a": [
+        "CRP"
+      ],
+      "q": [
+        "doccheck_paed",
+        "kim_pneumonie"
+      ]
+    },
+    {
+      "b": "Blutbild",
+      "k": "diagnostik",
+      "r": [
+        "labor"
+      ],
+      "u": [
+        "kleines Blutbild",
+        "großes Blutbild",
+        "Differenzialblutbild"
+      ],
+      "a": [
+        "BB",
+        "Diff-BB"
+      ],
+      "q": [
+        "doccheck_paed"
+      ]
+    },
+    {
+      "b": "EEG bei Kindern",
+      "k": "diagnostik",
+      "r": [
+        "labor",
+        "entw"
+      ],
+      "u": [
+        "EEG",
+        "Hirnstrommessung",
+        "Kappe mit Elektroden"
+      ],
+      "a": [
+        "EEG"
+      ],
+      "q": [
+        "katalog",
+        "kim_epilepsie"
+      ]
+    },
+    {
+      "b": "Laborbefund-Besprechung",
+      "k": "behandlung",
+      "r": [
+        "labor"
+      ],
+      "u": [
+        "Befundbesprechung",
+        "Werte besprechen",
+        "Laborwerte"
+      ],
+      "q": [
+        "katalog",
+        "doccheck_paed"
+      ]
+    },
+    {
+      "b": "Ultraschall",
+      "k": "diagnostik",
+      "r": [
+        "labor"
+      ],
+      "u": [
+        "Sonografie",
+        "Schall"
+      ],
+      "a": [
+        "Sono"
+      ],
+      "q": [
+        "kim_huefte",
+        "kim_blinddarm"
+      ]
+    },
+    {
+      "b": "Schweißtest",
+      "k": "diagnostik",
+      "r": [
+        "labor"
+      ],
+      "u": [
+        "Mukoviszidose-Test"
+      ],
+      "q": [
+        "doccheck_paed"
+      ]
+    },
+    {
+      "b": "Zöliakie-Antikörper",
+      "k": "diagnostik",
+      "r": [
+        "labor"
+      ],
+      "u": [
+        "Zöliakietest",
+        "Transglutaminase-Antikörper"
+      ],
+      "a": [
+        "tTG-IgA"
+      ],
+      "q": [
+        "kim_zoeliakie"
+      ]
+    },
+    {
+      "b": "Schilddrüsenwerte",
+      "k": "diagnostik",
+      "r": [
+        "labor"
+      ],
+      "u": [
+        "TSH",
+        "Schilddrüse"
+      ],
+      "a": [
+        "TSH",
+        "fT4"
+      ],
+      "q": [
+        "kim_hypothyreose"
+      ]
+    },
+    {
+      "b": "Cholesterin",
+      "k": "diagnostik",
+      "r": [
+        "labor",
+        "vorsorge"
+      ],
+      "u": [
+        "Blutfette"
+      ],
+      "a": [
+        "LDL",
+        "HDL"
+      ],
+      "q": [
+        "amboss_vorsorge"
+      ]
+    },
+    {
+      "b": "Blutzucker",
+      "k": "diagnostik",
+      "r": [
+        "labor",
+        "chronisch"
+      ],
+      "u": [
+        "Zucker messen",
+        "BZ",
+        "HbA1c"
+      ],
+      "a": [
+        "BZ",
+        "HbA1c"
+      ],
+      "q": [
+        "kim_diabetes"
+      ]
+    },
+    {
+      "b": "Stuhlprobe",
+      "k": "diagnostik",
+      "r": [
+        "labor",
+        "akut"
+      ],
+      "u": [
+        "Stuhluntersuchung"
+      ],
+      "q": [
+        "kim_durchfall",
+        "kim_wuermer"
+      ]
+    },
+    {
+      "b": "Tesafilm-Abklatsch",
+      "k": "diagnostik",
+      "r": [
+        "labor"
+      ],
+      "u": [
+        "Klebestreifentest",
+        "Wurmtest"
+      ],
+      "q": [
+        "kim_wuermer"
+      ]
+    },
+    {
+      "b": "Attest für Schule oder Kita",
+      "k": "behandlung",
+      "r": [
+        "attest"
+      ],
+      "u": [
+        "Attest",
+        "Bescheinigung",
+        "Kita-Attest",
+        "Schulattest",
+        "Entschuldigung"
+      ],
+      "q": [
+        "katalog",
+        "doccheck_paed"
+      ]
+    },
+    {
+      "b": "Sporttauglichkeitsuntersuchung",
+      "k": "diagnostik",
+      "r": [
+        "attest"
+      ],
+      "u": [
+        "Sportattest",
+        "Sporttauglichkeit",
+        "Bescheinigung für den Sportverein"
+      ],
+      "q": [
+        "katalog",
+        "kim_j1"
+      ]
+    },
+    {
+      "b": "Kinderkrankengeld-Bescheinigung",
+      "k": "behandlung",
+      "r": [
+        "attest"
+      ],
+      "u": [
+        "Kinderkrank",
+        "Kind-krank-Schein",
+        "Bescheinigung für den Arbeitgeber"
+      ],
+      "q": [
+        "doccheck_paed"
+      ]
+    },
+    {
+      "b": "Sportbefreiung",
+      "k": "behandlung",
+      "r": [
+        "attest"
+      ],
+      "u": [
+        "vom Sport befreit",
+        "Sportunterricht befreit"
+      ],
+      "q": [
+        "doccheck_paed"
+      ]
+    },
+    {
+      "b": "Bescheinigung zur Medikamentengabe in der Kita",
+      "k": "behandlung",
+      "r": [
+        "attest",
+        "allergie"
+      ],
+      "u": [
+        "Medikamentenplan für die Kita",
+        "Notfallplan Kita"
+      ],
+      "q": [
+        "kim_nahrung",
+        "kim_insekt"
+      ]
+    },
+    {
+      "b": "Jugendarbeitsschutzuntersuchung",
+      "k": "diagnostik",
+      "r": [
+        "attest",
+        "chronisch"
+      ],
+      "u": [
+        "Untersuchung vor der Ausbildung",
+        "J-Untersuchung für den Job"
+      ],
+      "a": [
+        "JArbSchG"
+      ],
+      "q": [
+        "doccheck_paed"
+      ]
+    },
+    {
+      "b": "Adipositas",
+      "k": "erkrankung",
+      "r": [
+        "chronisch"
+      ],
+      "u": [
+        "Übergewicht",
+        "zu dick",
+        "Fettleibigkeit"
+      ],
+      "q": [
+        "kim_adipositas"
+      ]
+    },
+    {
+      "b": "Kleinwuchs",
+      "k": "erkrankung",
+      "r": [
+        "chronisch"
+      ],
+      "u": [
+        "zu klein",
+        "wächst nicht richtig",
+        "Wachstumsstörung"
+      ],
+      "q": [
+        "kim_kleinwuchs"
+      ]
+    },
+    {
+      "b": "Diabetes mellitus Typ 1",
+      "k": "erkrankung",
+      "r": [
+        "chronisch"
+      ],
+      "u": [
+        "Zucker",
+        "Zuckerkrankheit",
+        "Typ-1-Diabetes"
+      ],
+      "a": [
+        "T1D"
+      ],
+      "q": [
+        "kim_diabetes"
+      ]
+    },
+    {
+      "b": "Hypothyreose",
+      "k": "erkrankung",
+      "r": [
+        "chronisch"
+      ],
+      "u": [
+        "Schilddrüsenunterfunktion"
+      ],
+      "q": [
+        "kim_hypothyreose"
+      ]
+    },
+    {
+      "b": "Epilepsie im Kindesalter",
+      "k": "erkrankung",
+      "r": [
+        "chronisch",
+        "entw"
+      ],
+      "u": [
+        "Epilepsie",
+        "Krampfanfälle",
+        "Absencen"
+      ],
+      "q": [
+        "kim_epilepsie"
+      ]
+    },
+    {
+      "b": "Zöliakie",
+      "k": "erkrankung",
+      "r": [
+        "chronisch"
+      ],
+      "u": [
+        "Glutenunverträglichkeit",
+        "Sprue"
+      ],
+      "q": [
+        "kim_zoeliakie"
+      ]
+    },
+    {
+      "b": "Akne",
+      "k": "erkrankung",
+      "r": [
+        "chronisch"
+      ],
+      "u": [
+        "Pickel",
+        "Mitesser"
+      ],
+      "q": [
+        "kim_akne"
+      ]
+    },
+    {
+      "b": "Depression bei Jugendlichen",
+      "k": "erkrankung",
+      "r": [
+        "chronisch"
+      ],
+      "u": [
+        "traurig",
+        "zieht sich zurück"
+      ],
+      "q": [
+        "kim_depression"
+      ]
+    },
+    {
+      "b": "Magersucht",
+      "k": "erkrankung",
+      "r": [
+        "chronisch"
+      ],
+      "u": [
+        "Anorexie",
+        "isst nichts mehr"
+      ],
+      "q": [
+        "kim_magersucht"
+      ]
+    },
+    {
+      "b": "Skoliose",
+      "k": "erkrankung",
+      "r": [
+        "chronisch"
+      ],
+      "u": [
+        "Wirbelsäulenverkrümmung",
+        "schiefer Rücken"
+      ],
+      "q": [
+        "kim_skoliose"
+      ]
+    },
+    {
+      "b": "Angeborener Herzfehler",
+      "k": "erkrankung",
+      "r": [
+        "chronisch"
+      ],
+      "u": [
+        "Herzfehler",
+        "Loch im Herzen"
+      ],
+      "a": [
+        "ASD",
+        "VSD"
+      ],
+      "q": [
+        "kim_herzfehler"
+      ]
+    },
+    {
+      "b": "Herzgeräusch",
+      "k": "befund",
+      "r": [
+        "chronisch",
+        "vorsorge"
+      ],
+      "u": [
+        "Geräusch am Herzen",
+        "akzidentelles Herzgeräusch"
+      ],
+      "q": [
+        "kim_herzfehler"
+      ]
+    },
+    {
+      "b": "Arterielle Hypertonie im Kindesalter",
+      "k": "erkrankung",
+      "r": [
+        "chronisch"
+      ],
+      "u": [
+        "Bluthochdruck"
+      ],
+      "q": [
+        "kim_bluthochdruck"
+      ]
+    },
+    {
+      "b": "Pubertät",
+      "k": "physiologie",
+      "r": [
+        "chronisch",
+        "vorsorge"
+      ],
+      "u": [
+        "Pubertät",
+        "Wachstumsschub",
+        "Stimmbruch"
+      ],
+      "q": [
+        "kim_j1",
+        "kim_u11"
+      ]
+    },
+    {
+      "b": "Menarche",
+      "k": "physiologie",
+      "r": [
+        "chronisch"
+      ],
+      "u": [
+        "erste Periode",
+        "erste Regel"
+      ],
+      "q": [
+        "kim_j1"
+      ]
+    },
+    {
+      "b": "Paracetamol",
+      "k": "medikament",
+      "r": [
+        "akut"
+      ],
+      "u": [
+        "ben-u-ron",
+        "Fiebersaft",
+        "Fieberzäpfchen",
+        "Zäpfchen"
+      ],
+      "q": [
+        "kim_fieber",
+        "doccheck_pharma"
+      ]
+    },
+    {
+      "b": "Ibuprofen",
+      "k": "medikament",
+      "r": [
+        "akut"
+      ],
+      "u": [
+        "Nurofen",
+        "Ibu-Saft",
+        "Fiebersaft",
+        "Dolormin für Kinder"
+      ],
+      "q": [
+        "kim_fieber",
+        "doccheck_pharma"
+      ]
+    },
+    {
+      "b": "Fiebersenkende Mittel",
+      "k": "medikament",
+      "r": [
+        "akut"
+      ],
+      "u": [
+        "Fiebermittel",
+        "Fiebersaft",
+        "Zäpfchen"
+      ],
+      "q": [
+        "kim_fieber",
+        "gb_fieber_kinder"
+      ]
+    },
+    {
+      "b": "Amoxicillin",
+      "k": "medikament",
+      "r": [
+        "akut"
+      ],
+      "u": [
+        "Antibiotikum",
+        "Antibiotikasaft",
+        "Amoxi"
+      ],
+      "q": [
+        "kim_otitis",
+        "doccheck_pharma"
+      ]
+    },
+    {
+      "b": "Penicillin V",
+      "k": "medikament",
+      "r": [
+        "akut",
+        "kinderkr"
+      ],
+      "u": [
+        "Penicillin",
+        "InfectoCillin",
+        "Antibiotikum"
+      ],
+      "q": [
+        "kim_scharlach",
+        "doccheck_pharma"
+      ]
+    },
+    {
+      "b": "Cefuroxim",
+      "k": "medikament",
+      "r": [
+        "akut"
+      ],
+      "u": [
+        "Antibiotikum",
+        "Cephalosporin"
+      ],
+      "q": [
+        "doccheck_pharma"
+      ]
+    },
+    {
+      "b": "Azithromycin",
+      "k": "medikament",
+      "r": [
+        "akut"
+      ],
+      "u": [
+        "Antibiotikum",
+        "Makrolid"
+      ],
+      "q": [
+        "kim_keuchhusten",
+        "doccheck_pharma"
+      ]
+    },
+    {
+      "b": "Antibiotika",
+      "k": "medikament",
+      "r": [
+        "akut"
+      ],
+      "u": [
+        "Antibiotikum",
+        "Antibiotikasaft"
+      ],
+      "a": [
+        "AB"
+      ],
+      "q": [
+        "kim_otitis",
+        "kim_scharlach"
+      ]
+    },
+    {
+      "b": "Prednison-Zäpfchen",
+      "k": "medikament",
+      "r": [
+        "akut"
+      ],
+      "u": [
+        "Kortisonzäpfchen",
+        "Rectodelt"
+      ],
+      "q": [
+        "kim_pseudokrupp"
+      ]
+    },
+    {
+      "b": "Dexamethason-Saft",
+      "k": "medikament",
+      "r": [
+        "akut"
+      ],
+      "u": [
+        "Kortisonsaft",
+        "InfectoDexaKrupp"
+      ],
+      "q": [
+        "kim_pseudokrupp"
+      ]
+    },
+    {
+      "b": "Xylometazolin",
+      "k": "medikament",
+      "r": [
+        "akut"
+      ],
+      "u": [
+        "abschwellendes Nasenspray",
+        "Nasentropfen",
+        "Otriven",
+        "Olynth",
+        "Nasic"
+      ],
+      "q": [
+        "kim_erkaeltung",
+        "kim_otitis"
+      ]
+    },
+    {
+      "b": "Kochsalz-Nasentropfen",
+      "k": "medikament",
+      "r": [
+        "akut"
+      ],
+      "u": [
+        "Kochsalzlösung",
+        "Meerwasser-Nasenspray"
+      ],
+      "a": [
+        "NaCl"
+      ],
+      "q": [
+        "kim_erkaeltung"
+      ]
+    },
+    {
+      "b": "Orale Rehydratationslösung",
+      "k": "medikament",
+      "r": [
+        "akut"
+      ],
+      "u": [
+        "Elektrolytlösung",
+        "Oralpädon",
+        "Elotrans",
+        "Trinklösung"
+      ],
+      "a": [
+        "ORS"
+      ],
+      "q": [
+        "kim_durchfall",
+        "kim_rota"
+      ]
+    },
+    {
+      "b": "Ondansetron",
+      "k": "medikament",
+      "r": [
+        "akut"
+      ],
+      "u": [
+        "Mittel gegen Erbrechen",
+        "Zofran"
+      ],
+      "q": [
+        "doccheck_pharma"
+      ]
+    },
+    {
+      "b": "Macrogol",
+      "k": "medikament",
+      "r": [
+        "akut",
+        "entw"
+      ],
+      "u": [
+        "Movicol Junior",
+        "Abführmittel",
+        "Kinderlax"
+      ],
+      "q": [
+        "kim_verstopfung"
+      ]
+    },
+    {
+      "b": "Salbutamol",
+      "k": "medikament",
+      "r": [
+        "allergie"
+      ],
+      "u": [
+        "Notfallspray",
+        "Asthmaspray",
+        "Sultanol",
+        "Bedarfsspray",
+        "Reliever"
+      ],
+      "a": [
+        "SABA"
+      ],
+      "q": [
+        "kim_asthma"
+      ]
+    },
+    {
+      "b": "Inhalative Kortikosteroide",
+      "k": "medikament",
+      "r": [
+        "allergie"
+      ],
+      "u": [
+        "Kortisonspray",
+        "Dauerspray",
+        "Controller"
+      ],
+      "a": [
+        "ICS"
+      ],
+      "q": [
+        "kim_asthma"
+      ]
+    },
+    {
+      "b": "Budesonid",
+      "k": "medikament",
+      "r": [
+        "allergie",
+        "akut"
+      ],
+      "u": [
+        "Pulmicort",
+        "Kortison zum Inhalieren"
+      ],
+      "q": [
+        "kim_asthma",
+        "kim_pseudokrupp"
+      ]
+    },
+    {
+      "b": "Fluticason",
+      "k": "medikament",
+      "r": [
+        "allergie"
+      ],
+      "u": [
+        "Flutide",
+        "Kortisonspray"
+      ],
+      "q": [
+        "kim_asthma"
+      ]
+    },
+    {
+      "b": "Montelukast",
+      "k": "medikament",
+      "r": [
+        "allergie"
+      ],
+      "u": [
+        "Singulair",
+        "Asthma-Kautablette"
+      ],
+      "q": [
+        "kim_asthma"
+      ]
+    },
+    {
+      "b": "Cetirizin",
+      "k": "medikament",
+      "r": [
+        "allergie"
+      ],
+      "u": [
+        "Antihistaminikum",
+        "Allergietablette",
+        "Allergietropfen",
+        "Zyrtec"
+      ],
+      "q": [
+        "kim_heuschnupfen"
+      ]
+    },
+    {
+      "b": "Dimetinden",
+      "k": "medikament",
+      "r": [
+        "allergie",
+        "kinderkr"
+      ],
+      "u": [
+        "Fenistil",
+        "Fenistil-Tropfen",
+        "Juckreiztropfen"
+      ],
+      "q": [
+        "kim_windpocken",
+        "doccheck_pharma"
+      ]
+    },
+    {
+      "b": "Desloratadin",
+      "k": "medikament",
+      "r": [
+        "allergie"
+      ],
+      "u": [
+        "Aerius",
+        "Antihistaminikum"
+      ],
+      "q": [
+        "kim_heuschnupfen"
+      ]
+    },
+    {
+      "b": "Topische Kortikosteroide",
+      "k": "medikament",
+      "r": [
+        "allergie"
+      ],
+      "u": [
+        "Kortisoncreme",
+        "Hydrocortison-Creme"
+      ],
+      "q": [
+        "kim_neurodermitis"
+      ]
+    },
+    {
+      "b": "Tacrolimus-Salbe",
+      "k": "medikament",
+      "r": [
+        "allergie"
+      ],
+      "u": [
+        "Protopic"
+      ],
+      "q": [
+        "kim_neurodermitis"
+      ]
+    },
+    {
+      "b": "Pimecrolimus",
+      "k": "medikament",
+      "r": [
+        "allergie"
+      ],
+      "u": [
+        "Elidel"
+      ],
+      "q": [
+        "kim_neurodermitis"
+      ]
+    },
+    {
+      "b": "Dupilumab",
+      "k": "medikament",
+      "r": [
+        "allergie"
+      ],
+      "u": [
+        "Dupixent",
+        "Neurodermitis-Spritze"
+      ],
+      "q": [
+        "kim_neurodermitis"
+      ]
+    },
+    {
+      "b": "Adrenalin",
+      "k": "medikament",
+      "r": [
+        "allergie"
+      ],
+      "u": [
+        "Epinephrin",
+        "Fastjekt",
+        "Jext",
+        "Emerade",
+        "Anapen"
+      ],
+      "q": [
+        "kim_insekt",
+        "kim_nahrung"
+      ]
+    },
+    {
+      "b": "Dimeticon gegen Läuse",
+      "k": "medikament",
+      "r": [
+        "kinderkr"
+      ],
+      "u": [
+        "Läusemittel",
+        "Nyda",
+        "Läuseshampoo"
+      ],
+      "q": [
+        "kim_laeuse"
+      ]
+    },
+    {
+      "b": "Permethrin",
+      "k": "medikament",
+      "r": [
+        "kinderkr"
+      ],
+      "u": [
+        "InfectoScab",
+        "Krätzecreme",
+        "InfectoPedicul"
+      ],
+      "q": [
+        "kim_kraetze",
+        "kim_laeuse"
+      ]
+    },
+    {
+      "b": "Mebendazol",
+      "k": "medikament",
+      "r": [
+        "kinderkr"
+      ],
+      "u": [
+        "Vermox",
+        "Wurmkur"
+      ],
+      "q": [
+        "kim_wuermer"
+      ]
+    },
+    {
+      "b": "Nystatin",
+      "k": "medikament",
+      "r": [
+        "neugeb"
+      ],
+      "u": [
+        "Mundgel gegen Soor",
+        "Pilzsalbe",
+        "Multilind",
+        "Moronal"
+      ],
+      "q": [
+        "kim_mundsoor",
+        "kim_windel"
+      ]
+    },
+    {
+      "b": "Zinkpaste",
+      "k": "medikament",
+      "r": [
+        "neugeb"
+      ],
+      "u": [
+        "Wundschutzcreme",
+        "Zinksalbe",
+        "Penatencreme"
+      ],
+      "q": [
+        "kim_windel"
+      ]
+    },
+    {
+      "b": "Aciclovir",
+      "k": "medikament",
+      "r": [
+        "kinderkr"
+      ],
+      "u": [
+        "Zovirax",
+        "Herpescreme"
+      ],
+      "q": [
+        "kim_herpes"
+      ]
+    },
+    {
+      "b": "Desmopressin",
+      "k": "medikament",
+      "r": [
+        "entw"
+      ],
+      "u": [
+        "Minirin",
+        "Nasenspray gegen Bettnässen",
+        "Tablette gegen Einnässen"
+      ],
+      "q": [
+        "kim_einnaessen"
+      ]
+    },
+    {
+      "b": "Methylphenidat",
+      "k": "medikament",
+      "r": [
+        "entw"
+      ],
+      "u": [
+        "Ritalin",
+        "Medikinet",
+        "Concerta",
+        "Equasym"
+      ],
+      "a": [
+        "MPH"
+      ],
+      "q": [
+        "awmf_adhs",
+        "kim_adhs"
+      ]
+    },
+    {
+      "b": "Lisdexamfetamin",
+      "k": "medikament",
+      "r": [
+        "entw"
+      ],
+      "u": [
+        "Elvanse"
+      ],
+      "q": [
+        "awmf_adhs"
+      ]
+    },
+    {
+      "b": "Atomoxetin",
+      "k": "medikament",
+      "r": [
+        "entw"
+      ],
+      "u": [
+        "Strattera"
+      ],
+      "q": [
+        "awmf_adhs"
+      ]
+    },
+    {
+      "b": "Guanfacin",
+      "k": "medikament",
+      "r": [
+        "entw"
+      ],
+      "u": [
+        "Intuniv"
+      ],
+      "q": [
+        "awmf_adhs"
+      ]
+    },
+    {
+      "b": "Melatonin für Kinder",
+      "k": "medikament",
+      "r": [
+        "entw"
+      ],
+      "u": [
+        "Slenyto",
+        "Schlafhormon"
+      ],
+      "q": [
+        "kim_schlaf"
+      ]
+    },
+    {
+      "b": "Colecalciferol",
+      "k": "medikament",
+      "r": [
+        "neugeb"
+      ],
+      "u": [
+        "Vitamin D",
+        "Vigantoletten",
+        "Vitamin-D-Tablette"
+      ],
+      "a": [
+        "Vit. D3"
+      ],
+      "q": [
+        "kim_u2"
+      ]
+    },
+    {
+      "b": "Phytomenadion",
+      "k": "medikament",
+      "r": [
+        "neugeb"
+      ],
+      "u": [
+        "Vitamin K",
+        "Konakion"
+      ],
+      "a": [
+        "Vit. K"
+      ],
+      "q": [
+        "kim_u2"
+      ]
+    },
+    {
+      "b": "Natriumfluorid",
+      "k": "medikament",
+      "r": [
+        "neugeb"
+      ],
+      "u": [
+        "Fluortablette",
+        "Zymafluor"
+      ],
+      "q": [
+        "kim_u2"
+      ]
+    },
+    {
+      "b": "Mittelohr",
+      "k": "anatomie",
+      "r": [
+        "akut"
+      ],
+      "u": [
+        "Paukenhöhle",
+        "hinter dem Trommelfell"
+      ],
+      "q": [
+        "kim_otitis"
+      ]
+    },
+    {
+      "b": "Rachenmandeln",
+      "k": "anatomie",
+      "r": [
+        "akut"
+      ],
+      "u": [
+        "Polypen",
+        "Adenoide",
+        "Wucherungen"
+      ],
+      "q": [
+        "kim_otitis",
+        "kim_angina"
+      ]
+    },
+    {
+      "b": "Gaumenmandeln",
+      "k": "anatomie",
+      "r": [
+        "akut"
+      ],
+      "u": [
+        "Mandeln",
+        "Tonsillen"
+      ],
+      "q": [
+        "kim_angina"
+      ]
+    },
+    {
+      "b": "Lymphknoten",
+      "k": "anatomie",
+      "r": [
+        "akut"
+      ],
+      "u": [
+        "Drüsen",
+        "geschwollene Drüsen",
+        "Lymphknoten am Hals"
+      ],
+      "a": [
+        "LK"
+      ],
+      "q": [
+        "kim_pfeiffer",
+        "kim_angina"
+      ]
+    },
+    {
+      "b": "Kindergarten und Gemeinschaftseinrichtung",
+      "k": "abkuerzung",
+      "r": [
+        "attest"
+      ],
+      "u": [
+        "Kita",
+        "Krippe",
+        "Tagesmutter"
+      ],
+      "a": [
+        "Kita"
+      ],
+      "q": [
+        "kim_masern"
+      ]
+    },
+    {
+      "b": "Säugling",
+      "k": "abkuerzung",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "Baby",
+        "Säugling"
+      ],
+      "a": [
+        "Sgl."
+      ],
+      "q": [
+        "doccheck_paed"
+      ]
+    },
+    {
+      "b": "Kleinkind",
+      "k": "abkuerzung",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "Kleinkind"
+      ],
+      "a": [
+        "KK"
+      ],
+      "q": [
+        "doccheck_paed"
+      ]
+    },
+    {
+      "b": "Lebensmonat",
+      "k": "abkuerzung",
+      "r": [
+        "allg",
+        "vorsorge"
+      ],
+      "u": [
+        "Monat"
+      ],
+      "a": [
+        "LM"
+      ],
+      "q": [
+        "amboss_vorsorge"
+      ]
+    },
+    {
+      "b": "Lebensjahr",
+      "k": "abkuerzung",
+      "r": [
+        "allg",
+        "vorsorge"
+      ],
+      "u": [
+        "Jahr"
+      ],
+      "a": [
+        "LJ"
+      ],
+      "q": [
+        "amboss_vorsorge"
+      ]
+    },
+    {
+      "b": "Lebenstag",
+      "k": "abkuerzung",
+      "r": [
+        "neugeb"
+      ],
+      "u": [
+        "Tag nach der Geburt"
+      ],
+      "a": [
+        "LT"
+      ],
+      "q": [
+        "amboss_vorsorge"
+      ]
+    },
+    {
+      "b": "Schwangerschaftswoche",
+      "k": "abkuerzung",
+      "r": [
+        "neugeb"
+      ],
+      "u": [
+        "SSW",
+        "Woche"
+      ],
+      "a": [
+        "SSW"
+      ],
+      "q": [
+        "amboss_stiko"
+      ]
+    },
+    {
+      "b": "Verdacht auf",
+      "k": "abkuerzung",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "Verdacht"
+      ],
+      "a": [
+        "V. a."
+      ],
+      "q": [
+        "doccheck_paed"
+      ]
+    },
+    {
+      "b": "Ohne Befund",
+      "k": "abkuerzung",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "unauffällig",
+        "alles gut"
+      ],
+      "a": [
+        "o. B.",
+        "unauff."
+      ],
+      "q": [
+        "doccheck_paed"
+      ]
+    },
+    {
+      "b": "Allgemeinzustand",
+      "k": "abkuerzung",
+      "r": [
+        "akut"
+      ],
+      "u": [
+        "macht einen guten Eindruck",
+        "fit",
+        "schlapp"
+      ],
+      "a": [
+        "AZ"
+      ],
+      "q": [
+        "doccheck_paed"
+      ]
+    },
+    {
+      "b": "Ernährungszustand",
+      "k": "abkuerzung",
+      "r": [
+        "vorsorge"
+      ],
+      "u": [
+        "gut genährt"
+      ],
+      "a": [
+        "EZ"
+      ],
+      "q": [
+        "doccheck_paed"
+      ]
+    }
+  ],
+  "praxissprache": {
+    "hinweis": "So sprechen Kinder- und Jugendärztinnen und -ärzte im Gespräch und beim Diktat; Eltern benutzen oft Kinder- und Familiensprache. Das Sprachmodell soll beides erkennen.",
+    "regeln": [
+      "Vorsorgen werden als Buchstabe plus Zahl gesprochen: „U sieben a“ = U7a, „J eins“ = J1; „die U“ heißt Vorsorgeuntersuchung, „das gelbe Heft“ ist das Kinderuntersuchungsheft.",
+      "Impfungen werden als Kürzel genannt: „Sechsfach“ (DTaP-IPV-Hib-HepB), „MMR“, „MMRV“, „Pneumo“ (Pneumokokken), „Rota“, „MenB“, „MenACWY“, „HPV“, „Tdap-IPV“; „G1, G2, G3“ = Teildosen der Grundimmunisierung, „A“ = Auffrischung, „N“ = Nachholimpfung.",
+      "Alter wird in Lebenstagen, -wochen, -monaten und -jahren gesagt: „im dritten LM“, „mit elf Monaten“, „5. LJ“.",
+      "Wachstum wird als Perzentile gesagt: „Länge auf der fünfzigsten Perzentile“, „Gewicht unter P drei“.",
+      "Eltern sagen „Pieks“ für Impfung oder Blutabnahme, „Bauchweh“, „Ohrenweh“, „Fiebersaft“, „Zäpfchen“, „Magen-Darm“, „Brechdurchfall“, „wunder Po“, „Rotznase“; das Modell übersetzt in Fachbegriffe, ohne die Elternsprache zu verfälschen.",
+      "Befunde werden kurz diktiert: „Trommelfell rechts gerötet und vorgewölbt“, „Rachen gerötet, Tonsillen belegt“, „Pulmo frei“, „AZ gut“."
+    ],
+    "pruefaelle": [
+      {
+        "gesagt": "U6, Sechsfach und Pneumo als G3, Rota war abgeschlossen",
+        "gemeint": "Vorsorgeuntersuchung U6; dritte Teildosis der Grundimmunisierung mit Sechsfachimpfstoff und Pneumokokken-Impfstoff; Rotavirus-Impfserie bereits abgeschlossen"
+      },
+      {
+        "gesagt": "heute MMR und V getrennt, erste Dosis",
+        "gemeint": "Erste Dosis der Masern-Mumps-Röteln-Impfung und Varizellen-Impfung, an getrennten Stellen gegeben"
+      },
+      {
+        "gesagt": "U3 mit Hüftschall, Graf Typ eins a beidseits",
+        "gemeint": "Vorsorgeuntersuchung U3 mit Hüftsonografie; beide Hüften ausgereift (Typ Ia nach Graf)"
+      },
+      {
+        "gesagt": "Länge auf P fünfzig, Gewicht P fünfundzwanzig, KU altersgerecht",
+        "gemeint": "Körperlänge auf der 50. Perzentile, Gewicht auf der 25. Perzentile, Kopfumfang altersentsprechend"
+      },
+      {
+        "gesagt": "Beyfortus vor der Saison, am besten bei der U2",
+        "gemeint": "RSV-Prophylaxe mit Nirsevimab vor der RSV-Saison, möglichst bei der U2"
+      },
+      {
+        "gesagt": "Trommelfell links gerötet und vorgewölbt, AOM links, erst mal Ibu und abschwellende Nasentropfen",
+        "gemeint": "Akute Mittelohrentzündung links; zunächst Ibuprofen und Xylometazolin-Nasentropfen"
+      },
+      {
+        "gesagt": "bellender Husten, inspiratorischer Stridor, Rectodelt geben",
+        "gemeint": "Pseudokrupp mit Einatemgeräusch; Prednison-Zäpfchen geben"
+      },
+      {
+        "gesagt": "Strep-A positiv, Penicillin zehn Tage, Kita nach vierundzwanzig Stunden Antibiose",
+        "gemeint": "Streptokokken-Schnelltest positiv (Scharlach/Angina), Penicillin V über 10 Tage, Besuch der Kita frühestens 24 Stunden nach Beginn der Antibiotikagabe"
+      },
+      {
+        "gesagt": "die Mama sagt, er hat seit gestern Magen-Darm, alles was reingeht kommt wieder raus",
+        "gemeint": "Gastroenteritis seit gestern mit Erbrechen nach jeder Nahrungs- und Flüssigkeitsaufnahme; auf Dehydratation achten, orale Rehydratationslösung"
+      },
+      {
+        "gesagt": "J1, Tanner drei, RR normal, HPV erste Dosis und MenACWY",
+        "gemeint": "Jugenduntersuchung J1, Pubertätsstadium Tanner 3, Blutdruck normal, erste HPV-Impfung und Meningokokken-ACWY-Impfung"
+      },
+      {
+        "gesagt": "U7a, spricht nur Zweiwortsätze, Logo verordnen, Hörtest",
+        "gemeint": "Vorsorge U7a: Sprachentwicklungsverzögerung (nur Zwei-Wort-Sätze), Logopädie verordnen, Hörprüfung veranlassen"
+      },
+      {
+        "gesagt": "nachts noch nass, Klingelhose probieren, sonst Minirin",
+        "gemeint": "Enuresis nocturna; zunächst apparative Verhaltenstherapie mit Weckapparat, alternativ Desmopressin"
+      },
+      {
+        "gesagt": "Inhalation mit Spacer und Maske, Sultanol bei Bedarf, Kortisonspray morgens und abends",
+        "gemeint": "Inhalation mit Vorschaltkammer und Maske; Salbutamol als Bedarfsspray, inhalatives Kortikosteroid als Dauertherapie zweimal täglich"
+      },
+      {
+        "gesagt": "Pricktest positiv auf Gräser und Birke, Hypo im Herbst besprechen",
+        "gemeint": "Hauttest positiv auf Gräser- und Birkenpollen; spezifische Immuntherapie (Hyposensibilisierung) im Herbst besprechen"
+      },
+      {
+        "gesagt": "Impfpass angeschaut, Tdap-IPV fehlt, nachholen",
+        "gemeint": "Impfpasskontrolle: Auffrischung gegen Tetanus, Diphtherie, Pertussis und Polio fehlt und wird nachgeholt"
+      }
+    ]
+  }
+}

@@ -1,0 +1,5595 @@
+{
+  "specialtyKey": "rheumatologie",
+  "specialtyNameDe": "Rheumatologie",
+  "version": 1,
+  "stand": "2026-12-09",
+  "hinweis": "Erster Stand. Einträge aus den genannten Quellen zusammengestellt; fachliche Durchsicht durch eine Rheumatologin/einen Rheumatologen steht aus. Keine Gebühren, keine Abrechnungsziffern, keine Dosierungen.",
+  "quellen": {
+    "rl_rheuma_therapie_facharzttermin": {
+      "titel": "Deutsche Rheuma-Liga, Facharzttermin",
+      "url": "https://www.rheuma-liga.de/rheuma/therapie/facharzttermin"
+    },
+    "katalog": {
+      "titel": "Pickadoc Fachkatalog Rheumatologie (Besuchsgründe)",
+      "url": "docgendaweb/functions/src/data/landingpages-catalog/rheumatologie.json"
+    },
+    "dc_arthralgie": {
+      "titel": "DocCheck Flexikon, Arthralgie",
+      "url": "https://flexikon.doccheck.com/de/Arthralgie"
+    },
+    "rl_rheuma_ist_es_rheuma_rheuma_hand": {
+      "titel": "Deutsche Rheuma-Liga, Was Ihre Hände über Rheuma verraten",
+      "url": "https://www.rheuma-liga.de/rheuma/ist-es-rheuma/rheuma-hand"
+    },
+    "rl_rheuma_krankheitsbilder_morbus_bechterew": {
+      "titel": "Deutsche Rheuma-Liga, Morbus Bechterew",
+      "url": "https://www.rheuma-liga.de/rheuma/krankheitsbilder/morbus-bechterew"
+    },
+    "dc_polyarthritis": {
+      "titel": "DocCheck Flexikon, Polyarthritis",
+      "url": "https://flexikon.doccheck.com/de/Polyarthritis"
+    },
+    "rl_rheuma_krankheitsbilder_gicht": {
+      "titel": "Deutsche Rheuma-Liga, Gicht – Symptome, Ursachen, Therapie",
+      "url": "https://www.rheuma-liga.de/rheuma/krankheitsbilder/gicht"
+    },
+    "rl_rheuma_therapie_medikamententherapie_basismedikamente_biologika": {
+      "titel": "Deutsche Rheuma-Liga, Biologika",
+      "url": "https://www.rheuma-liga.de/rheuma/therapie/medikamententherapie/basismedikamente/biologika"
+    },
+    "dc_gelenkpunktion": {
+      "titel": "DocCheck Flexikon, Gelenkpunktion",
+      "url": "https://flexikon.doccheck.com/de/Gelenkpunktion"
+    },
+    "dc_intraartikulaere_injektion": {
+      "titel": "DocCheck Flexikon, Intraartikuläre Injektion",
+      "url": "https://flexikon.doccheck.com/de/Intraartikul%C3%A4re_Injektion"
+    },
+    "dc_hyaluronsaeure": {
+      "titel": "DocCheck Flexikon, Hyaluronsäure",
+      "url": "https://flexikon.doccheck.com/de/Hyalurons%C3%A4ure"
+    },
+    "dc_arthrosonographie": {
+      "titel": "DocCheck Flexikon, Arthrosonografie",
+      "url": "https://flexikon.doccheck.com/de/Arthrosonographie"
+    },
+    "dc_kapillarmikroskopie": {
+      "titel": "DocCheck Flexikon, Kapillarmikroskopie",
+      "url": "https://flexikon.doccheck.com/de/Kapillarmikroskopie"
+    },
+    "rl_rheuma_krankheitsbilder_osteoporose": {
+      "titel": "Deutsche Rheuma-Liga, Osteoporose: Symptome, Ursachen, Therapie",
+      "url": "https://www.rheuma-liga.de/rheuma/krankheitsbilder/osteoporose"
+    },
+    "dc_dxa": {
+      "titel": "DocCheck Flexikon, Dual-Röntgen-Absorptiometrie",
+      "url": "https://flexikon.doccheck.com/de/DXA"
+    },
+    "rl_rheuma_krankheitsbilder_osteoporose_knochendichtemessung": {
+      "titel": "Deutsche Rheuma-Liga, Knochendichtemessung",
+      "url": "https://www.rheuma-liga.de/rheuma/krankheitsbilder/osteoporose/knochendichtemessung"
+    },
+    "rl_rheuma_krankheitsbilder_vaskulitis": {
+      "titel": "Deutsche Rheuma-Liga, Vaskulitis",
+      "url": "https://www.rheuma-liga.de/rheuma/krankheitsbilder/vaskulitis"
+    },
+    "rl_rheuma_krankheitsbilder_kollagenosen": {
+      "titel": "Deutsche Rheuma-Liga, Kollagenosen",
+      "url": "https://www.rheuma-liga.de/rheuma/krankheitsbilder/kollagenosen"
+    },
+    "rl_rheuma_krankheitsbilder_fibromyalgie": {
+      "titel": "Deutsche Rheuma-Liga, Fibromyalgie: Ursachen, Symptome, Therapie",
+      "url": "https://www.rheuma-liga.de/rheuma/krankheitsbilder/fibromyalgie"
+    },
+    "rl_rheuma_therapie_medikamententherapie_basismedikamente_zielgerichtete_synthetische_basismedikamente": {
+      "titel": "Deutsche Rheuma-Liga, Zielgerichtete, synthetische Basismedikamente",
+      "url": "https://www.rheuma-liga.de/rheuma/therapie/medikamententherapie/basismedikamente/zielgerichtete-synthetische-basismedikamente"
+    },
+    "dc_rheumatoide_arthritis": {
+      "titel": "DocCheck Flexikon, Rheumatoide Arthritis",
+      "url": "https://flexikon.doccheck.com/de/Rheumatoide_Arthritis"
+    },
+    "ll_ra": {
+      "titel": "DGRh, S2e-Leitlinie Therapie der rheumatoiden Arthritis mit krankheitsmodifizierenden Medikamenten (Z Rheumatol 2018; 77 Suppl 2)",
+      "url": "https://link.springer.com/content/pdf/10.1007/s00393-018-0481-y.pdf"
+    },
+    "rl_rheuma_krankheitsbilder_rheumatoide_arthritis": {
+      "titel": "Deutsche Rheuma-Liga, Rheumatoide Arthritis – Symptome, Ursachen, Therapie",
+      "url": "https://www.rheuma-liga.de/rheuma/krankheitsbilder/rheumatoide-arthritis"
+    },
+    "gb_rheumatoide_arthritis": {
+      "titel": "gesund.bund.de, Rheumatoide Arthritis: Ursachen und Therapie",
+      "url": "https://gesund.bund.de/rheumatoide-arthritis"
+    },
+    "dc_psoriasis_arthritis": {
+      "titel": "DocCheck Flexikon, Psoriasisarthritis",
+      "url": "https://flexikon.doccheck.com/de/Psoriasis-Arthritis"
+    },
+    "rl_rheuma_krankheitsbilder_psoriasis_arthritis": {
+      "titel": "Deutsche Rheuma-Liga, Psoriasis-Arthritis",
+      "url": "https://www.rheuma-liga.de/rheuma/krankheitsbilder/psoriasis-arthritis"
+    },
+    "gb_psoriasis_arthritis": {
+      "titel": "gesund.bund.de, Psoriasis-Arthritis: Symptome und Therapie",
+      "url": "https://gesund.bund.de/psoriasis-arthritis"
+    },
+    "dc_spondylitis_ankylosans": {
+      "titel": "DocCheck Flexikon, Spondylitis ankylosans",
+      "url": "https://flexikon.doccheck.com/de/Spondylitis_ankylosans"
+    },
+    "ll_axspa": {
+      "titel": "DGRh, Langfassung S3-Leitlinie Axiale Spondyloarthritis inklusive Morbus Bechterew und Frühformen, Update 2019 (Z Rheumatol 2019; 78 Suppl 1)",
+      "url": "https://link.springer.com/content/pdf/10.1007/s00393-019-0670-3.pdf"
+    },
+    "dc_spondyloarthritis": {
+      "titel": "DocCheck Flexikon, Seronegative Spondylarthritis",
+      "url": "https://flexikon.doccheck.com/de/Spondyloarthritis"
+    },
+    "dc_reaktive_arthritis": {
+      "titel": "DocCheck Flexikon, Reaktive Arthritis",
+      "url": "https://flexikon.doccheck.com/de/Reaktive_Arthritis"
+    },
+    "rl_rheuma_krankheitsbilder_reaktive_arthritis": {
+      "titel": "Deutsche Rheuma-Liga, Reaktive Arthritis",
+      "url": "https://www.rheuma-liga.de/rheuma/krankheitsbilder/reaktive-arthritis"
+    },
+    "dc_enteropathische_arthritis": {
+      "titel": "DocCheck Flexikon, Enteropathische Spondyloarthritis",
+      "url": "https://flexikon.doccheck.com/de/Enteropathische_Arthritis"
+    },
+    "dc_septische_arthritis": {
+      "titel": "DocCheck Flexikon, Septische Arthritis",
+      "url": "https://flexikon.doccheck.com/de/Septische_Arthritis"
+    },
+    "dc_arthritis": {
+      "titel": "DocCheck Flexikon, Arthritis",
+      "url": "https://flexikon.doccheck.com/de/Arthritis"
+    },
+    "dc_monarthritis": {
+      "titel": "DocCheck Flexikon, Monarthritis",
+      "url": "https://flexikon.doccheck.com/de/Monarthritis"
+    },
+    "dc_oligoarthritis": {
+      "titel": "DocCheck Flexikon, Oligoarthritis",
+      "url": "https://flexikon.doccheck.com/de/Oligoarthritis"
+    },
+    "dc_gicht": {
+      "titel": "DocCheck Flexikon, Gicht",
+      "url": "https://flexikon.doccheck.com/de/Gicht"
+    },
+    "gb_gicht": {
+      "titel": "gesund.bund.de, Gicht: Ursachen, Verlauf, Behandlung",
+      "url": "https://gesund.bund.de/gicht"
+    },
+    "ll_gicht": {
+      "titel": "DGRh, S3-Leitlinie Diagnostik und Therapie der Gicht (Z Rheumatol 2025; 84 Suppl 2)",
+      "url": "https://link.springer.com/content/pdf/10.1007/s00393-025-01634-y.pdf"
+    },
+    "dc_podagra": {
+      "titel": "DocCheck Flexikon, Podagra",
+      "url": "https://flexikon.doccheck.com/de/Podagra"
+    },
+    "dc_gichttophus": {
+      "titel": "DocCheck Flexikon, Gichttophus",
+      "url": "https://flexikon.doccheck.com/de/Gichttophus"
+    },
+    "dc_hyperurikaemie": {
+      "titel": "DocCheck Flexikon, Hyperurikämie",
+      "url": "https://flexikon.doccheck.com/de/Hyperurik%C3%A4mie"
+    },
+    "dc_chondrokalzinose": {
+      "titel": "DocCheck Flexikon, Chondrokalzinose",
+      "url": "https://flexikon.doccheck.com/de/Chondrokalzinose"
+    },
+    "dc_arthrose": {
+      "titel": "DocCheck Flexikon, Arthrose",
+      "url": "https://flexikon.doccheck.com/de/Arthrose"
+    },
+    "rl_rheuma_krankheitsbilder_arthrose": {
+      "titel": "Deutsche Rheuma-Liga, Arthrose – Symptome, Ursachen, Therapie",
+      "url": "https://www.rheuma-liga.de/rheuma/krankheitsbilder/arthrose"
+    },
+    "gb_arthrose": {
+      "titel": "gesund.bund.de, Arthrose: Symptome, Verlauf, Behandlung",
+      "url": "https://gesund.bund.de/arthrose"
+    },
+    "rl_rheuma_krankheitsbilder_arthrose_fingerpolyarthrose": {
+      "titel": "Deutsche Rheuma-Liga, Fingerpolyarthrose",
+      "url": "https://www.rheuma-liga.de/rheuma/krankheitsbilder/arthrose/fingerpolyarthrose"
+    },
+    "dc_heberden_arthrose": {
+      "titel": "DocCheck Flexikon, Heberden-Arthrose",
+      "url": "https://flexikon.doccheck.com/de/Heberden-Arthrose"
+    },
+    "dc_rhizarthrose": {
+      "titel": "DocCheck Flexikon, Rhizarthrose",
+      "url": "https://flexikon.doccheck.com/de/Rhizarthrose"
+    },
+    "dc_gonarthrose": {
+      "titel": "DocCheck Flexikon, Gonarthrose",
+      "url": "https://flexikon.doccheck.com/de/Gonarthrose"
+    },
+    "gb_kniearthrose_gonarthrose": {
+      "titel": "gesund.bund.de, Kniearthrose (Gonarthrose): Behandlung",
+      "url": "https://gesund.bund.de/kniearthrose-gonarthrose"
+    },
+    "dc_koxarthrose": {
+      "titel": "DocCheck Flexikon, Coxarthrose",
+      "url": "https://flexikon.doccheck.com/de/Koxarthrose"
+    },
+    "gb_hueftarthrose": {
+      "titel": "gesund.bund.de, Hüftarthrose (Coxarthrose): Behandlung",
+      "url": "https://gesund.bund.de/hueftarthrose"
+    },
+    "dc_polymyalgia_rheumatica": {
+      "titel": "DocCheck Flexikon, Polymyalgia rheumatica",
+      "url": "https://flexikon.doccheck.com/de/Polymyalgia_rheumatica"
+    },
+    "rl_rheuma_krankheitsbilder_polymyalgia_rheumatica_riesenzellenarteriitis": {
+      "titel": "Deutsche Rheuma-Liga, Polymyalgia rheumatica/Riesenzellenarteriitis",
+      "url": "https://www.rheuma-liga.de/rheuma/krankheitsbilder/polymyalgia-rheumatica/riesenzellenarteriitis"
+    },
+    "dc_riesenzellarteriitis": {
+      "titel": "DocCheck Flexikon, Riesenzellarteriitis",
+      "url": "https://flexikon.doccheck.com/de/Riesenzellarteriitis"
+    },
+    "ll_ggv": {
+      "titel": "DGRh, S2k-Leitlinie Management der Großgefäßvaskulitiden (Z Rheumatol 2020; 79 Suppl 3)",
+      "url": "https://link.springer.com/content/pdf/10.1007/s00393-020-00893-1.pdf"
+    },
+    "dc_systemischer_lupus_erythematodes": {
+      "titel": "DocCheck Flexikon, Systemischer Lupus erythematodes",
+      "url": "https://flexikon.doccheck.com/de/Systemischer_Lupus_erythematodes"
+    },
+    "rl_rheuma_krankheitsbilder_systemischer_lupus_erythematodes": {
+      "titel": "Deutsche Rheuma-Liga, Systemischer Lupus erythematodes – Symptome, Ursachen, Therapie",
+      "url": "https://www.rheuma-liga.de/rheuma/krankheitsbilder/systemischer-lupus-erythematodes"
+    },
+    "dc_lupusnephritis": {
+      "titel": "DocCheck Flexikon, Lupus-Nephritis",
+      "url": "https://flexikon.doccheck.com/de/Lupusnephritis"
+    },
+    "dc_sjoegren_syndrom": {
+      "titel": "DocCheck Flexikon, Sjögren-Syndrom",
+      "url": "https://flexikon.doccheck.com/de/Sj%C3%B6gren-Syndrom"
+    },
+    "rl_rheuma_krankheitsbilder_sjoegren_erkrankung": {
+      "titel": "Deutsche Rheuma-Liga, Sjögren-Erkrankung",
+      "url": "https://www.rheuma-liga.de/rheuma/krankheitsbilder/sjoegren-erkrankung"
+    },
+    "dc_systemische_sklerose": {
+      "titel": "DocCheck Flexikon, Systemische Sklerose",
+      "url": "https://flexikon.doccheck.com/de/Systemische_Sklerose"
+    },
+    "rl_rheuma_krankheitsbilder_sklerodermie": {
+      "titel": "Deutsche Rheuma-Liga, Sklerodermie",
+      "url": "https://www.rheuma-liga.de/rheuma/krankheitsbilder/sklerodermie"
+    },
+    "dc_dermatomyositis": {
+      "titel": "DocCheck Flexikon, Dermatomyositis",
+      "url": "https://flexikon.doccheck.com/de/Dermatomyositis"
+    },
+    "rl_rheuma_krankheitsbilder_dermatomyositis_polymyositis": {
+      "titel": "Deutsche Rheuma-Liga, Dermatomyositis/Polymyositis",
+      "url": "https://www.rheuma-liga.de/rheuma/krankheitsbilder/dermatomyositis/polymyositis"
+    },
+    "dc_polymyositis": {
+      "titel": "DocCheck Flexikon, Polymyositis",
+      "url": "https://flexikon.doccheck.com/de/Polymyositis"
+    },
+    "dc_mixed_connective_tissue_disease": {
+      "titel": "DocCheck Flexikon, Mischkollagenose",
+      "url": "https://flexikon.doccheck.com/de/Mixed_connective_tissue_disease"
+    },
+    "dc_kollagenose": {
+      "titel": "DocCheck Flexikon, Kollagenose",
+      "url": "https://flexikon.doccheck.com/de/Kollagenose"
+    },
+    "dc_antiphospholipid_syndrom": {
+      "titel": "DocCheck Flexikon, Antiphospholipid-Syndrom",
+      "url": "https://flexikon.doccheck.com/de/Antiphospholipid-Syndrom"
+    },
+    "dc_raynaud_syndrom": {
+      "titel": "DocCheck Flexikon, Raynaud-Syndrom",
+      "url": "https://flexikon.doccheck.com/de/Raynaud-Syndrom"
+    },
+    "rl_rheuma_krankheitsbilder_raynaud_syndrom": {
+      "titel": "Deutsche Rheuma-Liga, Das Raynaud-Syndrom – Ursachen, Diagnose, Therapie",
+      "url": "https://www.rheuma-liga.de/rheuma/krankheitsbilder/raynaud-syndrom"
+    },
+    "dc_rattenbissnekrose": {
+      "titel": "DocCheck Flexikon, Fingerkuppennekrose",
+      "url": "https://flexikon.doccheck.com/de/Rattenbissnekrose"
+    },
+    "dc_vaskulitis": {
+      "titel": "DocCheck Flexikon, Vaskulitis",
+      "url": "https://flexikon.doccheck.com/de/Vaskulitis"
+    },
+    "dc_granulomatose_mit_polyangiitis": {
+      "titel": "DocCheck Flexikon, Granulomatose mit Polyangiitis",
+      "url": "https://flexikon.doccheck.com/de/Granulomatose_mit_Polyangiitis"
+    },
+    "rl_rheuma_krankheitsbilder_granulomatose_mit_polyangiitis": {
+      "titel": "Deutsche Rheuma-Liga, Granulomatose mit Polyangiitis",
+      "url": "https://www.rheuma-liga.de/rheuma/krankheitsbilder/granulomatose-mit-polyangiitis"
+    },
+    "dc_eosinophile_granulomatose_mit_polyangiitis": {
+      "titel": "DocCheck Flexikon, Eosinophile Granulomatose mit Polyangiitis",
+      "url": "https://flexikon.doccheck.com/de/Eosinophile_Granulomatose_mit_Polyangiitis"
+    },
+    "rl_rheuma_krankheitsbilder_eosinophile_granulomatose_mit_polyangiitis": {
+      "titel": "Deutsche Rheuma-Liga, Eosinophile Granulomatose mit Polyangiitis",
+      "url": "https://www.rheuma-liga.de/rheuma/krankheitsbilder/eosinophile-granulomatose-mit-polyangiitis"
+    },
+    "dc_mikroskopische_polyangiitis": {
+      "titel": "DocCheck Flexikon, Mikroskopische Polyangiitis",
+      "url": "https://flexikon.doccheck.com/de/Mikroskopische_Polyangiitis"
+    },
+    "dc_anca_assoziierte_vaskulitis": {
+      "titel": "DocCheck Flexikon, ANCA-assoziierte Vaskulitis",
+      "url": "https://flexikon.doccheck.com/de/ANCA-assoziierte_Vaskulitis"
+    },
+    "dc_panarteriitis_nodosa": {
+      "titel": "DocCheck Flexikon, Polyarteriitis nodosa",
+      "url": "https://flexikon.doccheck.com/de/Panarteriitis_nodosa"
+    },
+    "rl_rheuma_krankheitsbilder_panarteriitis_nodosa": {
+      "titel": "Deutsche Rheuma-Liga, Panarteriitis nodosa",
+      "url": "https://www.rheuma-liga.de/rheuma/krankheitsbilder/panarteriitis-nodosa"
+    },
+    "dc_purpura_schoenlein_henoch": {
+      "titel": "DocCheck Flexikon, IgA-Vaskulitis",
+      "url": "https://flexikon.doccheck.com/de/Purpura_Sch%C3%B6nlein-Henoch"
+    },
+    "rl_rheuma_krankheitsbilder_iga_vaskulitis": {
+      "titel": "Deutsche Rheuma-Liga, IgA-Vaskulitis",
+      "url": "https://www.rheuma-liga.de/rheuma/krankheitsbilder/iga-vaskulitis"
+    },
+    "dc_takayasu_arteriitis": {
+      "titel": "DocCheck Flexikon, Takayasu-Arteriitis",
+      "url": "https://flexikon.doccheck.com/de/Takayasu-Arteriitis"
+    },
+    "rl_rheuma_krankheitsbilder_takayasu_arteriitis": {
+      "titel": "Deutsche Rheuma-Liga, Takayasu arteriitis",
+      "url": "https://www.rheuma-liga.de/rheuma/krankheitsbilder/takayasu-arteriitis"
+    },
+    "dc_morbus_beh_et": {
+      "titel": "DocCheck Flexikon, Morbus Behçet",
+      "url": "https://flexikon.doccheck.com/de/Morbus_Beh%C3%A7et"
+    },
+    "rl_rheuma_krankheitsbilder_morbus_behcet": {
+      "titel": "Deutsche Rheuma-Liga, Morbus Behçet",
+      "url": "https://www.rheuma-liga.de/rheuma/krankheitsbilder/morbus-behcet"
+    },
+    "dc_morbus_still": {
+      "titel": "DocCheck Flexikon, Juvenile idiopathische Arthritis",
+      "url": "https://flexikon.doccheck.com/de/Morbus_Still"
+    },
+    "rl_rheuma_krankheitsbilder_morbus_still": {
+      "titel": "Deutsche Rheuma-Liga, Morbus Still",
+      "url": "https://www.rheuma-liga.de/rheuma/krankheitsbilder/morbus-still"
+    },
+    "dc_juvenile_idiopathische_arthritis": {
+      "titel": "DocCheck Flexikon, Juvenile idiopathische Arthritis",
+      "url": "https://flexikon.doccheck.com/de/Juvenile_idiopathische_Arthritis"
+    },
+    "rl_rheuma_krankheitsbilder_rheuma_bei_kindern": {
+      "titel": "Deutsche Rheuma-Liga, Rheuma bei Kindern",
+      "url": "https://www.rheuma-liga.de/rheuma/krankheitsbilder/rheuma-bei-kindern"
+    },
+    "dc_fibromyalgie": {
+      "titel": "DocCheck Flexikon, Fibromyalgie",
+      "url": "https://flexikon.doccheck.com/de/Fibromyalgie"
+    },
+    "gb_fibromyalgie": {
+      "titel": "gesund.bund.de, Fibromyalgie: Ursachen und Behandlung",
+      "url": "https://gesund.bund.de/fibromyalgie"
+    },
+    "dc_osteoporose": {
+      "titel": "DocCheck Flexikon, Osteoporose",
+      "url": "https://flexikon.doccheck.com/de/Osteoporose"
+    },
+    "gb_osteoporose": {
+      "titel": "gesund.bund.de, Osteoporose: Vorbeugung und Behandlung",
+      "url": "https://gesund.bund.de/osteoporose"
+    },
+    "dc_osteopenie": {
+      "titel": "DocCheck Flexikon, Osteopenie",
+      "url": "https://flexikon.doccheck.com/de/Osteopenie"
+    },
+    "dc_wirbelkoerperfraktur": {
+      "titel": "DocCheck Flexikon, Wirbelkörperfraktur",
+      "url": "https://flexikon.doccheck.com/de/Wirbelk%C3%B6rperfraktur"
+    },
+    "dc_morbus_paget": {
+      "titel": "DocCheck Flexikon, Morbus Paget",
+      "url": "https://flexikon.doccheck.com/de/Morbus_Paget"
+    },
+    "rl_rheuma_krankheitsbilder_morbus_paget": {
+      "titel": "Deutsche Rheuma-Liga, Morbus Paget – Symptome, Diagnose, Therapie",
+      "url": "https://www.rheuma-liga.de/rheuma/krankheitsbilder/morbus-paget"
+    },
+    "rl_rheuma_krankheitsbilder_sarkopenie": {
+      "titel": "Deutsche Rheuma-Liga, Sarkopenie",
+      "url": "https://www.rheuma-liga.de/rheuma/krankheitsbilder/sarkopenie"
+    },
+    "dc_sapho_syndrom": {
+      "titel": "DocCheck Flexikon, SAPHO-Syndrom",
+      "url": "https://flexikon.doccheck.com/de/SAPHO-Syndrom"
+    },
+    "rl_rheuma_krankheitsbilder_sapho_syndrom": {
+      "titel": "Deutsche Rheuma-Liga, SAPHO-Syndrom",
+      "url": "https://www.rheuma-liga.de/rheuma/krankheitsbilder/sapho-syndrom"
+    },
+    "rl_rheuma_krankheitsbilder_chronisch_rezidivierende_polychondritis": {
+      "titel": "Deutsche Rheuma-Liga, Chronisch rezidivierende Polychondritis: Symptome, Ursache, Therapie",
+      "url": "https://www.rheuma-liga.de/rheuma/krankheitsbilder/chronisch-rezidivierende-polychondritis"
+    },
+    "dc_komplexes_regionales_schmerzsyndrom": {
+      "titel": "DocCheck Flexikon, CRPS",
+      "url": "https://flexikon.doccheck.com/de/Komplexes_regionales_Schmerzsyndrom"
+    },
+    "rl_rheuma_krankheitsbilder_komplex_regionales_schmerzsyndrom_crps": {
+      "titel": "Deutsche Rheuma-Liga, Komplex-regionales Schmerzsyndrom (CRPS)",
+      "url": "https://www.rheuma-liga.de/rheuma/krankheitsbilder/komplex-regionales-schmerzsyndrom-crps"
+    },
+    "dc_sarkoidose": {
+      "titel": "DocCheck Flexikon, Sarkoidose",
+      "url": "https://flexikon.doccheck.com/de/Sarkoidose"
+    },
+    "dc_psoriasis": {
+      "titel": "DocCheck Flexikon, Psoriasis",
+      "url": "https://flexikon.doccheck.com/de/Psoriasis"
+    },
+    "dc_uveitis": {
+      "titel": "DocCheck Flexikon, Uveitis",
+      "url": "https://flexikon.doccheck.com/de/Uveitis"
+    },
+    "dc_interstitielle_lungenerkrankung": {
+      "titel": "DocCheck Flexikon, Interstitielle Lungenerkrankung",
+      "url": "https://flexikon.doccheck.com/de/Interstitielle_Lungenerkrankung"
+    },
+    "dc_karpaltunnelsyndrom": {
+      "titel": "DocCheck Flexikon, Karpaltunnelsyndrom",
+      "url": "https://flexikon.doccheck.com/de/Karpaltunnelsyndrom"
+    },
+    "dc_bursitis": {
+      "titel": "DocCheck Flexikon, Bursitis",
+      "url": "https://flexikon.doccheck.com/de/Bursitis"
+    },
+    "dc_tendovaginitis": {
+      "titel": "DocCheck Flexikon, Sehnenscheidenentzündung",
+      "url": "https://flexikon.doccheck.com/de/Tendovaginitis"
+    },
+    "dc_baker_zyste": {
+      "titel": "DocCheck Flexikon, Baker-Zyste",
+      "url": "https://flexikon.doccheck.com/de/Baker-Zyste"
+    },
+    "rl_rheuma_krankheitsbilder_rueckenschmerzen": {
+      "titel": "Deutsche Rheuma-Liga, Rückenschmerzen: Ursachen, Symptome, Behandlung",
+      "url": "https://www.rheuma-liga.de/rheuma/krankheitsbilder/rueckenschmerzen"
+    },
+    "gb_ruecken_und_kreuzschmerzen": {
+      "titel": "gesund.bund.de, Rückenschmerzen: Ursachen, Verlauf und Rehabilitation",
+      "url": "https://gesund.bund.de/ruecken-und-kreuzschmerzen"
+    },
+    "dc_morgensteifigkeit": {
+      "titel": "DocCheck Flexikon, Morgensteifigkeit",
+      "url": "https://flexikon.doccheck.com/de/Morgensteifigkeit"
+    },
+    "dc_gelenkschwellung": {
+      "titel": "DocCheck Flexikon, Gelenkschwellung",
+      "url": "https://flexikon.doccheck.com/de/Gelenkschwellung"
+    },
+    "dc_gelenkerguss": {
+      "titel": "DocCheck Flexikon, Gelenkerguss",
+      "url": "https://flexikon.doccheck.com/de/Gelenkerguss"
+    },
+    "dc_synovitis": {
+      "titel": "DocCheck Flexikon, Synovitis",
+      "url": "https://flexikon.doccheck.com/de/Synovitis"
+    },
+    "dc_enthesitis": {
+      "titel": "DocCheck Flexikon, Enthesitis",
+      "url": "https://flexikon.doccheck.com/de/Enthesitis"
+    },
+    "dc_daktylitis": {
+      "titel": "DocCheck Flexikon, Daktylitis",
+      "url": "https://flexikon.doccheck.com/de/Daktylitis"
+    },
+    "dc_sakroiliitis": {
+      "titel": "DocCheck Flexikon, Sakroiliitis",
+      "url": "https://flexikon.doccheck.com/de/Sakroiliitis"
+    },
+    "dc_myalgie": {
+      "titel": "DocCheck Flexikon, Myalgie",
+      "url": "https://flexikon.doccheck.com/de/Myalgie"
+    },
+    "dc_schmetterlingserythem": {
+      "titel": "DocCheck Flexikon, Schmetterlingserythem",
+      "url": "https://flexikon.doccheck.com/de/Schmetterlingserythem"
+    },
+    "dc_sicca_syndrom": {
+      "titel": "DocCheck Flexikon, Sicca-Syndrom",
+      "url": "https://flexikon.doccheck.com/de/Sicca-Syndrom"
+    },
+    "dc_photosensibilitaet": {
+      "titel": "DocCheck Flexikon, Photosensitivität",
+      "url": "https://flexikon.doccheck.com/de/Photosensibilit%C3%A4t"
+    },
+    "dc_rheumaknoten": {
+      "titel": "DocCheck Flexikon, Rheumaknoten",
+      "url": "https://flexikon.doccheck.com/de/Rheumaknoten"
+    },
+    "dc_ulnardeviation": {
+      "titel": "DocCheck Flexikon, Ulnardeviation",
+      "url": "https://flexikon.doccheck.com/de/Ulnardeviation"
+    },
+    "dc_schwanenhalsdeformitaet": {
+      "titel": "DocCheck Flexikon, Schwanenhalsdeformität",
+      "url": "https://flexikon.doccheck.com/de/Schwanenhalsdeformit%C3%A4t"
+    },
+    "dc_knopflochdeformitaet": {
+      "titel": "DocCheck Flexikon, Knopflochdeformität",
+      "url": "https://flexikon.doccheck.com/de/Knopflochdeformit%C3%A4t"
+    },
+    "dc_bouchard_arthrose": {
+      "titel": "DocCheck Flexikon, Bouchard-Arthrose",
+      "url": "https://flexikon.doccheck.com/de/Bouchard-Arthrose"
+    },
+    "rl_rheuma_krankheitsbilder_fatigue_syndrom": {
+      "titel": "Deutsche Rheuma-Liga, Fatigue-Syndrom: Kampf gegen Müdigkeit und Erschöpfung",
+      "url": "https://www.rheuma-liga.de/rheuma/krankheitsbilder/fatigue-syndrom"
+    },
+    "dc_remission": {
+      "titel": "DocCheck Flexikon, Remission",
+      "url": "https://flexikon.doccheck.com/de/Remission"
+    },
+    "dc_gaenslen_zeichen": {
+      "titel": "DocCheck Flexikon, Gaenslen-Handgriff",
+      "url": "https://flexikon.doccheck.com/de/Gaenslen-Zeichen"
+    },
+    "dc_schober_zeichen": {
+      "titel": "DocCheck Flexikon, Schober-Zeichen",
+      "url": "https://flexikon.doccheck.com/de/Schober-Zeichen"
+    },
+    "dc_ott_zeichen": {
+      "titel": "DocCheck Flexikon, Ott-Zeichen",
+      "url": "https://flexikon.doccheck.com/de/Ott-Zeichen"
+    },
+    "dc_finger_boden_abstand": {
+      "titel": "DocCheck Flexikon, Finger-Boden-Abstand",
+      "url": "https://flexikon.doccheck.com/de/Finger-Boden-Abstand"
+    },
+    "dc_mennell_zeichen": {
+      "titel": "DocCheck Flexikon, Mennell-Test",
+      "url": "https://flexikon.doccheck.com/de/Mennell-Zeichen"
+    },
+    "dc_roentgen": {
+      "titel": "DocCheck Flexikon, Röntgen",
+      "url": "https://flexikon.doccheck.com/de/R%C3%B6ntgen"
+    },
+    "dc_magnetresonanztomographie": {
+      "titel": "DocCheck Flexikon, Kernspintomographie",
+      "url": "https://flexikon.doccheck.com/de/Magnetresonanztomographie"
+    },
+    "dc_skelettszintigraphie": {
+      "titel": "DocCheck Flexikon, Skelettszintigraphie",
+      "url": "https://flexikon.doccheck.com/de/Skelettszintigraphie"
+    },
+    "dc_positronen_emissions_tomographie": {
+      "titel": "DocCheck Flexikon, Positronenemissionstomographie",
+      "url": "https://flexikon.doccheck.com/de/Positronen-Emissions-Tomographie"
+    },
+    "dc_usur": {
+      "titel": "DocCheck Flexikon, Usur",
+      "url": "https://flexikon.doccheck.com/de/Usur"
+    },
+    "dc_gelenkspaltverschmaelerung": {
+      "titel": "DocCheck Flexikon, Gelenkspaltverschmälerung",
+      "url": "https://flexikon.doccheck.com/de/Gelenkspaltverschm%C3%A4lerung"
+    },
+    "dc_syndesmophyt": {
+      "titel": "DocCheck Flexikon, Syndesmophyt",
+      "url": "https://flexikon.doccheck.com/de/Syndesmophyt"
+    },
+    "dc_osteophyt": {
+      "titel": "DocCheck Flexikon, Osteophyt",
+      "url": "https://flexikon.doccheck.com/de/Osteophyt"
+    },
+    "dc_knochenmarkoedem": {
+      "titel": "DocCheck Flexikon, Knochenmarködem",
+      "url": "https://flexikon.doccheck.com/de/Knochenmark%C3%B6dem"
+    },
+    "dc_t_score": {
+      "titel": "DocCheck Flexikon, T-Wert",
+      "url": "https://flexikon.doccheck.com/de/T-Score"
+    },
+    "dc_z_score": {
+      "titel": "DocCheck Flexikon, Z-Score",
+      "url": "https://flexikon.doccheck.com/de/Z-Score"
+    },
+    "dc_frax": {
+      "titel": "DocCheck Flexikon, Fracture Risk Assessment Tool",
+      "url": "https://flexikon.doccheck.com/de/FRAX"
+    },
+    "dc_schirmer_test": {
+      "titel": "DocCheck Flexikon, Schirmer-Test",
+      "url": "https://flexikon.doccheck.com/de/Schirmer-Test"
+    },
+    "dc_synovialfluessigkeit": {
+      "titel": "DocCheck Flexikon, Synovia",
+      "url": "https://flexikon.doccheck.com/de/Synovialfl%C3%BCssigkeit"
+    },
+    "dc_kristallarthropathie": {
+      "titel": "DocCheck Flexikon, Kristallarthropathie",
+      "url": "https://flexikon.doccheck.com/de/Kristallarthropathie"
+    },
+    "dc_dual_energy_ct": {
+      "titel": "DocCheck Flexikon, Dual-Energy-CT",
+      "url": "https://flexikon.doccheck.com/de/Dual-Energy-CT"
+    },
+    "dc_lungenfunktionspruefung": {
+      "titel": "DocCheck Flexikon, Lungenfunktionsdiagnostik",
+      "url": "https://flexikon.doccheck.com/de/Lungenfunktionspr%C3%BCfung"
+    },
+    "dc_echokardiographie": {
+      "titel": "DocCheck Flexikon, Echokardiographie",
+      "url": "https://flexikon.doccheck.com/de/Echokardiographie"
+    },
+    "dc_rheumafaktor": {
+      "titel": "DocCheck Flexikon, Rheumafaktor",
+      "url": "https://flexikon.doccheck.com/de/Rheumafaktor"
+    },
+    "dc_anti_ccp_antikoerper": {
+      "titel": "DocCheck Flexikon, CCP-Antikörper",
+      "url": "https://flexikon.doccheck.com/de/Anti-CCP-Antik%C3%B6rper"
+    },
+    "dc_blutkoerperchensenkungsgeschwindigkeit": {
+      "titel": "DocCheck Flexikon, Erythrozytensedimentationsrate",
+      "url": "https://flexikon.doccheck.com/de/Blutk%C3%B6rperchensenkungsgeschwindigkeit"
+    },
+    "dc_c_reaktives_protein": {
+      "titel": "DocCheck Flexikon, C-reaktives Protein",
+      "url": "https://flexikon.doccheck.com/de/C-reaktives_Protein"
+    },
+    "dc_antinukleaere_antikoerper": {
+      "titel": "DocCheck Flexikon, Antinukleäre Antikörper",
+      "url": "https://flexikon.doccheck.com/de/Antinukle%C3%A4re_Antik%C3%B6rper"
+    },
+    "dc_anti_dsdna": {
+      "titel": "DocCheck Flexikon, DsDNA-Antikörper",
+      "url": "https://flexikon.doccheck.com/de/Anti-dsDNA"
+    },
+    "dc_ena": {
+      "titel": "DocCheck Flexikon, Extrahierbares nukleäres Antigen",
+      "url": "https://flexikon.doccheck.com/de/ENA"
+    },
+    "dc_anti_scl_70": {
+      "titel": "DocCheck Flexikon, Scl-70-Antikörper",
+      "url": "https://flexikon.doccheck.com/de/Anti-Scl-70"
+    },
+    "dc_anti_neutrophile_cytoplasmatische_antikoerper": {
+      "titel": "DocCheck Flexikon, ANCA",
+      "url": "https://flexikon.doccheck.com/de/Anti-Neutrophile_Cytoplasmatische_Antik%C3%B6rper"
+    },
+    "dc_komplementsystem": {
+      "titel": "DocCheck Flexikon, Komplementsystem",
+      "url": "https://flexikon.doccheck.com/de/Komplementsystem"
+    },
+    "dc_antiphospholipid_antikoerper": {
+      "titel": "DocCheck Flexikon, Antiphospholipid-Antikörper",
+      "url": "https://flexikon.doccheck.com/de/Antiphospholipid-Antik%C3%B6rper"
+    },
+    "dc_hla_b27": {
+      "titel": "DocCheck Flexikon, HLA-B27",
+      "url": "https://flexikon.doccheck.com/de/HLA-B27"
+    },
+    "dc_harnsaeure": {
+      "titel": "DocCheck Flexikon, Harnsäure",
+      "url": "https://flexikon.doccheck.com/de/Harns%C3%A4ure"
+    },
+    "dc_kreatinkinase": {
+      "titel": "DocCheck Flexikon, Creatinkinase",
+      "url": "https://flexikon.doccheck.com/de/Kreatinkinase"
+    },
+    "dc_blutbild": {
+      "titel": "DocCheck Flexikon, Blutbild",
+      "url": "https://flexikon.doccheck.com/de/Blutbild"
+    },
+    "dc_transaminasen": {
+      "titel": "DocCheck Flexikon, Aminotransferase",
+      "url": "https://flexikon.doccheck.com/de/Transaminasen"
+    },
+    "dc_kreatinin": {
+      "titel": "DocCheck Flexikon, Kreatinin",
+      "url": "https://flexikon.doccheck.com/de/Kreatinin"
+    },
+    "dc_urinstatus": {
+      "titel": "DocCheck Flexikon, Urinstatus",
+      "url": "https://flexikon.doccheck.com/de/Urinstatus"
+    },
+    "dc_proteinurie": {
+      "titel": "DocCheck Flexikon, Proteinurie",
+      "url": "https://flexikon.doccheck.com/de/Proteinurie"
+    },
+    "dc_vitamin_d": {
+      "titel": "DocCheck Flexikon, Calciferol",
+      "url": "https://flexikon.doccheck.com/de/Vitamin_D"
+    },
+    "dc_igra": {
+      "titel": "DocCheck Flexikon, Interferon-Gamma-Release Assay",
+      "url": "https://flexikon.doccheck.com/de/IGRA"
+    },
+    "dc_cdai": {
+      "titel": "DocCheck Flexikon, CDAI",
+      "url": "https://flexikon.doccheck.com/de/CDAI"
+    },
+    "dc_sledai": {
+      "titel": "DocCheck Flexikon, Systemic Lupus Erythematosus Disease Activity Index",
+      "url": "https://flexikon.doccheck.com/de/SLEDAI"
+    },
+    "dc_acr_kriterien": {
+      "titel": "DocCheck Flexikon, ACR-Klassifikation",
+      "url": "https://flexikon.doccheck.com/de/ACR-Kriterien"
+    },
+    "dc_caspar_kriterien": {
+      "titel": "DocCheck Flexikon, CASPAR-Kriterien",
+      "url": "https://flexikon.doccheck.com/de/CASPAR-Kriterien"
+    },
+    "dc_visuelle_analogskala": {
+      "titel": "DocCheck Flexikon, Visuelle Analogskala",
+      "url": "https://flexikon.doccheck.com/de/Visuelle_Analogskala"
+    },
+    "dc_radiosynoviorthese": {
+      "titel": "DocCheck Flexikon, Radiosynoviorthese",
+      "url": "https://flexikon.doccheck.com/de/Radiosynoviorthese"
+    },
+    "dc_synovektomie": {
+      "titel": "DocCheck Flexikon, Synovektomie",
+      "url": "https://flexikon.doccheck.com/de/Synovektomie"
+    },
+    "rl_rheuma_therapie_medikamententherapie_basismedikamente": {
+      "titel": "Deutsche Rheuma-Liga, Basismedikamente",
+      "url": "https://www.rheuma-liga.de/rheuma/therapie/medikamententherapie/basismedikamente"
+    },
+    "dc_dmard": {
+      "titel": "DocCheck Flexikon, Disease-modifying anti-rheumatic drug",
+      "url": "https://flexikon.doccheck.com/de/DMARD"
+    },
+    "rl_rheuma_therapie_medikamententherapie_basismedikamente_klassische_basistherapeutika": {
+      "titel": "Deutsche Rheuma-Liga, klassische Basistherapeutika",
+      "url": "https://www.rheuma-liga.de/rheuma/therapie/medikamententherapie/basismedikamente/klassische-basistherapeutika"
+    },
+    "dc_biosimilar": {
+      "titel": "DocCheck Flexikon, Biosimilar",
+      "url": "https://flexikon.doccheck.com/de/Biosimilar"
+    },
+    "dc_glukokortikoid": {
+      "titel": "DocCheck Flexikon, Glukokortikoid",
+      "url": "https://flexikon.doccheck.com/de/Glukokortikoid"
+    },
+    "rl_rheuma_therapie_medikamententherapie_therapieregeln_bei_kortison_praeparaten": {
+      "titel": "Deutsche Rheuma-Liga, Therapieregeln bei Kortison-Präparaten",
+      "url": "https://www.rheuma-liga.de/rheuma/therapie/medikamententherapie/therapieregeln-bei-kortison-praeparaten"
+    },
+    "rl_rheuma_therapie_nichtmedikamentoese_therapie": {
+      "titel": "Deutsche Rheuma-Liga, Nichtmedikamentöse Therapie",
+      "url": "https://www.rheuma-liga.de/rheuma/therapie/nichtmedikamentoese-therapie"
+    },
+    "rl_rheuma_therapie_heilmittelverordnung": {
+      "titel": "Deutsche Rheuma-Liga, Heilmittelverordnung",
+      "url": "https://www.rheuma-liga.de/rheuma/therapie/heilmittelverordnung"
+    },
+    "rl_rheuma_alltag_mit_rheuma_gelenkschutz": {
+      "titel": "Deutsche Rheuma-Liga, Gelenkschutz",
+      "url": "https://www.rheuma-liga.de/rheuma/alltag-mit-rheuma/gelenkschutz"
+    },
+    "rl_rheuma_therapie_rehabilitation": {
+      "titel": "Deutsche Rheuma-Liga, Tipps für die medizinische Rehabilitation",
+      "url": "https://www.rheuma-liga.de/rheuma/therapie/rehabilitation"
+    },
+    "rl_rheuma_therapie_gelenkersatz": {
+      "titel": "Deutsche Rheuma-Liga, Gelenkersatz",
+      "url": "https://www.rheuma-liga.de/rheuma/therapie/gelenkersatz"
+    },
+    "rl_rheuma_alltag_mit_rheuma_impfungen": {
+      "titel": "Deutsche Rheuma-Liga, Impfungen: Wichtige Infos für Menschen mit Rheuma",
+      "url": "https://www.rheuma-liga.de/rheuma/alltag-mit-rheuma/impfungen"
+    },
+    "rl_rheuma_alltag_mit_rheuma_schwangerschaft": {
+      "titel": "Deutsche Rheuma-Liga, Schwangerschaft",
+      "url": "https://www.rheuma-liga.de/rheuma/alltag-mit-rheuma/schwangerschaft"
+    },
+    "rl_rheuma_therapie_medikamententherapie_schwangerschaft": {
+      "titel": "Deutsche Rheuma-Liga, Rheumamedikamente in der Schwangerschaft",
+      "url": "https://www.rheuma-liga.de/rheuma/therapie/medikamententherapie/schwangerschaft"
+    },
+    "rl_rheuma_therapie_medikamententherapie_gicht": {
+      "titel": "Deutsche Rheuma-Liga, Medikamente bei Gicht",
+      "url": "https://www.rheuma-liga.de/rheuma/therapie/medikamententherapie/gicht"
+    },
+    "rl_rheuma_therapie_medikamententherapie_medikationsplan": {
+      "titel": "Deutsche Rheuma-Liga, Medikationsplan",
+      "url": "https://www.rheuma-liga.de/rheuma/therapie/medikamententherapie/medikationsplan"
+    },
+    "dc_methotrexat": {
+      "titel": "DocCheck Flexikon, Methotrexat",
+      "url": "https://flexikon.doccheck.com/de/Methotrexat"
+    },
+    "dc_folsaeure": {
+      "titel": "DocCheck Flexikon, Folsäure",
+      "url": "https://flexikon.doccheck.com/de/Fols%C3%A4ure"
+    },
+    "dc_leflunomid": {
+      "titel": "DocCheck Flexikon, Leflunomid",
+      "url": "https://flexikon.doccheck.com/de/Leflunomid"
+    },
+    "dc_sulfasalazin": {
+      "titel": "DocCheck Flexikon, Sulfasalazin",
+      "url": "https://flexikon.doccheck.com/de/Sulfasalazin"
+    },
+    "dc_hydroxychloroquin": {
+      "titel": "DocCheck Flexikon, Hydroxychloroquin",
+      "url": "https://flexikon.doccheck.com/de/Hydroxychloroquin"
+    },
+    "dc_azathioprin": {
+      "titel": "DocCheck Flexikon, Azathioprin",
+      "url": "https://flexikon.doccheck.com/de/Azathioprin"
+    },
+    "dc_mycophenolat_mofetil": {
+      "titel": "DocCheck Flexikon, Mycophenolat",
+      "url": "https://flexikon.doccheck.com/de/Mycophenolat-Mofetil"
+    },
+    "dc_ciclosporin": {
+      "titel": "DocCheck Flexikon, Ciclosporin",
+      "url": "https://flexikon.doccheck.com/de/Ciclosporin"
+    },
+    "dc_cyclophosphamid": {
+      "titel": "DocCheck Flexikon, Cyclophosphamid",
+      "url": "https://flexikon.doccheck.com/de/Cyclophosphamid"
+    },
+    "dc_prednisolon": {
+      "titel": "DocCheck Flexikon, Prednisolon",
+      "url": "https://flexikon.doccheck.com/de/Prednisolon"
+    },
+    "dc_prednison": {
+      "titel": "DocCheck Flexikon, Prednison",
+      "url": "https://flexikon.doccheck.com/de/Prednison"
+    },
+    "dc_methylprednisolon": {
+      "titel": "DocCheck Flexikon, Methylprednisolon",
+      "url": "https://flexikon.doccheck.com/de/Methylprednisolon"
+    },
+    "dc_triamcinolon": {
+      "titel": "DocCheck Flexikon, Triamcinolon",
+      "url": "https://flexikon.doccheck.com/de/Triamcinolon"
+    },
+    "dc_betamethason": {
+      "titel": "DocCheck Flexikon, Betamethason",
+      "url": "https://flexikon.doccheck.com/de/Betamethason"
+    },
+    "dc_tnf_alpha_blocker": {
+      "titel": "DocCheck Flexikon, TNF-Hemmer",
+      "url": "https://flexikon.doccheck.com/de/TNF-alpha-Blocker"
+    },
+    "dc_adalimumab": {
+      "titel": "DocCheck Flexikon, Adalimumab",
+      "url": "https://flexikon.doccheck.com/de/Adalimumab"
+    },
+    "dc_etanercept": {
+      "titel": "DocCheck Flexikon, Etanercept",
+      "url": "https://flexikon.doccheck.com/de/Etanercept"
+    },
+    "dc_infliximab": {
+      "titel": "DocCheck Flexikon, Infliximab",
+      "url": "https://flexikon.doccheck.com/de/Infliximab"
+    },
+    "dc_certolizumab_pegol": {
+      "titel": "DocCheck Flexikon, Certolizumab",
+      "url": "https://flexikon.doccheck.com/de/Certolizumab_pegol"
+    },
+    "dc_golimumab": {
+      "titel": "DocCheck Flexikon, Golimumab",
+      "url": "https://flexikon.doccheck.com/de/Golimumab"
+    },
+    "dc_abatacept": {
+      "titel": "DocCheck Flexikon, Abatacept",
+      "url": "https://flexikon.doccheck.com/de/Abatacept"
+    },
+    "dc_tocilizumab": {
+      "titel": "DocCheck Flexikon, Tocilizumab",
+      "url": "https://flexikon.doccheck.com/de/Tocilizumab"
+    },
+    "dc_sarilumab": {
+      "titel": "DocCheck Flexikon, Sarilumab",
+      "url": "https://flexikon.doccheck.com/de/Sarilumab"
+    },
+    "dc_rituximab": {
+      "titel": "DocCheck Flexikon, Rituximab",
+      "url": "https://flexikon.doccheck.com/de/Rituximab"
+    },
+    "dc_anakinra": {
+      "titel": "DocCheck Flexikon, Anakinra",
+      "url": "https://flexikon.doccheck.com/de/Anakinra"
+    },
+    "dc_canakinumab": {
+      "titel": "DocCheck Flexikon, Canakinumab",
+      "url": "https://flexikon.doccheck.com/de/Canakinumab"
+    },
+    "dc_secukinumab": {
+      "titel": "DocCheck Flexikon, Secukinumab",
+      "url": "https://flexikon.doccheck.com/de/Secukinumab"
+    },
+    "dc_ixekizumab": {
+      "titel": "DocCheck Flexikon, Ixekizumab",
+      "url": "https://flexikon.doccheck.com/de/Ixekizumab"
+    },
+    "dc_bimekizumab": {
+      "titel": "DocCheck Flexikon, Bimekizumab",
+      "url": "https://flexikon.doccheck.com/de/Bimekizumab"
+    },
+    "dc_ustekinumab": {
+      "titel": "DocCheck Flexikon, Ustekinumab",
+      "url": "https://flexikon.doccheck.com/de/Ustekinumab"
+    },
+    "dc_guselkumab": {
+      "titel": "DocCheck Flexikon, Guselkumab",
+      "url": "https://flexikon.doccheck.com/de/Guselkumab"
+    },
+    "dc_risankizumab": {
+      "titel": "DocCheck Flexikon, Risankizumab",
+      "url": "https://flexikon.doccheck.com/de/Risankizumab"
+    },
+    "dc_belimumab": {
+      "titel": "DocCheck Flexikon, Belimumab",
+      "url": "https://flexikon.doccheck.com/de/Belimumab"
+    },
+    "dc_anifrolumab": {
+      "titel": "DocCheck Flexikon, Anifrolumab",
+      "url": "https://flexikon.doccheck.com/de/Anifrolumab"
+    },
+    "dc_avacopan": {
+      "titel": "DocCheck Flexikon, Avacopan",
+      "url": "https://flexikon.doccheck.com/de/Avacopan"
+    },
+    "dc_mepolizumab": {
+      "titel": "DocCheck Flexikon, Mepolizumab",
+      "url": "https://flexikon.doccheck.com/de/Mepolizumab"
+    },
+    "dc_januskinase_inhibitor": {
+      "titel": "DocCheck Flexikon, JAK-Inhibitor",
+      "url": "https://flexikon.doccheck.com/de/Januskinase-Inhibitor"
+    },
+    "dc_tofacitinib": {
+      "titel": "DocCheck Flexikon, Tofacitinib",
+      "url": "https://flexikon.doccheck.com/de/Tofacitinib"
+    },
+    "dc_baricitinib": {
+      "titel": "DocCheck Flexikon, Baricitinib",
+      "url": "https://flexikon.doccheck.com/de/Baricitinib"
+    },
+    "dc_upadacitinib": {
+      "titel": "DocCheck Flexikon, Upadacitinib",
+      "url": "https://flexikon.doccheck.com/de/Upadacitinib"
+    },
+    "dc_filgotinib": {
+      "titel": "DocCheck Flexikon, Filgotinib",
+      "url": "https://flexikon.doccheck.com/de/Filgotinib"
+    },
+    "dc_apremilast": {
+      "titel": "DocCheck Flexikon, Apremilast",
+      "url": "https://flexikon.doccheck.com/de/Apremilast"
+    },
+    "dc_allopurinol": {
+      "titel": "DocCheck Flexikon, Allopurinol",
+      "url": "https://flexikon.doccheck.com/de/Allopurinol"
+    },
+    "dc_febuxostat": {
+      "titel": "DocCheck Flexikon, Febuxostat",
+      "url": "https://flexikon.doccheck.com/de/Febuxostat"
+    },
+    "dc_benzbromaron": {
+      "titel": "DocCheck Flexikon, Benzbromaron",
+      "url": "https://flexikon.doccheck.com/de/Benzbromaron"
+    },
+    "dc_colchicin": {
+      "titel": "DocCheck Flexikon, Colchicin",
+      "url": "https://flexikon.doccheck.com/de/Colchicin"
+    },
+    "dc_nichtsteroidales_antirheumatikum": {
+      "titel": "DocCheck Flexikon, Nichtsteroidales Antirheumatikum",
+      "url": "https://flexikon.doccheck.com/de/Nichtsteroidales_Antirheumatikum"
+    },
+    "rl_rheuma_therapie_medikamententherapie_schmerzmedikamente": {
+      "titel": "Deutsche Rheuma-Liga, Schmerzmedikamente",
+      "url": "https://www.rheuma-liga.de/rheuma/therapie/medikamententherapie/schmerzmedikamente"
+    },
+    "dc_ibuprofen": {
+      "titel": "DocCheck Flexikon, Ibuprofen",
+      "url": "https://flexikon.doccheck.com/de/Ibuprofen"
+    },
+    "dc_diclofenac": {
+      "titel": "DocCheck Flexikon, Diclofenac",
+      "url": "https://flexikon.doccheck.com/de/Diclofenac"
+    },
+    "dc_naproxen": {
+      "titel": "DocCheck Flexikon, Naproxen",
+      "url": "https://flexikon.doccheck.com/de/Naproxen"
+    },
+    "dc_indometacin": {
+      "titel": "DocCheck Flexikon, Indometacin",
+      "url": "https://flexikon.doccheck.com/de/Indometacin"
+    },
+    "dc_etoricoxib": {
+      "titel": "DocCheck Flexikon, Etoricoxib",
+      "url": "https://flexikon.doccheck.com/de/Etoricoxib"
+    },
+    "dc_celecoxib": {
+      "titel": "DocCheck Flexikon, Celecoxib",
+      "url": "https://flexikon.doccheck.com/de/Celecoxib"
+    },
+    "dc_metamizol": {
+      "titel": "DocCheck Flexikon, Metamizol",
+      "url": "https://flexikon.doccheck.com/de/Metamizol"
+    },
+    "dc_protonenpumpeninhibitor": {
+      "titel": "DocCheck Flexikon, Protonenpumpenhemmer",
+      "url": "https://flexikon.doccheck.com/de/Protonenpumpeninhibitor"
+    },
+    "dc_amitriptylin": {
+      "titel": "DocCheck Flexikon, Amitriptylin",
+      "url": "https://flexikon.doccheck.com/de/Amitriptylin"
+    },
+    "dc_duloxetin": {
+      "titel": "DocCheck Flexikon, Duloxetin",
+      "url": "https://flexikon.doccheck.com/de/Duloxetin"
+    },
+    "dc_pregabalin": {
+      "titel": "DocCheck Flexikon, Pregabalin",
+      "url": "https://flexikon.doccheck.com/de/Pregabalin"
+    },
+    "dc_alendronsaeure": {
+      "titel": "DocCheck Flexikon, Alendronsäure",
+      "url": "https://flexikon.doccheck.com/de/Alendrons%C3%A4ure"
+    },
+    "dc_risedronat": {
+      "titel": "DocCheck Flexikon, Risedronat",
+      "url": "https://flexikon.doccheck.com/de/Risedronat"
+    },
+    "dc_zoledronsaeure": {
+      "titel": "DocCheck Flexikon, Zoledronsäure",
+      "url": "https://flexikon.doccheck.com/de/Zoledrons%C3%A4ure"
+    },
+    "dc_ibandronsaeure": {
+      "titel": "DocCheck Flexikon, Ibandronsäure",
+      "url": "https://flexikon.doccheck.com/de/Ibandrons%C3%A4ure"
+    },
+    "dc_bisphosphonat": {
+      "titel": "DocCheck Flexikon, Bisphosphonat",
+      "url": "https://flexikon.doccheck.com/de/Bisphosphonat"
+    },
+    "rl_rheuma_therapie_medikamententherapie_osteoporose_medikamente": {
+      "titel": "Deutsche Rheuma-Liga, Osteoporose-Medikamente",
+      "url": "https://www.rheuma-liga.de/rheuma/therapie/medikamententherapie/osteoporose-medikamente"
+    },
+    "dc_denosumab": {
+      "titel": "DocCheck Flexikon, Denosumab",
+      "url": "https://flexikon.doccheck.com/de/Denosumab"
+    },
+    "dc_teriparatid": {
+      "titel": "DocCheck Flexikon, Teriparatid",
+      "url": "https://flexikon.doccheck.com/de/Teriparatid"
+    },
+    "dc_romosozumab": {
+      "titel": "DocCheck Flexikon, Romosozumab",
+      "url": "https://flexikon.doccheck.com/de/Romosozumab"
+    },
+    "dc_raloxifen": {
+      "titel": "DocCheck Flexikon, Raloxifen",
+      "url": "https://flexikon.doccheck.com/de/Raloxifen"
+    },
+    "dc_cholecalciferol": {
+      "titel": "DocCheck Flexikon, Cholecalciferol",
+      "url": "https://flexikon.doccheck.com/de/Cholecalciferol"
+    },
+    "dc_calcium": {
+      "titel": "DocCheck Flexikon, Calcium",
+      "url": "https://flexikon.doccheck.com/de/Calcium"
+    },
+    "dc_iloprost": {
+      "titel": "DocCheck Flexikon, Iloprost",
+      "url": "https://flexikon.doccheck.com/de/Iloprost"
+    },
+    "dc_nifedipin": {
+      "titel": "DocCheck Flexikon, Nifedipin",
+      "url": "https://flexikon.doccheck.com/de/Nifedipin"
+    },
+    "dc_bosentan": {
+      "titel": "DocCheck Flexikon, Bosentan",
+      "url": "https://flexikon.doccheck.com/de/Bosentan"
+    },
+    "dc_nintedanib": {
+      "titel": "DocCheck Flexikon, Nintedanib",
+      "url": "https://flexikon.doccheck.com/de/Nintedanib"
+    },
+    "dc_gelenk": {
+      "titel": "DocCheck Flexikon, Gelenk",
+      "url": "https://flexikon.doccheck.com/de/Gelenk"
+    },
+    "dc_membrana_synovialis": {
+      "titel": "DocCheck Flexikon, Synovialis",
+      "url": "https://flexikon.doccheck.com/de/Membrana_synovialis"
+    },
+    "dc_synovia": {
+      "titel": "DocCheck Flexikon, Synovia",
+      "url": "https://flexikon.doccheck.com/de/Synovia"
+    },
+    "dc_gelenkknorpel": {
+      "titel": "DocCheck Flexikon, Gelenkknorpel",
+      "url": "https://flexikon.doccheck.com/de/Gelenkknorpel"
+    },
+    "dc_gelenkkapsel": {
+      "titel": "DocCheck Flexikon, Gelenkkapsel",
+      "url": "https://flexikon.doccheck.com/de/Gelenkkapsel"
+    },
+    "dc_enthese": {
+      "titel": "DocCheck Flexikon, Enthese",
+      "url": "https://flexikon.doccheck.com/de/Enthese"
+    },
+    "dc_metakarpophalangealgelenk": {
+      "titel": "DocCheck Flexikon, Articulatio metacarpophalangealis",
+      "url": "https://flexikon.doccheck.com/de/Metakarpophalangealgelenk"
+    },
+    "dc_proximales_interphalangealgelenk": {
+      "titel": "DocCheck Flexikon, Proximales Interphalangealgelenk",
+      "url": "https://flexikon.doccheck.com/de/Proximales_Interphalangealgelenk"
+    },
+    "dc_distales_interphalangealgelenk": {
+      "titel": "DocCheck Flexikon, Distales Interphalangealgelenk",
+      "url": "https://flexikon.doccheck.com/de/Distales_Interphalangealgelenk"
+    },
+    "dc_articulatio_metatarsophalangea": {
+      "titel": "DocCheck Flexikon, Articulatio metatarsophalangealis",
+      "url": "https://flexikon.doccheck.com/de/Articulatio_metatarsophalangea"
+    },
+    "dc_daumensattelgelenk": {
+      "titel": "DocCheck Flexikon, Articulatio carpometacarpalis pollicis",
+      "url": "https://flexikon.doccheck.com/de/Daumensattelgelenk"
+    },
+    "dc_handgelenk": {
+      "titel": "DocCheck Flexikon, Handgelenk",
+      "url": "https://flexikon.doccheck.com/de/Handgelenk"
+    },
+    "dc_iliosakralgelenk": {
+      "titel": "DocCheck Flexikon, Iliosakralgelenk",
+      "url": "https://flexikon.doccheck.com/de/Iliosakralgelenk"
+    },
+    "dc_wirbelsaeule": {
+      "titel": "DocCheck Flexikon, Wirbelsäule",
+      "url": "https://flexikon.doccheck.com/de/Wirbels%C3%A4ule"
+    },
+    "dc_kniegelenk": {
+      "titel": "DocCheck Flexikon, Kniegelenk",
+      "url": "https://flexikon.doccheck.com/de/Kniegelenk"
+    },
+    "dc_schultergelenk": {
+      "titel": "DocCheck Flexikon, Schultergelenk",
+      "url": "https://flexikon.doccheck.com/de/Schultergelenk"
+    },
+    "dc_arteria_temporalis_superficialis": {
+      "titel": "DocCheck Flexikon, Arteria temporalis superficialis",
+      "url": "https://flexikon.doccheck.com/de/Arteria_temporalis_superficialis"
+    },
+    "dc_speicheldruese": {
+      "titel": "DocCheck Flexikon, Speicheldrüse",
+      "url": "https://flexikon.doccheck.com/de/Speicheldr%C3%BCse"
+    },
+    "dc_autoimmunerkrankung": {
+      "titel": "DocCheck Flexikon, Autoimmunerkrankung",
+      "url": "https://flexikon.doccheck.com/de/Autoimmunerkrankung"
+    },
+    "rl_rheuma_autoimmunerkrankungen": {
+      "titel": "Deutsche Rheuma-Liga, Autoimmunerkrankungen",
+      "url": "https://www.rheuma-liga.de/rheuma/autoimmunerkrankungen"
+    },
+    "dc_entzuendung": {
+      "titel": "DocCheck Flexikon, Entzündung",
+      "url": "https://flexikon.doccheck.com/de/Entz%C3%BCndung"
+    },
+    "dc_zytokin": {
+      "titel": "DocCheck Flexikon, Zytokin",
+      "url": "https://flexikon.doccheck.com/de/Zytokin"
+    },
+    "dc_knochenstoffwechsel": {
+      "titel": "DocCheck Flexikon, Knochenstoffwechsel",
+      "url": "https://flexikon.doccheck.com/de/Knochenstoffwechsel"
+    },
+    "dc_verdachtsdiagnose": {
+      "titel": "DocCheck Flexikon, Verdachtsdiagnose",
+      "url": "https://flexikon.doccheck.com/de/Verdachtsdiagnose"
+    },
+    "dc_zustand_nach": {
+      "titel": "DocCheck Flexikon, Zustand nach",
+      "url": "https://flexikon.doccheck.com/de/Zustand_nach"
+    },
+    "dc_differenzialdiagnose": {
+      "titel": "DocCheck Flexikon, Differentialdiagnose",
+      "url": "https://flexikon.doccheck.com/de/Differenzialdiagnose"
+    },
+    "dc_rheumatologie": {
+      "titel": "DocCheck Flexikon, Rheumatologie",
+      "url": "https://flexikon.doccheck.com/de/Rheumatologie"
+    },
+    "dc_rheuma": {
+      "titel": "DocCheck Flexikon, Rheuma",
+      "url": "https://flexikon.doccheck.com/de/Rheuma"
+    },
+    "rl_rheuma_ist_es_rheuma": {
+      "titel": "Deutsche Rheuma-Liga, Ist es Rheuma?",
+      "url": "https://www.rheuma-liga.de/rheuma/ist-es-rheuma"
+    }
+  },
+  "bereiche": {
+    "erst": "Erstvorstellung und Anamnese",
+    "krankheit": "Krankheitsbilder",
+    "verlauf": "Verlaufskontrolle",
+    "eingriff": "Eingriffe (Punktion, Injektion)",
+    "diag": "Diagnostik und Bildgebung",
+    "labor": "Labor",
+    "score": "Scores und Klassifikation",
+    "med": "Medikamente",
+    "anat": "Anatomie und Befund"
+  },
+  "eintraege": [
+    {
+      "b": "Rheumatologische Erstvorstellung",
+      "k": "behandlung",
+      "r": [
+        "erst"
+      ],
+      "u": [
+        "Rheumasprechstunde"
+      ],
+      "q": [
+        "rl_rheuma_therapie_facharzttermin",
+        "katalog"
+      ]
+    },
+    {
+      "b": "Rheumatologische Zweitmeinung",
+      "k": "behandlung",
+      "r": [
+        "erst"
+      ],
+      "u": [
+        "Zweitmeinung"
+      ],
+      "q": [
+        "katalog"
+      ]
+    },
+    {
+      "b": "Gelenkschmerzen-Abklärung",
+      "k": "behandlung",
+      "r": [
+        "krankheit"
+      ],
+      "u": [
+        "Gelenkschmerzen",
+        "Arthralgie"
+      ],
+      "q": [
+        "dc_arthralgie",
+        "katalog"
+      ]
+    },
+    {
+      "b": "Fingersteifigkeit / Polyarthritis Hand",
+      "k": "symptom",
+      "r": [
+        "krankheit"
+      ],
+      "u": [
+        "steife Finger",
+        "Rheuma-Hand"
+      ],
+      "q": [
+        "rl_rheuma_ist_es_rheuma_rheuma_hand",
+        "katalog"
+      ]
+    },
+    {
+      "b": "Rückensteifigkeit / Bechterew-Verdacht",
+      "k": "symptom",
+      "r": [
+        "krankheit"
+      ],
+      "u": [
+        "entzündlicher Rückenschmerz",
+        "steifer Rücken"
+      ],
+      "q": [
+        "rl_rheuma_krankheitsbilder_morbus_bechterew",
+        "katalog"
+      ]
+    },
+    {
+      "b": "Polyarthritis-Abklärung",
+      "k": "behandlung",
+      "r": [
+        "krankheit"
+      ],
+      "u": [
+        "Polyarthritis"
+      ],
+      "q": [
+        "dc_polyarthritis",
+        "katalog"
+      ]
+    },
+    {
+      "b": "Akuter Gicht-Anfall",
+      "k": "erkrankung",
+      "r": [
+        "krankheit"
+      ],
+      "u": [
+        "Gichtanfall",
+        "akute Gichtarthritis"
+      ],
+      "q": [
+        "rl_rheuma_krankheitsbilder_gicht",
+        "katalog"
+      ]
+    },
+    {
+      "b": "Polymyalgia rheumatica-Abklärung",
+      "k": "behandlung",
+      "r": [
+        "krankheit"
+      ],
+      "u": [
+        "PMR-Abklärung"
+      ],
+      "q": [
+        "katalog"
+      ]
+    },
+    {
+      "b": "Methotrexat-Verlaufskontrolle",
+      "k": "behandlung",
+      "r": [
+        "verlauf"
+      ],
+      "u": [
+        "MTX-Kontrolle"
+      ],
+      "q": [
+        "katalog"
+      ]
+    },
+    {
+      "b": "Biologika-Verlaufskontrolle",
+      "k": "behandlung",
+      "r": [
+        "verlauf"
+      ],
+      "u": [
+        "Biologika-Kontrolle"
+      ],
+      "q": [
+        "rl_rheuma_therapie_medikamententherapie_basismedikamente_biologika",
+        "katalog"
+      ]
+    },
+    {
+      "b": "Gelenkrheuma Stabilkontrolle",
+      "k": "behandlung",
+      "r": [
+        "verlauf"
+      ],
+      "u": [
+        "Gelenkrheuma"
+      ],
+      "q": [
+        "katalog"
+      ]
+    },
+    {
+      "b": "Morbus Bechterew Verlaufskontrolle",
+      "k": "behandlung",
+      "r": [
+        "verlauf"
+      ],
+      "u": [
+        "Bechterew-Kontrolle"
+      ],
+      "q": [
+        "katalog"
+      ]
+    },
+    {
+      "b": "SLE / Lupus Verlaufskontrolle",
+      "k": "behandlung",
+      "r": [
+        "verlauf"
+      ],
+      "u": [
+        "Lupus-Kontrolle"
+      ],
+      "q": [
+        "katalog"
+      ]
+    },
+    {
+      "b": "Sjögren-Syndrom Kontrolle",
+      "k": "behandlung",
+      "r": [
+        "verlauf"
+      ],
+      "u": [
+        "Sjögren-Kontrolle"
+      ],
+      "q": [
+        "katalog"
+      ]
+    },
+    {
+      "b": "Gelenk-Punktion Knie",
+      "k": "behandlung",
+      "r": [
+        "eingriff"
+      ],
+      "u": [
+        "Kniepunktion"
+      ],
+      "q": [
+        "dc_gelenkpunktion",
+        "katalog"
+      ]
+    },
+    {
+      "b": "Gelenk-Punktion Schulter",
+      "k": "behandlung",
+      "r": [
+        "eingriff"
+      ],
+      "u": [
+        "Schulterpunktion"
+      ],
+      "q": [
+        "dc_gelenkpunktion",
+        "katalog"
+      ]
+    },
+    {
+      "b": "Kortison-Infiltration",
+      "k": "behandlung",
+      "r": [
+        "eingriff"
+      ],
+      "u": [
+        "Kortisonspritze",
+        "intraartikuläre Injektion"
+      ],
+      "q": [
+        "dc_intraartikulaere_injektion",
+        "katalog"
+      ]
+    },
+    {
+      "b": "Intraartikuläre Hyaluron-Injektion",
+      "k": "behandlung",
+      "r": [
+        "eingriff"
+      ],
+      "u": [
+        "Hyaluronspritze"
+      ],
+      "q": [
+        "dc_hyaluronsaeure",
+        "katalog"
+      ]
+    },
+    {
+      "b": "Gelenk-Sonografie",
+      "k": "diagnostik",
+      "r": [
+        "diag"
+      ],
+      "u": [
+        "Gelenkultraschall",
+        "Arthrosonographie",
+        "Gelenk-Sono"
+      ],
+      "q": [
+        "dc_arthrosonographie",
+        "katalog"
+      ]
+    },
+    {
+      "b": "Kapillarmikroskopie",
+      "k": "diagnostik",
+      "r": [
+        "diag"
+      ],
+      "u": [
+        "Nagelfalzkapillarmikroskopie"
+      ],
+      "q": [
+        "dc_kapillarmikroskopie",
+        "katalog"
+      ]
+    },
+    {
+      "b": "Osteoporose-Beratung",
+      "k": "behandlung",
+      "r": [
+        "diag"
+      ],
+      "q": [
+        "rl_rheuma_krankheitsbilder_osteoporose",
+        "katalog"
+      ]
+    },
+    {
+      "b": "DXA-Knochendichte-Beratung",
+      "k": "diagnostik",
+      "r": [
+        "diag"
+      ],
+      "u": [
+        "Knochendichtemessung",
+        "DXA",
+        "Osteodensitometrie"
+      ],
+      "a": [
+        "DXA",
+        "DEXA"
+      ],
+      "q": [
+        "dc_dxa",
+        "rl_rheuma_krankheitsbilder_osteoporose_knochendichtemessung",
+        "katalog"
+      ]
+    },
+    {
+      "b": "Vaskulitis-Abklärung",
+      "k": "behandlung",
+      "r": [
+        "krankheit"
+      ],
+      "q": [
+        "rl_rheuma_krankheitsbilder_vaskulitis",
+        "katalog"
+      ]
+    },
+    {
+      "b": "Kollagenose-Abklärung",
+      "k": "behandlung",
+      "r": [
+        "krankheit"
+      ],
+      "u": [
+        "Kollagenose"
+      ],
+      "q": [
+        "rl_rheuma_krankheitsbilder_kollagenosen",
+        "katalog"
+      ]
+    },
+    {
+      "b": "Fibromyalgie-Erstvorstellung",
+      "k": "behandlung",
+      "r": [
+        "krankheit"
+      ],
+      "u": [
+        "Fibromyalgie"
+      ],
+      "q": [
+        "rl_rheuma_krankheitsbilder_fibromyalgie",
+        "katalog"
+      ]
+    },
+    {
+      "b": "Gicht Verlaufskontrolle",
+      "k": "behandlung",
+      "r": [
+        "verlauf"
+      ],
+      "u": [
+        "Harnsäurekontrolle"
+      ],
+      "q": [
+        "katalog"
+      ]
+    },
+    {
+      "b": "JAK-Inhibitor Verlaufskontrolle",
+      "k": "behandlung",
+      "r": [
+        "verlauf"
+      ],
+      "u": [
+        "JAK-Hemmer-Kontrolle"
+      ],
+      "q": [
+        "rl_rheuma_therapie_medikamententherapie_basismedikamente_zielgerichtete_synthetische_basismedikamente",
+        "katalog"
+      ]
+    },
+    {
+      "b": "Labor-Befundbesprechung",
+      "k": "behandlung",
+      "r": [
+        "labor"
+      ],
+      "u": [
+        "Laborbesprechung"
+      ],
+      "q": [
+        "katalog"
+      ]
+    },
+    {
+      "b": "Rheumatoide Arthritis",
+      "k": "erkrankung",
+      "r": [
+        "krankheit"
+      ],
+      "u": [
+        "Rheuma",
+        "chronische Polyarthritis",
+        "Gelenkrheuma"
+      ],
+      "a": [
+        "RA",
+        "cP"
+      ],
+      "q": [
+        "dc_rheumatoide_arthritis",
+        "ll_ra",
+        "rl_rheuma_krankheitsbilder_rheumatoide_arthritis",
+        "gb_rheumatoide_arthritis"
+      ]
+    },
+    {
+      "b": "Psoriasis-Arthritis",
+      "k": "erkrankung",
+      "r": [
+        "krankheit"
+      ],
+      "u": [
+        "Psoriasisarthritis"
+      ],
+      "a": [
+        "PsA"
+      ],
+      "q": [
+        "dc_psoriasis_arthritis",
+        "rl_rheuma_krankheitsbilder_psoriasis_arthritis",
+        "gb_psoriasis_arthritis"
+      ]
+    },
+    {
+      "b": "Axiale Spondyloarthritis",
+      "k": "erkrankung",
+      "r": [
+        "krankheit"
+      ],
+      "u": [
+        "Morbus Bechterew",
+        "Spondylitis ankylosans",
+        "Bechterew"
+      ],
+      "a": [
+        "axSpA",
+        "AS"
+      ],
+      "q": [
+        "dc_spondylitis_ankylosans",
+        "rl_rheuma_krankheitsbilder_morbus_bechterew",
+        "ll_axspa"
+      ]
+    },
+    {
+      "b": "Spondyloarthritis",
+      "k": "erkrankung",
+      "r": [
+        "krankheit"
+      ],
+      "u": [
+        "Spondyloarthropathie"
+      ],
+      "a": [
+        "SpA"
+      ],
+      "q": [
+        "dc_spondyloarthritis"
+      ]
+    },
+    {
+      "b": "Reaktive Arthritis",
+      "k": "erkrankung",
+      "r": [
+        "krankheit"
+      ],
+      "a": [
+        "ReA"
+      ],
+      "q": [
+        "dc_reaktive_arthritis",
+        "rl_rheuma_krankheitsbilder_reaktive_arthritis"
+      ]
+    },
+    {
+      "b": "Enteropathische Arthritis",
+      "k": "erkrankung",
+      "r": [
+        "krankheit"
+      ],
+      "q": [
+        "dc_enteropathische_arthritis"
+      ]
+    },
+    {
+      "b": "Septische Arthritis",
+      "k": "erkrankung",
+      "r": [
+        "krankheit"
+      ],
+      "u": [
+        "bakterielle Gelenkentzündung",
+        "Gelenkinfekt"
+      ],
+      "q": [
+        "dc_septische_arthritis"
+      ]
+    },
+    {
+      "b": "Arthritis",
+      "k": "erkrankung",
+      "r": [
+        "krankheit"
+      ],
+      "u": [
+        "Gelenkentzündung"
+      ],
+      "q": [
+        "dc_arthritis"
+      ]
+    },
+    {
+      "b": "Monarthritis",
+      "k": "erkrankung",
+      "r": [
+        "krankheit"
+      ],
+      "q": [
+        "dc_monarthritis"
+      ]
+    },
+    {
+      "b": "Oligoarthritis",
+      "k": "erkrankung",
+      "r": [
+        "krankheit"
+      ],
+      "q": [
+        "dc_oligoarthritis"
+      ]
+    },
+    {
+      "b": "Gicht",
+      "k": "erkrankung",
+      "r": [
+        "krankheit"
+      ],
+      "u": [
+        "Arthritis urica",
+        "Gichtarthritis"
+      ],
+      "q": [
+        "dc_gicht",
+        "rl_rheuma_krankheitsbilder_gicht",
+        "gb_gicht",
+        "ll_gicht"
+      ]
+    },
+    {
+      "b": "Podagra",
+      "k": "symptom",
+      "r": [
+        "krankheit"
+      ],
+      "q": [
+        "dc_podagra"
+      ]
+    },
+    {
+      "b": "Gichttophus",
+      "k": "befund",
+      "r": [
+        "krankheit"
+      ],
+      "u": [
+        "Gichtknoten",
+        "Tophi"
+      ],
+      "q": [
+        "dc_gichttophus"
+      ]
+    },
+    {
+      "b": "Hyperurikämie",
+      "k": "befund",
+      "r": [
+        "krankheit",
+        "labor"
+      ],
+      "q": [
+        "dc_hyperurikaemie",
+        "ll_gicht"
+      ]
+    },
+    {
+      "b": "Calciumpyrophosphat-Ablagerungskrankheit",
+      "k": "erkrankung",
+      "r": [
+        "krankheit"
+      ],
+      "u": [
+        "Pseudogicht",
+        "Chondrokalzinose"
+      ],
+      "a": [
+        "CPPD"
+      ],
+      "q": [
+        "dc_chondrokalzinose"
+      ]
+    },
+    {
+      "b": "Arthrose",
+      "k": "erkrankung",
+      "r": [
+        "krankheit"
+      ],
+      "u": [
+        "Gelenkverschleiß",
+        "Verschleiß"
+      ],
+      "q": [
+        "dc_arthrose",
+        "rl_rheuma_krankheitsbilder_arthrose",
+        "gb_arthrose"
+      ]
+    },
+    {
+      "b": "Fingerpolyarthrose",
+      "k": "erkrankung",
+      "r": [
+        "krankheit"
+      ],
+      "u": [
+        "Fingerarthrose",
+        "Heberden-Arthrose",
+        "Bouchard-Arthrose"
+      ],
+      "q": [
+        "rl_rheuma_krankheitsbilder_arthrose_fingerpolyarthrose",
+        "dc_heberden_arthrose"
+      ]
+    },
+    {
+      "b": "Rhizarthrose",
+      "k": "erkrankung",
+      "r": [
+        "krankheit"
+      ],
+      "u": [
+        "Daumensattelgelenksarthrose"
+      ],
+      "q": [
+        "dc_rhizarthrose"
+      ]
+    },
+    {
+      "b": "Gonarthrose",
+      "k": "erkrankung",
+      "r": [
+        "krankheit"
+      ],
+      "u": [
+        "Kniearthrose"
+      ],
+      "q": [
+        "dc_gonarthrose",
+        "gb_kniearthrose_gonarthrose"
+      ]
+    },
+    {
+      "b": "Koxarthrose",
+      "k": "erkrankung",
+      "r": [
+        "krankheit"
+      ],
+      "u": [
+        "Hüftarthrose"
+      ],
+      "q": [
+        "dc_koxarthrose",
+        "gb_hueftarthrose"
+      ]
+    },
+    {
+      "b": "Aktivierte Arthrose",
+      "k": "befund",
+      "r": [
+        "krankheit"
+      ],
+      "q": [
+        "dc_arthrose"
+      ]
+    },
+    {
+      "b": "Polymyalgia rheumatica",
+      "k": "erkrankung",
+      "r": [
+        "krankheit"
+      ],
+      "u": [
+        "Muskelrheuma",
+        "Polymyalgie"
+      ],
+      "a": [
+        "PMR"
+      ],
+      "q": [
+        "dc_polymyalgia_rheumatica",
+        "rl_rheuma_krankheitsbilder_polymyalgia_rheumatica_riesenzellenarteriitis"
+      ]
+    },
+    {
+      "b": "Riesenzellarteriitis",
+      "k": "erkrankung",
+      "r": [
+        "krankheit"
+      ],
+      "u": [
+        "Arteriitis temporalis",
+        "Morbus Horton",
+        "Schläfenarterienentzündung"
+      ],
+      "a": [
+        "RZA",
+        "GCA"
+      ],
+      "q": [
+        "dc_riesenzellarteriitis",
+        "rl_rheuma_krankheitsbilder_polymyalgia_rheumatica_riesenzellenarteriitis",
+        "ll_ggv"
+      ]
+    },
+    {
+      "b": "Systemischer Lupus erythematodes",
+      "k": "erkrankung",
+      "r": [
+        "krankheit"
+      ],
+      "u": [
+        "Lupus"
+      ],
+      "a": [
+        "SLE"
+      ],
+      "q": [
+        "dc_systemischer_lupus_erythematodes",
+        "rl_rheuma_krankheitsbilder_systemischer_lupus_erythematodes"
+      ]
+    },
+    {
+      "b": "Lupusnephritis",
+      "k": "erkrankung",
+      "r": [
+        "krankheit"
+      ],
+      "q": [
+        "dc_lupusnephritis"
+      ]
+    },
+    {
+      "b": "Sjögren-Syndrom",
+      "k": "erkrankung",
+      "r": [
+        "krankheit"
+      ],
+      "u": [
+        "Sjögren",
+        "Sjögren-Erkrankung"
+      ],
+      "q": [
+        "dc_sjoegren_syndrom",
+        "rl_rheuma_krankheitsbilder_sjoegren_erkrankung"
+      ]
+    },
+    {
+      "b": "Systemische Sklerose",
+      "k": "erkrankung",
+      "r": [
+        "krankheit"
+      ],
+      "u": [
+        "Sklerodermie"
+      ],
+      "a": [
+        "SSc"
+      ],
+      "q": [
+        "dc_systemische_sklerose",
+        "rl_rheuma_krankheitsbilder_sklerodermie"
+      ]
+    },
+    {
+      "b": "Dermatomyositis",
+      "k": "erkrankung",
+      "r": [
+        "krankheit"
+      ],
+      "a": [
+        "DM"
+      ],
+      "q": [
+        "dc_dermatomyositis",
+        "rl_rheuma_krankheitsbilder_dermatomyositis_polymyositis"
+      ]
+    },
+    {
+      "b": "Polymyositis",
+      "k": "erkrankung",
+      "r": [
+        "krankheit"
+      ],
+      "u": [
+        "Muskelentzündung"
+      ],
+      "a": [
+        "PM"
+      ],
+      "q": [
+        "dc_polymyositis",
+        "rl_rheuma_krankheitsbilder_dermatomyositis_polymyositis"
+      ]
+    },
+    {
+      "b": "Mischkollagenose",
+      "k": "erkrankung",
+      "r": [
+        "krankheit"
+      ],
+      "u": [
+        "Sharp-Syndrom"
+      ],
+      "a": [
+        "MCTD"
+      ],
+      "q": [
+        "dc_mixed_connective_tissue_disease"
+      ]
+    },
+    {
+      "b": "Kollagenose",
+      "k": "erkrankung",
+      "r": [
+        "krankheit"
+      ],
+      "u": [
+        "Bindegewebserkrankung"
+      ],
+      "q": [
+        "dc_kollagenose",
+        "rl_rheuma_krankheitsbilder_kollagenosen"
+      ]
+    },
+    {
+      "b": "Antiphospholipid-Syndrom",
+      "k": "erkrankung",
+      "r": [
+        "krankheit"
+      ],
+      "a": [
+        "APS"
+      ],
+      "q": [
+        "dc_antiphospholipid_syndrom"
+      ]
+    },
+    {
+      "b": "Raynaud-Syndrom",
+      "k": "symptom",
+      "r": [
+        "krankheit"
+      ],
+      "u": [
+        "weiße Finger",
+        "Leichenfinger",
+        "Raynaud"
+      ],
+      "q": [
+        "dc_raynaud_syndrom",
+        "rl_rheuma_krankheitsbilder_raynaud_syndrom"
+      ]
+    },
+    {
+      "b": "Digitale Ulzera",
+      "k": "befund",
+      "r": [
+        "krankheit"
+      ],
+      "u": [
+        "Rattenbissnekrosen"
+      ],
+      "q": [
+        "dc_rattenbissnekrose"
+      ]
+    },
+    {
+      "b": "Vaskulitis",
+      "k": "erkrankung",
+      "r": [
+        "krankheit"
+      ],
+      "u": [
+        "Gefäßentzündung"
+      ],
+      "q": [
+        "dc_vaskulitis",
+        "rl_rheuma_krankheitsbilder_vaskulitis"
+      ]
+    },
+    {
+      "b": "Granulomatose mit Polyangiitis",
+      "k": "erkrankung",
+      "r": [
+        "krankheit"
+      ],
+      "u": [
+        "Morbus Wegener",
+        "Wegener-Granulomatose"
+      ],
+      "a": [
+        "GPA"
+      ],
+      "q": [
+        "dc_granulomatose_mit_polyangiitis",
+        "rl_rheuma_krankheitsbilder_granulomatose_mit_polyangiitis"
+      ]
+    },
+    {
+      "b": "Eosinophile Granulomatose mit Polyangiitis",
+      "k": "erkrankung",
+      "r": [
+        "krankheit"
+      ],
+      "u": [
+        "Churg-Strauss-Syndrom"
+      ],
+      "a": [
+        "EGPA"
+      ],
+      "q": [
+        "dc_eosinophile_granulomatose_mit_polyangiitis",
+        "rl_rheuma_krankheitsbilder_eosinophile_granulomatose_mit_polyangiitis"
+      ]
+    },
+    {
+      "b": "Mikroskopische Polyangiitis",
+      "k": "erkrankung",
+      "r": [
+        "krankheit"
+      ],
+      "a": [
+        "MPA"
+      ],
+      "q": [
+        "dc_mikroskopische_polyangiitis"
+      ]
+    },
+    {
+      "b": "ANCA-assoziierte Vaskulitis",
+      "k": "erkrankung",
+      "r": [
+        "krankheit"
+      ],
+      "a": [
+        "AAV"
+      ],
+      "q": [
+        "dc_anca_assoziierte_vaskulitis"
+      ]
+    },
+    {
+      "b": "Panarteriitis nodosa",
+      "k": "erkrankung",
+      "r": [
+        "krankheit"
+      ],
+      "a": [
+        "PAN"
+      ],
+      "q": [
+        "dc_panarteriitis_nodosa",
+        "rl_rheuma_krankheitsbilder_panarteriitis_nodosa"
+      ]
+    },
+    {
+      "b": "IgA-Vaskulitis",
+      "k": "erkrankung",
+      "r": [
+        "krankheit"
+      ],
+      "u": [
+        "Purpura Schönlein-Henoch"
+      ],
+      "q": [
+        "dc_purpura_schoenlein_henoch",
+        "rl_rheuma_krankheitsbilder_iga_vaskulitis"
+      ]
+    },
+    {
+      "b": "Takayasu-Arteriitis",
+      "k": "erkrankung",
+      "r": [
+        "krankheit"
+      ],
+      "q": [
+        "dc_takayasu_arteriitis",
+        "rl_rheuma_krankheitsbilder_takayasu_arteriitis",
+        "ll_ggv"
+      ]
+    },
+    {
+      "b": "Morbus Behçet",
+      "k": "erkrankung",
+      "r": [
+        "krankheit"
+      ],
+      "u": [
+        "Behçet"
+      ],
+      "q": [
+        "dc_morbus_beh_et",
+        "rl_rheuma_krankheitsbilder_morbus_behcet"
+      ]
+    },
+    {
+      "b": "Morbus Still",
+      "k": "erkrankung",
+      "r": [
+        "krankheit"
+      ],
+      "u": [
+        "adulter Morbus Still",
+        "Still-Syndrom"
+      ],
+      "a": [
+        "AOSD"
+      ],
+      "q": [
+        "dc_morbus_still",
+        "rl_rheuma_krankheitsbilder_morbus_still"
+      ]
+    },
+    {
+      "b": "Juvenile idiopathische Arthritis",
+      "k": "erkrankung",
+      "r": [
+        "krankheit"
+      ],
+      "u": [
+        "Kinderrheuma",
+        "Rheuma bei Kindern"
+      ],
+      "a": [
+        "JIA"
+      ],
+      "q": [
+        "dc_juvenile_idiopathische_arthritis",
+        "rl_rheuma_krankheitsbilder_rheuma_bei_kindern"
+      ]
+    },
+    {
+      "b": "Fibromyalgiesyndrom",
+      "k": "erkrankung",
+      "r": [
+        "krankheit"
+      ],
+      "u": [
+        "Fibromyalgie",
+        "Weichteilrheuma"
+      ],
+      "a": [
+        "FMS"
+      ],
+      "q": [
+        "dc_fibromyalgie",
+        "rl_rheuma_krankheitsbilder_fibromyalgie",
+        "gb_fibromyalgie"
+      ]
+    },
+    {
+      "b": "Osteoporose",
+      "k": "erkrankung",
+      "r": [
+        "krankheit"
+      ],
+      "u": [
+        "Knochenschwund"
+      ],
+      "q": [
+        "dc_osteoporose",
+        "rl_rheuma_krankheitsbilder_osteoporose",
+        "gb_osteoporose"
+      ]
+    },
+    {
+      "b": "Osteopenie",
+      "k": "befund",
+      "r": [
+        "krankheit",
+        "diag"
+      ],
+      "q": [
+        "dc_osteopenie"
+      ]
+    },
+    {
+      "b": "Wirbelkörperfraktur",
+      "k": "befund",
+      "r": [
+        "krankheit"
+      ],
+      "u": [
+        "Wirbelbruch",
+        "Sinterungsfraktur"
+      ],
+      "q": [
+        "dc_wirbelkoerperfraktur"
+      ]
+    },
+    {
+      "b": "Morbus Paget",
+      "k": "erkrankung",
+      "r": [
+        "krankheit"
+      ],
+      "u": [
+        "Osteodystrophia deformans"
+      ],
+      "q": [
+        "dc_morbus_paget",
+        "rl_rheuma_krankheitsbilder_morbus_paget"
+      ]
+    },
+    {
+      "b": "Sarkopenie",
+      "k": "erkrankung",
+      "r": [
+        "krankheit"
+      ],
+      "u": [
+        "Muskelschwund"
+      ],
+      "q": [
+        "rl_rheuma_krankheitsbilder_sarkopenie"
+      ]
+    },
+    {
+      "b": "SAPHO-Syndrom",
+      "k": "erkrankung",
+      "r": [
+        "krankheit"
+      ],
+      "a": [
+        "SAPHO"
+      ],
+      "q": [
+        "dc_sapho_syndrom",
+        "rl_rheuma_krankheitsbilder_sapho_syndrom"
+      ]
+    },
+    {
+      "b": "Rezidivierende Polychondritis",
+      "k": "erkrankung",
+      "r": [
+        "krankheit"
+      ],
+      "q": [
+        "rl_rheuma_krankheitsbilder_chronisch_rezidivierende_polychondritis"
+      ]
+    },
+    {
+      "b": "Komplexes regionales Schmerzsyndrom",
+      "k": "erkrankung",
+      "r": [
+        "krankheit"
+      ],
+      "u": [
+        "Morbus Sudeck"
+      ],
+      "a": [
+        "CRPS"
+      ],
+      "q": [
+        "dc_komplexes_regionales_schmerzsyndrom",
+        "rl_rheuma_krankheitsbilder_komplex_regionales_schmerzsyndrom_crps"
+      ]
+    },
+    {
+      "b": "Sarkoidose",
+      "k": "erkrankung",
+      "r": [
+        "krankheit"
+      ],
+      "u": [
+        "Löfgren-Syndrom"
+      ],
+      "q": [
+        "dc_sarkoidose"
+      ]
+    },
+    {
+      "b": "Psoriasis",
+      "k": "erkrankung",
+      "r": [
+        "krankheit"
+      ],
+      "u": [
+        "Schuppenflechte"
+      ],
+      "q": [
+        "dc_psoriasis"
+      ]
+    },
+    {
+      "b": "Uveitis",
+      "k": "erkrankung",
+      "r": [
+        "krankheit"
+      ],
+      "u": [
+        "Regenbogenhautentzündung",
+        "Augenentzündung"
+      ],
+      "q": [
+        "dc_uveitis"
+      ]
+    },
+    {
+      "b": "Interstitielle Lungenerkrankung",
+      "k": "erkrankung",
+      "r": [
+        "krankheit"
+      ],
+      "u": [
+        "Lungenfibrose"
+      ],
+      "a": [
+        "ILD"
+      ],
+      "q": [
+        "dc_interstitielle_lungenerkrankung"
+      ]
+    },
+    {
+      "b": "Karpaltunnelsyndrom",
+      "k": "erkrankung",
+      "r": [
+        "krankheit"
+      ],
+      "a": [
+        "KTS"
+      ],
+      "q": [
+        "dc_karpaltunnelsyndrom"
+      ]
+    },
+    {
+      "b": "Bursitis",
+      "k": "erkrankung",
+      "r": [
+        "krankheit"
+      ],
+      "u": [
+        "Schleimbeutelentzündung"
+      ],
+      "q": [
+        "dc_bursitis"
+      ]
+    },
+    {
+      "b": "Tendovaginitis",
+      "k": "erkrankung",
+      "r": [
+        "krankheit"
+      ],
+      "u": [
+        "Sehnenscheidenentzündung"
+      ],
+      "q": [
+        "dc_tendovaginitis"
+      ]
+    },
+    {
+      "b": "Baker-Zyste",
+      "k": "befund",
+      "r": [
+        "krankheit",
+        "diag"
+      ],
+      "u": [
+        "Kniekehlenzyste"
+      ],
+      "q": [
+        "dc_baker_zyste"
+      ]
+    },
+    {
+      "b": "Rückenschmerzen",
+      "k": "symptom",
+      "r": [
+        "krankheit"
+      ],
+      "u": [
+        "Kreuzschmerzen"
+      ],
+      "q": [
+        "rl_rheuma_krankheitsbilder_rueckenschmerzen",
+        "gb_ruecken_und_kreuzschmerzen"
+      ]
+    },
+    {
+      "b": "Morgensteifigkeit",
+      "k": "symptom",
+      "r": [
+        "krankheit"
+      ],
+      "u": [
+        "Anlaufschwierigkeiten"
+      ],
+      "q": [
+        "dc_morgensteifigkeit"
+      ]
+    },
+    {
+      "b": "Gelenkschwellung",
+      "k": "symptom",
+      "r": [
+        "krankheit"
+      ],
+      "q": [
+        "dc_gelenkschwellung"
+      ]
+    },
+    {
+      "b": "Gelenkerguss",
+      "k": "befund",
+      "r": [
+        "krankheit",
+        "eingriff"
+      ],
+      "u": [
+        "Wasser im Knie",
+        "Wasser im Gelenk"
+      ],
+      "q": [
+        "dc_gelenkerguss"
+      ]
+    },
+    {
+      "b": "Synovitis",
+      "k": "befund",
+      "r": [
+        "krankheit",
+        "diag"
+      ],
+      "q": [
+        "dc_synovitis"
+      ]
+    },
+    {
+      "b": "Enthesitis",
+      "k": "befund",
+      "r": [
+        "krankheit"
+      ],
+      "u": [
+        "Sehnenansatzentzündung"
+      ],
+      "q": [
+        "dc_enthesitis"
+      ]
+    },
+    {
+      "b": "Daktylitis",
+      "k": "befund",
+      "r": [
+        "krankheit"
+      ],
+      "u": [
+        "Wurstfinger",
+        "Wurstzehe"
+      ],
+      "q": [
+        "dc_daktylitis"
+      ]
+    },
+    {
+      "b": "Sakroiliitis",
+      "k": "befund",
+      "r": [
+        "krankheit",
+        "diag"
+      ],
+      "q": [
+        "dc_sakroiliitis",
+        "ll_axspa"
+      ]
+    },
+    {
+      "b": "Entzündlicher Rückenschmerz",
+      "k": "symptom",
+      "r": [
+        "krankheit"
+      ],
+      "q": [
+        "ll_axspa"
+      ]
+    },
+    {
+      "b": "Myalgie",
+      "k": "symptom",
+      "r": [
+        "krankheit"
+      ],
+      "u": [
+        "Muskelschmerzen"
+      ],
+      "q": [
+        "dc_myalgie"
+      ]
+    },
+    {
+      "b": "Schmetterlingserythem",
+      "k": "befund",
+      "r": [
+        "krankheit"
+      ],
+      "u": [
+        "Schmetterlingsausschlag"
+      ],
+      "q": [
+        "dc_schmetterlingserythem"
+      ]
+    },
+    {
+      "b": "Sicca-Syndrom",
+      "k": "symptom",
+      "r": [
+        "krankheit"
+      ],
+      "u": [
+        "trockene Augen"
+      ],
+      "q": [
+        "dc_sicca_syndrom"
+      ]
+    },
+    {
+      "b": "Photosensibilität",
+      "k": "symptom",
+      "r": [
+        "krankheit"
+      ],
+      "u": [
+        "Lichtempfindlichkeit"
+      ],
+      "q": [
+        "dc_photosensibilitaet"
+      ]
+    },
+    {
+      "b": "Rheumaknoten",
+      "k": "befund",
+      "r": [
+        "krankheit"
+      ],
+      "q": [
+        "dc_rheumaknoten"
+      ]
+    },
+    {
+      "b": "Ulnardeviation",
+      "k": "befund",
+      "r": [
+        "krankheit",
+        "anat"
+      ],
+      "q": [
+        "dc_ulnardeviation"
+      ]
+    },
+    {
+      "b": "Schwanenhalsdeformität",
+      "k": "befund",
+      "r": [
+        "krankheit",
+        "anat"
+      ],
+      "q": [
+        "dc_schwanenhalsdeformitaet"
+      ]
+    },
+    {
+      "b": "Knopflochdeformität",
+      "k": "befund",
+      "r": [
+        "krankheit",
+        "anat"
+      ],
+      "q": [
+        "dc_knopflochdeformitaet"
+      ]
+    },
+    {
+      "b": "Heberden-Knoten",
+      "k": "befund",
+      "r": [
+        "krankheit",
+        "anat"
+      ],
+      "q": [
+        "dc_heberden_arthrose"
+      ]
+    },
+    {
+      "b": "Bouchard-Knoten",
+      "k": "befund",
+      "r": [
+        "krankheit",
+        "anat"
+      ],
+      "q": [
+        "dc_bouchard_arthrose"
+      ]
+    },
+    {
+      "b": "Fatigue",
+      "k": "symptom",
+      "r": [
+        "krankheit"
+      ],
+      "u": [
+        "Erschöpfung",
+        "Müdigkeit"
+      ],
+      "q": [
+        "rl_rheuma_krankheitsbilder_fatigue_syndrom"
+      ]
+    },
+    {
+      "b": "Kopfschmerz bei Riesenzellarteriitis",
+      "k": "symptom",
+      "r": [
+        "krankheit"
+      ],
+      "u": [
+        "Kauschmerzen"
+      ],
+      "a": [
+        "Claudicatio masticatoria"
+      ],
+      "q": [
+        "dc_riesenzellarteriitis"
+      ]
+    },
+    {
+      "b": "Schub",
+      "k": "befund",
+      "r": [
+        "verlauf"
+      ],
+      "u": [
+        "Krankheitsschub",
+        "Flare"
+      ],
+      "q": [
+        "rl_rheuma_krankheitsbilder_rheumatoide_arthritis"
+      ]
+    },
+    {
+      "b": "Remission",
+      "k": "befund",
+      "r": [
+        "verlauf",
+        "score"
+      ],
+      "q": [
+        "dc_remission"
+      ]
+    },
+    {
+      "b": "Treat-to-Target",
+      "k": "behandlung",
+      "r": [
+        "verlauf"
+      ],
+      "a": [
+        "T2T"
+      ],
+      "q": [
+        "ll_ra"
+      ]
+    },
+    {
+      "b": "Gelenkstatus",
+      "k": "diagnostik",
+      "r": [
+        "erst",
+        "diag"
+      ],
+      "q": [
+        "ll_ra"
+      ]
+    },
+    {
+      "b": "Gaenslen-Zeichen",
+      "k": "diagnostik",
+      "r": [
+        "erst",
+        "diag"
+      ],
+      "q": [
+        "dc_gaenslen_zeichen"
+      ]
+    },
+    {
+      "b": "Schober-Zeichen",
+      "k": "diagnostik",
+      "r": [
+        "diag"
+      ],
+      "u": [
+        "Schober"
+      ],
+      "q": [
+        "dc_schober_zeichen"
+      ]
+    },
+    {
+      "b": "Ott-Zeichen",
+      "k": "diagnostik",
+      "r": [
+        "diag"
+      ],
+      "u": [
+        "Ott"
+      ],
+      "q": [
+        "dc_ott_zeichen"
+      ]
+    },
+    {
+      "b": "Finger-Boden-Abstand",
+      "k": "diagnostik",
+      "r": [
+        "diag"
+      ],
+      "a": [
+        "FBA"
+      ],
+      "q": [
+        "dc_finger_boden_abstand"
+      ]
+    },
+    {
+      "b": "Menell-Zeichen",
+      "k": "diagnostik",
+      "r": [
+        "diag"
+      ],
+      "u": [
+        "Mennell-Zeichen"
+      ],
+      "q": [
+        "dc_mennell_zeichen"
+      ]
+    },
+    {
+      "b": "Tender Points",
+      "k": "diagnostik",
+      "r": [
+        "diag"
+      ],
+      "u": [
+        "Tenderpoints",
+        "Druckpunkte"
+      ],
+      "q": [
+        "dc_fibromyalgie"
+      ]
+    },
+    {
+      "b": "Arthrosonographie",
+      "k": "diagnostik",
+      "r": [
+        "diag"
+      ],
+      "u": [
+        "Gelenkultraschall"
+      ],
+      "q": [
+        "dc_arthrosonographie"
+      ]
+    },
+    {
+      "b": "Power-Doppler-Sonographie",
+      "k": "diagnostik",
+      "r": [
+        "diag"
+      ],
+      "u": [
+        "Doppler",
+        "Power-Doppler"
+      ],
+      "q": [
+        "dc_arthrosonographie",
+        "ll_axspa"
+      ]
+    },
+    {
+      "b": "Halo-Zeichen",
+      "k": "befund",
+      "r": [
+        "diag"
+      ],
+      "u": [
+        "Halo"
+      ],
+      "q": [
+        "ll_ggv"
+      ]
+    },
+    {
+      "b": "Röntgen",
+      "k": "diagnostik",
+      "r": [
+        "diag"
+      ],
+      "a": [
+        "Rö"
+      ],
+      "q": [
+        "dc_roentgen"
+      ]
+    },
+    {
+      "b": "Magnetresonanztomographie",
+      "k": "diagnostik",
+      "r": [
+        "diag"
+      ],
+      "u": [
+        "Kernspin"
+      ],
+      "a": [
+        "MRT"
+      ],
+      "q": [
+        "dc_magnetresonanztomographie"
+      ]
+    },
+    {
+      "b": "Skelettszintigraphie",
+      "k": "diagnostik",
+      "r": [
+        "diag"
+      ],
+      "u": [
+        "Knochenszintigraphie"
+      ],
+      "q": [
+        "dc_skelettszintigraphie"
+      ]
+    },
+    {
+      "b": "Positronen-Emissions-Tomographie",
+      "k": "diagnostik",
+      "r": [
+        "diag"
+      ],
+      "u": [
+        "PET-CT"
+      ],
+      "a": [
+        "PET"
+      ],
+      "q": [
+        "dc_positronen_emissions_tomographie"
+      ]
+    },
+    {
+      "b": "Erosion",
+      "k": "befund",
+      "r": [
+        "diag"
+      ],
+      "u": [
+        "Knochenusur",
+        "Usur"
+      ],
+      "q": [
+        "dc_usur"
+      ]
+    },
+    {
+      "b": "Gelenkspaltverschmälerung",
+      "k": "befund",
+      "r": [
+        "diag"
+      ],
+      "q": [
+        "dc_gelenkspaltverschmaelerung"
+      ]
+    },
+    {
+      "b": "Syndesmophyt",
+      "k": "befund",
+      "r": [
+        "diag"
+      ],
+      "u": [
+        "Bambusstab-Wirbelsäule"
+      ],
+      "q": [
+        "dc_syndesmophyt"
+      ]
+    },
+    {
+      "b": "Osteophyt",
+      "k": "befund",
+      "r": [
+        "diag"
+      ],
+      "u": [
+        "Knochenanbau",
+        "Randzacken"
+      ],
+      "q": [
+        "dc_osteophyt"
+      ]
+    },
+    {
+      "b": "Knochenmarködem",
+      "k": "befund",
+      "r": [
+        "diag"
+      ],
+      "q": [
+        "dc_knochenmarkoedem"
+      ]
+    },
+    {
+      "b": "T-Score",
+      "k": "befund",
+      "r": [
+        "diag",
+        "score"
+      ],
+      "a": [
+        "T-Wert"
+      ],
+      "q": [
+        "dc_t_score"
+      ]
+    },
+    {
+      "b": "Z-Score",
+      "k": "befund",
+      "r": [
+        "diag",
+        "score"
+      ],
+      "a": [
+        "Z-Wert"
+      ],
+      "q": [
+        "dc_z_score"
+      ]
+    },
+    {
+      "b": "FRAX",
+      "k": "befund",
+      "r": [
+        "diag",
+        "score"
+      ],
+      "u": [
+        "Frakturrisiko"
+      ],
+      "a": [
+        "FRAX"
+      ],
+      "q": [
+        "dc_frax"
+      ]
+    },
+    {
+      "b": "Schirmer-Test",
+      "k": "diagnostik",
+      "r": [
+        "diag"
+      ],
+      "q": [
+        "dc_schirmer_test"
+      ]
+    },
+    {
+      "b": "Speicheldrüsenbiopsie",
+      "k": "diagnostik",
+      "r": [
+        "diag"
+      ],
+      "u": [
+        "Lippenbiopsie"
+      ],
+      "q": [
+        "dc_sjoegren_syndrom"
+      ]
+    },
+    {
+      "b": "Temporalarterienbiopsie",
+      "k": "diagnostik",
+      "r": [
+        "diag"
+      ],
+      "u": [
+        "Schläfenarterienbiopsie"
+      ],
+      "q": [
+        "dc_riesenzellarteriitis",
+        "ll_ggv"
+      ]
+    },
+    {
+      "b": "Synovialanalyse",
+      "k": "diagnostik",
+      "r": [
+        "diag",
+        "eingriff"
+      ],
+      "u": [
+        "Punktat"
+      ],
+      "q": [
+        "dc_synovialfluessigkeit",
+        "ll_gicht"
+      ]
+    },
+    {
+      "b": "Polarisationsmikroskopie",
+      "k": "diagnostik",
+      "r": [
+        "diag"
+      ],
+      "u": [
+        "Kristallnachweis"
+      ],
+      "q": [
+        "ll_gicht"
+      ]
+    },
+    {
+      "b": "Uratkristalle",
+      "k": "befund",
+      "r": [
+        "diag"
+      ],
+      "u": [
+        "Harnsäurekristalle"
+      ],
+      "q": [
+        "ll_gicht",
+        "dc_kristallarthropathie"
+      ]
+    },
+    {
+      "b": "Dual-Energy-CT",
+      "k": "diagnostik",
+      "r": [
+        "diag"
+      ],
+      "a": [
+        "DECT"
+      ],
+      "q": [
+        "dc_dual_energy_ct",
+        "ll_gicht"
+      ]
+    },
+    {
+      "b": "Lungenfunktionsprüfung",
+      "k": "diagnostik",
+      "r": [
+        "diag"
+      ],
+      "u": [
+        "Lufu"
+      ],
+      "a": [
+        "LuFu",
+        "DLCO"
+      ],
+      "q": [
+        "dc_lungenfunktionspruefung"
+      ]
+    },
+    {
+      "b": "Echokardiographie",
+      "k": "diagnostik",
+      "r": [
+        "diag"
+      ],
+      "u": [
+        "Herzultraschall",
+        "Herzecho"
+      ],
+      "q": [
+        "dc_echokardiographie"
+      ]
+    },
+    {
+      "b": "Rheumafaktor",
+      "k": "diagnostik",
+      "r": [
+        "labor"
+      ],
+      "a": [
+        "RF"
+      ],
+      "q": [
+        "dc_rheumafaktor"
+      ]
+    },
+    {
+      "b": "Antikörper gegen citrullinierte Peptide",
+      "k": "diagnostik",
+      "r": [
+        "labor"
+      ],
+      "u": [
+        "Anti-CCP",
+        "CCP-Antikörper"
+      ],
+      "a": [
+        "ACPA",
+        "Anti-CCP"
+      ],
+      "q": [
+        "dc_anti_ccp_antikoerper"
+      ]
+    },
+    {
+      "b": "Blutkörperchensenkungsgeschwindigkeit",
+      "k": "diagnostik",
+      "r": [
+        "labor"
+      ],
+      "u": [
+        "Blutsenkung",
+        "Senkung"
+      ],
+      "a": [
+        "BSG",
+        "BKS"
+      ],
+      "q": [
+        "dc_blutkoerperchensenkungsgeschwindigkeit"
+      ]
+    },
+    {
+      "b": "C-reaktives Protein",
+      "k": "diagnostik",
+      "r": [
+        "labor"
+      ],
+      "u": [
+        "Entzündungswert"
+      ],
+      "a": [
+        "CRP"
+      ],
+      "q": [
+        "dc_c_reaktives_protein"
+      ]
+    },
+    {
+      "b": "Antinukleäre Antikörper",
+      "k": "diagnostik",
+      "r": [
+        "labor"
+      ],
+      "u": [
+        "ANA-Titer"
+      ],
+      "a": [
+        "ANA"
+      ],
+      "q": [
+        "dc_antinukleaere_antikoerper"
+      ]
+    },
+    {
+      "b": "Anti-dsDNA-Antikörper",
+      "k": "diagnostik",
+      "r": [
+        "labor"
+      ],
+      "u": [
+        "Doppelstrang-DNA-Antikörper"
+      ],
+      "a": [
+        "dsDNA"
+      ],
+      "q": [
+        "dc_anti_dsdna"
+      ]
+    },
+    {
+      "b": "Extrahierbare nukleäre Antigene",
+      "k": "diagnostik",
+      "r": [
+        "labor"
+      ],
+      "u": [
+        "ENA-Antikörper"
+      ],
+      "a": [
+        "ENA"
+      ],
+      "q": [
+        "dc_ena"
+      ]
+    },
+    {
+      "b": "Anti-Ro/SSA-Antikörper",
+      "k": "diagnostik",
+      "r": [
+        "labor"
+      ],
+      "u": [
+        "SSA-Antikörper"
+      ],
+      "a": [
+        "SS-A",
+        "Ro"
+      ],
+      "q": [
+        "dc_ena"
+      ]
+    },
+    {
+      "b": "Anti-La/SSB-Antikörper",
+      "k": "diagnostik",
+      "r": [
+        "labor"
+      ],
+      "u": [
+        "SSB-Antikörper"
+      ],
+      "a": [
+        "SS-B",
+        "La"
+      ],
+      "q": [
+        "dc_ena"
+      ]
+    },
+    {
+      "b": "Anti-Scl-70-Antikörper",
+      "k": "diagnostik",
+      "r": [
+        "labor"
+      ],
+      "u": [
+        "Scl-70"
+      ],
+      "a": [
+        "Topoisomerase-Antikörper"
+      ],
+      "q": [
+        "dc_anti_scl_70"
+      ]
+    },
+    {
+      "b": "Anti-Centromer-Antikörper",
+      "k": "diagnostik",
+      "r": [
+        "labor"
+      ],
+      "u": [
+        "Anti-Zentromer-Antikörper",
+        "Zentromer-Antikörper"
+      ],
+      "a": [
+        "CENP-B"
+      ],
+      "q": [
+        "dc_systemische_sklerose"
+      ]
+    },
+    {
+      "b": "Anti-neutrophile cytoplasmatische Antikörper",
+      "k": "diagnostik",
+      "r": [
+        "labor"
+      ],
+      "u": [
+        "ANCA"
+      ],
+      "a": [
+        "c-ANCA",
+        "p-ANCA",
+        "PR3",
+        "MPO"
+      ],
+      "q": [
+        "dc_anti_neutrophile_cytoplasmatische_antikoerper"
+      ]
+    },
+    {
+      "b": "Komplementfaktoren C3 und C4",
+      "k": "diagnostik",
+      "r": [
+        "labor"
+      ],
+      "u": [
+        "Komplement"
+      ],
+      "a": [
+        "C3",
+        "C4"
+      ],
+      "q": [
+        "dc_komplementsystem"
+      ]
+    },
+    {
+      "b": "Antiphospholipid-Antikörper",
+      "k": "diagnostik",
+      "r": [
+        "labor"
+      ],
+      "u": [
+        "Cardiolipin-Antikörper",
+        "Lupus-Antikoagulans"
+      ],
+      "a": [
+        "aPL"
+      ],
+      "q": [
+        "dc_antiphospholipid_antikoerper"
+      ]
+    },
+    {
+      "b": "HLA-B27",
+      "k": "diagnostik",
+      "r": [
+        "labor"
+      ],
+      "a": [
+        "HLA-B27"
+      ],
+      "q": [
+        "dc_hla_b27",
+        "ll_axspa"
+      ]
+    },
+    {
+      "b": "Harnsäure",
+      "k": "diagnostik",
+      "r": [
+        "labor"
+      ],
+      "q": [
+        "dc_harnsaeure"
+      ]
+    },
+    {
+      "b": "Kreatinkinase",
+      "k": "diagnostik",
+      "r": [
+        "labor"
+      ],
+      "a": [
+        "CK"
+      ],
+      "q": [
+        "dc_kreatinkinase"
+      ]
+    },
+    {
+      "b": "Blutbild",
+      "k": "diagnostik",
+      "r": [
+        "labor",
+        "verlauf"
+      ],
+      "u": [
+        "großes Blutbild"
+      ],
+      "a": [
+        "BB"
+      ],
+      "q": [
+        "dc_blutbild"
+      ]
+    },
+    {
+      "b": "Transaminasen",
+      "k": "diagnostik",
+      "r": [
+        "labor",
+        "verlauf"
+      ],
+      "u": [
+        "Leberwerte"
+      ],
+      "a": [
+        "GOT",
+        "GPT"
+      ],
+      "q": [
+        "dc_transaminasen"
+      ]
+    },
+    {
+      "b": "Kreatinin",
+      "k": "diagnostik",
+      "r": [
+        "labor",
+        "verlauf"
+      ],
+      "a": [
+        "Krea"
+      ],
+      "q": [
+        "dc_kreatinin"
+      ]
+    },
+    {
+      "b": "Urinstatus",
+      "k": "diagnostik",
+      "r": [
+        "labor"
+      ],
+      "u": [
+        "Urinuntersuchung"
+      ],
+      "a": [
+        "U-Status"
+      ],
+      "q": [
+        "dc_urinstatus"
+      ]
+    },
+    {
+      "b": "Proteinurie",
+      "k": "befund",
+      "r": [
+        "labor"
+      ],
+      "u": [
+        "Eiweiß im Urin"
+      ],
+      "q": [
+        "dc_proteinurie"
+      ]
+    },
+    {
+      "b": "Vitamin D",
+      "k": "diagnostik",
+      "r": [
+        "labor"
+      ],
+      "u": [
+        "25-OH-Vitamin-D"
+      ],
+      "a": [
+        "25-OH-D"
+      ],
+      "q": [
+        "dc_vitamin_d"
+      ]
+    },
+    {
+      "b": "Tuberkulose-Screening",
+      "k": "diagnostik",
+      "r": [
+        "labor",
+        "verlauf"
+      ],
+      "u": [
+        "Quantiferon"
+      ],
+      "a": [
+        "IGRA"
+      ],
+      "q": [
+        "dc_igra",
+        "ll_ra"
+      ]
+    },
+    {
+      "b": "DAS28",
+      "k": "befund",
+      "r": [
+        "score",
+        "verlauf"
+      ],
+      "a": [
+        "DAS28",
+        "DAS28-CRP",
+        "DAS28-BSG"
+      ],
+      "q": [
+        "ll_ra"
+      ]
+    },
+    {
+      "b": "Clinical Disease Activity Index",
+      "k": "befund",
+      "r": [
+        "score"
+      ],
+      "a": [
+        "CDAI"
+      ],
+      "q": [
+        "dc_cdai"
+      ]
+    },
+    {
+      "b": "Simplified Disease Activity Index",
+      "k": "befund",
+      "r": [
+        "score"
+      ],
+      "a": [
+        "SDAI"
+      ],
+      "q": [
+        "ll_ra"
+      ]
+    },
+    {
+      "b": "BASDAI",
+      "k": "befund",
+      "r": [
+        "score",
+        "verlauf"
+      ],
+      "a": [
+        "BASDAI"
+      ],
+      "q": [
+        "ll_axspa"
+      ]
+    },
+    {
+      "b": "BASFI",
+      "k": "befund",
+      "r": [
+        "score"
+      ],
+      "a": [
+        "BASFI"
+      ],
+      "q": [
+        "ll_axspa"
+      ]
+    },
+    {
+      "b": "ASDAS",
+      "k": "befund",
+      "r": [
+        "score"
+      ],
+      "a": [
+        "ASDAS"
+      ],
+      "q": [
+        "ll_axspa"
+      ]
+    },
+    {
+      "b": "SLEDAI",
+      "k": "befund",
+      "r": [
+        "score"
+      ],
+      "a": [
+        "SLEDAI"
+      ],
+      "q": [
+        "dc_sledai"
+      ]
+    },
+    {
+      "b": "Health Assessment Questionnaire",
+      "k": "befund",
+      "r": [
+        "score"
+      ],
+      "a": [
+        "HAQ"
+      ],
+      "q": [
+        "ll_ra"
+      ]
+    },
+    {
+      "b": "ACR/EULAR-Klassifikationskriterien",
+      "k": "befund",
+      "r": [
+        "score"
+      ],
+      "u": [
+        "Klassifikationskriterien"
+      ],
+      "a": [
+        "ACR",
+        "EULAR"
+      ],
+      "q": [
+        "dc_acr_kriterien"
+      ]
+    },
+    {
+      "b": "CASPAR-Kriterien",
+      "k": "befund",
+      "r": [
+        "score"
+      ],
+      "a": [
+        "CASPAR"
+      ],
+      "q": [
+        "dc_caspar_kriterien"
+      ]
+    },
+    {
+      "b": "ASAS-Kriterien",
+      "k": "befund",
+      "r": [
+        "score"
+      ],
+      "a": [
+        "ASAS"
+      ],
+      "q": [
+        "ll_axspa"
+      ]
+    },
+    {
+      "b": "Visuelle Analogskala",
+      "k": "befund",
+      "r": [
+        "score"
+      ],
+      "u": [
+        "Schmerzskala"
+      ],
+      "a": [
+        "VAS",
+        "NRS"
+      ],
+      "q": [
+        "dc_visuelle_analogskala"
+      ]
+    },
+    {
+      "b": "Gelenkpunktion",
+      "k": "behandlung",
+      "r": [
+        "eingriff"
+      ],
+      "u": [
+        "Punktion",
+        "punktieren"
+      ],
+      "q": [
+        "dc_gelenkpunktion"
+      ]
+    },
+    {
+      "b": "Intraartikuläre Injektion",
+      "k": "behandlung",
+      "r": [
+        "eingriff"
+      ],
+      "u": [
+        "Infiltration"
+      ],
+      "a": [
+        "i.a."
+      ],
+      "q": [
+        "dc_intraartikulaere_injektion"
+      ]
+    },
+    {
+      "b": "Radiosynoviorthese",
+      "k": "behandlung",
+      "r": [
+        "eingriff"
+      ],
+      "u": [
+        "Radiosynovektomie"
+      ],
+      "a": [
+        "RSO"
+      ],
+      "q": [
+        "dc_radiosynoviorthese"
+      ]
+    },
+    {
+      "b": "Synovektomie",
+      "k": "behandlung",
+      "r": [
+        "eingriff"
+      ],
+      "q": [
+        "dc_synovektomie"
+      ]
+    },
+    {
+      "b": "Basistherapie",
+      "k": "behandlung",
+      "r": [
+        "med",
+        "verlauf"
+      ],
+      "u": [
+        "Basismedikament"
+      ],
+      "a": [
+        "DMARD"
+      ],
+      "q": [
+        "rl_rheuma_therapie_medikamententherapie_basismedikamente",
+        "dc_dmard",
+        "ll_ra"
+      ]
+    },
+    {
+      "b": "Konventionelles synthetisches DMARD",
+      "k": "abkuerzung",
+      "r": [
+        "med"
+      ],
+      "a": [
+        "csDMARD"
+      ],
+      "q": [
+        "rl_rheuma_therapie_medikamententherapie_basismedikamente_klassische_basistherapeutika"
+      ]
+    },
+    {
+      "b": "Biologisches DMARD",
+      "k": "abkuerzung",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Biologikum",
+        "Biologika"
+      ],
+      "a": [
+        "bDMARD"
+      ],
+      "q": [
+        "rl_rheuma_therapie_medikamententherapie_basismedikamente_biologika"
+      ]
+    },
+    {
+      "b": "Zielgerichtetes synthetisches DMARD",
+      "k": "abkuerzung",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "JAK-Hemmer"
+      ],
+      "a": [
+        "tsDMARD"
+      ],
+      "q": [
+        "rl_rheuma_therapie_medikamententherapie_basismedikamente_zielgerichtete_synthetische_basismedikamente"
+      ]
+    },
+    {
+      "b": "Biosimilar",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Nachahmerpräparat"
+      ],
+      "q": [
+        "dc_biosimilar"
+      ]
+    },
+    {
+      "b": "Glukokortikoid",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Kortison",
+        "Cortison",
+        "Steroid"
+      ],
+      "q": [
+        "dc_glukokortikoid",
+        "rl_rheuma_therapie_medikamententherapie_therapieregeln_bei_kortison_praeparaten"
+      ]
+    },
+    {
+      "b": "Physiotherapie",
+      "k": "behandlung",
+      "r": [
+        "verlauf"
+      ],
+      "u": [
+        "Krankengymnastik",
+        "KG"
+      ],
+      "a": [
+        "KG"
+      ],
+      "q": [
+        "rl_rheuma_therapie_nichtmedikamentoese_therapie",
+        "rl_rheuma_therapie_heilmittelverordnung"
+      ]
+    },
+    {
+      "b": "Ergotherapie",
+      "k": "behandlung",
+      "r": [
+        "verlauf"
+      ],
+      "u": [
+        "Ergo"
+      ],
+      "q": [
+        "rl_rheuma_therapie_nichtmedikamentoese_therapie",
+        "rl_rheuma_therapie_heilmittelverordnung"
+      ]
+    },
+    {
+      "b": "Funktionstraining",
+      "k": "behandlung",
+      "r": [
+        "verlauf"
+      ],
+      "u": [
+        "Rheuma-Funktionstraining",
+        "Wassergymnastik"
+      ],
+      "q": [
+        "rl_rheuma_therapie_nichtmedikamentoese_therapie"
+      ]
+    },
+    {
+      "b": "Kältetherapie",
+      "k": "behandlung",
+      "r": [
+        "verlauf"
+      ],
+      "u": [
+        "Kryotherapie"
+      ],
+      "q": [
+        "rl_rheuma_therapie_nichtmedikamentoese_therapie"
+      ]
+    },
+    {
+      "b": "Gelenkschutz",
+      "k": "behandlung",
+      "r": [
+        "verlauf"
+      ],
+      "u": [
+        "Hilfsmittel"
+      ],
+      "q": [
+        "rl_rheuma_alltag_mit_rheuma_gelenkschutz"
+      ]
+    },
+    {
+      "b": "Rheumatologische Rehabilitation",
+      "k": "behandlung",
+      "r": [
+        "verlauf"
+      ],
+      "u": [
+        "Reha"
+      ],
+      "q": [
+        "rl_rheuma_therapie_rehabilitation"
+      ]
+    },
+    {
+      "b": "Gelenkersatz",
+      "k": "behandlung",
+      "r": [
+        "verlauf"
+      ],
+      "u": [
+        "Endoprothese"
+      ],
+      "a": [
+        "TEP"
+      ],
+      "q": [
+        "rl_rheuma_therapie_gelenkersatz"
+      ]
+    },
+    {
+      "b": "Impfungen bei Rheuma",
+      "k": "behandlung",
+      "r": [
+        "verlauf"
+      ],
+      "u": [
+        "Impfstatus"
+      ],
+      "q": [
+        "rl_rheuma_alltag_mit_rheuma_impfungen"
+      ]
+    },
+    {
+      "b": "Rheuma und Schwangerschaft",
+      "k": "behandlung",
+      "r": [
+        "verlauf"
+      ],
+      "q": [
+        "rl_rheuma_alltag_mit_rheuma_schwangerschaft",
+        "rl_rheuma_therapie_medikamententherapie_schwangerschaft"
+      ]
+    },
+    {
+      "b": "Harnsäuresenkende Therapie",
+      "k": "behandlung",
+      "r": [
+        "med",
+        "verlauf"
+      ],
+      "u": [
+        "Harnsäuresenker"
+      ],
+      "q": [
+        "rl_rheuma_therapie_medikamententherapie_gicht",
+        "ll_gicht"
+      ]
+    },
+    {
+      "b": "Purinarme Ernährung",
+      "k": "behandlung",
+      "r": [
+        "verlauf"
+      ],
+      "q": [
+        "dc_gicht",
+        "rl_rheuma_krankheitsbilder_gicht"
+      ]
+    },
+    {
+      "b": "Medikationsplan",
+      "k": "abkuerzung",
+      "r": [
+        "verlauf"
+      ],
+      "q": [
+        "rl_rheuma_therapie_medikamententherapie_medikationsplan"
+      ]
+    },
+    {
+      "b": "Methotrexat",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Lantarel",
+        "Metex",
+        "metoject"
+      ],
+      "a": [
+        "MTX"
+      ],
+      "q": [
+        "dc_methotrexat",
+        "rl_rheuma_therapie_medikamententherapie_basismedikamente_klassische_basistherapeutika"
+      ]
+    },
+    {
+      "b": "Folsäure",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "q": [
+        "dc_folsaeure"
+      ]
+    },
+    {
+      "b": "Leflunomid",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Arava"
+      ],
+      "a": [
+        "LEF"
+      ],
+      "q": [
+        "dc_leflunomid"
+      ]
+    },
+    {
+      "b": "Sulfasalazin",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Azulfidine RA"
+      ],
+      "q": [
+        "dc_sulfasalazin"
+      ]
+    },
+    {
+      "b": "Hydroxychloroquin",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Quensyl"
+      ],
+      "a": [
+        "HCQ"
+      ],
+      "q": [
+        "dc_hydroxychloroquin"
+      ]
+    },
+    {
+      "b": "Azathioprin",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Imurek"
+      ],
+      "a": [
+        "AZA"
+      ],
+      "q": [
+        "dc_azathioprin"
+      ]
+    },
+    {
+      "b": "Mycophenolat-Mofetil",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "CellCept"
+      ],
+      "a": [
+        "MMF"
+      ],
+      "q": [
+        "dc_mycophenolat_mofetil"
+      ]
+    },
+    {
+      "b": "Ciclosporin",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Sandimmun"
+      ],
+      "q": [
+        "dc_ciclosporin"
+      ]
+    },
+    {
+      "b": "Cyclophosphamid",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Endoxan"
+      ],
+      "a": [
+        "CYC"
+      ],
+      "q": [
+        "dc_cyclophosphamid"
+      ]
+    },
+    {
+      "b": "Prednisolon",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Decortin H",
+        "Kortison"
+      ],
+      "q": [
+        "dc_prednisolon"
+      ]
+    },
+    {
+      "b": "Prednison",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Decortin"
+      ],
+      "q": [
+        "dc_prednison"
+      ]
+    },
+    {
+      "b": "Methylprednisolon",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Urbason"
+      ],
+      "q": [
+        "dc_methylprednisolon"
+      ]
+    },
+    {
+      "b": "Triamcinolon",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Volon A",
+        "Lederlon",
+        "Kristallkortison"
+      ],
+      "q": [
+        "dc_triamcinolon"
+      ]
+    },
+    {
+      "b": "Betamethason",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Celestan"
+      ],
+      "q": [
+        "dc_betamethason"
+      ]
+    },
+    {
+      "b": "TNF-alpha-Inhibitor",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "TNF-Blocker",
+        "TNF-Hemmer",
+        "Anti-TNF"
+      ],
+      "q": [
+        "dc_tnf_alpha_blocker"
+      ]
+    },
+    {
+      "b": "Adalimumab",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Humira",
+        "Hyrimoz",
+        "Amgevita",
+        "Imraldi",
+        "Hulio"
+      ],
+      "a": [
+        "ADA"
+      ],
+      "q": [
+        "dc_adalimumab"
+      ]
+    },
+    {
+      "b": "Etanercept",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Enbrel",
+        "Benepali",
+        "Erelzi"
+      ],
+      "q": [
+        "dc_etanercept"
+      ]
+    },
+    {
+      "b": "Infliximab",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Remicade",
+        "Inflectra",
+        "Remsima"
+      ],
+      "q": [
+        "dc_infliximab"
+      ]
+    },
+    {
+      "b": "Certolizumab pegol",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Cimzia"
+      ],
+      "q": [
+        "dc_certolizumab_pegol"
+      ]
+    },
+    {
+      "b": "Golimumab",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Simponi"
+      ],
+      "q": [
+        "dc_golimumab"
+      ]
+    },
+    {
+      "b": "Abatacept",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Orencia"
+      ],
+      "a": [
+        "ABA"
+      ],
+      "q": [
+        "dc_abatacept"
+      ]
+    },
+    {
+      "b": "Tocilizumab",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "RoActemra",
+        "Interleukin-6-Hemmer"
+      ],
+      "q": [
+        "dc_tocilizumab"
+      ]
+    },
+    {
+      "b": "Sarilumab",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Kevzara"
+      ],
+      "q": [
+        "dc_sarilumab"
+      ]
+    },
+    {
+      "b": "Rituximab",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "MabThera",
+        "Truxima"
+      ],
+      "a": [
+        "RTX"
+      ],
+      "q": [
+        "dc_rituximab"
+      ]
+    },
+    {
+      "b": "Anakinra",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Kineret"
+      ],
+      "q": [
+        "dc_anakinra"
+      ]
+    },
+    {
+      "b": "Canakinumab",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Ilaris"
+      ],
+      "q": [
+        "dc_canakinumab"
+      ]
+    },
+    {
+      "b": "Secukinumab",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Cosentyx",
+        "IL-17-Hemmer"
+      ],
+      "q": [
+        "dc_secukinumab"
+      ]
+    },
+    {
+      "b": "Ixekizumab",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Taltz"
+      ],
+      "q": [
+        "dc_ixekizumab"
+      ]
+    },
+    {
+      "b": "Bimekizumab",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Bimzelx"
+      ],
+      "q": [
+        "dc_bimekizumab"
+      ]
+    },
+    {
+      "b": "Ustekinumab",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Stelara"
+      ],
+      "q": [
+        "dc_ustekinumab"
+      ]
+    },
+    {
+      "b": "Guselkumab",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Tremfya",
+        "IL-23-Hemmer"
+      ],
+      "q": [
+        "dc_guselkumab"
+      ]
+    },
+    {
+      "b": "Risankizumab",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Skyrizi"
+      ],
+      "q": [
+        "dc_risankizumab"
+      ]
+    },
+    {
+      "b": "Belimumab",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Benlysta"
+      ],
+      "q": [
+        "dc_belimumab"
+      ]
+    },
+    {
+      "b": "Anifrolumab",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Saphnelo"
+      ],
+      "q": [
+        "dc_anifrolumab"
+      ]
+    },
+    {
+      "b": "Avacopan",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Tavneos"
+      ],
+      "q": [
+        "dc_avacopan"
+      ]
+    },
+    {
+      "b": "Mepolizumab",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Nucala"
+      ],
+      "q": [
+        "dc_mepolizumab"
+      ]
+    },
+    {
+      "b": "Januskinase-Inhibitor",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "JAK-Hemmer",
+        "JAK-Inhibitor"
+      ],
+      "a": [
+        "JAKi"
+      ],
+      "q": [
+        "dc_januskinase_inhibitor"
+      ]
+    },
+    {
+      "b": "Tofacitinib",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Xeljanz"
+      ],
+      "q": [
+        "dc_tofacitinib"
+      ]
+    },
+    {
+      "b": "Baricitinib",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Olumiant"
+      ],
+      "q": [
+        "dc_baricitinib"
+      ]
+    },
+    {
+      "b": "Upadacitinib",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Rinvoq"
+      ],
+      "q": [
+        "dc_upadacitinib"
+      ]
+    },
+    {
+      "b": "Filgotinib",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Jyseleca"
+      ],
+      "q": [
+        "dc_filgotinib"
+      ]
+    },
+    {
+      "b": "Apremilast",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Otezla"
+      ],
+      "q": [
+        "dc_apremilast"
+      ]
+    },
+    {
+      "b": "Allopurinol",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Zyloric",
+        "Harnsäuresenker"
+      ],
+      "q": [
+        "dc_allopurinol"
+      ]
+    },
+    {
+      "b": "Febuxostat",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Adenuric"
+      ],
+      "q": [
+        "dc_febuxostat"
+      ]
+    },
+    {
+      "b": "Benzbromaron",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "q": [
+        "dc_benzbromaron"
+      ]
+    },
+    {
+      "b": "Colchicin",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Colchysat"
+      ],
+      "q": [
+        "dc_colchicin"
+      ]
+    },
+    {
+      "b": "Nichtsteroidales Antirheumatikum",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Schmerzmittel",
+        "Rheumamittel",
+        "Entzündungshemmer"
+      ],
+      "a": [
+        "NSAR",
+        "NSAID"
+      ],
+      "q": [
+        "dc_nichtsteroidales_antirheumatikum",
+        "rl_rheuma_therapie_medikamententherapie_schmerzmedikamente"
+      ]
+    },
+    {
+      "b": "Ibuprofen",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Ibu"
+      ],
+      "q": [
+        "dc_ibuprofen"
+      ]
+    },
+    {
+      "b": "Diclofenac",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Voltaren"
+      ],
+      "q": [
+        "dc_diclofenac"
+      ]
+    },
+    {
+      "b": "Naproxen",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "q": [
+        "dc_naproxen"
+      ]
+    },
+    {
+      "b": "Indometacin",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "q": [
+        "dc_indometacin"
+      ]
+    },
+    {
+      "b": "Etoricoxib",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Arcoxia",
+        "Coxib"
+      ],
+      "q": [
+        "dc_etoricoxib"
+      ]
+    },
+    {
+      "b": "Celecoxib",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Celebrex",
+        "Coxib"
+      ],
+      "q": [
+        "dc_celecoxib"
+      ]
+    },
+    {
+      "b": "Metamizol",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Novalgin",
+        "Novaminsulfon"
+      ],
+      "q": [
+        "dc_metamizol"
+      ]
+    },
+    {
+      "b": "Protonenpumpeninhibitor",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Magenschutz",
+        "Pantoprazol"
+      ],
+      "a": [
+        "PPI"
+      ],
+      "q": [
+        "dc_protonenpumpeninhibitor"
+      ]
+    },
+    {
+      "b": "Amitriptylin",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Saroten"
+      ],
+      "q": [
+        "dc_amitriptylin"
+      ]
+    },
+    {
+      "b": "Duloxetin",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Cymbalta"
+      ],
+      "q": [
+        "dc_duloxetin"
+      ]
+    },
+    {
+      "b": "Pregabalin",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Lyrica"
+      ],
+      "q": [
+        "dc_pregabalin"
+      ]
+    },
+    {
+      "b": "Hyaluronsäure",
+      "k": "medikament",
+      "r": [
+        "med",
+        "eingriff"
+      ],
+      "u": [
+        "Hyaluron",
+        "Ostenil",
+        "Synvisc"
+      ],
+      "q": [
+        "dc_hyaluronsaeure"
+      ]
+    },
+    {
+      "b": "Alendronsäure",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Fosamax",
+        "Alendronat"
+      ],
+      "q": [
+        "dc_alendronsaeure"
+      ]
+    },
+    {
+      "b": "Risedronsäure",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Actonel",
+        "Risedronat"
+      ],
+      "q": [
+        "dc_risedronat"
+      ]
+    },
+    {
+      "b": "Zoledronsäure",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Aclasta"
+      ],
+      "q": [
+        "dc_zoledronsaeure"
+      ]
+    },
+    {
+      "b": "Ibandronsäure",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Bonviva"
+      ],
+      "q": [
+        "dc_ibandronsaeure"
+      ]
+    },
+    {
+      "b": "Bisphosphonat",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Knochenschutz"
+      ],
+      "q": [
+        "dc_bisphosphonat",
+        "rl_rheuma_therapie_medikamententherapie_osteoporose_medikamente"
+      ]
+    },
+    {
+      "b": "Denosumab",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Prolia"
+      ],
+      "q": [
+        "dc_denosumab"
+      ]
+    },
+    {
+      "b": "Teriparatid",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Forsteo"
+      ],
+      "q": [
+        "dc_teriparatid"
+      ]
+    },
+    {
+      "b": "Romosozumab",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Evenity"
+      ],
+      "q": [
+        "dc_romosozumab"
+      ]
+    },
+    {
+      "b": "Raloxifen",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Evista"
+      ],
+      "q": [
+        "dc_raloxifen"
+      ]
+    },
+    {
+      "b": "Colecalciferol",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Vitamin D3",
+        "Dekristol",
+        "Vigantol"
+      ],
+      "q": [
+        "dc_cholecalciferol"
+      ]
+    },
+    {
+      "b": "Calcium",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Kalzium"
+      ],
+      "q": [
+        "dc_calcium"
+      ]
+    },
+    {
+      "b": "Iloprost",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Ilomedin"
+      ],
+      "q": [
+        "dc_iloprost"
+      ]
+    },
+    {
+      "b": "Nifedipin",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Adalat"
+      ],
+      "q": [
+        "dc_nifedipin"
+      ]
+    },
+    {
+      "b": "Bosentan",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Tracleer"
+      ],
+      "q": [
+        "dc_bosentan"
+      ]
+    },
+    {
+      "b": "Nintedanib",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Ofev"
+      ],
+      "q": [
+        "dc_nintedanib"
+      ]
+    },
+    {
+      "b": "Gelenk",
+      "k": "anatomie",
+      "r": [
+        "anat"
+      ],
+      "a": [
+        "Articulatio"
+      ],
+      "q": [
+        "dc_gelenk"
+      ]
+    },
+    {
+      "b": "Synovialmembran",
+      "k": "anatomie",
+      "r": [
+        "anat"
+      ],
+      "u": [
+        "Gelenkinnenhaut",
+        "Gelenkschleimhaut"
+      ],
+      "a": [
+        "Synovia"
+      ],
+      "q": [
+        "dc_membrana_synovialis"
+      ]
+    },
+    {
+      "b": "Synovialflüssigkeit",
+      "k": "physiologie",
+      "r": [
+        "anat"
+      ],
+      "u": [
+        "Gelenkflüssigkeit",
+        "Gelenkschmiere"
+      ],
+      "a": [
+        "Synovia"
+      ],
+      "q": [
+        "dc_synovia"
+      ]
+    },
+    {
+      "b": "Gelenkknorpel",
+      "k": "anatomie",
+      "r": [
+        "anat"
+      ],
+      "u": [
+        "Knorpel"
+      ],
+      "q": [
+        "dc_gelenkknorpel"
+      ]
+    },
+    {
+      "b": "Gelenkkapsel",
+      "k": "anatomie",
+      "r": [
+        "anat"
+      ],
+      "q": [
+        "dc_gelenkkapsel"
+      ]
+    },
+    {
+      "b": "Enthese",
+      "k": "anatomie",
+      "r": [
+        "anat"
+      ],
+      "u": [
+        "Sehnenansatz"
+      ],
+      "q": [
+        "dc_enthese"
+      ]
+    },
+    {
+      "b": "Metakarpophalangealgelenk",
+      "k": "anatomie",
+      "r": [
+        "anat"
+      ],
+      "u": [
+        "Fingergrundgelenk"
+      ],
+      "a": [
+        "MCP",
+        "MCP-Gelenk"
+      ],
+      "q": [
+        "dc_metakarpophalangealgelenk"
+      ]
+    },
+    {
+      "b": "Proximales Interphalangealgelenk",
+      "k": "anatomie",
+      "r": [
+        "anat"
+      ],
+      "u": [
+        "Fingermittelgelenk"
+      ],
+      "a": [
+        "PIP",
+        "PIP-Gelenk"
+      ],
+      "q": [
+        "dc_proximales_interphalangealgelenk"
+      ]
+    },
+    {
+      "b": "Distales Interphalangealgelenk",
+      "k": "anatomie",
+      "r": [
+        "anat"
+      ],
+      "u": [
+        "Fingerendgelenk"
+      ],
+      "a": [
+        "DIP",
+        "DIP-Gelenk"
+      ],
+      "q": [
+        "dc_distales_interphalangealgelenk"
+      ]
+    },
+    {
+      "b": "Metatarsophalangealgelenk",
+      "k": "anatomie",
+      "r": [
+        "anat"
+      ],
+      "u": [
+        "Zehengrundgelenk",
+        "Großzehengrundgelenk"
+      ],
+      "a": [
+        "MTP",
+        "MTP-Gelenk"
+      ],
+      "q": [
+        "dc_articulatio_metatarsophalangea"
+      ]
+    },
+    {
+      "b": "Daumensattelgelenk",
+      "k": "anatomie",
+      "r": [
+        "anat"
+      ],
+      "q": [
+        "dc_daumensattelgelenk"
+      ]
+    },
+    {
+      "b": "Handgelenk",
+      "k": "anatomie",
+      "r": [
+        "anat"
+      ],
+      "q": [
+        "dc_handgelenk"
+      ]
+    },
+    {
+      "b": "Iliosakralgelenk",
+      "k": "anatomie",
+      "r": [
+        "anat"
+      ],
+      "u": [
+        "Kreuz-Darmbein-Gelenk"
+      ],
+      "a": [
+        "ISG",
+        "SIG"
+      ],
+      "q": [
+        "dc_iliosakralgelenk"
+      ]
+    },
+    {
+      "b": "Wirbelsäule",
+      "k": "anatomie",
+      "r": [
+        "anat"
+      ],
+      "u": [
+        "Rücken"
+      ],
+      "a": [
+        "BWS",
+        "LWS",
+        "HWS"
+      ],
+      "q": [
+        "dc_wirbelsaeule"
+      ]
+    },
+    {
+      "b": "Kniegelenk",
+      "k": "anatomie",
+      "r": [
+        "anat"
+      ],
+      "u": [
+        "Knie"
+      ],
+      "q": [
+        "dc_kniegelenk"
+      ]
+    },
+    {
+      "b": "Schultergelenk",
+      "k": "anatomie",
+      "r": [
+        "anat"
+      ],
+      "u": [
+        "Schulter"
+      ],
+      "q": [
+        "dc_schultergelenk"
+      ]
+    },
+    {
+      "b": "Arteria temporalis superficialis",
+      "k": "anatomie",
+      "r": [
+        "anat"
+      ],
+      "u": [
+        "Schläfenarterie"
+      ],
+      "q": [
+        "dc_arteria_temporalis_superficialis"
+      ]
+    },
+    {
+      "b": "Speicheldrüse",
+      "k": "anatomie",
+      "r": [
+        "anat"
+      ],
+      "q": [
+        "dc_speicheldruese"
+      ]
+    },
+    {
+      "b": "Autoimmunität",
+      "k": "physiologie",
+      "r": [
+        "krankheit"
+      ],
+      "u": [
+        "Autoimmunerkrankung"
+      ],
+      "q": [
+        "dc_autoimmunerkrankung",
+        "rl_rheuma_autoimmunerkrankungen"
+      ]
+    },
+    {
+      "b": "Entzündung",
+      "k": "physiologie",
+      "r": [
+        "krankheit"
+      ],
+      "a": [
+        "Inflammation"
+      ],
+      "q": [
+        "dc_entzuendung"
+      ]
+    },
+    {
+      "b": "Zytokin",
+      "k": "physiologie",
+      "r": [
+        "med"
+      ],
+      "a": [
+        "TNF",
+        "IL-6",
+        "IL-17"
+      ],
+      "q": [
+        "dc_zytokin"
+      ]
+    },
+    {
+      "b": "Harnsäurestoffwechsel",
+      "k": "physiologie",
+      "r": [
+        "krankheit"
+      ],
+      "u": [
+        "Purinstoffwechsel"
+      ],
+      "q": [
+        "dc_harnsaeure"
+      ]
+    },
+    {
+      "b": "Knochenstoffwechsel",
+      "k": "physiologie",
+      "r": [
+        "krankheit"
+      ],
+      "q": [
+        "dc_knochenstoffwechsel"
+      ]
+    },
+    {
+      "b": "Verdacht auf",
+      "k": "abkuerzung",
+      "r": [
+        "erst"
+      ],
+      "a": [
+        "V. a."
+      ],
+      "q": [
+        "dc_verdachtsdiagnose"
+      ]
+    },
+    {
+      "b": "Zustand nach",
+      "k": "abkuerzung",
+      "r": [
+        "erst"
+      ],
+      "a": [
+        "Z. n."
+      ],
+      "q": [
+        "dc_zustand_nach"
+      ]
+    },
+    {
+      "b": "Differenzialdiagnose",
+      "k": "abkuerzung",
+      "r": [
+        "erst"
+      ],
+      "a": [
+        "DD"
+      ],
+      "q": [
+        "dc_differenzialdiagnose"
+      ]
+    },
+    {
+      "b": "Rheumatologie",
+      "k": "abkuerzung",
+      "r": [
+        "erst"
+      ],
+      "u": [
+        "Rheumatologe"
+      ],
+      "q": [
+        "dc_rheumatologie"
+      ]
+    },
+    {
+      "b": "Rheuma",
+      "k": "abkuerzung",
+      "r": [
+        "erst"
+      ],
+      "u": [
+        "rheumatische Erkrankung"
+      ],
+      "q": [
+        "dc_rheuma",
+        "rl_rheuma_ist_es_rheuma"
+      ]
+    }
+  ],
+  "praxissprache": {
+    "hinweis": "So sprechen Rheumatologen im Gespräch und beim Diktat. Das Sprachmodell soll die Kurzformen verstehen und ausgeschrieben richtig einordnen.",
+    "regeln": [
+      "Krankheitsbilder werden abgekürzt: RA (rheumatoide Arthritis), PsA (Psoriasis-Arthritis), axSpA (axiale Spondyloarthritis, Morbus Bechterew), PMR (Polymyalgia rheumatica), RZA (Riesenzellarteriitis), SLE (Lupus), SSc (Sklerodermie), GPA (Wegener).",
+      "Gelenke werden nach Kürzel und Fingerzahl gesprochen: „MCP zwei bis vier rechts“, „PIP drei links“, „MTP eins“ (Großzehengrundgelenk), „ISG“ (Iliosakralgelenk).",
+      "Medikamentenklassen: csDMARD (MTX, Leflunomid, Sulfasalazin, Hydroxychloroquin), bDMARD (Biologika), tsDMARD (JAK-Hemmer). Biologika werden häufig mit Handelsnamen genannt („Humira“, „Enbrel“, „Cosentyx“, „RoActemra“, „Olumiant“).",
+      "Scores: „DAS28 drei Komma zwei“ (Krankheitsaktivität RA), „BASDAI vier“ (Bechterew-Aktivität), „CDAI“, „SDAI“, „HAQ“.",
+      "Laborkürzel: RF, CCP oder ACPA, BSG, CRP, ANA mit Titer („ANA eins zu 640“), dsDNA, ENA, ANCA (c-ANCA/PR3, p-ANCA/MPO), C3/C4, HLA-B27, CK, Harnsäure.",
+      "„Kortison“, „Prednisolon“ und „Pred“ meinen meist Prednisolon; „i.a.“ intraartikulär."
+    ],
+    "pruefaelle": [
+      {
+        "gesagt": "RA, seropositiv, RF und CCP hoch, DAS28 fünf Komma eins",
+        "gemeint": "rheumatoide Arthritis mit positivem Rheumafaktor und Anti-CCP-Antikörpern, hohe Krankheitsaktivität im DAS28"
+      },
+      {
+        "gesagt": "Synovitis MCP zwei und drei beidseits im Power-Doppler",
+        "gemeint": "Gelenkinnenhautentzündung der Fingergrundgelenke II und III beidseits, nachgewiesen im Power-Doppler-Ultraschall"
+      },
+      {
+        "gesagt": "MTX subkutan weiter, Folsäure am Folgetag, Labor in vier Wochen",
+        "gemeint": "Methotrexat als Spritze unter die Haut fortführen, Folsäure am Tag nach MTX, Blutkontrolle (Blutbild, Leber, Niere) in vier Wochen"
+      },
+      {
+        "gesagt": "unter MTX nicht in Remission, wir eskalieren auf ein bDMARD, TB-Screening vorher",
+        "gemeint": "unter Methotrexat keine Remission, Erweiterung um ein Biologikum; vorher Tuberkulose-Ausschluss (IGRA)"
+      },
+      {
+        "gesagt": "axSpA, HLA-B27 positiv, MRT ISG mit Knochenmarködem, BASDAI fünf",
+        "gemeint": "axiale Spondyloarthritis (Morbus Bechterew), HLA-B27 nachgewiesen, aktive Sakroiliitis im MRT der Iliosakralgelenke, hohe Krankheitsaktivität"
+      },
+      {
+        "gesagt": "PsA mit Daktylitis Zeh drei, Cosentyx starten",
+        "gemeint": "Psoriasis-Arthritis mit „Wurstzehe“ an der dritten Zehe, Beginn mit Secukinumab"
+      },
+      {
+        "gesagt": "PMR, BSG siebzig, Pred fünfzehn, Sono der Temporalarterien ohne Halo",
+        "gemeint": "Polymyalgia rheumatica mit stark erhöhter Blutsenkung, Prednisolon begonnen, Ultraschall der Schläfenarterien ohne Halo-Zeichen (kein Hinweis auf Riesenzellarteriitis)"
+      },
+      {
+        "gesagt": "Podagra links, Harnsäure neun, Colchicin akut, später Allopurinol",
+        "gemeint": "akuter Gichtanfall im linken Großzehengrundgelenk, erhöhte Harnsäure, Colchicin im Anfall, danach harnsäuresenkende Therapie mit Allopurinol"
+      },
+      {
+        "gesagt": "Knie punktiert, vierzig Milliliter trüb, Kristalle in der Polarisation",
+        "gemeint": "Gelenkpunktion des Knies, 40 ml trüber Erguss, Kristallnachweis im Polarisationsmikroskop (Gicht oder Pseudogicht)"
+      },
+      {
+        "gesagt": "SLE, dsDNA steigt, C3 erniedrigt, Urin auf Proteinurie",
+        "gemeint": "systemischer Lupus erythematodes mit steigenden Anti-dsDNA-Antikörpern und erniedrigtem Komplement C3, Urinkontrolle auf Eiweiß (Lupusnephritis?)"
+      },
+      {
+        "gesagt": "ANA eins zu 1280, Scl-70 positiv, Kapillarmikroskopie mit Megakapillaren",
+        "gemeint": "hochtitrige antinukleäre Antikörper, Anti-Scl-70-Antikörper positiv, Kapillarmikroskopie mit Riesenkapillaren, Verdacht auf systemische Sklerose"
+      },
+      {
+        "gesagt": "Olumiant läuft, unter JAK-Hemmer Lipide und Zoster-Impfung prüfen",
+        "gemeint": "Baricitinib wird fortgeführt; unter JAK-Inhibitor Blutfette kontrollieren und Impfung gegen Gürtelrose prüfen"
+      },
+      {
+        "gesagt": "DXA T-Score minus drei Komma eins an der LWS, Prolia",
+        "gemeint": "Knochendichtemessung mit T-Wert −3,1 an der Lendenwirbelsäule (Osteoporose), Therapie mit Denosumab"
+      },
+      {
+        "gesagt": "Kristallkortison i.a. in die rechte Schulter",
+        "gemeint": "intraartikuläre Injektion eines Triamcinolon-Kristallsuspensionspräparats in das rechte Schultergelenk"
+      }
+    ]
+  }
+}

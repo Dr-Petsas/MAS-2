@@ -1,0 +1,4342 @@
+{
+  "specialtyKey": "plastische-chirurgie",
+  "specialtyNameDe": "Plastische und Ästhetische Chirurgie",
+  "version": 1,
+  "stand": "2026-12-09",
+  "hinweis": "Erster Stand. Einträge aus den genannten Quellen zusammengestellt; fachliche Durchsicht durch eine Fachärztin/einen Facharzt für Plastische und Ästhetische Chirurgie steht aus. Keine Gebühren, keine Preise, keine Abrechnungspositionen, keine Dosierungen. Handelsnamen nur als Erkennungshilfe.",
+  "quellen": {
+    "katalog": {
+      "titel": "Pickadoc Fachkatalog Plastische Chirurgie (Besuchsgründe)",
+      "url": "docgendaweb/functions/src/data/landingpages-catalog/plastische-chirurgie.json"
+    },
+    "doccheck_plast": {
+      "titel": "DocCheck Flexikon, Kategorie Plastische u. ästhetische Chirurgie (rund 315 Artikel)",
+      "url": "https://flexikon.doccheck.com/de/Kategorie:Plastische_u._%C3%A4sthetische_Chirurgie"
+    },
+    "doccheck_fach": {
+      "titel": "DocCheck Flexikon, Plastische, Rekonstruktive und Ästhetische Chirurgie",
+      "url": "https://flexikon.doccheck.com/de/Plastische_Chirurgie"
+    },
+    "doccheck": {
+      "titel": "DocCheck Flexikon, Einzelartikel zum jeweiligen Fachbegriff bzw. Wirkstoff (mit Handelsnamen)",
+      "url": "https://flexikon.doccheck.com/de/"
+    },
+    "dgpraec_lid": {
+      "titel": "DGPRÄC, Patientenbroschüre Die Lidstraffung (2024)",
+      "url": "https://dgpraec.de/wp-content/uploads/2024/06/Broschuere_Lidstraffung_INTERAKTIV.pdf"
+    },
+    "dgpraec_fett": {
+      "titel": "DGPRÄC, Patientenbroschüre Fettabsaugung (2024)",
+      "url": "https://dgpraec.de/wp-content/uploads/2024/06/Broschuere_Fettabsaugung_INTERAKTIV.pdf"
+    },
+    "dgpraec_bruststraff": {
+      "titel": "DGPRÄC, Patientenbroschüre Bruststraffung (2024)",
+      "url": "https://dgpraec.de/wp-content/uploads/2024/06/Broschuere_Bruststraffung_INTERAKTIV.pdf"
+    },
+    "dgpraec_bauch": {
+      "titel": "DGPRÄC, Patientenbroschüre Bauchdeckenstraffung",
+      "url": "https://www.dgpraec.de/wp-content/uploads/2024/06/190220_Broschuere_Bauchdeckenstraffung.pdf"
+    },
+    "dgpraec_lipoedem": {
+      "titel": "DGPRÄC, Patientenbroschüre Lipödem (2024)",
+      "url": "https://www.dgpraec.de/wp-content/uploads/2024/06/2024-01-30_Broschuere_Lipoedem_INTERAKTIV.pdf"
+    },
+    "uka_brust": {
+      "titel": "Uniklinik RWTH Aachen, Plastische Chirurgie, Infoblatt Brustvergrößerung",
+      "url": "https://www.ukaachen.de/fileadmin/files/klinik-plastische-chirurgie/Infoblatt_Brustvergroesserung.pdf"
+    },
+    "uka_lid": {
+      "titel": "Uniklinik RWTH Aachen, Plastische Chirurgie, Infoblatt Lidstraffung",
+      "url": "https://www.ukaachen.de/fileadmin/files/klinik-plastische-chirurgie/Infoblatt_Lidstraffung.pdf"
+    },
+    "uka_fett": {
+      "titel": "Uniklinik RWTH Aachen, Plastische Chirurgie, Infoblatt Fettabsaugung",
+      "url": "https://www.ukaachen.de/fileadmin/files/klinik-plastische-chirurgie/Infoblatt_Fettabsaugung.pdf"
+    },
+    "altmeyer_prp": {
+      "titel": "Altmeyers Enzyklopädie, Platelet-rich plasma (PRP)",
+      "url": "https://www.altmeyers.org/de/dermatologie/platelat-rich-plasma-prp-156347"
+    },
+    "gv_meso": {
+      "titel": "gesundheit.gv.at, Lexikon: Mesotherapie",
+      "url": "https://www.gesundheit.gv.at/lexikon/m/lexikon-mesotherapie"
+    },
+    "dgm_meso": {
+      "titel": "Deutsche Gesellschaft für Mesotherapie, Mesotherapie-Fibel 2026",
+      "url": "https://www.mesotherapie.org/assets/flyer/mesotherapie-fibel-2026.pdf"
+    },
+    "aok_aesthetik": {
+      "titel": "AOK, Ästhetische Chirurgie: Checkliste zur Entscheidungshilfe",
+      "url": "https://www.aok.de/pk/magazin/wohlbefinden/selbstbewusstsein/aesthetische-chirurgie-eine-checkliste-zur-entscheidungshilfe/"
+    }
+  },
+  "bereiche": {
+    "erstberatung": "Erstberatung",
+    "aesthetik_beratung": "Ästhetik / Beratung",
+    "aesthetik_sitzung": "Ästhetik / Sitzung",
+    "rekonstruktiv": "Rekonstruktiv",
+    "hand": "Handchirurgie",
+    "kontrolle": "Folge / Kontrolle",
+    "spezial": "Spezial (Konsil, Narkose)",
+    "allg": "Allgemein und Anatomie"
+  },
+  "eintraege": [
+    {
+      "b": "Plastische, Rekonstruktive und Ästhetische Chirurgie",
+      "k": "abkuerzung",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "Plastische Chirurgie",
+        "plastischer Chirurg",
+        "Plastiker"
+      ],
+      "q": [
+        "doccheck_fach"
+      ]
+    },
+    {
+      "b": "Ästhetische Chirurgie",
+      "k": "behandlung",
+      "r": [
+        "erstberatung",
+        "aesthetik_beratung"
+      ],
+      "u": [
+        "Schönheitschirurgie",
+        "Schönheitsoperation",
+        "Schönheits-OP",
+        "Beauty-OP"
+      ],
+      "q": [
+        "doccheck_plast"
+      ]
+    },
+    {
+      "b": "Rekonstruktive Chirurgie",
+      "k": "behandlung",
+      "r": [
+        "erstberatung",
+        "rekonstruktiv"
+      ],
+      "u": [
+        "Wiederherstellungschirurgie",
+        "Wiederherstellung"
+      ],
+      "q": [
+        "doccheck_plast"
+      ]
+    },
+    {
+      "b": "Ästhetische Erstberatung",
+      "k": "diagnostik",
+      "r": [
+        "erstberatung"
+      ],
+      "u": [
+        "Erstberatung Aesthetik",
+        "Erstberatung Ästhetik",
+        "Beratungsgespräch",
+        "Erstgespräch"
+      ],
+      "q": [
+        "katalog",
+        "aok_aesthetik"
+      ]
+    },
+    {
+      "b": "Rekonstruktive Erstberatung",
+      "k": "diagnostik",
+      "r": [
+        "erstberatung",
+        "rekonstruktiv"
+      ],
+      "u": [
+        "Erstberatung Rekonstruktiv",
+        "Beratung Wiederherstellung"
+      ],
+      "q": [
+        "katalog",
+        "doccheck_plast"
+      ]
+    },
+    {
+      "b": "Zweitmeinung",
+      "k": "diagnostik",
+      "r": [
+        "erstberatung"
+      ],
+      "u": [
+        "Zweitmeinung",
+        "zweite Meinung"
+      ],
+      "q": [
+        "katalog",
+        "aok_aesthetik"
+      ]
+    },
+    {
+      "b": "Fotodokumentation",
+      "k": "diagnostik",
+      "r": [
+        "erstberatung",
+        "kontrolle"
+      ],
+      "u": [
+        "Vorher-Nachher-Fotos",
+        "Fotos"
+      ],
+      "q": [
+        "aok_aesthetik"
+      ]
+    },
+    {
+      "b": "Dysmorphophobie",
+      "k": "erkrankung",
+      "r": [
+        "erstberatung"
+      ],
+      "u": [
+        "körperdysmorphe Störung",
+        "Body Dysmorphic Disorder"
+      ],
+      "a": [
+        "BDD"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Body-Mass-Index",
+      "k": "diagnostik",
+      "r": [
+        "erstberatung",
+        "spezial"
+      ],
+      "u": [
+        "BMI",
+        "Gewicht und Größe"
+      ],
+      "a": [
+        "BMI"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Präoperatives Konsil",
+      "k": "diagnostik",
+      "r": [
+        "spezial"
+      ],
+      "u": [
+        "Konsil praeoperativ",
+        "Konsil präoperativ",
+        "OP-Vorbereitung",
+        "Voruntersuchung vor der OP"
+      ],
+      "q": [
+        "katalog",
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Aufklärungsgespräch",
+      "k": "diagnostik",
+      "r": [
+        "spezial",
+        "erstberatung"
+      ],
+      "u": [
+        "OP-Aufklärung",
+        "Aufklärung",
+        "Einwilligung"
+      ],
+      "q": [
+        "aok_aesthetik"
+      ]
+    },
+    {
+      "b": "Narkosevorgespräch",
+      "k": "diagnostik",
+      "r": [
+        "spezial"
+      ],
+      "u": [
+        "Anästhesie-Vorgespräch",
+        "Prämedikation"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Allgemeinanästhesie",
+      "k": "behandlung",
+      "r": [
+        "spezial"
+      ],
+      "u": [
+        "Vollnarkose",
+        "Narkose"
+      ],
+      "a": [
+        "ITN"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Analgosedierung",
+      "k": "behandlung",
+      "r": [
+        "spezial"
+      ],
+      "u": [
+        "Dämmerschlaf",
+        "Sedierung"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Lokalanästhesie",
+      "k": "behandlung",
+      "r": [
+        "spezial",
+        "aesthetik_sitzung"
+      ],
+      "u": [
+        "örtliche Betäubung",
+        "Betäubung",
+        "Spritze zur Betäubung"
+      ],
+      "a": [
+        "LA"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Tumeszenzanästhesie",
+      "k": "behandlung",
+      "r": [
+        "spezial"
+      ],
+      "u": [
+        "Tumeszenz",
+        "Tumeszenzlösung"
+      ],
+      "q": [
+        "doccheck_plast",
+        "dgpraec_fett"
+      ]
+    },
+    {
+      "b": "Plexusanästhesie",
+      "k": "behandlung",
+      "r": [
+        "spezial",
+        "hand"
+      ],
+      "u": [
+        "Armbetäubung",
+        "Plexus"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Haut",
+      "k": "anatomie",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "Hautschichten",
+        "Oberhaut",
+        "Lederhaut",
+        "Unterhaut"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Subkutis",
+      "k": "anatomie",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "Unterhautfettgewebe",
+        "Fettgewebe"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Superfizielles muskuloaponeurotisches System",
+      "k": "anatomie",
+      "r": [
+        "allg",
+        "aesthetik_beratung"
+      ],
+      "u": [
+        "SMAS",
+        "Gesichtsmuskelschicht"
+      ],
+      "a": [
+        "SMAS"
+      ],
+      "q": [
+        "doccheck_plast"
+      ]
+    },
+    {
+      "b": "Glabella",
+      "k": "anatomie",
+      "r": [
+        "allg",
+        "aesthetik_sitzung"
+      ],
+      "u": [
+        "Bereich zwischen den Augenbrauen",
+        "Nasenwurzel"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Zornesfalte",
+      "k": "befund",
+      "r": [
+        "aesthetik_beratung",
+        "aesthetik_sitzung"
+      ],
+      "u": [
+        "Glabellafalte",
+        "Steilfalte",
+        "Falte zwischen den Augenbrauen",
+        "Löwenfalte"
+      ],
+      "q": [
+        "doccheck_plast"
+      ]
+    },
+    {
+      "b": "Stirnfalte",
+      "k": "befund",
+      "r": [
+        "aesthetik_beratung",
+        "aesthetik_sitzung"
+      ],
+      "u": [
+        "Querfalten auf der Stirn",
+        "Stirnfalten"
+      ],
+      "q": [
+        "doccheck_plast"
+      ]
+    },
+    {
+      "b": "Krähenfüße",
+      "k": "befund",
+      "r": [
+        "aesthetik_beratung",
+        "aesthetik_sitzung"
+      ],
+      "u": [
+        "Lachfalten",
+        "Augenfältchen",
+        "Krähenfüße"
+      ],
+      "q": [
+        "doccheck_plast"
+      ]
+    },
+    {
+      "b": "Nasolabialfalte",
+      "k": "befund",
+      "r": [
+        "aesthetik_beratung",
+        "aesthetik_sitzung"
+      ],
+      "u": [
+        "Nasolabialfalte",
+        "Falte von der Nase zum Mundwinkel"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Mentolabialfalte",
+      "k": "befund",
+      "r": [
+        "aesthetik_beratung",
+        "aesthetik_sitzung"
+      ],
+      "u": [
+        "Marionettenfalte",
+        "Mundwinkelfalte"
+      ],
+      "q": [
+        "doccheck_plast"
+      ]
+    },
+    {
+      "b": "Mimische Falten",
+      "k": "befund",
+      "r": [
+        "aesthetik_beratung"
+      ],
+      "u": [
+        "Mimikfalten",
+        "dynamische Falten"
+      ],
+      "q": [
+        "doccheck_plast"
+      ]
+    },
+    {
+      "b": "Rhytidose",
+      "k": "befund",
+      "r": [
+        "aesthetik_beratung"
+      ],
+      "u": [
+        "Faltenbildung",
+        "Falten"
+      ],
+      "q": [
+        "doccheck_plast"
+      ]
+    },
+    {
+      "b": "Faltenlinie",
+      "k": "befund",
+      "r": [
+        "aesthetik_beratung"
+      ],
+      "u": [
+        "Falte"
+      ],
+      "q": [
+        "doccheck_plast"
+      ]
+    },
+    {
+      "b": "Doppelkinn",
+      "k": "befund",
+      "r": [
+        "aesthetik_beratung"
+      ],
+      "u": [
+        "Doppelkinn"
+      ],
+      "q": [
+        "doccheck_plast"
+      ]
+    },
+    {
+      "b": "Truthahnhals",
+      "k": "befund",
+      "r": [
+        "aesthetik_beratung"
+      ],
+      "u": [
+        "schlaffe Halshaut",
+        "Truthahnhals"
+      ],
+      "q": [
+        "doccheck_plast"
+      ]
+    },
+    {
+      "b": "Augenfalte",
+      "k": "anatomie",
+      "r": [
+        "aesthetik_beratung"
+      ],
+      "u": [
+        "Lidfalte",
+        "Oberlidfalte"
+      ],
+      "q": [
+        "doccheck_plast"
+      ]
+    },
+    {
+      "b": "Dermatochalasis",
+      "k": "befund",
+      "r": [
+        "aesthetik_beratung"
+      ],
+      "u": [
+        "Schlupflider",
+        "überschüssige Lidhaut",
+        "Hautüberschuss am Lid"
+      ],
+      "q": [
+        "doccheck_plast",
+        "dgpraec_lid"
+      ]
+    },
+    {
+      "b": "Blepharochalasis",
+      "k": "befund",
+      "r": [
+        "aesthetik_beratung"
+      ],
+      "u": [
+        "Schlupflid"
+      ],
+      "q": [
+        "doccheck_plast"
+      ]
+    },
+    {
+      "b": "Tränensäcke",
+      "k": "befund",
+      "r": [
+        "aesthetik_beratung"
+      ],
+      "u": [
+        "Säcke unter den Augen",
+        "Fettvorfall am Unterlid"
+      ],
+      "q": [
+        "dgpraec_lid"
+      ]
+    },
+    {
+      "b": "Blepharoptosis",
+      "k": "erkrankung",
+      "r": [
+        "aesthetik_beratung",
+        "rekonstruktiv"
+      ],
+      "u": [
+        "hängendes Oberlid",
+        "Lidptose",
+        "Ptosis"
+      ],
+      "q": [
+        "doccheck_plast"
+      ]
+    },
+    {
+      "b": "Brauenptosis",
+      "k": "befund",
+      "r": [
+        "aesthetik_beratung"
+      ],
+      "u": [
+        "hängende Augenbrauen"
+      ],
+      "q": [
+        "doccheck_plast"
+      ]
+    },
+    {
+      "b": "Höckernase",
+      "k": "befund",
+      "r": [
+        "aesthetik_beratung"
+      ],
+      "u": [
+        "Nasenhöcker",
+        "Höcker"
+      ],
+      "q": [
+        "doccheck_plast"
+      ]
+    },
+    {
+      "b": "Schiefnase",
+      "k": "befund",
+      "r": [
+        "aesthetik_beratung"
+      ],
+      "u": [
+        "schiefe Nase"
+      ],
+      "q": [
+        "doccheck_plast"
+      ]
+    },
+    {
+      "b": "Sattelnase",
+      "k": "befund",
+      "r": [
+        "aesthetik_beratung",
+        "rekonstruktiv"
+      ],
+      "u": [
+        "eingesunkene Nase"
+      ],
+      "q": [
+        "doccheck_plast"
+      ]
+    },
+    {
+      "b": "Apostasis otum",
+      "k": "befund",
+      "r": [
+        "aesthetik_beratung"
+      ],
+      "u": [
+        "abstehende Ohren",
+        "Segelohren"
+      ],
+      "q": [
+        "doccheck_plast"
+      ]
+    },
+    {
+      "b": "Relaxed skin tension line",
+      "k": "anatomie",
+      "r": [
+        "rekonstruktiv"
+      ],
+      "u": [
+        "Hautspannungslinien",
+        "Langer-Linien"
+      ],
+      "a": [
+        "RSTL"
+      ],
+      "q": [
+        "doccheck_plast"
+      ]
+    },
+    {
+      "b": "Botulinumtoxin",
+      "k": "medikament",
+      "r": [
+        "aesthetik_beratung",
+        "aesthetik_sitzung"
+      ],
+      "u": [
+        "Botox-Beratung",
+        "Botox",
+        "Botulinum",
+        "Bocouture",
+        "Vistabel",
+        "Azzalure",
+        "Faltenspritze"
+      ],
+      "a": [
+        "BTX"
+      ],
+      "q": [
+        "katalog",
+        "doccheck_plast"
+      ]
+    },
+    {
+      "b": "Botulinumtoxin-Auffrischung",
+      "k": "behandlung",
+      "r": [
+        "aesthetik_sitzung"
+      ],
+      "u": [
+        "Botox-Auffrischung",
+        "Botox nachspritzen",
+        "Auffrischen"
+      ],
+      "q": [
+        "katalog",
+        "doccheck_plast"
+      ]
+    },
+    {
+      "b": "Nachkontrolle nach Botulinumtoxin",
+      "k": "diagnostik",
+      "r": [
+        "kontrolle"
+      ],
+      "u": [
+        "Nachkontrolle Botox",
+        "Botox-Kontrolle",
+        "Touch-up"
+      ],
+      "q": [
+        "katalog",
+        "doccheck_plast"
+      ]
+    },
+    {
+      "b": "Hyperhidrose-Behandlung mit Botulinumtoxin",
+      "k": "behandlung",
+      "r": [
+        "aesthetik_sitzung"
+      ],
+      "u": [
+        "Botox gegen Schwitzen",
+        "Achselschweiß"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Hyaluronsäure",
+      "k": "material",
+      "r": [
+        "aesthetik_beratung",
+        "aesthetik_sitzung"
+      ],
+      "u": [
+        "Hyaluron-Beratung",
+        "Hyaluron",
+        "Hyaluronfiller",
+        "Juvéderm",
+        "Restylane",
+        "Belotero"
+      ],
+      "a": [
+        "HA"
+      ],
+      "q": [
+        "katalog",
+        "doccheck_plast"
+      ]
+    },
+    {
+      "b": "Hyaluron-Auffrischung",
+      "k": "behandlung",
+      "r": [
+        "aesthetik_sitzung"
+      ],
+      "u": [
+        "Hyaluron-Auffrischung",
+        "Filler nachspritzen"
+      ],
+      "q": [
+        "katalog",
+        "doccheck_plast"
+      ]
+    },
+    {
+      "b": "Filler",
+      "k": "material",
+      "r": [
+        "aesthetik_sitzung"
+      ],
+      "u": [
+        "Füller",
+        "Faltenfüller",
+        "Unterspritzung"
+      ],
+      "q": [
+        "doccheck_plast"
+      ]
+    },
+    {
+      "b": "Faltenunterspritzung",
+      "k": "behandlung",
+      "r": [
+        "aesthetik_sitzung"
+      ],
+      "u": [
+        "Falten aufspritzen",
+        "Faltenbehandlung"
+      ],
+      "q": [
+        "doccheck_plast"
+      ]
+    },
+    {
+      "b": "Unterspritzung",
+      "k": "behandlung",
+      "r": [
+        "aesthetik_sitzung"
+      ],
+      "u": [
+        "Unterspritzung",
+        "Aufspritzen"
+      ],
+      "q": [
+        "doccheck_plast"
+      ]
+    },
+    {
+      "b": "Lippenaufpolsterung",
+      "k": "behandlung",
+      "r": [
+        "aesthetik_sitzung"
+      ],
+      "u": [
+        "Lippen aufspritzen",
+        "Lippenunterspritzung",
+        "volle Lippen"
+      ],
+      "q": [
+        "doccheck_plast"
+      ]
+    },
+    {
+      "b": "Hyaluronidase",
+      "k": "medikament",
+      "r": [
+        "aesthetik_sitzung"
+      ],
+      "u": [
+        "Hylase",
+        "Filler auflösen"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Eigenfettunterspritzung",
+      "k": "behandlung",
+      "r": [
+        "aesthetik_sitzung"
+      ],
+      "u": [
+        "Eigenfett",
+        "Lipofilling",
+        "Fetttransfer"
+      ],
+      "q": [
+        "doccheck_plast"
+      ]
+    },
+    {
+      "b": "Eigenfetttransplantation",
+      "k": "behandlung",
+      "r": [
+        "aesthetik_beratung",
+        "rekonstruktiv"
+      ],
+      "u": [
+        "Lipotransfer",
+        "Lipofilling",
+        "Eigenfett in die Brust"
+      ],
+      "q": [
+        "doccheck_plast"
+      ]
+    },
+    {
+      "b": "Platelet-rich plasma",
+      "k": "behandlung",
+      "r": [
+        "aesthetik_sitzung"
+      ],
+      "u": [
+        "PRP Eigenblut-Sitzung",
+        "PRP",
+        "Eigenblut",
+        "Eigenbluttherapie",
+        "Vampirlifting",
+        "plättchenreiches Plasma"
+      ],
+      "a": [
+        "PRP"
+      ],
+      "q": [
+        "katalog",
+        "altmeyer_prp"
+      ]
+    },
+    {
+      "b": "Mesotherapie",
+      "k": "behandlung",
+      "r": [
+        "aesthetik_beratung",
+        "aesthetik_sitzung"
+      ],
+      "u": [
+        "Mesotherapie-Beratung",
+        "Mesotherapie-Sitzung",
+        "Meso",
+        "Mesolift"
+      ],
+      "q": [
+        "katalog",
+        "gv_meso",
+        "dgm_meso"
+      ]
+    },
+    {
+      "b": "Injektionslipolyse",
+      "k": "behandlung",
+      "r": [
+        "aesthetik_sitzung"
+      ],
+      "u": [
+        "Fett-weg-Spritze",
+        "Fettwegspritze"
+      ],
+      "q": [
+        "doccheck_plast",
+        "dgm_meso"
+      ]
+    },
+    {
+      "b": "Kryolipolyse",
+      "k": "behandlung",
+      "r": [
+        "aesthetik_sitzung"
+      ],
+      "u": [
+        "Fett wegfrieren",
+        "Kältebehandlung"
+      ],
+      "q": [
+        "doccheck_plast"
+      ]
+    },
+    {
+      "b": "Fadenlifting",
+      "k": "behandlung",
+      "r": [
+        "aesthetik_sitzung"
+      ],
+      "u": [
+        "Fadenlift",
+        "Lifting mit Fäden",
+        "PDO-Fäden"
+      ],
+      "q": [
+        "doccheck_plast"
+      ]
+    },
+    {
+      "b": "Global Aesthetic Improvement Scale",
+      "k": "befund",
+      "r": [
+        "kontrolle"
+      ],
+      "u": [
+        "Ergebnisbewertung"
+      ],
+      "a": [
+        "GAIS"
+      ],
+      "q": [
+        "doccheck_plast"
+      ]
+    },
+    {
+      "b": "Blepharoplastik",
+      "k": "behandlung",
+      "r": [
+        "aesthetik_beratung"
+      ],
+      "u": [
+        "Lidstraffung-Beratung",
+        "Lidstraffung",
+        "Lid-OP",
+        "Schlupflider-OP",
+        "Blepharo"
+      ],
+      "q": [
+        "katalog",
+        "doccheck_plast",
+        "dgpraec_lid",
+        "uka_lid"
+      ]
+    },
+    {
+      "b": "Oberlidstraffung",
+      "k": "behandlung",
+      "r": [
+        "aesthetik_beratung"
+      ],
+      "u": [
+        "Oberlidplastik",
+        "Oberlid-OP"
+      ],
+      "q": [
+        "dgpraec_lid",
+        "uka_lid"
+      ]
+    },
+    {
+      "b": "Unterlidstraffung",
+      "k": "behandlung",
+      "r": [
+        "aesthetik_beratung"
+      ],
+      "u": [
+        "Unterlidplastik",
+        "Tränensäcke entfernen"
+      ],
+      "q": [
+        "dgpraec_lid",
+        "uka_lid"
+      ]
+    },
+    {
+      "b": "Kanthopexie",
+      "k": "behandlung",
+      "r": [
+        "aesthetik_beratung"
+      ],
+      "u": [
+        "Lidwinkelstraffung"
+      ],
+      "q": [
+        "doccheck_plast"
+      ]
+    },
+    {
+      "b": "Augenbrauenlifting",
+      "k": "behandlung",
+      "r": [
+        "aesthetik_beratung"
+      ],
+      "u": [
+        "Brauenlift",
+        "Brauenanhebung"
+      ],
+      "q": [
+        "doccheck_plast"
+      ]
+    },
+    {
+      "b": "Stirnlifting",
+      "k": "behandlung",
+      "r": [
+        "aesthetik_beratung"
+      ],
+      "u": [
+        "Stirnlift",
+        "Stirnstraffung"
+      ],
+      "q": [
+        "doccheck_plast"
+      ]
+    },
+    {
+      "b": "Facelifting",
+      "k": "behandlung",
+      "r": [
+        "aesthetik_beratung"
+      ],
+      "u": [
+        "Facelift",
+        "Gesichtsstraffung",
+        "Lifting"
+      ],
+      "q": [
+        "doccheck_plast"
+      ]
+    },
+    {
+      "b": "Halslifting",
+      "k": "behandlung",
+      "r": [
+        "aesthetik_beratung"
+      ],
+      "u": [
+        "Halsstraffung",
+        "Necklift"
+      ],
+      "q": [
+        "doccheck_plast"
+      ]
+    },
+    {
+      "b": "Platysmaplastik",
+      "k": "behandlung",
+      "r": [
+        "aesthetik_beratung"
+      ],
+      "u": [
+        "Halsmuskelstraffung"
+      ],
+      "q": [
+        "doccheck_plast"
+      ]
+    },
+    {
+      "b": "Rhinoplastik",
+      "k": "behandlung",
+      "r": [
+        "aesthetik_beratung"
+      ],
+      "u": [
+        "Nasenkorrektur",
+        "Nasen-OP",
+        "Nasenplastik"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Septorhinoplastik",
+      "k": "behandlung",
+      "r": [
+        "aesthetik_beratung"
+      ],
+      "u": [
+        "Nasenscheidewand- und Nasenkorrektur"
+      ],
+      "q": [
+        "doccheck_plast"
+      ]
+    },
+    {
+      "b": "Otoplastik",
+      "k": "behandlung",
+      "r": [
+        "aesthetik_beratung"
+      ],
+      "u": [
+        "Ohranlegeplastik",
+        "Ohren anlegen"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Wangenimplantat",
+      "k": "material",
+      "r": [
+        "aesthetik_beratung"
+      ],
+      "u": [
+        "Wangenaufbau"
+      ],
+      "q": [
+        "doccheck_plast"
+      ]
+    },
+    {
+      "b": "Kinnkorrektur",
+      "k": "behandlung",
+      "r": [
+        "aesthetik_beratung"
+      ],
+      "u": [
+        "Kinnplastik",
+        "Kinnimplantat"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Lip Lift",
+      "k": "behandlung",
+      "r": [
+        "aesthetik_beratung"
+      ],
+      "u": [
+        "Lippenlift",
+        "Oberlippenverkürzung"
+      ],
+      "q": [
+        "doccheck_plast"
+      ]
+    },
+    {
+      "b": "Lippenplastik",
+      "k": "behandlung",
+      "r": [
+        "aesthetik_beratung",
+        "rekonstruktiv"
+      ],
+      "u": [
+        "Lippenkorrektur"
+      ],
+      "q": [
+        "doccheck_plast"
+      ]
+    },
+    {
+      "b": "Bichektomie",
+      "k": "behandlung",
+      "r": [
+        "aesthetik_beratung"
+      ],
+      "u": [
+        "Wangenfettentfernung",
+        "Bichat-Fett"
+      ],
+      "q": [
+        "doccheck_plast"
+      ]
+    },
+    {
+      "b": "Temporallift",
+      "k": "behandlung",
+      "r": [
+        "aesthetik_beratung"
+      ],
+      "u": [
+        "Schläfenlift"
+      ],
+      "q": [
+        "doccheck_plast"
+      ]
+    },
+    {
+      "b": "Mammaplastik",
+      "k": "behandlung",
+      "r": [
+        "aesthetik_beratung"
+      ],
+      "u": [
+        "Brust-Beratung",
+        "Brust-OP",
+        "Brustoperation",
+        "Brustchirurgie"
+      ],
+      "q": [
+        "katalog",
+        "doccheck_plast"
+      ]
+    },
+    {
+      "b": "Brustvergrößerung",
+      "k": "behandlung",
+      "r": [
+        "aesthetik_beratung"
+      ],
+      "u": [
+        "Mammaaugmentation",
+        "Brustvergrößerung",
+        "Brust machen lassen",
+        "Augmentation"
+      ],
+      "q": [
+        "doccheck_plast",
+        "uka_brust"
+      ]
+    },
+    {
+      "b": "Brustimplantat",
+      "k": "material",
+      "r": [
+        "aesthetik_beratung"
+      ],
+      "u": [
+        "Silikonimplantat",
+        "Implantat",
+        "Kissen",
+        "Brustkissen"
+      ],
+      "q": [
+        "doccheck_plast",
+        "uka_brust"
+      ]
+    },
+    {
+      "b": "Silikongel-Implantat",
+      "k": "material",
+      "r": [
+        "aesthetik_beratung"
+      ],
+      "u": [
+        "kohäsives Silikongel",
+        "Silikon"
+      ],
+      "q": [
+        "uka_brust"
+      ]
+    },
+    {
+      "b": "Kochsalzimplantat",
+      "k": "material",
+      "r": [
+        "aesthetik_beratung"
+      ],
+      "u": [
+        "Kochsalzkissen"
+      ],
+      "q": [
+        "uka_brust"
+      ]
+    },
+    {
+      "b": "Anatomisches Implantat",
+      "k": "material",
+      "r": [
+        "aesthetik_beratung"
+      ],
+      "u": [
+        "Tropfenform",
+        "tropfenförmiges Implantat"
+      ],
+      "q": [
+        "uka_brust"
+      ]
+    },
+    {
+      "b": "Rundes Implantat",
+      "k": "material",
+      "r": [
+        "aesthetik_beratung"
+      ],
+      "u": [
+        "runde Implantate"
+      ],
+      "q": [
+        "uka_brust"
+      ]
+    },
+    {
+      "b": "Implantatlager",
+      "k": "anatomie",
+      "r": [
+        "aesthetik_beratung"
+      ],
+      "u": [
+        "unter dem Muskel",
+        "über dem Muskel",
+        "submuskulär",
+        "subglandulär"
+      ],
+      "q": [
+        "doccheck_plast",
+        "uka_brust"
+      ]
+    },
+    {
+      "b": "Inframammärfalte",
+      "k": "anatomie",
+      "r": [
+        "aesthetik_beratung"
+      ],
+      "u": [
+        "Unterbrustfalte",
+        "Brustumschlagfalte"
+      ],
+      "q": [
+        "doccheck_plast"
+      ]
+    },
+    {
+      "b": "Areolarandschnitt",
+      "k": "behandlung",
+      "r": [
+        "aesthetik_beratung"
+      ],
+      "u": [
+        "Schnitt am Warzenhof"
+      ],
+      "q": [
+        "doccheck_plast"
+      ]
+    },
+    {
+      "b": "Jugulum-Mamillen-Abstand",
+      "k": "befund",
+      "r": [
+        "aesthetik_beratung"
+      ],
+      "u": [
+        "Abstand Halsgrube zur Brustwarze"
+      ],
+      "q": [
+        "doccheck_plast"
+      ]
+    },
+    {
+      "b": "Mamillen-Areolen-Komplex",
+      "k": "anatomie",
+      "r": [
+        "aesthetik_beratung",
+        "rekonstruktiv"
+      ],
+      "u": [
+        "Brustwarze mit Warzenhof"
+      ],
+      "a": [
+        "MAK"
+      ],
+      "q": [
+        "doccheck_plast"
+      ]
+    },
+    {
+      "b": "Bruststraffung",
+      "k": "behandlung",
+      "r": [
+        "aesthetik_beratung"
+      ],
+      "u": [
+        "Mastopexie",
+        "Bruststraffung",
+        "Brust anheben"
+      ],
+      "q": [
+        "doccheck_plast",
+        "dgpraec_bruststraff"
+      ]
+    },
+    {
+      "b": "Augmentationsmastopexie",
+      "k": "behandlung",
+      "r": [
+        "aesthetik_beratung"
+      ],
+      "u": [
+        "Straffung mit Implantat"
+      ],
+      "q": [
+        "doccheck_plast"
+      ]
+    },
+    {
+      "b": "Brustverkleinerung",
+      "k": "behandlung",
+      "r": [
+        "aesthetik_beratung",
+        "rekonstruktiv"
+      ],
+      "u": [
+        "Reduktionsplastik",
+        "Mammareduktion",
+        "Brustreduktion"
+      ],
+      "q": [
+        "doccheck_plast"
+      ]
+    },
+    {
+      "b": "Makromastie",
+      "k": "erkrankung",
+      "r": [
+        "aesthetik_beratung",
+        "rekonstruktiv"
+      ],
+      "u": [
+        "zu große Brust",
+        "schwere Brust",
+        "Gigantomastie"
+      ],
+      "q": [
+        "doccheck_plast"
+      ]
+    },
+    {
+      "b": "Ptosis mammae",
+      "k": "befund",
+      "r": [
+        "aesthetik_beratung"
+      ],
+      "u": [
+        "Hängebrust",
+        "hängende Brust"
+      ],
+      "q": [
+        "doccheck_plast",
+        "dgpraec_bruststraff"
+      ]
+    },
+    {
+      "b": "Pseudoptosis mammae",
+      "k": "befund",
+      "r": [
+        "aesthetik_beratung"
+      ],
+      "u": [
+        "Pseudoptose"
+      ],
+      "q": [
+        "doccheck_plast"
+      ]
+    },
+    {
+      "b": "Tubuläre Brust",
+      "k": "erkrankung",
+      "r": [
+        "aesthetik_beratung",
+        "rekonstruktiv"
+      ],
+      "u": [
+        "Rüsselbrust",
+        "Schlauchbrust"
+      ],
+      "q": [
+        "doccheck_plast"
+      ]
+    },
+    {
+      "b": "Anisomastie",
+      "k": "befund",
+      "r": [
+        "aesthetik_beratung",
+        "rekonstruktiv"
+      ],
+      "u": [
+        "ungleich große Brüste",
+        "Asymmetrie"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Poland-Syndrom",
+      "k": "erkrankung",
+      "r": [
+        "rekonstruktiv"
+      ],
+      "u": [
+        "fehlender Brustmuskel"
+      ],
+      "q": [
+        "doccheck_plast"
+      ]
+    },
+    {
+      "b": "Symmastie",
+      "k": "befund",
+      "r": [
+        "kontrolle"
+      ],
+      "u": [
+        "Brüste berühren sich in der Mitte"
+      ],
+      "q": [
+        "doccheck_plast"
+      ]
+    },
+    {
+      "b": "Double-Bubble-Effekt",
+      "k": "befund",
+      "r": [
+        "kontrolle"
+      ],
+      "u": [
+        "Doppelfalte unter der Brust"
+      ],
+      "q": [
+        "doccheck_plast"
+      ]
+    },
+    {
+      "b": "Bottoming out",
+      "k": "befund",
+      "r": [
+        "kontrolle"
+      ],
+      "u": [
+        "Implantat rutscht nach unten"
+      ],
+      "q": [
+        "doccheck_plast"
+      ]
+    },
+    {
+      "b": "Wasserfall-Deformität",
+      "k": "befund",
+      "r": [
+        "kontrolle"
+      ],
+      "u": [
+        "Brustgewebe rutscht über das Implantat"
+      ],
+      "q": [
+        "doccheck_plast"
+      ]
+    },
+    {
+      "b": "Kapselfibrose",
+      "k": "erkrankung",
+      "r": [
+        "kontrolle"
+      ],
+      "u": [
+        "Kapselkontraktur",
+        "verhärtete Brust",
+        "Kapsel"
+      ],
+      "a": [
+        "Baker I",
+        "Baker II",
+        "Baker III",
+        "Baker IV"
+      ],
+      "q": [
+        "doccheck_plast"
+      ]
+    },
+    {
+      "b": "Brustimplantat-Krankheit",
+      "k": "erkrankung",
+      "r": [
+        "kontrolle"
+      ],
+      "u": [
+        "Breast Implant Illness"
+      ],
+      "a": [
+        "BII"
+      ],
+      "q": [
+        "doccheck_plast"
+      ]
+    },
+    {
+      "b": "BIA-ALCL",
+      "k": "erkrankung",
+      "r": [
+        "kontrolle"
+      ],
+      "u": [
+        "implantatassoziiertes Lymphom"
+      ],
+      "a": [
+        "BIA-ALCL"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Implantatwechsel",
+      "k": "behandlung",
+      "r": [
+        "kontrolle"
+      ],
+      "u": [
+        "Implantat tauschen",
+        "Implantataustausch"
+      ],
+      "q": [
+        "uka_brust"
+      ]
+    },
+    {
+      "b": "Implantateregister Deutschland",
+      "k": "abkuerzung",
+      "r": [
+        "kontrolle"
+      ],
+      "u": [
+        "Implantatregister",
+        "Implantatpass"
+      ],
+      "q": [
+        "doccheck_plast"
+      ]
+    },
+    {
+      "b": "Gynäkomastie",
+      "k": "erkrankung",
+      "r": [
+        "aesthetik_beratung"
+      ],
+      "u": [
+        "Männerbrust"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Brustrekonstruktion",
+      "k": "behandlung",
+      "r": [
+        "rekonstruktiv"
+      ],
+      "u": [
+        "Mamma-Rekonstruktion-Beratung",
+        "Mamma-Rekonstruktion",
+        "Brustaufbau",
+        "Brustwiederaufbau"
+      ],
+      "q": [
+        "katalog",
+        "doccheck_plast"
+      ]
+    },
+    {
+      "b": "Mastektomie",
+      "k": "behandlung",
+      "r": [
+        "rekonstruktiv"
+      ],
+      "u": [
+        "Brustentfernung",
+        "Brustamputation"
+      ],
+      "q": [
+        "doccheck_plast"
+      ]
+    },
+    {
+      "b": "Expander",
+      "k": "material",
+      "r": [
+        "rekonstruktiv"
+      ],
+      "u": [
+        "Gewebeexpander",
+        "Platzhalter",
+        "Dehnkissen"
+      ],
+      "q": [
+        "doccheck_plast"
+      ]
+    },
+    {
+      "b": "DIEP-Flap",
+      "k": "behandlung",
+      "r": [
+        "rekonstruktiv"
+      ],
+      "u": [
+        "DIEP",
+        "Brustaufbau mit Bauchgewebe",
+        "DIEP-Lappen"
+      ],
+      "a": [
+        "DIEP"
+      ],
+      "q": [
+        "doccheck_plast"
+      ]
+    },
+    {
+      "b": "TRAM-Lappen",
+      "k": "behandlung",
+      "r": [
+        "rekonstruktiv"
+      ],
+      "u": [
+        "TRAM",
+        "Bauchmuskellappen"
+      ],
+      "a": [
+        "TRAM"
+      ],
+      "q": [
+        "doccheck_plast"
+      ]
+    },
+    {
+      "b": "Latissimus-dorsi-Lappen",
+      "k": "behandlung",
+      "r": [
+        "rekonstruktiv"
+      ],
+      "u": [
+        "Latissimus",
+        "Rückenmuskellappen"
+      ],
+      "a": [
+        "LD-Lappen"
+      ],
+      "q": [
+        "doccheck_plast"
+      ]
+    },
+    {
+      "b": "SGAP-Flap",
+      "k": "behandlung",
+      "r": [
+        "rekonstruktiv"
+      ],
+      "u": [
+        "Gesäßlappen",
+        "SGAP"
+      ],
+      "a": [
+        "SGAP"
+      ],
+      "q": [
+        "doccheck_plast"
+      ]
+    },
+    {
+      "b": "SIEA-Flap",
+      "k": "behandlung",
+      "r": [
+        "rekonstruktiv"
+      ],
+      "u": [
+        "SIEA"
+      ],
+      "a": [
+        "SIEA"
+      ],
+      "q": [
+        "doccheck_plast"
+      ]
+    },
+    {
+      "b": "Mamillenrekonstruktion",
+      "k": "behandlung",
+      "r": [
+        "rekonstruktiv"
+      ],
+      "u": [
+        "Brustwarzenrekonstruktion",
+        "neue Brustwarze"
+      ],
+      "q": [
+        "doccheck_plast"
+      ]
+    },
+    {
+      "b": "Areolaplastik",
+      "k": "behandlung",
+      "r": [
+        "rekonstruktiv",
+        "aesthetik_beratung"
+      ],
+      "u": [
+        "Warzenhofkorrektur"
+      ],
+      "q": [
+        "doccheck_plast"
+      ]
+    },
+    {
+      "b": "Areolapigmentierung",
+      "k": "behandlung",
+      "r": [
+        "rekonstruktiv"
+      ],
+      "u": [
+        "Brustwarzentätowierung",
+        "Tätowierung des Warzenhofs"
+      ],
+      "q": [
+        "doccheck_plast"
+      ]
+    },
+    {
+      "b": "Onkoplastik",
+      "k": "behandlung",
+      "r": [
+        "rekonstruktiv"
+      ],
+      "u": [
+        "onkoplastische Brustchirurgie"
+      ],
+      "q": [
+        "doccheck_plast"
+      ]
+    },
+    {
+      "b": "Liposuktion",
+      "k": "behandlung",
+      "r": [
+        "aesthetik_beratung"
+      ],
+      "u": [
+        "Liposuktion-Beratung",
+        "Fettabsaugung",
+        "Lipo",
+        "Fett absaugen"
+      ],
+      "q": [
+        "katalog",
+        "doccheck_plast",
+        "dgpraec_fett",
+        "uka_fett"
+      ]
+    },
+    {
+      "b": "Tumeszenzliposuktion",
+      "k": "behandlung",
+      "r": [
+        "aesthetik_beratung"
+      ],
+      "u": [
+        "Tumeszenz-Fettabsaugung"
+      ],
+      "q": [
+        "doccheck_plast",
+        "dgpraec_fett"
+      ]
+    },
+    {
+      "b": "Vibrationslipolyse",
+      "k": "behandlung",
+      "r": [
+        "aesthetik_beratung"
+      ],
+      "u": [
+        "vibrationsassistierte Liposuktion"
+      ],
+      "a": [
+        "VAL"
+      ],
+      "q": [
+        "doccheck_plast"
+      ]
+    },
+    {
+      "b": "Wasserstrahl-assistierte Liposuktion",
+      "k": "behandlung",
+      "r": [
+        "aesthetik_beratung"
+      ],
+      "u": [
+        "Wasserstrahl-Liposuktion"
+      ],
+      "a": [
+        "WAL"
+      ],
+      "q": [
+        "doccheck_plast"
+      ]
+    },
+    {
+      "b": "Ultraschall-Liposuktion",
+      "k": "behandlung",
+      "r": [
+        "aesthetik_beratung"
+      ],
+      "u": [
+        "Ultraschall-Lipo"
+      ],
+      "q": [
+        "doccheck_plast"
+      ]
+    },
+    {
+      "b": "Laser-Liposuktion",
+      "k": "behandlung",
+      "r": [
+        "aesthetik_beratung"
+      ],
+      "u": [
+        "Laserlipolyse"
+      ],
+      "q": [
+        "doccheck_plast"
+      ]
+    },
+    {
+      "b": "Liposkulptur",
+      "k": "behandlung",
+      "r": [
+        "aesthetik_beratung"
+      ],
+      "u": [
+        "Bodycontouring",
+        "Körperformung"
+      ],
+      "q": [
+        "doccheck_plast"
+      ]
+    },
+    {
+      "b": "Lipödem",
+      "k": "erkrankung",
+      "r": [
+        "aesthetik_beratung",
+        "rekonstruktiv"
+      ],
+      "u": [
+        "Fettverteilungsstörung",
+        "Reiterhosen",
+        "Säulenbeine"
+      ],
+      "q": [
+        "doccheck_plast",
+        "dgpraec_lipoedem"
+      ]
+    },
+    {
+      "b": "Lipolymphödem",
+      "k": "erkrankung",
+      "r": [
+        "rekonstruktiv"
+      ],
+      "u": [
+        "Lipödem mit Lymphstau"
+      ],
+      "q": [
+        "doccheck_plast"
+      ]
+    },
+    {
+      "b": "Abdominoplastik",
+      "k": "behandlung",
+      "r": [
+        "aesthetik_beratung"
+      ],
+      "u": [
+        "Bauchstraffung-Beratung",
+        "Bauchstraffung",
+        "Bauchdeckenstraffung",
+        "Bauch-OP"
+      ],
+      "q": [
+        "katalog",
+        "doccheck_plast",
+        "dgpraec_bauch"
+      ]
+    },
+    {
+      "b": "Lipoabdominoplastik",
+      "k": "behandlung",
+      "r": [
+        "aesthetik_beratung"
+      ],
+      "u": [
+        "Bauchstraffung mit Fettabsaugung"
+      ],
+      "q": [
+        "doccheck_plast"
+      ]
+    },
+    {
+      "b": "Mini-Abdominoplastik",
+      "k": "behandlung",
+      "r": [
+        "aesthetik_beratung"
+      ],
+      "u": [
+        "kleine Bauchstraffung",
+        "Mini-Bauchstraffung"
+      ],
+      "q": [
+        "dgpraec_bauch"
+      ]
+    },
+    {
+      "b": "Rektusdiastase",
+      "k": "erkrankung",
+      "r": [
+        "aesthetik_beratung"
+      ],
+      "u": [
+        "auseinanderklaffende Bauchmuskeln",
+        "Bauchmuskel-Lücke"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Rektusscheidenraffung",
+      "k": "behandlung",
+      "r": [
+        "aesthetik_beratung"
+      ],
+      "u": [
+        "Muskelnaht",
+        "Bauchmuskeln zusammennähen"
+      ],
+      "q": [
+        "doccheck_plast",
+        "dgpraec_bauch"
+      ]
+    },
+    {
+      "b": "Fettschürze",
+      "k": "befund",
+      "r": [
+        "aesthetik_beratung",
+        "rekonstruktiv"
+      ],
+      "u": [
+        "Hautschürze",
+        "hängender Bauch"
+      ],
+      "q": [
+        "doccheck_plast"
+      ]
+    },
+    {
+      "b": "Pannikulektomie",
+      "k": "behandlung",
+      "r": [
+        "rekonstruktiv"
+      ],
+      "u": [
+        "Fettschürzenresektion",
+        "Schürzenplastik"
+      ],
+      "q": [
+        "doccheck_plast"
+      ]
+    },
+    {
+      "b": "Umbilicoplastik",
+      "k": "behandlung",
+      "r": [
+        "aesthetik_beratung"
+      ],
+      "u": [
+        "Nabelplastik",
+        "neuer Bauchnabel"
+      ],
+      "q": [
+        "doccheck_plast"
+      ]
+    },
+    {
+      "b": "Bodylift",
+      "k": "behandlung",
+      "r": [
+        "aesthetik_beratung",
+        "rekonstruktiv"
+      ],
+      "u": [
+        "Körperstraffung",
+        "Gürtel-Lifting"
+      ],
+      "q": [
+        "doccheck_plast"
+      ]
+    },
+    {
+      "b": "Postbariatrische Wiederherstellungschirurgie",
+      "k": "behandlung",
+      "r": [
+        "rekonstruktiv"
+      ],
+      "u": [
+        "Straffung nach Gewichtsabnahme",
+        "Hautüberschuss nach Abnehmen"
+      ],
+      "q": [
+        "doccheck_plast"
+      ]
+    },
+    {
+      "b": "Hautüberschuss",
+      "k": "befund",
+      "r": [
+        "aesthetik_beratung",
+        "rekonstruktiv"
+      ],
+      "u": [
+        "überschüssige Haut",
+        "schlaffe Haut"
+      ],
+      "q": [
+        "doccheck_plast"
+      ]
+    },
+    {
+      "b": "Brachioplastik",
+      "k": "behandlung",
+      "r": [
+        "aesthetik_beratung"
+      ],
+      "u": [
+        "Oberarmstraffung",
+        "Winkearme"
+      ],
+      "q": [
+        "doccheck_plast"
+      ]
+    },
+    {
+      "b": "Femoroplastik",
+      "k": "behandlung",
+      "r": [
+        "aesthetik_beratung"
+      ],
+      "u": [
+        "Oberschenkelstraffung"
+      ],
+      "q": [
+        "doccheck_plast"
+      ]
+    },
+    {
+      "b": "Gluteoplastik",
+      "k": "behandlung",
+      "r": [
+        "aesthetik_beratung"
+      ],
+      "u": [
+        "Po-Straffung",
+        "Po-Vergrößerung",
+        "Brazilian Butt Lift"
+      ],
+      "a": [
+        "BBL"
+      ],
+      "q": [
+        "doccheck_plast"
+      ]
+    },
+    {
+      "b": "Wadenplastik",
+      "k": "behandlung",
+      "r": [
+        "aesthetik_beratung"
+      ],
+      "u": [
+        "Wadenimplantat"
+      ],
+      "q": [
+        "doccheck_plast"
+      ]
+    },
+    {
+      "b": "Mommy Makeover",
+      "k": "behandlung",
+      "r": [
+        "aesthetik_beratung"
+      ],
+      "u": [
+        "Bauch und Brust nach Schwangerschaft"
+      ],
+      "q": [
+        "doccheck_plast"
+      ]
+    },
+    {
+      "b": "Handlifting",
+      "k": "behandlung",
+      "r": [
+        "aesthetik_sitzung"
+      ],
+      "u": [
+        "Handverjüngung"
+      ],
+      "q": [
+        "doccheck_plast"
+      ]
+    },
+    {
+      "b": "Pinch-Test",
+      "k": "diagnostik",
+      "r": [
+        "aesthetik_beratung"
+      ],
+      "u": [
+        "Kneiftest",
+        "Hautfalte greifen"
+      ],
+      "q": [
+        "doccheck_plast"
+      ]
+    },
+    {
+      "b": "Intimchirurgie",
+      "k": "behandlung",
+      "r": [
+        "aesthetik_beratung"
+      ],
+      "u": [
+        "Intim-OP"
+      ],
+      "q": [
+        "doccheck_plast"
+      ]
+    },
+    {
+      "b": "Labioplastik",
+      "k": "behandlung",
+      "r": [
+        "aesthetik_beratung"
+      ],
+      "u": [
+        "Schamlippenverkleinerung",
+        "Schamlippenkorrektur"
+      ],
+      "q": [
+        "doccheck_plast"
+      ]
+    },
+    {
+      "b": "Monsplastik",
+      "k": "behandlung",
+      "r": [
+        "aesthetik_beratung"
+      ],
+      "u": [
+        "Venushügelstraffung"
+      ],
+      "q": [
+        "doccheck_plast"
+      ]
+    },
+    {
+      "b": "Narbenkorrektur",
+      "k": "behandlung",
+      "r": [
+        "rekonstruktiv"
+      ],
+      "u": [
+        "Narbenkorrektur-Beratung",
+        "Narbenkorrektur",
+        "Narbe verbessern"
+      ],
+      "q": [
+        "katalog",
+        "doccheck_plast"
+      ]
+    },
+    {
+      "b": "Hypertrophe Narbe",
+      "k": "befund",
+      "r": [
+        "rekonstruktiv"
+      ],
+      "u": [
+        "wulstige Narbe",
+        "erhabene Narbe"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Keloid",
+      "k": "erkrankung",
+      "r": [
+        "rekonstruktiv"
+      ],
+      "u": [
+        "Wulstnarbe",
+        "Narbenwucherung"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Narbenkontraktur",
+      "k": "befund",
+      "r": [
+        "rekonstruktiv"
+      ],
+      "u": [
+        "Narbenzug",
+        "Narbenstrang"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Z-Plastik",
+      "k": "behandlung",
+      "r": [
+        "rekonstruktiv"
+      ],
+      "u": [
+        "Z-Plastik"
+      ],
+      "q": [
+        "doccheck_plast"
+      ]
+    },
+    {
+      "b": "W-Plastik",
+      "k": "behandlung",
+      "r": [
+        "rekonstruktiv"
+      ],
+      "u": [
+        "W-Plastik"
+      ],
+      "q": [
+        "doccheck_plast"
+      ]
+    },
+    {
+      "b": "Wundexzision",
+      "k": "behandlung",
+      "r": [
+        "rekonstruktiv"
+      ],
+      "u": [
+        "Wundausschneidung",
+        "Débridement"
+      ],
+      "q": [
+        "doccheck_plast"
+      ]
+    },
+    {
+      "b": "Hautspindel",
+      "k": "behandlung",
+      "r": [
+        "rekonstruktiv"
+      ],
+      "u": [
+        "spindelförmige Exzision",
+        "Spindel"
+      ],
+      "q": [
+        "doccheck_plast"
+      ]
+    },
+    {
+      "b": "Burow-Dreieck",
+      "k": "behandlung",
+      "r": [
+        "rekonstruktiv"
+      ],
+      "u": [
+        "Burow"
+      ],
+      "q": [
+        "doccheck_plast"
+      ]
+    },
+    {
+      "b": "Defektdeckung",
+      "k": "behandlung",
+      "r": [
+        "rekonstruktiv"
+      ],
+      "u": [
+        "Deckung des Defekts",
+        "Wunde verschließen"
+      ],
+      "q": [
+        "doccheck_plast"
+      ]
+    },
+    {
+      "b": "Rekonstruktive Stufenleiter",
+      "k": "abkuerzung",
+      "r": [
+        "rekonstruktiv"
+      ],
+      "u": [
+        "reconstructive ladder"
+      ],
+      "q": [
+        "doccheck_plast"
+      ]
+    },
+    {
+      "b": "Hauttransplantation",
+      "k": "behandlung",
+      "r": [
+        "rekonstruktiv"
+      ],
+      "u": [
+        "Hauttransplantat",
+        "Hautverpflanzung"
+      ],
+      "q": [
+        "doccheck_plast"
+      ]
+    },
+    {
+      "b": "Spalthaut",
+      "k": "material",
+      "r": [
+        "rekonstruktiv"
+      ],
+      "u": [
+        "Spalthauttransplantat",
+        "Spalthautlappen"
+      ],
+      "a": [
+        "STSG"
+      ],
+      "q": [
+        "doccheck_plast"
+      ]
+    },
+    {
+      "b": "Vollhaut",
+      "k": "material",
+      "r": [
+        "rekonstruktiv"
+      ],
+      "u": [
+        "Vollhauttransplantat"
+      ],
+      "a": [
+        "FTSG"
+      ],
+      "q": [
+        "doccheck_plast"
+      ]
+    },
+    {
+      "b": "Spenderareal",
+      "k": "anatomie",
+      "r": [
+        "rekonstruktiv"
+      ],
+      "u": [
+        "Entnahmestelle",
+        "Hebestelle"
+      ],
+      "q": [
+        "doccheck_plast"
+      ]
+    },
+    {
+      "b": "Hebedefekt",
+      "k": "befund",
+      "r": [
+        "rekonstruktiv"
+      ],
+      "u": [
+        "Entnahmedefekt"
+      ],
+      "q": [
+        "doccheck_plast"
+      ]
+    },
+    {
+      "b": "Empfängerareal",
+      "k": "anatomie",
+      "r": [
+        "rekonstruktiv"
+      ],
+      "u": [
+        "Empfängerstelle"
+      ],
+      "q": [
+        "doccheck_plast"
+      ]
+    },
+    {
+      "b": "Lappenplastik",
+      "k": "behandlung",
+      "r": [
+        "rekonstruktiv"
+      ],
+      "u": [
+        "Lappen",
+        "Hautlappen",
+        "Lappendeckung"
+      ],
+      "q": [
+        "doccheck_plast"
+      ]
+    },
+    {
+      "b": "Nahlappenplastik",
+      "k": "behandlung",
+      "r": [
+        "rekonstruktiv"
+      ],
+      "u": [
+        "lokaler Lappen",
+        "Nahlappen"
+      ],
+      "q": [
+        "doccheck_plast"
+      ]
+    },
+    {
+      "b": "Verschiebelappen",
+      "k": "behandlung",
+      "r": [
+        "rekonstruktiv"
+      ],
+      "u": [
+        "Vorschiebelappen",
+        "VY-Lappen"
+      ],
+      "q": [
+        "doccheck_plast"
+      ]
+    },
+    {
+      "b": "Rotationslappen",
+      "k": "behandlung",
+      "r": [
+        "rekonstruktiv"
+      ],
+      "u": [
+        "Rotationslappen"
+      ],
+      "q": [
+        "doccheck_plast"
+      ]
+    },
+    {
+      "b": "Schwenklappen",
+      "k": "behandlung",
+      "r": [
+        "rekonstruktiv"
+      ],
+      "u": [
+        "Transpositionslappen"
+      ],
+      "q": [
+        "doccheck_plast"
+      ]
+    },
+    {
+      "b": "Rhomboid-Lappen",
+      "k": "behandlung",
+      "r": [
+        "rekonstruktiv"
+      ],
+      "u": [
+        "Limberg-Lappen",
+        "Rautenlappen"
+      ],
+      "q": [
+        "doccheck_plast"
+      ]
+    },
+    {
+      "b": "Bilobed Flap",
+      "k": "behandlung",
+      "r": [
+        "rekonstruktiv"
+      ],
+      "u": [
+        "zweilappiger Lappen"
+      ],
+      "q": [
+        "doccheck_plast"
+      ]
+    },
+    {
+      "b": "Nasolabiallappen",
+      "k": "behandlung",
+      "r": [
+        "rekonstruktiv"
+      ],
+      "u": [
+        "Lappen aus der Nasolabialfalte"
+      ],
+      "q": [
+        "doccheck_plast"
+      ]
+    },
+    {
+      "b": "Paramedianer Stirnlappen",
+      "k": "behandlung",
+      "r": [
+        "rekonstruktiv"
+      ],
+      "u": [
+        "Stirnlappen"
+      ],
+      "q": [
+        "doccheck_plast"
+      ]
+    },
+    {
+      "b": "Perforatorlappen",
+      "k": "behandlung",
+      "r": [
+        "rekonstruktiv"
+      ],
+      "u": [
+        "Perforator-Flap"
+      ],
+      "q": [
+        "doccheck_plast"
+      ]
+    },
+    {
+      "b": "Freie Lappenplastik",
+      "k": "behandlung",
+      "r": [
+        "rekonstruktiv"
+      ],
+      "u": [
+        "freier Lappen",
+        "mikrochirurgischer Gewebetransfer",
+        "Free Flap"
+      ],
+      "q": [
+        "doccheck_plast"
+      ]
+    },
+    {
+      "b": "ALT-Flap",
+      "k": "behandlung",
+      "r": [
+        "rekonstruktiv"
+      ],
+      "u": [
+        "anterolateraler Oberschenkellappen"
+      ],
+      "a": [
+        "ALT"
+      ],
+      "q": [
+        "doccheck_plast"
+      ]
+    },
+    {
+      "b": "Radialislappen",
+      "k": "behandlung",
+      "r": [
+        "rekonstruktiv"
+      ],
+      "u": [
+        "Unterarmlappen"
+      ],
+      "q": [
+        "doccheck_plast"
+      ]
+    },
+    {
+      "b": "Fibulalappen",
+      "k": "behandlung",
+      "r": [
+        "rekonstruktiv"
+      ],
+      "u": [
+        "Wadenbeinlappen"
+      ],
+      "q": [
+        "doccheck_plast"
+      ]
+    },
+    {
+      "b": "Myokutaner Lappen",
+      "k": "behandlung",
+      "r": [
+        "rekonstruktiv"
+      ],
+      "u": [
+        "Muskel-Haut-Lappen"
+      ],
+      "q": [
+        "doccheck_plast"
+      ]
+    },
+    {
+      "b": "Fasziokutaner Lappen",
+      "k": "behandlung",
+      "r": [
+        "rekonstruktiv"
+      ],
+      "u": [
+        "Faszien-Haut-Lappen"
+      ],
+      "q": [
+        "doccheck_plast"
+      ]
+    },
+    {
+      "b": "Supermikrochirurgie",
+      "k": "behandlung",
+      "r": [
+        "rekonstruktiv"
+      ],
+      "u": [
+        "Mikrochirurgie",
+        "Lymphchirurgie"
+      ],
+      "q": [
+        "doccheck_plast"
+      ]
+    },
+    {
+      "b": "Lappenmonitoring",
+      "k": "diagnostik",
+      "r": [
+        "rekonstruktiv",
+        "kontrolle"
+      ],
+      "u": [
+        "Lappenkontrolle",
+        "Durchblutungskontrolle"
+      ],
+      "q": [
+        "doccheck_plast"
+      ]
+    },
+    {
+      "b": "Lappennekrose",
+      "k": "befund",
+      "r": [
+        "kontrolle"
+      ],
+      "u": [
+        "abgestorbener Lappen"
+      ],
+      "q": [
+        "doccheck_plast"
+      ]
+    },
+    {
+      "b": "Anschlussgefäß",
+      "k": "anatomie",
+      "r": [
+        "rekonstruktiv"
+      ],
+      "u": [
+        "Empfängergefäß"
+      ],
+      "q": [
+        "doccheck_plast"
+      ]
+    },
+    {
+      "b": "Replantation",
+      "k": "behandlung",
+      "r": [
+        "rekonstruktiv",
+        "hand"
+      ],
+      "u": [
+        "Wiederannähen",
+        "Replantation"
+      ],
+      "q": [
+        "doccheck_plast"
+      ]
+    },
+    {
+      "b": "Nerventransplantation",
+      "k": "behandlung",
+      "r": [
+        "rekonstruktiv",
+        "hand"
+      ],
+      "u": [
+        "Nerventransplantat"
+      ],
+      "q": [
+        "doccheck_plast"
+      ]
+    },
+    {
+      "b": "Chronische Wunde",
+      "k": "erkrankung",
+      "r": [
+        "rekonstruktiv"
+      ],
+      "u": [
+        "Wunde heilt nicht",
+        "offene Wunde"
+      ],
+      "q": [
+        "doccheck_plast"
+      ]
+    },
+    {
+      "b": "Ulcus cruris",
+      "k": "erkrankung",
+      "r": [
+        "rekonstruktiv"
+      ],
+      "u": [
+        "offenes Bein",
+        "Unterschenkelgeschwür"
+      ],
+      "q": [
+        "doccheck_plast"
+      ]
+    },
+    {
+      "b": "Dekubitus",
+      "k": "erkrankung",
+      "r": [
+        "rekonstruktiv"
+      ],
+      "u": [
+        "Druckgeschwür",
+        "Wundliegen"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Vakuumversiegelung",
+      "k": "behandlung",
+      "r": [
+        "rekonstruktiv"
+      ],
+      "u": [
+        "Vakuumtherapie",
+        "VAC",
+        "Unterdruck-Wundtherapie"
+      ],
+      "a": [
+        "VAC",
+        "NPWT"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Verbrennung",
+      "k": "erkrankung",
+      "r": [
+        "rekonstruktiv"
+      ],
+      "u": [
+        "Brandwunde",
+        "Verbrühung"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Escharotomie",
+      "k": "behandlung",
+      "r": [
+        "rekonstruktiv"
+      ],
+      "u": [
+        "Entlastungsschnitt"
+      ],
+      "q": [
+        "doccheck_plast"
+      ]
+    },
+    {
+      "b": "Erfrierung",
+      "k": "erkrankung",
+      "r": [
+        "rekonstruktiv"
+      ],
+      "u": [
+        "Erfrierung"
+      ],
+      "q": [
+        "doccheck_plast"
+      ]
+    },
+    {
+      "b": "Wundkonditionierung",
+      "k": "behandlung",
+      "r": [
+        "rekonstruktiv"
+      ],
+      "u": [
+        "Wundvorbereitung"
+      ],
+      "q": [
+        "doccheck_plast"
+      ]
+    },
+    {
+      "b": "Morel-Lavallée-Läsion",
+      "k": "erkrankung",
+      "r": [
+        "rekonstruktiv"
+      ],
+      "u": [
+        "Décollement"
+      ],
+      "q": [
+        "doccheck_plast"
+      ]
+    },
+    {
+      "b": "Hauttumor-Entfernung",
+      "k": "behandlung",
+      "r": [
+        "rekonstruktiv"
+      ],
+      "u": [
+        "Hauttumor-Entfernung",
+        "Exzision",
+        "Hautkrebs entfernen",
+        "Muttermal entfernen"
+      ],
+      "q": [
+        "katalog",
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Basalzellkarzinom",
+      "k": "erkrankung",
+      "r": [
+        "rekonstruktiv"
+      ],
+      "u": [
+        "Basaliom",
+        "weißer Hautkrebs"
+      ],
+      "a": [
+        "BCC"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Plattenepithelkarzinom der Haut",
+      "k": "erkrankung",
+      "r": [
+        "rekonstruktiv"
+      ],
+      "u": [
+        "Spinaliom",
+        "weißer Hautkrebs",
+        "Stachelzellkrebs"
+      ],
+      "a": [
+        "PEK"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Aktinische Keratose",
+      "k": "erkrankung",
+      "r": [
+        "rekonstruktiv"
+      ],
+      "u": [
+        "Lichtschaden",
+        "Vorstufe von Hautkrebs"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Malignes Melanom",
+      "k": "erkrankung",
+      "r": [
+        "rekonstruktiv"
+      ],
+      "u": [
+        "schwarzer Hautkrebs",
+        "Melanom"
+      ],
+      "a": [
+        "MM"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Naevus",
+      "k": "befund",
+      "r": [
+        "rekonstruktiv"
+      ],
+      "u": [
+        "Muttermal",
+        "Leberfleck",
+        "Pigmentmal"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Atherom",
+      "k": "erkrankung",
+      "r": [
+        "rekonstruktiv"
+      ],
+      "u": [
+        "Grützbeutel",
+        "Talgzyste"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Lipom",
+      "k": "erkrankung",
+      "r": [
+        "rekonstruktiv"
+      ],
+      "u": [
+        "Fettgeschwulst",
+        "Fettknubbel"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Histologie",
+      "k": "diagnostik",
+      "r": [
+        "rekonstruktiv",
+        "kontrolle"
+      ],
+      "u": [
+        "Gewebeuntersuchung",
+        "feingeweblicher Befund",
+        "Befund vom Pathologen"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "R0-Resektion",
+      "k": "befund",
+      "r": [
+        "rekonstruktiv",
+        "kontrolle"
+      ],
+      "u": [
+        "im Gesunden entfernt",
+        "Schnittränder frei"
+      ],
+      "a": [
+        "R0",
+        "R1"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Sicherheitsabstand",
+      "k": "befund",
+      "r": [
+        "rekonstruktiv"
+      ],
+      "u": [
+        "Abstand zum Gesunden"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Nachresektion",
+      "k": "behandlung",
+      "r": [
+        "rekonstruktiv"
+      ],
+      "u": [
+        "Nachexzision",
+        "nachschneiden"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Mohs-Chirurgie",
+      "k": "behandlung",
+      "r": [
+        "rekonstruktiv"
+      ],
+      "u": [
+        "mikrografisch kontrollierte Chirurgie"
+      ],
+      "a": [
+        "MKC"
+      ],
+      "q": [
+        "doccheck_plast"
+      ]
+    },
+    {
+      "b": "Handchirurgie",
+      "k": "behandlung",
+      "r": [
+        "hand"
+      ],
+      "u": [
+        "Hand-Chirurgie-Beratung",
+        "Handchirurgie",
+        "Hand-OP"
+      ],
+      "q": [
+        "katalog",
+        "doccheck_plast"
+      ]
+    },
+    {
+      "b": "Karpaltunnelsyndrom",
+      "k": "erkrankung",
+      "r": [
+        "hand"
+      ],
+      "u": [
+        "KTS",
+        "eingeschlafene Hände",
+        "Kribbeln in den Fingern nachts"
+      ],
+      "a": [
+        "KTS"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Karpaltunnelspaltung",
+      "k": "behandlung",
+      "r": [
+        "hand"
+      ],
+      "u": [
+        "Spaltung des Karpaltunnels",
+        "KTS-OP"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Sulcus-ulnaris-Syndrom",
+      "k": "erkrankung",
+      "r": [
+        "hand"
+      ],
+      "u": [
+        "Kubitaltunnelsyndrom",
+        "Musikantenknochen"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Tendovaginitis stenosans",
+      "k": "erkrankung",
+      "r": [
+        "hand"
+      ],
+      "u": [
+        "schnellender Finger",
+        "Schnappfinger",
+        "Triggerfinger"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Ringbandspaltung",
+      "k": "behandlung",
+      "r": [
+        "hand"
+      ],
+      "u": [
+        "Ringband-OP",
+        "Ringbandspaltung"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Tendovaginitis de Quervain",
+      "k": "erkrankung",
+      "r": [
+        "hand"
+      ],
+      "u": [
+        "Daumensehnenentzündung",
+        "de Quervain"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Morbus Dupuytren",
+      "k": "erkrankung",
+      "r": [
+        "hand"
+      ],
+      "u": [
+        "Dupuytren",
+        "Dupuytren-Kontraktur",
+        "krumme Finger",
+        "Knoten in der Hohlhand"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Ganglion",
+      "k": "erkrankung",
+      "r": [
+        "hand"
+      ],
+      "u": [
+        "Überbein"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Rhizarthrose",
+      "k": "erkrankung",
+      "r": [
+        "hand"
+      ],
+      "u": [
+        "Daumensattelgelenksarthrose",
+        "Arthrose am Daumen"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Beugesehnenverletzung",
+      "k": "erkrankung",
+      "r": [
+        "hand"
+      ],
+      "u": [
+        "Beugesehne durch",
+        "Sehnenverletzung"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Strecksehnenverletzung",
+      "k": "erkrankung",
+      "r": [
+        "hand"
+      ],
+      "u": [
+        "Strecksehne gerissen",
+        "Hammerfinger"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Sehnentransposition",
+      "k": "behandlung",
+      "r": [
+        "hand"
+      ],
+      "u": [
+        "Sehnenumlagerung",
+        "Sehnentransfer"
+      ],
+      "q": [
+        "doccheck_plast"
+      ]
+    },
+    {
+      "b": "Nervennaht",
+      "k": "behandlung",
+      "r": [
+        "hand"
+      ],
+      "u": [
+        "Nerv nähen",
+        "Nervenrekonstruktion"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Handphlegmone",
+      "k": "erkrankung",
+      "r": [
+        "hand"
+      ],
+      "u": [
+        "Infektion der Hand",
+        "Handentzündung"
+      ],
+      "q": [
+        "doccheck_plast"
+      ]
+    },
+    {
+      "b": "Paronychie",
+      "k": "erkrankung",
+      "r": [
+        "hand"
+      ],
+      "u": [
+        "Nagelbettentzündung",
+        "Umlauf"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Panaritium",
+      "k": "erkrankung",
+      "r": [
+        "hand"
+      ],
+      "u": [
+        "eitrige Fingerentzündung"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Syndaktylie",
+      "k": "erkrankung",
+      "r": [
+        "hand"
+      ],
+      "u": [
+        "zusammengewachsene Finger"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Crossfinger-Lappen",
+      "k": "behandlung",
+      "r": [
+        "hand"
+      ],
+      "u": [
+        "Cross-Finger-Lappen"
+      ],
+      "q": [
+        "doccheck_plast"
+      ]
+    },
+    {
+      "b": "Pulpalappen",
+      "k": "behandlung",
+      "r": [
+        "hand"
+      ],
+      "u": [
+        "Fingerkuppenlappen"
+      ],
+      "q": [
+        "doccheck_plast"
+      ]
+    },
+    {
+      "b": "Postoperative Wundkontrolle",
+      "k": "diagnostik",
+      "r": [
+        "kontrolle"
+      ],
+      "u": [
+        "Wundkontrolle postoperativ",
+        "Wundkontrolle",
+        "Verbandswechsel",
+        "Nachkontrolle"
+      ],
+      "q": [
+        "katalog",
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Fadenzug",
+      "k": "behandlung",
+      "r": [
+        "kontrolle"
+      ],
+      "u": [
+        "Fadenzug postoperativ",
+        "Fäden ziehen",
+        "Fäden raus",
+        "Fäden ex"
+      ],
+      "q": [
+        "katalog",
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Nahtmaterial",
+      "k": "material",
+      "r": [
+        "kontrolle"
+      ],
+      "u": [
+        "Fäden",
+        "selbstauflösende Fäden",
+        "resorbierbare Fäden"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Intrakutannaht",
+      "k": "behandlung",
+      "r": [
+        "kontrolle"
+      ],
+      "u": [
+        "Intrakutannaht",
+        "verdeckte Naht"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Einzelknopfnaht",
+      "k": "behandlung",
+      "r": [
+        "kontrolle"
+      ],
+      "u": [
+        "Einzelknopfnähte",
+        "EKN"
+      ],
+      "a": [
+        "EKN"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Hautklammern",
+      "k": "material",
+      "r": [
+        "kontrolle"
+      ],
+      "u": [
+        "Klammern",
+        "Klammerpflaster"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Wundnahtstreifen",
+      "k": "material",
+      "r": [
+        "kontrolle"
+      ],
+      "u": [
+        "Steri-Strips",
+        "Klammerpflaster"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Fibrinkleber",
+      "k": "material",
+      "r": [
+        "kontrolle"
+      ],
+      "u": [
+        "Gewebekleber"
+      ],
+      "q": [
+        "doccheck_plast"
+      ]
+    },
+    {
+      "b": "Redon-Drainage",
+      "k": "material",
+      "r": [
+        "kontrolle"
+      ],
+      "u": [
+        "Drainage",
+        "Redon",
+        "Drainageschlauch"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Serom",
+      "k": "erkrankung",
+      "r": [
+        "kontrolle"
+      ],
+      "u": [
+        "Flüssigkeitsansammlung",
+        "Wasser unter der Haut"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Hämatom",
+      "k": "erkrankung",
+      "r": [
+        "kontrolle"
+      ],
+      "u": [
+        "Bluterguss",
+        "blauer Fleck"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Wundheilungsstörung",
+      "k": "erkrankung",
+      "r": [
+        "kontrolle"
+      ],
+      "u": [
+        "Wunde heilt schlecht"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Wunddehiszenz",
+      "k": "erkrankung",
+      "r": [
+        "kontrolle"
+      ],
+      "u": [
+        "Wunde aufgegangen",
+        "Naht aufgegangen"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Wundinfektion",
+      "k": "erkrankung",
+      "r": [
+        "kontrolle"
+      ],
+      "u": [
+        "entzündete Wunde",
+        "Wunde gerötet"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Wundrandnekrose",
+      "k": "befund",
+      "r": [
+        "kontrolle"
+      ],
+      "u": [
+        "abgestorbener Wundrand"
+      ],
+      "q": [
+        "doccheck_plast"
+      ]
+    },
+    {
+      "b": "Nekroseplatte",
+      "k": "befund",
+      "r": [
+        "kontrolle"
+      ],
+      "u": [
+        "schwarze Kruste",
+        "Nekrose"
+      ],
+      "q": [
+        "doccheck_plast"
+      ]
+    },
+    {
+      "b": "Postoperative Schwellung",
+      "k": "symptom",
+      "r": [
+        "kontrolle"
+      ],
+      "u": [
+        "Schwellung",
+        "geschwollen",
+        "Ödem"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Taubheitsgefühl",
+      "k": "symptom",
+      "r": [
+        "kontrolle"
+      ],
+      "u": [
+        "gefühllos",
+        "Sensibilitätsstörung"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Kompressionswäsche",
+      "k": "material",
+      "r": [
+        "kontrolle"
+      ],
+      "u": [
+        "Kompressionsmieder",
+        "Mieder",
+        "Kompressionshose",
+        "Kompressionsbandage"
+      ],
+      "q": [
+        "dgpraec_fett",
+        "dgpraec_bauch"
+      ]
+    },
+    {
+      "b": "Stütz-BH",
+      "k": "material",
+      "r": [
+        "kontrolle"
+      ],
+      "u": [
+        "Kompressions-BH",
+        "Sport-BH"
+      ],
+      "q": [
+        "uka_brust",
+        "dgpraec_bruststraff"
+      ]
+    },
+    {
+      "b": "Lymphdrainage",
+      "k": "behandlung",
+      "r": [
+        "kontrolle"
+      ],
+      "u": [
+        "manuelle Lymphdrainage",
+        "Lymphe"
+      ],
+      "a": [
+        "MLD"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Narbenpflege",
+      "k": "behandlung",
+      "r": [
+        "kontrolle"
+      ],
+      "u": [
+        "Narbencreme",
+        "Narbenmassage"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Silikon-Narbengel",
+      "k": "material",
+      "r": [
+        "kontrolle"
+      ],
+      "u": [
+        "Silikonpflaster",
+        "Silikongel",
+        "Dermatix"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Kühlung",
+      "k": "behandlung",
+      "r": [
+        "kontrolle"
+      ],
+      "u": [
+        "kühlen",
+        "Kühlpack"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Semiokklusivverband",
+      "k": "material",
+      "r": [
+        "kontrolle"
+      ],
+      "u": [
+        "Folienverband"
+      ],
+      "q": [
+        "doccheck_plast"
+      ]
+    },
+    {
+      "b": "Thromboseprophylaxe",
+      "k": "behandlung",
+      "r": [
+        "spezial",
+        "kontrolle"
+      ],
+      "u": [
+        "Thrombosespritze",
+        "Heparin",
+        "Thrombosestrümpfe"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Lidocain",
+      "k": "medikament",
+      "r": [
+        "spezial",
+        "aesthetik_sitzung"
+      ],
+      "u": [
+        "Xylocain",
+        "Betäubungsmittel",
+        "Lokalanästhetikum"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Lidocain-Prilocain-Creme",
+      "k": "medikament",
+      "r": [
+        "aesthetik_sitzung"
+      ],
+      "u": [
+        "EMLA",
+        "Betäubungscreme"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Adrenalin",
+      "k": "medikament",
+      "r": [
+        "spezial"
+      ],
+      "u": [
+        "Suprarenin",
+        "Adrenalinzusatz"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Triamcinolonacetonid",
+      "k": "medikament",
+      "r": [
+        "rekonstruktiv"
+      ],
+      "u": [
+        "Volon A",
+        "Kortison in die Narbe",
+        "Kristallkortison"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Enoxaparin",
+      "k": "medikament",
+      "r": [
+        "spezial"
+      ],
+      "u": [
+        "Clexane",
+        "Thrombosespritze"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Acetylsalicylsäure",
+      "k": "medikament",
+      "r": [
+        "spezial"
+      ],
+      "u": [
+        "Aspirin",
+        "ASS",
+        "Blutverdünner"
+      ],
+      "a": [
+        "ASS"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Tranexamsäure",
+      "k": "medikament",
+      "r": [
+        "spezial"
+      ],
+      "u": [
+        "Cyklokapron"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Cefuroxim",
+      "k": "medikament",
+      "r": [
+        "spezial"
+      ],
+      "u": [
+        "Antibiotikum",
+        "Antibiotikaprophylaxe"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Cefazolin",
+      "k": "medikament",
+      "r": [
+        "spezial"
+      ],
+      "u": [
+        "Antibiotikaprophylaxe"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Clindamycin",
+      "k": "medikament",
+      "r": [
+        "spezial"
+      ],
+      "u": [
+        "Sobelin"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Ibuprofen",
+      "k": "medikament",
+      "r": [
+        "kontrolle"
+      ],
+      "u": [
+        "Schmerzmittel",
+        "Ibu"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Metamizol",
+      "k": "medikament",
+      "r": [
+        "kontrolle"
+      ],
+      "u": [
+        "Novalgin",
+        "Novaminsulfon"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Paracetamol",
+      "k": "medikament",
+      "r": [
+        "kontrolle"
+      ],
+      "u": [
+        "ben-u-ron"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Liposuktionskanüle",
+      "k": "instrument",
+      "r": [
+        "aesthetik_beratung"
+      ],
+      "u": [
+        "Kanüle",
+        "Absaugkanüle"
+      ],
+      "q": [
+        "doccheck_plast",
+        "dgpraec_fett"
+      ]
+    },
+    {
+      "b": "Dermatom",
+      "k": "instrument",
+      "r": [
+        "rekonstruktiv"
+      ],
+      "u": [
+        "Hautentnahmegerät"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Operationsmikroskop",
+      "k": "instrument",
+      "r": [
+        "rekonstruktiv",
+        "hand"
+      ],
+      "u": [
+        "Mikroskop",
+        "OP-Mikroskop"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Lupenbrille",
+      "k": "instrument",
+      "r": [
+        "hand"
+      ],
+      "u": [
+        "Lupe"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Blutsperre",
+      "k": "instrument",
+      "r": [
+        "hand"
+      ],
+      "u": [
+        "Blutleere",
+        "Manschette"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Laser",
+      "k": "instrument",
+      "r": [
+        "aesthetik_sitzung"
+      ],
+      "u": [
+        "Lasertherapie",
+        "Lasern"
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Tätowierung",
+      "k": "befund",
+      "r": [
+        "aesthetik_beratung"
+      ],
+      "u": [
+        "Tattoo",
+        "Tattooentfernung"
+      ],
+      "q": [
+        "doccheck_plast"
+      ]
+    },
+    {
+      "b": "Augmentation",
+      "k": "behandlung",
+      "r": [
+        "aesthetik_beratung"
+      ],
+      "u": [
+        "Aufbau",
+        "Volumenaufbau"
+      ],
+      "q": [
+        "doccheck_plast"
+      ]
+    },
+    {
+      "b": "Autoplastik",
+      "k": "behandlung",
+      "r": [
+        "rekonstruktiv"
+      ],
+      "u": [
+        "körpereigenes Gewebe",
+        "Eigengewebe"
+      ],
+      "q": [
+        "doccheck_plast"
+      ]
+    },
+    {
+      "b": "Zustand nach",
+      "k": "abkuerzung",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "Zustand nach Mastektomie",
+        "Zustand nach Bauchstraffung"
+      ],
+      "a": [
+        "Z.n."
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "ohne Befund",
+      "k": "abkuerzung",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "unauffällig"
+      ],
+      "a": [
+        "o.B."
+      ],
+      "q": [
+        "doccheck"
+      ]
+    },
+    {
+      "b": "Postoperativ",
+      "k": "abkuerzung",
+      "r": [
+        "kontrolle"
+      ],
+      "u": [
+        "nach der OP",
+        "postop"
+      ],
+      "a": [
+        "postop."
+      ],
+      "q": [
+        "doccheck"
+      ]
+    }
+  ],
+  "praxissprache": {
+    "hinweis": "So sprechen plastische Chirurginnen und Chirurgen im Gespräch und beim Diktat. Das Sprachmodell soll die Kurzformen verstehen und in den Fachbegriff übersetzen.",
+    "regeln": [
+      "Lappen werden mit englischen Kürzeln gesprochen: „DIEP“, „TRAM“, „ALT“, „SGAP“, „LD-Lappen“ (Latissimus dorsi).",
+      "Injektionsbehandlungen werden umgangssprachlich nach Produkt oder Stoff genannt: „Botox“, „Bocouture“, „Hyaluron“, „Filler“, „PRP“, „Meso“.",
+      "Faltenregionen werden kurz gesagt: „Glabella“ (Zornesfalte), „Krähenfüße“, „Stirn“, „Nasolabial“, „Marionette“, „Tränenrinne“.",
+      "Kapselfibrose wird nach Baker eingeteilt und als „Baker eins bis vier“ gesprochen.",
+      "Operationsbezeichnungen werden abgekürzt: „Blepharo“ (Blepharoplastik), „Lipo“ (Liposuktion), „Abdomino“ (Abdominoplastik), „KTS“ (Karpaltunnelsyndrom).",
+      "Seiten: „re“, „li“, „bds“. „Fäden ex“ = Fadenzug, „R0“ = Tumor im Gesunden entfernt, „Z.n.“ = Zustand nach, „o.B.“ = ohne Befund."
+    ],
+    "pruefaelle": [
+      {
+        "gesagt": "Glabella und Krähenfüße mit Bocouture, Kontrolle in zwei Wochen",
+        "gemeint": "Botulinumtoxin-Behandlung der Zornesfalte und der seitlichen Augenfalten, Nachkontrolle nach zwei Wochen"
+      },
+      {
+        "gesagt": "Tränenrinne bds mit Hyaluron, Lippen leicht auffüllen",
+        "gemeint": "Hyaluronsäure-Unterspritzung der Tränenrinne beidseits und Lippenaufpolsterung"
+      },
+      {
+        "gesagt": "Oberlidblepharo bds in LA",
+        "gemeint": "Oberlidstraffung (Blepharoplastik) beidseits in Lokalanästhesie"
+      },
+      {
+        "gesagt": "Kapselfibrose Baker drei links, Implantatwechsel mit Kapsulektomie",
+        "gemeint": "Kapselkontraktur Grad Baker III der linken Brust, Austausch des Brustimplantats mit Entfernung der Kapsel"
+      },
+      {
+        "gesagt": "Z.n. Mastektomie rechts, Aufbau mit DIEP geplant",
+        "gemeint": "Zustand nach Brustentfernung rechts, Brustrekonstruktion mit freiem DIEP-Lappen vom Unterbauch geplant"
+      },
+      {
+        "gesagt": "Expander wird weiter aufgefüllt",
+        "gemeint": "schrittweise Füllung des Gewebeexpanders zur Vorbereitung der Brustrekonstruktion"
+      },
+      {
+        "gesagt": "Abdomino mit Rektusraffung und Nabelneuplatzierung",
+        "gemeint": "Abdominoplastik mit Rektusscheidenraffung bei Rektusdiastase und Umbilicoplastik"
+      },
+      {
+        "gesagt": "Lipo Reithosen in Tumeszenz, Mieder sechs Wochen",
+        "gemeint": "Liposuktion der äußeren Oberschenkel in Tumeszenztechnik, Kompressionswäsche für sechs Wochen"
+      },
+      {
+        "gesagt": "Serom am Unterbauch, punktiert",
+        "gemeint": "Flüssigkeitsansammlung (Serom) im Bereich der Bauchdecke, Entlastung durch Punktion"
+      },
+      {
+        "gesagt": "Fäden ex, Wunde reizlos",
+        "gemeint": "Fadenzug durchgeführt, Wunde ohne Entzündungszeichen"
+      },
+      {
+        "gesagt": "Basaliom Nasenflügel, R0, Defekt mit Nasolabiallappen gedeckt",
+        "gemeint": "Basalzellkarzinom am Nasenflügel im Gesunden entfernt, Defektdeckung mit Nasolabiallappen"
+      },
+      {
+        "gesagt": "KTS rechts, Spaltung in Plexus",
+        "gemeint": "Karpaltunnelsyndrom rechts, Karpaltunnelspaltung in Plexusanästhesie"
+      },
+      {
+        "gesagt": "schnellender Finger D drei, Ringbandspaltung",
+        "gemeint": "Tendovaginitis stenosans am Mittelfinger (D3), Spaltung des Ringbands"
+      },
+      {
+        "gesagt": "PRP zweite Sitzung, Gesicht und Kopfhaut",
+        "gemeint": "zweite Behandlung mit plättchenreichem Plasma (Eigenblut) an Gesicht und Kopfhaut"
+      },
+      {
+        "gesagt": "Keloid am Ohr, Volon A rein",
+        "gemeint": "Keloid am Ohr, Injektion von Triamcinolonacetonid in die Narbe"
+      }
+    ]
+  }
+}

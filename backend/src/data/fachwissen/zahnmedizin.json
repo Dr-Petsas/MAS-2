@@ -1,0 +1,5861 @@
+{
+  "specialtyKey": "zahnmedizin",
+  "specialtyNameDe": "Zahnmedizin",
+  "version": 1,
+  "stand": "2026-12-09",
+  "hinweis": "Erster Stand. Einträge aus den genannten Quellen zusammengestellt; fachliche Durchsicht durch eine Zahnärztin/einen Zahnarzt steht aus. Keine Gebühren, keine Positionen (die stehen in PlanR).",
+  "quellen": {
+    "doccheck_zm": {
+      "titel": "DocCheck Flexikon, Kategorie Zahnmedizin",
+      "url": "https://flexikon.doccheck.com/de/Kategorie:Zahnmedizin"
+    },
+    "zkn_behandlung": {
+      "titel": "ZKN Patienteninformation „Die Behandlung“ (2022)",
+      "url": "https://zkn.de/wp-content/uploads/2023/03/2022_Die-Behandlung.pdf"
+    },
+    "zkn_krank": {
+      "titel": "ZKN Patienteninformation „Der kranke Zahn“ (2022)",
+      "url": "https://zkn.de/wp-content/uploads/2023/03/2022_Der-kranke-Zahn.pdf"
+    },
+    "lzkth_zahnrat": {
+      "titel": "LZK Thüringen, ZahnRat 105",
+      "url": "https://www.lzkth.de/fileadmin/user_upload/ZahnRat/ZahnRat105_web.pdf"
+    },
+    "gesundheit_gv": {
+      "titel": "gesundheit.gv.at, Zahnbehandlungen",
+      "url": "https://www.gesundheit.gv.at/krankheiten/zaehne/zahnbehandlungen.html"
+    },
+    "webde_fuellung": {
+      "titel": "web.de Ratgeber Zahnfüllungen",
+      "url": "https://web.de/versicherung/ratgeber/zahnzusatz/zahnerhalt/zahnfuellungen/"
+    },
+    "webde_codes": {
+      "titel": "web.de, Befundkürzel beim Zahnarzt",
+      "url": "https://web.de/magazine/gesundheit/geheimen-codes-zahnaerzte-bedeuten-40590900"
+    },
+    "kzbv_bema": {
+      "titel": "KZBV, BEMA Stand 01.01.2026",
+      "url": "https://www.kzbv.de/wp-content/uploads/KZBV_BEMA_2026-01-01.pdf"
+    },
+    "iww_01": {
+      "titel": "IWW, Diagnoseleistungen richtig dokumentieren (BEMA 01)",
+      "url": "https://www.iww.de/aaz/abrechnungswissen/dokumentation-wer-schreibt-der-bleibt-diagnoseleistungen-bei-gkv-patienten-richtig-dokumentieren-f156876"
+    },
+    "iza": {
+      "titel": "BZÄK/KZBV Arzneimittelkommission, Informationen über Zahnärztliche Arzneimittel (IZA)",
+      "url": "https://www.bzaek.de/iza"
+    },
+    "amboss_uk": {
+      "titel": "AMBOSS, Unterkieferfraktur",
+      "url": "https://www.amboss.com/de/wissen/unterkieferfraktur"
+    },
+    "doccheck_kieferbruch": {
+      "titel": "DocCheck Flexikon, Kieferbruch",
+      "url": "https://flexikon.doccheck.com/de/Kieferbruch"
+    },
+    "quint_uk": {
+      "titel": "Quintessenz, Management von UK-Frakturen (2021)",
+      "url": "https://admin.quintessence-publishing.com/kvm/de/article-download/1217615/qdent/2021/01/management-von-uk-frakturen"
+    },
+    "katalog": {
+      "titel": "Pickadoc Fachkatalog Zahnmedizin (Besuchsgründe)",
+      "url": "docgendaweb/functions/src/data/landingpages-catalog/zahnmedizin.json"
+    },
+    "kzbv_bema_kurz": {
+      "titel": "KZBV, BEMA Kurzfassung Stand 01.01.2026",
+      "url": "https://www.kzbv.de/wp-content/uploads/KZBV_BEMA_Kurzfassung_2026-01-01.pdf"
+    }
+  },
+  "bereiche": {
+    "befund": "Befund und Untersuchung",
+    "kons": "Konservierende Zahnheilkunde",
+    "endo": "Endodontie",
+    "par": "Parodontologie",
+    "pro": "Prophylaxe",
+    "kch": "Chirurgie",
+    "trauma": "Unfall und Kieferbruch",
+    "imp": "Implantologie",
+    "ze": "Zahnersatz",
+    "kfo": "Kieferorthopädie",
+    "kb": "Kiefergelenk und Funktion",
+    "kinder": "Kinderzahnheilkunde",
+    "slm": "Schlafzahnmedizin",
+    "rtg": "Röntgen und Bildgebung",
+    "an": "Betäubung",
+    "allg": "Allgemein und Anamnese"
+  },
+  "eintraege": [
+    {
+      "b": "Zahnschema nach FDI",
+      "k": "befund",
+      "r": [
+        "befund"
+      ],
+      "u": [
+        "Zahn eins sechs",
+        "Zahn sechsunddreißig",
+        "der Sechser unten links"
+      ],
+      "a": [
+        "11–48",
+        "51–85"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Oberkiefer",
+      "k": "anatomie",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "oben",
+        "OK"
+      ],
+      "a": [
+        "OK"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Unterkiefer",
+      "k": "anatomie",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "unten",
+        "UK"
+      ],
+      "a": [
+        "UK"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Quadrant",
+      "k": "anatomie",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "oben rechts",
+        "oben links",
+        "unten links",
+        "unten rechts"
+      ],
+      "a": [
+        "Q1",
+        "Q2",
+        "Q3",
+        "Q4"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Schneidezahn",
+      "k": "anatomie",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "Einser",
+        "Zweier",
+        "Frontzahn",
+        "Vorderzahn"
+      ],
+      "a": [
+        "Inzisivus"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Eckzahn",
+      "k": "anatomie",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "Dreier",
+        "Augenzahn"
+      ],
+      "a": [
+        "Caninus"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Prämolar",
+      "k": "anatomie",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "Vierer",
+        "Fünfer",
+        "kleiner Backenzahn"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Molar",
+      "k": "anatomie",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "Sechser",
+        "Siebener",
+        "großer Backenzahn",
+        "Mahlzahn"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Weisheitszahn",
+      "k": "anatomie",
+      "r": [
+        "allg",
+        "kch"
+      ],
+      "u": [
+        "Achter",
+        "Weisheitszahn"
+      ],
+      "a": [
+        "8er"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Milchzahn",
+      "k": "anatomie",
+      "r": [
+        "kinder"
+      ],
+      "u": [
+        "Milchzähne",
+        "Babyzähne"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Zahnkrone",
+      "k": "anatomie",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "der sichtbare Teil vom Zahn"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Zahnwurzel",
+      "k": "anatomie",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "Wurzel"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Zahnschmelz",
+      "k": "anatomie",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "Schmelz"
+      ],
+      "a": [
+        "Enamelum"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Dentin",
+      "k": "anatomie",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "Zahnbein"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Pulpa",
+      "k": "anatomie",
+      "r": [
+        "endo"
+      ],
+      "u": [
+        "Zahnnerv",
+        "Nerv",
+        "Zahnmark"
+      ],
+      "q": [
+        "zkn_krank",
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Wurzelkanal",
+      "k": "anatomie",
+      "r": [
+        "endo"
+      ],
+      "u": [
+        "Kanal"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Apex",
+      "k": "anatomie",
+      "r": [
+        "endo"
+      ],
+      "u": [
+        "Wurzelspitze"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Zahnhals",
+      "k": "anatomie",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "Zahnhals"
+      ],
+      "a": [
+        "zervikal"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Gingiva",
+      "k": "anatomie",
+      "r": [
+        "par"
+      ],
+      "u": [
+        "Zahnfleisch"
+      ],
+      "q": [
+        "zkn_krank",
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Parodontium",
+      "k": "anatomie",
+      "r": [
+        "par"
+      ],
+      "u": [
+        "Zahnhalteapparat",
+        "Zahnbett"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Desmodont",
+      "k": "anatomie",
+      "r": [
+        "par"
+      ],
+      "u": [
+        "Wurzelhaut",
+        "Haltefasern"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Alveolarknochen",
+      "k": "anatomie",
+      "r": [
+        "par",
+        "imp"
+      ],
+      "u": [
+        "Kieferknochen",
+        "Knochen um den Zahn"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Zahnfach",
+      "k": "anatomie",
+      "r": [
+        "kch"
+      ],
+      "u": [
+        "Alveole",
+        "Loch nach dem Ziehen"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Gaumen",
+      "k": "anatomie",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "Gaumen"
+      ],
+      "a": [
+        "palatinal"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Zunge",
+      "k": "anatomie",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "Zunge"
+      ],
+      "a": [
+        "lingual"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Wangenschleimhaut",
+      "k": "anatomie",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "Backe innen"
+      ],
+      "a": [
+        "bukkal"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Mundboden",
+      "k": "anatomie",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "unter der Zunge"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Kieferhöhle",
+      "k": "anatomie",
+      "r": [
+        "kch",
+        "imp"
+      ],
+      "u": [
+        "Nebenhöhle"
+      ],
+      "a": [
+        "Sinus maxillaris"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Nervus alveolaris inferior",
+      "k": "anatomie",
+      "r": [
+        "kch",
+        "an"
+      ],
+      "u": [
+        "Unterkiefernerv",
+        "der Nerv unten"
+      ],
+      "a": [
+        "N. alv. inf."
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Kiefergelenk",
+      "k": "anatomie",
+      "r": [
+        "kb"
+      ],
+      "u": [
+        "Kiefergelenk",
+        "Gelenk vor dem Ohr"
+      ],
+      "a": [
+        "KG",
+        "TMJ"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Kaumuskulatur",
+      "k": "anatomie",
+      "r": [
+        "kb"
+      ],
+      "u": [
+        "Kaumuskeln"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Speichel",
+      "k": "physiologie",
+      "r": [
+        "allg",
+        "pro"
+      ],
+      "u": [
+        "Spucke"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Okklusion",
+      "k": "physiologie",
+      "r": [
+        "kb",
+        "ze",
+        "kfo"
+      ],
+      "u": [
+        "Biss",
+        "Zusammenbiss",
+        "wie die Zähne aufeinander passen"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Zahndurchbruch",
+      "k": "physiologie",
+      "r": [
+        "kinder",
+        "kfo"
+      ],
+      "u": [
+        "Zähne kommen",
+        "Zahnen"
+      ],
+      "a": [
+        "Dentition"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Zahnwechsel",
+      "k": "physiologie",
+      "r": [
+        "kinder",
+        "kfo"
+      ],
+      "u": [
+        "Wackelzahn",
+        "Milchzahn fällt raus"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Mesial",
+      "k": "befund",
+      "r": [
+        "befund"
+      ],
+      "u": [
+        "vorne zur Mitte hin"
+      ],
+      "a": [
+        "m"
+      ],
+      "q": [
+        "webde_codes"
+      ]
+    },
+    {
+      "b": "Distal",
+      "k": "befund",
+      "r": [
+        "befund"
+      ],
+      "u": [
+        "hinten"
+      ],
+      "a": [
+        "d"
+      ],
+      "q": [
+        "webde_codes"
+      ]
+    },
+    {
+      "b": "Okklusal",
+      "k": "befund",
+      "r": [
+        "befund"
+      ],
+      "u": [
+        "Kaufläche",
+        "oben drauf"
+      ],
+      "a": [
+        "o"
+      ],
+      "q": [
+        "webde_codes"
+      ]
+    },
+    {
+      "b": "Vestibulär",
+      "k": "befund",
+      "r": [
+        "befund"
+      ],
+      "u": [
+        "außen",
+        "zur Lippe oder Backe hin"
+      ],
+      "a": [
+        "v",
+        "b",
+        "bukkal",
+        "labial"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Oral",
+      "k": "befund",
+      "r": [
+        "befund"
+      ],
+      "u": [
+        "innen",
+        "zur Zunge oder zum Gaumen hin"
+      ],
+      "a": [
+        "l",
+        "p",
+        "lingual",
+        "palatinal"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Inzisal",
+      "k": "befund",
+      "r": [
+        "befund"
+      ],
+      "u": [
+        "Schneidekante"
+      ],
+      "a": [
+        "i"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Fehlender Zahn",
+      "k": "befund",
+      "r": [
+        "befund"
+      ],
+      "u": [
+        "Zahn fehlt",
+        "Lücke"
+      ],
+      "a": [
+        "f"
+      ],
+      "q": [
+        "webde_codes",
+        "iww_01"
+      ]
+    },
+    {
+      "b": "Kariöser Zahn",
+      "k": "befund",
+      "r": [
+        "befund",
+        "kons"
+      ],
+      "u": [
+        "Loch",
+        "Zahn ist kaputt"
+      ],
+      "a": [
+        "c"
+      ],
+      "q": [
+        "webde_codes",
+        "iww_01"
+      ]
+    },
+    {
+      "b": "Zerstörter Zahn",
+      "k": "befund",
+      "r": [
+        "befund"
+      ],
+      "u": [
+        "Zahn ist kaputt",
+        "nur noch Wurzelrest"
+      ],
+      "a": [
+        "z"
+      ],
+      "q": [
+        "iww_01"
+      ]
+    },
+    {
+      "b": "Ersetzter Zahn",
+      "k": "befund",
+      "r": [
+        "befund",
+        "ze"
+      ],
+      "u": [
+        "schon ersetzt"
+      ],
+      "a": [
+        "e"
+      ],
+      "q": [
+        "webde_codes"
+      ]
+    },
+    {
+      "b": "Krone (Befund)",
+      "k": "befund",
+      "r": [
+        "befund",
+        "ze"
+      ],
+      "u": [
+        "hat eine Krone"
+      ],
+      "a": [
+        "k"
+      ],
+      "q": [
+        "webde_codes"
+      ]
+    },
+    {
+      "b": "Brückenglied",
+      "k": "befund",
+      "r": [
+        "befund",
+        "ze"
+      ],
+      "u": [
+        "Zwischenglied"
+      ],
+      "a": [
+        "b"
+      ],
+      "q": [
+        "webde_codes"
+      ]
+    },
+    {
+      "b": "Implantat (Befund)",
+      "k": "befund",
+      "r": [
+        "befund",
+        "imp"
+      ],
+      "u": [
+        "hat ein Implantat"
+      ],
+      "a": [
+        "i"
+      ],
+      "q": [
+        "webde_codes"
+      ]
+    },
+    {
+      "b": "Wurzelrest",
+      "k": "befund",
+      "r": [
+        "befund",
+        "kch"
+      ],
+      "a": [
+        "w"
+      ],
+      "u": [
+        "Wurzelrest",
+        "Stumpf"
+      ],
+      "q": [
+        "webde_codes"
+      ]
+    },
+    {
+      "b": "Teilretinierter Zahn",
+      "k": "befund",
+      "r": [
+        "befund",
+        "kch"
+      ],
+      "u": [
+        "halb durchgebrochen"
+      ],
+      "a": [
+        "t"
+      ],
+      "q": [
+        "webde_codes"
+      ]
+    },
+    {
+      "b": "Retinierter Zahn",
+      "k": "befund",
+      "r": [
+        "befund",
+        "kch"
+      ],
+      "u": [
+        "liegt noch im Knochen",
+        "nicht durchgebrochen"
+      ],
+      "a": [
+        "r"
+      ],
+      "q": [
+        "webde_codes"
+      ]
+    },
+    {
+      "b": "Lockerungsgrad",
+      "k": "befund",
+      "r": [
+        "befund",
+        "par"
+      ],
+      "u": [
+        "Zahn wackelt",
+        "locker"
+      ],
+      "a": [
+        "L0–L3"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Zahnstein",
+      "k": "befund",
+      "r": [
+        "befund",
+        "pro"
+      ],
+      "u": [
+        "Zahnstein",
+        "Ablagerungen"
+      ],
+      "a": [
+        "Zst"
+      ],
+      "q": [
+        "iww_01"
+      ]
+    },
+    {
+      "b": "Eingehende Untersuchung",
+      "k": "diagnostik",
+      "r": [
+        "befund"
+      ],
+      "u": [
+        "Kontrolle",
+        "Check-up",
+        "Untersuchung",
+        "Null-Eins",
+        "01"
+      ],
+      "a": [
+        "01",
+        "U"
+      ],
+      "q": [
+        "kzbv_bema",
+        "iww_01"
+      ]
+    },
+    {
+      "b": "Beratung",
+      "k": "diagnostik",
+      "r": [
+        "befund"
+      ],
+      "u": [
+        "Gespräch",
+        "Aufklärung"
+      ],
+      "q": [
+        "iww_01"
+      ]
+    },
+    {
+      "b": "Sensibilitätstest",
+      "k": "diagnostik",
+      "r": [
+        "befund",
+        "endo"
+      ],
+      "u": [
+        "Kältetest",
+        "Kältespray",
+        "Vitalitätsprobe"
+      ],
+      "a": [
+        "Sens",
+        "Vipr",
+        "CO2"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Perkussionstest",
+      "k": "diagnostik",
+      "r": [
+        "befund",
+        "endo"
+      ],
+      "u": [
+        "Klopftest",
+        "draufklopfen"
+      ],
+      "a": [
+        "Perk"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Mundkrankheit",
+      "k": "befund",
+      "r": [
+        "befund"
+      ],
+      "u": [
+        "Schleimhautveränderung"
+      ],
+      "q": [
+        "iww_01"
+      ]
+    },
+    {
+      "b": "Karies",
+      "k": "erkrankung",
+      "r": [
+        "kons"
+      ],
+      "u": [
+        "Loch im Zahn",
+        "Zahnfäule",
+        "der Zahn ist schwarz"
+      ],
+      "a": [
+        "C"
+      ],
+      "q": [
+        "zkn_krank",
+        "webde_codes"
+      ]
+    },
+    {
+      "b": "Caries profunda",
+      "k": "erkrankung",
+      "r": [
+        "kons",
+        "endo"
+      ],
+      "u": [
+        "tiefes Loch",
+        "geht bis zum Nerv"
+      ],
+      "a": [
+        "Cp"
+      ],
+      "q": [
+        "webde_codes"
+      ]
+    },
+    {
+      "b": "Sekundärkaries",
+      "k": "erkrankung",
+      "r": [
+        "kons"
+      ],
+      "u": [
+        "Karies unter der Füllung",
+        "unter der alten Plombe"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Wurzelkaries",
+      "k": "erkrankung",
+      "r": [
+        "kons"
+      ],
+      "u": [
+        "Karies am Zahnhals"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Initialkaries",
+      "k": "erkrankung",
+      "r": [
+        "kons",
+        "pro"
+      ],
+      "u": [
+        "Kreidefleck",
+        "weißer Fleck"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Zahnfraktur",
+      "k": "erkrankung",
+      "r": [
+        "kons",
+        "trauma"
+      ],
+      "u": [
+        "Zahn abgebrochen",
+        "Ecke abgebrochen",
+        "Zahn gesplittert"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Infraktur",
+      "k": "erkrankung",
+      "r": [
+        "kons"
+      ],
+      "u": [
+        "Riss im Zahn",
+        "Haarriss"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Abrasion",
+      "k": "erkrankung",
+      "r": [
+        "kons",
+        "kb"
+      ],
+      "u": [
+        "abgeschliffene Zähne",
+        "Abnutzung"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Attrition",
+      "k": "erkrankung",
+      "r": [
+        "kons",
+        "kb"
+      ],
+      "u": [
+        "Abrieb durch Knirschen"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Erosion",
+      "k": "erkrankung",
+      "r": [
+        "kons",
+        "pro"
+      ],
+      "u": [
+        "Säureschaden",
+        "Schmelz ist weg"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Keilförmiger Defekt",
+      "k": "erkrankung",
+      "r": [
+        "kons"
+      ],
+      "u": [
+        "Kerbe am Zahnhals"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Dentinhypersensibilität",
+      "k": "symptom",
+      "r": [
+        "kons",
+        "pro"
+      ],
+      "u": [
+        "empfindliche Zähne",
+        "Zahnhälse empfindlich",
+        "zieht bei Kälte"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Zahnschmerz",
+      "k": "symptom",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "Zahnweh",
+        "tut weh",
+        "pocht",
+        "zieht",
+        "sticht"
+      ],
+      "q": [
+        "zkn_krank"
+      ]
+    },
+    {
+      "b": "Kälteempfindlichkeit",
+      "k": "symptom",
+      "r": [
+        "kons",
+        "endo"
+      ],
+      "u": [
+        "reagiert auf Kalt",
+        "Eis tut weh"
+      ],
+      "q": [
+        "zkn_krank"
+      ]
+    },
+    {
+      "b": "Aufbissschmerz",
+      "k": "symptom",
+      "r": [
+        "endo",
+        "kons"
+      ],
+      "u": [
+        "tut beim Draufbeißen weh",
+        "kann nicht kauen"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Füllungstherapie",
+      "k": "behandlung",
+      "r": [
+        "kons"
+      ],
+      "u": [
+        "Füllung",
+        "Plombe",
+        "Loch machen",
+        "Loch zumachen"
+      ],
+      "q": [
+        "webde_fuellung",
+        "zkn_behandlung"
+      ]
+    },
+    {
+      "b": "Kompositfüllung",
+      "k": "behandlung",
+      "r": [
+        "kons"
+      ],
+      "u": [
+        "Kunststofffüllung",
+        "KUF",
+        "Komposit",
+        "zahnfarbene Füllung",
+        "weiße Füllung",
+        "Plombe"
+      ],
+      "q": [
+        "webde_fuellung",
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Mehrschichtfüllung",
+      "k": "behandlung",
+      "r": [
+        "kons"
+      ],
+      "u": [
+        "MKV",
+        "Mehrschicht",
+        "Schichtfüllung",
+        "Adhäsivfüllung"
+      ],
+      "a": [
+        "MKV"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Amalgamfüllung",
+      "k": "behandlung",
+      "r": [
+        "kons"
+      ],
+      "u": [
+        "Amalgam",
+        "graue Füllung",
+        "Silberfüllung"
+      ],
+      "q": [
+        "webde_fuellung"
+      ]
+    },
+    {
+      "b": "Glasionomerzementfüllung",
+      "k": "behandlung",
+      "r": [
+        "kons",
+        "kinder"
+      ],
+      "u": [
+        "Zementfüllung",
+        "GIZ",
+        "provisorische Füllung"
+      ],
+      "a": [
+        "GIZ"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Kompomerfüllung",
+      "k": "behandlung",
+      "r": [
+        "kons",
+        "kinder"
+      ],
+      "u": [
+        "Kompomer"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Keramikinlay",
+      "k": "behandlung",
+      "r": [
+        "kons",
+        "ze"
+      ],
+      "u": [
+        "Keramikfüllung",
+        "Inlay",
+        "Cerec"
+      ],
+      "q": [
+        "doccheck_zm",
+        "webde_fuellung"
+      ]
+    },
+    {
+      "b": "Goldinlay",
+      "k": "behandlung",
+      "r": [
+        "kons",
+        "ze"
+      ],
+      "u": [
+        "Goldfüllung",
+        "Gussfüllung"
+      ],
+      "q": [
+        "webde_fuellung"
+      ]
+    },
+    {
+      "b": "Onlay",
+      "k": "behandlung",
+      "r": [
+        "kons",
+        "ze"
+      ],
+      "u": [
+        "Teilkrone",
+        "Overlay"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Provisorische Füllung",
+      "k": "behandlung",
+      "r": [
+        "kons",
+        "endo"
+      ],
+      "u": [
+        "Provisorium",
+        "Zwischenfüllung",
+        "Cavit"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Unterfüllung",
+      "k": "behandlung",
+      "r": [
+        "kons"
+      ],
+      "u": [
+        "Unterfüllung",
+        "UF"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Indirekte Überkappung",
+      "k": "behandlung",
+      "r": [
+        "kons",
+        "endo"
+      ],
+      "u": [
+        "Cp-Behandlung",
+        "Nerv schützen"
+      ],
+      "a": [
+        "Cp"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Direkte Überkappung",
+      "k": "behandlung",
+      "r": [
+        "kons",
+        "endo"
+      ],
+      "u": [
+        "Nerv war offen",
+        "Überkappung"
+      ],
+      "a": [
+        "P"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Kofferdam",
+      "k": "material",
+      "r": [
+        "kons",
+        "endo"
+      ],
+      "u": [
+        "Spanngummi",
+        "Gummituch"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Matrize",
+      "k": "instrument",
+      "r": [
+        "kons"
+      ],
+      "u": [
+        "Matrizenband",
+        "Band"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Adhäsiv",
+      "k": "material",
+      "r": [
+        "kons"
+      ],
+      "u": [
+        "Bonding",
+        "Kleber"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Ätzen",
+      "k": "behandlung",
+      "r": [
+        "kons"
+      ],
+      "u": [
+        "Ätzgel",
+        "Phosphorsäure"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Füllungspolitur",
+      "k": "behandlung",
+      "r": [
+        "kons"
+      ],
+      "u": [
+        "Politur",
+        "glatt machen"
+      ],
+      "q": [
+        "katalog"
+      ]
+    },
+    {
+      "b": "Fissurenversiegelung",
+      "k": "behandlung",
+      "r": [
+        "pro",
+        "kinder"
+      ],
+      "u": [
+        "Versiegelung",
+        "Rillen versiegeln"
+      ],
+      "q": [
+        "katalog",
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Bleaching",
+      "k": "behandlung",
+      "r": [
+        "pro"
+      ],
+      "u": [
+        "Zahnaufhellung",
+        "Zähne bleichen",
+        "weißer machen"
+      ],
+      "q": [
+        "katalog",
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Rotierendes Instrument",
+      "k": "instrument",
+      "r": [
+        "kons"
+      ],
+      "u": [
+        "Bohrer",
+        "Turbine",
+        "Winkelstück",
+        "Roter Ring"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Pulpitis",
+      "k": "erkrankung",
+      "r": [
+        "endo"
+      ],
+      "u": [
+        "Nervenentzündung",
+        "Zahnnerv entzündet"
+      ],
+      "q": [
+        "zkn_krank",
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Pulpanekrose",
+      "k": "erkrankung",
+      "r": [
+        "endo"
+      ],
+      "u": [
+        "Nerv ist tot",
+        "toter Zahn",
+        "abgestorben"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Apikale Parodontitis",
+      "k": "erkrankung",
+      "r": [
+        "endo"
+      ],
+      "u": [
+        "Entzündung an der Wurzelspitze",
+        "Herd",
+        "Granulom"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Abszess",
+      "k": "erkrankung",
+      "r": [
+        "endo",
+        "kch"
+      ],
+      "u": [
+        "Eiter",
+        "dicke Backe",
+        "geschwollen"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Fistel",
+      "k": "erkrankung",
+      "r": [
+        "endo"
+      ],
+      "u": [
+        "Pickel am Zahnfleisch",
+        "Eiterbläschen"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Wurzelkanalbehandlung",
+      "k": "behandlung",
+      "r": [
+        "endo"
+      ],
+      "u": [
+        "Wurzelbehandlung",
+        "WK",
+        "Nerv ziehen",
+        "Endo"
+      ],
+      "a": [
+        "WK",
+        "Endo"
+      ],
+      "q": [
+        "zkn_behandlung",
+        "gesundheit_gv"
+      ]
+    },
+    {
+      "b": "Trepanation",
+      "k": "behandlung",
+      "r": [
+        "endo"
+      ],
+      "u": [
+        "Zahn aufmachen",
+        "Zahn öffnen"
+      ],
+      "a": [
+        "Trep"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Vitalexstirpation",
+      "k": "behandlung",
+      "r": [
+        "endo"
+      ],
+      "u": [
+        "Nerv entfernen"
+      ],
+      "a": [
+        "VitE"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Wurzelkanalaufbereitung",
+      "k": "behandlung",
+      "r": [
+        "endo"
+      ],
+      "u": [
+        "Kanäle aufbereiten",
+        "feilen",
+        "Aufbereitung"
+      ],
+      "a": [
+        "WK"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Medikamentöse Einlage",
+      "k": "behandlung",
+      "r": [
+        "endo"
+      ],
+      "u": [
+        "Einlage",
+        "Med",
+        "Medikament rein"
+      ],
+      "a": [
+        "Med"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Wurzelkanalfüllung",
+      "k": "behandlung",
+      "r": [
+        "endo"
+      ],
+      "u": [
+        "Wurzelfüllung",
+        "Kanäle füllen"
+      ],
+      "a": [
+        "WF"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Revision",
+      "k": "behandlung",
+      "r": [
+        "endo"
+      ],
+      "u": [
+        "Wurzelbehandlung neu machen",
+        "Revision"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Elektrometrische Längenbestimmung",
+      "k": "diagnostik",
+      "r": [
+        "endo"
+      ],
+      "u": [
+        "Längenmessung",
+        "Endometrie"
+      ],
+      "a": [
+        "EML"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Guttapercha",
+      "k": "material",
+      "r": [
+        "endo"
+      ],
+      "u": [
+        "Wurzelfüllmaterial"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Feile",
+      "k": "instrument",
+      "r": [
+        "endo"
+      ],
+      "u": [
+        "Nadel",
+        "Reamer",
+        "maschinelle Aufbereitung"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Dentalmikroskop",
+      "k": "instrument",
+      "r": [
+        "endo"
+      ],
+      "u": [
+        "Mikroskop",
+        "OP-Mikroskop"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Wurzelspitzenresektion",
+      "k": "behandlung",
+      "r": [
+        "endo",
+        "kch"
+      ],
+      "u": [
+        "WSR",
+        "Wurzelspitze kappen",
+        "Wurzelspitze abschneiden"
+      ],
+      "a": [
+        "WSR"
+      ],
+      "q": [
+        "katalog",
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Gingivitis",
+      "k": "erkrankung",
+      "r": [
+        "par"
+      ],
+      "u": [
+        "Zahnfleischentzündung",
+        "Zahnfleischbluten"
+      ],
+      "q": [
+        "gesundheit_gv",
+        "zkn_krank"
+      ]
+    },
+    {
+      "b": "Parodontitis",
+      "k": "erkrankung",
+      "r": [
+        "par"
+      ],
+      "u": [
+        "Parodontose",
+        "Zahnfleischschwund",
+        "Zahnbetterkrankung",
+        "Zahnfleisch geht zurück"
+      ],
+      "a": [
+        "PA",
+        "PAR"
+      ],
+      "q": [
+        "zkn_krank",
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Zahnfleischbluten",
+      "k": "symptom",
+      "r": [
+        "par"
+      ],
+      "u": [
+        "blutet beim Putzen"
+      ],
+      "q": [
+        "gesundheit_gv"
+      ]
+    },
+    {
+      "b": "Gingivarezession",
+      "k": "erkrankung",
+      "r": [
+        "par"
+      ],
+      "u": [
+        "Zahnfleischrückgang",
+        "freiliegende Zahnhälse"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Zahnfleischtasche",
+      "k": "befund",
+      "r": [
+        "par"
+      ],
+      "u": [
+        "Tasche",
+        "Taschentiefe"
+      ],
+      "a": [
+        "ST",
+        "TT"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Sondierungstiefe",
+      "k": "befund",
+      "r": [
+        "par"
+      ],
+      "u": [
+        "Taschenmessung",
+        "drei, vier, fünf Millimeter"
+      ],
+      "a": [
+        "ST"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Bluten auf Sondieren",
+      "k": "befund",
+      "r": [
+        "par"
+      ],
+      "u": [
+        "blutet beim Messen"
+      ],
+      "a": [
+        "BOP"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Furkationsbefall",
+      "k": "befund",
+      "r": [
+        "par"
+      ],
+      "u": [
+        "Wurzelgabelung offen"
+      ],
+      "a": [
+        "F1–F3"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Attachmentverlust",
+      "k": "befund",
+      "r": [
+        "par"
+      ],
+      "u": [
+        "Knochenabbau",
+        "Halt verloren"
+      ],
+      "a": [
+        "CAL"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Parodontaler Screening-Index",
+      "k": "diagnostik",
+      "r": [
+        "par",
+        "befund"
+      ],
+      "u": [
+        "PSI",
+        "Taschen-Screening"
+      ],
+      "a": [
+        "PSI"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Parodontalstatus",
+      "k": "diagnostik",
+      "r": [
+        "par"
+      ],
+      "u": [
+        "PAR-Status",
+        "Taschen messen",
+        "Parostatus"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Stadium und Grad der Parodontitis",
+      "k": "befund",
+      "r": [
+        "par"
+      ],
+      "u": [
+        "Stadium drei Grad B"
+      ],
+      "a": [
+        "Stadium I–IV",
+        "Grad A–C"
+      ],
+      "q": [
+        "doccheck_zm",
+        "katalog"
+      ]
+    },
+    {
+      "b": "Antiinfektiöse Therapie",
+      "k": "behandlung",
+      "r": [
+        "par"
+      ],
+      "u": [
+        "PAR-Behandlung",
+        "Tiefenreinigung",
+        "Taschen reinigen",
+        "Kürettage",
+        "AIT"
+      ],
+      "a": [
+        "AIT"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Subgingivale Instrumentierung",
+      "k": "behandlung",
+      "r": [
+        "par"
+      ],
+      "u": [
+        "unter dem Zahnfleisch reinigen",
+        "Scaling"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Unterstützende Parodontitistherapie",
+      "k": "behandlung",
+      "r": [
+        "par",
+        "pro"
+      ],
+      "u": [
+        "UPT",
+        "Nachsorge",
+        "PAR-Nachsorge"
+      ],
+      "a": [
+        "UPT"
+      ],
+      "q": [
+        "katalog",
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Mundhygieneunterweisung",
+      "k": "behandlung",
+      "r": [
+        "par",
+        "pro"
+      ],
+      "u": [
+        "Putzschulung",
+        "MHU"
+      ],
+      "a": [
+        "MHU"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Parodontalchirurgie",
+      "k": "behandlung",
+      "r": [
+        "par",
+        "kch"
+      ],
+      "u": [
+        "offene Kürettage",
+        "Lappen-OP"
+      ],
+      "a": [
+        "CPT"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Mukogingivalchirurgie",
+      "k": "behandlung",
+      "r": [
+        "par",
+        "kch"
+      ],
+      "u": [
+        "Zahnfleischtransplantat",
+        "Zahnfleisch aufbauen",
+        "Bindegewebstransplantat"
+      ],
+      "q": [
+        "katalog",
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Periimplantitis",
+      "k": "erkrankung",
+      "r": [
+        "imp",
+        "par"
+      ],
+      "u": [
+        "Entzündung am Implantat"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Halitosis",
+      "k": "symptom",
+      "r": [
+        "par",
+        "pro"
+      ],
+      "u": [
+        "Mundgeruch",
+        "schlechter Atem"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Professionelle Zahnreinigung",
+      "k": "behandlung",
+      "r": [
+        "pro"
+      ],
+      "u": [
+        "PZR",
+        "Zahnreinigung",
+        "Reinigung"
+      ],
+      "a": [
+        "PZR"
+      ],
+      "q": [
+        "katalog"
+      ]
+    },
+    {
+      "b": "Zahnsteinentfernung",
+      "k": "behandlung",
+      "r": [
+        "pro"
+      ],
+      "u": [
+        "Zahnstein weg machen",
+        "Zst"
+      ],
+      "a": [
+        "Zst"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Plaque",
+      "k": "befund",
+      "r": [
+        "pro"
+      ],
+      "u": [
+        "Zahnbelag",
+        "Belag"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Verfärbung",
+      "k": "befund",
+      "r": [
+        "pro"
+      ],
+      "u": [
+        "Beläge vom Kaffee",
+        "Raucherbeläge",
+        "Tee"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Approximalraum-Plaque-Index",
+      "k": "diagnostik",
+      "r": [
+        "pro"
+      ],
+      "u": [
+        "API"
+      ],
+      "a": [
+        "API"
+      ],
+      "q": [
+        "katalog"
+      ]
+    },
+    {
+      "b": "Sulkus-Blutungs-Index",
+      "k": "diagnostik",
+      "r": [
+        "pro"
+      ],
+      "u": [
+        "SBI"
+      ],
+      "a": [
+        "SBI"
+      ],
+      "q": [
+        "katalog"
+      ]
+    },
+    {
+      "b": "Fluoridierung",
+      "k": "behandlung",
+      "r": [
+        "pro",
+        "kinder"
+      ],
+      "u": [
+        "Fluorid",
+        "Lack drauf",
+        "Gelee"
+      ],
+      "q": [
+        "katalog"
+      ]
+    },
+    {
+      "b": "Pulverstrahlgerät",
+      "k": "instrument",
+      "r": [
+        "pro"
+      ],
+      "u": [
+        "Airflow",
+        "Pulverstrahl"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Ultraschall-Scaler",
+      "k": "instrument",
+      "r": [
+        "pro",
+        "par"
+      ],
+      "u": [
+        "Ultraschall",
+        "Cavitron"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Interdentalbürste",
+      "k": "material",
+      "r": [
+        "pro"
+      ],
+      "u": [
+        "Zahnzwischenraumbürste",
+        "Bürstchen"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Zahnseide",
+      "k": "material",
+      "r": [
+        "pro"
+      ],
+      "u": [
+        "Zahnseide"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Extraktion",
+      "k": "behandlung",
+      "r": [
+        "kch"
+      ],
+      "u": [
+        "Zahn ziehen",
+        "Zahn raus",
+        "X"
+      ],
+      "a": [
+        "X"
+      ],
+      "q": [
+        "katalog",
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Osteotomie",
+      "k": "behandlung",
+      "r": [
+        "kch"
+      ],
+      "u": [
+        "Zahn operativ entfernen",
+        "Weisheitszahn-OP",
+        "Ost"
+      ],
+      "a": [
+        "Ost"
+      ],
+      "q": [
+        "katalog",
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Hemisektion",
+      "k": "behandlung",
+      "r": [
+        "kch",
+        "endo"
+      ],
+      "u": [
+        "halbe Wurzel entfernen"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Zystektomie",
+      "k": "behandlung",
+      "r": [
+        "kch"
+      ],
+      "u": [
+        "Zyste entfernen"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Inzision",
+      "k": "behandlung",
+      "r": [
+        "kch"
+      ],
+      "u": [
+        "aufschneiden",
+        "Eiter ablassen",
+        "Schnitt"
+      ],
+      "a": [
+        "Inz"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Naht",
+      "k": "behandlung",
+      "r": [
+        "kch"
+      ],
+      "u": [
+        "Fäden",
+        "nähen"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Nahtentfernung",
+      "k": "behandlung",
+      "r": [
+        "kch"
+      ],
+      "u": [
+        "Fäden ziehen"
+      ],
+      "q": [
+        "katalog"
+      ]
+    },
+    {
+      "b": "Wundkontrolle",
+      "k": "behandlung",
+      "r": [
+        "kch"
+      ],
+      "u": [
+        "Nachkontrolle",
+        "Wunde anschauen"
+      ],
+      "q": [
+        "katalog"
+      ]
+    },
+    {
+      "b": "Alveolitis sicca",
+      "k": "erkrankung",
+      "r": [
+        "kch"
+      ],
+      "u": [
+        "trockene Alveole",
+        "Wundschmerz nach dem Ziehen",
+        "Loch tut weh"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Nachblutung",
+      "k": "symptom",
+      "r": [
+        "kch"
+      ],
+      "u": [
+        "blutet noch",
+        "Blutung nach dem Ziehen"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Mund-Antrum-Verbindung",
+      "k": "erkrankung",
+      "r": [
+        "kch"
+      ],
+      "u": [
+        "Loch zur Kieferhöhle",
+        "Luft kommt durch die Nase"
+      ],
+      "a": [
+        "MAV"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Plastische Deckung",
+      "k": "behandlung",
+      "r": [
+        "kch"
+      ],
+      "u": [
+        "Kieferhöhle verschließen"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Dentitio difficilis",
+      "k": "erkrankung",
+      "r": [
+        "kch"
+      ],
+      "u": [
+        "Weisheitszahn entzündet",
+        "Weisheitszahn bricht schwer durch"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Probeexzision",
+      "k": "behandlung",
+      "r": [
+        "kch"
+      ],
+      "u": [
+        "Gewebeprobe",
+        "Biopsie"
+      ],
+      "a": [
+        "PE"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Frenektomie",
+      "k": "behandlung",
+      "r": [
+        "kch",
+        "kfo"
+      ],
+      "u": [
+        "Lippenbändchen durchtrennen",
+        "Zungenbändchen"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Kieferzyste",
+      "k": "erkrankung",
+      "r": [
+        "kch"
+      ],
+      "u": [
+        "Zyste"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Kieferfraktur",
+      "k": "erkrankung",
+      "r": [
+        "trauma"
+      ],
+      "u": [
+        "Kieferbruch",
+        "Kiefer gebrochen"
+      ],
+      "q": [
+        "doccheck_kieferbruch",
+        "amboss_uk"
+      ]
+    },
+    {
+      "b": "Unterkieferfraktur",
+      "k": "erkrankung",
+      "r": [
+        "trauma"
+      ],
+      "u": [
+        "Unterkiefer gebrochen"
+      ],
+      "q": [
+        "amboss_uk",
+        "quint_uk"
+      ]
+    },
+    {
+      "b": "Kieferwinkelfraktur",
+      "k": "erkrankung",
+      "r": [
+        "trauma"
+      ],
+      "u": [
+        "Bruch am Kieferwinkel"
+      ],
+      "q": [
+        "amboss_uk"
+      ]
+    },
+    {
+      "b": "Gelenkfortsatzfraktur",
+      "k": "erkrankung",
+      "r": [
+        "trauma",
+        "kb"
+      ],
+      "u": [
+        "Bruch am Kiefergelenk",
+        "Kollumfraktur"
+      ],
+      "q": [
+        "amboss_uk"
+      ]
+    },
+    {
+      "b": "Mittelgesichtsfraktur",
+      "k": "erkrankung",
+      "r": [
+        "trauma"
+      ],
+      "u": [
+        "Oberkiefer gebrochen",
+        "Jochbein gebrochen"
+      ],
+      "q": [
+        "amboss_uk"
+      ]
+    },
+    {
+      "b": "Okklusionsstörung",
+      "k": "symptom",
+      "r": [
+        "trauma",
+        "kb"
+      ],
+      "u": [
+        "Zähne passen nicht mehr aufeinander",
+        "Biss stimmt nicht"
+      ],
+      "q": [
+        "amboss_uk"
+      ]
+    },
+    {
+      "b": "Schienenverband",
+      "k": "behandlung",
+      "r": [
+        "trauma"
+      ],
+      "u": [
+        "Drahtschiene",
+        "Schuchardt-Schiene",
+        "Kiefer verdrahten"
+      ],
+      "q": [
+        "doccheck_kieferbruch"
+      ]
+    },
+    {
+      "b": "Mandibulo-maxilläre Fixation",
+      "k": "behandlung",
+      "r": [
+        "trauma"
+      ],
+      "u": [
+        "Kiefer zusammengebunden",
+        "Gummizüge"
+      ],
+      "a": [
+        "MMF",
+        "IMF"
+      ],
+      "q": [
+        "quint_uk"
+      ]
+    },
+    {
+      "b": "Osteosynthese",
+      "k": "behandlung",
+      "r": [
+        "trauma"
+      ],
+      "u": [
+        "Platte",
+        "Schrauben",
+        "Titanplatte",
+        "Miniplatte"
+      ],
+      "q": [
+        "doccheck_kieferbruch",
+        "quint_uk"
+      ]
+    },
+    {
+      "b": "Metallentfernung",
+      "k": "behandlung",
+      "r": [
+        "trauma"
+      ],
+      "u": [
+        "Platte raus",
+        "ME"
+      ],
+      "a": [
+        "ME"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Luxation (Zahn)",
+      "k": "erkrankung",
+      "r": [
+        "trauma"
+      ],
+      "u": [
+        "Zahn verschoben",
+        "Zahn locker nach Sturz"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Avulsion",
+      "k": "erkrankung",
+      "r": [
+        "trauma"
+      ],
+      "u": [
+        "Zahn ausgeschlagen",
+        "Zahn ganz raus"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Zahnrettungsbox",
+      "k": "material",
+      "r": [
+        "trauma"
+      ],
+      "u": [
+        "Dentosafe",
+        "Zahnbox"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Replantation",
+      "k": "behandlung",
+      "r": [
+        "trauma"
+      ],
+      "u": [
+        "Zahn wieder einsetzen"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Kiefergelenkluxation",
+      "k": "erkrankung",
+      "r": [
+        "kb",
+        "trauma"
+      ],
+      "u": [
+        "Kiefer ausgerenkt",
+        "Mund geht nicht mehr zu"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Implantat",
+      "k": "behandlung",
+      "r": [
+        "imp"
+      ],
+      "u": [
+        "künstliche Zahnwurzel",
+        "Schraube",
+        "Implantat setzen"
+      ],
+      "q": [
+        "katalog",
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Implantatinsertion",
+      "k": "behandlung",
+      "r": [
+        "imp"
+      ],
+      "u": [
+        "Implantat setzen",
+        "Implantat-OP"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Freilegung",
+      "k": "behandlung",
+      "r": [
+        "imp"
+      ],
+      "u": [
+        "Implantat freilegen",
+        "Gingivaformer setzen"
+      ],
+      "q": [
+        "katalog"
+      ]
+    },
+    {
+      "b": "Gingivaformer",
+      "k": "material",
+      "r": [
+        "imp"
+      ],
+      "u": [
+        "Heilkappe",
+        "Healing Cap"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Abutment",
+      "k": "material",
+      "r": [
+        "imp",
+        "ze"
+      ],
+      "u": [
+        "Aufbau",
+        "Pfosten"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Augmentation",
+      "k": "behandlung",
+      "r": [
+        "imp"
+      ],
+      "u": [
+        "Knochenaufbau",
+        "Knochen aufbauen"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Sinuslift",
+      "k": "behandlung",
+      "r": [
+        "imp"
+      ],
+      "u": [
+        "Kieferhöhlenboden anheben",
+        "Sinusbodenelevation"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Knochenersatzmaterial",
+      "k": "material",
+      "r": [
+        "imp"
+      ],
+      "u": [
+        "künstlicher Knochen",
+        "Bio-Oss"
+      ],
+      "a": [
+        "KEM"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Membran",
+      "k": "material",
+      "r": [
+        "imp",
+        "par"
+      ],
+      "u": [
+        "Kollagenmembran",
+        "Folie"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Socket Preservation",
+      "k": "behandlung",
+      "r": [
+        "imp",
+        "kch"
+      ],
+      "u": [
+        "Alveole auffüllen",
+        "Knochen erhalten nach dem Ziehen"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Bohrschablone",
+      "k": "material",
+      "r": [
+        "imp"
+      ],
+      "u": [
+        "Schablone",
+        "Navigationsschablone"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Platelet-rich Fibrin",
+      "k": "material",
+      "r": [
+        "imp",
+        "kch"
+      ],
+      "u": [
+        "PRF",
+        "Eigenblut"
+      ],
+      "a": [
+        "PRF"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Osseointegration",
+      "k": "physiologie",
+      "r": [
+        "imp"
+      ],
+      "u": [
+        "Einheilen",
+        "Implantat wächst ein"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Krone",
+      "k": "behandlung",
+      "r": [
+        "ze"
+      ],
+      "u": [
+        "Kappe",
+        "Überkronung",
+        "Zahn überkronen"
+      ],
+      "q": [
+        "gesundheit_gv",
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Vollkeramikkrone",
+      "k": "behandlung",
+      "r": [
+        "ze"
+      ],
+      "u": [
+        "Keramikkrone",
+        "Zirkonkrone",
+        "weiße Krone"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Verblendmetallkeramikkrone",
+      "k": "behandlung",
+      "r": [
+        "ze"
+      ],
+      "u": [
+        "VMK",
+        "Metallkeramik",
+        "verblendete Krone"
+      ],
+      "a": [
+        "VMK"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Vollgusskrone",
+      "k": "behandlung",
+      "r": [
+        "ze"
+      ],
+      "u": [
+        "Goldkrone",
+        "Metallkrone",
+        "NEM-Krone"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Teilkrone",
+      "k": "behandlung",
+      "r": [
+        "ze"
+      ],
+      "u": [
+        "Teilkrone",
+        "Onlay"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Brücke",
+      "k": "behandlung",
+      "r": [
+        "ze"
+      ],
+      "u": [
+        "Brücke",
+        "Zahnbrücke"
+      ],
+      "q": [
+        "gesundheit_gv",
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Adhäsivbrücke",
+      "k": "behandlung",
+      "r": [
+        "ze"
+      ],
+      "u": [
+        "Klebebrücke",
+        "Marylandbrücke"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Veneer",
+      "k": "behandlung",
+      "r": [
+        "ze"
+      ],
+      "u": [
+        "Verblendschale",
+        "Keramikschale"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Stiftaufbau",
+      "k": "behandlung",
+      "r": [
+        "ze",
+        "endo"
+      ],
+      "u": [
+        "Stift",
+        "Wurzelstift",
+        "Glasfaserstift"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Aufbaufüllung",
+      "k": "behandlung",
+      "r": [
+        "ze",
+        "kons"
+      ],
+      "u": [
+        "Aufbau",
+        "Stumpfaufbau"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Präparation",
+      "k": "behandlung",
+      "r": [
+        "ze"
+      ],
+      "u": [
+        "Zahn beschleifen",
+        "Zahn abschleifen",
+        "Präp"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Abformung",
+      "k": "behandlung",
+      "r": [
+        "ze",
+        "kfo"
+      ],
+      "u": [
+        "Abdruck",
+        "Abdrücke nehmen"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Intraoralscan",
+      "k": "behandlung",
+      "r": [
+        "ze",
+        "kfo",
+        "slm"
+      ],
+      "u": [
+        "Scan",
+        "digitaler Abdruck",
+        "Scanner"
+      ],
+      "q": [
+        "katalog"
+      ]
+    },
+    {
+      "b": "Provisorium",
+      "k": "behandlung",
+      "r": [
+        "ze"
+      ],
+      "u": [
+        "Provi",
+        "provisorische Krone",
+        "Übergangskrone"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Eingliederung",
+      "k": "behandlung",
+      "r": [
+        "ze",
+        "slm"
+      ],
+      "u": [
+        "Einsetzen",
+        "Krone einsetzen",
+        "Zementieren"
+      ],
+      "q": [
+        "katalog"
+      ]
+    },
+    {
+      "b": "Einprobe",
+      "k": "behandlung",
+      "r": [
+        "ze"
+      ],
+      "u": [
+        "Anprobe",
+        "Gerüsteinprobe",
+        "Rohbrand"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Farbbestimmung",
+      "k": "behandlung",
+      "r": [
+        "ze"
+      ],
+      "u": [
+        "Farbe nehmen",
+        "Zahnfarbe"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Bissregistrierung",
+      "k": "behandlung",
+      "r": [
+        "ze",
+        "kb"
+      ],
+      "u": [
+        "Bissnahme",
+        "Biss nehmen"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Teilprothese",
+      "k": "behandlung",
+      "r": [
+        "ze"
+      ],
+      "u": [
+        "Teilgebiss",
+        "Klammerprothese",
+        "Modellguss"
+      ],
+      "q": [
+        "gesundheit_gv"
+      ]
+    },
+    {
+      "b": "Totalprothese",
+      "k": "behandlung",
+      "r": [
+        "ze"
+      ],
+      "u": [
+        "Vollprothese",
+        "Gebiss",
+        "dritte Zähne",
+        "die Zähne"
+      ],
+      "q": [
+        "gesundheit_gv"
+      ]
+    },
+    {
+      "b": "Teleskopprothese",
+      "k": "behandlung",
+      "r": [
+        "ze"
+      ],
+      "u": [
+        "Teleskope",
+        "Doppelkronen"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Implantatgetragene Prothese",
+      "k": "behandlung",
+      "r": [
+        "ze",
+        "imp"
+      ],
+      "u": [
+        "Druckknöpfe",
+        "Locatoren",
+        "Stegprothese"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Unterfütterung",
+      "k": "behandlung",
+      "r": [
+        "ze"
+      ],
+      "u": [
+        "Prothese unterfüttern",
+        "Prothese drückt",
+        "Prothese wackelt"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Reparatur",
+      "k": "behandlung",
+      "r": [
+        "ze"
+      ],
+      "u": [
+        "Prothese gebrochen",
+        "Zahn an der Prothese abgebrochen"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Druckstelle",
+      "k": "symptom",
+      "r": [
+        "ze"
+      ],
+      "u": [
+        "Prothese drückt"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Heil- und Kostenplan",
+      "k": "abkuerzung",
+      "r": [
+        "ze",
+        "par",
+        "kfo"
+      ],
+      "u": [
+        "HKP",
+        "Kostenplan",
+        "Kostenvoranschlag"
+      ],
+      "a": [
+        "HKP"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Festzuschuss",
+      "k": "abkuerzung",
+      "r": [
+        "ze"
+      ],
+      "u": [
+        "Zuschuss der Kasse",
+        "Bonusheft"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Zirkonoxid",
+      "k": "material",
+      "r": [
+        "ze"
+      ],
+      "u": [
+        "Zirkon"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Lithiumdisilikat",
+      "k": "material",
+      "r": [
+        "ze"
+      ],
+      "u": [
+        "e.max",
+        "Presskeramik"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Nichtedelmetall",
+      "k": "material",
+      "r": [
+        "ze"
+      ],
+      "u": [
+        "NEM"
+      ],
+      "a": [
+        "NEM"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Befestigungszement",
+      "k": "material",
+      "r": [
+        "ze"
+      ],
+      "u": [
+        "Zement",
+        "Kleber"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Kieferorthopädische Behandlung",
+      "k": "behandlung",
+      "r": [
+        "kfo"
+      ],
+      "u": [
+        "Zahnspange",
+        "Zähne gerade machen",
+        "KFO"
+      ],
+      "a": [
+        "KFO"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Festsitzende Apparatur",
+      "k": "behandlung",
+      "r": [
+        "kfo"
+      ],
+      "u": [
+        "feste Spange",
+        "Brackets",
+        "Multiband"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Herausnehmbare Apparatur",
+      "k": "behandlung",
+      "r": [
+        "kfo"
+      ],
+      "u": [
+        "lose Spange",
+        "Platte"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Aligner",
+      "k": "behandlung",
+      "r": [
+        "kfo"
+      ],
+      "u": [
+        "durchsichtige Schienen",
+        "Invisalign"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Retainer",
+      "k": "behandlung",
+      "r": [
+        "kfo"
+      ],
+      "u": [
+        "Draht hinten",
+        "Haltedraht",
+        "Kleberetainer"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Engstand",
+      "k": "erkrankung",
+      "r": [
+        "kfo"
+      ],
+      "u": [
+        "Zähne stehen eng",
+        "schiefe Zähne"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Distalbiss",
+      "k": "erkrankung",
+      "r": [
+        "kfo"
+      ],
+      "u": [
+        "Rückbiss",
+        "Überbiss"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Progenie",
+      "k": "erkrankung",
+      "r": [
+        "kfo"
+      ],
+      "u": [
+        "Vorbiss",
+        "Unterkiefer steht vor"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Kreuzbiss",
+      "k": "erkrankung",
+      "r": [
+        "kfo"
+      ],
+      "u": [
+        "Kreuzbiss"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Offener Biss",
+      "k": "erkrankung",
+      "r": [
+        "kfo"
+      ],
+      "u": [
+        "vorne gehen die Zähne nicht zusammen"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Tiefbiss",
+      "k": "erkrankung",
+      "r": [
+        "kfo"
+      ],
+      "u": [
+        "Deckbiss",
+        "beißt ins Zahnfleisch"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Kieferorthopädische Indikationsgruppe",
+      "k": "abkuerzung",
+      "r": [
+        "kfo"
+      ],
+      "u": [
+        "KIG",
+        "KIG-Stufe"
+      ],
+      "a": [
+        "KIG"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Fernröntgenseitenbild",
+      "k": "diagnostik",
+      "r": [
+        "kfo",
+        "rtg"
+      ],
+      "u": [
+        "FRS",
+        "Seitenröntgen vom Kopf"
+      ],
+      "a": [
+        "FRS"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Craniomandibuläre Dysfunktion",
+      "k": "erkrankung",
+      "r": [
+        "kb"
+      ],
+      "u": [
+        "CMD",
+        "Kieferprobleme",
+        "Kiefergelenkschmerzen"
+      ],
+      "a": [
+        "CMD"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Bruxismus",
+      "k": "erkrankung",
+      "r": [
+        "kb"
+      ],
+      "u": [
+        "Zähneknirschen",
+        "Pressen",
+        "knirscht nachts"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Kiefergelenkknacken",
+      "k": "symptom",
+      "r": [
+        "kb"
+      ],
+      "u": [
+        "Knacken",
+        "es knackt beim Öffnen"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Mundöffnungsbehinderung",
+      "k": "symptom",
+      "r": [
+        "kb",
+        "kch"
+      ],
+      "u": [
+        "kriege den Mund nicht auf",
+        "Kieferklemme"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Funktionsanalyse",
+      "k": "diagnostik",
+      "r": [
+        "kb"
+      ],
+      "u": [
+        "Funktionsdiagnostik",
+        "FAL",
+        "FTL"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Aufbissschiene",
+      "k": "behandlung",
+      "r": [
+        "kb"
+      ],
+      "u": [
+        "Knirscherschiene",
+        "Schiene",
+        "Michiganschiene",
+        "Nachtschiene"
+      ],
+      "q": [
+        "doccheck_zm",
+        "katalog"
+      ]
+    },
+    {
+      "b": "Einschleifen",
+      "k": "behandlung",
+      "r": [
+        "kb",
+        "ze"
+      ],
+      "u": [
+        "Biss einschleifen",
+        "zu hoch, schleifen"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Frühkindliche Karies",
+      "k": "erkrankung",
+      "r": [
+        "kinder"
+      ],
+      "u": [
+        "Nuckelflaschenkaries",
+        "ECC"
+      ],
+      "a": [
+        "ECC"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Zahnärztliche Früherkennungsuntersuchung",
+      "k": "diagnostik",
+      "r": [
+        "kinder"
+      ],
+      "u": [
+        "Frühuntersuchung",
+        "FU",
+        "Kinderuntersuchung"
+      ],
+      "a": [
+        "FU"
+      ],
+      "q": [
+        "katalog"
+      ]
+    },
+    {
+      "b": "Individualprophylaxe",
+      "k": "behandlung",
+      "r": [
+        "kinder",
+        "pro"
+      ],
+      "u": [
+        "IP",
+        "Prophylaxe für Kinder"
+      ],
+      "a": [
+        "IP"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Molaren-Inzisiven-Hypomineralisation",
+      "k": "erkrankung",
+      "r": [
+        "kinder"
+      ],
+      "u": [
+        "MIH",
+        "Kreidezähne"
+      ],
+      "a": [
+        "MIH"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Pulpotomie",
+      "k": "behandlung",
+      "r": [
+        "kinder",
+        "endo"
+      ],
+      "u": [
+        "Milchzahn-Nervbehandlung"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Konfektionierte Kinderkrone",
+      "k": "behandlung",
+      "r": [
+        "kinder"
+      ],
+      "u": [
+        "Stahlkrone",
+        "Kinderkrone"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Lückenhalter",
+      "k": "behandlung",
+      "r": [
+        "kinder",
+        "kfo"
+      ],
+      "u": [
+        "Platzhalter"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Obstruktive Schlafapnoe",
+      "k": "erkrankung",
+      "r": [
+        "slm"
+      ],
+      "u": [
+        "Atemaussetzer",
+        "Schlafapnoe",
+        "OSA"
+      ],
+      "a": [
+        "OSA"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Schnarchen",
+      "k": "symptom",
+      "r": [
+        "slm"
+      ],
+      "u": [
+        "schnarcht"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Unterkieferprotrusionsschiene",
+      "k": "behandlung",
+      "r": [
+        "slm"
+      ],
+      "u": [
+        "Schnarchschiene",
+        "Protrusionsschiene",
+        "UPS",
+        "Apnoe-Schiene"
+      ],
+      "a": [
+        "UPS",
+        "UKPS"
+      ],
+      "q": [
+        "katalog",
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Zahnfilm",
+      "k": "diagnostik",
+      "r": [
+        "rtg"
+      ],
+      "u": [
+        "kleines Röntgenbild",
+        "Einzelbild",
+        "Zahnröntgen"
+      ],
+      "a": [
+        "Rö",
+        "ZF"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Bissflügelaufnahme",
+      "k": "diagnostik",
+      "r": [
+        "rtg"
+      ],
+      "u": [
+        "Bitewing",
+        "BF"
+      ],
+      "a": [
+        "BF",
+        "BW"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Orthopantomogramm",
+      "k": "diagnostik",
+      "r": [
+        "rtg"
+      ],
+      "u": [
+        "OPG",
+        "Panoramaaufnahme",
+        "großes Röntgenbild",
+        "OPT"
+      ],
+      "a": [
+        "OPG",
+        "OPT"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Digitale Volumentomographie",
+      "k": "diagnostik",
+      "r": [
+        "rtg",
+        "imp"
+      ],
+      "u": [
+        "DVT",
+        "3D-Röntgen"
+      ],
+      "a": [
+        "DVT"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Röntgenpass",
+      "k": "abkuerzung",
+      "r": [
+        "rtg"
+      ],
+      "u": [
+        "Röntgenpass"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Lokalanästhesie",
+      "k": "behandlung",
+      "r": [
+        "an"
+      ],
+      "u": [
+        "Spritze",
+        "Betäubung",
+        "betäuben",
+        "LA"
+      ],
+      "a": [
+        "LA"
+      ],
+      "q": [
+        "iza",
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Infiltrationsanästhesie",
+      "k": "behandlung",
+      "r": [
+        "an"
+      ],
+      "u": [
+        "Spritze oben",
+        "I"
+      ],
+      "a": [
+        "I"
+      ],
+      "q": [
+        "iza"
+      ]
+    },
+    {
+      "b": "Leitungsanästhesie",
+      "k": "behandlung",
+      "r": [
+        "an"
+      ],
+      "u": [
+        "Leitung",
+        "Spritze unten hinten",
+        "L"
+      ],
+      "a": [
+        "L"
+      ],
+      "q": [
+        "iza"
+      ]
+    },
+    {
+      "b": "Intraligamentäre Anästhesie",
+      "k": "behandlung",
+      "r": [
+        "an"
+      ],
+      "u": [
+        "ILA",
+        "kleine Spritze am Zahn"
+      ],
+      "a": [
+        "ILA"
+      ],
+      "q": [
+        "iza"
+      ]
+    },
+    {
+      "b": "Oberflächenanästhesie",
+      "k": "behandlung",
+      "r": [
+        "an"
+      ],
+      "u": [
+        "Betäubungsgel",
+        "Spray vorher"
+      ],
+      "a": [
+        "OA"
+      ],
+      "q": [
+        "iza"
+      ]
+    },
+    {
+      "b": "Sedierung",
+      "k": "behandlung",
+      "r": [
+        "an"
+      ],
+      "u": [
+        "Dämmerschlaf",
+        "Beruhigungsmittel"
+      ],
+      "q": [
+        "iza"
+      ]
+    },
+    {
+      "b": "Lachgassedierung",
+      "k": "behandlung",
+      "r": [
+        "an",
+        "kinder"
+      ],
+      "u": [
+        "Lachgas"
+      ],
+      "q": [
+        "iza"
+      ]
+    },
+    {
+      "b": "Vollnarkose",
+      "k": "behandlung",
+      "r": [
+        "an"
+      ],
+      "u": [
+        "Narkose",
+        "ITN",
+        "schlafen lassen"
+      ],
+      "a": [
+        "ITN"
+      ],
+      "q": [
+        "iza"
+      ]
+    },
+    {
+      "b": "Articain",
+      "k": "medikament",
+      "r": [
+        "an"
+      ],
+      "u": [
+        "Ultracain",
+        "Septanest",
+        "Ubistesin",
+        "die Betäubung"
+      ],
+      "q": [
+        "iza"
+      ]
+    },
+    {
+      "b": "Lidocain",
+      "k": "medikament",
+      "r": [
+        "an"
+      ],
+      "u": [
+        "Xylocain",
+        "Xylocitin"
+      ],
+      "q": [
+        "iza"
+      ]
+    },
+    {
+      "b": "Mepivacain",
+      "k": "medikament",
+      "r": [
+        "an"
+      ],
+      "u": [
+        "Scandonest",
+        "Meaverin",
+        "Betäubung ohne Adrenalin"
+      ],
+      "q": [
+        "iza"
+      ]
+    },
+    {
+      "b": "Epinephrin (Vasokonstriktor)",
+      "k": "medikament",
+      "r": [
+        "an"
+      ],
+      "u": [
+        "Adrenalin",
+        "Adrenalinzusatz",
+        "Sperrzusatz"
+      ],
+      "q": [
+        "iza"
+      ]
+    },
+    {
+      "b": "Ibuprofen",
+      "k": "medikament",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "Ibu",
+        "Ibuprofen 400",
+        "Ibuprofen 600",
+        "Schmerztablette"
+      ],
+      "q": [
+        "iza"
+      ]
+    },
+    {
+      "b": "Paracetamol",
+      "k": "medikament",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "Paracetamol",
+        "ben-u-ron"
+      ],
+      "q": [
+        "iza"
+      ]
+    },
+    {
+      "b": "Metamizol",
+      "k": "medikament",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "Novalgin",
+        "Novaminsulfon"
+      ],
+      "q": [
+        "iza"
+      ]
+    },
+    {
+      "b": "Amoxicillin",
+      "k": "medikament",
+      "r": [
+        "allg",
+        "kch"
+      ],
+      "u": [
+        "Amoxi",
+        "Antibiotikum",
+        "Penizillin"
+      ],
+      "q": [
+        "iza"
+      ]
+    },
+    {
+      "b": "Amoxicillin mit Clavulansäure",
+      "k": "medikament",
+      "r": [
+        "allg",
+        "kch"
+      ],
+      "u": [
+        "Amoxiclav",
+        "Augmentan"
+      ],
+      "q": [
+        "iza"
+      ]
+    },
+    {
+      "b": "Phenoxymethylpenicillin",
+      "k": "medikament",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "Penicillin V",
+        "Isocillin",
+        "Penizillin"
+      ],
+      "q": [
+        "iza"
+      ]
+    },
+    {
+      "b": "Clindamycin",
+      "k": "medikament",
+      "r": [
+        "allg",
+        "kch"
+      ],
+      "u": [
+        "Clinda",
+        "Sobelin",
+        "Antibiotikum bei Penizillinallergie"
+      ],
+      "q": [
+        "iza"
+      ]
+    },
+    {
+      "b": "Metronidazol",
+      "k": "medikament",
+      "r": [
+        "par"
+      ],
+      "u": [
+        "Metro",
+        "Clont",
+        "Flagyl"
+      ],
+      "q": [
+        "iza"
+      ]
+    },
+    {
+      "b": "Doxycyclin",
+      "k": "medikament",
+      "r": [
+        "par"
+      ],
+      "u": [
+        "Doxy"
+      ],
+      "q": [
+        "iza"
+      ]
+    },
+    {
+      "b": "Chlorhexidin",
+      "k": "medikament",
+      "r": [
+        "par",
+        "pro",
+        "kch"
+      ],
+      "u": [
+        "CHX",
+        "Chlorhexamed",
+        "Mundspülung"
+      ],
+      "a": [
+        "CHX"
+      ],
+      "q": [
+        "iza"
+      ]
+    },
+    {
+      "b": "Natriumhypochlorit",
+      "k": "medikament",
+      "r": [
+        "endo"
+      ],
+      "u": [
+        "NaOCl",
+        "Spüllösung",
+        "Hypochlorit"
+      ],
+      "a": [
+        "NaOCl"
+      ],
+      "q": [
+        "iza"
+      ]
+    },
+    {
+      "b": "Calciumhydroxid",
+      "k": "medikament",
+      "r": [
+        "endo",
+        "kons"
+      ],
+      "u": [
+        "Calxyl",
+        "Ca(OH)2",
+        "Kalziumhydroxid"
+      ],
+      "q": [
+        "iza"
+      ]
+    },
+    {
+      "b": "Ledermix",
+      "k": "medikament",
+      "r": [
+        "endo"
+      ],
+      "u": [
+        "Ledermix",
+        "Cortison-Einlage"
+      ],
+      "q": [
+        "iza"
+      ]
+    },
+    {
+      "b": "EDTA",
+      "k": "medikament",
+      "r": [
+        "endo"
+      ],
+      "u": [
+        "EDTA",
+        "Spülung"
+      ],
+      "q": [
+        "iza"
+      ]
+    },
+    {
+      "b": "Natriumfluorid-Lack",
+      "k": "medikament",
+      "r": [
+        "pro",
+        "kinder"
+      ],
+      "u": [
+        "Duraphat",
+        "Fluoridlack",
+        "Elmex Gelee"
+      ],
+      "q": [
+        "iza"
+      ]
+    },
+    {
+      "b": "Dexamethason",
+      "k": "medikament",
+      "r": [
+        "kch",
+        "imp"
+      ],
+      "u": [
+        "Cortison",
+        "Fortecortin",
+        "gegen die Schwellung"
+      ],
+      "q": [
+        "iza"
+      ]
+    },
+    {
+      "b": "Prednisolon",
+      "k": "medikament",
+      "r": [
+        "kch"
+      ],
+      "u": [
+        "Cortison",
+        "Decortin"
+      ],
+      "q": [
+        "iza"
+      ]
+    },
+    {
+      "b": "Tranexamsäure",
+      "k": "medikament",
+      "r": [
+        "kch"
+      ],
+      "u": [
+        "Cyklokapron",
+        "Blutstillung"
+      ],
+      "q": [
+        "iza"
+      ]
+    },
+    {
+      "b": "Nystatin",
+      "k": "medikament",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "Moronal",
+        "gegen Pilz"
+      ],
+      "q": [
+        "iza"
+      ]
+    },
+    {
+      "b": "Miconazol",
+      "k": "medikament",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "Daktar",
+        "Mundgel gegen Pilz"
+      ],
+      "q": [
+        "iza"
+      ]
+    },
+    {
+      "b": "Aciclovir",
+      "k": "medikament",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "Zovirax",
+        "Herpescreme",
+        "gegen Lippenherpes"
+      ],
+      "q": [
+        "iza"
+      ]
+    },
+    {
+      "b": "Acetylsalicylsäure",
+      "k": "medikament",
+      "r": [
+        "allg",
+        "kch"
+      ],
+      "u": [
+        "ASS",
+        "Aspirin",
+        "Blutverdünner"
+      ],
+      "a": [
+        "ASS"
+      ],
+      "q": [
+        "iza"
+      ]
+    },
+    {
+      "b": "Phenprocoumon",
+      "k": "medikament",
+      "r": [
+        "allg",
+        "kch"
+      ],
+      "u": [
+        "Marcumar",
+        "Falithrom",
+        "Blutverdünner",
+        "INR"
+      ],
+      "q": [
+        "iza"
+      ]
+    },
+    {
+      "b": "Apixaban",
+      "k": "medikament",
+      "r": [
+        "allg",
+        "kch"
+      ],
+      "u": [
+        "Eliquis",
+        "Blutverdünner"
+      ],
+      "q": [
+        "iza"
+      ]
+    },
+    {
+      "b": "Rivaroxaban",
+      "k": "medikament",
+      "r": [
+        "allg",
+        "kch"
+      ],
+      "u": [
+        "Xarelto",
+        "Blutverdünner"
+      ],
+      "q": [
+        "iza"
+      ]
+    },
+    {
+      "b": "Edoxaban",
+      "k": "medikament",
+      "r": [
+        "allg",
+        "kch"
+      ],
+      "u": [
+        "Lixiana",
+        "Blutverdünner"
+      ],
+      "q": [
+        "iza"
+      ]
+    },
+    {
+      "b": "Dabigatran",
+      "k": "medikament",
+      "r": [
+        "allg",
+        "kch"
+      ],
+      "u": [
+        "Pradaxa",
+        "Blutverdünner"
+      ],
+      "q": [
+        "iza"
+      ]
+    },
+    {
+      "b": "Clopidogrel",
+      "k": "medikament",
+      "r": [
+        "allg",
+        "kch"
+      ],
+      "u": [
+        "Plavix",
+        "Blutverdünner"
+      ],
+      "q": [
+        "iza"
+      ]
+    },
+    {
+      "b": "Bisphosphonate",
+      "k": "medikament",
+      "r": [
+        "allg",
+        "kch",
+        "imp"
+      ],
+      "u": [
+        "Knochenmittel",
+        "Alendronat",
+        "Zoledronat",
+        "Infusion gegen Osteoporose"
+      ],
+      "q": [
+        "iza"
+      ]
+    },
+    {
+      "b": "Denosumab",
+      "k": "medikament",
+      "r": [
+        "allg",
+        "kch",
+        "imp"
+      ],
+      "u": [
+        "Prolia",
+        "Xgeva",
+        "Spritze gegen Osteoporose"
+      ],
+      "q": [
+        "iza"
+      ]
+    },
+    {
+      "b": "Medikamentenassoziierte Kiefernekrose",
+      "k": "erkrankung",
+      "r": [
+        "kch",
+        "allg"
+      ],
+      "u": [
+        "Kieferknochen stirbt ab",
+        "MRONJ"
+      ],
+      "a": [
+        "MRONJ"
+      ],
+      "q": [
+        "iza"
+      ]
+    },
+    {
+      "b": "Endokarditisprophylaxe",
+      "k": "behandlung",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "Antibiotikum vorher wegen Herz",
+        "Herzpass"
+      ],
+      "q": [
+        "iza"
+      ]
+    },
+    {
+      "b": "Anamnese",
+      "k": "diagnostik",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "Gesundheitsfragebogen",
+        "Vorerkrankungen"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Allergie",
+      "k": "erkrankung",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "Allergie gegen",
+        "verträgt kein"
+      ],
+      "q": [
+        "iza"
+      ]
+    },
+    {
+      "b": "Diabetes mellitus",
+      "k": "erkrankung",
+      "r": [
+        "allg",
+        "par"
+      ],
+      "u": [
+        "Zucker",
+        "Zuckerkrankheit",
+        "Diabetes"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Schwangerschaft",
+      "k": "physiologie",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "schwanger"
+      ],
+      "q": [
+        "iza"
+      ]
+    },
+    {
+      "b": "Mundtrockenheit",
+      "k": "symptom",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "trockener Mund",
+        "Xerostomie"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Aphthe",
+      "k": "erkrankung",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "Bläschen",
+        "wunde Stelle im Mund"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Orale Candidose",
+      "k": "erkrankung",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "Mundsoor",
+        "Pilz im Mund"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Leukoplakie",
+      "k": "erkrankung",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "weißer Fleck an der Schleimhaut"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Schwellung",
+      "k": "symptom",
+      "r": [
+        "allg",
+        "kch",
+        "endo"
+      ],
+      "u": [
+        "dicke Backe",
+        "geschwollen"
+      ],
+      "q": [
+        "zkn_krank"
+      ]
+    },
+    {
+      "b": "Taubheitsgefühl",
+      "k": "symptom",
+      "r": [
+        "an",
+        "kch"
+      ],
+      "u": [
+        "taub",
+        "pelzig",
+        "Lippe ist noch taub"
+      ],
+      "q": [
+        "iza"
+      ]
+    }
+  ],
+  "bema": {
+    "hinweis": "Nummern, Kürzel und Bezeichnungen wörtlich bzw. verkürzt aus der BEMA-Kurzfassung 01.01.2026. Keine Bewertungszahlen (die gehören zu PlanR).",
+    "q": [
+      "kzbv_bema_kurz"
+    ],
+    "positionen": [
+      {
+        "nr": "Ä1",
+        "kz": "Ber",
+        "name": "Beratung eines Kranken, auch fernmündlich",
+        "teil": "kch"
+      },
+      {
+        "nr": "01",
+        "kz": "U",
+        "name": "Eingehende Untersuchung einschließlich Beratung",
+        "teil": "kch"
+      },
+      {
+        "nr": "01k",
+        "kz": "",
+        "name": "Kieferorthopädische Untersuchung",
+        "teil": "kch"
+      },
+      {
+        "nr": "02",
+        "kz": "Ohn",
+        "name": "Hilfeleistung bei Ohnmacht oder Kollaps",
+        "teil": "kch"
+      },
+      {
+        "nr": "03",
+        "kz": "Zu",
+        "name": "Zuschlag außerhalb der Sprechstunde, Nacht, Sonn- und Feiertage",
+        "teil": "kch"
+      },
+      {
+        "nr": "04",
+        "kz": "",
+        "name": "Erhebung Parodontaler Screening-Index",
+        "teil": "kch"
+      },
+      {
+        "nr": "05",
+        "kz": "",
+        "name": "Gewinnung von Zellmaterial zur zytologischen Untersuchung",
+        "teil": "kch"
+      },
+      {
+        "nr": "Ä161",
+        "kz": "Inz1",
+        "name": "Eröffnung eines oberflächlichen Abszesses",
+        "teil": "kch"
+      },
+      {
+        "nr": "Ä925a",
+        "kz": "Rö2",
+        "name": "Röntgendiagnostik der Zähne, bis zwei Aufnahmen",
+        "teil": "kch"
+      },
+      {
+        "nr": "Ä925b",
+        "kz": "Rö5",
+        "name": "bis fünf Aufnahmen",
+        "teil": "kch"
+      },
+      {
+        "nr": "Ä925c",
+        "kz": "Rö8",
+        "name": "bis acht Aufnahmen",
+        "teil": "kch"
+      },
+      {
+        "nr": "Ä925d",
+        "kz": "Stat",
+        "name": "Status bei mehr als acht Aufnahmen",
+        "teil": "kch"
+      },
+      {
+        "nr": "Ä935d",
+        "kz": "",
+        "name": "Orthopantomogramm",
+        "teil": "kch"
+      },
+      {
+        "nr": "8",
+        "kz": "ViPr",
+        "name": "Sensibilitätsprüfung der Zähne",
+        "teil": "kch"
+      },
+      {
+        "nr": "10",
+        "kz": "üZ",
+        "name": "Behandlung überempfindlicher Zähne",
+        "teil": "kch"
+      },
+      {
+        "nr": "11",
+        "kz": "pV",
+        "name": "Exkavieren und provisorischer Verschluss",
+        "teil": "kch"
+      },
+      {
+        "nr": "12",
+        "kz": "bMF",
+        "name": "Besondere Maßnahmen beim Präparieren oder Füllen",
+        "teil": "kch"
+      },
+      {
+        "nr": "13a",
+        "kz": "F1",
+        "name": "Füllung einflächig",
+        "teil": "kch"
+      },
+      {
+        "nr": "13b",
+        "kz": "F2",
+        "name": "Füllung zweiflächig",
+        "teil": "kch"
+      },
+      {
+        "nr": "13c",
+        "kz": "F3",
+        "name": "Füllung dreiflächig",
+        "teil": "kch"
+      },
+      {
+        "nr": "13d",
+        "kz": "F4",
+        "name": "Füllung mehr als dreiflächig oder Eckenaufbau Front mit Schneidekante",
+        "teil": "kch"
+      },
+      {
+        "nr": "14",
+        "kz": "",
+        "name": "Konfektionierte Krone in der pädiatrischen Zahnheilkunde",
+        "teil": "kch"
+      },
+      {
+        "nr": "16",
+        "kz": "St",
+        "name": "Stiftverankerung einer Füllung",
+        "teil": "kch"
+      },
+      {
+        "nr": "23",
+        "kz": "Ekr",
+        "name": "Entfernen einer Krone/eines Brückenankers, je Trennstelle",
+        "teil": "kch"
+      },
+      {
+        "nr": "25",
+        "kz": "Cp",
+        "name": "Indirekte Überkappung",
+        "teil": "kch"
+      },
+      {
+        "nr": "26",
+        "kz": "P",
+        "name": "Direkte Überkappung",
+        "teil": "kch"
+      },
+      {
+        "nr": "27",
+        "kz": "Pulp",
+        "name": "Pulpotomie",
+        "teil": "kch"
+      },
+      {
+        "nr": "28",
+        "kz": "VitE",
+        "name": "Exstirpation der vitalen Pulpa, je Kanal",
+        "teil": "kch"
+      },
+      {
+        "nr": "29",
+        "kz": "Dev",
+        "name": "Devitalisieren einer Pulpa",
+        "teil": "kch"
+      },
+      {
+        "nr": "31",
+        "kz": "Trep1",
+        "name": "Trepanation eines pulpatoten Zahnes",
+        "teil": "kch"
+      },
+      {
+        "nr": "32",
+        "kz": "WK",
+        "name": "Aufbereiten des Wurzelkanalsystems, je Kanal",
+        "teil": "kch"
+      },
+      {
+        "nr": "34",
+        "kz": "Med",
+        "name": "Medikamentöse Einlage",
+        "teil": "kch"
+      },
+      {
+        "nr": "35",
+        "kz": "WF",
+        "name": "Wurzelkanalfüllung, je Kanal",
+        "teil": "kch"
+      },
+      {
+        "nr": "36",
+        "kz": "Nbl1",
+        "name": "Stillung einer übermäßigen Blutung",
+        "teil": "kch"
+      },
+      {
+        "nr": "37",
+        "kz": "Nbl2",
+        "name": "Blutstillung durch Umstechen oder Knochenbolzung",
+        "teil": "kch"
+      },
+      {
+        "nr": "38",
+        "kz": "N",
+        "name": "Nachbehandlung nach chirurgischem Eingriff",
+        "teil": "kch"
+      },
+      {
+        "nr": "40",
+        "kz": "I",
+        "name": "Infiltrationsanästhesie",
+        "teil": "kch"
+      },
+      {
+        "nr": "41a",
+        "kz": "L1",
+        "name": "Leitungsanästhesie, intraoral",
+        "teil": "kch"
+      },
+      {
+        "nr": "41b",
+        "kz": "L2",
+        "name": "Leitungsanästhesie, extraoral",
+        "teil": "kch"
+      },
+      {
+        "nr": "43",
+        "kz": "X1",
+        "name": "Entfernen eines einwurzeligen Zahnes",
+        "teil": "kch"
+      },
+      {
+        "nr": "44",
+        "kz": "X2",
+        "name": "Entfernen eines mehrwurzeligen Zahnes",
+        "teil": "kch"
+      },
+      {
+        "nr": "45",
+        "kz": "X3",
+        "name": "Entfernen eines tieffrakturierten Zahnes",
+        "teil": "kch"
+      },
+      {
+        "nr": "46",
+        "kz": "XN",
+        "name": "Chirurgische Wundrevision",
+        "teil": "kch"
+      },
+      {
+        "nr": "47a",
+        "kz": "Ost1",
+        "name": "Entfernen eines Zahnes durch Osteotomie",
+        "teil": "kch"
+      },
+      {
+        "nr": "47b",
+        "kz": "Hem",
+        "name": "Hemisektion und Teilextraktion",
+        "teil": "kch"
+      },
+      {
+        "nr": "48",
+        "kz": "Ost2",
+        "name": "Entfernen eines verlagerten/retinierten Zahnes durch Osteotomie",
+        "teil": "kch"
+      },
+      {
+        "nr": "49",
+        "kz": "Exz1",
+        "name": "Exzision von Mundschleimhaut oder Granulationsgewebe",
+        "teil": "kch"
+      },
+      {
+        "nr": "50",
+        "kz": "Exz2",
+        "name": "Exzision einer Schleimhautwucherung",
+        "teil": "kch"
+      },
+      {
+        "nr": "51a",
+        "kz": "Pla1",
+        "name": "Plastischer Verschluss einer eröffneten Kieferhöhle",
+        "teil": "kch"
+      },
+      {
+        "nr": "51b",
+        "kz": "Pla0",
+        "name": "Plastischer Verschluss Kieferhöhle mit Osteotomie",
+        "teil": "kch"
+      },
+      {
+        "nr": "52",
+        "kz": "Trep2",
+        "name": "Trepanation des Kieferknochens",
+        "teil": "kch"
+      },
+      {
+        "nr": "53",
+        "kz": "Ost3",
+        "name": "Sequestrotomie bei Osteomyelitis",
+        "teil": "kch"
+      },
+      {
+        "nr": "54a",
+        "kz": "WR1",
+        "name": "Wurzelspitzenresektion Frontzahn",
+        "teil": "kch"
+      },
+      {
+        "nr": "54b",
+        "kz": "WR2",
+        "name": "Wurzelspitzenresektion Seitenzahn",
+        "teil": "kch"
+      },
+      {
+        "nr": "54c",
+        "kz": "WR3",
+        "name": "Wurzelspitzenresektion, je weitere Wurzelspitze",
+        "teil": "kch"
+      },
+      {
+        "nr": "55",
+        "kz": "RI",
+        "name": "Reimplantation eines Zahnes",
+        "teil": "kch"
+      },
+      {
+        "nr": "56a",
+        "kz": "Zy1",
+        "name": "Zystektomie",
+        "teil": "kch"
+      },
+      {
+        "nr": "56b",
+        "kz": "Zy2",
+        "name": "Orale Zystostomie",
+        "teil": "kch"
+      },
+      {
+        "nr": "56c",
+        "kz": "Zy3",
+        "name": "Zystektomie mit Osteotomie oder WSR",
+        "teil": "kch"
+      },
+      {
+        "nr": "56d",
+        "kz": "Zy4",
+        "name": "Zystostomie mit Osteotomie oder WSR",
+        "teil": "kch"
+      },
+      {
+        "nr": "57",
+        "kz": "SMS",
+        "name": "Beseitigen störender Schleimhautbänder",
+        "teil": "kch"
+      },
+      {
+        "nr": "58",
+        "kz": "KnR",
+        "name": "Knochenresektion am Alveolarfortsatz",
+        "teil": "kch"
+      },
+      {
+        "nr": "59",
+        "kz": "Pla2",
+        "name": "Mundboden- oder Vestibulumplastik",
+        "teil": "kch"
+      },
+      {
+        "nr": "60",
+        "kz": "Pla3",
+        "name": "Tuberplastik",
+        "teil": "kch"
+      },
+      {
+        "nr": "61",
+        "kz": "Dia",
+        "name": "Korrektur des Lippenbändchens bei Diastema",
+        "teil": "kch"
+      },
+      {
+        "nr": "62",
+        "kz": "Alv",
+        "name": "Alveolotomie",
+        "teil": "kch"
+      },
+      {
+        "nr": "63",
+        "kz": "FI",
+        "name": "Freilegung eines retinierten Zahnes zur KFO-Einstellung",
+        "teil": "kch"
+      },
+      {
+        "nr": "105",
+        "kz": "Mu",
+        "name": "Lokale medikamentöse Behandlung von Schleimhauterkrankungen",
+        "teil": "kch"
+      },
+      {
+        "nr": "106",
+        "kz": "sK",
+        "name": "Beseitigen scharfer Zahnkanten",
+        "teil": "kch"
+      },
+      {
+        "nr": "107",
+        "kz": "Zst",
+        "name": "Entfernen harter Zahnbeläge",
+        "teil": "kch"
+      },
+      {
+        "nr": "107a",
+        "kz": "PBZst",
+        "name": "Zahnsteinentfernung bei Pflegegrad",
+        "teil": "kch"
+      },
+      {
+        "nr": "151",
+        "kz": "Bs1",
+        "name": "Besuch eines Versicherten",
+        "teil": "kch"
+      },
+      {
+        "nr": "181a",
+        "kz": "Ksla",
+        "name": "Konsiliarische Erörterung",
+        "teil": "kch"
+      },
+      {
+        "nr": "VS",
+        "kz": "",
+        "name": "Videosprechstunde",
+        "teil": "kch"
+      },
+      {
+        "nr": "IP1",
+        "kz": "",
+        "name": "Mundhygienestatus",
+        "teil": "ip"
+      },
+      {
+        "nr": "IP2",
+        "kz": "",
+        "name": "Mundgesundheitsaufklärung bei Kindern und Jugendlichen",
+        "teil": "ip"
+      },
+      {
+        "nr": "IP4",
+        "kz": "",
+        "name": "Lokale Fluoridierung der Zähne",
+        "teil": "ip"
+      },
+      {
+        "nr": "IP5",
+        "kz": "",
+        "name": "Fissurenversiegelung bleibender Molaren",
+        "teil": "ip"
+      },
+      {
+        "nr": "FU1",
+        "kz": "",
+        "name": "Früherkennungsuntersuchung 6. bis 33. Lebensmonat",
+        "teil": "ip"
+      },
+      {
+        "nr": "FU2",
+        "kz": "",
+        "name": "Früherkennungsuntersuchung 34. bis 72. Lebensmonat",
+        "teil": "ip"
+      },
+      {
+        "nr": "FUPr",
+        "kz": "",
+        "name": "Praktische Anleitung zur Mundhygiene beim Kind",
+        "teil": "ip"
+      },
+      {
+        "nr": "FLA",
+        "kz": "",
+        "name": "Fluoridlackanwendung",
+        "teil": "ip"
+      },
+      {
+        "nr": "2",
+        "kz": "",
+        "name": "Heil- und Kostenplan",
+        "teil": "kb"
+      },
+      {
+        "nr": "K1",
+        "kz": "",
+        "name": "Aufbissbehelf mit adjustierter Oberfläche",
+        "teil": "kb"
+      },
+      {
+        "nr": "K2",
+        "kz": "",
+        "name": "Aufbissbehelf ohne adjustierte Oberfläche",
+        "teil": "kb"
+      },
+      {
+        "nr": "K3",
+        "kz": "",
+        "name": "Umarbeitung einer Prothese zum Aufbissbehelf",
+        "teil": "kb"
+      },
+      {
+        "nr": "K4",
+        "kz": "",
+        "name": "Semipermanente Schienung, je Interdentalraum",
+        "teil": "kb"
+      },
+      {
+        "nr": "K6",
+        "kz": "",
+        "name": "Wiederherstellung/Unterfütterung Aufbissbehelf",
+        "teil": "kb"
+      },
+      {
+        "nr": "K7",
+        "kz": "",
+        "name": "Kontrollbehandlung Aufbissbehelf",
+        "teil": "kb"
+      },
+      {
+        "nr": "K8",
+        "kz": "",
+        "name": "Kontrolle mit Einschleifen (subtraktiv)",
+        "teil": "kb"
+      },
+      {
+        "nr": "K9",
+        "kz": "",
+        "name": "Kontrolle mit Aufbau (additiv)",
+        "teil": "kb"
+      },
+      {
+        "nr": "UP1",
+        "kz": "",
+        "name": "Untersuchung zur Unterkieferprotrusionsschiene",
+        "teil": "kb"
+      },
+      {
+        "nr": "UP2",
+        "kz": "",
+        "name": "Abformung und Registrierung Startprotrusion",
+        "teil": "kb"
+      },
+      {
+        "nr": "UP3",
+        "kz": "",
+        "name": "Eingliedern einer Unterkieferprotrusionsschiene",
+        "teil": "kb"
+      },
+      {
+        "nr": "UP4",
+        "kz": "",
+        "name": "Nachadaption des Protrusionsgrads",
+        "teil": "kb"
+      },
+      {
+        "nr": "4",
+        "kz": "",
+        "name": "Befundaufnahme und Parodontalstatus",
+        "teil": "par"
+      },
+      {
+        "nr": "ATG",
+        "kz": "",
+        "name": "Parodontologisches Aufklärungs- und Therapiegespräch",
+        "teil": "par"
+      },
+      {
+        "nr": "MHU",
+        "kz": "",
+        "name": "Patientenindividuelle Mundhygieneunterweisung",
+        "teil": "par"
+      },
+      {
+        "nr": "AITa",
+        "kz": "",
+        "name": "Antiinfektiöse Therapie einwurzelig",
+        "teil": "par"
+      },
+      {
+        "nr": "AITb",
+        "kz": "",
+        "name": "Antiinfektiöse Therapie mehrwurzelig",
+        "teil": "par"
+      },
+      {
+        "nr": "BEVa",
+        "kz": "",
+        "name": "Befundevaluation nach AIT",
+        "teil": "par"
+      },
+      {
+        "nr": "BEVb",
+        "kz": "",
+        "name": "Befundevaluation nach CPT",
+        "teil": "par"
+      },
+      {
+        "nr": "CPTa",
+        "kz": "",
+        "name": "Chirurgische Therapie einwurzelig",
+        "teil": "par"
+      },
+      {
+        "nr": "CPTb",
+        "kz": "",
+        "name": "Chirurgische Therapie mehrwurzelig",
+        "teil": "par"
+      },
+      {
+        "nr": "UPTa",
+        "kz": "",
+        "name": "Mundhygienekontrolle",
+        "teil": "par"
+      },
+      {
+        "nr": "UPTb",
+        "kz": "",
+        "name": "Mundhygieneunterweisung",
+        "teil": "par"
+      },
+      {
+        "nr": "UPTc",
+        "kz": "",
+        "name": "Supragingivale Reinigung je Zahn",
+        "teil": "par"
+      },
+      {
+        "nr": "UPTd",
+        "kz": "",
+        "name": "Messung Sondierungstiefen und Sondierungsbluten",
+        "teil": "par"
+      },
+      {
+        "nr": "UPTe",
+        "kz": "",
+        "name": "Subgingivale Instrumentierung einwurzelig",
+        "teil": "par"
+      },
+      {
+        "nr": "UPTf",
+        "kz": "",
+        "name": "Subgingivale Instrumentierung mehrwurzelig",
+        "teil": "par"
+      },
+      {
+        "nr": "UPTg",
+        "kz": "",
+        "name": "Untersuchung des Parodontalzustands",
+        "teil": "par"
+      },
+      {
+        "nr": "108",
+        "kz": "",
+        "name": "Einschleifen des natürlichen Gebisses",
+        "teil": "par"
+      },
+      {
+        "nr": "111",
+        "kz": "",
+        "name": "Nachbehandlung PAR",
+        "teil": "par"
+      },
+      {
+        "nr": "5",
+        "kz": "",
+        "name": "Kieferorthopädische Behandlungsplanung",
+        "teil": "kfo"
+      },
+      {
+        "nr": "119",
+        "kz": "",
+        "name": "Umformung eines Kiefers (a–d nach Schwierigkeit)",
+        "teil": "kfo"
+      },
+      {
+        "nr": "120",
+        "kz": "",
+        "name": "Einstellung des Unterkiefers in den Regelbiss (a–d)",
+        "teil": "kfo"
+      },
+      {
+        "nr": "122a",
+        "kz": "",
+        "name": "KFO-Kontrolle des Behandlungsverlaufs",
+        "teil": "kfo"
+      },
+      {
+        "nr": "126a",
+        "kz": "",
+        "name": "Eingliedern eines Brackets",
+        "teil": "kfo"
+      },
+      {
+        "nr": "126b",
+        "kz": "",
+        "name": "Eingliedern eines Bandes",
+        "teil": "kfo"
+      },
+      {
+        "nr": "126d",
+        "kz": "",
+        "name": "Entfernen Band/Bracket/Attachment",
+        "teil": "kfo"
+      },
+      {
+        "nr": "128a",
+        "kz": "",
+        "name": "Konfektionierter Vollbogen",
+        "teil": "kfo"
+      },
+      {
+        "nr": "131a",
+        "kz": "",
+        "name": "Gaumennahterweiterungsapparatur",
+        "teil": "kfo"
+      },
+      {
+        "nr": "18a",
+        "kz": "",
+        "name": "Konfektionierter Stift- oder Schraubenaufbau",
+        "teil": "ze"
+      },
+      {
+        "nr": "18b",
+        "kz": "",
+        "name": "Gegossener Stiftaufbau",
+        "teil": "ze"
+      },
+      {
+        "nr": "19",
+        "kz": "",
+        "name": "Provisorische Krone oder provisorisches Brückenglied",
+        "teil": "ze"
+      },
+      {
+        "nr": "20a",
+        "kz": "",
+        "name": "Metallische Vollkrone",
+        "teil": "ze"
+      },
+      {
+        "nr": "20b",
+        "kz": "",
+        "name": "Vestibulär verblendete Verblendkrone",
+        "teil": "ze"
+      },
+      {
+        "nr": "20c",
+        "kz": "",
+        "name": "Metallische Teilkrone",
+        "teil": "ze"
+      },
+      {
+        "nr": "24a",
+        "kz": "",
+        "name": "Wiedereinsetzen einer Krone",
+        "teil": "ze"
+      },
+      {
+        "nr": "91a",
+        "kz": "",
+        "name": "Brückenanker metallische Vollkrone",
+        "teil": "ze"
+      },
+      {
+        "nr": "91b",
+        "kz": "",
+        "name": "Brückenanker Verblendkrone",
+        "teil": "ze"
+      },
+      {
+        "nr": "91d",
+        "kz": "",
+        "name": "Teleskop-/Konuskrone",
+        "teil": "ze"
+      },
+      {
+        "nr": "92",
+        "kz": "",
+        "name": "Brücke, je Spanne",
+        "teil": "ze"
+      },
+      {
+        "nr": "93a",
+        "kz": "",
+        "name": "Adhäsivbrücke einflügelig",
+        "teil": "ze"
+      },
+      {
+        "nr": "93b",
+        "kz": "",
+        "name": "Adhäsivbrücke zweiflügelig",
+        "teil": "ze"
+      },
+      {
+        "nr": "95a",
+        "kz": "",
+        "name": "Wiedereinsetzen einer Brücke mit 2 Ankern",
+        "teil": "ze"
+      },
+      {
+        "nr": "96a",
+        "kz": "",
+        "name": "Partielle Prothese 1 bis 4 Zähne",
+        "teil": "ze"
+      },
+      {
+        "nr": "96b",
+        "kz": "",
+        "name": "Partielle Prothese 5 bis 8 Zähne",
+        "teil": "ze"
+      },
+      {
+        "nr": "96c",
+        "kz": "",
+        "name": "Partielle Prothese mehr als 8 Zähne",
+        "teil": "ze"
+      },
+      {
+        "nr": "97a",
+        "kz": "",
+        "name": "Totale Prothese Oberkiefer",
+        "teil": "ze"
+      },
+      {
+        "nr": "97b",
+        "kz": "",
+        "name": "Totale Prothese Unterkiefer",
+        "teil": "ze"
+      },
+      {
+        "nr": "98a",
+        "kz": "",
+        "name": "Abformung mit individuellem Löffel",
+        "teil": "ze"
+      },
+      {
+        "nr": "100a",
+        "kz": "",
+        "name": "Wiederherstellung Prothese kleinen Umfanges",
+        "teil": "ze"
+      },
+      {
+        "nr": "100b",
+        "kz": "",
+        "name": "Wiederherstellung Prothese größeren Umfanges",
+        "teil": "ze"
+      },
+      {
+        "nr": "100c",
+        "kz": "",
+        "name": "Teilunterfütterung einer Prothese",
+        "teil": "ze"
+      },
+      {
+        "nr": "100d",
+        "kz": "",
+        "name": "Vollständige Unterfütterung indirekt",
+        "teil": "ze"
+      }
+    ]
+  },
+  "praxissprache": {
+    "hinweis": "So sprechen Behandler im Gespräch. Das Sprachmodell soll das verstehen; Beispiele von Michael (09.12.2026).",
+    "regeln": [
+      "Flächenkürzel werden als Buchstabenfolge gesprochen: m (mesial), o (okklusal), d (distal), b/v (bukkal/vestibulär), l/p (lingual/palatinal), i (inzisal). Die Anzahl der Flächen bestimmt F1 bis F4.",
+      "Zähne werden nach FDI gesprochen: „fünfunddreißig“ oder „drei fünf“ = 35.",
+      "BEMA-Kürzel werden wie Wörter gesprochen: „ne F4“, „zwei X1“, „eine I“, „VitE“, „WK an zwei Kanälen“.",
+      "Füllungsmaterial wird umgangssprachlich genannt: KUF, MKV, Komposit, Keramik, Amalgam.",
+      "„ne X“ heißt Extraktion. Ob X1, X2 oder X3 folgt aus dem Zahn (ein- oder mehrwurzelig) bzw. aus „tief frakturiert“."
+    ],
+    "pruefaelle": [
+      {
+        "gesagt": "ich mach ne MOD-B an 35",
+        "gemeint": "Füllung Zahn 35, Flächen mesial, okklusal, distal, bukkal (4 Flächen)",
+        "bema": "13d F4"
+      },
+      {
+        "gesagt": "ne F4",
+        "gemeint": "Füllung mit mehr als drei Flächen",
+        "bema": "13d F4"
+      },
+      {
+        "gesagt": "an der sechsunddreißig ne MO in Komposit",
+        "gemeint": "Kompositfüllung Zahn 36 mesial-okklusal (2 Flächen)",
+        "bema": "13b F2"
+      },
+      {
+        "gesagt": "vierzehn OD KUF",
+        "gemeint": "Kunststofffüllung Zahn 14 okklusal-distal (2 Flächen)",
+        "bema": "13b F2"
+      },
+      {
+        "gesagt": "elf Ecke mit Schneidekante aufbauen",
+        "gemeint": "Eckenaufbau Frontzahn 11 unter Einbeziehung der Schneidekante",
+        "bema": "13d F4"
+      },
+      {
+        "gesagt": "zwei I und ne L1 unten links",
+        "gemeint": "zwei Infiltrationsanästhesien und eine Leitungsanästhesie intraoral im 3. Quadranten",
+        "bema": "40 I, 41a L1"
+      },
+      {
+        "gesagt": "achtunddreißig raus, operativ",
+        "gemeint": "Osteotomie Zahn 38",
+        "bema": "47a Ost1 oder 48 Ost2 (retiniert/verlagert)"
+      },
+      {
+        "gesagt": "sechsundvierzig trepaniert, drei Kanäle, Med rein",
+        "gemeint": "Trepanation Zahn 46, Aufbereitung von 3 Kanälen, medikamentöse Einlage",
+        "bema": "31 Trep1, 32 WK ×3, 34 Med"
+      },
+      {
+        "gesagt": "Cp an der fünfundzwanzig",
+        "gemeint": "Indirekte Überkappung Zahn 25",
+        "bema": "25 Cp"
+      },
+      {
+        "gesagt": "Zahnstein runter, Vipr an der sechzehn",
+        "gemeint": "Zahnsteinentfernung, Sensibilitätsprüfung Zahn 16",
+        "bema": "107 Zst, 8 ViPr"
+      },
+      {
+        "gesagt": "ne X an der sechsundvierzig",
+        "gemeint": "Extraktion Zahn 46 (mehrwurzelig)",
+        "bema": "44 X2"
+      },
+      {
+        "gesagt": "zwölf X",
+        "gemeint": "Extraktion Zahn 12 (einwurzelig)",
+        "bema": "43 X1"
+      },
+      {
+        "gesagt": "X3 an der siebenunddreißig, tief abgebrochen",
+        "gemeint": "Entfernen eines tieffrakturierten Zahnes 37",
+        "bema": "45 X3"
+      }
+    ]
+  }
+}

@@ -1,0 +1,7495 @@
+{
+  "specialtyKey": "onkologie",
+  "specialtyNameDe": "Onkologie",
+  "version": 1,
+  "stand": "2026-12-09",
+  "hinweis": "Erster Stand. Einträge aus den genannten Quellen zusammengestellt; fachliche Durchsicht durch eine Onkologin/einen Onkologen steht aus. Keine Gebühren, keine Abrechnungsziffern, keine Dosierungen. Therapieschemata nur als Kürzel und Bestandteile, ohne Dosis.",
+  "quellen": {
+    "kid_diagnose_krebs_erste_schritte": {
+      "titel": "Krebsinformationsdienst (DKFZ), Diagnose Krebs: Was nun? | DKFZ",
+      "url": "https://www.krebsinformationsdienst.de/diagnose-krebs-erste-schritte"
+    },
+    "katalog": {
+      "titel": "Pickadoc Fachkatalog Onkologie (Besuchsgründe)",
+      "url": "docgendaweb/functions/src/data/landingpages-catalog/onkologie.json"
+    },
+    "dc_tumorboard": {
+      "titel": "DocCheck Flexikon, Tumorboard",
+      "url": "https://flexikon.doccheck.com/de/Tumorboard"
+    },
+    "kid_chemotherapie": {
+      "titel": "Krebsinformationsdienst (DKFZ), Chemo bei Krebs: Grundlagen und Wirkweise | DKFZ",
+      "url": "https://www.krebsinformationsdienst.de/chemotherapie"
+    },
+    "kid_chemotherapie_ablauf": {
+      "titel": "Krebsinformationsdienst (DKFZ), Wie läuft eine Chemotherapie ab? | DKFZ",
+      "url": "https://www.krebsinformationsdienst.de/chemotherapie/ablauf"
+    },
+    "kid_immuntherapie": {
+      "titel": "Krebsinformationsdienst (DKFZ), Immuntherapie gegen Krebs | DKFZ",
+      "url": "https://www.krebsinformationsdienst.de/immuntherapie"
+    },
+    "kid_antikoerpertherapie": {
+      "titel": "Krebsinformationsdienst (DKFZ), Antikörpertherapie gegen Krebs | DKFZ",
+      "url": "https://www.krebsinformationsdienst.de/antikoerpertherapie"
+    },
+    "kid_chemotherapie_portsysteme": {
+      "titel": "Krebsinformationsdienst (DKFZ), Port zur Krebstherapie: Vorteile, Risiken, Pflege und Alltag | DKFZ",
+      "url": "https://www.krebsinformationsdienst.de/chemotherapie/portsysteme"
+    },
+    "kid_knochen_stabilisierende_therapie": {
+      "titel": "Krebsinformationsdienst (DKFZ), Bisphosphonate und Denosumab bei Krebs | DKFZ",
+      "url": "https://www.krebsinformationsdienst.de/knochen-stabilisierende-therapie"
+    },
+    "kid_darmkrebs_befunde_staging": {
+      "titel": "Krebsinformationsdienst (DKFZ), Darmkrebs: Befunde verstehen | DKFZ",
+      "url": "https://www.krebsinformationsdienst.de/darmkrebs/befunde-staging"
+    },
+    "kid_untersuchungen_bei_krebs_biopsie": {
+      "titel": "Krebsinformationsdienst (DKFZ), Biopsie: So werden Gewebeproben oder Zellen entnommen | DKFZ",
+      "url": "https://www.krebsinformationsdienst.de/untersuchungen-bei-krebs/biopsie"
+    },
+    "kid_untersuchungen_bei_krebs_positronenemissionstomographie_und_pet_ct": {
+      "titel": "Krebsinformationsdienst (DKFZ), Positronenemissionstomographie (PET) bei Krebs | DKFZ",
+      "url": "https://www.krebsinformationsdienst.de/untersuchungen-bei-krebs/positronenemissionstomographie-und-pet-ct"
+    },
+    "llo_mamma": {
+      "titel": "Leitlinienprogramm Onkologie, S3-Leitlinie Mammakarzinom, Langversion 5.1",
+      "url": "https://www.leitlinienprogramm-onkologie.de/fileadmin/user_upload/Downloads/Leitlinien/Mammakarzinom/Version_5.1/2026-06-16_Mammakarzinom_Langversion_5.1.pdf"
+    },
+    "kid_darmkrebs_nachsorge_und_reha": {
+      "titel": "Krebsinformationsdienst (DKFZ), Nachsorge und Reha bei Darmkrebs | DKFZ",
+      "url": "https://www.krebsinformationsdienst.de/darmkrebs/nachsorge-und-reha"
+    },
+    "kid_lungenkrebs_nachsorge_und_reha": {
+      "titel": "Krebsinformationsdienst (DKFZ), Reha und Nachsorge bei Lungenkrebs | DKFZ",
+      "url": "https://www.krebsinformationsdienst.de/lungenkrebs/nachsorge-und-reha"
+    },
+    "kid_prostatakrebs_nachsorge_und_reha": {
+      "titel": "Krebsinformationsdienst (DKFZ), Reha und Nachsorge bei Prostatakrebs | DKFZ",
+      "url": "https://www.krebsinformationsdienst.de/prostatakrebs/nachsorge-und-reha"
+    },
+    "kid_nachsorge": {
+      "titel": "Krebsinformationsdienst (DKFZ), Nachsorge bei Krebs | DKFZ",
+      "url": "https://www.krebsinformationsdienst.de/nachsorge"
+    },
+    "kid_untersuchungen_bei_krebs_molekulare_diagnostik_biomarker_und_tumormarker_anwendung": {
+      "titel": "Krebsinformationsdienst (DKFZ), Tumormarker und andere Biomarker: Anwendung | DKFZ",
+      "url": "https://www.krebsinformationsdienst.de/untersuchungen-bei-krebs/molekulare-diagnostik/biomarker-und-tumormarker-anwendung"
+    },
+    "kid_nebenwirkungen_bei_krebs_schmerzen": {
+      "titel": "Krebsinformationsdienst (DKFZ), Schmerzen bei Krebs | DKFZ",
+      "url": "https://www.krebsinformationsdienst.de/nebenwirkungen-bei-krebs/schmerzen"
+    },
+    "kid_nebenwirkungen_bei_krebs_fatigue": {
+      "titel": "Krebsinformationsdienst (DKFZ), Anhaltende Müdigkeit und Erschöpfung bei Krebs | DKFZ",
+      "url": "https://www.krebsinformationsdienst.de/nebenwirkungen-bei-krebs/fatigue"
+    },
+    "kid_krebs_und_psyche_psychoonkologie": {
+      "titel": "Krebsinformationsdienst (DKFZ), Psychoonkologie: Psychologische Unterstützung bei Krebs | DKFZ",
+      "url": "https://www.krebsinformationsdienst.de/krebs-und-psyche/psychoonkologie"
+    },
+    "llo_psycho": {
+      "titel": "Leitlinienprogramm Onkologie, S3-Leitlinie Psychoonkologie, Langversion 2.1",
+      "url": "https://www.leitlinienprogramm-onkologie.de/fileadmin/user_upload/Downloads/Leitlinien/Psychoonkologie/Version_2/LL_Psychoonkologie_Langversion_2.1.pdf"
+    },
+    "llo_pall": {
+      "titel": "Leitlinienprogramm Onkologie, S3-Leitlinie Palliativmedizin, Langversion 3.0",
+      "url": "https://www.leitlinienprogramm-onkologie.de/fileadmin/user_upload/Downloads/Leitlinien/Palliativmedizin/Version_3/S3_LL_Palliativmedizin_Langversion_3.0.pdf"
+    },
+    "kid_adressen_und_links_palliativmedizin": {
+      "titel": "Krebsinformationsdienst (DKFZ), Palliative Versorgung bei Krebs: Organisation und Ansprechpart | DKFZ",
+      "url": "https://www.krebsinformationsdienst.de/adressen-und-links/palliativmedizin"
+    },
+    "dc_malignom": {
+      "titel": "DocCheck Flexikon, Malignom",
+      "url": "https://flexikon.doccheck.com/de/Malignom"
+    },
+    "kid_was_ist_krebs": {
+      "titel": "Krebsinformationsdienst (DKFZ), Was ist Krebs, was ist ein Tumor und was sind Metastasen? | DKFZ",
+      "url": "https://www.krebsinformationsdienst.de/was-ist-krebs"
+    },
+    "dc_tumor": {
+      "titel": "DocCheck Flexikon, Tumor",
+      "url": "https://flexikon.doccheck.com/de/Tumor"
+    },
+    "dc_karzinom": {
+      "titel": "DocCheck Flexikon, Karzinom",
+      "url": "https://flexikon.doccheck.com/de/Karzinom"
+    },
+    "dc_sarkom": {
+      "titel": "DocCheck Flexikon, Sarkom",
+      "url": "https://flexikon.doccheck.com/de/Sarkom"
+    },
+    "kid_sarkome": {
+      "titel": "Krebsinformationsdienst (DKFZ), Weichteilsarkome: Prognose, Einteilung, Häufigkeit | DKFZ",
+      "url": "https://www.krebsinformationsdienst.de/sarkome"
+    },
+    "dc_metastase": {
+      "titel": "DocCheck Flexikon, Metastase",
+      "url": "https://flexikon.doccheck.com/de/Metastase"
+    },
+    "kid_metastasen": {
+      "titel": "Krebsinformationsdienst (DKFZ), Metastasen bei Krebs | DKFZ",
+      "url": "https://www.krebsinformationsdienst.de/metastasen"
+    },
+    "kid_lebermetastasen": {
+      "titel": "Krebsinformationsdienst (DKFZ), Lebermetastasen bei Krebs | DKFZ",
+      "url": "https://www.krebsinformationsdienst.de/lebermetastasen"
+    },
+    "kid_knochenmetastasen": {
+      "titel": "Krebsinformationsdienst (DKFZ), Knochenmetastasen bei Krebs | DKFZ",
+      "url": "https://www.krebsinformationsdienst.de/knochenmetastasen"
+    },
+    "kid_hirnmetastasen": {
+      "titel": "Krebsinformationsdienst (DKFZ), Hirnmetastasen - Absiedlung von Tumorzellen ins Gehirn | DKFZ",
+      "url": "https://www.krebsinformationsdienst.de/hirnmetastasen"
+    },
+    "dc_lymphknotenmetastase": {
+      "titel": "DocCheck Flexikon, Lymphknotenmetastase",
+      "url": "https://flexikon.doccheck.com/de/Lymphknotenmetastase"
+    },
+    "dc_rezidiv": {
+      "titel": "DocCheck Flexikon, Rezidiv",
+      "url": "https://flexikon.doccheck.com/de/Rezidiv"
+    },
+    "dc_lokalrezidiv": {
+      "titel": "DocCheck Flexikon, Lokalrezidiv",
+      "url": "https://flexikon.doccheck.com/de/Lokalrezidiv"
+    },
+    "dc_progression": {
+      "titel": "DocCheck Flexikon, Progredienz",
+      "url": "https://flexikon.doccheck.com/de/Progression"
+    },
+    "dc_remission": {
+      "titel": "DocCheck Flexikon, Remission",
+      "url": "https://flexikon.doccheck.com/de/Remission"
+    },
+    "llo_lunge": {
+      "titel": "Leitlinienprogramm Onkologie, S3-Leitlinie Lungenkarzinom, Langversion 5.1",
+      "url": "https://www.leitlinienprogramm-onkologie.de/fileadmin/user_upload/Downloads/Leitlinien/Lungenkarzinom/Version_5/S3_LL_Lungenkarzinom_Langversion_5.1.pdf"
+    },
+    "onk_nsclc": {
+      "titel": "Onkopedia (DGHO), Leitlinie Lungenkarzinom, nicht-kleinzellig (NSCLC)",
+      "url": "https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-nicht-kleinzellig-nsclc/@@guideline/html/index.html"
+    },
+    "dc_kurativ": {
+      "titel": "DocCheck Flexikon, Kurativ",
+      "url": "https://flexikon.doccheck.com/de/Kurativ"
+    },
+    "dc_palliative_therapie": {
+      "titel": "DocCheck Flexikon, Palliative Therapie",
+      "url": "https://flexikon.doccheck.com/de/Palliative_Therapie"
+    },
+    "dc_adjuvante_therapie": {
+      "titel": "DocCheck Flexikon, Adjuvante Therapie",
+      "url": "https://flexikon.doccheck.com/de/Adjuvante_Therapie"
+    },
+    "dc_neoadjuvante_therapie": {
+      "titel": "DocCheck Flexikon, Neoadjuvante Therapie",
+      "url": "https://flexikon.doccheck.com/de/Neoadjuvante_Therapie"
+    },
+    "onk_myelom": {
+      "titel": "Onkopedia (DGHO), Leitlinie Multiples Myelom",
+      "url": "https://www.onkopedia.com/de/onkopedia/guidelines/multiples-myelom/@@guideline/html/index.html"
+    },
+    "onk_kolon": {
+      "titel": "Onkopedia (DGHO), Leitlinie Kolonkarzinom",
+      "url": "https://www.onkopedia.com/de/onkopedia/guidelines/kolonkarzinom/@@guideline/html/index.html"
+    },
+    "dc_chemotherapie": {
+      "titel": "DocCheck Flexikon, Chemotherapie",
+      "url": "https://flexikon.doccheck.com/de/Chemotherapie"
+    },
+    "dc_zytostatikum": {
+      "titel": "DocCheck Flexikon, Zytostatikum",
+      "url": "https://flexikon.doccheck.com/de/Zytostatikum"
+    },
+    "dc_immuntherapie": {
+      "titel": "DocCheck Flexikon, Immuntherapie",
+      "url": "https://flexikon.doccheck.com/de/Immuntherapie"
+    },
+    "dc_immun_checkpoint_inhibitor": {
+      "titel": "DocCheck Flexikon, Checkpoint-Inhibitor",
+      "url": "https://flexikon.doccheck.com/de/Immun-Checkpoint-Inhibitor"
+    },
+    "dc_monoklonaler_antikoerper": {
+      "titel": "DocCheck Flexikon, Monoklonaler Antikörper",
+      "url": "https://flexikon.doccheck.com/de/Monoklonaler_Antik%C3%B6rper"
+    },
+    "kid_zielgerichtete_krebstherapie": {
+      "titel": "Krebsinformationsdienst (DKFZ), Zielgerichtete Therapie gegen Krebs | DKFZ",
+      "url": "https://www.krebsinformationsdienst.de/zielgerichtete-krebstherapie"
+    },
+    "dc_tyrosinkinaseinhibitor": {
+      "titel": "DocCheck Flexikon, Tyrosinkinaseinhibitor",
+      "url": "https://flexikon.doccheck.com/de/Tyrosinkinaseinhibitor"
+    },
+    "kid_hormontherapie": {
+      "titel": "Krebsinformationsdienst (DKFZ), Hormontherapie bei Krebs | DKFZ",
+      "url": "https://www.krebsinformationsdienst.de/hormontherapie"
+    },
+    "dc_strahlentherapie": {
+      "titel": "DocCheck Flexikon, Strahlentherapie",
+      "url": "https://flexikon.doccheck.com/de/Strahlentherapie"
+    },
+    "kid_strahlentherapie_und_nuklearmedizin": {
+      "titel": "Krebsinformationsdienst (DKFZ), Strahlentherapie und Nuklearmedizin | DKFZ",
+      "url": "https://www.krebsinformationsdienst.de/strahlentherapie-und-nuklearmedizin"
+    },
+    "dc_radiochemotherapie": {
+      "titel": "DocCheck Flexikon, Radiochemotherapie",
+      "url": "https://flexikon.doccheck.com/de/Radiochemotherapie"
+    },
+    "kid_lexikon_bestrahlungstechniken": {
+      "titel": "Krebsinformationsdienst (DKFZ), Strahlentherapie: Techniken und Beispiele | DKFZ",
+      "url": "https://www.krebsinformationsdienst.de/lexikon-bestrahlungstechniken"
+    },
+    "dc_brachytherapie": {
+      "titel": "DocCheck Flexikon, Brachytherapie",
+      "url": "https://flexikon.doccheck.com/de/Brachytherapie"
+    },
+    "dc_stammzelltransplantation": {
+      "titel": "DocCheck Flexikon, Stammzelltransplantation",
+      "url": "https://flexikon.doccheck.com/de/Stammzelltransplantation"
+    },
+    "kid_stammzelltransplantation": {
+      "titel": "Krebsinformationsdienst (DKFZ), Stammzelltransplantation bei Krebs | DKFZ",
+      "url": "https://www.krebsinformationsdienst.de/stammzelltransplantation"
+    },
+    "dc_car_t_zell_therapie": {
+      "titel": "DocCheck Flexikon, CAR-T-Zell-Therapie",
+      "url": "https://flexikon.doccheck.com/de/CAR-T-Zell-Therapie"
+    },
+    "kid_hyperthermie": {
+      "titel": "Krebsinformationsdienst (DKFZ), Hyperthermie | DKFZ",
+      "url": "https://www.krebsinformationsdienst.de/hyperthermie"
+    },
+    "kid_mistel": {
+      "titel": "Krebsinformationsdienst (DKFZ), Misteltherapie bei Krebs | DKFZ",
+      "url": "https://www.krebsinformationsdienst.de/mistel"
+    },
+    "kid_komplementaere_und_alternative_krebsmedizin": {
+      "titel": "Krebsinformationsdienst (DKFZ), Alternative Medizin und Komplementärmedizin bei Krebs | DKFZ",
+      "url": "https://www.krebsinformationsdienst.de/komplementaere-und-alternative-krebsmedizin"
+    },
+    "dc_resektion": {
+      "titel": "DocCheck Flexikon, Resektion",
+      "url": "https://flexikon.doccheck.com/de/Resektion"
+    },
+    "kid_operation": {
+      "titel": "Krebsinformationsdienst (DKFZ), Operationen: Ein Überblick für Krebspatienten | DKFZ",
+      "url": "https://www.krebsinformationsdienst.de/operation"
+    },
+    "dc_mastektomie": {
+      "titel": "DocCheck Flexikon, Mastektomie",
+      "url": "https://flexikon.doccheck.com/de/Mastektomie"
+    },
+    "kid_brustkrebs_operation": {
+      "titel": "Krebsinformationsdienst (DKFZ), Brustkrebs: brusterhaltende OP, Mastektomie und Rekonstruktion | DKFZ",
+      "url": "https://www.krebsinformationsdienst.de/brustkrebs/operation"
+    },
+    "dc_brusterhaltende_therapie": {
+      "titel": "DocCheck Flexikon, Brusterhaltende Therapie",
+      "url": "https://flexikon.doccheck.com/de/Brusterhaltende_Therapie"
+    },
+    "dc_sentinel_lymphknoten": {
+      "titel": "DocCheck Flexikon, Wächterlymphknoten",
+      "url": "https://flexikon.doccheck.com/de/Sentinel-Lymphknoten"
+    },
+    "dc_sentinel_lymphonodektomie": {
+      "titel": "DocCheck Flexikon, Sentinel-Lymphonodektomie",
+      "url": "https://flexikon.doccheck.com/de/Sentinel-Lymphonodektomie"
+    },
+    "dc_stoma": {
+      "titel": "DocCheck Flexikon, Stoma",
+      "url": "https://flexikon.doccheck.com/de/Stoma"
+    },
+    "kid_alltag_mit_krebs_stoma": {
+      "titel": "Krebsinformationsdienst (DKFZ), Leben mit einem Stoma | DKFZ",
+      "url": "https://www.krebsinformationsdienst.de/alltag-mit-krebs/stoma"
+    },
+    "kid_prostatakrebs_active_surveillance": {
+      "titel": "Krebsinformationsdienst (DKFZ), Prostatakrebs: Active Surveillance und Watchful Waiting | DKFZ",
+      "url": "https://www.krebsinformationsdienst.de/prostatakrebs/active-surveillance"
+    },
+    "dc_watchful_waiting": {
+      "titel": "DocCheck Flexikon, Watchful Waiting",
+      "url": "https://flexikon.doccheck.com/de/Watchful_Waiting"
+    },
+    "llo_prostata": {
+      "titel": "Leitlinienprogramm Onkologie, S3-Leitlinie Prostatakarzinom, Langversion 8.1",
+      "url": "https://www.leitlinienprogramm-onkologie.de/fileadmin/user_upload/2025-08-22_LL_Prostatakarzinom_Langversion_8.1.pdf"
+    },
+    "kid_forschung_klinische_studien": {
+      "titel": "Krebsinformationsdienst (DKFZ), Wie wird Krebs erforscht? | DKFZ",
+      "url": "https://www.krebsinformationsdienst.de/forschung/klinische-studien"
+    },
+    "dc_port": {
+      "titel": "DocCheck Flexikon, Port",
+      "url": "https://flexikon.doccheck.com/de/Port"
+    },
+    "dc_zentraler_venenkatheter": {
+      "titel": "DocCheck Flexikon, Zentraler Venenkatheter",
+      "url": "https://flexikon.doccheck.com/de/Zentraler_Venenkatheter"
+    },
+    "dc_picc": {
+      "titel": "DocCheck Flexikon, Peripher eingeführter zentralvenöser Katheter",
+      "url": "https://flexikon.doccheck.com/de/PICC"
+    },
+    "kid_ambulante_krebstherapie": {
+      "titel": "Krebsinformationsdienst (DKFZ), Ambulante Chemotherapie und andere ambulante Krebstherapien | DKFZ",
+      "url": "https://www.krebsinformationsdienst.de/ambulante-krebstherapie"
+    },
+    "dc_paravasat": {
+      "titel": "DocCheck Flexikon, Paravasat",
+      "url": "https://flexikon.doccheck.com/de/Paravasat"
+    },
+    "llo_supp": {
+      "titel": "Leitlinienprogramm Onkologie, S3-Leitlinie Supportive Therapie bei onkologischen Patient*innen, Langversion 2.1",
+      "url": "https://www.leitlinienprogramm-onkologie.de/fileadmin/user_upload/Downloads/Leitlinien/Supportivtherapie/Version_2/2026-02-27_Supportive_Therapie_Langversion_2.1.pdf"
+    },
+    "dc_staging": {
+      "titel": "DocCheck Flexikon, Staging",
+      "url": "https://flexikon.doccheck.com/de/Staging"
+    },
+    "onk_hodgkin": {
+      "titel": "Onkopedia (DGHO), Leitlinie Hodgkin Lymphom",
+      "url": "https://www.onkopedia.com/de/onkopedia/guidelines/hodgkin-lymphom/@@guideline/html/index.html"
+    },
+    "onk_dlbcl": {
+      "titel": "Onkopedia (DGHO), Leitlinie Diffuses großzelliges B-Zell-Lymphom",
+      "url": "https://www.onkopedia.com/de/onkopedia/guidelines/diffuses-grosszelliges-b-zell-lymphom/@@guideline/html/index.html"
+    },
+    "dc_positronen_emissions_tomographie": {
+      "titel": "DocCheck Flexikon, Positronenemissionstomographie",
+      "url": "https://flexikon.doccheck.com/de/Positronen-Emissions-Tomographie"
+    },
+    "dc_computertomographie": {
+      "titel": "DocCheck Flexikon, Computertomographie",
+      "url": "https://flexikon.doccheck.com/de/Computertomographie"
+    },
+    "kid_untersuchungen_bei_krebs_computertomographie": {
+      "titel": "Krebsinformationsdienst (DKFZ), Computertomographie: Schnittbilder des Körperinneren | DKFZ",
+      "url": "https://www.krebsinformationsdienst.de/untersuchungen-bei-krebs/computertomographie"
+    },
+    "dc_magnetresonanztomographie": {
+      "titel": "DocCheck Flexikon, Kernspintomographie",
+      "url": "https://flexikon.doccheck.com/de/Magnetresonanztomographie"
+    },
+    "kid_untersuchungen_bei_krebs_kernspintomographie": {
+      "titel": "Krebsinformationsdienst (DKFZ), MRT in der Krebsmedizin | DKFZ",
+      "url": "https://www.krebsinformationsdienst.de/untersuchungen-bei-krebs/kernspintomographie"
+    },
+    "dc_skelettszintigraphie": {
+      "titel": "DocCheck Flexikon, Skelettszintigraphie",
+      "url": "https://flexikon.doccheck.com/de/Skelettszintigraphie"
+    },
+    "kid_untersuchungen_bei_krebs_szintigraphie": {
+      "titel": "Krebsinformationsdienst (DKFZ), Szintigraphie bei Krebs | DKFZ",
+      "url": "https://www.krebsinformationsdienst.de/untersuchungen-bei-krebs/szintigraphie"
+    },
+    "dc_sonographie": {
+      "titel": "DocCheck Flexikon, Sonografie",
+      "url": "https://flexikon.doccheck.com/de/Sonographie"
+    },
+    "kid_untersuchungen_bei_krebs_ultraschall": {
+      "titel": "Krebsinformationsdienst (DKFZ), Ultraschall zur Krebsdiagnose | DKFZ",
+      "url": "https://www.krebsinformationsdienst.de/untersuchungen-bei-krebs/ultraschall"
+    },
+    "dc_mammographie": {
+      "titel": "DocCheck Flexikon, Mammographie",
+      "url": "https://flexikon.doccheck.com/de/Mammographie"
+    },
+    "kid_untersuchungen_bei_krebs_mammographie": {
+      "titel": "Krebsinformationsdienst (DKFZ), Mammographie: Röntgenuntersuchung der Brust | DKFZ",
+      "url": "https://www.krebsinformationsdienst.de/untersuchungen-bei-krebs/mammographie"
+    },
+    "dc_roentgen_thorax": {
+      "titel": "DocCheck Flexikon, Röntgen-Thorax",
+      "url": "https://flexikon.doccheck.com/de/R%C3%B6ntgen-Thorax"
+    },
+    "dc_biopsie": {
+      "titel": "DocCheck Flexikon, Biopsie",
+      "url": "https://flexikon.doccheck.com/de/Biopsie"
+    },
+    "dc_stanzbiopsie": {
+      "titel": "DocCheck Flexikon, Stanzbiopsie",
+      "url": "https://flexikon.doccheck.com/de/Stanzbiopsie"
+    },
+    "dc_feinnadelaspiration": {
+      "titel": "DocCheck Flexikon, Feinnadelbiopsie",
+      "url": "https://flexikon.doccheck.com/de/Feinnadelaspiration"
+    },
+    "dc_knochenmarkpunktion": {
+      "titel": "DocCheck Flexikon, Knochenmarkpunktion",
+      "url": "https://flexikon.doccheck.com/de/Knochenmarkpunktion"
+    },
+    "dc_histologie": {
+      "titel": "DocCheck Flexikon, Histologie",
+      "url": "https://flexikon.doccheck.com/de/Histologie"
+    },
+    "kid_untersuchungen_bei_krebs_histologische_diagnostik": {
+      "titel": "Krebsinformationsdienst (DKFZ), Histologische Diagnostik | DKFZ",
+      "url": "https://www.krebsinformationsdienst.de/untersuchungen-bei-krebs/histologische-diagnostik"
+    },
+    "dc_immunhistochemie": {
+      "titel": "DocCheck Flexikon, Immunhistochemie",
+      "url": "https://flexikon.doccheck.com/de/Immunhistochemie"
+    },
+    "kid_untersuchungen_bei_krebs_molekulare_diagnostik": {
+      "titel": "Krebsinformationsdienst (DKFZ), Molekulare Diagnostik: Personalisierte Krebsmedizin | DKFZ",
+      "url": "https://www.krebsinformationsdienst.de/untersuchungen-bei-krebs/molekulare-diagnostik"
+    },
+    "dc_next_generation_sequencing": {
+      "titel": "DocCheck Flexikon, Next Generation Sequencing",
+      "url": "https://flexikon.doccheck.com/de/Next_Generation_Sequencing"
+    },
+    "dc_liquid_biopsy": {
+      "titel": "DocCheck Flexikon, Liquid Biopsy",
+      "url": "https://flexikon.doccheck.com/de/Liquid_Biopsy"
+    },
+    "dc_endoskopie": {
+      "titel": "DocCheck Flexikon, Endoskopie",
+      "url": "https://flexikon.doccheck.com/de/Endoskopie"
+    },
+    "dc_koloskopie": {
+      "titel": "DocCheck Flexikon, Koloskopie",
+      "url": "https://flexikon.doccheck.com/de/Koloskopie"
+    },
+    "kid_untersuchungen_bei_krebs_darmspiegelung": {
+      "titel": "Krebsinformationsdienst (DKFZ), Darmspiegelung: Bilder aus dem Darm | DKFZ",
+      "url": "https://www.krebsinformationsdienst.de/untersuchungen-bei-krebs/darmspiegelung"
+    },
+    "dc_bronchoskopie": {
+      "titel": "DocCheck Flexikon, Bronchoskopie",
+      "url": "https://flexikon.doccheck.com/de/Bronchoskopie"
+    },
+    "dc_echokardiographie": {
+      "titel": "DocCheck Flexikon, Echokardiographie",
+      "url": "https://flexikon.doccheck.com/de/Echokardiographie"
+    },
+    "dc_differentialblutbild": {
+      "titel": "DocCheck Flexikon, Differentialblutbild",
+      "url": "https://flexikon.doccheck.com/de/Differentialblutbild"
+    },
+    "dc_tumormarker": {
+      "titel": "DocCheck Flexikon, Tumormarker",
+      "url": "https://flexikon.doccheck.com/de/Tumormarker"
+    },
+    "kid_untersuchungen_bei_krebs_molekulare_diagnostik_biomarker_und_tumormarker_beispiele": {
+      "titel": "Krebsinformationsdienst (DKFZ), Tumormarker und andere Biomarker bei Krebs | DKFZ",
+      "url": "https://www.krebsinformationsdienst.de/untersuchungen-bei-krebs/molekulare-diagnostik/biomarker-und-tumormarker-beispiele"
+    },
+    "dc_carcinoembryonales_antigen": {
+      "titel": "DocCheck Flexikon, Carcinoembryonales Antigen",
+      "url": "https://flexikon.doccheck.com/de/Carcinoembryonales_Antigen"
+    },
+    "dc_ca_15_3": {
+      "titel": "DocCheck Flexikon, Cancer-Antigen 15-3",
+      "url": "https://flexikon.doccheck.com/de/CA_15-3"
+    },
+    "dc_ca_125": {
+      "titel": "DocCheck Flexikon, Cancer-Antigen 125",
+      "url": "https://flexikon.doccheck.com/de/CA_125"
+    },
+    "dc_ca_19_9": {
+      "titel": "DocCheck Flexikon, Carbohydrate-Antigen 19-9",
+      "url": "https://flexikon.doccheck.com/de/CA_19-9"
+    },
+    "dc_prostataspezifisches_antigen": {
+      "titel": "DocCheck Flexikon, Prostataspezifisches Antigen",
+      "url": "https://flexikon.doccheck.com/de/Prostataspezifisches_Antigen"
+    },
+    "dc_alpha_1_fetoprotein": {
+      "titel": "DocCheck Flexikon, Alpha-1-Fetoprotein",
+      "url": "https://flexikon.doccheck.com/de/Alpha-1-Fetoprotein"
+    },
+    "dc_humanes_choriongonadotropin": {
+      "titel": "DocCheck Flexikon, Humanes Choriongonadotropin",
+      "url": "https://flexikon.doccheck.com/de/Humanes_Choriongonadotropin"
+    },
+    "dc_neuronenspezifische_enolase": {
+      "titel": "DocCheck Flexikon, Neuronenspezifische Enolase",
+      "url": "https://flexikon.doccheck.com/de/Neuronenspezifische_Enolase"
+    },
+    "dc_cyfra_21_1": {
+      "titel": "DocCheck Flexikon, Cytokeratin-Fragment 19",
+      "url": "https://flexikon.doccheck.com/de/CYFRA_21-1"
+    },
+    "dc_laktatdehydrogenase": {
+      "titel": "DocCheck Flexikon, Lactatdehydrogenase",
+      "url": "https://flexikon.doccheck.com/de/Laktatdehydrogenase"
+    },
+    "dc_leukozyt": {
+      "titel": "DocCheck Flexikon, Leukozyt",
+      "url": "https://flexikon.doccheck.com/de/Leukozyt"
+    },
+    "dc_neutrophiler_granulozyt": {
+      "titel": "DocCheck Flexikon, Neutrophiler Granulozyt",
+      "url": "https://flexikon.doccheck.com/de/Neutrophiler_Granulozyt"
+    },
+    "dc_thrombozyt": {
+      "titel": "DocCheck Flexikon, Thrombozyt",
+      "url": "https://flexikon.doccheck.com/de/Thrombozyt"
+    },
+    "dc_haemoglobin": {
+      "titel": "DocCheck Flexikon, Hämoglobin",
+      "url": "https://flexikon.doccheck.com/de/H%C3%A4moglobin"
+    },
+    "dc_kreatinin": {
+      "titel": "DocCheck Flexikon, Kreatinin",
+      "url": "https://flexikon.doccheck.com/de/Kreatinin"
+    },
+    "dc_tnm_klassifikation": {
+      "titel": "DocCheck Flexikon, TNM-Klassifikation",
+      "url": "https://flexikon.doccheck.com/de/TNM-Klassifikation"
+    },
+    "dc_grading": {
+      "titel": "DocCheck Flexikon, Grading",
+      "url": "https://flexikon.doccheck.com/de/Grading"
+    },
+    "dc_r_klassifikation": {
+      "titel": "DocCheck Flexikon, R-Klassifikation",
+      "url": "https://flexikon.doccheck.com/de/R-Klassifikation"
+    },
+    "dc_uicc_stadium": {
+      "titel": "DocCheck Flexikon, UICC-Einteilung",
+      "url": "https://flexikon.doccheck.com/de/UICC-Stadium"
+    },
+    "dc_ann_arbor_klassifikation": {
+      "titel": "DocCheck Flexikon, Ann-Arbor-Klassifikation",
+      "url": "https://flexikon.doccheck.com/de/Ann-Arbor-Klassifikation"
+    },
+    "dc_ecog_score": {
+      "titel": "DocCheck Flexikon, Performance-Status",
+      "url": "https://flexikon.doccheck.com/de/ECOG-Score"
+    },
+    "dc_karnofsky_index": {
+      "titel": "DocCheck Flexikon, Performance-Status",
+      "url": "https://flexikon.doccheck.com/de/Karnofsky-Index"
+    },
+    "dc_gleason_score": {
+      "titel": "DocCheck Flexikon, Gleason-Score",
+      "url": "https://flexikon.doccheck.com/de/Gleason-Score"
+    },
+    "dc_hormonrezeptor": {
+      "titel": "DocCheck Flexikon, Hormonrezeptor",
+      "url": "https://flexikon.doccheck.com/de/Hormonrezeptor"
+    },
+    "dc_her2": {
+      "titel": "DocCheck Flexikon, HER2/neu",
+      "url": "https://flexikon.doccheck.com/de/HER2"
+    },
+    "dc_ki_67": {
+      "titel": "DocCheck Flexikon, Ki-67",
+      "url": "https://flexikon.doccheck.com/de/Ki-67"
+    },
+    "dc_triple_negatives_mammakarzinom": {
+      "titel": "DocCheck Flexikon, Triple-negatives Mammakarzinom",
+      "url": "https://flexikon.doccheck.com/de/Triple-negatives_Mammakarzinom"
+    },
+    "dc_brca1": {
+      "titel": "DocCheck Flexikon, BRCA1",
+      "url": "https://flexikon.doccheck.com/de/BRCA1"
+    },
+    "dc_egfr": {
+      "titel": "DocCheck Flexikon, EGFR",
+      "url": "https://flexikon.doccheck.com/de/EGFR"
+    },
+    "dc_kras": {
+      "titel": "DocCheck Flexikon, KRAS",
+      "url": "https://flexikon.doccheck.com/de/KRAS"
+    },
+    "dc_braf": {
+      "titel": "DocCheck Flexikon, BRAF",
+      "url": "https://flexikon.doccheck.com/de/BRAF"
+    },
+    "dc_pd_l1": {
+      "titel": "DocCheck Flexikon, PD-L1",
+      "url": "https://flexikon.doccheck.com/de/PD-L1"
+    },
+    "dc_mikrosatelliteninstabilitaet": {
+      "titel": "DocCheck Flexikon, Mikrosatelliteninstabilität",
+      "url": "https://flexikon.doccheck.com/de/Mikrosatelliteninstabilit%C3%A4t"
+    },
+    "dc_progressionsfreies_ueberleben": {
+      "titel": "DocCheck Flexikon, Progressionsfreies Überleben",
+      "url": "https://flexikon.doccheck.com/de/Progressionsfreies_%C3%9Cberleben"
+    },
+    "dc_gesamtueberleben": {
+      "titel": "DocCheck Flexikon, Gesamtüberleben",
+      "url": "https://flexikon.doccheck.com/de/Gesamt%C3%BCberleben"
+    },
+    "dc_ctcae": {
+      "titel": "DocCheck Flexikon, Common Terminology Criteria for Adverse Events",
+      "url": "https://flexikon.doccheck.com/de/CTCAE"
+    },
+    "dc_carcinoma_in_situ": {
+      "titel": "DocCheck Flexikon, Carcinoma in situ",
+      "url": "https://flexikon.doccheck.com/de/Carcinoma_in_situ"
+    },
+    "dc_duktales_carcinoma_in_situ": {
+      "titel": "DocCheck Flexikon, Duktales Carcinoma in situ",
+      "url": "https://flexikon.doccheck.com/de/Duktales_Carcinoma_in_situ"
+    },
+    "dc_adenokarzinom": {
+      "titel": "DocCheck Flexikon, Adenokarzinom",
+      "url": "https://flexikon.doccheck.com/de/Adenokarzinom"
+    },
+    "dc_plattenepithelkarzinom": {
+      "titel": "DocCheck Flexikon, Plattenepithelkarzinom",
+      "url": "https://flexikon.doccheck.com/de/Plattenepithelkarzinom"
+    },
+    "dc_mammakarzinom": {
+      "titel": "DocCheck Flexikon, Mammakarzinom",
+      "url": "https://flexikon.doccheck.com/de/Mammakarzinom"
+    },
+    "kid_brustkrebs": {
+      "titel": "Krebsinformationsdienst (DKFZ), Was ist Brustkrebs? Defintion und Häufigkeit | DKFZ",
+      "url": "https://www.krebsinformationsdienst.de/brustkrebs"
+    },
+    "onk_mamma": {
+      "titel": "Onkopedia (DGHO), Leitlinie Mammakarzinom der Frau",
+      "url": "https://www.onkopedia.com/de/onkopedia/guidelines/mammakarzinom-der-frau/@@guideline/html/index.html"
+    },
+    "dc_kolonkarzinom": {
+      "titel": "DocCheck Flexikon, Kolorektales Karzinom",
+      "url": "https://flexikon.doccheck.com/de/Kolonkarzinom"
+    },
+    "kid_darmkrebs": {
+      "titel": "Krebsinformationsdienst (DKFZ), Darmkrebs: Symptome, Früherkennung, Prognose, Therapie | DKFZ",
+      "url": "https://www.krebsinformationsdienst.de/darmkrebs"
+    },
+    "dc_rektumkarzinom": {
+      "titel": "DocCheck Flexikon, Kolorektales Karzinom",
+      "url": "https://flexikon.doccheck.com/de/Rektumkarzinom"
+    },
+    "onk_rektum": {
+      "titel": "Onkopedia (DGHO), Leitlinie Rektumkarzinom",
+      "url": "https://www.onkopedia.com/de/onkopedia/guidelines/rektumkarzinom/@@guideline/html/index.html"
+    },
+    "dc_kolorektales_karzinom": {
+      "titel": "DocCheck Flexikon, Kolorektales Karzinom",
+      "url": "https://flexikon.doccheck.com/de/Kolorektales_Karzinom"
+    },
+    "llo_krk": {
+      "titel": "Leitlinienprogramm Onkologie, S3-Leitlinie Kolorektales Karzinom, Langversion 3.2",
+      "url": "https://www.leitlinienprogramm-onkologie.de/fileadmin/user_upload/Downloads/Leitlinien/Kolorektales_Karzinom/Version_3/LL_KRK_Langversion_3.2.pdf"
+    },
+    "dc_bronchialkarzinom": {
+      "titel": "DocCheck Flexikon, Bronchialkarzinom",
+      "url": "https://flexikon.doccheck.com/de/Bronchialkarzinom"
+    },
+    "kid_lungenkrebs": {
+      "titel": "Krebsinformationsdienst (DKFZ), Lungenkrebs: Symptome, Prognose, Therapie | DKFZ",
+      "url": "https://www.krebsinformationsdienst.de/lungenkrebs"
+    },
+    "dc_nicht_kleinzelliges_bronchialkarzinom": {
+      "titel": "DocCheck Flexikon, Nicht-kleinzelliges Bronchialkarzinom",
+      "url": "https://flexikon.doccheck.com/de/Nicht-kleinzelliges_Bronchialkarzinom"
+    },
+    "dc_kleinzelliges_bronchialkarzinom": {
+      "titel": "DocCheck Flexikon, Kleinzelliges Bronchialkarzinom",
+      "url": "https://flexikon.doccheck.com/de/Kleinzelliges_Bronchialkarzinom"
+    },
+    "onk_sclc": {
+      "titel": "Onkopedia (DGHO), Leitlinie Lungenkarzinom, kleinzellig (SCLC)",
+      "url": "https://www.onkopedia.com/de/onkopedia/guidelines/lungenkarzinom-kleinzellig-sclc/@@guideline/html/index.html"
+    },
+    "dc_prostatakarzinom": {
+      "titel": "DocCheck Flexikon, Prostatakarzinom",
+      "url": "https://flexikon.doccheck.com/de/Prostatakarzinom"
+    },
+    "kid_prostatakrebs": {
+      "titel": "Krebsinformationsdienst (DKFZ), Prostatakrebs: Definition, Prognose und Häufigkeit | DKFZ",
+      "url": "https://www.krebsinformationsdienst.de/prostatakrebs"
+    },
+    "dc_magenkarzinom": {
+      "titel": "DocCheck Flexikon, Magenkarzinom",
+      "url": "https://flexikon.doccheck.com/de/Magenkarzinom"
+    },
+    "kid_magenkrebs": {
+      "titel": "Krebsinformationsdienst (DKFZ), Magenkrebs: Ursachen, Prognose, Häufigkeit | DKFZ",
+      "url": "https://www.krebsinformationsdienst.de/magenkrebs"
+    },
+    "onk_magen": {
+      "titel": "Onkopedia (DGHO), Leitlinie Magenkarzinom",
+      "url": "https://www.onkopedia.com/de/onkopedia/guidelines/magenkarzinom/@@guideline/html/index.html"
+    },
+    "dc_oesophaguskarzinom": {
+      "titel": "DocCheck Flexikon, Ösophaguskarzinom",
+      "url": "https://flexikon.doccheck.com/de/%C3%96sophaguskarzinom"
+    },
+    "kid_speiseroehrenkrebs": {
+      "titel": "Krebsinformationsdienst (DKFZ), Speiseröhrenkrebs: Symptome, Diagnose und Behandlung | DKFZ",
+      "url": "https://www.krebsinformationsdienst.de/speiseroehrenkrebs"
+    },
+    "dc_pankreaskarzinom": {
+      "titel": "DocCheck Flexikon, Pankreaskarzinom",
+      "url": "https://flexikon.doccheck.com/de/Pankreaskarzinom"
+    },
+    "kid_bauchspeicheldruesenkrebs": {
+      "titel": "Krebsinformationsdienst (DKFZ), Bauchspeicheldrüsenkrebs: Symptome, Diagnose und Therapie | DKFZ",
+      "url": "https://www.krebsinformationsdienst.de/bauchspeicheldruesenkrebs"
+    },
+    "dc_hepatozellulaeres_karzinom": {
+      "titel": "DocCheck Flexikon, Hepatozelluläres Karzinom",
+      "url": "https://flexikon.doccheck.com/de/Hepatozellul%C3%A4res_Karzinom"
+    },
+    "kid_leberkrebs": {
+      "titel": "Krebsinformationsdienst (DKFZ), Leberkrebs: Ursachen, Symptome und Therapie | DKFZ",
+      "url": "https://www.krebsinformationsdienst.de/leberkrebs"
+    },
+    "dc_cholangiozellulaeres_karzinom": {
+      "titel": "DocCheck Flexikon, Gallengangskarzinom",
+      "url": "https://flexikon.doccheck.com/de/Cholangiozellul%C3%A4res_Karzinom"
+    },
+    "kid_gallenblasenkrebs_und_gallengangskrebs": {
+      "titel": "Krebsinformationsdienst (DKFZ), Gallenblasenkrebs und Gallengangskarzinom | DKFZ",
+      "url": "https://www.krebsinformationsdienst.de/gallenblasenkrebs-und-gallengangskrebs"
+    },
+    "dc_ovarialkarzinom": {
+      "titel": "DocCheck Flexikon, Ovarialkarzinom",
+      "url": "https://flexikon.doccheck.com/de/Ovarialkarzinom"
+    },
+    "kid_eierstockkrebs": {
+      "titel": "Krebsinformationsdienst (DKFZ), Eierstockkrebs: Symptome, Diagnose, Therapie und Nachsorge | DKFZ",
+      "url": "https://www.krebsinformationsdienst.de/eierstockkrebs"
+    },
+    "dc_zervixkarzinom": {
+      "titel": "DocCheck Flexikon, Zervixkarzinom",
+      "url": "https://flexikon.doccheck.com/de/Zervixkarzinom"
+    },
+    "kid_gebaermutterhalskrebs": {
+      "titel": "Krebsinformationsdienst (DKFZ), Gebärmutterhalskrebs: Symptome, Früherkennung, Therapie | DKFZ",
+      "url": "https://www.krebsinformationsdienst.de/gebaermutterhalskrebs"
+    },
+    "dc_endometriumkarzinom": {
+      "titel": "DocCheck Flexikon, Endometriumkarzinom",
+      "url": "https://flexikon.doccheck.com/de/Endometriumkarzinom"
+    },
+    "kid_gebaermutterkoerperkrebs": {
+      "titel": "Krebsinformationsdienst (DKFZ), Gebärmutterkörperkrebs, Symptome, Früherkennung, Therapie | DKFZ",
+      "url": "https://www.krebsinformationsdienst.de/gebaermutterkoerperkrebs"
+    },
+    "dc_nierenzellkarzinom": {
+      "titel": "DocCheck Flexikon, Nierenzellkarzinom",
+      "url": "https://flexikon.doccheck.com/de/Nierenzellkarzinom"
+    },
+    "kid_nierenkrebs": {
+      "titel": "Krebsinformationsdienst (DKFZ), Nierenkrebs: Symptome, Diagnose, Behandlung | DKFZ",
+      "url": "https://www.krebsinformationsdienst.de/nierenkrebs"
+    },
+    "dc_harnblasenkarzinom": {
+      "titel": "DocCheck Flexikon, Harnblasenkarzinom",
+      "url": "https://flexikon.doccheck.com/de/Harnblasenkarzinom"
+    },
+    "kid_blasenkrebs": {
+      "titel": "Krebsinformationsdienst (DKFZ), Blasenkrebs: Symptome, Risikofaktoren und Therapie | DKFZ",
+      "url": "https://www.krebsinformationsdienst.de/blasenkrebs"
+    },
+    "dc_hodentumor": {
+      "titel": "DocCheck Flexikon, Hodentumor",
+      "url": "https://flexikon.doccheck.com/de/Hodentumor"
+    },
+    "kid_hodenkrebs": {
+      "titel": "Krebsinformationsdienst (DKFZ), Hodenkrebs: Ursachen, Symptome, Therapie | DKFZ",
+      "url": "https://www.krebsinformationsdienst.de/hodenkrebs"
+    },
+    "dc_malignes_melanom": {
+      "titel": "DocCheck Flexikon, Malignes Melanom",
+      "url": "https://flexikon.doccheck.com/de/Malignes_Melanom"
+    },
+    "kid_hautkrebs": {
+      "titel": "Krebsinformationsdienst (DKFZ), Weißer Hautkrebs, Melanom: Entstehung und Prognose | DKFZ",
+      "url": "https://www.krebsinformationsdienst.de/hautkrebs"
+    },
+    "dc_kopf_hals_tumor": {
+      "titel": "DocCheck Flexikon, Kopf-Hals-Tumor",
+      "url": "https://flexikon.doccheck.com/de/Kopf-Hals-Tumor"
+    },
+    "dc_schilddruesenkarzinom": {
+      "titel": "DocCheck Flexikon, Schilddrüsenkarzinom",
+      "url": "https://flexikon.doccheck.com/de/Schilddr%C3%BCsenkarzinom"
+    },
+    "kid_schilddruesenkrebs": {
+      "titel": "Krebsinformationsdienst (DKFZ), Schilddrüsenkrebs (Schilddrüsenkarzinom) | DKFZ",
+      "url": "https://www.krebsinformationsdienst.de/schilddruesenkrebs"
+    },
+    "dc_glioblastom": {
+      "titel": "DocCheck Flexikon, Glioblastom",
+      "url": "https://flexikon.doccheck.com/de/Glioblastom"
+    },
+    "kid_hirntumor": {
+      "titel": "Krebsinformationsdienst (DKFZ), Hirntumoren: Symptome, Ursachen, Diagnose und Therapie | DKFZ",
+      "url": "https://www.krebsinformationsdienst.de/hirntumor"
+    },
+    "dc_gastrointestinaler_stromatumor": {
+      "titel": "DocCheck Flexikon, Gastrointestinaler Stromatumor",
+      "url": "https://flexikon.doccheck.com/de/Gastrointestinaler_Stromatumor"
+    },
+    "kid_gist": {
+      "titel": "Krebsinformationsdienst (DKFZ), GIST (Gastrointestinaler Stromatumor) | DKFZ",
+      "url": "https://www.krebsinformationsdienst.de/gist"
+    },
+    "dc_cup_syndrom": {
+      "titel": "DocCheck Flexikon, CUP-Syndrom",
+      "url": "https://flexikon.doccheck.com/de/CUP-Syndrom"
+    },
+    "kid_cup_syndrom": {
+      "titel": "Krebsinformationsdienst (DKFZ), CUP-Syndrom – Metastasen ohne Primärtumor | DKFZ",
+      "url": "https://www.krebsinformationsdienst.de/cup-syndrom"
+    },
+    "dc_hodgkin_lymphom": {
+      "titel": "DocCheck Flexikon, Hodgkin-Lymphom",
+      "url": "https://flexikon.doccheck.com/de/Hodgkin-Lymphom"
+    },
+    "dc_non_hodgkin_lymphom": {
+      "titel": "DocCheck Flexikon, Non-Hodgkin-Lymphom",
+      "url": "https://flexikon.doccheck.com/de/Non-Hodgkin-Lymphom"
+    },
+    "kid_lymphome": {
+      "titel": "Krebsinformationsdienst (DKFZ), Lymphom: Symptome, Diagnose, Behandlung | DKFZ",
+      "url": "https://www.krebsinformationsdienst.de/lymphome"
+    },
+    "dc_diffuses_grosszelliges_b_zell_lymphom": {
+      "titel": "DocCheck Flexikon, Diffus großzelliges B-Zell-Lymphom",
+      "url": "https://flexikon.doccheck.com/de/Diffuses_gro%C3%9Fzelliges_B-Zell-Lymphom"
+    },
+    "dc_follikulaeres_lymphom": {
+      "titel": "DocCheck Flexikon, Follikuläres Lymphom",
+      "url": "https://flexikon.doccheck.com/de/Follikul%C3%A4res_Lymphom"
+    },
+    "dc_multiples_myelom": {
+      "titel": "DocCheck Flexikon, Multiples Myelom",
+      "url": "https://flexikon.doccheck.com/de/Multiples_Myelom"
+    },
+    "kid_multiples_myelom": {
+      "titel": "Krebsinformationsdienst (DKFZ), Multiples Myelom (Knochenmarkkrebs) | DKFZ",
+      "url": "https://www.krebsinformationsdienst.de/multiples-myelom"
+    },
+    "dc_chronische_lymphatische_leukaemie": {
+      "titel": "DocCheck Flexikon, Chronische lymphatische Leukämie",
+      "url": "https://flexikon.doccheck.com/de/Chronische_lymphatische_Leuk%C3%A4mie"
+    },
+    "kid_chronische_lymphatische_leukaemie": {
+      "titel": "Krebsinformationsdienst (DKFZ), CLL (chronische lymphatische Leukämie): Überblick | DKFZ",
+      "url": "https://www.krebsinformationsdienst.de/chronische-lymphatische-leukaemie"
+    },
+    "onk_cll": {
+      "titel": "Onkopedia (DGHO), Leitlinie Chronische Lymphatische Leukämie (CLL)",
+      "url": "https://www.onkopedia.com/de/onkopedia/guidelines/chronische-lymphatische-leukaemie-cll/@@guideline/html/index.html"
+    },
+    "dc_akute_myeloische_leukaemie": {
+      "titel": "DocCheck Flexikon, Akute myeloische Leukämie",
+      "url": "https://flexikon.doccheck.com/de/Akute_myeloische_Leuk%C3%A4mie"
+    },
+    "kid_leukaemie_behandlung_akute_myelotische_leukaemie": {
+      "titel": "Krebsinformationsdienst (DKFZ), Behandlung der akuten myeloischen Leukämie (AML) | DKFZ",
+      "url": "https://www.krebsinformationsdienst.de/leukaemie/behandlung/akute-myelotische-leukaemie"
+    },
+    "dc_akute_lymphatische_leukaemie": {
+      "titel": "DocCheck Flexikon, Akute lymphatische Leukämie",
+      "url": "https://flexikon.doccheck.com/de/Akute_lymphatische_Leuk%C3%A4mie"
+    },
+    "kid_leukaemie_behandlung_akute_lymphatische_leukaemie": {
+      "titel": "Krebsinformationsdienst (DKFZ), Behandlung der akuten lymphatischen Leukämie (ALL) | DKFZ",
+      "url": "https://www.krebsinformationsdienst.de/leukaemie/behandlung/akute-lymphatische-leukaemie"
+    },
+    "dc_chronische_myeloische_leukaemie": {
+      "titel": "DocCheck Flexikon, Chronische myeloische Leukämie",
+      "url": "https://flexikon.doccheck.com/de/Chronische_myeloische_Leuk%C3%A4mie"
+    },
+    "kid_leukaemie_behandlung_chronische_myeloische_leukaemie": {
+      "titel": "Krebsinformationsdienst (DKFZ), Behandlung der chronischen myeloischen Leukämie (CML) | DKFZ",
+      "url": "https://www.krebsinformationsdienst.de/leukaemie/behandlung/chronische-myeloische-leukaemie"
+    },
+    "dc_myelodysplastisches_syndrom": {
+      "titel": "DocCheck Flexikon, Myelodysplastisches Syndrom",
+      "url": "https://flexikon.doccheck.com/de/Myelodysplastisches_Syndrom"
+    },
+    "dc_neuroendokriner_tumor": {
+      "titel": "DocCheck Flexikon, Neuroendokriner Tumor",
+      "url": "https://flexikon.doccheck.com/de/Neuroendokriner_Tumor"
+    },
+    "dc_peritonealkarzinose": {
+      "titel": "DocCheck Flexikon, Peritonealkarzinose",
+      "url": "https://flexikon.doccheck.com/de/Peritonealkarzinose"
+    },
+    "dc_pleuraerguss": {
+      "titel": "DocCheck Flexikon, Pleuraerguss",
+      "url": "https://flexikon.doccheck.com/de/Pleuraerguss"
+    },
+    "kid_nebenwirkungen_bei_krebs_aszites": {
+      "titel": "Krebsinformationsdienst (DKFZ), Aszites bei Krebs | DKFZ",
+      "url": "https://www.krebsinformationsdienst.de/nebenwirkungen-bei-krebs/aszites"
+    },
+    "dc_folfox": {
+      "titel": "DocCheck Flexikon, FOLFOX",
+      "url": "https://flexikon.doccheck.com/de/FOLFOX"
+    },
+    "dc_folfiri": {
+      "titel": "DocCheck Flexikon, FOLFIRI",
+      "url": "https://flexikon.doccheck.com/de/FOLFIRI"
+    },
+    "dc_folfirinox": {
+      "titel": "DocCheck Flexikon, FOLFIRINOX",
+      "url": "https://flexikon.doccheck.com/de/FOLFIRINOX"
+    },
+    "dc_flot": {
+      "titel": "DocCheck Flexikon, FLOT",
+      "url": "https://flexikon.doccheck.com/de/FLOT"
+    },
+    "dc_nab_paclitaxel": {
+      "titel": "DocCheck Flexikon, Nab-Paclitaxel",
+      "url": "https://flexikon.doccheck.com/de/Nab-Paclitaxel"
+    },
+    "dc_chop": {
+      "titel": "DocCheck Flexikon, CHOP-Schema",
+      "url": "https://flexikon.doccheck.com/de/CHOP"
+    },
+    "dc_abvd": {
+      "titel": "DocCheck Flexikon, ABVD-Schema",
+      "url": "https://flexikon.doccheck.com/de/ABVD"
+    },
+    "dc_beacopp": {
+      "titel": "DocCheck Flexikon, BEACOPP-Schema",
+      "url": "https://flexikon.doccheck.com/de/BEACOPP"
+    },
+    "kid_prostatakrebs_hormontherapie": {
+      "titel": "Krebsinformationsdienst (DKFZ), Hormontherapie bei Prostatakrebs | DKFZ",
+      "url": "https://www.krebsinformationsdienst.de/prostatakrebs/hormontherapie"
+    },
+    "dc_cisplatin": {
+      "titel": "DocCheck Flexikon, Cisplatin",
+      "url": "https://flexikon.doccheck.com/de/Cisplatin"
+    },
+    "dc_carboplatin": {
+      "titel": "DocCheck Flexikon, Carboplatin",
+      "url": "https://flexikon.doccheck.com/de/Carboplatin"
+    },
+    "dc_oxaliplatin": {
+      "titel": "DocCheck Flexikon, Oxaliplatin",
+      "url": "https://flexikon.doccheck.com/de/Oxaliplatin"
+    },
+    "dc_5_fluorouracil": {
+      "titel": "DocCheck Flexikon, 5-Fluorouracil",
+      "url": "https://flexikon.doccheck.com/de/5-Fluorouracil"
+    },
+    "dc_folinsaeure": {
+      "titel": "DocCheck Flexikon, Leucovorin",
+      "url": "https://flexikon.doccheck.com/de/Folins%C3%A4ure"
+    },
+    "dc_capecitabin": {
+      "titel": "DocCheck Flexikon, Capecitabin",
+      "url": "https://flexikon.doccheck.com/de/Capecitabin"
+    },
+    "dc_irinotecan": {
+      "titel": "DocCheck Flexikon, Irinotecan",
+      "url": "https://flexikon.doccheck.com/de/Irinotecan"
+    },
+    "dc_trifluridin": {
+      "titel": "DocCheck Flexikon, Trifluridin",
+      "url": "https://flexikon.doccheck.com/de/Trifluridin"
+    },
+    "dc_paclitaxel": {
+      "titel": "DocCheck Flexikon, Paclitaxel",
+      "url": "https://flexikon.doccheck.com/de/Paclitaxel"
+    },
+    "dc_docetaxel": {
+      "titel": "DocCheck Flexikon, Docetaxel",
+      "url": "https://flexikon.doccheck.com/de/Docetaxel"
+    },
+    "dc_epirubicin": {
+      "titel": "DocCheck Flexikon, Epirubicin",
+      "url": "https://flexikon.doccheck.com/de/Epirubicin"
+    },
+    "dc_doxorubicin": {
+      "titel": "DocCheck Flexikon, Doxorubicin",
+      "url": "https://flexikon.doccheck.com/de/Doxorubicin"
+    },
+    "dc_cyclophosphamid": {
+      "titel": "DocCheck Flexikon, Cyclophosphamid",
+      "url": "https://flexikon.doccheck.com/de/Cyclophosphamid"
+    },
+    "dc_gemcitabin": {
+      "titel": "DocCheck Flexikon, Gemcitabin",
+      "url": "https://flexikon.doccheck.com/de/Gemcitabin"
+    },
+    "dc_pemetrexed": {
+      "titel": "DocCheck Flexikon, Pemetrexed",
+      "url": "https://flexikon.doccheck.com/de/Pemetrexed"
+    },
+    "dc_vinorelbin": {
+      "titel": "DocCheck Flexikon, Vinorelbin",
+      "url": "https://flexikon.doccheck.com/de/Vinorelbin"
+    },
+    "dc_vincristin": {
+      "titel": "DocCheck Flexikon, Vincristin",
+      "url": "https://flexikon.doccheck.com/de/Vincristin"
+    },
+    "dc_etoposid": {
+      "titel": "DocCheck Flexikon, Etoposid",
+      "url": "https://flexikon.doccheck.com/de/Etoposid"
+    },
+    "dc_bendamustin": {
+      "titel": "DocCheck Flexikon, Bendamustin",
+      "url": "https://flexikon.doccheck.com/de/Bendamustin"
+    },
+    "dc_eribulin": {
+      "titel": "DocCheck Flexikon, Eribulin",
+      "url": "https://flexikon.doccheck.com/de/Eribulin"
+    },
+    "dc_temozolomid": {
+      "titel": "DocCheck Flexikon, Temozolomid",
+      "url": "https://flexikon.doccheck.com/de/Temozolomid"
+    },
+    "dc_methotrexat": {
+      "titel": "DocCheck Flexikon, Methotrexat",
+      "url": "https://flexikon.doccheck.com/de/Methotrexat"
+    },
+    "dc_pembrolizumab": {
+      "titel": "DocCheck Flexikon, Pembrolizumab",
+      "url": "https://flexikon.doccheck.com/de/Pembrolizumab"
+    },
+    "dc_nivolumab": {
+      "titel": "DocCheck Flexikon, Nivolumab",
+      "url": "https://flexikon.doccheck.com/de/Nivolumab"
+    },
+    "dc_ipilimumab": {
+      "titel": "DocCheck Flexikon, Ipilimumab",
+      "url": "https://flexikon.doccheck.com/de/Ipilimumab"
+    },
+    "dc_atezolizumab": {
+      "titel": "DocCheck Flexikon, Atezolizumab",
+      "url": "https://flexikon.doccheck.com/de/Atezolizumab"
+    },
+    "dc_durvalumab": {
+      "titel": "DocCheck Flexikon, Durvalumab",
+      "url": "https://flexikon.doccheck.com/de/Durvalumab"
+    },
+    "dc_cemiplimab": {
+      "titel": "DocCheck Flexikon, Cemiplimab",
+      "url": "https://flexikon.doccheck.com/de/Cemiplimab"
+    },
+    "dc_dostarlimab": {
+      "titel": "DocCheck Flexikon, Dostarlimab",
+      "url": "https://flexikon.doccheck.com/de/Dostarlimab"
+    },
+    "dc_trastuzumab": {
+      "titel": "DocCheck Flexikon, Trastuzumab",
+      "url": "https://flexikon.doccheck.com/de/Trastuzumab"
+    },
+    "dc_pertuzumab": {
+      "titel": "DocCheck Flexikon, Pertuzumab",
+      "url": "https://flexikon.doccheck.com/de/Pertuzumab"
+    },
+    "dc_trastuzumab_emtansin": {
+      "titel": "DocCheck Flexikon, Trastuzumab-Emtansin",
+      "url": "https://flexikon.doccheck.com/de/Trastuzumab-Emtansin"
+    },
+    "dc_trastuzumab_deruxtecan": {
+      "titel": "DocCheck Flexikon, Trastuzumab-Deruxtecan",
+      "url": "https://flexikon.doccheck.com/de/Trastuzumab-Deruxtecan"
+    },
+    "dc_sacituzumab_govitecan": {
+      "titel": "DocCheck Flexikon, Sacituzumab-Govitecan",
+      "url": "https://flexikon.doccheck.com/de/Sacituzumab-Govitecan"
+    },
+    "dc_bevacizumab": {
+      "titel": "DocCheck Flexikon, Bevacizumab",
+      "url": "https://flexikon.doccheck.com/de/Bevacizumab"
+    },
+    "dc_cetuximab": {
+      "titel": "DocCheck Flexikon, Cetuximab",
+      "url": "https://flexikon.doccheck.com/de/Cetuximab"
+    },
+    "dc_panitumumab": {
+      "titel": "DocCheck Flexikon, Panitumumab",
+      "url": "https://flexikon.doccheck.com/de/Panitumumab"
+    },
+    "dc_ramucirumab": {
+      "titel": "DocCheck Flexikon, Ramucirumab",
+      "url": "https://flexikon.doccheck.com/de/Ramucirumab"
+    },
+    "dc_rituximab": {
+      "titel": "DocCheck Flexikon, Rituximab",
+      "url": "https://flexikon.doccheck.com/de/Rituximab"
+    },
+    "dc_obinutuzumab": {
+      "titel": "DocCheck Flexikon, Obinutuzumab",
+      "url": "https://flexikon.doccheck.com/de/Obinutuzumab"
+    },
+    "dc_daratumumab": {
+      "titel": "DocCheck Flexikon, Daratumumab",
+      "url": "https://flexikon.doccheck.com/de/Daratumumab"
+    },
+    "dc_polatuzumab_vedotin": {
+      "titel": "DocCheck Flexikon, Polatuzumab-Vedotin",
+      "url": "https://flexikon.doccheck.com/de/Polatuzumab-Vedotin"
+    },
+    "dc_brentuximab_vedotin": {
+      "titel": "DocCheck Flexikon, Brentuximab-Vedotin",
+      "url": "https://flexikon.doccheck.com/de/Brentuximab-Vedotin"
+    },
+    "dc_enfortumab_vedotin": {
+      "titel": "DocCheck Flexikon, Enfortumab-Vedotin",
+      "url": "https://flexikon.doccheck.com/de/Enfortumab-Vedotin"
+    },
+    "dc_palbociclib": {
+      "titel": "DocCheck Flexikon, Palbociclib",
+      "url": "https://flexikon.doccheck.com/de/Palbociclib"
+    },
+    "dc_ribociclib": {
+      "titel": "DocCheck Flexikon, Ribociclib",
+      "url": "https://flexikon.doccheck.com/de/Ribociclib"
+    },
+    "dc_abemaciclib": {
+      "titel": "DocCheck Flexikon, Abemaciclib",
+      "url": "https://flexikon.doccheck.com/de/Abemaciclib"
+    },
+    "dc_olaparib": {
+      "titel": "DocCheck Flexikon, Olaparib",
+      "url": "https://flexikon.doccheck.com/de/Olaparib"
+    },
+    "dc_osimertinib": {
+      "titel": "DocCheck Flexikon, Osimertinib",
+      "url": "https://flexikon.doccheck.com/de/Osimertinib"
+    },
+    "dc_alectinib": {
+      "titel": "DocCheck Flexikon, Alectinib",
+      "url": "https://flexikon.doccheck.com/de/Alectinib"
+    },
+    "dc_lorlatinib": {
+      "titel": "DocCheck Flexikon, Lorlatinib",
+      "url": "https://flexikon.doccheck.com/de/Lorlatinib"
+    },
+    "dc_sotorasib": {
+      "titel": "DocCheck Flexikon, Sotorasib",
+      "url": "https://flexikon.doccheck.com/de/Sotorasib"
+    },
+    "dc_imatinib": {
+      "titel": "DocCheck Flexikon, Imatinib",
+      "url": "https://flexikon.doccheck.com/de/Imatinib"
+    },
+    "dc_ibrutinib": {
+      "titel": "DocCheck Flexikon, Ibrutinib",
+      "url": "https://flexikon.doccheck.com/de/Ibrutinib"
+    },
+    "dc_acalabrutinib": {
+      "titel": "DocCheck Flexikon, Acalabrutinib",
+      "url": "https://flexikon.doccheck.com/de/Acalabrutinib"
+    },
+    "dc_venetoclax": {
+      "titel": "DocCheck Flexikon, Venetoclax",
+      "url": "https://flexikon.doccheck.com/de/Venetoclax"
+    },
+    "dc_lenalidomid": {
+      "titel": "DocCheck Flexikon, Lenalidomid",
+      "url": "https://flexikon.doccheck.com/de/Lenalidomid"
+    },
+    "dc_bortezomib": {
+      "titel": "DocCheck Flexikon, Bortezomib",
+      "url": "https://flexikon.doccheck.com/de/Bortezomib"
+    },
+    "dc_everolimus": {
+      "titel": "DocCheck Flexikon, Everolimus",
+      "url": "https://flexikon.doccheck.com/de/Everolimus"
+    },
+    "dc_sunitinib": {
+      "titel": "DocCheck Flexikon, Sunitinib",
+      "url": "https://flexikon.doccheck.com/de/Sunitinib"
+    },
+    "dc_cabozantinib": {
+      "titel": "DocCheck Flexikon, Cabozantinib",
+      "url": "https://flexikon.doccheck.com/de/Cabozantinib"
+    },
+    "dc_regorafenib": {
+      "titel": "DocCheck Flexikon, Regorafenib",
+      "url": "https://flexikon.doccheck.com/de/Regorafenib"
+    },
+    "dc_lenvatinib": {
+      "titel": "DocCheck Flexikon, Lenvatinib",
+      "url": "https://flexikon.doccheck.com/de/Lenvatinib"
+    },
+    "dc_sorafenib": {
+      "titel": "DocCheck Flexikon, Sorafenib",
+      "url": "https://flexikon.doccheck.com/de/Sorafenib"
+    },
+    "dc_tamoxifen": {
+      "titel": "DocCheck Flexikon, Tamoxifen",
+      "url": "https://flexikon.doccheck.com/de/Tamoxifen"
+    },
+    "dc_aromatasehemmer": {
+      "titel": "DocCheck Flexikon, Aromatasehemmer",
+      "url": "https://flexikon.doccheck.com/de/Aromatasehemmer"
+    },
+    "dc_letrozol": {
+      "titel": "DocCheck Flexikon, Letrozol",
+      "url": "https://flexikon.doccheck.com/de/Letrozol"
+    },
+    "dc_anastrozol": {
+      "titel": "DocCheck Flexikon, Anastrozol",
+      "url": "https://flexikon.doccheck.com/de/Anastrozol"
+    },
+    "dc_exemestan": {
+      "titel": "DocCheck Flexikon, Exemestan",
+      "url": "https://flexikon.doccheck.com/de/Exemestan"
+    },
+    "dc_fulvestrant": {
+      "titel": "DocCheck Flexikon, Fulvestrant",
+      "url": "https://flexikon.doccheck.com/de/Fulvestrant"
+    },
+    "dc_gnrh_analogon": {
+      "titel": "DocCheck Flexikon, GnRH-Analogon",
+      "url": "https://flexikon.doccheck.com/de/GnRH-Analogon"
+    },
+    "dc_leuprorelin": {
+      "titel": "DocCheck Flexikon, Leuprorelin",
+      "url": "https://flexikon.doccheck.com/de/Leuprorelin"
+    },
+    "dc_goserelin": {
+      "titel": "DocCheck Flexikon, Goserelin",
+      "url": "https://flexikon.doccheck.com/de/Goserelin"
+    },
+    "dc_degarelix": {
+      "titel": "DocCheck Flexikon, Degarelix",
+      "url": "https://flexikon.doccheck.com/de/Degarelix"
+    },
+    "dc_abirateron": {
+      "titel": "DocCheck Flexikon, Abirateron",
+      "url": "https://flexikon.doccheck.com/de/Abirateron"
+    },
+    "dc_enzalutamid": {
+      "titel": "DocCheck Flexikon, Enzalutamid",
+      "url": "https://flexikon.doccheck.com/de/Enzalutamid"
+    },
+    "dc_apalutamid": {
+      "titel": "DocCheck Flexikon, Apalutamid",
+      "url": "https://flexikon.doccheck.com/de/Apalutamid"
+    },
+    "dc_darolutamid": {
+      "titel": "DocCheck Flexikon, Darolutamid",
+      "url": "https://flexikon.doccheck.com/de/Darolutamid"
+    },
+    "dc_bicalutamid": {
+      "titel": "DocCheck Flexikon, Bicalutamid",
+      "url": "https://flexikon.doccheck.com/de/Bicalutamid"
+    },
+    "dc_bisphosphonat": {
+      "titel": "DocCheck Flexikon, Bisphosphonat",
+      "url": "https://flexikon.doccheck.com/de/Bisphosphonat"
+    },
+    "dc_zoledronsaeure": {
+      "titel": "DocCheck Flexikon, Zoledronsäure",
+      "url": "https://flexikon.doccheck.com/de/Zoledrons%C3%A4ure"
+    },
+    "dc_ibandronsaeure": {
+      "titel": "DocCheck Flexikon, Ibandronsäure",
+      "url": "https://flexikon.doccheck.com/de/Ibandrons%C3%A4ure"
+    },
+    "dc_denosumab": {
+      "titel": "DocCheck Flexikon, Denosumab",
+      "url": "https://flexikon.doccheck.com/de/Denosumab"
+    },
+    "dc_hyperkalzaemie": {
+      "titel": "DocCheck Flexikon, Hyperkalzämie",
+      "url": "https://flexikon.doccheck.com/de/Hyperkalz%C3%A4mie"
+    },
+    "kid_nebenwirkungen_bei_krebs_uebelkeit_und_erbrechen": {
+      "titel": "Krebsinformationsdienst (DKFZ), Übelkeit und Erbrechen während der Krebstherapie | DKFZ",
+      "url": "https://www.krebsinformationsdienst.de/nebenwirkungen-bei-krebs/uebelkeit-und-erbrechen"
+    },
+    "dc_antiemetikum": {
+      "titel": "DocCheck Flexikon, Antiemetikum",
+      "url": "https://flexikon.doccheck.com/de/Antiemetikum"
+    },
+    "dc_ondansetron": {
+      "titel": "DocCheck Flexikon, Ondansetron",
+      "url": "https://flexikon.doccheck.com/de/Ondansetron"
+    },
+    "dc_granisetron": {
+      "titel": "DocCheck Flexikon, Granisetron",
+      "url": "https://flexikon.doccheck.com/de/Granisetron"
+    },
+    "dc_palonosetron": {
+      "titel": "DocCheck Flexikon, Palonosetron",
+      "url": "https://flexikon.doccheck.com/de/Palonosetron"
+    },
+    "dc_aprepitant": {
+      "titel": "DocCheck Flexikon, Aprepitant",
+      "url": "https://flexikon.doccheck.com/de/Aprepitant"
+    },
+    "dc_dexamethason": {
+      "titel": "DocCheck Flexikon, Dexamethason",
+      "url": "https://flexikon.doccheck.com/de/Dexamethason"
+    },
+    "dc_metoclopramid": {
+      "titel": "DocCheck Flexikon, Metoclopramid",
+      "url": "https://flexikon.doccheck.com/de/Metoclopramid"
+    },
+    "dc_neutropenie": {
+      "titel": "DocCheck Flexikon, Neutropenie",
+      "url": "https://flexikon.doccheck.com/de/Neutropenie"
+    },
+    "dc_febrile_neutropenie": {
+      "titel": "DocCheck Flexikon, Febrile Neutropenie",
+      "url": "https://flexikon.doccheck.com/de/Febrile_Neutropenie"
+    },
+    "dc_nadir": {
+      "titel": "DocCheck Flexikon, Nadir",
+      "url": "https://flexikon.doccheck.com/de/Nadir"
+    },
+    "dc_g_csf": {
+      "titel": "DocCheck Flexikon, G-CSF",
+      "url": "https://flexikon.doccheck.com/de/G-CSF"
+    },
+    "dc_filgrastim": {
+      "titel": "DocCheck Flexikon, Filgrastim",
+      "url": "https://flexikon.doccheck.com/de/Filgrastim"
+    },
+    "dc_pegfilgrastim": {
+      "titel": "DocCheck Flexikon, Pegfilgrastim",
+      "url": "https://flexikon.doccheck.com/de/Pegfilgrastim"
+    },
+    "kid_nebenwirkungen_bei_krebs_anaemie": {
+      "titel": "Krebsinformationsdienst (DKFZ), Anämie bei Krebs | DKFZ",
+      "url": "https://www.krebsinformationsdienst.de/nebenwirkungen-bei-krebs/anaemie"
+    },
+    "dc_erythropoetin": {
+      "titel": "DocCheck Flexikon, Erythropoetin",
+      "url": "https://flexikon.doccheck.com/de/Erythropoetin"
+    },
+    "dc_thrombozytopenie": {
+      "titel": "DocCheck Flexikon, Thrombozytopenie",
+      "url": "https://flexikon.doccheck.com/de/Thrombozytopenie"
+    },
+    "dc_bluttransfusion": {
+      "titel": "DocCheck Flexikon, Transfusion",
+      "url": "https://flexikon.doccheck.com/de/Bluttransfusion"
+    },
+    "dc_mukositis": {
+      "titel": "DocCheck Flexikon, Mukositis",
+      "url": "https://flexikon.doccheck.com/de/Mukositis"
+    },
+    "kid_nebenwirkungen_bei_krebs_schleimhautentzuendungen": {
+      "titel": "Krebsinformationsdienst (DKFZ), Was hilft gegen Schleimhautentzündung bei Krebs? | DKFZ",
+      "url": "https://www.krebsinformationsdienst.de/nebenwirkungen-bei-krebs/schleimhautentzuendungen"
+    },
+    "kid_nebenwirkungen_bei_krebs_durchfall": {
+      "titel": "Krebsinformationsdienst (DKFZ), Durchfall: Nebenwirkung bei Krebs | DKFZ",
+      "url": "https://www.krebsinformationsdienst.de/nebenwirkungen-bei-krebs/durchfall"
+    },
+    "kid_nebenwirkungen_bei_krebs_verstopfung": {
+      "titel": "Krebsinformationsdienst (DKFZ), Verstopfung bei Krebs: Was tun? | DKFZ",
+      "url": "https://www.krebsinformationsdienst.de/nebenwirkungen-bei-krebs/verstopfung"
+    },
+    "dc_alopezie": {
+      "titel": "DocCheck Flexikon, Alopezie",
+      "url": "https://flexikon.doccheck.com/de/Alopezie"
+    },
+    "kid_nebenwirkungen_bei_krebs_haarausfall": {
+      "titel": "Krebsinformationsdienst (DKFZ), Haarausfall bei Chemo- und anderen Krebstherapien | DKFZ",
+      "url": "https://www.krebsinformationsdienst.de/nebenwirkungen-bei-krebs/haarausfall"
+    },
+    "kid_nebenwirkungen_bei_krebs_neuropathie": {
+      "titel": "Krebsinformationsdienst (DKFZ), Neuropathie | DKFZ",
+      "url": "https://www.krebsinformationsdienst.de/nebenwirkungen-bei-krebs/neuropathie"
+    },
+    "dc_hand_fuss_syndrom": {
+      "titel": "DocCheck Flexikon, Hand-Fuß-Syndrom",
+      "url": "https://flexikon.doccheck.com/de/Hand-Fu%C3%9F-Syndrom"
+    },
+    "kid_nebenwirkungen_bei_krebs_hautprobleme": {
+      "titel": "Krebsinformationsdienst (DKFZ), Nebenwirkungen an der Haut durch Therapien gegen Krebs | DKFZ",
+      "url": "https://www.krebsinformationsdienst.de/nebenwirkungen-bei-krebs/hautprobleme"
+    },
+    "dc_fatigue": {
+      "titel": "DocCheck Flexikon, Fatigue",
+      "url": "https://flexikon.doccheck.com/de/Fatigue"
+    },
+    "dc_kachexie": {
+      "titel": "DocCheck Flexikon, Kachexie",
+      "url": "https://flexikon.doccheck.com/de/Kachexie"
+    },
+    "kid_ernaehrung_bei_krebs_einfluss_der_erkrankung": {
+      "titel": "Krebsinformationsdienst (DKFZ), Ernährung bei verschiedenen Krebsarten | DKFZ",
+      "url": "https://www.krebsinformationsdienst.de/ernaehrung-bei-krebs/einfluss-der-erkrankung"
+    },
+    "kid_ernaehrung_bei_krebs_ernaehrungsberatung_und_ernaehrungstherapien": {
+      "titel": "Krebsinformationsdienst (DKFZ), Mangelernährung und Ernährungstherapie bei Krebs | DKFZ",
+      "url": "https://www.krebsinformationsdienst.de/ernaehrung-bei-krebs/ernaehrungsberatung-und-ernaehrungstherapien"
+    },
+    "kid_nebenwirkungen_bei_krebs_mundtrockenheit": {
+      "titel": "Krebsinformationsdienst (DKFZ), Trockener Mund bei Krebs | DKFZ",
+      "url": "https://www.krebsinformationsdienst.de/nebenwirkungen-bei-krebs/mundtrockenheit"
+    },
+    "kid_nebenwirkungen_bei_krebs_fieber": {
+      "titel": "Krebsinformationsdienst (DKFZ), Fieber bei Krebs: Nicht immer nur durch Infektion | DKFZ",
+      "url": "https://www.krebsinformationsdienst.de/nebenwirkungen-bei-krebs/fieber"
+    },
+    "kid_nebenwirkungen_bei_krebs_entzuendung_und_infektion": {
+      "titel": "Krebsinformationsdienst (DKFZ), Entzündungen und Infektionen bei Krebs | DKFZ",
+      "url": "https://www.krebsinformationsdienst.de/nebenwirkungen-bei-krebs/entzuendung-und-infektion"
+    },
+    "dc_lymphoedem": {
+      "titel": "DocCheck Flexikon, Lymphödem",
+      "url": "https://flexikon.doccheck.com/de/Lymph%C3%B6dem"
+    },
+    "kid_nebenwirkungen_bei_krebs_lymphoedem": {
+      "titel": "Krebsinformationsdienst (DKFZ), Lymphödem bei Krebs: Ursachen, Symptome, Behandlung | DKFZ",
+      "url": "https://www.krebsinformationsdienst.de/nebenwirkungen-bei-krebs/lymphoedem"
+    },
+    "kid_nebenwirkungen_bei_krebs_lymphoedem_behandlung": {
+      "titel": "Krebsinformationsdienst (DKFZ), Lymphödem bei Krebs: Therapie | DKFZ",
+      "url": "https://www.krebsinformationsdienst.de/nebenwirkungen-bei-krebs/lymphoedem/behandlung"
+    },
+    "dc_tumorlysesyndrom": {
+      "titel": "DocCheck Flexikon, Tumorlyse-Syndrom",
+      "url": "https://flexikon.doccheck.com/de/Tumorlysesyndrom"
+    },
+    "dc_pneumonitis": {
+      "titel": "DocCheck Flexikon, Pneumonitis",
+      "url": "https://flexikon.doccheck.com/de/Pneumonitis"
+    },
+    "dc_kardiotoxizitaet": {
+      "titel": "DocCheck Flexikon, Kardiotoxisch",
+      "url": "https://flexikon.doccheck.com/de/Kardiotoxizit%C3%A4t"
+    },
+    "dc_tiefe_beinvenenthrombose": {
+      "titel": "DocCheck Flexikon, Tiefe Venenthrombose",
+      "url": "https://flexikon.doccheck.com/de/Tiefe_Beinvenenthrombose"
+    },
+    "dc_niedermolekulares_heparin": {
+      "titel": "DocCheck Flexikon, Niedermolekulares Heparin",
+      "url": "https://flexikon.doccheck.com/de/Niedermolekulares_Heparin"
+    },
+    "kid_kinderwunsch": {
+      "titel": "Krebsinformationsdienst (DKFZ), Kinderwunsch nach Krebs | DKFZ",
+      "url": "https://www.krebsinformationsdienst.de/kinderwunsch"
+    },
+    "kid_spaetfolgen_und_langzeitueberleben": {
+      "titel": "Krebsinformationsdienst (DKFZ), Krebs überleben: Umgang mit Spätfolgen und Nebenwirkungen | DKFZ",
+      "url": "https://www.krebsinformationsdienst.de/spaetfolgen-und-langzeitueberleben"
+    },
+    "kid_rechte_rehabilitation": {
+      "titel": "Krebsinformationsdienst (DKFZ), Reha nach Krebs: Was hilft beim Gesundwerden? | DKFZ",
+      "url": "https://www.krebsinformationsdienst.de/rechte/rehabilitation"
+    },
+    "dc_who_stufenschema": {
+      "titel": "DocCheck Flexikon, WHO-Stufenschema",
+      "url": "https://flexikon.doccheck.com/de/WHO-Stufenschema"
+    },
+    "dc_durchbruchschmerz": {
+      "titel": "DocCheck Flexikon, Durchbruchschmerzen",
+      "url": "https://flexikon.doccheck.com/de/Durchbruchschmerz"
+    },
+    "dc_opioid": {
+      "titel": "DocCheck Flexikon, Opioid",
+      "url": "https://flexikon.doccheck.com/de/Opioid"
+    },
+    "dc_morphin": {
+      "titel": "DocCheck Flexikon, Morphin",
+      "url": "https://flexikon.doccheck.com/de/Morphin"
+    },
+    "dc_oxycodon": {
+      "titel": "DocCheck Flexikon, Oxycodon",
+      "url": "https://flexikon.doccheck.com/de/Oxycodon"
+    },
+    "dc_hydromorphon": {
+      "titel": "DocCheck Flexikon, Hydromorphon",
+      "url": "https://flexikon.doccheck.com/de/Hydromorphon"
+    },
+    "dc_fentanyl": {
+      "titel": "DocCheck Flexikon, Fentanyl",
+      "url": "https://flexikon.doccheck.com/de/Fentanyl"
+    },
+    "dc_tapentadol": {
+      "titel": "DocCheck Flexikon, Tapentadol",
+      "url": "https://flexikon.doccheck.com/de/Tapentadol"
+    },
+    "dc_metamizol": {
+      "titel": "DocCheck Flexikon, Metamizol",
+      "url": "https://flexikon.doccheck.com/de/Metamizol"
+    },
+    "dc_pregabalin": {
+      "titel": "DocCheck Flexikon, Pregabalin",
+      "url": "https://flexikon.doccheck.com/de/Pregabalin"
+    },
+    "dc_dyspnoe": {
+      "titel": "DocCheck Flexikon, Dyspnoe",
+      "url": "https://flexikon.doccheck.com/de/Dyspnoe"
+    },
+    "dc_sapv": {
+      "titel": "DocCheck Flexikon, Spezialisierte ambulante Palliativversorgung",
+      "url": "https://flexikon.doccheck.com/de/SAPV"
+    },
+    "dc_hospiz": {
+      "titel": "DocCheck Flexikon, Hospiz",
+      "url": "https://flexikon.doccheck.com/de/Hospiz"
+    },
+    "gb_wege_im_gesundheitswesen_erwachsenenleben_alter_palliativ_und_hospizversorgung_versorgung_im_hospiz": {
+      "titel": "gesund.bund.de, Versorgung im Hospiz",
+      "url": "https://gesund.bund.de/wege-im-gesundheitswesen/erwachsenenleben/alter/palliativ-und-hospizversorgung/versorgung-im-hospiz"
+    },
+    "kid_rechte_patientenverfuegung": {
+      "titel": "Krebsinformationsdienst (DKFZ), Krebs: Patientenverfügung, Vorsorgevollmacht & Co. | DKFZ",
+      "url": "https://www.krebsinformationsdienst.de/rechte/patientenverfuegung"
+    },
+    "dc_psychoonkologie": {
+      "titel": "DocCheck Flexikon, Psychoonkologie",
+      "url": "https://flexikon.doccheck.com/de/Psychoonkologie"
+    },
+    "kid_krebsberatungsstellen": {
+      "titel": "Krebsinformationsdienst (DKFZ), Krebsberatungsstellen: Adressen | DKFZ",
+      "url": "https://www.krebsinformationsdienst.de/krebsberatungsstellen"
+    },
+    "kid_rechte_anlaufstellen_sozialrecht": {
+      "titel": "Krebsinformationsdienst (DKFZ), Sozialrecht und Krebs: Wer ist wofür zuständig? | DKFZ",
+      "url": "https://www.krebsinformationsdienst.de/rechte/anlaufstellen-sozialrecht"
+    },
+    "dc_lymphknoten": {
+      "titel": "DocCheck Flexikon, Lymphknoten",
+      "url": "https://flexikon.doccheck.com/de/Lymphknoten"
+    },
+    "dc_knochenmark": {
+      "titel": "DocCheck Flexikon, Knochenmark",
+      "url": "https://flexikon.doccheck.com/de/Knochenmark"
+    },
+    "kid_nebenwirkungen_bei_krebs_lymphoedem_so_funktioniert_das_lymphsystem": {
+      "titel": "Krebsinformationsdienst (DKFZ), Wie entsteht ein Lymphödem bei Krebs? | DKFZ",
+      "url": "https://www.krebsinformationsdienst.de/nebenwirkungen-bei-krebs/lymphoedem/so-funktioniert-das-lymphsystem"
+    },
+    "dc_mamma": {
+      "titel": "DocCheck Flexikon, Mamma",
+      "url": "https://flexikon.doccheck.com/de/Mamma"
+    },
+    "kid_brustkrebs_anatomie_tumorbiologie": {
+      "titel": "Krebsinformationsdienst (DKFZ), Brustkrebs: Verlauf und Prognose | DKFZ",
+      "url": "https://www.krebsinformationsdienst.de/brustkrebs/anatomie-tumorbiologie"
+    },
+    "dc_prostata": {
+      "titel": "DocCheck Flexikon, Prostata",
+      "url": "https://flexikon.doccheck.com/de/Prostata"
+    },
+    "dc_lunge": {
+      "titel": "DocCheck Flexikon, Lunge",
+      "url": "https://flexikon.doccheck.com/de/Lunge"
+    },
+    "dc_kolon": {
+      "titel": "DocCheck Flexikon, Colon",
+      "url": "https://flexikon.doccheck.com/de/Kolon"
+    },
+    "kid_krebsentstehung": {
+      "titel": "Krebsinformationsdienst (DKFZ), Wie entsteht Krebs? | DKFZ",
+      "url": "https://www.krebsinformationsdienst.de/krebsentstehung"
+    },
+    "dc_karzinogenese": {
+      "titel": "DocCheck Flexikon, Onkogenese",
+      "url": "https://flexikon.doccheck.com/de/Karzinogenese"
+    },
+    "dc_mitose": {
+      "titel": "DocCheck Flexikon, Mitose",
+      "url": "https://flexikon.doccheck.com/de/Mitose"
+    },
+    "dc_apoptose": {
+      "titel": "DocCheck Flexikon, Apoptose",
+      "url": "https://flexikon.doccheck.com/de/Apoptose"
+    },
+    "dc_angiogenese": {
+      "titel": "DocCheck Flexikon, Angiogenese",
+      "url": "https://flexikon.doccheck.com/de/Angiogenese"
+    },
+    "dc_onkogen": {
+      "titel": "DocCheck Flexikon, Onkogen",
+      "url": "https://flexikon.doccheck.com/de/Onkogen"
+    },
+    "dc_tumorsuppressorgen": {
+      "titel": "DocCheck Flexikon, Tumorsuppressorgen",
+      "url": "https://flexikon.doccheck.com/de/Tumorsuppressorgen"
+    },
+    "kid_krebs_vorbeugen_krebs_vererbbar_und_gentest": {
+      "titel": "Krebsinformationsdienst (DKFZ), Erblicher Krebs | DKFZ",
+      "url": "https://www.krebsinformationsdienst.de/krebs-vorbeugen/krebs-vererbbar-und-gentest"
+    },
+    "kid_krebsvorsorge_und_krebsfrueherkennung": {
+      "titel": "Krebsinformationsdienst (DKFZ), Krebsvorsorge und Krebsfrüherkennung | DKFZ",
+      "url": "https://www.krebsinformationsdienst.de/krebsvorsorge-und-krebsfrueherkennung"
+    },
+    "gb_krebsfrueherkennung": {
+      "titel": "gesund.bund.de, Informationen zu Krebsfrüherkennung",
+      "url": "https://gesund.bund.de/krebsfrueherkennung"
+    },
+    "dc_verdachtsdiagnose": {
+      "titel": "DocCheck Flexikon, Verdachtsdiagnose",
+      "url": "https://flexikon.doccheck.com/de/Verdachtsdiagnose"
+    },
+    "dc_zustand_nach": {
+      "titel": "DocCheck Flexikon, Zustand nach",
+      "url": "https://flexikon.doccheck.com/de/Zustand_nach"
+    },
+    "dc_erstdiagnose": {
+      "titel": "DocCheck Flexikon, Erstdiagnose",
+      "url": "https://flexikon.doccheck.com/de/Erstdiagnose"
+    },
+    "dc_allgemeinzustand": {
+      "titel": "DocCheck Flexikon, Allgemeinzustand",
+      "url": "https://flexikon.doccheck.com/de/Allgemeinzustand"
+    },
+    "dc_b_symptomatik": {
+      "titel": "DocCheck Flexikon, B-Symptomatik",
+      "url": "https://flexikon.doccheck.com/de/B-Symptomatik"
+    }
+  },
+  "bereiche": {
+    "erst": "Erstvorstellung und Tumorboard",
+    "therapie": "Therapie",
+    "diag": "Diagnostik und Staging",
+    "nach": "Nachsorge",
+    "supp": "Supportiv und Palliativ",
+    "tumor": "Tumorarten",
+    "klass": "Stadien, Klassifikation und Befund",
+    "schema": "Therapieschemata",
+    "med": "Medikamente"
+  },
+  "eintraege": [
+    {
+      "b": "Onkologisches Erstgespräch",
+      "k": "behandlung",
+      "r": [
+        "erst"
+      ],
+      "u": [
+        "Erstvorstellung"
+      ],
+      "q": [
+        "kid_diagnose_krebs_erste_schritte",
+        "katalog"
+      ]
+    },
+    {
+      "b": "Zweitmeinung",
+      "k": "behandlung",
+      "r": [
+        "erst"
+      ],
+      "u": [
+        "zweite Meinung"
+      ],
+      "q": [
+        "kid_diagnose_krebs_erste_schritte",
+        "katalog"
+      ]
+    },
+    {
+      "b": "Tumorboard-Vorstellung",
+      "k": "behandlung",
+      "r": [
+        "erst"
+      ],
+      "u": [
+        "Tumorboard",
+        "Tumorkonferenz"
+      ],
+      "q": [
+        "dc_tumorboard",
+        "katalog"
+      ]
+    },
+    {
+      "b": "Chemotherapie-Sitzung",
+      "k": "behandlung",
+      "r": [
+        "therapie"
+      ],
+      "u": [
+        "Chemo",
+        "Chemotherapie",
+        "Zyklus"
+      ],
+      "q": [
+        "kid_chemotherapie",
+        "kid_chemotherapie_ablauf",
+        "katalog"
+      ]
+    },
+    {
+      "b": "Immuntherapie-Sitzung",
+      "k": "behandlung",
+      "r": [
+        "therapie"
+      ],
+      "u": [
+        "Immuntherapie",
+        "Checkpoint-Therapie"
+      ],
+      "q": [
+        "kid_immuntherapie",
+        "katalog"
+      ]
+    },
+    {
+      "b": "Antikörpertherapie-Sitzung",
+      "k": "behandlung",
+      "r": [
+        "therapie"
+      ],
+      "u": [
+        "Antikörpertherapie",
+        "Antikörper"
+      ],
+      "q": [
+        "kid_antikoerpertherapie",
+        "katalog"
+      ]
+    },
+    {
+      "b": "Port-Anlage",
+      "k": "behandlung",
+      "r": [
+        "therapie"
+      ],
+      "u": [
+        "Port legen",
+        "Portimplantation"
+      ],
+      "q": [
+        "kid_chemotherapie_portsysteme",
+        "katalog"
+      ]
+    },
+    {
+      "b": "Port-Spülung",
+      "k": "behandlung",
+      "r": [
+        "therapie"
+      ],
+      "u": [
+        "Port spülen"
+      ],
+      "q": [
+        "kid_chemotherapie_portsysteme",
+        "katalog"
+      ]
+    },
+    {
+      "b": "Bisphosphonat-Infusion",
+      "k": "behandlung",
+      "r": [
+        "therapie",
+        "supp"
+      ],
+      "u": [
+        "knochenstabilisierende Therapie"
+      ],
+      "q": [
+        "kid_knochen_stabilisierende_therapie",
+        "katalog"
+      ]
+    },
+    {
+      "b": "Staging-Termin",
+      "k": "diagnostik",
+      "r": [
+        "diag"
+      ],
+      "u": [
+        "Staging",
+        "Ausbreitungsdiagnostik",
+        "Stadieneinteilung"
+      ],
+      "q": [
+        "kid_darmkrebs_befunde_staging",
+        "katalog"
+      ]
+    },
+    {
+      "b": "Biopsie-Beratung",
+      "k": "diagnostik",
+      "r": [
+        "diag"
+      ],
+      "u": [
+        "Biopsie",
+        "Gewebeprobe"
+      ],
+      "q": [
+        "kid_untersuchungen_bei_krebs_biopsie",
+        "katalog"
+      ]
+    },
+    {
+      "b": "PET-CT-Vorbesprechung",
+      "k": "diagnostik",
+      "r": [
+        "diag"
+      ],
+      "u": [
+        "PET-CT",
+        "PET"
+      ],
+      "a": [
+        "PET-CT"
+      ],
+      "q": [
+        "kid_untersuchungen_bei_krebs_positronenemissionstomographie_und_pet_ct",
+        "katalog"
+      ]
+    },
+    {
+      "b": "Mamma-CA-Nachsorge",
+      "k": "behandlung",
+      "r": [
+        "nach"
+      ],
+      "u": [
+        "Brustkrebsnachsorge",
+        "Mamma-Ca-Nachsorge"
+      ],
+      "a": [
+        "Mamma-CA"
+      ],
+      "q": [
+        "llo_mamma",
+        "katalog"
+      ]
+    },
+    {
+      "b": "Kolon-CA-Nachsorge",
+      "k": "behandlung",
+      "r": [
+        "nach"
+      ],
+      "u": [
+        "Darmkrebsnachsorge",
+        "Kolon-Ca-Nachsorge"
+      ],
+      "a": [
+        "Kolon-CA"
+      ],
+      "q": [
+        "kid_darmkrebs_nachsorge_und_reha",
+        "katalog"
+      ]
+    },
+    {
+      "b": "Lungen-CA-Nachsorge",
+      "k": "behandlung",
+      "r": [
+        "nach"
+      ],
+      "u": [
+        "Lungenkrebsnachsorge"
+      ],
+      "a": [
+        "Lungen-CA"
+      ],
+      "q": [
+        "kid_lungenkrebs_nachsorge_und_reha",
+        "katalog"
+      ]
+    },
+    {
+      "b": "Prostata-CA-Nachsorge",
+      "k": "behandlung",
+      "r": [
+        "nach"
+      ],
+      "u": [
+        "Prostatakrebsnachsorge"
+      ],
+      "a": [
+        "Prostata-CA"
+      ],
+      "q": [
+        "kid_prostatakrebs_nachsorge_und_reha",
+        "katalog"
+      ]
+    },
+    {
+      "b": "Tumornachsorge allgemein",
+      "k": "behandlung",
+      "r": [
+        "nach"
+      ],
+      "u": [
+        "Nachsorge",
+        "Krebsnachsorge"
+      ],
+      "q": [
+        "kid_nachsorge",
+        "katalog"
+      ]
+    },
+    {
+      "b": "Tumormarker-Kontrolle",
+      "k": "diagnostik",
+      "r": [
+        "nach",
+        "diag"
+      ],
+      "u": [
+        "Tumormarker"
+      ],
+      "q": [
+        "kid_untersuchungen_bei_krebs_molekulare_diagnostik_biomarker_und_tumormarker_anwendung",
+        "katalog"
+      ]
+    },
+    {
+      "b": "Schmerz-Konsil",
+      "k": "behandlung",
+      "r": [
+        "supp"
+      ],
+      "u": [
+        "Schmerzsprechstunde",
+        "Tumorschmerz"
+      ],
+      "q": [
+        "kid_nebenwirkungen_bei_krebs_schmerzen",
+        "katalog"
+      ]
+    },
+    {
+      "b": "Fatigue-Konsil",
+      "k": "behandlung",
+      "r": [
+        "supp"
+      ],
+      "u": [
+        "Fatigue",
+        "Erschöpfung"
+      ],
+      "q": [
+        "kid_nebenwirkungen_bei_krebs_fatigue",
+        "katalog"
+      ]
+    },
+    {
+      "b": "Psychoonkologische Beratung",
+      "k": "behandlung",
+      "r": [
+        "supp"
+      ],
+      "u": [
+        "Psychoonkologie",
+        "psychoonkologische Betreuung"
+      ],
+      "q": [
+        "kid_krebs_und_psyche_psychoonkologie",
+        "llo_psycho",
+        "katalog"
+      ]
+    },
+    {
+      "b": "Palliative Beratung",
+      "k": "behandlung",
+      "r": [
+        "supp"
+      ],
+      "u": [
+        "Palliativversorgung",
+        "Palliativmedizin"
+      ],
+      "q": [
+        "llo_pall",
+        "kid_adressen_und_links_palliativmedizin",
+        "katalog"
+      ]
+    },
+    {
+      "b": "Malignom",
+      "k": "erkrankung",
+      "r": [
+        "tumor"
+      ],
+      "u": [
+        "Krebs",
+        "bösartiger Tumor",
+        "Krebserkrankung"
+      ],
+      "q": [
+        "dc_malignom",
+        "kid_was_ist_krebs"
+      ]
+    },
+    {
+      "b": "Tumor",
+      "k": "befund",
+      "r": [
+        "tumor"
+      ],
+      "u": [
+        "Geschwulst",
+        "Raumforderung"
+      ],
+      "q": [
+        "dc_tumor"
+      ]
+    },
+    {
+      "b": "Karzinom",
+      "k": "erkrankung",
+      "r": [
+        "tumor"
+      ],
+      "u": [
+        "Krebs"
+      ],
+      "a": [
+        "CA",
+        "Ca"
+      ],
+      "q": [
+        "dc_karzinom"
+      ]
+    },
+    {
+      "b": "Sarkom",
+      "k": "erkrankung",
+      "r": [
+        "tumor"
+      ],
+      "u": [
+        "Weichteilsarkom"
+      ],
+      "q": [
+        "dc_sarkom",
+        "kid_sarkome"
+      ]
+    },
+    {
+      "b": "Metastase",
+      "k": "befund",
+      "r": [
+        "tumor",
+        "klass"
+      ],
+      "u": [
+        "Tochtergeschwulst",
+        "Absiedlung",
+        "Streuung",
+        "Metastasen"
+      ],
+      "a": [
+        "Filia"
+      ],
+      "q": [
+        "dc_metastase",
+        "kid_metastasen"
+      ]
+    },
+    {
+      "b": "Lebermetastasen",
+      "k": "befund",
+      "r": [
+        "tumor"
+      ],
+      "q": [
+        "kid_lebermetastasen"
+      ]
+    },
+    {
+      "b": "Knochenmetastasen",
+      "k": "befund",
+      "r": [
+        "tumor"
+      ],
+      "u": [
+        "ossäre Metastasen"
+      ],
+      "q": [
+        "kid_knochenmetastasen"
+      ]
+    },
+    {
+      "b": "Hirnmetastasen",
+      "k": "befund",
+      "r": [
+        "tumor"
+      ],
+      "u": [
+        "zerebrale Metastasen"
+      ],
+      "q": [
+        "kid_hirnmetastasen"
+      ]
+    },
+    {
+      "b": "Lymphknotenmetastase",
+      "k": "befund",
+      "r": [
+        "tumor",
+        "klass"
+      ],
+      "q": [
+        "dc_lymphknotenmetastase"
+      ]
+    },
+    {
+      "b": "Rezidiv",
+      "k": "befund",
+      "r": [
+        "klass",
+        "nach"
+      ],
+      "u": [
+        "Rückfall",
+        "Wiederauftreten"
+      ],
+      "q": [
+        "dc_rezidiv"
+      ]
+    },
+    {
+      "b": "Lokalrezidiv",
+      "k": "befund",
+      "r": [
+        "klass",
+        "nach"
+      ],
+      "q": [
+        "dc_lokalrezidiv"
+      ]
+    },
+    {
+      "b": "Progress",
+      "k": "befund",
+      "r": [
+        "klass"
+      ],
+      "u": [
+        "Fortschreiten",
+        "Progression"
+      ],
+      "q": [
+        "dc_progression"
+      ]
+    },
+    {
+      "b": "Remission",
+      "k": "befund",
+      "r": [
+        "klass"
+      ],
+      "u": [
+        "Rückbildung"
+      ],
+      "a": [
+        "CR",
+        "PR"
+      ],
+      "q": [
+        "dc_remission"
+      ]
+    },
+    {
+      "b": "Komplette Remission",
+      "k": "befund",
+      "r": [
+        "klass"
+      ],
+      "u": [
+        "Vollremission"
+      ],
+      "a": [
+        "CR"
+      ],
+      "q": [
+        "dc_remission",
+        "llo_lunge"
+      ]
+    },
+    {
+      "b": "Partielle Remission",
+      "k": "befund",
+      "r": [
+        "klass"
+      ],
+      "u": [
+        "Teilremission"
+      ],
+      "a": [
+        "PR"
+      ],
+      "q": [
+        "dc_remission",
+        "llo_lunge"
+      ]
+    },
+    {
+      "b": "Stable Disease",
+      "k": "befund",
+      "r": [
+        "klass"
+      ],
+      "u": [
+        "stabile Erkrankung"
+      ],
+      "a": [
+        "SD"
+      ],
+      "q": [
+        "llo_lunge",
+        "onk_nsclc"
+      ]
+    },
+    {
+      "b": "Progressive Disease",
+      "k": "befund",
+      "r": [
+        "klass"
+      ],
+      "u": [
+        "fortschreitende Erkrankung"
+      ],
+      "a": [
+        "PD"
+      ],
+      "q": [
+        "llo_lunge",
+        "onk_nsclc"
+      ]
+    },
+    {
+      "b": "RECIST",
+      "k": "befund",
+      "r": [
+        "klass",
+        "diag"
+      ],
+      "u": [
+        "Response Evaluation Criteria in Solid Tumors"
+      ],
+      "a": [
+        "RECIST 1.1"
+      ],
+      "q": [
+        "llo_lunge",
+        "onk_nsclc"
+      ]
+    },
+    {
+      "b": "Kurative Therapie",
+      "k": "behandlung",
+      "r": [
+        "therapie"
+      ],
+      "u": [
+        "kurativ"
+      ],
+      "q": [
+        "dc_kurativ"
+      ]
+    },
+    {
+      "b": "Palliative Therapie",
+      "k": "behandlung",
+      "r": [
+        "therapie",
+        "supp"
+      ],
+      "u": [
+        "palliativ",
+        "lindernde Behandlung"
+      ],
+      "q": [
+        "dc_palliative_therapie",
+        "llo_pall"
+      ]
+    },
+    {
+      "b": "Adjuvante Therapie",
+      "k": "behandlung",
+      "r": [
+        "therapie"
+      ],
+      "u": [
+        "adjuvant"
+      ],
+      "q": [
+        "dc_adjuvante_therapie"
+      ]
+    },
+    {
+      "b": "Neoadjuvante Therapie",
+      "k": "behandlung",
+      "r": [
+        "therapie"
+      ],
+      "u": [
+        "neoadjuvant"
+      ],
+      "q": [
+        "dc_neoadjuvante_therapie"
+      ]
+    },
+    {
+      "b": "Erhaltungstherapie",
+      "k": "behandlung",
+      "r": [
+        "therapie"
+      ],
+      "u": [
+        "Erhaltung",
+        "Maintenance"
+      ],
+      "q": [
+        "onk_myelom",
+        "onk_nsclc"
+      ]
+    },
+    {
+      "b": "Therapielinie",
+      "k": "abkuerzung",
+      "r": [
+        "therapie"
+      ],
+      "u": [
+        "Erstlinie",
+        "Zweitlinie",
+        "First-Line",
+        "Second-Line"
+      ],
+      "q": [
+        "onk_kolon",
+        "onk_nsclc"
+      ]
+    },
+    {
+      "b": "Chemotherapie",
+      "k": "behandlung",
+      "r": [
+        "therapie"
+      ],
+      "u": [
+        "Chemo",
+        "Zytostatikatherapie"
+      ],
+      "q": [
+        "dc_chemotherapie",
+        "kid_chemotherapie"
+      ]
+    },
+    {
+      "b": "Zytostatikum",
+      "k": "medikament",
+      "r": [
+        "therapie",
+        "med"
+      ],
+      "u": [
+        "Zellgift",
+        "Zytostatika"
+      ],
+      "q": [
+        "dc_zytostatikum"
+      ]
+    },
+    {
+      "b": "Zyklus",
+      "k": "abkuerzung",
+      "r": [
+        "therapie"
+      ],
+      "u": [
+        "Chemozyklus"
+      ],
+      "a": [
+        "Tag 1"
+      ],
+      "q": [
+        "kid_chemotherapie_ablauf"
+      ]
+    },
+    {
+      "b": "Immuntherapie",
+      "k": "behandlung",
+      "r": [
+        "therapie"
+      ],
+      "q": [
+        "dc_immuntherapie",
+        "kid_immuntherapie"
+      ]
+    },
+    {
+      "b": "Immun-Checkpoint-Inhibitor",
+      "k": "medikament",
+      "r": [
+        "therapie",
+        "med"
+      ],
+      "u": [
+        "Checkpoint-Hemmer",
+        "Checkpoint-Inhibitor"
+      ],
+      "a": [
+        "ICI"
+      ],
+      "q": [
+        "dc_immun_checkpoint_inhibitor"
+      ]
+    },
+    {
+      "b": "Monoklonaler Antikörper",
+      "k": "medikament",
+      "r": [
+        "therapie",
+        "med"
+      ],
+      "u": [
+        "Antikörper"
+      ],
+      "a": [
+        "mAb"
+      ],
+      "q": [
+        "dc_monoklonaler_antikoerper",
+        "kid_antikoerpertherapie"
+      ]
+    },
+    {
+      "b": "Zielgerichtete Therapie",
+      "k": "behandlung",
+      "r": [
+        "therapie"
+      ],
+      "u": [
+        "zielgerichtete Krebstherapie",
+        "Targeted Therapy"
+      ],
+      "q": [
+        "kid_zielgerichtete_krebstherapie"
+      ]
+    },
+    {
+      "b": "Tyrosinkinase-Inhibitor",
+      "k": "medikament",
+      "r": [
+        "therapie",
+        "med"
+      ],
+      "u": [
+        "Kinasehemmer",
+        "TKI"
+      ],
+      "a": [
+        "TKI"
+      ],
+      "q": [
+        "dc_tyrosinkinaseinhibitor"
+      ]
+    },
+    {
+      "b": "Hormontherapie",
+      "k": "behandlung",
+      "r": [
+        "therapie"
+      ],
+      "u": [
+        "antihormonelle Therapie",
+        "endokrine Therapie"
+      ],
+      "q": [
+        "kid_hormontherapie"
+      ]
+    },
+    {
+      "b": "Strahlentherapie",
+      "k": "behandlung",
+      "r": [
+        "therapie"
+      ],
+      "u": [
+        "Bestrahlung",
+        "Radiatio"
+      ],
+      "a": [
+        "RT"
+      ],
+      "q": [
+        "dc_strahlentherapie",
+        "kid_strahlentherapie_und_nuklearmedizin"
+      ]
+    },
+    {
+      "b": "Radiochemotherapie",
+      "k": "behandlung",
+      "r": [
+        "therapie"
+      ],
+      "a": [
+        "RCT"
+      ],
+      "q": [
+        "dc_radiochemotherapie"
+      ]
+    },
+    {
+      "b": "Stereotaktische Strahlentherapie",
+      "k": "behandlung",
+      "r": [
+        "therapie"
+      ],
+      "u": [
+        "Radiochirurgie"
+      ],
+      "a": [
+        "SBRT"
+      ],
+      "q": [
+        "kid_lexikon_bestrahlungstechniken"
+      ]
+    },
+    {
+      "b": "Brachytherapie",
+      "k": "behandlung",
+      "r": [
+        "therapie"
+      ],
+      "u": [
+        "Seeds"
+      ],
+      "q": [
+        "dc_brachytherapie"
+      ]
+    },
+    {
+      "b": "Stammzelltransplantation",
+      "k": "behandlung",
+      "r": [
+        "therapie"
+      ],
+      "u": [
+        "Knochenmarktransplantation"
+      ],
+      "a": [
+        "SZT",
+        "autolog",
+        "allogen"
+      ],
+      "q": [
+        "dc_stammzelltransplantation",
+        "kid_stammzelltransplantation"
+      ]
+    },
+    {
+      "b": "CAR-T-Zell-Therapie",
+      "k": "behandlung",
+      "r": [
+        "therapie"
+      ],
+      "u": [
+        "CAR-T"
+      ],
+      "a": [
+        "CAR-T"
+      ],
+      "q": [
+        "dc_car_t_zell_therapie"
+      ]
+    },
+    {
+      "b": "Hyperthermie",
+      "k": "behandlung",
+      "r": [
+        "therapie"
+      ],
+      "q": [
+        "kid_hyperthermie"
+      ]
+    },
+    {
+      "b": "Misteltherapie",
+      "k": "behandlung",
+      "r": [
+        "therapie",
+        "supp"
+      ],
+      "u": [
+        "Mistel"
+      ],
+      "q": [
+        "kid_mistel"
+      ]
+    },
+    {
+      "b": "Komplementärmedizin",
+      "k": "behandlung",
+      "r": [
+        "supp"
+      ],
+      "u": [
+        "komplementäre Krebsmedizin"
+      ],
+      "q": [
+        "kid_komplementaere_und_alternative_krebsmedizin"
+      ]
+    },
+    {
+      "b": "Tumorresektion",
+      "k": "behandlung",
+      "r": [
+        "therapie"
+      ],
+      "u": [
+        "Operation",
+        "Tumorentfernung"
+      ],
+      "q": [
+        "dc_resektion",
+        "kid_operation"
+      ]
+    },
+    {
+      "b": "Mastektomie",
+      "k": "behandlung",
+      "r": [
+        "therapie",
+        "tumor"
+      ],
+      "u": [
+        "Brustamputation",
+        "Brustentfernung"
+      ],
+      "q": [
+        "dc_mastektomie",
+        "kid_brustkrebs_operation"
+      ]
+    },
+    {
+      "b": "Brusterhaltende Therapie",
+      "k": "behandlung",
+      "r": [
+        "therapie",
+        "tumor"
+      ],
+      "u": [
+        "brusterhaltende Operation"
+      ],
+      "a": [
+        "BET"
+      ],
+      "q": [
+        "dc_brusterhaltende_therapie",
+        "kid_brustkrebs_operation"
+      ]
+    },
+    {
+      "b": "Sentinel-Lymphknotenbiopsie",
+      "k": "diagnostik",
+      "r": [
+        "diag"
+      ],
+      "u": [
+        "Wächterlymphknoten"
+      ],
+      "a": [
+        "SLNB"
+      ],
+      "q": [
+        "dc_sentinel_lymphknoten",
+        "dc_sentinel_lymphonodektomie"
+      ]
+    },
+    {
+      "b": "Stoma",
+      "k": "behandlung",
+      "r": [
+        "therapie",
+        "nach"
+      ],
+      "u": [
+        "künstlicher Darmausgang"
+      ],
+      "q": [
+        "dc_stoma",
+        "kid_alltag_mit_krebs_stoma"
+      ]
+    },
+    {
+      "b": "Active Surveillance",
+      "k": "behandlung",
+      "r": [
+        "tumor",
+        "nach"
+      ],
+      "u": [
+        "aktive Überwachung"
+      ],
+      "q": [
+        "kid_prostatakrebs_active_surveillance"
+      ]
+    },
+    {
+      "b": "Watchful Waiting",
+      "k": "behandlung",
+      "r": [
+        "tumor",
+        "nach"
+      ],
+      "u": [
+        "beobachtendes Abwarten"
+      ],
+      "q": [
+        "dc_watchful_waiting",
+        "llo_prostata"
+      ]
+    },
+    {
+      "b": "Klinische Studie",
+      "k": "abkuerzung",
+      "r": [
+        "therapie"
+      ],
+      "u": [
+        "Studie"
+      ],
+      "q": [
+        "kid_forschung_klinische_studien"
+      ]
+    },
+    {
+      "b": "Portkatheter",
+      "k": "material",
+      "r": [
+        "therapie"
+      ],
+      "u": [
+        "Port",
+        "Portsystem"
+      ],
+      "q": [
+        "dc_port",
+        "kid_chemotherapie_portsysteme"
+      ]
+    },
+    {
+      "b": "Portnadel",
+      "k": "instrument",
+      "r": [
+        "therapie"
+      ],
+      "u": [
+        "Huber-Nadel",
+        "Port anstechen"
+      ],
+      "q": [
+        "dc_port",
+        "kid_chemotherapie_portsysteme"
+      ]
+    },
+    {
+      "b": "Zentraler Venenkatheter",
+      "k": "material",
+      "r": [
+        "therapie"
+      ],
+      "u": [
+        "zentraler Zugang"
+      ],
+      "a": [
+        "ZVK"
+      ],
+      "q": [
+        "dc_zentraler_venenkatheter"
+      ]
+    },
+    {
+      "b": "PICC-Katheter",
+      "k": "material",
+      "r": [
+        "therapie"
+      ],
+      "u": [
+        "PICC-Line"
+      ],
+      "a": [
+        "PICC"
+      ],
+      "q": [
+        "dc_picc"
+      ]
+    },
+    {
+      "b": "Infusionspumpe",
+      "k": "instrument",
+      "r": [
+        "therapie"
+      ],
+      "u": [
+        "Chemopumpe"
+      ],
+      "q": [
+        "kid_ambulante_krebstherapie"
+      ]
+    },
+    {
+      "b": "Paravasat",
+      "k": "befund",
+      "r": [
+        "supp"
+      ],
+      "q": [
+        "dc_paravasat",
+        "llo_supp"
+      ]
+    },
+    {
+      "b": "Staging",
+      "k": "diagnostik",
+      "r": [
+        "diag"
+      ],
+      "u": [
+        "Ausbreitungsdiagnostik"
+      ],
+      "q": [
+        "dc_staging"
+      ]
+    },
+    {
+      "b": "Restaging",
+      "k": "diagnostik",
+      "r": [
+        "diag"
+      ],
+      "u": [
+        "Zwischenstaging",
+        "Re-Staging"
+      ],
+      "q": [
+        "onk_hodgkin",
+        "onk_dlbcl"
+      ]
+    },
+    {
+      "b": "Positronen-Emissions-Tomographie",
+      "k": "diagnostik",
+      "r": [
+        "diag"
+      ],
+      "u": [
+        "PET"
+      ],
+      "a": [
+        "PET",
+        "PET-CT",
+        "FDG-PET"
+      ],
+      "q": [
+        "dc_positronen_emissions_tomographie",
+        "kid_untersuchungen_bei_krebs_positronenemissionstomographie_und_pet_ct"
+      ]
+    },
+    {
+      "b": "PSMA-PET",
+      "k": "diagnostik",
+      "r": [
+        "diag",
+        "tumor"
+      ],
+      "u": [
+        "PSMA-PET-CT"
+      ],
+      "a": [
+        "PSMA"
+      ],
+      "q": [
+        "llo_prostata"
+      ]
+    },
+    {
+      "b": "Computertomographie",
+      "k": "diagnostik",
+      "r": [
+        "diag"
+      ],
+      "u": [
+        "CT",
+        "Schichtaufnahme"
+      ],
+      "a": [
+        "CT"
+      ],
+      "q": [
+        "dc_computertomographie",
+        "kid_untersuchungen_bei_krebs_computertomographie"
+      ]
+    },
+    {
+      "b": "Magnetresonanztomographie",
+      "k": "diagnostik",
+      "r": [
+        "diag"
+      ],
+      "u": [
+        "Kernspin",
+        "MRT"
+      ],
+      "a": [
+        "MRT"
+      ],
+      "q": [
+        "dc_magnetresonanztomographie",
+        "kid_untersuchungen_bei_krebs_kernspintomographie"
+      ]
+    },
+    {
+      "b": "Skelettszintigraphie",
+      "k": "diagnostik",
+      "r": [
+        "diag"
+      ],
+      "u": [
+        "Knochenszintigraphie",
+        "Knochenszinti"
+      ],
+      "q": [
+        "dc_skelettszintigraphie",
+        "kid_untersuchungen_bei_krebs_szintigraphie"
+      ]
+    },
+    {
+      "b": "Sonographie",
+      "k": "diagnostik",
+      "r": [
+        "diag",
+        "nach"
+      ],
+      "u": [
+        "Ultraschall",
+        "Sono"
+      ],
+      "q": [
+        "dc_sonographie",
+        "kid_untersuchungen_bei_krebs_ultraschall"
+      ]
+    },
+    {
+      "b": "Mammographie",
+      "k": "diagnostik",
+      "r": [
+        "diag",
+        "nach"
+      ],
+      "q": [
+        "dc_mammographie",
+        "kid_untersuchungen_bei_krebs_mammographie"
+      ]
+    },
+    {
+      "b": "Röntgen-Thorax",
+      "k": "diagnostik",
+      "r": [
+        "diag",
+        "nach"
+      ],
+      "a": [
+        "Rö-Thorax"
+      ],
+      "q": [
+        "dc_roentgen_thorax"
+      ]
+    },
+    {
+      "b": "Biopsie",
+      "k": "diagnostik",
+      "r": [
+        "diag"
+      ],
+      "u": [
+        "Gewebeprobe",
+        "Probe"
+      ],
+      "q": [
+        "dc_biopsie",
+        "kid_untersuchungen_bei_krebs_biopsie"
+      ]
+    },
+    {
+      "b": "Stanzbiopsie",
+      "k": "diagnostik",
+      "r": [
+        "diag"
+      ],
+      "u": [
+        "Stanze"
+      ],
+      "q": [
+        "dc_stanzbiopsie"
+      ]
+    },
+    {
+      "b": "Feinnadelaspiration",
+      "k": "diagnostik",
+      "r": [
+        "diag"
+      ],
+      "u": [
+        "Feinnadelpunktion"
+      ],
+      "a": [
+        "FNA",
+        "FNP"
+      ],
+      "q": [
+        "dc_feinnadelaspiration"
+      ]
+    },
+    {
+      "b": "Knochenmarkpunktion",
+      "k": "diagnostik",
+      "r": [
+        "diag"
+      ],
+      "u": [
+        "Beckenkammpunktion",
+        "Knochenmarkbiopsie"
+      ],
+      "a": [
+        "KMP"
+      ],
+      "q": [
+        "dc_knochenmarkpunktion"
+      ]
+    },
+    {
+      "b": "Histologie",
+      "k": "diagnostik",
+      "r": [
+        "diag",
+        "klass"
+      ],
+      "u": [
+        "feingewebliche Untersuchung"
+      ],
+      "q": [
+        "dc_histologie",
+        "kid_untersuchungen_bei_krebs_histologische_diagnostik"
+      ]
+    },
+    {
+      "b": "Immunhistochemie",
+      "k": "diagnostik",
+      "r": [
+        "diag",
+        "klass"
+      ],
+      "a": [
+        "IHC"
+      ],
+      "q": [
+        "dc_immunhistochemie"
+      ]
+    },
+    {
+      "b": "Molekularpathologie",
+      "k": "diagnostik",
+      "r": [
+        "diag",
+        "klass"
+      ],
+      "u": [
+        "molekulare Diagnostik",
+        "Mutationsanalyse"
+      ],
+      "a": [
+        "NGS"
+      ],
+      "q": [
+        "kid_untersuchungen_bei_krebs_molekulare_diagnostik"
+      ]
+    },
+    {
+      "b": "Next Generation Sequencing",
+      "k": "diagnostik",
+      "r": [
+        "diag"
+      ],
+      "a": [
+        "NGS"
+      ],
+      "q": [
+        "dc_next_generation_sequencing"
+      ]
+    },
+    {
+      "b": "Liquid Biopsy",
+      "k": "diagnostik",
+      "r": [
+        "diag"
+      ],
+      "u": [
+        "Flüssigbiopsie"
+      ],
+      "a": [
+        "ctDNA"
+      ],
+      "q": [
+        "dc_liquid_biopsy"
+      ]
+    },
+    {
+      "b": "Endoskopie",
+      "k": "diagnostik",
+      "r": [
+        "diag",
+        "nach"
+      ],
+      "u": [
+        "Spiegelung"
+      ],
+      "q": [
+        "dc_endoskopie"
+      ]
+    },
+    {
+      "b": "Koloskopie",
+      "k": "diagnostik",
+      "r": [
+        "diag",
+        "nach"
+      ],
+      "u": [
+        "Darmspiegelung"
+      ],
+      "q": [
+        "dc_koloskopie",
+        "kid_untersuchungen_bei_krebs_darmspiegelung"
+      ]
+    },
+    {
+      "b": "Bronchoskopie",
+      "k": "diagnostik",
+      "r": [
+        "diag"
+      ],
+      "u": [
+        "Lungenspiegelung"
+      ],
+      "q": [
+        "dc_bronchoskopie"
+      ]
+    },
+    {
+      "b": "Echokardiographie",
+      "k": "diagnostik",
+      "r": [
+        "diag",
+        "supp"
+      ],
+      "u": [
+        "Herzultraschall",
+        "Herzecho"
+      ],
+      "a": [
+        "Echo"
+      ],
+      "q": [
+        "dc_echokardiographie"
+      ]
+    },
+    {
+      "b": "Differentialblutbild",
+      "k": "diagnostik",
+      "r": [
+        "diag",
+        "supp"
+      ],
+      "u": [
+        "Blutbild"
+      ],
+      "a": [
+        "BB",
+        "Diff-BB"
+      ],
+      "q": [
+        "dc_differentialblutbild"
+      ]
+    },
+    {
+      "b": "Tumormarker",
+      "k": "diagnostik",
+      "r": [
+        "diag",
+        "nach"
+      ],
+      "u": [
+        "Marker"
+      ],
+      "q": [
+        "dc_tumormarker",
+        "kid_untersuchungen_bei_krebs_molekulare_diagnostik_biomarker_und_tumormarker_beispiele"
+      ]
+    },
+    {
+      "b": "Carcinoembryonales Antigen",
+      "k": "diagnostik",
+      "r": [
+        "nach"
+      ],
+      "u": [
+        "Tumormarker"
+      ],
+      "a": [
+        "CEA"
+      ],
+      "q": [
+        "dc_carcinoembryonales_antigen"
+      ]
+    },
+    {
+      "b": "CA 15-3",
+      "k": "diagnostik",
+      "r": [
+        "nach"
+      ],
+      "a": [
+        "CA15-3"
+      ],
+      "q": [
+        "dc_ca_15_3"
+      ]
+    },
+    {
+      "b": "CA 125",
+      "k": "diagnostik",
+      "r": [
+        "nach"
+      ],
+      "a": [
+        "CA125"
+      ],
+      "q": [
+        "dc_ca_125"
+      ]
+    },
+    {
+      "b": "CA 19-9",
+      "k": "diagnostik",
+      "r": [
+        "nach"
+      ],
+      "u": [
+        "Tumormarker"
+      ],
+      "a": [
+        "CA19-9"
+      ],
+      "q": [
+        "dc_ca_19_9"
+      ]
+    },
+    {
+      "b": "Prostataspezifisches Antigen",
+      "k": "diagnostik",
+      "r": [
+        "nach"
+      ],
+      "u": [
+        "PSA-Wert"
+      ],
+      "a": [
+        "PSA"
+      ],
+      "q": [
+        "dc_prostataspezifisches_antigen"
+      ]
+    },
+    {
+      "b": "Alpha-Fetoprotein",
+      "k": "diagnostik",
+      "r": [
+        "nach"
+      ],
+      "a": [
+        "AFP"
+      ],
+      "q": [
+        "dc_alpha_1_fetoprotein"
+      ]
+    },
+    {
+      "b": "Beta-hCG",
+      "k": "diagnostik",
+      "r": [
+        "nach"
+      ],
+      "a": [
+        "β-HCG"
+      ],
+      "q": [
+        "dc_humanes_choriongonadotropin"
+      ]
+    },
+    {
+      "b": "Neuronenspezifische Enolase",
+      "k": "diagnostik",
+      "r": [
+        "nach"
+      ],
+      "a": [
+        "NSE"
+      ],
+      "q": [
+        "dc_neuronenspezifische_enolase"
+      ]
+    },
+    {
+      "b": "CYFRA 21-1",
+      "k": "diagnostik",
+      "r": [
+        "nach"
+      ],
+      "a": [
+        "Cyfra"
+      ],
+      "q": [
+        "dc_cyfra_21_1"
+      ]
+    },
+    {
+      "b": "Laktatdehydrogenase",
+      "k": "diagnostik",
+      "r": [
+        "nach",
+        "diag"
+      ],
+      "a": [
+        "LDH"
+      ],
+      "q": [
+        "dc_laktatdehydrogenase"
+      ]
+    },
+    {
+      "b": "Leukozyten",
+      "k": "diagnostik",
+      "r": [
+        "supp"
+      ],
+      "u": [
+        "weiße Blutkörperchen",
+        "Leukos"
+      ],
+      "a": [
+        "Leuko"
+      ],
+      "q": [
+        "dc_leukozyt"
+      ]
+    },
+    {
+      "b": "Neutrophile Granulozyten",
+      "k": "diagnostik",
+      "r": [
+        "supp"
+      ],
+      "u": [
+        "Neutrophile"
+      ],
+      "q": [
+        "dc_neutrophiler_granulozyt"
+      ]
+    },
+    {
+      "b": "Thrombozyten",
+      "k": "diagnostik",
+      "r": [
+        "supp"
+      ],
+      "u": [
+        "Blutplättchen",
+        "Thrombos"
+      ],
+      "a": [
+        "Thrombo"
+      ],
+      "q": [
+        "dc_thrombozyt"
+      ]
+    },
+    {
+      "b": "Hämoglobin",
+      "k": "diagnostik",
+      "r": [
+        "supp"
+      ],
+      "u": [
+        "roter Blutfarbstoff"
+      ],
+      "a": [
+        "Hb"
+      ],
+      "q": [
+        "dc_haemoglobin"
+      ]
+    },
+    {
+      "b": "Kreatinin",
+      "k": "diagnostik",
+      "r": [
+        "supp"
+      ],
+      "a": [
+        "Krea"
+      ],
+      "q": [
+        "dc_kreatinin"
+      ]
+    },
+    {
+      "b": "TNM-Klassifikation",
+      "k": "befund",
+      "r": [
+        "klass"
+      ],
+      "u": [
+        "TNM",
+        "Tumorstadium"
+      ],
+      "a": [
+        "TNM",
+        "cTNM",
+        "pTNM",
+        "ypTNM"
+      ],
+      "q": [
+        "dc_tnm_klassifikation"
+      ]
+    },
+    {
+      "b": "T-Kategorie",
+      "k": "befund",
+      "r": [
+        "klass"
+      ],
+      "u": [
+        "Tumorgröße",
+        "Primärtumor"
+      ],
+      "a": [
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "Tis",
+        "TX"
+      ],
+      "q": [
+        "dc_tnm_klassifikation"
+      ]
+    },
+    {
+      "b": "N-Kategorie",
+      "k": "befund",
+      "r": [
+        "klass"
+      ],
+      "u": [
+        "Lymphknotenbefall"
+      ],
+      "a": [
+        "N0",
+        "N1",
+        "N2",
+        "N3",
+        "NX"
+      ],
+      "q": [
+        "dc_tnm_klassifikation"
+      ]
+    },
+    {
+      "b": "M-Kategorie",
+      "k": "befund",
+      "r": [
+        "klass"
+      ],
+      "u": [
+        "Fernmetastasen"
+      ],
+      "a": [
+        "M0",
+        "M1",
+        "MX"
+      ],
+      "q": [
+        "dc_tnm_klassifikation"
+      ]
+    },
+    {
+      "b": "Präfix c",
+      "k": "abkuerzung",
+      "r": [
+        "klass"
+      ],
+      "u": [
+        "klinisch"
+      ],
+      "a": [
+        "c"
+      ],
+      "q": [
+        "dc_tnm_klassifikation"
+      ]
+    },
+    {
+      "b": "Präfix p",
+      "k": "abkuerzung",
+      "r": [
+        "klass"
+      ],
+      "u": [
+        "pathologisch"
+      ],
+      "a": [
+        "p"
+      ],
+      "q": [
+        "dc_tnm_klassifikation"
+      ]
+    },
+    {
+      "b": "Präfix y",
+      "k": "abkuerzung",
+      "r": [
+        "klass"
+      ],
+      "a": [
+        "y",
+        "yp"
+      ],
+      "q": [
+        "dc_tnm_klassifikation"
+      ]
+    },
+    {
+      "b": "Präfix r",
+      "k": "abkuerzung",
+      "r": [
+        "klass"
+      ],
+      "u": [
+        "Rezidiv"
+      ],
+      "a": [
+        "r"
+      ],
+      "q": [
+        "dc_tnm_klassifikation"
+      ]
+    },
+    {
+      "b": "Grading",
+      "k": "befund",
+      "r": [
+        "klass"
+      ],
+      "u": [
+        "Differenzierungsgrad",
+        "Malignitätsgrad"
+      ],
+      "a": [
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "GX"
+      ],
+      "q": [
+        "dc_grading"
+      ]
+    },
+    {
+      "b": "Residualtumor-Klassifikation",
+      "k": "befund",
+      "r": [
+        "klass"
+      ],
+      "u": [
+        "Resektionsrand",
+        "im Gesunden entfernt"
+      ],
+      "a": [
+        "R0",
+        "R1",
+        "R2",
+        "RX"
+      ],
+      "q": [
+        "dc_r_klassifikation"
+      ]
+    },
+    {
+      "b": "Lymphgefäßinvasion",
+      "k": "befund",
+      "r": [
+        "klass"
+      ],
+      "a": [
+        "L0",
+        "L1"
+      ],
+      "q": [
+        "dc_tnm_klassifikation"
+      ]
+    },
+    {
+      "b": "Veneninvasion",
+      "k": "befund",
+      "r": [
+        "klass"
+      ],
+      "a": [
+        "V0",
+        "V1",
+        "V2"
+      ],
+      "q": [
+        "dc_tnm_klassifikation"
+      ]
+    },
+    {
+      "b": "Perineuralscheideninvasion",
+      "k": "befund",
+      "r": [
+        "klass"
+      ],
+      "a": [
+        "Pn0",
+        "Pn1"
+      ],
+      "q": [
+        "dc_tnm_klassifikation"
+      ]
+    },
+    {
+      "b": "UICC-Stadium",
+      "k": "befund",
+      "r": [
+        "klass"
+      ],
+      "a": [
+        "UICC I",
+        "UICC II",
+        "UICC III",
+        "UICC IV"
+      ],
+      "q": [
+        "dc_uicc_stadium"
+      ]
+    },
+    {
+      "b": "Ann-Arbor-Klassifikation",
+      "k": "befund",
+      "r": [
+        "klass",
+        "tumor"
+      ],
+      "u": [
+        "Ann Arbor"
+      ],
+      "a": [
+        "A",
+        "B"
+      ],
+      "q": [
+        "dc_ann_arbor_klassifikation"
+      ]
+    },
+    {
+      "b": "ECOG-Performance-Status",
+      "k": "befund",
+      "r": [
+        "klass"
+      ],
+      "u": [
+        "Allgemeinzustand",
+        "ECOG"
+      ],
+      "a": [
+        "ECOG 0",
+        "ECOG 1",
+        "ECOG 2",
+        "ECOG 3",
+        "ECOG 4"
+      ],
+      "q": [
+        "dc_ecog_score"
+      ]
+    },
+    {
+      "b": "Karnofsky-Index",
+      "k": "befund",
+      "r": [
+        "klass"
+      ],
+      "u": [
+        "Karnofsky"
+      ],
+      "a": [
+        "KPS"
+      ],
+      "q": [
+        "dc_karnofsky_index"
+      ]
+    },
+    {
+      "b": "Gleason-Score",
+      "k": "befund",
+      "r": [
+        "klass",
+        "tumor"
+      ],
+      "u": [
+        "Gleason"
+      ],
+      "a": [
+        "Gleason 3+4",
+        "ISUP"
+      ],
+      "q": [
+        "dc_gleason_score"
+      ]
+    },
+    {
+      "b": "Hormonrezeptorstatus",
+      "k": "befund",
+      "r": [
+        "klass",
+        "tumor"
+      ],
+      "u": [
+        "hormonrezeptorpositiv"
+      ],
+      "a": [
+        "ER",
+        "PR",
+        "HR+",
+        "HR−"
+      ],
+      "q": [
+        "dc_hormonrezeptor",
+        "llo_mamma"
+      ]
+    },
+    {
+      "b": "HER2-Status",
+      "k": "befund",
+      "r": [
+        "klass",
+        "tumor"
+      ],
+      "u": [
+        "HER2-positiv",
+        "HER2-low"
+      ],
+      "a": [
+        "HER2",
+        "HER2+",
+        "HER2-low"
+      ],
+      "q": [
+        "dc_her2",
+        "llo_mamma"
+      ]
+    },
+    {
+      "b": "Ki-67",
+      "k": "befund",
+      "r": [
+        "klass",
+        "tumor"
+      ],
+      "u": [
+        "Proliferationsindex"
+      ],
+      "a": [
+        "Ki67"
+      ],
+      "q": [
+        "dc_ki_67"
+      ]
+    },
+    {
+      "b": "Triple-negatives Mammakarzinom",
+      "k": "erkrankung",
+      "r": [
+        "tumor"
+      ],
+      "u": [
+        "triple-negativer Brustkrebs"
+      ],
+      "a": [
+        "TNBC"
+      ],
+      "q": [
+        "dc_triple_negatives_mammakarzinom"
+      ]
+    },
+    {
+      "b": "BRCA-Mutation",
+      "k": "befund",
+      "r": [
+        "klass",
+        "tumor"
+      ],
+      "u": [
+        "Brustkrebsgen"
+      ],
+      "a": [
+        "BRCA1",
+        "BRCA2"
+      ],
+      "q": [
+        "dc_brca1",
+        "llo_mamma"
+      ]
+    },
+    {
+      "b": "EGFR-Mutation",
+      "k": "befund",
+      "r": [
+        "klass",
+        "tumor"
+      ],
+      "a": [
+        "EGFR"
+      ],
+      "q": [
+        "dc_egfr",
+        "onk_nsclc"
+      ]
+    },
+    {
+      "b": "ALK-Translokation",
+      "k": "befund",
+      "r": [
+        "klass",
+        "tumor"
+      ],
+      "u": [
+        "ALK-positiv"
+      ],
+      "a": [
+        "ALK"
+      ],
+      "q": [
+        "onk_nsclc"
+      ]
+    },
+    {
+      "b": "KRAS-Mutation",
+      "k": "befund",
+      "r": [
+        "klass",
+        "tumor"
+      ],
+      "u": [
+        "RAS-Status"
+      ],
+      "a": [
+        "KRAS",
+        "RAS-Wildtyp"
+      ],
+      "q": [
+        "dc_kras",
+        "onk_kolon"
+      ]
+    },
+    {
+      "b": "BRAF-Mutation",
+      "k": "befund",
+      "r": [
+        "klass",
+        "tumor"
+      ],
+      "a": [
+        "BRAF V600E"
+      ],
+      "q": [
+        "dc_braf",
+        "onk_kolon"
+      ]
+    },
+    {
+      "b": "PD-L1-Expression",
+      "k": "befund",
+      "r": [
+        "klass",
+        "tumor"
+      ],
+      "a": [
+        "PD-L1",
+        "TPS",
+        "CPS"
+      ],
+      "q": [
+        "dc_pd_l1",
+        "onk_nsclc"
+      ]
+    },
+    {
+      "b": "Mikrosatelliteninstabilität",
+      "k": "befund",
+      "r": [
+        "klass",
+        "tumor"
+      ],
+      "u": [
+        "Mismatch-Reparatur-Defizienz"
+      ],
+      "a": [
+        "MSI",
+        "MSI-H",
+        "dMMR",
+        "pMMR"
+      ],
+      "q": [
+        "dc_mikrosatelliteninstabilitaet",
+        "onk_kolon"
+      ]
+    },
+    {
+      "b": "Progressionsfreies Überleben",
+      "k": "abkuerzung",
+      "r": [
+        "klass"
+      ],
+      "a": [
+        "PFS"
+      ],
+      "q": [
+        "dc_progressionsfreies_ueberleben"
+      ]
+    },
+    {
+      "b": "Gesamtüberleben",
+      "k": "abkuerzung",
+      "r": [
+        "klass"
+      ],
+      "a": [
+        "OS"
+      ],
+      "q": [
+        "dc_gesamtueberleben"
+      ]
+    },
+    {
+      "b": "Common Terminology Criteria for Adverse Events",
+      "k": "abkuerzung",
+      "r": [
+        "supp"
+      ],
+      "a": [
+        "CTCAE"
+      ],
+      "q": [
+        "dc_ctcae"
+      ]
+    },
+    {
+      "b": "Carcinoma in situ",
+      "k": "befund",
+      "r": [
+        "klass"
+      ],
+      "u": [
+        "Krebsvorstufe"
+      ],
+      "a": [
+        "CIS",
+        "Tis"
+      ],
+      "q": [
+        "dc_carcinoma_in_situ"
+      ]
+    },
+    {
+      "b": "Duktales Carcinoma in situ",
+      "k": "befund",
+      "r": [
+        "klass",
+        "tumor"
+      ],
+      "a": [
+        "DCIS"
+      ],
+      "q": [
+        "dc_duktales_carcinoma_in_situ"
+      ]
+    },
+    {
+      "b": "Adenokarzinom",
+      "k": "befund",
+      "r": [
+        "klass",
+        "tumor"
+      ],
+      "a": [
+        "Adeno-CA"
+      ],
+      "q": [
+        "dc_adenokarzinom"
+      ]
+    },
+    {
+      "b": "Plattenepithelkarzinom",
+      "k": "befund",
+      "r": [
+        "klass",
+        "tumor"
+      ],
+      "a": [
+        "PEC"
+      ],
+      "q": [
+        "dc_plattenepithelkarzinom"
+      ]
+    },
+    {
+      "b": "Mammakarzinom",
+      "k": "erkrankung",
+      "r": [
+        "tumor",
+        "nach"
+      ],
+      "u": [
+        "Brustkrebs"
+      ],
+      "a": [
+        "Mamma-CA"
+      ],
+      "q": [
+        "dc_mammakarzinom",
+        "kid_brustkrebs",
+        "onk_mamma"
+      ]
+    },
+    {
+      "b": "Kolonkarzinom",
+      "k": "erkrankung",
+      "r": [
+        "tumor",
+        "nach"
+      ],
+      "u": [
+        "Darmkrebs",
+        "Dickdarmkrebs"
+      ],
+      "a": [
+        "Kolon-CA"
+      ],
+      "q": [
+        "dc_kolonkarzinom",
+        "kid_darmkrebs",
+        "onk_kolon"
+      ]
+    },
+    {
+      "b": "Rektumkarzinom",
+      "k": "erkrankung",
+      "r": [
+        "tumor",
+        "nach"
+      ],
+      "u": [
+        "Enddarmkrebs",
+        "Mastdarmkrebs"
+      ],
+      "a": [
+        "Rektum-CA"
+      ],
+      "q": [
+        "dc_rektumkarzinom",
+        "onk_rektum"
+      ]
+    },
+    {
+      "b": "Kolorektales Karzinom",
+      "k": "erkrankung",
+      "r": [
+        "tumor"
+      ],
+      "u": [
+        "Darmkrebs"
+      ],
+      "a": [
+        "KRK",
+        "CRC"
+      ],
+      "q": [
+        "dc_kolorektales_karzinom",
+        "llo_krk"
+      ]
+    },
+    {
+      "b": "Bronchialkarzinom",
+      "k": "erkrankung",
+      "r": [
+        "tumor",
+        "nach"
+      ],
+      "u": [
+        "Lungenkrebs"
+      ],
+      "a": [
+        "Bronchial-CA",
+        "Lungen-CA"
+      ],
+      "q": [
+        "dc_bronchialkarzinom",
+        "kid_lungenkrebs"
+      ]
+    },
+    {
+      "b": "Nicht-kleinzelliges Lungenkarzinom",
+      "k": "erkrankung",
+      "r": [
+        "tumor"
+      ],
+      "u": [
+        "nicht-kleinzelliger Lungenkrebs"
+      ],
+      "a": [
+        "NSCLC"
+      ],
+      "q": [
+        "dc_nicht_kleinzelliges_bronchialkarzinom",
+        "onk_nsclc"
+      ]
+    },
+    {
+      "b": "Kleinzelliges Lungenkarzinom",
+      "k": "erkrankung",
+      "r": [
+        "tumor"
+      ],
+      "u": [
+        "kleinzelliger Lungenkrebs"
+      ],
+      "a": [
+        "SCLC"
+      ],
+      "q": [
+        "dc_kleinzelliges_bronchialkarzinom",
+        "onk_sclc"
+      ]
+    },
+    {
+      "b": "Prostatakarzinom",
+      "k": "erkrankung",
+      "r": [
+        "tumor",
+        "nach"
+      ],
+      "u": [
+        "Prostatakrebs"
+      ],
+      "a": [
+        "Prostata-CA",
+        "PCa"
+      ],
+      "q": [
+        "dc_prostatakarzinom",
+        "kid_prostatakrebs",
+        "llo_prostata"
+      ]
+    },
+    {
+      "b": "Kastrationsresistentes Prostatakarzinom",
+      "k": "erkrankung",
+      "r": [
+        "tumor"
+      ],
+      "a": [
+        "CRPC",
+        "mCRPC"
+      ],
+      "q": [
+        "llo_prostata"
+      ]
+    },
+    {
+      "b": "Magenkarzinom",
+      "k": "erkrankung",
+      "r": [
+        "tumor"
+      ],
+      "u": [
+        "Magenkrebs"
+      ],
+      "a": [
+        "Magen-CA"
+      ],
+      "q": [
+        "dc_magenkarzinom",
+        "kid_magenkrebs",
+        "onk_magen"
+      ]
+    },
+    {
+      "b": "Ösophaguskarzinom",
+      "k": "erkrankung",
+      "r": [
+        "tumor"
+      ],
+      "u": [
+        "Speiseröhrenkrebs"
+      ],
+      "q": [
+        "dc_oesophaguskarzinom",
+        "kid_speiseroehrenkrebs"
+      ]
+    },
+    {
+      "b": "Pankreaskarzinom",
+      "k": "erkrankung",
+      "r": [
+        "tumor"
+      ],
+      "u": [
+        "Bauchspeicheldrüsenkrebs"
+      ],
+      "a": [
+        "Pankreas-CA"
+      ],
+      "q": [
+        "dc_pankreaskarzinom",
+        "kid_bauchspeicheldruesenkrebs"
+      ]
+    },
+    {
+      "b": "Hepatozelluläres Karzinom",
+      "k": "erkrankung",
+      "r": [
+        "tumor"
+      ],
+      "u": [
+        "Leberkrebs"
+      ],
+      "a": [
+        "HCC"
+      ],
+      "q": [
+        "dc_hepatozellulaeres_karzinom",
+        "kid_leberkrebs"
+      ]
+    },
+    {
+      "b": "Gallengangskarzinom",
+      "k": "erkrankung",
+      "r": [
+        "tumor"
+      ],
+      "u": [
+        "Gallengangskrebs",
+        "Cholangiokarzinom"
+      ],
+      "a": [
+        "CCC"
+      ],
+      "q": [
+        "dc_cholangiozellulaeres_karzinom",
+        "kid_gallenblasenkrebs_und_gallengangskrebs"
+      ]
+    },
+    {
+      "b": "Ovarialkarzinom",
+      "k": "erkrankung",
+      "r": [
+        "tumor"
+      ],
+      "u": [
+        "Eierstockkrebs"
+      ],
+      "a": [
+        "Ovarial-CA"
+      ],
+      "q": [
+        "dc_ovarialkarzinom",
+        "kid_eierstockkrebs"
+      ]
+    },
+    {
+      "b": "Zervixkarzinom",
+      "k": "erkrankung",
+      "r": [
+        "tumor"
+      ],
+      "u": [
+        "Gebärmutterhalskrebs"
+      ],
+      "q": [
+        "dc_zervixkarzinom",
+        "kid_gebaermutterhalskrebs"
+      ]
+    },
+    {
+      "b": "Endometriumkarzinom",
+      "k": "erkrankung",
+      "r": [
+        "tumor"
+      ],
+      "u": [
+        "Gebärmutterkörperkrebs"
+      ],
+      "q": [
+        "dc_endometriumkarzinom",
+        "kid_gebaermutterkoerperkrebs"
+      ]
+    },
+    {
+      "b": "Nierenzellkarzinom",
+      "k": "erkrankung",
+      "r": [
+        "tumor"
+      ],
+      "u": [
+        "Nierenkrebs"
+      ],
+      "q": [
+        "dc_nierenzellkarzinom",
+        "kid_nierenkrebs"
+      ]
+    },
+    {
+      "b": "Harnblasenkarzinom",
+      "k": "erkrankung",
+      "r": [
+        "tumor"
+      ],
+      "u": [
+        "Blasenkrebs"
+      ],
+      "q": [
+        "dc_harnblasenkarzinom",
+        "kid_blasenkrebs"
+      ]
+    },
+    {
+      "b": "Hodentumor",
+      "k": "erkrankung",
+      "r": [
+        "tumor"
+      ],
+      "u": [
+        "Hodenkrebs"
+      ],
+      "q": [
+        "dc_hodentumor",
+        "kid_hodenkrebs"
+      ]
+    },
+    {
+      "b": "Malignes Melanom",
+      "k": "erkrankung",
+      "r": [
+        "tumor"
+      ],
+      "u": [
+        "schwarzer Hautkrebs",
+        "Melanom"
+      ],
+      "q": [
+        "dc_malignes_melanom",
+        "kid_hautkrebs"
+      ]
+    },
+    {
+      "b": "Kopf-Hals-Tumor",
+      "k": "erkrankung",
+      "r": [
+        "tumor"
+      ],
+      "u": [
+        "Mundhöhlenkrebs",
+        "Kehlkopfkrebs"
+      ],
+      "q": [
+        "dc_kopf_hals_tumor"
+      ]
+    },
+    {
+      "b": "Schilddrüsenkarzinom",
+      "k": "erkrankung",
+      "r": [
+        "tumor"
+      ],
+      "u": [
+        "Schilddrüsenkrebs"
+      ],
+      "q": [
+        "dc_schilddruesenkarzinom",
+        "kid_schilddruesenkrebs"
+      ]
+    },
+    {
+      "b": "Glioblastom",
+      "k": "erkrankung",
+      "r": [
+        "tumor"
+      ],
+      "u": [
+        "Hirntumor"
+      ],
+      "a": [
+        "GBM"
+      ],
+      "q": [
+        "dc_glioblastom",
+        "kid_hirntumor"
+      ]
+    },
+    {
+      "b": "Gastrointestinaler Stromatumor",
+      "k": "erkrankung",
+      "r": [
+        "tumor"
+      ],
+      "a": [
+        "GIST"
+      ],
+      "q": [
+        "dc_gastrointestinaler_stromatumor",
+        "kid_gist"
+      ]
+    },
+    {
+      "b": "CUP-Syndrom",
+      "k": "erkrankung",
+      "r": [
+        "tumor"
+      ],
+      "a": [
+        "CUP"
+      ],
+      "q": [
+        "dc_cup_syndrom",
+        "kid_cup_syndrom"
+      ]
+    },
+    {
+      "b": "Hodgkin-Lymphom",
+      "k": "erkrankung",
+      "r": [
+        "tumor"
+      ],
+      "u": [
+        "Morbus Hodgkin",
+        "Lymphdrüsenkrebs"
+      ],
+      "a": [
+        "HL"
+      ],
+      "q": [
+        "dc_hodgkin_lymphom",
+        "onk_hodgkin"
+      ]
+    },
+    {
+      "b": "Non-Hodgkin-Lymphom",
+      "k": "erkrankung",
+      "r": [
+        "tumor"
+      ],
+      "u": [
+        "Lymphom",
+        "Lymphdrüsenkrebs"
+      ],
+      "a": [
+        "NHL"
+      ],
+      "q": [
+        "dc_non_hodgkin_lymphom",
+        "kid_lymphome"
+      ]
+    },
+    {
+      "b": "Diffuses großzelliges B-Zell-Lymphom",
+      "k": "erkrankung",
+      "r": [
+        "tumor"
+      ],
+      "a": [
+        "DLBCL"
+      ],
+      "q": [
+        "dc_diffuses_grosszelliges_b_zell_lymphom",
+        "onk_dlbcl"
+      ]
+    },
+    {
+      "b": "Follikuläres Lymphom",
+      "k": "erkrankung",
+      "r": [
+        "tumor"
+      ],
+      "a": [
+        "FL"
+      ],
+      "q": [
+        "dc_follikulaeres_lymphom"
+      ]
+    },
+    {
+      "b": "Multiples Myelom",
+      "k": "erkrankung",
+      "r": [
+        "tumor"
+      ],
+      "u": [
+        "Plasmozytom",
+        "Knochenmarkkrebs"
+      ],
+      "a": [
+        "MM"
+      ],
+      "q": [
+        "dc_multiples_myelom",
+        "kid_multiples_myelom",
+        "onk_myelom"
+      ]
+    },
+    {
+      "b": "Chronische lymphatische Leukämie",
+      "k": "erkrankung",
+      "r": [
+        "tumor"
+      ],
+      "u": [
+        "Blutkrebs"
+      ],
+      "a": [
+        "CLL"
+      ],
+      "q": [
+        "dc_chronische_lymphatische_leukaemie",
+        "kid_chronische_lymphatische_leukaemie",
+        "onk_cll"
+      ]
+    },
+    {
+      "b": "Akute myeloische Leukämie",
+      "k": "erkrankung",
+      "r": [
+        "tumor"
+      ],
+      "u": [
+        "Blutkrebs"
+      ],
+      "a": [
+        "AML"
+      ],
+      "q": [
+        "dc_akute_myeloische_leukaemie",
+        "kid_leukaemie_behandlung_akute_myelotische_leukaemie"
+      ]
+    },
+    {
+      "b": "Akute lymphatische Leukämie",
+      "k": "erkrankung",
+      "r": [
+        "tumor"
+      ],
+      "a": [
+        "ALL"
+      ],
+      "q": [
+        "dc_akute_lymphatische_leukaemie",
+        "kid_leukaemie_behandlung_akute_lymphatische_leukaemie"
+      ]
+    },
+    {
+      "b": "Chronische myeloische Leukämie",
+      "k": "erkrankung",
+      "r": [
+        "tumor"
+      ],
+      "a": [
+        "CML"
+      ],
+      "q": [
+        "dc_chronische_myeloische_leukaemie",
+        "kid_leukaemie_behandlung_chronische_myeloische_leukaemie"
+      ]
+    },
+    {
+      "b": "Myelodysplastisches Syndrom",
+      "k": "erkrankung",
+      "r": [
+        "tumor"
+      ],
+      "a": [
+        "MDS"
+      ],
+      "q": [
+        "dc_myelodysplastisches_syndrom"
+      ]
+    },
+    {
+      "b": "Neuroendokriner Tumor",
+      "k": "erkrankung",
+      "r": [
+        "tumor"
+      ],
+      "a": [
+        "NET"
+      ],
+      "q": [
+        "dc_neuroendokriner_tumor"
+      ]
+    },
+    {
+      "b": "Peritonealkarzinose",
+      "k": "befund",
+      "r": [
+        "tumor"
+      ],
+      "q": [
+        "dc_peritonealkarzinose"
+      ]
+    },
+    {
+      "b": "Pleuraerguss",
+      "k": "befund",
+      "r": [
+        "supp"
+      ],
+      "u": [
+        "Wasser in der Lunge"
+      ],
+      "q": [
+        "dc_pleuraerguss"
+      ]
+    },
+    {
+      "b": "Maligner Aszites",
+      "k": "befund",
+      "r": [
+        "supp"
+      ],
+      "u": [
+        "Bauchwasser"
+      ],
+      "q": [
+        "kid_nebenwirkungen_bei_krebs_aszites"
+      ]
+    },
+    {
+      "b": "FOLFOX",
+      "k": "abkuerzung",
+      "r": [
+        "schema"
+      ],
+      "u": [
+        "FOLFOX-Schema"
+      ],
+      "a": [
+        "FOLFOX",
+        "mFOLFOX6"
+      ],
+      "q": [
+        "dc_folfox",
+        "onk_kolon"
+      ]
+    },
+    {
+      "b": "FOLFIRI",
+      "k": "abkuerzung",
+      "r": [
+        "schema"
+      ],
+      "a": [
+        "FOLFIRI"
+      ],
+      "q": [
+        "dc_folfiri",
+        "onk_kolon"
+      ]
+    },
+    {
+      "b": "FOLFOXIRI",
+      "k": "abkuerzung",
+      "r": [
+        "schema"
+      ],
+      "a": [
+        "FOLFOXIRI"
+      ],
+      "q": [
+        "onk_kolon"
+      ]
+    },
+    {
+      "b": "FOLFIRINOX",
+      "k": "abkuerzung",
+      "r": [
+        "schema"
+      ],
+      "u": [
+        "mFOLFIRINOX"
+      ],
+      "a": [
+        "FOLFIRINOX"
+      ],
+      "q": [
+        "dc_folfirinox"
+      ]
+    },
+    {
+      "b": "CAPOX",
+      "k": "abkuerzung",
+      "r": [
+        "schema"
+      ],
+      "u": [
+        "XELOX"
+      ],
+      "a": [
+        "CAPOX",
+        "XELOX"
+      ],
+      "q": [
+        "onk_kolon"
+      ]
+    },
+    {
+      "b": "FLOT",
+      "k": "abkuerzung",
+      "r": [
+        "schema"
+      ],
+      "u": [
+        "FLOT-Schema"
+      ],
+      "a": [
+        "FLOT"
+      ],
+      "q": [
+        "dc_flot",
+        "onk_magen"
+      ]
+    },
+    {
+      "b": "Gemcitabin plus nab-Paclitaxel",
+      "k": "abkuerzung",
+      "r": [
+        "schema"
+      ],
+      "q": [
+        "dc_nab_paclitaxel"
+      ]
+    },
+    {
+      "b": "EC-Schema",
+      "k": "abkuerzung",
+      "r": [
+        "schema"
+      ],
+      "u": [
+        "Epirubicin/Cyclophosphamid"
+      ],
+      "a": [
+        "EC"
+      ],
+      "q": [
+        "llo_mamma"
+      ]
+    },
+    {
+      "b": "Anthrazyklin-Taxan-Sequenz",
+      "k": "abkuerzung",
+      "r": [
+        "schema"
+      ],
+      "u": [
+        "EC gefolgt von Paclitaxel"
+      ],
+      "q": [
+        "llo_mamma"
+      ]
+    },
+    {
+      "b": "TC-Schema",
+      "k": "abkuerzung",
+      "r": [
+        "schema"
+      ],
+      "u": [
+        "Docetaxel/Cyclophosphamid"
+      ],
+      "a": [
+        "TC"
+      ],
+      "q": [
+        "llo_mamma"
+      ]
+    },
+    {
+      "b": "CHOP",
+      "k": "abkuerzung",
+      "r": [
+        "schema"
+      ],
+      "u": [
+        "R-CHOP"
+      ],
+      "a": [
+        "CHOP",
+        "R-CHOP"
+      ],
+      "q": [
+        "dc_chop",
+        "onk_dlbcl"
+      ]
+    },
+    {
+      "b": "Pola-R-CHP",
+      "k": "abkuerzung",
+      "r": [
+        "schema"
+      ],
+      "a": [
+        "Pola-R-CHP"
+      ],
+      "q": [
+        "onk_dlbcl"
+      ]
+    },
+    {
+      "b": "ABVD",
+      "k": "abkuerzung",
+      "r": [
+        "schema"
+      ],
+      "a": [
+        "ABVD"
+      ],
+      "q": [
+        "dc_abvd",
+        "onk_hodgkin"
+      ]
+    },
+    {
+      "b": "BEACOPP",
+      "k": "abkuerzung",
+      "r": [
+        "schema"
+      ],
+      "u": [
+        "eskaliertes BEACOPP"
+      ],
+      "a": [
+        "BEACOPPesk",
+        "BrECADD"
+      ],
+      "q": [
+        "dc_beacopp",
+        "onk_hodgkin"
+      ]
+    },
+    {
+      "b": "Platin/Etoposid",
+      "k": "abkuerzung",
+      "r": [
+        "schema"
+      ],
+      "u": [
+        "Cisplatin/Etoposid",
+        "Carboplatin/Etoposid"
+      ],
+      "q": [
+        "onk_sclc"
+      ]
+    },
+    {
+      "b": "Platin-Doublette",
+      "k": "abkuerzung",
+      "r": [
+        "schema"
+      ],
+      "u": [
+        "platinhaltige Kombination"
+      ],
+      "q": [
+        "onk_nsclc",
+        "llo_lunge"
+      ]
+    },
+    {
+      "b": "Bendamustin/Rituximab",
+      "k": "abkuerzung",
+      "r": [
+        "schema"
+      ],
+      "u": [
+        "Bendamustin plus Rituximab"
+      ],
+      "a": [
+        "BR"
+      ],
+      "q": [
+        "onk_cll"
+      ]
+    },
+    {
+      "b": "Androgendeprivationstherapie",
+      "k": "behandlung",
+      "r": [
+        "schema",
+        "therapie"
+      ],
+      "u": [
+        "Hormonentzug",
+        "Hormonspritze"
+      ],
+      "a": [
+        "ADT"
+      ],
+      "q": [
+        "llo_prostata",
+        "kid_prostatakrebs_hormontherapie"
+      ]
+    },
+    {
+      "b": "Cisplatin",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Platin"
+      ],
+      "q": [
+        "dc_cisplatin"
+      ]
+    },
+    {
+      "b": "Carboplatin",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Carbo"
+      ],
+      "q": [
+        "dc_carboplatin"
+      ]
+    },
+    {
+      "b": "Oxaliplatin",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Eloxatin"
+      ],
+      "q": [
+        "dc_oxaliplatin"
+      ]
+    },
+    {
+      "b": "5-Fluorouracil",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Fluorouracil"
+      ],
+      "a": [
+        "5-FU"
+      ],
+      "q": [
+        "dc_5_fluorouracil"
+      ]
+    },
+    {
+      "b": "Folinsäure",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Calciumfolinat",
+        "Leucovorin"
+      ],
+      "q": [
+        "dc_folinsaeure"
+      ]
+    },
+    {
+      "b": "Capecitabin",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Xeloda"
+      ],
+      "q": [
+        "dc_capecitabin"
+      ]
+    },
+    {
+      "b": "Irinotecan",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Campto"
+      ],
+      "q": [
+        "dc_irinotecan"
+      ]
+    },
+    {
+      "b": "Trifluridin/Tipiracil",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Lonsurf"
+      ],
+      "q": [
+        "dc_trifluridin"
+      ]
+    },
+    {
+      "b": "Paclitaxel",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Taxol"
+      ],
+      "a": [
+        "Pac"
+      ],
+      "q": [
+        "dc_paclitaxel"
+      ]
+    },
+    {
+      "b": "nab-Paclitaxel",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Abraxane"
+      ],
+      "q": [
+        "dc_nab_paclitaxel"
+      ]
+    },
+    {
+      "b": "Docetaxel",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Taxotere"
+      ],
+      "a": [
+        "Doc"
+      ],
+      "q": [
+        "dc_docetaxel"
+      ]
+    },
+    {
+      "b": "Epirubicin",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Farmorubicin"
+      ],
+      "a": [
+        "E"
+      ],
+      "q": [
+        "dc_epirubicin"
+      ]
+    },
+    {
+      "b": "Doxorubicin",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Adriamycin"
+      ],
+      "q": [
+        "dc_doxorubicin"
+      ]
+    },
+    {
+      "b": "Cyclophosphamid",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Endoxan"
+      ],
+      "q": [
+        "dc_cyclophosphamid"
+      ]
+    },
+    {
+      "b": "Gemcitabin",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Gemzar"
+      ],
+      "a": [
+        "Gem"
+      ],
+      "q": [
+        "dc_gemcitabin"
+      ]
+    },
+    {
+      "b": "Pemetrexed",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Alimta"
+      ],
+      "q": [
+        "dc_pemetrexed"
+      ]
+    },
+    {
+      "b": "Vinorelbin",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Navelbine"
+      ],
+      "q": [
+        "dc_vinorelbin"
+      ]
+    },
+    {
+      "b": "Vincristin",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "q": [
+        "dc_vincristin"
+      ]
+    },
+    {
+      "b": "Etoposid",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "a": [
+        "Eto"
+      ],
+      "q": [
+        "dc_etoposid"
+      ]
+    },
+    {
+      "b": "Bendamustin",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Levact"
+      ],
+      "q": [
+        "dc_bendamustin"
+      ]
+    },
+    {
+      "b": "Eribulin",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Halaven"
+      ],
+      "q": [
+        "dc_eribulin"
+      ]
+    },
+    {
+      "b": "Temozolomid",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Temodal"
+      ],
+      "q": [
+        "dc_temozolomid"
+      ]
+    },
+    {
+      "b": "Methotrexat",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "a": [
+        "MTX"
+      ],
+      "q": [
+        "dc_methotrexat"
+      ]
+    },
+    {
+      "b": "Pembrolizumab",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Keytruda"
+      ],
+      "a": [
+        "Pembro"
+      ],
+      "q": [
+        "dc_pembrolizumab"
+      ]
+    },
+    {
+      "b": "Nivolumab",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Opdivo"
+      ],
+      "a": [
+        "Nivo"
+      ],
+      "q": [
+        "dc_nivolumab"
+      ]
+    },
+    {
+      "b": "Ipilimumab",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Yervoy"
+      ],
+      "a": [
+        "Ipi"
+      ],
+      "q": [
+        "dc_ipilimumab"
+      ]
+    },
+    {
+      "b": "Atezolizumab",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Tecentriq"
+      ],
+      "q": [
+        "dc_atezolizumab"
+      ]
+    },
+    {
+      "b": "Durvalumab",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Imfinzi"
+      ],
+      "q": [
+        "dc_durvalumab"
+      ]
+    },
+    {
+      "b": "Cemiplimab",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Libtayo"
+      ],
+      "q": [
+        "dc_cemiplimab"
+      ]
+    },
+    {
+      "b": "Dostarlimab",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Jemperli"
+      ],
+      "q": [
+        "dc_dostarlimab"
+      ]
+    },
+    {
+      "b": "Trastuzumab",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Herceptin"
+      ],
+      "a": [
+        "T"
+      ],
+      "q": [
+        "dc_trastuzumab"
+      ]
+    },
+    {
+      "b": "Pertuzumab",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Perjeta"
+      ],
+      "a": [
+        "P"
+      ],
+      "q": [
+        "dc_pertuzumab"
+      ]
+    },
+    {
+      "b": "Trastuzumab-Emtansin",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Kadcyla"
+      ],
+      "a": [
+        "T-DM1"
+      ],
+      "q": [
+        "dc_trastuzumab_emtansin"
+      ]
+    },
+    {
+      "b": "Trastuzumab-Deruxtecan",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Enhertu"
+      ],
+      "a": [
+        "T-DXd"
+      ],
+      "q": [
+        "dc_trastuzumab_deruxtecan"
+      ]
+    },
+    {
+      "b": "Sacituzumab govitecan",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Trodelvy"
+      ],
+      "q": [
+        "dc_sacituzumab_govitecan"
+      ]
+    },
+    {
+      "b": "Bevacizumab",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Avastin"
+      ],
+      "a": [
+        "Bev"
+      ],
+      "q": [
+        "dc_bevacizumab"
+      ]
+    },
+    {
+      "b": "Cetuximab",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Erbitux"
+      ],
+      "q": [
+        "dc_cetuximab"
+      ]
+    },
+    {
+      "b": "Panitumumab",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Vectibix"
+      ],
+      "q": [
+        "dc_panitumumab"
+      ]
+    },
+    {
+      "b": "Ramucirumab",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Cyramza"
+      ],
+      "q": [
+        "dc_ramucirumab"
+      ]
+    },
+    {
+      "b": "Rituximab",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "MabThera"
+      ],
+      "a": [
+        "R"
+      ],
+      "q": [
+        "dc_rituximab"
+      ]
+    },
+    {
+      "b": "Obinutuzumab",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Gazyvaro"
+      ],
+      "q": [
+        "dc_obinutuzumab"
+      ]
+    },
+    {
+      "b": "Daratumumab",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Darzalex"
+      ],
+      "a": [
+        "Dara"
+      ],
+      "q": [
+        "dc_daratumumab"
+      ]
+    },
+    {
+      "b": "Polatuzumab vedotin",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Polivy"
+      ],
+      "a": [
+        "Pola"
+      ],
+      "q": [
+        "dc_polatuzumab_vedotin"
+      ]
+    },
+    {
+      "b": "Brentuximab vedotin",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Adcetris"
+      ],
+      "q": [
+        "dc_brentuximab_vedotin"
+      ]
+    },
+    {
+      "b": "Enfortumab vedotin",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Padcev"
+      ],
+      "q": [
+        "dc_enfortumab_vedotin"
+      ]
+    },
+    {
+      "b": "Palbociclib",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Ibrance",
+        "CDK4/6-Hemmer"
+      ],
+      "q": [
+        "dc_palbociclib"
+      ]
+    },
+    {
+      "b": "Ribociclib",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Kisqali",
+        "CDK4/6-Hemmer"
+      ],
+      "q": [
+        "dc_ribociclib"
+      ]
+    },
+    {
+      "b": "Abemaciclib",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Verzenios",
+        "CDK4/6-Hemmer"
+      ],
+      "q": [
+        "dc_abemaciclib"
+      ]
+    },
+    {
+      "b": "Olaparib",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Lynparza",
+        "PARP-Hemmer"
+      ],
+      "q": [
+        "dc_olaparib"
+      ]
+    },
+    {
+      "b": "Osimertinib",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Tagrisso"
+      ],
+      "q": [
+        "dc_osimertinib"
+      ]
+    },
+    {
+      "b": "Alectinib",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Alecensa"
+      ],
+      "q": [
+        "dc_alectinib"
+      ]
+    },
+    {
+      "b": "Lorlatinib",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Lorviqua"
+      ],
+      "q": [
+        "dc_lorlatinib"
+      ]
+    },
+    {
+      "b": "Sotorasib",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Lumykras"
+      ],
+      "q": [
+        "dc_sotorasib"
+      ]
+    },
+    {
+      "b": "Imatinib",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Glivec"
+      ],
+      "q": [
+        "dc_imatinib"
+      ]
+    },
+    {
+      "b": "Ibrutinib",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Imbruvica"
+      ],
+      "q": [
+        "dc_ibrutinib"
+      ]
+    },
+    {
+      "b": "Acalabrutinib",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Calquence"
+      ],
+      "q": [
+        "dc_acalabrutinib"
+      ]
+    },
+    {
+      "b": "Venetoclax",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Venclyxto"
+      ],
+      "q": [
+        "dc_venetoclax"
+      ]
+    },
+    {
+      "b": "Lenalidomid",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Revlimid"
+      ],
+      "a": [
+        "Lena"
+      ],
+      "q": [
+        "dc_lenalidomid"
+      ]
+    },
+    {
+      "b": "Bortezomib",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Velcade"
+      ],
+      "q": [
+        "dc_bortezomib"
+      ]
+    },
+    {
+      "b": "Everolimus",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Afinitor"
+      ],
+      "q": [
+        "dc_everolimus"
+      ]
+    },
+    {
+      "b": "Sunitinib",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Sutent"
+      ],
+      "q": [
+        "dc_sunitinib"
+      ]
+    },
+    {
+      "b": "Cabozantinib",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Cabometyx"
+      ],
+      "q": [
+        "dc_cabozantinib"
+      ]
+    },
+    {
+      "b": "Regorafenib",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Stivarga"
+      ],
+      "q": [
+        "dc_regorafenib"
+      ]
+    },
+    {
+      "b": "Lenvatinib",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Lenvima"
+      ],
+      "q": [
+        "dc_lenvatinib"
+      ]
+    },
+    {
+      "b": "Sorafenib",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Nexavar"
+      ],
+      "q": [
+        "dc_sorafenib"
+      ]
+    },
+    {
+      "b": "Tamoxifen",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "a": [
+        "TAM"
+      ],
+      "q": [
+        "dc_tamoxifen"
+      ]
+    },
+    {
+      "b": "Aromatasehemmer",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "a": [
+        "AI"
+      ],
+      "q": [
+        "dc_aromatasehemmer"
+      ]
+    },
+    {
+      "b": "Letrozol",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Femara"
+      ],
+      "q": [
+        "dc_letrozol"
+      ]
+    },
+    {
+      "b": "Anastrozol",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Arimidex"
+      ],
+      "q": [
+        "dc_anastrozol"
+      ]
+    },
+    {
+      "b": "Exemestan",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Aromasin"
+      ],
+      "q": [
+        "dc_exemestan"
+      ]
+    },
+    {
+      "b": "Fulvestrant",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Faslodex"
+      ],
+      "q": [
+        "dc_fulvestrant"
+      ]
+    },
+    {
+      "b": "GnRH-Analogon",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Dreimonatsspritze",
+        "Hormonspritze"
+      ],
+      "a": [
+        "LHRH-Analogon"
+      ],
+      "q": [
+        "dc_gnrh_analogon"
+      ]
+    },
+    {
+      "b": "Leuprorelin",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Enantone",
+        "Trenantone",
+        "Eligard"
+      ],
+      "q": [
+        "dc_leuprorelin"
+      ]
+    },
+    {
+      "b": "Goserelin",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Zoladex"
+      ],
+      "q": [
+        "dc_goserelin"
+      ]
+    },
+    {
+      "b": "Degarelix",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Firmagon"
+      ],
+      "q": [
+        "dc_degarelix"
+      ]
+    },
+    {
+      "b": "Abirateron",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Zytiga"
+      ],
+      "q": [
+        "dc_abirateron"
+      ]
+    },
+    {
+      "b": "Enzalutamid",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Xtandi"
+      ],
+      "q": [
+        "dc_enzalutamid"
+      ]
+    },
+    {
+      "b": "Apalutamid",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Erleada"
+      ],
+      "q": [
+        "dc_apalutamid"
+      ]
+    },
+    {
+      "b": "Darolutamid",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Nubeqa"
+      ],
+      "q": [
+        "dc_darolutamid"
+      ]
+    },
+    {
+      "b": "Bicalutamid",
+      "k": "medikament",
+      "r": [
+        "med"
+      ],
+      "u": [
+        "Casodex"
+      ],
+      "q": [
+        "dc_bicalutamid"
+      ]
+    },
+    {
+      "b": "Bisphosphonat",
+      "k": "medikament",
+      "r": [
+        "med",
+        "supp"
+      ],
+      "u": [
+        "Knochenschutz"
+      ],
+      "q": [
+        "dc_bisphosphonat",
+        "kid_knochen_stabilisierende_therapie"
+      ]
+    },
+    {
+      "b": "Zoledronsäure",
+      "k": "medikament",
+      "r": [
+        "med",
+        "supp"
+      ],
+      "u": [
+        "Zometa"
+      ],
+      "q": [
+        "dc_zoledronsaeure"
+      ]
+    },
+    {
+      "b": "Ibandronsäure",
+      "k": "medikament",
+      "r": [
+        "med",
+        "supp"
+      ],
+      "u": [
+        "Bondronat"
+      ],
+      "q": [
+        "dc_ibandronsaeure"
+      ]
+    },
+    {
+      "b": "Denosumab",
+      "k": "medikament",
+      "r": [
+        "med",
+        "supp"
+      ],
+      "u": [
+        "Xgeva",
+        "Prolia"
+      ],
+      "q": [
+        "dc_denosumab"
+      ]
+    },
+    {
+      "b": "Kieferosteonekrose",
+      "k": "befund",
+      "r": [
+        "supp"
+      ],
+      "a": [
+        "ONJ"
+      ],
+      "q": [
+        "dc_bisphosphonat",
+        "llo_supp"
+      ]
+    },
+    {
+      "b": "Hyperkalzämie",
+      "k": "befund",
+      "r": [
+        "supp"
+      ],
+      "q": [
+        "dc_hyperkalzaemie"
+      ]
+    },
+    {
+      "b": "Supportivtherapie",
+      "k": "behandlung",
+      "r": [
+        "supp"
+      ],
+      "u": [
+        "unterstützende Behandlung",
+        "Supportiv"
+      ],
+      "q": [
+        "llo_supp"
+      ]
+    },
+    {
+      "b": "Chemotherapie-induzierte Übelkeit und Erbrechen",
+      "k": "symptom",
+      "r": [
+        "supp"
+      ],
+      "u": [
+        "Übelkeit",
+        "Erbrechen"
+      ],
+      "a": [
+        "CINV"
+      ],
+      "q": [
+        "llo_supp",
+        "kid_nebenwirkungen_bei_krebs_uebelkeit_und_erbrechen"
+      ]
+    },
+    {
+      "b": "Antiemese",
+      "k": "behandlung",
+      "r": [
+        "supp"
+      ],
+      "q": [
+        "llo_supp",
+        "dc_antiemetikum"
+      ]
+    },
+    {
+      "b": "Ondansetron",
+      "k": "medikament",
+      "r": [
+        "med",
+        "supp"
+      ],
+      "u": [
+        "Zofran"
+      ],
+      "q": [
+        "dc_ondansetron"
+      ]
+    },
+    {
+      "b": "Granisetron",
+      "k": "medikament",
+      "r": [
+        "med",
+        "supp"
+      ],
+      "u": [
+        "Kevatril"
+      ],
+      "q": [
+        "dc_granisetron"
+      ]
+    },
+    {
+      "b": "Palonosetron",
+      "k": "medikament",
+      "r": [
+        "med",
+        "supp"
+      ],
+      "u": [
+        "Aloxi"
+      ],
+      "q": [
+        "dc_palonosetron"
+      ]
+    },
+    {
+      "b": "Aprepitant",
+      "k": "medikament",
+      "r": [
+        "med",
+        "supp"
+      ],
+      "u": [
+        "Emend"
+      ],
+      "q": [
+        "dc_aprepitant"
+      ]
+    },
+    {
+      "b": "Dexamethason",
+      "k": "medikament",
+      "r": [
+        "med",
+        "supp"
+      ],
+      "u": [
+        "Fortecortin",
+        "Kortison"
+      ],
+      "a": [
+        "Dexa"
+      ],
+      "q": [
+        "dc_dexamethason"
+      ]
+    },
+    {
+      "b": "Metoclopramid",
+      "k": "medikament",
+      "r": [
+        "med",
+        "supp"
+      ],
+      "u": [
+        "Paspertin"
+      ],
+      "a": [
+        "MCP"
+      ],
+      "q": [
+        "dc_metoclopramid"
+      ]
+    },
+    {
+      "b": "Neutropenie",
+      "k": "befund",
+      "r": [
+        "supp"
+      ],
+      "u": [
+        "Abwehrschwäche"
+      ],
+      "q": [
+        "dc_neutropenie",
+        "llo_supp"
+      ]
+    },
+    {
+      "b": "Febrile Neutropenie",
+      "k": "befund",
+      "r": [
+        "supp"
+      ],
+      "a": [
+        "FN"
+      ],
+      "q": [
+        "dc_febrile_neutropenie",
+        "llo_supp"
+      ]
+    },
+    {
+      "b": "Nadir",
+      "k": "befund",
+      "r": [
+        "supp"
+      ],
+      "q": [
+        "dc_nadir"
+      ]
+    },
+    {
+      "b": "Granulozyten-Kolonie-stimulierender Faktor",
+      "k": "medikament",
+      "r": [
+        "med",
+        "supp"
+      ],
+      "u": [
+        "Wachstumsfaktor"
+      ],
+      "a": [
+        "G-CSF"
+      ],
+      "q": [
+        "dc_g_csf"
+      ]
+    },
+    {
+      "b": "Filgrastim",
+      "k": "medikament",
+      "r": [
+        "med",
+        "supp"
+      ],
+      "u": [
+        "Neupogen"
+      ],
+      "q": [
+        "dc_filgrastim"
+      ]
+    },
+    {
+      "b": "Pegfilgrastim",
+      "k": "medikament",
+      "r": [
+        "med",
+        "supp"
+      ],
+      "u": [
+        "Neulasta"
+      ],
+      "q": [
+        "dc_pegfilgrastim"
+      ]
+    },
+    {
+      "b": "Tumoranämie",
+      "k": "befund",
+      "r": [
+        "supp"
+      ],
+      "u": [
+        "Blutarmut"
+      ],
+      "q": [
+        "kid_nebenwirkungen_bei_krebs_anaemie",
+        "llo_supp"
+      ]
+    },
+    {
+      "b": "Erythropoetin",
+      "k": "medikament",
+      "r": [
+        "med",
+        "supp"
+      ],
+      "u": [
+        "EPO"
+      ],
+      "a": [
+        "EPO"
+      ],
+      "q": [
+        "dc_erythropoetin"
+      ]
+    },
+    {
+      "b": "Thrombozytopenie",
+      "k": "befund",
+      "r": [
+        "supp"
+      ],
+      "q": [
+        "dc_thrombozytopenie"
+      ]
+    },
+    {
+      "b": "Bluttransfusion",
+      "k": "behandlung",
+      "r": [
+        "supp"
+      ],
+      "u": [
+        "Blutkonserve"
+      ],
+      "a": [
+        "EK",
+        "TK"
+      ],
+      "q": [
+        "dc_bluttransfusion"
+      ]
+    },
+    {
+      "b": "Orale Mukositis",
+      "k": "symptom",
+      "r": [
+        "supp"
+      ],
+      "u": [
+        "Mundschleimhautentzündung"
+      ],
+      "q": [
+        "dc_mukositis",
+        "kid_nebenwirkungen_bei_krebs_schleimhautentzuendungen"
+      ]
+    },
+    {
+      "b": "Diarrhö",
+      "k": "symptom",
+      "r": [
+        "supp"
+      ],
+      "u": [
+        "Durchfall"
+      ],
+      "q": [
+        "kid_nebenwirkungen_bei_krebs_durchfall",
+        "llo_supp"
+      ]
+    },
+    {
+      "b": "Obstipation",
+      "k": "symptom",
+      "r": [
+        "supp"
+      ],
+      "u": [
+        "Verstopfung"
+      ],
+      "q": [
+        "kid_nebenwirkungen_bei_krebs_verstopfung"
+      ]
+    },
+    {
+      "b": "Alopezie",
+      "k": "symptom",
+      "r": [
+        "supp"
+      ],
+      "u": [
+        "Haarausfall",
+        "Haare fallen aus"
+      ],
+      "q": [
+        "dc_alopezie",
+        "kid_nebenwirkungen_bei_krebs_haarausfall"
+      ]
+    },
+    {
+      "b": "Kopfhautkühlung",
+      "k": "behandlung",
+      "r": [
+        "supp"
+      ],
+      "u": [
+        "Kühlhaube",
+        "Kältekappe"
+      ],
+      "q": [
+        "kid_nebenwirkungen_bei_krebs_haarausfall"
+      ]
+    },
+    {
+      "b": "Chemotherapie-induzierte Polyneuropathie",
+      "k": "symptom",
+      "r": [
+        "supp"
+      ],
+      "u": [
+        "Kribbeln in Händen und Füßen",
+        "Nervenschäden"
+      ],
+      "a": [
+        "CIPN"
+      ],
+      "q": [
+        "llo_supp",
+        "kid_nebenwirkungen_bei_krebs_neuropathie"
+      ]
+    },
+    {
+      "b": "Hand-Fuß-Syndrom",
+      "k": "symptom",
+      "r": [
+        "supp"
+      ],
+      "a": [
+        "HFS"
+      ],
+      "q": [
+        "dc_hand_fuss_syndrom",
+        "llo_supp"
+      ]
+    },
+    {
+      "b": "Akneiformes Exanthem",
+      "k": "symptom",
+      "r": [
+        "supp"
+      ],
+      "u": [
+        "Hautausschlag",
+        "Akne"
+      ],
+      "q": [
+        "kid_nebenwirkungen_bei_krebs_hautprobleme",
+        "llo_supp"
+      ]
+    },
+    {
+      "b": "Fatigue",
+      "k": "symptom",
+      "r": [
+        "supp"
+      ],
+      "u": [
+        "Erschöpfung",
+        "Müdigkeit",
+        "tumorassoziierte Fatigue"
+      ],
+      "q": [
+        "dc_fatigue",
+        "kid_nebenwirkungen_bei_krebs_fatigue"
+      ]
+    },
+    {
+      "b": "Tumorkachexie",
+      "k": "symptom",
+      "r": [
+        "supp"
+      ],
+      "u": [
+        "Auszehrung",
+        "Gewichtsverlust"
+      ],
+      "a": [
+        "Kachexie"
+      ],
+      "q": [
+        "dc_kachexie",
+        "kid_ernaehrung_bei_krebs_einfluss_der_erkrankung"
+      ]
+    },
+    {
+      "b": "Ernährungstherapie",
+      "k": "behandlung",
+      "r": [
+        "supp"
+      ],
+      "u": [
+        "Ernährungsberatung",
+        "Trinknahrung"
+      ],
+      "q": [
+        "kid_ernaehrung_bei_krebs_ernaehrungsberatung_und_ernaehrungstherapien"
+      ]
+    },
+    {
+      "b": "Mundtrockenheit",
+      "k": "symptom",
+      "r": [
+        "supp"
+      ],
+      "u": [
+        "trockener Mund"
+      ],
+      "a": [
+        "Xerostomie"
+      ],
+      "q": [
+        "kid_nebenwirkungen_bei_krebs_mundtrockenheit"
+      ]
+    },
+    {
+      "b": "Fieber",
+      "k": "symptom",
+      "r": [
+        "supp"
+      ],
+      "q": [
+        "kid_nebenwirkungen_bei_krebs_fieber"
+      ]
+    },
+    {
+      "b": "Infektion",
+      "k": "befund",
+      "r": [
+        "supp"
+      ],
+      "u": [
+        "Entzündung"
+      ],
+      "q": [
+        "kid_nebenwirkungen_bei_krebs_entzuendung_und_infektion"
+      ]
+    },
+    {
+      "b": "Lymphödem",
+      "k": "symptom",
+      "r": [
+        "supp",
+        "nach"
+      ],
+      "u": [
+        "dicker Arm"
+      ],
+      "q": [
+        "dc_lymphoedem",
+        "kid_nebenwirkungen_bei_krebs_lymphoedem"
+      ]
+    },
+    {
+      "b": "Lymphdrainage",
+      "k": "behandlung",
+      "r": [
+        "supp",
+        "nach"
+      ],
+      "u": [
+        "manuelle Lymphdrainage"
+      ],
+      "a": [
+        "MLD"
+      ],
+      "q": [
+        "kid_nebenwirkungen_bei_krebs_lymphoedem_behandlung"
+      ]
+    },
+    {
+      "b": "Tumorlysesyndrom",
+      "k": "befund",
+      "r": [
+        "supp"
+      ],
+      "a": [
+        "TLS"
+      ],
+      "q": [
+        "dc_tumorlysesyndrom"
+      ]
+    },
+    {
+      "b": "Infusionsreaktion",
+      "k": "befund",
+      "r": [
+        "supp"
+      ],
+      "q": [
+        "llo_supp"
+      ]
+    },
+    {
+      "b": "Immunvermittelte Nebenwirkungen",
+      "k": "befund",
+      "r": [
+        "supp"
+      ],
+      "a": [
+        "irAE"
+      ],
+      "q": [
+        "llo_supp"
+      ]
+    },
+    {
+      "b": "Pneumonitis",
+      "k": "befund",
+      "r": [
+        "supp"
+      ],
+      "q": [
+        "dc_pneumonitis",
+        "llo_supp"
+      ]
+    },
+    {
+      "b": "Kardiotoxizität",
+      "k": "befund",
+      "r": [
+        "supp"
+      ],
+      "q": [
+        "dc_kardiotoxizitaet",
+        "llo_supp"
+      ]
+    },
+    {
+      "b": "Thrombose",
+      "k": "erkrankung",
+      "r": [
+        "supp"
+      ],
+      "u": [
+        "Blutgerinnsel"
+      ],
+      "a": [
+        "TVT"
+      ],
+      "q": [
+        "dc_tiefe_beinvenenthrombose"
+      ]
+    },
+    {
+      "b": "Niedermolekulares Heparin",
+      "k": "medikament",
+      "r": [
+        "med",
+        "supp"
+      ],
+      "u": [
+        "Thrombosespritze",
+        "Clexane",
+        "Fragmin"
+      ],
+      "a": [
+        "NMH"
+      ],
+      "q": [
+        "dc_niedermolekulares_heparin"
+      ]
+    },
+    {
+      "b": "Fertilitätserhalt",
+      "k": "behandlung",
+      "r": [
+        "supp"
+      ],
+      "u": [
+        "Kinderwunsch"
+      ],
+      "q": [
+        "kid_kinderwunsch"
+      ]
+    },
+    {
+      "b": "Spätfolgen",
+      "k": "befund",
+      "r": [
+        "nach"
+      ],
+      "u": [
+        "Langzeitfolgen"
+      ],
+      "q": [
+        "kid_spaetfolgen_und_langzeitueberleben"
+      ]
+    },
+    {
+      "b": "Onkologische Rehabilitation",
+      "k": "behandlung",
+      "r": [
+        "nach"
+      ],
+      "u": [
+        "Reha",
+        "Anschlussheilbehandlung"
+      ],
+      "a": [
+        "AHB"
+      ],
+      "q": [
+        "kid_rechte_rehabilitation"
+      ]
+    },
+    {
+      "b": "Tumorschmerz",
+      "k": "symptom",
+      "r": [
+        "supp"
+      ],
+      "u": [
+        "Krebsschmerzen",
+        "Schmerzen"
+      ],
+      "q": [
+        "kid_nebenwirkungen_bei_krebs_schmerzen",
+        "llo_pall"
+      ]
+    },
+    {
+      "b": "WHO-Stufenschema",
+      "k": "abkuerzung",
+      "r": [
+        "supp"
+      ],
+      "u": [
+        "Stufenschema"
+      ],
+      "a": [
+        "WHO-Stufe I"
+      ],
+      "q": [
+        "dc_who_stufenschema"
+      ]
+    },
+    {
+      "b": "Durchbruchschmerz",
+      "k": "symptom",
+      "r": [
+        "supp"
+      ],
+      "u": [
+        "Schmerzspitze"
+      ],
+      "q": [
+        "dc_durchbruchschmerz",
+        "llo_pall"
+      ]
+    },
+    {
+      "b": "Opioid",
+      "k": "medikament",
+      "r": [
+        "med",
+        "supp"
+      ],
+      "q": [
+        "dc_opioid"
+      ]
+    },
+    {
+      "b": "Morphin",
+      "k": "medikament",
+      "r": [
+        "med",
+        "supp"
+      ],
+      "u": [
+        "MST"
+      ],
+      "q": [
+        "dc_morphin"
+      ]
+    },
+    {
+      "b": "Oxycodon",
+      "k": "medikament",
+      "r": [
+        "med",
+        "supp"
+      ],
+      "u": [
+        "Oxygesic",
+        "Targin"
+      ],
+      "q": [
+        "dc_oxycodon"
+      ]
+    },
+    {
+      "b": "Hydromorphon",
+      "k": "medikament",
+      "r": [
+        "med",
+        "supp"
+      ],
+      "u": [
+        "Palladon",
+        "Jurnista"
+      ],
+      "q": [
+        "dc_hydromorphon"
+      ]
+    },
+    {
+      "b": "Fentanyl",
+      "k": "medikament",
+      "r": [
+        "med",
+        "supp"
+      ],
+      "u": [
+        "Durogesic",
+        "Schmerzpflaster"
+      ],
+      "q": [
+        "dc_fentanyl"
+      ]
+    },
+    {
+      "b": "Tapentadol",
+      "k": "medikament",
+      "r": [
+        "med",
+        "supp"
+      ],
+      "u": [
+        "Palexia"
+      ],
+      "q": [
+        "dc_tapentadol"
+      ]
+    },
+    {
+      "b": "Metamizol",
+      "k": "medikament",
+      "r": [
+        "med",
+        "supp"
+      ],
+      "u": [
+        "Novalgin",
+        "Novaminsulfon"
+      ],
+      "q": [
+        "dc_metamizol"
+      ]
+    },
+    {
+      "b": "Pregabalin",
+      "k": "medikament",
+      "r": [
+        "med",
+        "supp"
+      ],
+      "u": [
+        "Lyrica"
+      ],
+      "q": [
+        "dc_pregabalin"
+      ]
+    },
+    {
+      "b": "Atemnot",
+      "k": "symptom",
+      "r": [
+        "supp"
+      ],
+      "u": [
+        "Luftnot",
+        "keine Luft bekommen"
+      ],
+      "a": [
+        "Dyspnoe"
+      ],
+      "q": [
+        "dc_dyspnoe",
+        "llo_pall"
+      ]
+    },
+    {
+      "b": "Spezialisierte ambulante Palliativversorgung",
+      "k": "behandlung",
+      "r": [
+        "supp"
+      ],
+      "u": [
+        "Palliativteam",
+        "Palliativdienst"
+      ],
+      "a": [
+        "SAPV"
+      ],
+      "q": [
+        "dc_sapv",
+        "llo_pall"
+      ]
+    },
+    {
+      "b": "Allgemeine ambulante Palliativversorgung",
+      "k": "behandlung",
+      "r": [
+        "supp"
+      ],
+      "a": [
+        "AAPV"
+      ],
+      "q": [
+        "llo_pall"
+      ]
+    },
+    {
+      "b": "Hospiz",
+      "k": "behandlung",
+      "r": [
+        "supp"
+      ],
+      "u": [
+        "Hospizversorgung"
+      ],
+      "q": [
+        "dc_hospiz",
+        "gb_wege_im_gesundheitswesen_erwachsenenleben_alter_palliativ_und_hospizversorgung_versorgung_im_hospiz"
+      ]
+    },
+    {
+      "b": "Best Supportive Care",
+      "k": "behandlung",
+      "r": [
+        "supp"
+      ],
+      "a": [
+        "BSC"
+      ],
+      "q": [
+        "llo_supp",
+        "onk_nsclc"
+      ]
+    },
+    {
+      "b": "Patientenverfügung",
+      "k": "abkuerzung",
+      "r": [
+        "supp"
+      ],
+      "q": [
+        "kid_rechte_patientenverfuegung"
+      ]
+    },
+    {
+      "b": "Advance Care Planning",
+      "k": "behandlung",
+      "r": [
+        "supp"
+      ],
+      "u": [
+        "vorausschauende Versorgungsplanung"
+      ],
+      "a": [
+        "ACP"
+      ],
+      "q": [
+        "llo_pall"
+      ]
+    },
+    {
+      "b": "Sterbephase",
+      "k": "befund",
+      "r": [
+        "supp"
+      ],
+      "q": [
+        "llo_pall"
+      ]
+    },
+    {
+      "b": "Palliative Sedierung",
+      "k": "behandlung",
+      "r": [
+        "supp"
+      ],
+      "q": [
+        "llo_pall"
+      ]
+    },
+    {
+      "b": "Psychoonkologie",
+      "k": "behandlung",
+      "r": [
+        "supp"
+      ],
+      "q": [
+        "dc_psychoonkologie",
+        "llo_psycho"
+      ]
+    },
+    {
+      "b": "Distress-Thermometer",
+      "k": "diagnostik",
+      "r": [
+        "supp"
+      ],
+      "u": [
+        "Belastungsthermometer"
+      ],
+      "a": [
+        "DT"
+      ],
+      "q": [
+        "llo_psycho"
+      ]
+    },
+    {
+      "b": "Progredienzangst",
+      "k": "symptom",
+      "r": [
+        "supp",
+        "nach"
+      ],
+      "u": [
+        "Rezidivangst"
+      ],
+      "q": [
+        "llo_psycho"
+      ]
+    },
+    {
+      "b": "Anpassungsstörung",
+      "k": "erkrankung",
+      "r": [
+        "supp"
+      ],
+      "q": [
+        "llo_psycho"
+      ]
+    },
+    {
+      "b": "Krebsberatungsstelle",
+      "k": "behandlung",
+      "r": [
+        "supp"
+      ],
+      "u": [
+        "Krebsberatung"
+      ],
+      "q": [
+        "kid_krebsberatungsstellen"
+      ]
+    },
+    {
+      "b": "Sozialrechtliche Beratung",
+      "k": "behandlung",
+      "r": [
+        "supp"
+      ],
+      "u": [
+        "Schwerbehindertenausweis",
+        "Sozialdienst"
+      ],
+      "q": [
+        "kid_rechte_anlaufstellen_sozialrecht"
+      ]
+    },
+    {
+      "b": "Lymphknoten",
+      "k": "anatomie",
+      "r": [
+        "diag",
+        "klass"
+      ],
+      "u": [
+        "Lymphdrüse"
+      ],
+      "a": [
+        "LK"
+      ],
+      "q": [
+        "dc_lymphknoten"
+      ]
+    },
+    {
+      "b": "Knochenmark",
+      "k": "anatomie",
+      "r": [
+        "diag"
+      ],
+      "a": [
+        "KM"
+      ],
+      "q": [
+        "dc_knochenmark"
+      ]
+    },
+    {
+      "b": "Lymphsystem",
+      "k": "anatomie",
+      "r": [
+        "supp"
+      ],
+      "u": [
+        "Lymphbahnen"
+      ],
+      "q": [
+        "kid_nebenwirkungen_bei_krebs_lymphoedem_so_funktioniert_das_lymphsystem"
+      ]
+    },
+    {
+      "b": "Brustdrüse",
+      "k": "anatomie",
+      "r": [
+        "tumor"
+      ],
+      "u": [
+        "Brust"
+      ],
+      "a": [
+        "Mamma"
+      ],
+      "q": [
+        "dc_mamma",
+        "kid_brustkrebs_anatomie_tumorbiologie"
+      ]
+    },
+    {
+      "b": "Prostata",
+      "k": "anatomie",
+      "r": [
+        "tumor"
+      ],
+      "u": [
+        "Vorsteherdrüse"
+      ],
+      "q": [
+        "dc_prostata"
+      ]
+    },
+    {
+      "b": "Lunge",
+      "k": "anatomie",
+      "r": [
+        "tumor"
+      ],
+      "a": [
+        "Pulmo"
+      ],
+      "q": [
+        "dc_lunge"
+      ]
+    },
+    {
+      "b": "Kolon",
+      "k": "anatomie",
+      "r": [
+        "tumor"
+      ],
+      "u": [
+        "Dickdarm"
+      ],
+      "q": [
+        "dc_kolon"
+      ]
+    },
+    {
+      "b": "Krebsentstehung",
+      "k": "physiologie",
+      "r": [
+        "tumor"
+      ],
+      "u": [
+        "Kanzerogenese"
+      ],
+      "q": [
+        "kid_krebsentstehung",
+        "dc_karzinogenese"
+      ]
+    },
+    {
+      "b": "Zellteilung",
+      "k": "physiologie",
+      "r": [
+        "therapie"
+      ],
+      "u": [
+        "Mitose"
+      ],
+      "q": [
+        "dc_mitose"
+      ]
+    },
+    {
+      "b": "Apoptose",
+      "k": "physiologie",
+      "r": [
+        "therapie"
+      ],
+      "u": [
+        "programmierter Zelltod"
+      ],
+      "q": [
+        "dc_apoptose"
+      ]
+    },
+    {
+      "b": "Angiogenese",
+      "k": "physiologie",
+      "r": [
+        "therapie"
+      ],
+      "u": [
+        "Gefäßneubildung"
+      ],
+      "q": [
+        "dc_angiogenese"
+      ]
+    },
+    {
+      "b": "Onkogen",
+      "k": "physiologie",
+      "r": [
+        "tumor"
+      ],
+      "q": [
+        "dc_onkogen"
+      ]
+    },
+    {
+      "b": "Tumorsuppressorgen",
+      "k": "physiologie",
+      "r": [
+        "tumor"
+      ],
+      "q": [
+        "dc_tumorsuppressorgen"
+      ]
+    },
+    {
+      "b": "Erblicher Krebs",
+      "k": "erkrankung",
+      "r": [
+        "tumor"
+      ],
+      "u": [
+        "Gentest"
+      ],
+      "q": [
+        "kid_krebs_vorbeugen_krebs_vererbbar_und_gentest"
+      ]
+    },
+    {
+      "b": "Krebsfrüherkennung",
+      "k": "diagnostik",
+      "r": [
+        "nach"
+      ],
+      "u": [
+        "Vorsorge"
+      ],
+      "q": [
+        "kid_krebsvorsorge_und_krebsfrueherkennung",
+        "gb_krebsfrueherkennung"
+      ]
+    },
+    {
+      "b": "Verdacht auf",
+      "k": "abkuerzung",
+      "r": [
+        "erst"
+      ],
+      "a": [
+        "V. a."
+      ],
+      "q": [
+        "dc_verdachtsdiagnose"
+      ]
+    },
+    {
+      "b": "Zustand nach",
+      "k": "abkuerzung",
+      "r": [
+        "erst"
+      ],
+      "a": [
+        "Z. n."
+      ],
+      "q": [
+        "dc_zustand_nach"
+      ]
+    },
+    {
+      "b": "Erstdiagnose",
+      "k": "abkuerzung",
+      "r": [
+        "erst"
+      ],
+      "a": [
+        "ED"
+      ],
+      "q": [
+        "dc_erstdiagnose"
+      ]
+    },
+    {
+      "b": "Allgemeinzustand",
+      "k": "abkuerzung",
+      "r": [
+        "erst",
+        "klass"
+      ],
+      "u": [
+        "AZ"
+      ],
+      "a": [
+        "AZ"
+      ],
+      "q": [
+        "dc_allgemeinzustand"
+      ]
+    },
+    {
+      "b": "B-Symptomatik",
+      "k": "symptom",
+      "r": [
+        "erst",
+        "tumor"
+      ],
+      "u": [
+        "Fieber, Nachtschweiß, Gewichtsverlust"
+      ],
+      "a": [
+        "B-Symptome"
+      ],
+      "q": [
+        "dc_b_symptomatik"
+      ]
+    }
+  ],
+  "praxissprache": {
+    "hinweis": "So sprechen Onkologen im Gespräch und beim Diktat. Das Sprachmodell soll die Kurzformen verstehen und ausgeschrieben richtig einordnen.",
+    "regeln": [
+      "TNM wird Buchstabe für Buchstabe gesprochen: „pT2 pN1 M0“ = pathologisch Tumorkategorie 2, regionale Lymphknoten befallen (N1), keine Fernmetastasen. Präfixe: c klinisch, p pathologisch, y nach Vorbehandlung, r Rezidiv.",
+      "„R0“ heißt im Gesunden entfernt, „R1“ mikroskopischer, „R2“ makroskopischer Resttumor. „G1 bis G3“ ist das Grading.",
+      "Therapieschemata werden als Kürzel gesprochen: FOLFOX, FOLFIRI, FOLFIRINOX, CAPOX/XELOX, FLOT, EC, R-CHOP, ABVD, BEACOPP. „Zyklus drei Tag eins“ = dritter Therapiezyklus, erster Tag.",
+      "Antikörper und Tabletten werden oft mit Handelsnamen genannt („Keytruda“, „Herceptin“, „Avastin“, „Ibrance“, „Xgeva“); gemeint ist der Wirkstoff.",
+      "Ansprechen nach RECIST: CR (komplett), PR (partiell), SD (stabil), PD (Progress). „ECOG eins“ = Allgemeinzustand leicht eingeschränkt.",
+      "Rezeptorstatus beim Mammakarzinom: „ER positiv, PR positiv, HER2 negativ“ oder „HR plus, HER2 minus“, „triple-negativ“; Ki-67 in Prozent.",
+      "„Mamma-CA“, „Kolon-CA“, „Prostata-CA“ = Karzinom des jeweiligen Organs; „CA 15-3“, „CA 19-9“, „CA 125“ dagegen sind Tumormarker."
+    ],
+    "pruefaelle": [
+      {
+        "gesagt": "Mamma-CA links, pT1c pN0 M0, G2, ER und PR positiv, HER2 negativ, Ki-67 zwanzig Prozent",
+        "gemeint": "Brustkrebs links, Tumor 1–2 cm, keine Lymphknoten- und Fernmetastasen, mäßig differenziert, hormonrezeptorpositiv, HER2-negativ, Proliferationsindex 20 %"
+      },
+      {
+        "gesagt": "wir machen vier Zyklen EC, dann zwölf Wochen Pac",
+        "gemeint": "vier Zyklen Epirubicin plus Cyclophosphamid, anschließend wöchentlich Paclitaxel über zwölf Wochen"
+      },
+      {
+        "gesagt": "Kolon-CA UICC drei, R0, adjuvant CAPOX",
+        "gemeint": "Kolonkarzinom Stadium III nach UICC, im Gesunden entfernt, adjuvante Chemotherapie mit Capecitabin und Oxaliplatin"
+      },
+      {
+        "gesagt": "metastasiertes KRK, RAS-Wildtyp, linksseitig, FOLFOX plus Cetuximab",
+        "gemeint": "metastasiertes kolorektales Karzinom ohne RAS-Mutation, Primärtumor links, Chemotherapie FOLFOX mit dem Antikörper Cetuximab (Erbitux)"
+      },
+      {
+        "gesagt": "Pankreas-CA, ECOG null, wir starten mFOLFIRINOX",
+        "gemeint": "Pankreaskarzinom, Allgemeinzustand uneingeschränkt, Beginn mit modifiziertem FOLFIRINOX-Schema"
+      },
+      {
+        "gesagt": "NSCLC Stadium vier, PD-L1 TPS über fünfzig Prozent, Pembro mono",
+        "gemeint": "nicht-kleinzelliges Lungenkarzinom Stadium IV, PD-L1-Expression über 50 %, Pembrolizumab (Keytruda) als Monotherapie"
+      },
+      {
+        "gesagt": "EGFR positiv, Tagrisso weiter",
+        "gemeint": "EGFR-Mutation nachgewiesen, Osimertinib wird fortgeführt"
+      },
+      {
+        "gesagt": "DLBCL, sechs Zyklen R-CHOP, im Restaging CR",
+        "gemeint": "diffuses großzelliges B-Zell-Lymphom, sechs Zyklen Rituximab plus CHOP, im Kontroll-Staging komplette Remission"
+      },
+      {
+        "gesagt": "Port gespült, durchgängig, Nadel gezogen",
+        "gemeint": "Portkatheter gespült, gut durchgängig, Portnadel entfernt"
+      },
+      {
+        "gesagt": "Zyklus zwei Tag acht verschoben, Neutros zu niedrig, wir geben Pegfilgrastim",
+        "gemeint": "Gabe am Tag 8 des zweiten Zyklus verschoben wegen Neutropenie; Pegfilgrastim (Neulasta) als G-CSF"
+      },
+      {
+        "gesagt": "CT zeigt SD nach RECIST, Herceptin und Perjeta laufen weiter",
+        "gemeint": "stabile Erkrankung im CT, Trastuzumab und Pertuzumab werden fortgeführt"
+      },
+      {
+        "gesagt": "Prostata-CA, Gleason vier plus drei, PSA steigt, PSMA-PET anmelden",
+        "gemeint": "Prostatakarzinom mit Gleason-Score 7 (4+3), steigender PSA-Wert, PSMA-PET-CT wird angefordert"
+      },
+      {
+        "gesagt": "ossäre Filiae, Xgeva alle vier Wochen, Zahnarzt vorher",
+        "gemeint": "Knochenmetastasen, Denosumab zur Knochenstabilisierung; vorher zahnärztliche Kontrolle wegen Kieferosteonekrose-Risiko"
+      },
+      {
+        "gesagt": "CIPN Grad zwei, Oxali raus",
+        "gemeint": "chemotherapieinduzierte Polyneuropathie Grad 2 nach CTCAE, Oxaliplatin wird abgesetzt"
+      },
+      {
+        "gesagt": "BSC, SAPV ist informiert",
+        "gemeint": "nur noch bestmögliche unterstützende Behandlung, die spezialisierte ambulante Palliativversorgung ist eingebunden"
+      }
+    ]
+  }
+}

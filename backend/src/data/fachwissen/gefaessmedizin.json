@@ -1,0 +1,5213 @@
+{
+  "specialtyKey": "gefaessmedizin",
+  "specialtyNameDe": "Gefäßmedizin",
+  "version": 1,
+  "stand": "2026-12-09",
+  "hinweis": "Erster Stand. Einträge aus den genannten Quellen zusammengestellt (DocCheck Flexikon je Begriff, Wikipedia ergänzend für Handelsnamen, Patienteninformationen von Fachgesellschaften und Behörden); fachliche Durchsicht durch eine Angiologin/einen Angiologen bzw. Phlebologen steht aus. Keine Gebühren, keine Abrechnungsziffern, keine Dosierungen. Handelsnamen nur, wenn sie in der genannten Quelle stehen.",
+  "quellen": {
+    "katalog": {
+      "titel": "Pickadoc Fachkatalog Gefäßmedizin (Besuchsgründe)",
+      "url": "docgendaweb/functions/src/data/landingpages-catalog/gefaessmedizin.json"
+    },
+    "pi_phlebology_b3fa5b": {
+      "titel": "Deutsche Gesellschaft für Phlebologie und Lymphologie, Patienteninformation, Krampfadern",
+      "url": "https://www.phlebology.de/patienten/venenkrankheiten/krampfadern/"
+    },
+    "dc_vene": {
+      "titel": "DocCheck Flexikon, Vene",
+      "url": "https://flexikon.doccheck.com/de/Vene"
+    },
+    "pi_herzstiftung_898d0e": {
+      "titel": "Deutsche Herzstiftung, Loch in der Herzscheidewand: Wie am besten verschließen?",
+      "url": "https://herzstiftung.de/herz-sprechstunde/alle-fragen/loch-herzscheidewand-verschluss-schirme"
+    },
+    "dc_arterie": {
+      "titel": "DocCheck Flexikon, Arterie",
+      "url": "https://flexikon.doccheck.com/de/Arterie"
+    },
+    "dc_kapillare": {
+      "titel": "DocCheck Flexikon, Kapillare",
+      "url": "https://flexikon.doccheck.com/de/Kapillare"
+    },
+    "pi_internistenimnetz_4a97c0": {
+      "titel": "Internisten im Netz (BDI), Arterien & Venen",
+      "url": "https://www.internisten-im-netz.de/fachgebiete/herz-kreislauf/aufbau-funktion-des-blutkreislaufs/arterien-venen/"
+    },
+    "dc_venenklappe": {
+      "titel": "DocCheck Flexikon, Venenklappe",
+      "url": "https://flexikon.doccheck.com/de/Venenklappe"
+    },
+    "dc_venen": {
+      "titel": "DocCheck Flexikon, Venen",
+      "url": "https://flexikon.doccheck.com/de/Venen"
+    },
+    "dc_vena_saphena_magna": {
+      "titel": "DocCheck Flexikon, Vena saphena magna",
+      "url": "https://flexikon.doccheck.com/de/Vena_saphena_magna"
+    },
+    "pi_phlebology_904fe2": {
+      "titel": "Deutsche Gesellschaft für Phlebologie und Lymphologie, Patienteninformation, Aufbau des Venensystems",
+      "url": "https://www.phlebology.de/patienten/wissen/aufbau/"
+    },
+    "dc_vena_saphena_parva": {
+      "titel": "DocCheck Flexikon, Vena saphena parva",
+      "url": "https://flexikon.doccheck.com/de/Vena_saphena_parva"
+    },
+    "dc_crosse": {
+      "titel": "DocCheck Flexikon, Crosse",
+      "url": "https://flexikon.doccheck.com/de/Crosse"
+    },
+    "dc_vena_perforans": {
+      "titel": "DocCheck Flexikon, Vena perforans",
+      "url": "https://flexikon.doccheck.com/de/Vena_perforans"
+    },
+    "dc_vena_femoralis": {
+      "titel": "DocCheck Flexikon, Vena femoralis",
+      "url": "https://flexikon.doccheck.com/de/Vena_femoralis"
+    },
+    "dc_vena_poplitea": {
+      "titel": "DocCheck Flexikon, Vena poplitea",
+      "url": "https://flexikon.doccheck.com/de/Vena_poplitea"
+    },
+    "dc_muskelpumpe": {
+      "titel": "DocCheck Flexikon, Muskelpumpe",
+      "url": "https://flexikon.doccheck.com/de/Muskelpumpe"
+    },
+    "pi_phlebology_ec0c86": {
+      "titel": "Deutsche Gesellschaft für Phlebologie und Lymphologie, Patienteninformation, Funktion des Venensystems",
+      "url": "https://www.phlebology.de/patienten/wissen/funktion/"
+    },
+    "dc_arteria_femoralis": {
+      "titel": "DocCheck Flexikon, Arteria femoralis",
+      "url": "https://flexikon.doccheck.com/de/Arteria_femoralis"
+    },
+    "pi_herzstiftung_78700b": {
+      "titel": "Deutsche Herzstiftung, PAVK: Krankhafter Stopp am Schaufenster",
+      "url": "https://herzstiftung.de/infos-zu-herzerkrankungen/pavk/symptome-diagnose"
+    },
+    "dc_arteria_poplitea": {
+      "titel": "DocCheck Flexikon, Arteria poplitea",
+      "url": "https://flexikon.doccheck.com/de/Arteria_poplitea"
+    },
+    "dc_arteria_iliaca_communis": {
+      "titel": "DocCheck Flexikon, Arteria iliaca communis",
+      "url": "https://flexikon.doccheck.com/de/Arteria_iliaca_communis"
+    },
+    "dc_arteria_tibialis_posterior": {
+      "titel": "DocCheck Flexikon, Arteria tibialis posterior",
+      "url": "https://flexikon.doccheck.com/de/Arteria_tibialis_posterior"
+    },
+    "dc_arteria_dorsalis_pedis": {
+      "titel": "DocCheck Flexikon, Arteria dorsalis pedis",
+      "url": "https://flexikon.doccheck.com/de/Arteria_dorsalis_pedis"
+    },
+    "dc_arteria_carotis_interna": {
+      "titel": "DocCheck Flexikon, Arteria carotis interna",
+      "url": "https://flexikon.doccheck.com/de/Arteria_carotis_interna"
+    },
+    "dc_arteria_carotis_externa": {
+      "titel": "DocCheck Flexikon, Arteria carotis externa",
+      "url": "https://flexikon.doccheck.com/de/Arteria_carotis_externa"
+    },
+    "dc_arteria_carotis_communis": {
+      "titel": "DocCheck Flexikon, Arteria carotis communis",
+      "url": "https://flexikon.doccheck.com/de/Arteria_carotis_communis"
+    },
+    "dc_arteria_vertebralis": {
+      "titel": "DocCheck Flexikon, Arteria vertebralis",
+      "url": "https://flexikon.doccheck.com/de/Arteria_vertebralis"
+    },
+    "dc_arteria_subclavia": {
+      "titel": "DocCheck Flexikon, Arteria subclavia",
+      "url": "https://flexikon.doccheck.com/de/Arteria_subclavia"
+    },
+    "dc_aorta_abdominalis": {
+      "titel": "DocCheck Flexikon, Aorta abdominalis",
+      "url": "https://flexikon.doccheck.com/de/Aorta_abdominalis"
+    },
+    "pi_gesund_4f93b5": {
+      "titel": "gesund.bund.de (BMG), Truncus-coeliacus-Kompressionssyndrom",
+      "url": "https://gesund.bund.de/truncus-coeliacus-kompressionssyndrom"
+    },
+    "dc_lymphgefäß": {
+      "titel": "DocCheck Flexikon, Lymphgefäß",
+      "url": "https://flexikon.doccheck.com/de/Lymphgef%C3%A4%C3%9F"
+    },
+    "pi_phlebology_2822f0": {
+      "titel": "Deutsche Gesellschaft für Phlebologie und Lymphologie, Patienteninformation, Das Lymphsystem",
+      "url": "https://www.phlebology.de/patienten/wissen/lymphsystem/"
+    },
+    "dc_lymphknoten": {
+      "titel": "DocCheck Flexikon, Lymphknoten",
+      "url": "https://flexikon.doccheck.com/de/Lymphknoten"
+    },
+    "dc_blutgerinnung": {
+      "titel": "DocCheck Flexikon, Blutgerinnung",
+      "url": "https://flexikon.doccheck.com/de/Blutgerinnung"
+    },
+    "dc_fibrinolyse": {
+      "titel": "DocCheck Flexikon, Fibrinolyse",
+      "url": "https://flexikon.doccheck.com/de/Fibrinolyse"
+    },
+    "dc_thrombozyt": {
+      "titel": "DocCheck Flexikon, Thrombozyt",
+      "url": "https://flexikon.doccheck.com/de/Thrombozyt"
+    },
+    "dc_kollaterale": {
+      "titel": "DocCheck Flexikon, Kollaterale",
+      "url": "https://flexikon.doccheck.com/de/Kollaterale"
+    },
+    "dc_puls": {
+      "titel": "DocCheck Flexikon, Puls",
+      "url": "https://flexikon.doccheck.com/de/Puls"
+    },
+    "dc_varikose": {
+      "titel": "DocCheck Flexikon, Varikose",
+      "url": "https://flexikon.doccheck.com/de/Varikose"
+    },
+    "dc_varikosis": {
+      "titel": "DocCheck Flexikon, Varikosis",
+      "url": "https://flexikon.doccheck.com/de/Varikosis"
+    },
+    "pi_phlebology_7fe494": {
+      "titel": "Deutsche Gesellschaft für Phlebologie und Lymphologie, Patienteninformation, Glossar",
+      "url": "https://www.phlebology.de/patienten/glossar/"
+    },
+    "dc_besenreiser": {
+      "titel": "DocCheck Flexikon, Besenreiser",
+      "url": "https://flexikon.doccheck.com/de/Besenreiser"
+    },
+    "dc_ceapklassifikation": {
+      "titel": "DocCheck Flexikon, CEAP-Klassifikation",
+      "url": "https://flexikon.doccheck.com/de/CEAP-Klassifikation"
+    },
+    "dc_chronischvenöse_insuffizienz": {
+      "titel": "DocCheck Flexikon, Chronisch-venöse Insuffizienz",
+      "url": "https://flexikon.doccheck.com/de/Chronisch-ven%C3%B6se_Insuffizienz"
+    },
+    "pi_phlebology_378d46": {
+      "titel": "Deutsche Gesellschaft für Phlebologie und Lymphologie, Patienteninformation, Ulcus Cruris",
+      "url": "https://www.phlebology.de/patienten/venenkrankheiten/ulcus-cruris/"
+    },
+    "wp_krampfader": {
+      "titel": "Wikipedia (ergänzend), Krampfader",
+      "url": "https://de.wikipedia.org/wiki/Krampfader"
+    },
+    "dc_corona_phlebectatica_paraplantaris": {
+      "titel": "DocCheck Flexikon, Corona phlebectatica paraplantaris",
+      "url": "https://flexikon.doccheck.com/de/Corona_phlebectatica_paraplantaris"
+    },
+    "dc_stauungsdermatitis": {
+      "titel": "DocCheck Flexikon, Stauungsdermatitis",
+      "url": "https://flexikon.doccheck.com/de/Stauungsdermatitis"
+    },
+    "dc_atrophie_blanche": {
+      "titel": "DocCheck Flexikon, Atrophie blanche",
+      "url": "https://flexikon.doccheck.com/de/Atrophie_blanche"
+    },
+    "dc_hyperpigmentierung": {
+      "titel": "DocCheck Flexikon, Hyperpigmentierung",
+      "url": "https://flexikon.doccheck.com/de/Hyperpigmentierung"
+    },
+    "dc_dermatoliposklerose": {
+      "titel": "DocCheck Flexikon, Dermatoliposklerose",
+      "url": "https://flexikon.doccheck.com/de/Dermatoliposklerose"
+    },
+    "dc_thrombophlebitis": {
+      "titel": "DocCheck Flexikon, Thrombophlebitis",
+      "url": "https://flexikon.doccheck.com/de/Thrombophlebitis"
+    },
+    "dc_varizenblutung": {
+      "titel": "DocCheck Flexikon, Varizenblutung",
+      "url": "https://flexikon.doccheck.com/de/Varizenblutung"
+    },
+    "dc_wadenkrampf": {
+      "titel": "DocCheck Flexikon, Wadenkrampf",
+      "url": "https://flexikon.doccheck.com/de/Wadenkrampf"
+    },
+    "dc_ödem": {
+      "titel": "DocCheck Flexikon, Ödem",
+      "url": "https://flexikon.doccheck.com/de/%C3%96dem"
+    },
+    "dc_farbkodierte_duplexsonographie": {
+      "titel": "DocCheck Flexikon, Farbkodierte Duplexsonographie",
+      "url": "https://flexikon.doccheck.com/de/Farbkodierte_Duplexsonographie"
+    },
+    "dc_duplexsonographie": {
+      "titel": "DocCheck Flexikon, Duplexsonographie",
+      "url": "https://flexikon.doccheck.com/de/Duplexsonographie"
+    },
+    "dc_dopplersonographie": {
+      "titel": "DocCheck Flexikon, Dopplersonographie",
+      "url": "https://flexikon.doccheck.com/de/Dopplersonographie"
+    },
+    "dc_kompressionssonographie": {
+      "titel": "DocCheck Flexikon, Kompressionssonographie",
+      "url": "https://flexikon.doccheck.com/de/Kompressionssonographie"
+    },
+    "dc_lichtreflexionsrheographie": {
+      "titel": "DocCheck Flexikon, Lichtreflexionsrheographie",
+      "url": "https://flexikon.doccheck.com/de/Lichtreflexionsrheographie"
+    },
+    "dc_venenverschlussplethysmografie": {
+      "titel": "DocCheck Flexikon, Venenverschlussplethysmografie",
+      "url": "https://flexikon.doccheck.com/de/Venenverschlussplethysmografie"
+    },
+    "dc_phlebographie": {
+      "titel": "DocCheck Flexikon, Phlebographie",
+      "url": "https://flexikon.doccheck.com/de/Phlebographie"
+    },
+    "dc_trendelenburgtest": {
+      "titel": "DocCheck Flexikon, Trendelenburg-Test",
+      "url": "https://flexikon.doccheck.com/de/Trendelenburg-Test"
+    },
+    "dc_perthestest": {
+      "titel": "DocCheck Flexikon, Perthes-Test",
+      "url": "https://flexikon.doccheck.com/de/Perthes-Test"
+    },
+    "dc_valsalvamanöver": {
+      "titel": "DocCheck Flexikon, Valsalva-Manöver",
+      "url": "https://flexikon.doccheck.com/de/Valsalva-Man%C3%B6ver"
+    },
+    "dc_reflux": {
+      "titel": "DocCheck Flexikon, Reflux",
+      "url": "https://flexikon.doccheck.com/de/Reflux"
+    },
+    "dc_kompressionstherapie": {
+      "titel": "DocCheck Flexikon, Kompressionstherapie",
+      "url": "https://flexikon.doccheck.com/de/Kompressionstherapie"
+    },
+    "pi_internistenimnetz_03dbe5": {
+      "titel": "Internisten im Netz (BDI), Behandlung bei Krampfadern",
+      "url": "https://www.internisten-im-netz.de/krankheiten/krampfadern/behandlung-bei-krampfadern/"
+    },
+    "dc_kompressionsstrumpf": {
+      "titel": "DocCheck Flexikon, Kompressionsstrumpf",
+      "url": "https://flexikon.doccheck.com/de/Kompressionsstrumpf"
+    },
+    "pi_phlebology_00fee8": {
+      "titel": "Deutsche Gesellschaft für Phlebologie und Lymphologie, Patienteninformation, Kompressions­therapie",
+      "url": "https://www.phlebology.de/patienten/behandlung/kompressionstherapie/"
+    },
+    "pi_phlebology_7ef00d": {
+      "titel": "Deutsche Gesellschaft für Phlebologie und Lymphologie, Patienteninformation, Thermische Verfahren",
+      "url": "https://www.phlebology.de/patienten/behandlung/thermische-verfahren/"
+    },
+    "dc_kompressionsverband": {
+      "titel": "DocCheck Flexikon, Kompressionsverband",
+      "url": "https://flexikon.doccheck.com/de/Kompressionsverband"
+    },
+    "dc_sklerotherapie": {
+      "titel": "DocCheck Flexikon, Sklerotherapie",
+      "url": "https://flexikon.doccheck.com/de/Sklerotherapie"
+    },
+    "pi_phlebology_55e2c7": {
+      "titel": "Deutsche Gesellschaft für Phlebologie und Lymphologie, Patienteninformation, Verödung und Schaum-Sklerotherapie",
+      "url": "https://www.phlebology.de/patienten/behandlung/veroedung-und-schaum-sklerotherapie/"
+    },
+    "dc_schaumsklerosierung": {
+      "titel": "DocCheck Flexikon, Schaumsklerosierung",
+      "url": "https://flexikon.doccheck.com/de/Schaumsklerosierung"
+    },
+    "dc_venenstripping": {
+      "titel": "DocCheck Flexikon, Venenstripping",
+      "url": "https://flexikon.doccheck.com/de/Venenstripping"
+    },
+    "dc_crossektomie": {
+      "titel": "DocCheck Flexikon, Crossektomie",
+      "url": "https://flexikon.doccheck.com/de/Crossektomie"
+    },
+    "dc_radiofrequenzablation": {
+      "titel": "DocCheck Flexikon, Radiofrequenzablation",
+      "url": "https://flexikon.doccheck.com/de/Radiofrequenzablation"
+    },
+    "pi_gesund_a68d88": {
+      "titel": "gesund.bund.de (BMG), Krampfadern: Risikofaktoren und Therapie",
+      "url": "https://gesund.bund.de/krampfadern"
+    },
+    "pi_gefaesschirurgie_0dd546": {
+      "titel": "Deutsche Gesellschaft für Gefäßchirurgie und Gefäßmedizin, Patienteninformation, Krampfadern - Informationen für Patienten: Deutsche Gesellschaft für Gefäßchirurgie und Gefäßmedizin",
+      "url": "https://www.gefaesschirurgie.de/patienten/gefaesserkrankungen/krampfadern-varizen"
+    },
+    "dc_cyanoacrylat": {
+      "titel": "DocCheck Flexikon, Cyanoacrylat",
+      "url": "https://flexikon.doccheck.com/de/Cyanoacrylat"
+    },
+    "dc_tiefe_venenthrombose": {
+      "titel": "DocCheck Flexikon, Tiefe Venenthrombose",
+      "url": "https://flexikon.doccheck.com/de/Tiefe_Venenthrombose"
+    },
+    "dc_beckenvenenthrombose": {
+      "titel": "DocCheck Flexikon, Beckenvenenthrombose",
+      "url": "https://flexikon.doccheck.com/de/Beckenvenenthrombose"
+    },
+    "dc_pagetvonschroettersyndrom": {
+      "titel": "DocCheck Flexikon, Paget-von-Schroetter-Syndrom",
+      "url": "https://flexikon.doccheck.com/de/Paget-von-Schroetter-Syndrom"
+    },
+    "dc_lungenembolie": {
+      "titel": "DocCheck Flexikon, Lungenembolie",
+      "url": "https://flexikon.doccheck.com/de/Lungenembolie"
+    },
+    "dc_thromboembolie": {
+      "titel": "DocCheck Flexikon, Thromboembolie",
+      "url": "https://flexikon.doccheck.com/de/Thromboembolie"
+    },
+    "dc_postthrombotisches_syndrom": {
+      "titel": "DocCheck Flexikon, Postthrombotisches Syndrom",
+      "url": "https://flexikon.doccheck.com/de/Postthrombotisches_Syndrom"
+    },
+    "dc_thrombophilie": {
+      "titel": "DocCheck Flexikon, Thrombophilie",
+      "url": "https://flexikon.doccheck.com/de/Thrombophilie"
+    },
+    "pi_gesund_bce0ad": {
+      "titel": "gesund.bund.de (BMG), Thromboseneigung (Thrombophilie): Therapie",
+      "url": "https://gesund.bund.de/thromboseneigung-thrombophilie"
+    },
+    "dc_faktorvleidenmutation": {
+      "titel": "DocCheck Flexikon, Faktor-V-Leiden-Mutation",
+      "url": "https://flexikon.doccheck.com/de/Faktor-V-Leiden-Mutation"
+    },
+    "dc_faktoriimutation": {
+      "titel": "DocCheck Flexikon, Faktor-II-Mutation",
+      "url": "https://flexikon.doccheck.com/de/Faktor-II-Mutation"
+    },
+    "dc_antiphospholipidsyndrom": {
+      "titel": "DocCheck Flexikon, Antiphospholipid-Syndrom",
+      "url": "https://flexikon.doccheck.com/de/Antiphospholipid-Syndrom"
+    },
+    "dc_ddimer": {
+      "titel": "DocCheck Flexikon, D-Dimer",
+      "url": "https://flexikon.doccheck.com/de/D-Dimer"
+    },
+    "dc_wellsscore": {
+      "titel": "DocCheck Flexikon, Wells-Score",
+      "url": "https://flexikon.doccheck.com/de/Wells-Score"
+    },
+    "dc_homanszeichen": {
+      "titel": "DocCheck Flexikon, Homans-Zeichen",
+      "url": "https://flexikon.doccheck.com/de/Homans-Zeichen"
+    },
+    "dc_payrzeichen": {
+      "titel": "DocCheck Flexikon, Payr-Zeichen",
+      "url": "https://flexikon.doccheck.com/de/Payr-Zeichen"
+    },
+    "dc_meyerzeichen": {
+      "titel": "DocCheck Flexikon, Meyer-Zeichen",
+      "url": "https://flexikon.doccheck.com/de/Meyer-Zeichen"
+    },
+    "pi_herzstiftung_57d416": {
+      "titel": "Deutsche Herzstiftung, Herz- und Gefäßsportgruppen in Ihrer Nähe finden",
+      "url": "https://herzstiftung.de/ihre-herzgesundheit/leben-mit-der-krankheit/herzgruppen"
+    },
+    "dc_thromboseprophylaxe": {
+      "titel": "DocCheck Flexikon, Thromboseprophylaxe",
+      "url": "https://flexikon.doccheck.com/de/Thromboseprophylaxe"
+    },
+    "dc_antikoagulation": {
+      "titel": "DocCheck Flexikon, Antikoagulation",
+      "url": "https://flexikon.doccheck.com/de/Antikoagulation"
+    },
+    "pi_herzstiftung_1f5324": {
+      "titel": "Deutsche Herzstiftung, Vorhofflimmern: „Kann ich meinen Gerinnungshemmer wieder absetzen?“",
+      "url": "https://herzstiftung.de/herz-sprechstunde/alle-fragen/vorhofflimmern-herzohr-verschluss-gerinnungshemmer-wieder-absetzen"
+    },
+    "dc_thrombektomie": {
+      "titel": "DocCheck Flexikon, Thrombektomie",
+      "url": "https://flexikon.doccheck.com/de/Thrombektomie"
+    },
+    "dc_periphere_arterielle_verschlusskrankheit": {
+      "titel": "DocCheck Flexikon, Periphere arterielle Verschlusskrankheit",
+      "url": "https://flexikon.doccheck.com/de/Periphere_arterielle_Verschlusskrankheit"
+    },
+    "pi_gesund_e5e4fc": {
+      "titel": "gesund.bund.de (BMG), Periphere arterielle Verschlusskrankheit",
+      "url": "https://gesund.bund.de/periphere-arterielle-verschlusskrankheit-pavk"
+    },
+    "dc_fontaineklassifikation": {
+      "titel": "DocCheck Flexikon, Fontaine-Klassifikation",
+      "url": "https://flexikon.doccheck.com/de/Fontaine-Klassifikation"
+    },
+    "dc_rutherfordklassifikation": {
+      "titel": "DocCheck Flexikon, Rutherford-Klassifikation",
+      "url": "https://flexikon.doccheck.com/de/Rutherford-Klassifikation"
+    },
+    "dc_claudicatio_intermittens": {
+      "titel": "DocCheck Flexikon, Claudicatio intermittens",
+      "url": "https://flexikon.doccheck.com/de/Claudicatio_intermittens"
+    },
+    "pi_herzstiftung_171c05": {
+      "titel": "Deutsche Herzstiftung, Periphere arterielle Verschlusskrankheit: Die unterschätzte Gefahr (2025)",
+      "url": "https://herzstiftung.de/infos-zu-herzerkrankungen/pavk/ratgeber-pavk"
+    },
+    "dc_kritische_extremitätenischämie": {
+      "titel": "DocCheck Flexikon, Kritische Extremitätenischämie",
+      "url": "https://flexikon.doccheck.com/de/Kritische_Extremit%C3%A4tenisch%C3%A4mie"
+    },
+    "dc_akute_extremitätenischämie": {
+      "titel": "DocCheck Flexikon, Akute Extremitätenischämie",
+      "url": "https://flexikon.doccheck.com/de/Akute_Extremit%C3%A4tenisch%C3%A4mie"
+    },
+    "dc_gangrän": {
+      "titel": "DocCheck Flexikon, Gangrän",
+      "url": "https://flexikon.doccheck.com/de/Gangr%C3%A4n"
+    },
+    "dc_nekrose": {
+      "titel": "DocCheck Flexikon, Nekrose",
+      "url": "https://flexikon.doccheck.com/de/Nekrose"
+    },
+    "dc_diabetisches_fußsyndrom": {
+      "titel": "DocCheck Flexikon, Diabetisches Fußsyndrom",
+      "url": "https://flexikon.doccheck.com/de/Diabetisches_Fu%C3%9Fsyndrom"
+    },
+    "dc_atherosklerose": {
+      "titel": "DocCheck Flexikon, Atherosklerose",
+      "url": "https://flexikon.doccheck.com/de/Atherosklerose"
+    },
+    "pi_gesund_80acf5": {
+      "titel": "gesund.bund.de (BMG), Arteriosklerose: Ursachen und Behandlung",
+      "url": "https://gesund.bund.de/arteriosklerose"
+    },
+    "dc_plaque": {
+      "titel": "DocCheck Flexikon, Plaque",
+      "url": "https://flexikon.doccheck.com/de/Plaque"
+    },
+    "pi_herzstiftung_9a3706": {
+      "titel": "Deutsche Herzstiftung, Kalk im Trinkwasser: schädlich für das Herz?",
+      "url": "https://herzstiftung.de/ihre-herzgesundheit/gesund-bleiben/ernaehrung/kalk-im-trinkwasser"
+    },
+    "dc_stenose": {
+      "titel": "DocCheck Flexikon, Stenose",
+      "url": "https://flexikon.doccheck.com/de/Stenose"
+    },
+    "pi_internistenimnetz_bcafe8": {
+      "titel": "Internisten im Netz (BDI), Ursachen & Risikofaktoren",
+      "url": "https://www.internisten-im-netz.de/krankheiten/nierenschwaeche-chronisch/ursachen-risikofaktoren/"
+    },
+    "dc_gefäßverschluss": {
+      "titel": "DocCheck Flexikon, Gefäßverschluss",
+      "url": "https://flexikon.doccheck.com/de/Gef%C3%A4%C3%9Fverschluss"
+    },
+    "dc_knöchelarmindex": {
+      "titel": "DocCheck Flexikon, Knöchel-Arm-Index",
+      "url": "https://flexikon.doccheck.com/de/Kn%C3%B6chel-Arm-Index"
+    },
+    "wp_periphere_arterielle_verschlusskrankheit": {
+      "titel": "Wikipedia (ergänzend), Periphere arterielle Verschlusskrankheit",
+      "url": "https://de.wikipedia.org/wiki/Periphere_arterielle_Verschlusskrankheit"
+    },
+    "pi_lungeninformationsdienst_8da828": {
+      "titel": "Lungeninformationsdienst (Helmholtz Munich), E",
+      "url": "https://www.lungeninformationsdienst.de/service/fachbegriffe/e"
+    },
+    "dc_ratschowlagerungsprobe": {
+      "titel": "DocCheck Flexikon, Ratschow-Lagerungsprobe",
+      "url": "https://flexikon.doccheck.com/de/Ratschow-Lagerungsprobe"
+    },
+    "dc_oszillographie": {
+      "titel": "DocCheck Flexikon, Oszillographie",
+      "url": "https://flexikon.doccheck.com/de/Oszillographie"
+    },
+    "dc_angiographie": {
+      "titel": "DocCheck Flexikon, Angiographie",
+      "url": "https://flexikon.doccheck.com/de/Angiographie"
+    },
+    "dc_digitale_subtraktionsangiographie": {
+      "titel": "DocCheck Flexikon, Digitale Subtraktionsangiographie",
+      "url": "https://flexikon.doccheck.com/de/Digitale_Subtraktionsangiographie"
+    },
+    "dc_ctangiographie": {
+      "titel": "DocCheck Flexikon, CT-Angiographie",
+      "url": "https://flexikon.doccheck.com/de/CT-Angiographie"
+    },
+    "dc_mrangiographie": {
+      "titel": "DocCheck Flexikon, MR-Angiographie",
+      "url": "https://flexikon.doccheck.com/de/MR-Angiographie"
+    },
+    "dc_gehtraining": {
+      "titel": "DocCheck Flexikon, Gehtraining",
+      "url": "https://flexikon.doccheck.com/de/Gehtraining"
+    },
+    "pi_dgagefaessmedizin_846208": {
+      "titel": "Deutsche Gesellschaft für Angiologie, Gefäßsport",
+      "url": "https://www.dga-gefaessmedizin.de/patienten/gefaesssport"
+    },
+    "dc_perkutane_transluminale_angioplastie": {
+      "titel": "DocCheck Flexikon, Perkutane transluminale Angioplastie",
+      "url": "https://flexikon.doccheck.com/de/Perkutane_transluminale_Angioplastie"
+    },
+    "dc_stent": {
+      "titel": "DocCheck Flexikon, Stent",
+      "url": "https://flexikon.doccheck.com/de/Stent"
+    },
+    "dc_bypass": {
+      "titel": "DocCheck Flexikon, Bypass",
+      "url": "https://flexikon.doccheck.com/de/Bypass"
+    },
+    "dc_thrombendarteriektomie": {
+      "titel": "DocCheck Flexikon, Thrombendarteriektomie",
+      "url": "https://flexikon.doccheck.com/de/Thrombendarteriektomie"
+    },
+    "dc_amputation": {
+      "titel": "DocCheck Flexikon, Amputation",
+      "url": "https://flexikon.doccheck.com/de/Amputation"
+    },
+    "dc_subclavianstealsyndrom": {
+      "titel": "DocCheck Flexikon, Subclavian-Steal-Syndrom",
+      "url": "https://flexikon.doccheck.com/de/Subclavian-Steal-Syndrom"
+    },
+    "dc_raynaudsyndrom": {
+      "titel": "DocCheck Flexikon, Raynaud-Syndrom",
+      "url": "https://flexikon.doccheck.com/de/Raynaud-Syndrom"
+    },
+    "dc_thrombangiitis_obliterans": {
+      "titel": "DocCheck Flexikon, Thrombangiitis obliterans",
+      "url": "https://flexikon.doccheck.com/de/Thrombangiitis_obliterans"
+    },
+    "dc_vaskulitis": {
+      "titel": "DocCheck Flexikon, Vaskulitis",
+      "url": "https://flexikon.doccheck.com/de/Vaskulitis"
+    },
+    "dc_riesenzellarteriitis": {
+      "titel": "DocCheck Flexikon, Riesenzellarteriitis",
+      "url": "https://flexikon.doccheck.com/de/Riesenzellarteriitis"
+    },
+    "dc_fibromuskuläre_dysplasie": {
+      "titel": "DocCheck Flexikon, Fibromuskuläre Dysplasie",
+      "url": "https://flexikon.doccheck.com/de/Fibromuskul%C3%A4re_Dysplasie"
+    },
+    "dc_nierenarterienstenose": {
+      "titel": "DocCheck Flexikon, Nierenarterienstenose",
+      "url": "https://flexikon.doccheck.com/de/Nierenarterienstenose"
+    },
+    "dc_mesenterialinfarkt": {
+      "titel": "DocCheck Flexikon, Mesenterialinfarkt",
+      "url": "https://flexikon.doccheck.com/de/Mesenterialinfarkt"
+    },
+    "dc_karotisstenose": {
+      "titel": "DocCheck Flexikon, Karotisstenose",
+      "url": "https://flexikon.doccheck.com/de/Karotisstenose"
+    },
+    "pi_gefaesschirurgie_191cfd": {
+      "titel": "Deutsche Gesellschaft für Gefäßchirurgie und Gefäßmedizin, Patienteninformation, Bundesweiter Gefäßtag: Deutsche Gesellschaft für Gefäßchirurgie und Gefäßmedizin",
+      "url": "https://www.gefaesschirurgie.de/patienten/gefaesstag"
+    },
+    "dc_nascetkriterien": {
+      "titel": "DocCheck Flexikon, NASCET-Kriterien",
+      "url": "https://flexikon.doccheck.com/de/NASCET-Kriterien"
+    },
+    "dc_intimamediadicke": {
+      "titel": "DocCheck Flexikon, Intima-Media-Dicke",
+      "url": "https://flexikon.doccheck.com/de/Intima-Media-Dicke"
+    },
+    "wp_karotisstenose": {
+      "titel": "Wikipedia (ergänzend), Karotisstenose",
+      "url": "https://de.wikipedia.org/wiki/Karotisstenose"
+    },
+    "dc_transitorische_ischämische_attacke": {
+      "titel": "DocCheck Flexikon, Transitorische ischämische Attacke",
+      "url": "https://flexikon.doccheck.com/de/Transitorische_isch%C3%A4mische_Attacke"
+    },
+    "dc_amaurosis_fugax": {
+      "titel": "DocCheck Flexikon, Amaurosis fugax",
+      "url": "https://flexikon.doccheck.com/de/Amaurosis_fugax"
+    },
+    "dc_schlaganfall": {
+      "titel": "DocCheck Flexikon, Schlaganfall",
+      "url": "https://flexikon.doccheck.com/de/Schlaganfall"
+    },
+    "dc_aneurysma": {
+      "titel": "DocCheck Flexikon, Aneurysma",
+      "url": "https://flexikon.doccheck.com/de/Aneurysma"
+    },
+    "dc_bauchaortenaneurysma": {
+      "titel": "DocCheck Flexikon, Bauchaortenaneurysma",
+      "url": "https://flexikon.doccheck.com/de/Bauchaortenaneurysma"
+    },
+    "dc_evar": {
+      "titel": "DocCheck Flexikon, EVAR",
+      "url": "https://flexikon.doccheck.com/de/EVAR"
+    },
+    "dc_poplitealaneurysma": {
+      "titel": "DocCheck Flexikon, Poplitealaneurysma",
+      "url": "https://flexikon.doccheck.com/de/Poplitealaneurysma"
+    },
+    "dc_aortendissektion": {
+      "titel": "DocCheck Flexikon, Aortendissektion",
+      "url": "https://flexikon.doccheck.com/de/Aortendissektion"
+    },
+    "dc_aneurysma_spurium": {
+      "titel": "DocCheck Flexikon, Aneurysma spurium",
+      "url": "https://flexikon.doccheck.com/de/Aneurysma_spurium"
+    },
+    "dc_ruptur": {
+      "titel": "DocCheck Flexikon, Ruptur",
+      "url": "https://flexikon.doccheck.com/de/Ruptur"
+    },
+    "pi_herzstiftung_810356": {
+      "titel": "Deutsche Herzstiftung, Gefährlicher Riss im Herzen",
+      "url": "https://herzstiftung.de/infos-zu-herzerkrankungen/herzinfarkt/ursachen/spontane-koronargefaessdissektion"
+    },
+    "dc_lymphödem": {
+      "titel": "DocCheck Flexikon, Lymphödem",
+      "url": "https://flexikon.doccheck.com/de/Lymph%C3%B6dem"
+    },
+    "dc_lipödem": {
+      "titel": "DocCheck Flexikon, Lipödem",
+      "url": "https://flexikon.doccheck.com/de/Lip%C3%B6dem"
+    },
+    "dc_lipohypertrophie": {
+      "titel": "DocCheck Flexikon, Lipohypertrophie",
+      "url": "https://flexikon.doccheck.com/de/Lipohypertrophie"
+    },
+    "dc_stemmerzeichen": {
+      "titel": "DocCheck Flexikon, Stemmer-Zeichen",
+      "url": "https://flexikon.doccheck.com/de/Stemmer-Zeichen"
+    },
+    "dc_manuelle_lymphdrainage": {
+      "titel": "DocCheck Flexikon, Manuelle Lymphdrainage",
+      "url": "https://flexikon.doccheck.com/de/Manuelle_Lymphdrainage"
+    },
+    "dc_komplexe_physikalische_entstauungstherapie": {
+      "titel": "DocCheck Flexikon, Komplexe physikalische Entstauungstherapie",
+      "url": "https://flexikon.doccheck.com/de/Komplexe_physikalische_Entstauungstherapie"
+    },
+    "dc_intermittierende_pneumatische_kompression": {
+      "titel": "DocCheck Flexikon, Intermittierende pneumatische Kompression",
+      "url": "https://flexikon.doccheck.com/de/Intermittierende_pneumatische_Kompression"
+    },
+    "dc_liposuktion": {
+      "titel": "DocCheck Flexikon, Liposuktion",
+      "url": "https://flexikon.doccheck.com/de/Liposuktion"
+    },
+    "dc_erysipel": {
+      "titel": "DocCheck Flexikon, Erysipel",
+      "url": "https://flexikon.doccheck.com/de/Erysipel"
+    },
+    "dc_lymphangitis": {
+      "titel": "DocCheck Flexikon, Lymphangitis",
+      "url": "https://flexikon.doccheck.com/de/Lymphangitis"
+    },
+    "dc_lymphszintigraphie": {
+      "titel": "DocCheck Flexikon, Lymphszintigraphie",
+      "url": "https://flexikon.doccheck.com/de/Lymphszintigraphie"
+    },
+    "dc_ulcus_cruris": {
+      "titel": "DocCheck Flexikon, Ulcus cruris",
+      "url": "https://flexikon.doccheck.com/de/Ulcus_cruris"
+    },
+    "dc_ulcus_cruris_venosum": {
+      "titel": "DocCheck Flexikon, Ulcus cruris venosum",
+      "url": "https://flexikon.doccheck.com/de/Ulcus_cruris_venosum"
+    },
+    "dc_ulcus_cruris_arteriosum": {
+      "titel": "DocCheck Flexikon, Ulcus cruris arteriosum",
+      "url": "https://flexikon.doccheck.com/de/Ulcus_cruris_arteriosum"
+    },
+    "dc_ulcus_cruris_mixtum": {
+      "titel": "DocCheck Flexikon, Ulcus cruris mixtum",
+      "url": "https://flexikon.doccheck.com/de/Ulcus_cruris_mixtum"
+    },
+    "dc_chronische_wunde": {
+      "titel": "DocCheck Flexikon, Chronische Wunde",
+      "url": "https://flexikon.doccheck.com/de/Chronische_Wunde"
+    },
+    "dc_dbridement": {
+      "titel": "DocCheck Flexikon, Débridement",
+      "url": "https://flexikon.doccheck.com/de/D%C3%A9bridement"
+    },
+    "dc_verbandwechsel": {
+      "titel": "DocCheck Flexikon, Verbandwechsel",
+      "url": "https://flexikon.doccheck.com/de/Verbandwechsel"
+    },
+    "dc_wundauflage": {
+      "titel": "DocCheck Flexikon, Wundauflage",
+      "url": "https://flexikon.doccheck.com/de/Wundauflage"
+    },
+    "dc_hydrokolloidverband": {
+      "titel": "DocCheck Flexikon, Hydrokolloidverband",
+      "url": "https://flexikon.doccheck.com/de/Hydrokolloidverband"
+    },
+    "dc_alginat": {
+      "titel": "DocCheck Flexikon, Alginat",
+      "url": "https://flexikon.doccheck.com/de/Alginat"
+    },
+    "dc_vakuumtherapie": {
+      "titel": "DocCheck Flexikon, Vakuumtherapie",
+      "url": "https://flexikon.doccheck.com/de/Vakuumtherapie"
+    },
+    "dc_fibrin": {
+      "titel": "DocCheck Flexikon, Fibrin",
+      "url": "https://flexikon.doccheck.com/de/Fibrin"
+    },
+    "dc_granulationsgewebe": {
+      "titel": "DocCheck Flexikon, Granulationsgewebe",
+      "url": "https://flexikon.doccheck.com/de/Granulationsgewebe"
+    },
+    "dc_exsudat": {
+      "titel": "DocCheck Flexikon, Exsudat",
+      "url": "https://flexikon.doccheck.com/de/Exsudat"
+    },
+    "dc_wundinfektion": {
+      "titel": "DocCheck Flexikon, Wundinfektion",
+      "url": "https://flexikon.doccheck.com/de/Wundinfektion"
+    },
+    "pi_internistenimnetz_4363b3": {
+      "titel": "Internisten im Netz (BDI), Prognose & Vorsorge",
+      "url": "https://www.internisten-im-netz.de/krankheiten/krampfadern/prognose-vorsorge/"
+    },
+    "dc_hauttransplantation": {
+      "titel": "DocCheck Flexikon, Hauttransplantation",
+      "url": "https://flexikon.doccheck.com/de/Hauttransplantation"
+    },
+    "dc_hämatom": {
+      "titel": "DocCheck Flexikon, Hämatom",
+      "url": "https://flexikon.doccheck.com/de/H%C3%A4matom"
+    },
+    "dc_wundheilungsstörung": {
+      "titel": "DocCheck Flexikon, Wundheilungsstörung",
+      "url": "https://flexikon.doccheck.com/de/Wundheilungsst%C3%B6rung"
+    },
+    "dc_serom": {
+      "titel": "DocCheck Flexikon, Serom",
+      "url": "https://flexikon.doccheck.com/de/Serom"
+    },
+    "dc_lymphfistel": {
+      "titel": "DocCheck Flexikon, Lymphfistel",
+      "url": "https://flexikon.doccheck.com/de/Lymphfistel"
+    },
+    "dc_matting": {
+      "titel": "DocCheck Flexikon, Matting",
+      "url": "https://flexikon.doccheck.com/de/Matting"
+    },
+    "dc_neovaskularisation": {
+      "titel": "DocCheck Flexikon, Neovaskularisation",
+      "url": "https://flexikon.doccheck.com/de/Neovaskularisation"
+    },
+    "dc_parästhesie": {
+      "titel": "DocCheck Flexikon, Parästhesie",
+      "url": "https://flexikon.doccheck.com/de/Par%C3%A4sthesie"
+    },
+    "dc_heparin": {
+      "titel": "DocCheck Flexikon, Heparin",
+      "url": "https://flexikon.doccheck.com/de/Heparin"
+    },
+    "dc_niedermolekulares_heparin": {
+      "titel": "DocCheck Flexikon, Niedermolekulares Heparin",
+      "url": "https://flexikon.doccheck.com/de/Niedermolekulares_Heparin"
+    },
+    "dc_enoxaparin": {
+      "titel": "DocCheck Flexikon, Enoxaparin",
+      "url": "https://flexikon.doccheck.com/de/Enoxaparin"
+    },
+    "dc_dalteparin": {
+      "titel": "DocCheck Flexikon, Dalteparin",
+      "url": "https://flexikon.doccheck.com/de/Dalteparin"
+    },
+    "dc_tinzaparin": {
+      "titel": "DocCheck Flexikon, Tinzaparin",
+      "url": "https://flexikon.doccheck.com/de/Tinzaparin"
+    },
+    "dc_certoparin": {
+      "titel": "DocCheck Flexikon, Certoparin",
+      "url": "https://flexikon.doccheck.com/de/Certoparin"
+    },
+    "dc_nadroparin": {
+      "titel": "DocCheck Flexikon, Nadroparin",
+      "url": "https://flexikon.doccheck.com/de/Nadroparin"
+    },
+    "dc_fondaparinux": {
+      "titel": "DocCheck Flexikon, Fondaparinux",
+      "url": "https://flexikon.doccheck.com/de/Fondaparinux"
+    },
+    "wp_heparin": {
+      "titel": "Wikipedia (ergänzend), Heparin",
+      "url": "https://de.wikipedia.org/wiki/Heparin"
+    },
+    "dc_direkte_orale_antikoagulanzien": {
+      "titel": "DocCheck Flexikon, Direkte orale Antikoagulanzien",
+      "url": "https://flexikon.doccheck.com/de/Direkte_orale_Antikoagulanzien"
+    },
+    "wp_dalteparin": {
+      "titel": "Wikipedia (ergänzend), Dalteparin",
+      "url": "https://de.wikipedia.org/wiki/Dalteparin"
+    },
+    "wp_tinzaparin": {
+      "titel": "Wikipedia (ergänzend), Tinzaparin",
+      "url": "https://de.wikipedia.org/wiki/Tinzaparin"
+    },
+    "wp_certoparin": {
+      "titel": "Wikipedia (ergänzend), Certoparin",
+      "url": "https://de.wikipedia.org/wiki/Certoparin"
+    },
+    "wp_nadroparin": {
+      "titel": "Wikipedia (ergänzend), Nadroparin",
+      "url": "https://de.wikipedia.org/wiki/Nadroparin"
+    },
+    "wp_fondaparinux": {
+      "titel": "Wikipedia (ergänzend), Fondaparinux",
+      "url": "https://de.wikipedia.org/wiki/Fondaparinux"
+    },
+    "dc_rivaroxaban": {
+      "titel": "DocCheck Flexikon, Rivaroxaban",
+      "url": "https://flexikon.doccheck.com/de/Rivaroxaban"
+    },
+    "dc_apixaban": {
+      "titel": "DocCheck Flexikon, Apixaban",
+      "url": "https://flexikon.doccheck.com/de/Apixaban"
+    },
+    "wp_enoxaparinnatrium": {
+      "titel": "Wikipedia (ergänzend), Enoxaparin-Natrium",
+      "url": "https://de.wikipedia.org/wiki/Enoxaparin-Natrium"
+    },
+    "dc_edoxaban": {
+      "titel": "DocCheck Flexikon, Edoxaban",
+      "url": "https://flexikon.doccheck.com/de/Edoxaban"
+    },
+    "dc_dabigatran": {
+      "titel": "DocCheck Flexikon, Dabigatran",
+      "url": "https://flexikon.doccheck.com/de/Dabigatran"
+    },
+    "dc_phenprocoumon": {
+      "titel": "DocCheck Flexikon, Phenprocoumon",
+      "url": "https://flexikon.doccheck.com/de/Phenprocoumon"
+    },
+    "dc_international_normalized_ratio": {
+      "titel": "DocCheck Flexikon, International Normalized Ratio",
+      "url": "https://flexikon.doccheck.com/de/International_Normalized_Ratio"
+    },
+    "pi_herzstiftung_1ed260": {
+      "titel": "Deutsche Herzstiftung, Infos zu Gerinnungshemmer Marcumar",
+      "url": "https://herzstiftung.de/infos-zu-herzerkrankungen/gerinnungshemmung-und-medikamente/marcumar"
+    },
+    "dc_acetylsalicylsäure": {
+      "titel": "DocCheck Flexikon, Acetylsalicylsäure",
+      "url": "https://flexikon.doccheck.com/de/Acetylsalicyls%C3%A4ure"
+    },
+    "wp_rivaroxaban": {
+      "titel": "Wikipedia (ergänzend), Rivaroxaban",
+      "url": "https://de.wikipedia.org/wiki/Rivaroxaban"
+    },
+    "wp_apixaban": {
+      "titel": "Wikipedia (ergänzend), Apixaban",
+      "url": "https://de.wikipedia.org/wiki/Apixaban"
+    },
+    "dc_clopidogrel": {
+      "titel": "DocCheck Flexikon, Clopidogrel",
+      "url": "https://flexikon.doccheck.com/de/Clopidogrel"
+    },
+    "wp_edoxaban": {
+      "titel": "Wikipedia (ergänzend), Edoxaban",
+      "url": "https://de.wikipedia.org/wiki/Edoxaban"
+    },
+    "wp_dabigatranetexilat": {
+      "titel": "Wikipedia (ergänzend), Dabigatranetexilat",
+      "url": "https://de.wikipedia.org/wiki/Dabigatranetexilat"
+    },
+    "wp_phenprocoumon": {
+      "titel": "Wikipedia (ergänzend), Phenprocoumon",
+      "url": "https://de.wikipedia.org/wiki/Phenprocoumon"
+    },
+    "pi_herzstiftung_9bedc2": {
+      "titel": "Deutsche Herzstiftung, Marcumar: Blutkontrollen beim Arzt schwierig",
+      "url": "https://herzstiftung.de/herz-sprechstunde/alle-fragen/marcumar-blutkontrollen"
+    },
+    "dc_cilostazol": {
+      "titel": "DocCheck Flexikon, Cilostazol",
+      "url": "https://flexikon.doccheck.com/de/Cilostazol"
+    },
+    "wp_acetylsalicylsäure": {
+      "titel": "Wikipedia (ergänzend), Acetylsalicylsäure",
+      "url": "https://de.wikipedia.org/wiki/Acetylsalicyls%C3%A4ure"
+    },
+    "dc_naftidrofuryl": {
+      "titel": "DocCheck Flexikon, Naftidrofuryl",
+      "url": "https://flexikon.doccheck.com/de/Naftidrofuryl"
+    },
+    "dc_pentoxifyllin": {
+      "titel": "DocCheck Flexikon, Pentoxifyllin",
+      "url": "https://flexikon.doccheck.com/de/Pentoxifyllin"
+    },
+    "wp_clopidogrel": {
+      "titel": "Wikipedia (ergänzend), Clopidogrel",
+      "url": "https://de.wikipedia.org/wiki/Clopidogrel"
+    },
+    "dc_iloprost": {
+      "titel": "DocCheck Flexikon, Iloprost",
+      "url": "https://flexikon.doccheck.com/de/Iloprost"
+    },
+    "dc_alprostadil": {
+      "titel": "DocCheck Flexikon, Alprostadil",
+      "url": "https://flexikon.doccheck.com/de/Alprostadil"
+    },
+    "dc_statin": {
+      "titel": "DocCheck Flexikon, Statin",
+      "url": "https://flexikon.doccheck.com/de/Statin"
+    },
+    "wp_cilostazol": {
+      "titel": "Wikipedia (ergänzend), Cilostazol",
+      "url": "https://de.wikipedia.org/wiki/Cilostazol"
+    },
+    "dc_atorvastatin": {
+      "titel": "DocCheck Flexikon, Atorvastatin",
+      "url": "https://flexikon.doccheck.com/de/Atorvastatin"
+    },
+    "wp_naftidrofuryl": {
+      "titel": "Wikipedia (ergänzend), Naftidrofuryl",
+      "url": "https://de.wikipedia.org/wiki/Naftidrofuryl"
+    },
+    "wp_pentoxifyllin": {
+      "titel": "Wikipedia (ergänzend), Pentoxifyllin",
+      "url": "https://de.wikipedia.org/wiki/Pentoxifyllin"
+    },
+    "dc_simvastatin": {
+      "titel": "DocCheck Flexikon, Simvastatin",
+      "url": "https://flexikon.doccheck.com/de/Simvastatin"
+    },
+    "dc_polidocanol": {
+      "titel": "DocCheck Flexikon, Polidocanol",
+      "url": "https://flexikon.doccheck.com/de/Polidocanol"
+    },
+    "wp_atorvastatin": {
+      "titel": "Wikipedia (ergänzend), Atorvastatin",
+      "url": "https://de.wikipedia.org/wiki/Atorvastatin"
+    },
+    "wp_gewöhnliche_rosskastanie": {
+      "titel": "Wikipedia (ergänzend), Gewöhnliche Rosskastanie",
+      "url": "https://de.wikipedia.org/wiki/Gew%C3%B6hnliche_Rosskastanie"
+    },
+    "dc_zustand_nach": {
+      "titel": "DocCheck Flexikon, Zustand nach",
+      "url": "https://flexikon.doccheck.com/de/Zustand_nach"
+    },
+    "wp_simvastatin": {
+      "titel": "Wikipedia (ergänzend), Simvastatin",
+      "url": "https://de.wikipedia.org/wiki/Simvastatin"
+    },
+    "wp_prostacyclin": {
+      "titel": "Wikipedia (ergänzend), Prostacyclin",
+      "url": "https://de.wikipedia.org/wiki/Prostacyclin"
+    },
+    "wp_prostaglandin_e1": {
+      "titel": "Wikipedia (ergänzend), Prostaglandin E1",
+      "url": "https://de.wikipedia.org/wiki/Prostaglandin_E1"
+    },
+    "dc_verdacht_auf": {
+      "titel": "DocCheck Flexikon, Verdacht auf",
+      "url": "https://flexikon.doccheck.com/de/Verdacht_auf"
+    },
+    "dc_ohne_befund": {
+      "titel": "DocCheck Flexikon, Ohne Befund",
+      "url": "https://flexikon.doccheck.com/de/Ohne_Befund"
+    },
+    "dc_vena_cava_inferior": {
+      "titel": "DocCheck Flexikon, Vena cava inferior",
+      "url": "https://flexikon.doccheck.com/de/Vena_cava_inferior"
+    },
+    "dc_vena_iliaca_communis": {
+      "titel": "DocCheck Flexikon, Vena iliaca communis",
+      "url": "https://flexikon.doccheck.com/de/Vena_iliaca_communis"
+    },
+    "dc_arteria_brachialis": {
+      "titel": "DocCheck Flexikon, Arteria brachialis",
+      "url": "https://flexikon.doccheck.com/de/Arteria_brachialis"
+    },
+    "dc_arteria_radialis": {
+      "titel": "DocCheck Flexikon, Arteria radialis",
+      "url": "https://flexikon.doccheck.com/de/Arteria_radialis"
+    },
+    "wp_macrogollaurylether": {
+      "titel": "Wikipedia (ergänzend), Macrogollaurylether",
+      "url": "https://de.wikipedia.org/wiki/Macrogollaurylether"
+    },
+    "dc_arteria_renalis": {
+      "titel": "DocCheck Flexikon, Arteria renalis",
+      "url": "https://flexikon.doccheck.com/de/Arteria_renalis"
+    },
+    "dc_aortenbogen": {
+      "titel": "DocCheck Flexikon, Aortenbogen",
+      "url": "https://flexikon.doccheck.com/de/Aortenbogen"
+    },
+    "dc_endothel": {
+      "titel": "DocCheck Flexikon, Endothel",
+      "url": "https://flexikon.doccheck.com/de/Endothel"
+    },
+    "pi_internistenimnetz_7c461d": {
+      "titel": "Internisten im Netz (BDI), Ursachen & Risikofaktoren",
+      "url": "https://www.internisten-im-netz.de/krankheiten/herzinfarkt/ursachen-risikofaktoren/"
+    },
+    "dc_gefäßwand": {
+      "titel": "DocCheck Flexikon, Gefäßwand",
+      "url": "https://flexikon.doccheck.com/de/Gef%C3%A4%C3%9Fwand"
+    },
+    "dc_hämostase": {
+      "titel": "DocCheck Flexikon, Hämostase",
+      "url": "https://flexikon.doccheck.com/de/H%C3%A4mostase"
+    },
+    "dc_gerinnungsfaktor": {
+      "titel": "DocCheck Flexikon, Gerinnungsfaktor",
+      "url": "https://flexikon.doccheck.com/de/Gerinnungsfaktor"
+    },
+    "dc_thrombus": {
+      "titel": "DocCheck Flexikon, Thrombus",
+      "url": "https://flexikon.doccheck.com/de/Thrombus"
+    },
+    "dc_embolie": {
+      "titel": "DocCheck Flexikon, Embolie",
+      "url": "https://flexikon.doccheck.com/de/Embolie"
+    },
+    "dc_maythurnersyndrom": {
+      "titel": "DocCheck Flexikon, May-Thurner-Syndrom",
+      "url": "https://flexikon.doccheck.com/de/May-Thurner-Syndrom"
+    },
+    "dc_thoracicoutletsyndrom": {
+      "titel": "DocCheck Flexikon, Thoracic-outlet-Syndrom",
+      "url": "https://flexikon.doccheck.com/de/Thoracic-outlet-Syndrom"
+    },
+    "dc_heparininduzierte_thrombozytopenie": {
+      "titel": "DocCheck Flexikon, Heparininduzierte Thrombozytopenie",
+      "url": "https://flexikon.doccheck.com/de/Heparininduzierte_Thrombozytopenie"
+    },
+    "dc_venacavafilter": {
+      "titel": "DocCheck Flexikon, Vena-cava-Filter",
+      "url": "https://flexikon.doccheck.com/de/Vena-cava-Filter"
+    },
+    "dc_thrombolyse": {
+      "titel": "DocCheck Flexikon, Thrombolyse",
+      "url": "https://flexikon.doccheck.com/de/Thrombolyse"
+    },
+    "dc_akrozyanose": {
+      "titel": "DocCheck Flexikon, Akrozyanose",
+      "url": "https://flexikon.doccheck.com/de/Akrozyanose"
+    },
+    "dc_livedo_reticularis": {
+      "titel": "DocCheck Flexikon, Livedo reticularis",
+      "url": "https://flexikon.doccheck.com/de/Livedo_reticularis"
+    },
+    "dc_erythromelalgie": {
+      "titel": "DocCheck Flexikon, Erythromelalgie",
+      "url": "https://flexikon.doccheck.com/de/Erythromelalgie"
+    },
+    "dc_lymphozele": {
+      "titel": "DocCheck Flexikon, Lymphozele",
+      "url": "https://flexikon.doccheck.com/de/Lymphozele"
+    },
+    "dc_phlebödem": {
+      "titel": "DocCheck Flexikon, Phlebödem",
+      "url": "https://flexikon.doccheck.com/de/Phleb%C3%B6dem"
+    },
+    "dc_lipolymphödem": {
+      "titel": "DocCheck Flexikon, Lipolymphödem",
+      "url": "https://flexikon.doccheck.com/de/Lipolymph%C3%B6dem"
+    },
+    "dc_elephantiasis": {
+      "titel": "DocCheck Flexikon, Elephantiasis",
+      "url": "https://flexikon.doccheck.com/de/Elephantiasis"
+    },
+    "dc_wundabstrich": {
+      "titel": "DocCheck Flexikon, Wundabstrich",
+      "url": "https://flexikon.doccheck.com/de/Wundabstrich"
+    },
+    "dc_madentherapie": {
+      "titel": "DocCheck Flexikon, Madentherapie",
+      "url": "https://flexikon.doccheck.com/de/Madentherapie"
+    },
+    "dc_medizinischer_thromboseprophylaxestrumpf": {
+      "titel": "DocCheck Flexikon, Medizinischer Thromboseprophylaxestrumpf",
+      "url": "https://flexikon.doccheck.com/de/Medizinischer_Thromboseprophylaxestrumpf"
+    },
+    "dc_dialyseshunt": {
+      "titel": "DocCheck Flexikon, Dialyseshunt",
+      "url": "https://flexikon.doccheck.com/de/Dialyseshunt"
+    },
+    "dc_arteriovenöse_fistel": {
+      "titel": "DocCheck Flexikon, Arteriovenöse Fistel",
+      "url": "https://flexikon.doccheck.com/de/Arterioven%C3%B6se_Fistel"
+    },
+    "dc_takayasuarteriitis": {
+      "titel": "DocCheck Flexikon, Takayasu-Arteriitis",
+      "url": "https://flexikon.doccheck.com/de/Takayasu-Arteriitis"
+    },
+    "dc_klippeltrnaunaysyndrom": {
+      "titel": "DocCheck Flexikon, Klippel-Trénaunay-Syndrom",
+      "url": "https://flexikon.doccheck.com/de/Klippel-Tr%C3%A9naunay-Syndrom"
+    },
+    "dc_kompartmentsyndrom": {
+      "titel": "DocCheck Flexikon, Kompartmentsyndrom",
+      "url": "https://flexikon.doccheck.com/de/Kompartmentsyndrom"
+    },
+    "dc_argatroban": {
+      "titel": "DocCheck Flexikon, Argatroban",
+      "url": "https://flexikon.doccheck.com/de/Argatroban"
+    },
+    "dc_ezetimib": {
+      "titel": "DocCheck Flexikon, Ezetimib",
+      "url": "https://flexikon.doccheck.com/de/Ezetimib"
+    },
+    "dc_arterielle_hypertonie": {
+      "titel": "DocCheck Flexikon, Arterielle Hypertonie",
+      "url": "https://flexikon.doccheck.com/de/Arterielle_Hypertonie"
+    },
+    "pi_herzstiftung_a1fac9": {
+      "titel": "Deutsche Herzstiftung, Bluthochdruck – Ursachen, Risiken und Behandlung im Überblick",
+      "url": "https://herzstiftung.de/ihre-herzgesundheit/gesund-bleiben/bluthochdruck/ueberblick-bluthochdruck"
+    },
+    "dc_diabetes_mellitus": {
+      "titel": "DocCheck Flexikon, Diabetes mellitus",
+      "url": "https://flexikon.doccheck.com/de/Diabetes_mellitus"
+    },
+    "dc_nikotinabusus": {
+      "titel": "DocCheck Flexikon, Nikotinabusus",
+      "url": "https://flexikon.doccheck.com/de/Nikotinabusus"
+    },
+    "pi_herzstiftung_47e2a1": {
+      "titel": "Deutsche Herzstiftung, Mit dem Rauchen aufhören: Medikamente und ihre Wirkweise",
+      "url": "https://herzstiftung.de/ihre-herzgesundheit/gesund-bleiben/rauchen-aufhoeren/medikamente"
+    },
+    "dc_hypercholesterinämie": {
+      "titel": "DocCheck Flexikon, Hypercholesterinämie",
+      "url": "https://flexikon.doccheck.com/de/Hypercholesterin%C3%A4mie"
+    },
+    "pi_herzstiftung_d723b0": {
+      "titel": "Deutsche Herzstiftung, Wie gefährlich ist Cholesterin für Herzpatienten?",
+      "url": "https://herzstiftung.de/herz-sprechstunde/alle-fragen/cholesterin-der-grosse-bluff-gefaehrlich"
+    },
+    "wp_argatroban": {
+      "titel": "Wikipedia (ergänzend), Argatroban",
+      "url": "https://de.wikipedia.org/wiki/Argatroban"
+    },
+    "wp_ezetimib": {
+      "titel": "Wikipedia (ergänzend), Ezetimib",
+      "url": "https://de.wikipedia.org/wiki/Ezetimib"
+    }
+  },
+  "bereiche": {
+    "venen": "Venen",
+    "arterien": "Arterien",
+    "thrombose": "Thrombose",
+    "lymph": "Lymphologie",
+    "carotis": "Carotis",
+    "aneurysma": "Aneurysma",
+    "duplex": "Duplex",
+    "wunde": "Wunde",
+    "interv": "Intervention",
+    "nachsorge": "Nachsorge",
+    "med": "Medikamente",
+    "allg": "Anatomie, Physiologie, Allgemein"
+  },
+  "eintraege": [
+    {
+      "b": "Krampfadern-Erstvorstellung",
+      "k": "behandlung",
+      "r": [
+        "venen"
+      ],
+      "u": [
+        "Krampfadern Erstvorstellung",
+        "Krampfader Verlaufskontrolle"
+      ],
+      "q": [
+        "katalog"
+      ]
+    },
+    {
+      "b": "Foto-Dokumentation von Krampfadern",
+      "k": "diagnostik",
+      "r": [
+        "venen"
+      ],
+      "u": [
+        "Krampfader Foto-Dokumentation"
+      ],
+      "q": [
+        "katalog"
+      ]
+    },
+    {
+      "b": "Schweregefühl in den Beinen",
+      "k": "symptom",
+      "r": [
+        "venen"
+      ],
+      "u": [
+        "Schweregefuehl Beine",
+        "schwere Beine",
+        "müde Beine",
+        "Spannungsgefühl"
+      ],
+      "q": [
+        "katalog",
+        "pi_phlebology_b3fa5b"
+      ]
+    },
+    {
+      "b": "PAVK-Erstvorstellung",
+      "k": "behandlung",
+      "r": [
+        "arterien"
+      ],
+      "u": [
+        "Schaufensterkrankheit (PAVK) Erstvorstellung",
+        "PAVK Verlaufskontrolle"
+      ],
+      "q": [
+        "katalog"
+      ]
+    },
+    {
+      "b": "Thrombose-Nachsorge",
+      "k": "behandlung",
+      "r": [
+        "thrombose"
+      ],
+      "u": [
+        "Thrombose-Nachsorge",
+        "Thromboserisiko-Beratung"
+      ],
+      "q": [
+        "katalog"
+      ]
+    },
+    {
+      "b": "Ödem-Verlaufskontrolle",
+      "k": "behandlung",
+      "r": [
+        "lymph"
+      ],
+      "u": [
+        "Oedem-Verlauf",
+        "Lymphoedem Erstberatung"
+      ],
+      "q": [
+        "katalog"
+      ]
+    },
+    {
+      "b": "Schlaganfall-Risiko-Check",
+      "k": "diagnostik",
+      "r": [
+        "carotis"
+      ],
+      "u": [
+        "Schlaganfall-Risiko-Check"
+      ],
+      "q": [
+        "katalog"
+      ]
+    },
+    {
+      "b": "Aneurysma-Verlaufskontrolle",
+      "k": "diagnostik",
+      "r": [
+        "aneurysma"
+      ],
+      "u": [
+        "Aneurysma Verlaufskontrolle",
+        "Bauchaorta-Screening"
+      ],
+      "q": [
+        "katalog"
+      ]
+    },
+    {
+      "b": "Duplex-Befundbesprechung",
+      "k": "behandlung",
+      "r": [
+        "duplex"
+      ],
+      "u": [
+        "Duplex-Befundbesprechung",
+        "Duplex-Sono Beine",
+        "Duplex Halsgefaesse"
+      ],
+      "q": [
+        "katalog"
+      ]
+    },
+    {
+      "b": "Ulcus-Verlaufskontrolle",
+      "k": "behandlung",
+      "r": [
+        "wunde"
+      ],
+      "u": [
+        "Ulcus cruris Erstvorstellung",
+        "Ulcus-Verbandswechsel",
+        "Ulcus-Verlauf"
+      ],
+      "q": [
+        "katalog"
+      ]
+    },
+    {
+      "b": "Sklerosierungstermin",
+      "k": "behandlung",
+      "r": [
+        "interv"
+      ],
+      "u": [
+        "Sklerosierung-Termin",
+        "Schaumsklerosierung-Termin",
+        "Phlebektomie-Beratung",
+        "Endovenoese-Laser Beratung"
+      ],
+      "q": [
+        "katalog"
+      ]
+    },
+    {
+      "b": "Nachsorge nach Gefäßeingriff",
+      "k": "behandlung",
+      "r": [
+        "nachsorge"
+      ],
+      "u": [
+        "Postoperative Wundkontrolle",
+        "Sklerotherapie-Nachsorge",
+        "Verlaufskontrolle nach Eingriff"
+      ],
+      "q": [
+        "katalog"
+      ]
+    },
+    {
+      "b": "Besenreiser-Beratung",
+      "k": "behandlung",
+      "r": [
+        "venen"
+      ],
+      "u": [
+        "Besenreiser-Beratung"
+      ],
+      "q": [
+        "katalog"
+      ]
+    },
+    {
+      "b": "Vene",
+      "k": "anatomie",
+      "r": [
+        "allg",
+        "venen"
+      ],
+      "u": [
+        "Blutader"
+      ],
+      "q": [
+        "dc_vene",
+        "pi_herzstiftung_898d0e"
+      ]
+    },
+    {
+      "b": "Arterie",
+      "k": "anatomie",
+      "r": [
+        "allg",
+        "arterien"
+      ],
+      "u": [
+        "Schlagader",
+        "Pulsader"
+      ],
+      "q": [
+        "dc_arterie"
+      ]
+    },
+    {
+      "b": "Kapillare",
+      "k": "anatomie",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "Haargefäß"
+      ],
+      "q": [
+        "dc_kapillare",
+        "pi_internistenimnetz_4a97c0"
+      ]
+    },
+    {
+      "b": "Venenklappe",
+      "k": "anatomie",
+      "r": [
+        "venen"
+      ],
+      "u": [],
+      "q": [
+        "dc_venenklappe"
+      ]
+    },
+    {
+      "b": "Oberflächliches Venensystem",
+      "k": "anatomie",
+      "r": [
+        "venen"
+      ],
+      "u": [
+        "oberflächliche Venen"
+      ],
+      "q": [
+        "dc_venen"
+      ]
+    },
+    {
+      "b": "Tiefes Venensystem",
+      "k": "anatomie",
+      "r": [
+        "venen",
+        "thrombose"
+      ],
+      "u": [
+        "tiefe Venen"
+      ],
+      "q": [
+        "dc_venen"
+      ]
+    },
+    {
+      "b": "Vena saphena magna",
+      "k": "anatomie",
+      "r": [
+        "venen"
+      ],
+      "u": [
+        "große Rosenvene",
+        "große Stammvene"
+      ],
+      "a": [
+        "VSM"
+      ],
+      "q": [
+        "dc_vena_saphena_magna",
+        "pi_phlebology_904fe2"
+      ]
+    },
+    {
+      "b": "Vena saphena parva",
+      "k": "anatomie",
+      "r": [
+        "venen"
+      ],
+      "u": [
+        "kleine Rosenvene",
+        "kleine Stammvene"
+      ],
+      "a": [
+        "VSP"
+      ],
+      "q": [
+        "dc_vena_saphena_parva",
+        "pi_phlebology_904fe2"
+      ]
+    },
+    {
+      "b": "Krosse",
+      "k": "anatomie",
+      "r": [
+        "venen"
+      ],
+      "u": [
+        "Crosse",
+        "Mündung",
+        "Venenstern"
+      ],
+      "q": [
+        "dc_crosse"
+      ]
+    },
+    {
+      "b": "Perforansvene",
+      "k": "anatomie",
+      "r": [
+        "venen"
+      ],
+      "u": [
+        "Perforans",
+        "Verbindungsvene",
+        "Cockett"
+      ],
+      "q": [
+        "dc_vena_perforans"
+      ]
+    },
+    {
+      "b": "Vena femoralis",
+      "k": "anatomie",
+      "r": [
+        "venen",
+        "thrombose"
+      ],
+      "u": [
+        "Oberschenkelvene"
+      ],
+      "a": [
+        "VF"
+      ],
+      "q": [
+        "dc_vena_femoralis",
+        "pi_phlebology_904fe2"
+      ]
+    },
+    {
+      "b": "Vena poplitea",
+      "k": "anatomie",
+      "r": [
+        "venen",
+        "thrombose"
+      ],
+      "u": [
+        "Kniekehlenvene"
+      ],
+      "q": [
+        "dc_vena_poplitea"
+      ]
+    },
+    {
+      "b": "Muskelpumpe",
+      "k": "physiologie",
+      "r": [
+        "venen"
+      ],
+      "u": [
+        "Wadenmuskelpumpe",
+        "Wadenpumpe"
+      ],
+      "q": [
+        "dc_muskelpumpe",
+        "pi_phlebology_ec0c86"
+      ]
+    },
+    {
+      "b": "Arteria femoralis",
+      "k": "anatomie",
+      "r": [
+        "arterien"
+      ],
+      "u": [
+        "Oberschenkelarterie",
+        "Leistenarterie"
+      ],
+      "a": [
+        "AFC",
+        "AFS"
+      ],
+      "q": [
+        "dc_arteria_femoralis",
+        "pi_herzstiftung_78700b"
+      ]
+    },
+    {
+      "b": "Arteria poplitea",
+      "k": "anatomie",
+      "r": [
+        "arterien"
+      ],
+      "u": [
+        "Kniekehlenarterie"
+      ],
+      "a": [
+        "AP"
+      ],
+      "q": [
+        "dc_arteria_poplitea"
+      ]
+    },
+    {
+      "b": "Arteria iliaca communis",
+      "k": "anatomie",
+      "r": [
+        "arterien"
+      ],
+      "u": [
+        "Beckenarterie"
+      ],
+      "a": [
+        "AIC"
+      ],
+      "q": [
+        "dc_arteria_iliaca_communis"
+      ]
+    },
+    {
+      "b": "Arteria tibialis posterior",
+      "k": "anatomie",
+      "r": [
+        "arterien"
+      ],
+      "u": [],
+      "a": [
+        "ATP"
+      ],
+      "q": [
+        "dc_arteria_tibialis_posterior"
+      ]
+    },
+    {
+      "b": "Arteria dorsalis pedis",
+      "k": "anatomie",
+      "r": [
+        "arterien"
+      ],
+      "u": [
+        "Fußrückenpuls"
+      ],
+      "a": [
+        "ADP"
+      ],
+      "q": [
+        "dc_arteria_dorsalis_pedis"
+      ]
+    },
+    {
+      "b": "Arteria carotis interna",
+      "k": "anatomie",
+      "r": [
+        "carotis"
+      ],
+      "u": [
+        "innere Halsschlagader"
+      ],
+      "a": [
+        "ACI"
+      ],
+      "q": [
+        "dc_arteria_carotis_interna"
+      ]
+    },
+    {
+      "b": "Arteria carotis externa",
+      "k": "anatomie",
+      "r": [
+        "carotis"
+      ],
+      "u": [
+        "äußere Halsschlagader"
+      ],
+      "a": [
+        "ACE"
+      ],
+      "q": [
+        "dc_arteria_carotis_externa"
+      ]
+    },
+    {
+      "b": "Arteria carotis communis",
+      "k": "anatomie",
+      "r": [
+        "carotis"
+      ],
+      "u": [
+        "Halsschlagader",
+        "Karotis",
+        "Carotis"
+      ],
+      "a": [
+        "ACC"
+      ],
+      "q": [
+        "dc_arteria_carotis_communis"
+      ]
+    },
+    {
+      "b": "Arteria vertebralis",
+      "k": "anatomie",
+      "r": [
+        "carotis"
+      ],
+      "u": [
+        "Wirbelarterie"
+      ],
+      "a": [
+        "AV"
+      ],
+      "q": [
+        "dc_arteria_vertebralis"
+      ]
+    },
+    {
+      "b": "Arteria subclavia",
+      "k": "anatomie",
+      "r": [
+        "arterien"
+      ],
+      "u": [
+        "Schlüsselbeinarterie"
+      ],
+      "q": [
+        "dc_arteria_subclavia"
+      ]
+    },
+    {
+      "b": "Aorta abdominalis",
+      "k": "anatomie",
+      "r": [
+        "aneurysma"
+      ],
+      "u": [
+        "Bauchaorta",
+        "Bauchschlagader"
+      ],
+      "q": [
+        "dc_aorta_abdominalis",
+        "pi_gesund_4f93b5"
+      ]
+    },
+    {
+      "b": "Lymphgefäß",
+      "k": "anatomie",
+      "r": [
+        "lymph"
+      ],
+      "u": [
+        "Lymphbahnen"
+      ],
+      "q": [
+        "dc_lymphgefäß",
+        "pi_phlebology_2822f0"
+      ]
+    },
+    {
+      "b": "Lymphknoten",
+      "k": "anatomie",
+      "r": [
+        "lymph"
+      ],
+      "u": [],
+      "q": [
+        "dc_lymphknoten"
+      ]
+    },
+    {
+      "b": "Blutgerinnung",
+      "k": "physiologie",
+      "r": [
+        "thrombose"
+      ],
+      "u": [
+        "Gerinnung"
+      ],
+      "q": [
+        "dc_blutgerinnung"
+      ]
+    },
+    {
+      "b": "Fibrinolyse",
+      "k": "physiologie",
+      "r": [
+        "thrombose"
+      ],
+      "u": [],
+      "q": [
+        "dc_fibrinolyse"
+      ]
+    },
+    {
+      "b": "Thrombozyt",
+      "k": "physiologie",
+      "r": [
+        "thrombose"
+      ],
+      "u": [
+        "Blutplättchen"
+      ],
+      "q": [
+        "dc_thrombozyt"
+      ]
+    },
+    {
+      "b": "Kollateralkreislauf",
+      "k": "physiologie",
+      "r": [
+        "arterien"
+      ],
+      "u": [
+        "Umgehungskreislauf",
+        "Kollaterale"
+      ],
+      "q": [
+        "dc_kollaterale"
+      ]
+    },
+    {
+      "b": "Puls",
+      "k": "befund",
+      "r": [
+        "arterien"
+      ],
+      "u": [
+        "Pulse tasten",
+        "Pulsstatus"
+      ],
+      "q": [
+        "dc_puls"
+      ]
+    },
+    {
+      "b": "Varikose",
+      "k": "erkrankung",
+      "r": [
+        "venen"
+      ],
+      "u": [
+        "Krampfadern",
+        "Varizen",
+        "Venenleiden"
+      ],
+      "q": [
+        "dc_varikose",
+        "pi_phlebology_b3fa5b"
+      ]
+    },
+    {
+      "b": "Stammvarikose",
+      "k": "erkrankung",
+      "r": [
+        "venen"
+      ],
+      "u": [],
+      "q": [
+        "dc_varikosis"
+      ]
+    },
+    {
+      "b": "Seitenastvarikose",
+      "k": "erkrankung",
+      "r": [
+        "venen"
+      ],
+      "u": [
+        "Seitenast",
+        "Seitenastvarizen"
+      ],
+      "q": [
+        "dc_varikosis"
+      ]
+    },
+    {
+      "b": "Retikuläre Varizen",
+      "k": "erkrankung",
+      "r": [
+        "venen"
+      ],
+      "u": [
+        "netzartige Krampfadern"
+      ],
+      "q": [
+        "dc_varikosis",
+        "pi_phlebology_7fe494"
+      ]
+    },
+    {
+      "b": "Besenreiservarizen",
+      "k": "erkrankung",
+      "r": [
+        "venen"
+      ],
+      "u": [
+        "Besenreiser",
+        "Besenreiser-Beratung"
+      ],
+      "q": [
+        "dc_besenreiser",
+        "katalog"
+      ]
+    },
+    {
+      "b": "Perforansvarikose",
+      "k": "erkrankung",
+      "r": [
+        "venen"
+      ],
+      "u": [],
+      "q": [
+        "dc_varikosis"
+      ]
+    },
+    {
+      "b": "Hach-Klassifikation",
+      "k": "befund",
+      "r": [
+        "venen"
+      ],
+      "u": [
+        "Hach-Stadium",
+        "Stadium nach Hach",
+        "Stammvarikosis nach Hach"
+      ],
+      "a": [
+        "Hach I–IV"
+      ],
+      "q": [
+        "dc_varikosis"
+      ]
+    },
+    {
+      "b": "CEAP-Klassifikation",
+      "k": "befund",
+      "r": [
+        "venen"
+      ],
+      "u": [
+        "CEAP-Stadium"
+      ],
+      "a": [
+        "C0–C6"
+      ],
+      "q": [
+        "dc_ceapklassifikation"
+      ]
+    },
+    {
+      "b": "Chronisch-venöse Insuffizienz",
+      "k": "erkrankung",
+      "r": [
+        "venen"
+      ],
+      "u": [
+        "Venenschwäche",
+        "Venenschwäche",
+        "chronische Veneninsuffizienz"
+      ],
+      "a": [
+        "CVI"
+      ],
+      "q": [
+        "dc_chronischvenöse_insuffizienz",
+        "pi_phlebology_378d46"
+      ]
+    },
+    {
+      "b": "Widmer-Klassifikation",
+      "k": "befund",
+      "r": [
+        "venen"
+      ],
+      "u": [],
+      "q": [
+        "wp_krampfader"
+      ]
+    },
+    {
+      "b": "Corona phlebectatica",
+      "k": "befund",
+      "r": [
+        "venen"
+      ],
+      "u": [],
+      "q": [
+        "dc_corona_phlebectatica_paraplantaris"
+      ]
+    },
+    {
+      "b": "Stauungsdermatitis",
+      "k": "erkrankung",
+      "r": [
+        "venen",
+        "wunde"
+      ],
+      "u": [
+        "Stauungsekzem"
+      ],
+      "q": [
+        "dc_stauungsdermatitis"
+      ]
+    },
+    {
+      "b": "Atrophie blanche",
+      "k": "befund",
+      "r": [
+        "venen",
+        "wunde"
+      ],
+      "u": [],
+      "q": [
+        "dc_atrophie_blanche"
+      ]
+    },
+    {
+      "b": "Hyperpigmentierung",
+      "k": "befund",
+      "r": [
+        "venen"
+      ],
+      "u": [],
+      "q": [
+        "dc_hyperpigmentierung"
+      ]
+    },
+    {
+      "b": "Lipodermatosklerose",
+      "k": "befund",
+      "r": [
+        "venen"
+      ],
+      "u": [],
+      "q": [
+        "dc_dermatoliposklerose"
+      ]
+    },
+    {
+      "b": "Varikophlebitis",
+      "k": "erkrankung",
+      "r": [
+        "venen",
+        "thrombose"
+      ],
+      "u": [
+        "Krampfaderentzündung",
+        "Venenentzündung"
+      ],
+      "q": [
+        "dc_thrombophlebitis"
+      ]
+    },
+    {
+      "b": "Thrombophlebitis",
+      "k": "erkrankung",
+      "r": [
+        "venen",
+        "thrombose"
+      ],
+      "u": [
+        "oberflächliche Venenentzündung",
+        "oberflächliche Venenthrombose"
+      ],
+      "a": [
+        "OVT",
+        "STV"
+      ],
+      "q": [
+        "dc_thrombophlebitis",
+        "pi_phlebology_7fe494"
+      ]
+    },
+    {
+      "b": "Varizenblutung",
+      "k": "erkrankung",
+      "r": [
+        "venen"
+      ],
+      "u": [
+        "Krampfaderblutung"
+      ],
+      "q": [
+        "dc_varizenblutung"
+      ]
+    },
+    {
+      "b": "Wadenkrampf",
+      "k": "symptom",
+      "r": [
+        "venen"
+      ],
+      "u": [
+        "Krämpfe in den Waden",
+        "nächtliche Wadenkrämpfe"
+      ],
+      "q": [
+        "dc_wadenkrampf"
+      ]
+    },
+    {
+      "b": "Beinödem",
+      "k": "symptom",
+      "r": [
+        "venen",
+        "lymph"
+      ],
+      "u": [
+        "geschwollene Beine",
+        "dicke Beine",
+        "Wasser in den Beinen",
+        "geschwollene Knöchel"
+      ],
+      "q": [
+        "dc_ödem"
+      ]
+    },
+    {
+      "b": "Farbkodierte Duplexsonographie",
+      "k": "diagnostik",
+      "r": [
+        "duplex"
+      ],
+      "u": [
+        "Duplex",
+        "Farbduplex",
+        "Duplex-Sono"
+      ],
+      "a": [
+        "FKDS"
+      ],
+      "q": [
+        "dc_farbkodierte_duplexsonographie"
+      ]
+    },
+    {
+      "b": "Duplexsonographie",
+      "k": "diagnostik",
+      "r": [
+        "duplex"
+      ],
+      "u": [
+        "Duplexsonografie"
+      ],
+      "q": [
+        "dc_duplexsonographie"
+      ]
+    },
+    {
+      "b": "Dopplersonographie",
+      "k": "diagnostik",
+      "r": [
+        "duplex",
+        "arterien"
+      ],
+      "u": [
+        "Doppler",
+        "Dopplersonografie",
+        "CW-Doppler",
+        "Beinarterien-Doppler"
+      ],
+      "q": [
+        "dc_dopplersonographie",
+        "katalog"
+      ]
+    },
+    {
+      "b": "Kompressionssonographie",
+      "k": "diagnostik",
+      "r": [
+        "duplex",
+        "thrombose"
+      ],
+      "u": [
+        "Kompressionsultraschall"
+      ],
+      "a": [
+        "KUS"
+      ],
+      "q": [
+        "dc_kompressionssonographie"
+      ]
+    },
+    {
+      "b": "Lichtreflexionsrheographie",
+      "k": "diagnostik",
+      "r": [
+        "venen"
+      ],
+      "u": [],
+      "a": [
+        "LRR"
+      ],
+      "q": [
+        "dc_lichtreflexionsrheographie"
+      ]
+    },
+    {
+      "b": "Venenverschlussplethysmographie",
+      "k": "diagnostik",
+      "r": [
+        "venen"
+      ],
+      "u": [],
+      "a": [
+        "VVP"
+      ],
+      "q": [
+        "dc_venenverschlussplethysmografie"
+      ]
+    },
+    {
+      "b": "Phlebographie",
+      "k": "diagnostik",
+      "r": [
+        "venen",
+        "thrombose"
+      ],
+      "u": [],
+      "q": [
+        "dc_phlebographie"
+      ]
+    },
+    {
+      "b": "Trendelenburg-Test",
+      "k": "diagnostik",
+      "r": [
+        "venen"
+      ],
+      "u": [],
+      "q": [
+        "dc_trendelenburgtest"
+      ]
+    },
+    {
+      "b": "Perthes-Test",
+      "k": "diagnostik",
+      "r": [
+        "venen"
+      ],
+      "u": [],
+      "q": [
+        "dc_perthestest"
+      ]
+    },
+    {
+      "b": "Valsalva-Manöver",
+      "k": "diagnostik",
+      "r": [
+        "duplex"
+      ],
+      "u": [
+        "Pressversuch",
+        "Pressen"
+      ],
+      "q": [
+        "dc_valsalvamanöver"
+      ]
+    },
+    {
+      "b": "Reflux",
+      "k": "befund",
+      "r": [
+        "venen",
+        "duplex"
+      ],
+      "u": [
+        "Rückfluss",
+        "Klappeninsuffizienz"
+      ],
+      "q": [
+        "dc_reflux",
+        "pi_phlebology_7fe494"
+      ]
+    },
+    {
+      "b": "Kompressionstherapie",
+      "k": "behandlung",
+      "r": [
+        "venen",
+        "lymph",
+        "wunde"
+      ],
+      "u": [
+        "Kompression",
+        "Kompressionsbehandlung"
+      ],
+      "q": [
+        "dc_kompressionstherapie",
+        "pi_internistenimnetz_03dbe5"
+      ]
+    },
+    {
+      "b": "Medizinischer Kompressionsstrumpf",
+      "k": "material",
+      "r": [
+        "venen",
+        "lymph"
+      ],
+      "u": [
+        "Kompressionsstrümpfe",
+        "Stützstrümpfe",
+        "Gummistrümpfe"
+      ],
+      "a": [
+        "MKS"
+      ],
+      "q": [
+        "dc_kompressionsstrumpf",
+        "pi_phlebology_00fee8"
+      ]
+    },
+    {
+      "b": "Kompressionsklasse",
+      "k": "befund",
+      "r": [
+        "venen"
+      ],
+      "u": [
+        "KKL zwei"
+      ],
+      "a": [
+        "KKL I–IV"
+      ],
+      "q": [
+        "dc_kompressionsstrumpf"
+      ]
+    },
+    {
+      "b": "Kompressionsverband",
+      "k": "behandlung",
+      "r": [
+        "venen",
+        "wunde"
+      ],
+      "u": [
+        "Wickeln",
+        "Bein wickeln",
+        "Pütter-Verband"
+      ],
+      "q": [
+        "dc_kompressionsverband"
+      ]
+    },
+    {
+      "b": "Kurzzugbinde",
+      "k": "material",
+      "r": [
+        "venen",
+        "wunde"
+      ],
+      "u": [
+        "Kurzzug"
+      ],
+      "q": [
+        "dc_kompressionsverband"
+      ]
+    },
+    {
+      "b": "Sklerotherapie",
+      "k": "behandlung",
+      "r": [
+        "interv",
+        "venen"
+      ],
+      "u": [
+        "Verödung",
+        "Sklerosierung",
+        "Veröden"
+      ],
+      "q": [
+        "dc_sklerotherapie",
+        "pi_phlebology_55e2c7"
+      ]
+    },
+    {
+      "b": "Schaumsklerosierung",
+      "k": "behandlung",
+      "r": [
+        "interv",
+        "venen"
+      ],
+      "u": [
+        "Schaumverödung",
+        "Schaum"
+      ],
+      "q": [
+        "dc_schaumsklerosierung"
+      ]
+    },
+    {
+      "b": "Phlebektomie",
+      "k": "behandlung",
+      "r": [
+        "interv",
+        "venen"
+      ],
+      "u": [
+        "Miniphlebektomie",
+        "Häkchenmethode"
+      ],
+      "q": [
+        "pi_phlebology_b3fa5b"
+      ]
+    },
+    {
+      "b": "Venenstripping",
+      "k": "behandlung",
+      "r": [
+        "interv",
+        "venen"
+      ],
+      "u": [
+        "Stripping",
+        "Babcock",
+        "Krampfadern ziehen"
+      ],
+      "q": [
+        "dc_venenstripping"
+      ]
+    },
+    {
+      "b": "Crossektomie",
+      "k": "behandlung",
+      "r": [
+        "interv",
+        "venen"
+      ],
+      "u": [
+        "Krossektomie"
+      ],
+      "q": [
+        "dc_crossektomie"
+      ]
+    },
+    {
+      "b": "Endovenöse Lasertherapie",
+      "k": "behandlung",
+      "r": [
+        "interv",
+        "venen"
+      ],
+      "u": [
+        "Laser",
+        "Venenlaser",
+        "Lasertherapie"
+      ],
+      "a": [
+        "ELT",
+        "EVLT",
+        "EVLA"
+      ],
+      "q": [
+        "pi_phlebology_7ef00d"
+      ]
+    },
+    {
+      "b": "Radiofrequenzablation",
+      "k": "behandlung",
+      "r": [
+        "interv",
+        "venen"
+      ],
+      "u": [
+        "Radiowelle",
+        "Radiofrequenz",
+        "VNUS"
+      ],
+      "a": [
+        "RFA",
+        "RFO"
+      ],
+      "q": [
+        "dc_radiofrequenzablation",
+        "pi_gesund_a68d88",
+        "pi_gefaesschirurgie_0dd546"
+      ]
+    },
+    {
+      "b": "Cyanoacrylat-Venenverschluss",
+      "k": "behandlung",
+      "r": [
+        "interv",
+        "venen"
+      ],
+      "u": [
+        "Venenkleber"
+      ],
+      "q": [
+        "dc_cyanoacrylat"
+      ]
+    },
+    {
+      "b": "CHIVA",
+      "k": "behandlung",
+      "r": [
+        "interv",
+        "venen"
+      ],
+      "u": [
+        "CHIVA-Methode"
+      ],
+      "a": [
+        "CHIVA"
+      ],
+      "q": [
+        "pi_internistenimnetz_03dbe5"
+      ]
+    },
+    {
+      "b": "Tiefe Venenthrombose",
+      "k": "erkrankung",
+      "r": [
+        "thrombose"
+      ],
+      "u": [
+        "Thrombose",
+        "Beinvenenthrombose",
+        "Blutgerinnsel im Bein",
+        "Beinvenenthrombose (TVT) Akut"
+      ],
+      "a": [
+        "TVT",
+        "TBVT"
+      ],
+      "q": [
+        "dc_tiefe_venenthrombose",
+        "katalog"
+      ]
+    },
+    {
+      "b": "Beckenvenenthrombose",
+      "k": "erkrankung",
+      "r": [
+        "thrombose"
+      ],
+      "u": [],
+      "q": [
+        "dc_beckenvenenthrombose"
+      ]
+    },
+    {
+      "b": "Armvenenthrombose",
+      "k": "erkrankung",
+      "r": [
+        "thrombose"
+      ],
+      "u": [
+        "Paget-von-Schroetter-Syndrom"
+      ],
+      "q": [
+        "dc_pagetvonschroettersyndrom"
+      ]
+    },
+    {
+      "b": "Lungenembolie",
+      "k": "erkrankung",
+      "r": [
+        "thrombose"
+      ],
+      "u": [
+        "Lungenarterienembolie"
+      ],
+      "a": [
+        "LE",
+        "LAE"
+      ],
+      "q": [
+        "dc_lungenembolie"
+      ]
+    },
+    {
+      "b": "Venöse Thromboembolie",
+      "k": "erkrankung",
+      "r": [
+        "thrombose"
+      ],
+      "u": [],
+      "a": [
+        "VTE"
+      ],
+      "q": [
+        "dc_thromboembolie"
+      ]
+    },
+    {
+      "b": "Postthrombotisches Syndrom",
+      "k": "erkrankung",
+      "r": [
+        "thrombose",
+        "venen"
+      ],
+      "u": [],
+      "q": [
+        "dc_postthrombotisches_syndrom"
+      ]
+    },
+    {
+      "b": "Thrombophilie",
+      "k": "erkrankung",
+      "r": [
+        "thrombose"
+      ],
+      "u": [
+        "Gerinnungsstörung",
+        "Thromboseneigung"
+      ],
+      "q": [
+        "dc_thrombophilie",
+        "pi_gesund_bce0ad"
+      ]
+    },
+    {
+      "b": "Faktor-V-Leiden",
+      "k": "erkrankung",
+      "r": [
+        "thrombose"
+      ],
+      "u": [
+        "APC-Resistenz"
+      ],
+      "q": [
+        "dc_faktorvleidenmutation"
+      ]
+    },
+    {
+      "b": "Prothrombinmutation",
+      "k": "erkrankung",
+      "r": [
+        "thrombose"
+      ],
+      "u": [
+        "Prothrombin-Mutation",
+        "Faktor-II-Mutation"
+      ],
+      "q": [
+        "dc_faktoriimutation"
+      ]
+    },
+    {
+      "b": "Antiphospholipid-Syndrom",
+      "k": "erkrankung",
+      "r": [
+        "thrombose"
+      ],
+      "u": [],
+      "a": [
+        "APS"
+      ],
+      "q": [
+        "dc_antiphospholipidsyndrom"
+      ]
+    },
+    {
+      "b": "D-Dimere",
+      "k": "diagnostik",
+      "r": [
+        "thrombose"
+      ],
+      "u": [
+        "D-Dimer-Test"
+      ],
+      "q": [
+        "dc_ddimer"
+      ]
+    },
+    {
+      "b": "Wells-Score",
+      "k": "befund",
+      "r": [
+        "thrombose"
+      ],
+      "u": [],
+      "q": [
+        "dc_wellsscore"
+      ]
+    },
+    {
+      "b": "Homans-Zeichen",
+      "k": "befund",
+      "r": [
+        "thrombose"
+      ],
+      "u": [],
+      "q": [
+        "dc_homanszeichen"
+      ]
+    },
+    {
+      "b": "Payr-Zeichen",
+      "k": "befund",
+      "r": [
+        "thrombose"
+      ],
+      "u": [],
+      "q": [
+        "dc_payrzeichen"
+      ]
+    },
+    {
+      "b": "Meyer-Zeichen",
+      "k": "befund",
+      "r": [
+        "thrombose"
+      ],
+      "u": [],
+      "q": [
+        "dc_meyerzeichen"
+      ]
+    },
+    {
+      "b": "Thromboseprophylaxe",
+      "k": "behandlung",
+      "r": [
+        "thrombose",
+        "nachsorge"
+      ],
+      "u": [
+        "Thrombosespritze"
+      ],
+      "q": [
+        "dc_thromboseprophylaxe"
+      ]
+    },
+    {
+      "b": "Antikoagulation",
+      "k": "behandlung",
+      "r": [
+        "thrombose",
+        "med"
+      ],
+      "u": [
+        "Blutverdünnung",
+        "Blutverdünner"
+      ],
+      "q": [
+        "dc_antikoagulation",
+        "pi_herzstiftung_1f5324"
+      ]
+    },
+    {
+      "b": "Thrombektomie",
+      "k": "behandlung",
+      "r": [
+        "interv",
+        "thrombose"
+      ],
+      "u": [],
+      "q": [
+        "dc_thrombektomie"
+      ]
+    },
+    {
+      "b": "Periphere arterielle Verschlusskrankheit",
+      "k": "erkrankung",
+      "r": [
+        "arterien"
+      ],
+      "u": [
+        "Schaufensterkrankheit",
+        "Raucherbein",
+        "Durchblutungsstörung der Beine"
+      ],
+      "a": [
+        "pAVK"
+      ],
+      "q": [
+        "dc_periphere_arterielle_verschlusskrankheit",
+        "pi_gesund_e5e4fc"
+      ]
+    },
+    {
+      "b": "Fontaine-Klassifikation",
+      "k": "befund",
+      "r": [
+        "arterien"
+      ],
+      "u": [
+        "Fontaine-Stadium",
+        "Fontaine zwei b"
+      ],
+      "a": [
+        "Fontaine I–IV"
+      ],
+      "q": [
+        "dc_fontaineklassifikation"
+      ]
+    },
+    {
+      "b": "Rutherford-Klassifikation",
+      "k": "befund",
+      "r": [
+        "arterien"
+      ],
+      "u": [
+        "Rutherford-Stadium"
+      ],
+      "q": [
+        "dc_rutherfordklassifikation"
+      ]
+    },
+    {
+      "b": "Claudicatio intermittens",
+      "k": "symptom",
+      "r": [
+        "arterien"
+      ],
+      "u": [
+        "Schaufensterkrankheit",
+        "Schmerzen beim Gehen",
+        "Wadenschmerzen beim Gehen"
+      ],
+      "q": [
+        "dc_claudicatio_intermittens",
+        "pi_herzstiftung_171c05"
+      ]
+    },
+    {
+      "b": "Gehstrecke",
+      "k": "befund",
+      "r": [
+        "arterien"
+      ],
+      "u": [
+        "schmerzfreie Gehstrecke"
+      ],
+      "q": [
+        "pi_herzstiftung_57d416"
+      ]
+    },
+    {
+      "b": "Kritische Extremitätenischämie",
+      "k": "erkrankung",
+      "r": [
+        "arterien",
+        "wunde"
+      ],
+      "u": [
+        "Ruheschmerz"
+      ],
+      "q": [
+        "dc_kritische_extremitätenischämie"
+      ]
+    },
+    {
+      "b": "Akuter Arterienverschluss",
+      "k": "erkrankung",
+      "r": [
+        "arterien"
+      ],
+      "u": [
+        "akuter Gefäßverschluss",
+        "arterielle Embolie"
+      ],
+      "q": [
+        "dc_akute_extremitätenischämie"
+      ]
+    },
+    {
+      "b": "Gangrän",
+      "k": "befund",
+      "r": [
+        "arterien",
+        "wunde"
+      ],
+      "u": [
+        "Brand",
+        "schwarzer Zeh",
+        "abgestorbenes Gewebe"
+      ],
+      "q": [
+        "dc_gangrän",
+        "pi_gesund_e5e4fc"
+      ]
+    },
+    {
+      "b": "Nekrose",
+      "k": "befund",
+      "r": [
+        "wunde"
+      ],
+      "u": [
+        "abgestorbenes Gewebe"
+      ],
+      "q": [
+        "dc_nekrose"
+      ]
+    },
+    {
+      "b": "Diabetisches Fußsyndrom",
+      "k": "erkrankung",
+      "r": [
+        "arterien",
+        "wunde"
+      ],
+      "u": [
+        "diabetischer Fuß"
+      ],
+      "a": [
+        "DFS"
+      ],
+      "q": [
+        "dc_diabetisches_fußsyndrom"
+      ]
+    },
+    {
+      "b": "Atherosklerose",
+      "k": "erkrankung",
+      "r": [
+        "arterien",
+        "carotis"
+      ],
+      "u": [
+        "Arterienverkalkung",
+        "Arteriosklerose",
+        "Gefäßverkalkung"
+      ],
+      "q": [
+        "dc_atherosklerose",
+        "pi_gesund_80acf5"
+      ]
+    },
+    {
+      "b": "Plaque",
+      "k": "befund",
+      "r": [
+        "arterien",
+        "carotis"
+      ],
+      "u": [
+        "Ablagerung",
+        "Kalkablagerung"
+      ],
+      "q": [
+        "dc_plaque",
+        "pi_herzstiftung_9a3706"
+      ]
+    },
+    {
+      "b": "Stenose",
+      "k": "befund",
+      "r": [
+        "arterien",
+        "carotis"
+      ],
+      "u": [
+        "Verengung",
+        "Engstelle"
+      ],
+      "q": [
+        "dc_stenose",
+        "pi_internistenimnetz_bcafe8"
+      ]
+    },
+    {
+      "b": "Gefäßverschluss",
+      "k": "befund",
+      "r": [
+        "arterien"
+      ],
+      "u": [
+        "Verschluss"
+      ],
+      "q": [
+        "dc_gefäßverschluss"
+      ]
+    },
+    {
+      "b": "Knöchel-Arm-Index",
+      "k": "diagnostik",
+      "r": [
+        "arterien"
+      ],
+      "u": [
+        "ABI-Messung",
+        "Knöchel-Arm-Druckindex",
+        "Dopplerdruck"
+      ],
+      "a": [
+        "ABI",
+        "KAI"
+      ],
+      "q": [
+        "dc_knöchelarmindex",
+        "katalog"
+      ]
+    },
+    {
+      "b": "Laufbandtest",
+      "k": "diagnostik",
+      "r": [
+        "arterien"
+      ],
+      "u": [
+        "Gehtest",
+        "Laufband"
+      ],
+      "q": [
+        "wp_periphere_arterielle_verschlusskrankheit",
+        "pi_lungeninformationsdienst_8da828"
+      ]
+    },
+    {
+      "b": "Ratschow-Lagerungsprobe",
+      "k": "diagnostik",
+      "r": [
+        "arterien"
+      ],
+      "u": [
+        "Ratschow-Probe"
+      ],
+      "q": [
+        "dc_ratschowlagerungsprobe"
+      ]
+    },
+    {
+      "b": "Transkutane Sauerstoffpartialdruckmessung",
+      "k": "diagnostik",
+      "r": [
+        "arterien",
+        "wunde"
+      ],
+      "u": [],
+      "a": [
+        "tcPO2"
+      ],
+      "q": [
+        "wp_periphere_arterielle_verschlusskrankheit"
+      ]
+    },
+    {
+      "b": "Oszillographie",
+      "k": "diagnostik",
+      "r": [
+        "arterien"
+      ],
+      "u": [],
+      "q": [
+        "dc_oszillographie"
+      ]
+    },
+    {
+      "b": "Angiographie",
+      "k": "diagnostik",
+      "r": [
+        "arterien",
+        "interv"
+      ],
+      "u": [
+        "Gefäßdarstellung"
+      ],
+      "q": [
+        "dc_angiographie"
+      ]
+    },
+    {
+      "b": "Digitale Subtraktionsangiographie",
+      "k": "diagnostik",
+      "r": [
+        "arterien",
+        "interv"
+      ],
+      "u": [],
+      "a": [
+        "DSA"
+      ],
+      "q": [
+        "dc_digitale_subtraktionsangiographie"
+      ]
+    },
+    {
+      "b": "CT-Angiographie",
+      "k": "diagnostik",
+      "r": [
+        "arterien",
+        "aneurysma"
+      ],
+      "u": [],
+      "a": [
+        "CTA"
+      ],
+      "q": [
+        "dc_ctangiographie"
+      ]
+    },
+    {
+      "b": "MR-Angiographie",
+      "k": "diagnostik",
+      "r": [
+        "arterien"
+      ],
+      "u": [],
+      "a": [
+        "MRA"
+      ],
+      "q": [
+        "dc_mrangiographie"
+      ]
+    },
+    {
+      "b": "Gehtraining",
+      "k": "behandlung",
+      "r": [
+        "arterien"
+      ],
+      "u": [
+        "Gefäßsport",
+        "Gehtraining"
+      ],
+      "q": [
+        "dc_gehtraining",
+        "pi_dgagefaessmedizin_846208"
+      ]
+    },
+    {
+      "b": "Perkutane transluminale Angioplastie",
+      "k": "behandlung",
+      "r": [
+        "interv",
+        "arterien"
+      ],
+      "u": [
+        "Ballondilatation",
+        "Ballon",
+        "Aufdehnung"
+      ],
+      "a": [
+        "PTA"
+      ],
+      "q": [
+        "dc_perkutane_transluminale_angioplastie"
+      ]
+    },
+    {
+      "b": "Stent",
+      "k": "material",
+      "r": [
+        "interv",
+        "arterien"
+      ],
+      "u": [
+        "Gefäßstütze"
+      ],
+      "q": [
+        "dc_stent"
+      ]
+    },
+    {
+      "b": "Drug-coated balloon",
+      "k": "material",
+      "r": [
+        "interv",
+        "arterien"
+      ],
+      "u": [
+        "medikamentenbeschichteter Ballon"
+      ],
+      "a": [
+        "DCB"
+      ],
+      "q": [
+        "wp_periphere_arterielle_verschlusskrankheit"
+      ]
+    },
+    {
+      "b": "Bypass",
+      "k": "behandlung",
+      "r": [
+        "interv",
+        "arterien"
+      ],
+      "u": [
+        "Umgehung",
+        "Bypass-OP",
+        "femoropoplitealer Bypass"
+      ],
+      "q": [
+        "dc_bypass"
+      ]
+    },
+    {
+      "b": "Thrombendarteriektomie",
+      "k": "behandlung",
+      "r": [
+        "interv",
+        "arterien",
+        "carotis"
+      ],
+      "u": [
+        "Ausschälung"
+      ],
+      "a": [
+        "TEA"
+      ],
+      "q": [
+        "dc_thrombendarteriektomie"
+      ]
+    },
+    {
+      "b": "Amputation",
+      "k": "behandlung",
+      "r": [
+        "arterien",
+        "wunde"
+      ],
+      "u": [],
+      "q": [
+        "dc_amputation"
+      ]
+    },
+    {
+      "b": "Subclavian-Steal-Syndrom",
+      "k": "erkrankung",
+      "r": [
+        "arterien"
+      ],
+      "u": [
+        "Anzapfsyndrom"
+      ],
+      "q": [
+        "dc_subclavianstealsyndrom"
+      ]
+    },
+    {
+      "b": "Raynaud-Syndrom",
+      "k": "erkrankung",
+      "r": [
+        "arterien"
+      ],
+      "u": [
+        "weiße Finger",
+        "Leichenfinger",
+        "Weißfingerkrankheit"
+      ],
+      "q": [
+        "dc_raynaudsyndrom"
+      ]
+    },
+    {
+      "b": "Thrombangiitis obliterans",
+      "k": "erkrankung",
+      "r": [
+        "arterien"
+      ],
+      "u": [
+        "Morbus Winiwarter-Buerger",
+        "Buerger-Krankheit"
+      ],
+      "q": [
+        "dc_thrombangiitis_obliterans"
+      ]
+    },
+    {
+      "b": "Vaskulitis",
+      "k": "erkrankung",
+      "r": [
+        "arterien"
+      ],
+      "u": [
+        "Gefäßentzündung"
+      ],
+      "q": [
+        "dc_vaskulitis"
+      ]
+    },
+    {
+      "b": "Riesenzellarteriitis",
+      "k": "erkrankung",
+      "r": [
+        "arterien"
+      ],
+      "u": [
+        "Arteriitis temporalis",
+        "Schläfenarterienentzündung"
+      ],
+      "a": [
+        "RZA"
+      ],
+      "q": [
+        "dc_riesenzellarteriitis"
+      ]
+    },
+    {
+      "b": "Fibromuskuläre Dysplasie",
+      "k": "erkrankung",
+      "r": [
+        "arterien"
+      ],
+      "u": [],
+      "a": [
+        "FMD"
+      ],
+      "q": [
+        "dc_fibromuskuläre_dysplasie"
+      ]
+    },
+    {
+      "b": "Nierenarterienstenose",
+      "k": "erkrankung",
+      "r": [
+        "arterien"
+      ],
+      "u": [],
+      "q": [
+        "dc_nierenarterienstenose"
+      ]
+    },
+    {
+      "b": "Mesenterialischämie",
+      "k": "erkrankung",
+      "r": [
+        "arterien"
+      ],
+      "u": [
+        "Darminfarkt"
+      ],
+      "q": [
+        "dc_mesenterialinfarkt"
+      ]
+    },
+    {
+      "b": "Karotisstenose",
+      "k": "erkrankung",
+      "r": [
+        "carotis"
+      ],
+      "u": [
+        "Verengung der Halsschlagader",
+        "verkalkte Halsschlagader"
+      ],
+      "q": [
+        "dc_karotisstenose",
+        "pi_gefaesschirurgie_191cfd"
+      ]
+    },
+    {
+      "b": "Carotis-Duplex",
+      "k": "diagnostik",
+      "r": [
+        "carotis",
+        "duplex"
+      ],
+      "u": [
+        "Carotis-Duplex",
+        "Halsgefäße"
+      ],
+      "q": [
+        "dc_duplexsonographie",
+        "katalog"
+      ]
+    },
+    {
+      "b": "NASCET-Kriterien",
+      "k": "befund",
+      "r": [
+        "carotis"
+      ],
+      "u": [],
+      "a": [
+        "NASCET"
+      ],
+      "q": [
+        "dc_nascetkriterien"
+      ]
+    },
+    {
+      "b": "Intima-Media-Dicke",
+      "k": "befund",
+      "r": [
+        "carotis"
+      ],
+      "u": [],
+      "q": [
+        "dc_intimamediadicke"
+      ]
+    },
+    {
+      "b": "Karotis-Endarteriektomie",
+      "k": "behandlung",
+      "r": [
+        "carotis",
+        "interv"
+      ],
+      "u": [
+        "Karotis-OP"
+      ],
+      "a": [
+        "CEA"
+      ],
+      "q": [
+        "wp_karotisstenose"
+      ]
+    },
+    {
+      "b": "Karotis-Stent",
+      "k": "behandlung",
+      "r": [
+        "carotis",
+        "interv"
+      ],
+      "u": [],
+      "a": [
+        "CAS"
+      ],
+      "q": [
+        "wp_karotisstenose"
+      ]
+    },
+    {
+      "b": "Transitorische ischämische Attacke",
+      "k": "erkrankung",
+      "r": [
+        "carotis"
+      ],
+      "u": [
+        "Mini-Schlaganfall",
+        "kleiner Schlaganfall"
+      ],
+      "a": [
+        "TIA"
+      ],
+      "q": [
+        "dc_transitorische_ischämische_attacke"
+      ]
+    },
+    {
+      "b": "Amaurosis fugax",
+      "k": "symptom",
+      "r": [
+        "carotis"
+      ],
+      "u": [],
+      "q": [
+        "dc_amaurosis_fugax"
+      ]
+    },
+    {
+      "b": "Schlaganfall",
+      "k": "erkrankung",
+      "r": [
+        "carotis"
+      ],
+      "u": [
+        "Hirninfarkt",
+        "Apoplex",
+        "Hirnschlag"
+      ],
+      "q": [
+        "dc_schlaganfall"
+      ]
+    },
+    {
+      "b": "Aneurysma",
+      "k": "erkrankung",
+      "r": [
+        "aneurysma"
+      ],
+      "u": [
+        "Aussackung"
+      ],
+      "q": [
+        "dc_aneurysma"
+      ]
+    },
+    {
+      "b": "Bauchaortenaneurysma",
+      "k": "erkrankung",
+      "r": [
+        "aneurysma"
+      ],
+      "u": [
+        "Aussackung der Bauchschlagader"
+      ],
+      "a": [
+        "BAA",
+        "AAA"
+      ],
+      "q": [
+        "dc_bauchaortenaneurysma",
+        "katalog"
+      ]
+    },
+    {
+      "b": "Aneurysma-Screening",
+      "k": "diagnostik",
+      "r": [
+        "aneurysma"
+      ],
+      "u": [],
+      "q": [
+        "dc_bauchaortenaneurysma"
+      ]
+    },
+    {
+      "b": "Endovaskuläre Aneurysmareparatur",
+      "k": "behandlung",
+      "r": [
+        "aneurysma",
+        "interv"
+      ],
+      "u": [
+        "Stentprothese"
+      ],
+      "a": [
+        "EVAR"
+      ],
+      "q": [
+        "dc_evar"
+      ]
+    },
+    {
+      "b": "Poplitealaneurysma",
+      "k": "erkrankung",
+      "r": [
+        "aneurysma"
+      ],
+      "u": [],
+      "q": [
+        "dc_poplitealaneurysma"
+      ]
+    },
+    {
+      "b": "Aortendissektion",
+      "k": "erkrankung",
+      "r": [
+        "aneurysma"
+      ],
+      "u": [],
+      "q": [
+        "dc_aortendissektion"
+      ]
+    },
+    {
+      "b": "Aneurysma falsum",
+      "k": "erkrankung",
+      "r": [
+        "aneurysma",
+        "nachsorge"
+      ],
+      "u": [
+        "falsches Aneurysma",
+        "Pseudoaneurysma"
+      ],
+      "q": [
+        "dc_aneurysma_spurium"
+      ]
+    },
+    {
+      "b": "Ruptur",
+      "k": "befund",
+      "r": [
+        "aneurysma"
+      ],
+      "u": [
+        "Platzen",
+        "Einriss"
+      ],
+      "q": [
+        "dc_ruptur",
+        "pi_herzstiftung_810356"
+      ]
+    },
+    {
+      "b": "Lymphödem",
+      "k": "erkrankung",
+      "r": [
+        "lymph"
+      ],
+      "u": [
+        "Lymphstau",
+        "Lymphoedem Erstberatung"
+      ],
+      "q": [
+        "dc_lymphödem",
+        "katalog"
+      ]
+    },
+    {
+      "b": "Primäres Lymphödem",
+      "k": "erkrankung",
+      "r": [
+        "lymph"
+      ],
+      "u": [],
+      "q": [
+        "dc_lymphödem"
+      ]
+    },
+    {
+      "b": "Sekundäres Lymphödem",
+      "k": "erkrankung",
+      "r": [
+        "lymph"
+      ],
+      "u": [],
+      "q": [
+        "dc_lymphödem"
+      ]
+    },
+    {
+      "b": "Lipödem",
+      "k": "erkrankung",
+      "r": [
+        "lymph"
+      ],
+      "u": [
+        "Lipoedem-Verdacht",
+        "Reiterhosen",
+        "Säulenbeine",
+        "Fettverteilungsstörung"
+      ],
+      "q": [
+        "dc_lipödem",
+        "katalog"
+      ]
+    },
+    {
+      "b": "Lipohypertrophie",
+      "k": "erkrankung",
+      "r": [
+        "lymph"
+      ],
+      "u": [],
+      "q": [
+        "dc_lipohypertrophie"
+      ]
+    },
+    {
+      "b": "Stemmer-Zeichen",
+      "k": "befund",
+      "r": [
+        "lymph"
+      ],
+      "u": [
+        "Stemmer positiv",
+        "Stemmer negativ"
+      ],
+      "q": [
+        "dc_stemmerzeichen"
+      ]
+    },
+    {
+      "b": "Manuelle Lymphdrainage",
+      "k": "behandlung",
+      "r": [
+        "lymph"
+      ],
+      "u": [
+        "Lymphdrainage",
+        "Lymphe"
+      ],
+      "a": [
+        "MLD"
+      ],
+      "q": [
+        "dc_manuelle_lymphdrainage"
+      ]
+    },
+    {
+      "b": "Komplexe physikalische Entstauungstherapie",
+      "k": "behandlung",
+      "r": [
+        "lymph"
+      ],
+      "u": [
+        "Entstauungstherapie"
+      ],
+      "a": [
+        "KPE"
+      ],
+      "q": [
+        "dc_komplexe_physikalische_entstauungstherapie"
+      ]
+    },
+    {
+      "b": "Flachstrick-Kompression",
+      "k": "material",
+      "r": [
+        "lymph"
+      ],
+      "u": [
+        "flachgestrickt",
+        "Flachstrick",
+        "rundgestrickt"
+      ],
+      "q": [
+        "dc_kompressionsstrumpf"
+      ]
+    },
+    {
+      "b": "Apparative intermittierende Kompression",
+      "k": "behandlung",
+      "r": [
+        "lymph"
+      ],
+      "u": [],
+      "a": [
+        "AIK"
+      ],
+      "q": [
+        "dc_intermittierende_pneumatische_kompression"
+      ]
+    },
+    {
+      "b": "Liposuktion",
+      "k": "behandlung",
+      "r": [
+        "lymph"
+      ],
+      "u": [
+        "Fettabsaugung"
+      ],
+      "q": [
+        "dc_liposuktion"
+      ]
+    },
+    {
+      "b": "Erysipel",
+      "k": "erkrankung",
+      "r": [
+        "lymph",
+        "wunde"
+      ],
+      "u": [
+        "Wundrose"
+      ],
+      "q": [
+        "dc_erysipel"
+      ]
+    },
+    {
+      "b": "Lymphangitis",
+      "k": "erkrankung",
+      "r": [
+        "lymph"
+      ],
+      "u": [
+        "roter Strich",
+        "Blutvergiftung"
+      ],
+      "q": [
+        "dc_lymphangitis"
+      ]
+    },
+    {
+      "b": "Lymphszintigraphie",
+      "k": "diagnostik",
+      "r": [
+        "lymph"
+      ],
+      "u": [],
+      "q": [
+        "dc_lymphszintigraphie"
+      ]
+    },
+    {
+      "b": "Ulcus cruris",
+      "k": "erkrankung",
+      "r": [
+        "wunde"
+      ],
+      "u": [
+        "offenes Bein",
+        "Unterschenkelgeschwür"
+      ],
+      "q": [
+        "dc_ulcus_cruris"
+      ]
+    },
+    {
+      "b": "Ulcus cruris venosum",
+      "k": "erkrankung",
+      "r": [
+        "wunde",
+        "venen"
+      ],
+      "u": [],
+      "a": [
+        "UCV"
+      ],
+      "q": [
+        "dc_ulcus_cruris_venosum"
+      ]
+    },
+    {
+      "b": "Ulcus cruris arteriosum",
+      "k": "erkrankung",
+      "r": [
+        "wunde",
+        "arterien"
+      ],
+      "u": [],
+      "q": [
+        "dc_ulcus_cruris_arteriosum"
+      ]
+    },
+    {
+      "b": "Ulcus cruris mixtum",
+      "k": "erkrankung",
+      "r": [
+        "wunde"
+      ],
+      "u": [
+        "gemischtes Ulkus"
+      ],
+      "q": [
+        "dc_ulcus_cruris_mixtum"
+      ]
+    },
+    {
+      "b": "Chronische Wunde",
+      "k": "erkrankung",
+      "r": [
+        "wunde"
+      ],
+      "u": [],
+      "q": [
+        "dc_chronische_wunde"
+      ]
+    },
+    {
+      "b": "Débridement",
+      "k": "behandlung",
+      "r": [
+        "wunde"
+      ],
+      "u": [
+        "Wundreinigung",
+        "Wundsäuberung"
+      ],
+      "q": [
+        "dc_dbridement"
+      ]
+    },
+    {
+      "b": "Verbandwechsel",
+      "k": "behandlung",
+      "r": [
+        "wunde",
+        "nachsorge"
+      ],
+      "u": [
+        "Verbandswechsel",
+        "VW"
+      ],
+      "a": [
+        "VW"
+      ],
+      "q": [
+        "dc_verbandwechsel"
+      ]
+    },
+    {
+      "b": "Wundauflage",
+      "k": "material",
+      "r": [
+        "wunde"
+      ],
+      "u": [
+        "Wundverband"
+      ],
+      "q": [
+        "dc_wundauflage"
+      ]
+    },
+    {
+      "b": "Hydrokolloidverband",
+      "k": "material",
+      "r": [
+        "wunde"
+      ],
+      "u": [
+        "Hydrokolloid"
+      ],
+      "q": [
+        "dc_hydrokolloidverband"
+      ]
+    },
+    {
+      "b": "Schaumstoffverband",
+      "k": "material",
+      "r": [
+        "wunde"
+      ],
+      "u": [
+        "Schaumverband"
+      ],
+      "q": [
+        "dc_wundauflage"
+      ]
+    },
+    {
+      "b": "Alginat",
+      "k": "material",
+      "r": [
+        "wunde"
+      ],
+      "u": [
+        "Alginatverband"
+      ],
+      "q": [
+        "dc_alginat"
+      ]
+    },
+    {
+      "b": "Vakuumtherapie",
+      "k": "behandlung",
+      "r": [
+        "wunde"
+      ],
+      "u": [
+        "Vakuumversiegelung"
+      ],
+      "a": [
+        "VAC",
+        "NPWT"
+      ],
+      "q": [
+        "dc_vakuumtherapie"
+      ]
+    },
+    {
+      "b": "Fibrinbelag",
+      "k": "befund",
+      "r": [
+        "wunde"
+      ],
+      "u": [
+        "gelber Belag"
+      ],
+      "q": [
+        "dc_fibrin"
+      ]
+    },
+    {
+      "b": "Granulationsgewebe",
+      "k": "befund",
+      "r": [
+        "wunde"
+      ],
+      "u": [
+        "Granulation"
+      ],
+      "q": [
+        "dc_granulationsgewebe"
+      ]
+    },
+    {
+      "b": "Exsudat",
+      "k": "befund",
+      "r": [
+        "wunde"
+      ],
+      "u": [
+        "Wundsekret"
+      ],
+      "q": [
+        "dc_exsudat"
+      ]
+    },
+    {
+      "b": "Wundinfektion",
+      "k": "erkrankung",
+      "r": [
+        "wunde",
+        "nachsorge"
+      ],
+      "u": [],
+      "q": [
+        "dc_wundinfektion"
+      ]
+    },
+    {
+      "b": "Hauttransplantation",
+      "k": "behandlung",
+      "r": [
+        "wunde"
+      ],
+      "u": [
+        "Spalthaut",
+        "Mesh-Graft"
+      ],
+      "q": [
+        "dc_hauttransplantation"
+      ]
+    },
+    {
+      "b": "Hämatom",
+      "k": "befund",
+      "r": [
+        "nachsorge"
+      ],
+      "u": [
+        "Bluterguss",
+        "blauer Fleck"
+      ],
+      "q": [
+        "dc_hämatom"
+      ]
+    },
+    {
+      "b": "Wundheilungsstörung",
+      "k": "befund",
+      "r": [
+        "nachsorge"
+      ],
+      "u": [],
+      "q": [
+        "dc_wundheilungsstörung"
+      ]
+    },
+    {
+      "b": "Serom",
+      "k": "befund",
+      "r": [
+        "nachsorge"
+      ],
+      "u": [],
+      "q": [
+        "dc_serom"
+      ]
+    },
+    {
+      "b": "Lymphfistel",
+      "k": "befund",
+      "r": [
+        "nachsorge"
+      ],
+      "u": [],
+      "q": [
+        "dc_lymphfistel"
+      ]
+    },
+    {
+      "b": "Matting",
+      "k": "befund",
+      "r": [
+        "nachsorge"
+      ],
+      "u": [],
+      "q": [
+        "dc_matting"
+      ]
+    },
+    {
+      "b": "Hyperpigmentierung nach Sklerotherapie",
+      "k": "befund",
+      "r": [
+        "nachsorge"
+      ],
+      "u": [],
+      "q": [
+        "dc_sklerotherapie"
+      ]
+    },
+    {
+      "b": "Rezidivvarikose",
+      "k": "erkrankung",
+      "r": [
+        "nachsorge",
+        "venen"
+      ],
+      "u": [
+        "Wiederauftreten von Krampfadern",
+        "Rezidiv"
+      ],
+      "a": [
+        "REVAS"
+      ],
+      "q": [
+        "pi_internistenimnetz_4363b3"
+      ]
+    },
+    {
+      "b": "Neovaskularisation",
+      "k": "befund",
+      "r": [
+        "nachsorge"
+      ],
+      "u": [],
+      "q": [
+        "dc_neovaskularisation"
+      ]
+    },
+    {
+      "b": "Parästhesie",
+      "k": "symptom",
+      "r": [
+        "nachsorge"
+      ],
+      "u": [
+        "Kribbeln",
+        "Taubheitsgefühl"
+      ],
+      "q": [
+        "dc_parästhesie"
+      ]
+    },
+    {
+      "b": "Heparin",
+      "k": "medikament",
+      "r": [
+        "med",
+        "thrombose"
+      ],
+      "u": [
+        "Thrombosespritze"
+      ],
+      "q": [
+        "dc_heparin",
+        "wp_heparin"
+      ]
+    },
+    {
+      "b": "Niedermolekulares Heparin",
+      "k": "medikament",
+      "r": [
+        "med",
+        "thrombose"
+      ],
+      "u": [
+        "Thrombosespritze",
+        "Bauchspritze"
+      ],
+      "a": [
+        "NMH"
+      ],
+      "q": [
+        "dc_niedermolekulares_heparin"
+      ]
+    },
+    {
+      "b": "Enoxaparin",
+      "k": "medikament",
+      "r": [
+        "med",
+        "thrombose"
+      ],
+      "u": [
+        "Clexane"
+      ],
+      "q": [
+        "dc_enoxaparin",
+        "wp_enoxaparinnatrium"
+      ]
+    },
+    {
+      "b": "Dalteparin",
+      "k": "medikament",
+      "r": [
+        "med",
+        "thrombose"
+      ],
+      "u": [
+        "Fragmin"
+      ],
+      "q": [
+        "dc_dalteparin",
+        "wp_dalteparin"
+      ]
+    },
+    {
+      "b": "Tinzaparin",
+      "k": "medikament",
+      "r": [
+        "med",
+        "thrombose"
+      ],
+      "u": [
+        "innohep"
+      ],
+      "q": [
+        "dc_tinzaparin",
+        "wp_tinzaparin"
+      ]
+    },
+    {
+      "b": "Certoparin",
+      "k": "medikament",
+      "r": [
+        "med",
+        "thrombose"
+      ],
+      "u": [
+        "Mono-Embolex"
+      ],
+      "q": [
+        "dc_certoparin",
+        "wp_certoparin"
+      ]
+    },
+    {
+      "b": "Nadroparin",
+      "k": "medikament",
+      "r": [
+        "med",
+        "thrombose"
+      ],
+      "u": [
+        "Fraxiparin"
+      ],
+      "q": [
+        "dc_nadroparin",
+        "wp_nadroparin"
+      ]
+    },
+    {
+      "b": "Fondaparinux",
+      "k": "medikament",
+      "r": [
+        "med",
+        "thrombose"
+      ],
+      "u": [
+        "Arixtra"
+      ],
+      "q": [
+        "dc_fondaparinux",
+        "wp_fondaparinux"
+      ]
+    },
+    {
+      "b": "Direkte orale Antikoagulanzien",
+      "k": "medikament",
+      "r": [
+        "med",
+        "thrombose"
+      ],
+      "u": [
+        "NOAK",
+        "DOAK"
+      ],
+      "a": [
+        "NOAK",
+        "DOAK"
+      ],
+      "q": [
+        "dc_direkte_orale_antikoagulanzien"
+      ]
+    },
+    {
+      "b": "Rivaroxaban",
+      "k": "medikament",
+      "r": [
+        "med",
+        "thrombose"
+      ],
+      "u": [
+        "Xarelto"
+      ],
+      "q": [
+        "dc_rivaroxaban",
+        "wp_rivaroxaban"
+      ]
+    },
+    {
+      "b": "Apixaban",
+      "k": "medikament",
+      "r": [
+        "med",
+        "thrombose"
+      ],
+      "u": [
+        "Eliquis"
+      ],
+      "q": [
+        "dc_apixaban",
+        "wp_apixaban"
+      ]
+    },
+    {
+      "b": "Edoxaban",
+      "k": "medikament",
+      "r": [
+        "med",
+        "thrombose"
+      ],
+      "u": [
+        "Lixiana"
+      ],
+      "q": [
+        "dc_edoxaban",
+        "wp_edoxaban"
+      ]
+    },
+    {
+      "b": "Dabigatran",
+      "k": "medikament",
+      "r": [
+        "med",
+        "thrombose"
+      ],
+      "u": [
+        "Pradaxa"
+      ],
+      "q": [
+        "dc_dabigatran",
+        "wp_dabigatranetexilat"
+      ]
+    },
+    {
+      "b": "Phenprocoumon",
+      "k": "medikament",
+      "r": [
+        "med",
+        "thrombose"
+      ],
+      "u": [
+        "Blutverdünner",
+        "Marcumar",
+        "Falithrom"
+      ],
+      "q": [
+        "dc_phenprocoumon",
+        "wp_phenprocoumon",
+        "pi_herzstiftung_9bedc2"
+      ]
+    },
+    {
+      "b": "INR",
+      "k": "diagnostik",
+      "r": [
+        "med",
+        "thrombose"
+      ],
+      "u": [
+        "Quick-Wert",
+        "Gerinnungswert",
+        "Quick"
+      ],
+      "a": [
+        "INR"
+      ],
+      "q": [
+        "dc_international_normalized_ratio",
+        "pi_herzstiftung_1ed260"
+      ]
+    },
+    {
+      "b": "Acetylsalicylsäure",
+      "k": "medikament",
+      "r": [
+        "med",
+        "arterien"
+      ],
+      "u": [
+        "ASS",
+        "Blutverdünner",
+        "Aspirin"
+      ],
+      "a": [
+        "ASS"
+      ],
+      "q": [
+        "dc_acetylsalicylsäure",
+        "wp_acetylsalicylsäure"
+      ]
+    },
+    {
+      "b": "Clopidogrel",
+      "k": "medikament",
+      "r": [
+        "med",
+        "arterien"
+      ],
+      "u": [
+        "Plavix",
+        "Iscover"
+      ],
+      "q": [
+        "dc_clopidogrel",
+        "wp_clopidogrel"
+      ]
+    },
+    {
+      "b": "Cilostazol",
+      "k": "medikament",
+      "r": [
+        "med",
+        "arterien"
+      ],
+      "u": [
+        "Pletal"
+      ],
+      "q": [
+        "dc_cilostazol",
+        "wp_cilostazol"
+      ]
+    },
+    {
+      "b": "Naftidrofuryl",
+      "k": "medikament",
+      "r": [
+        "med",
+        "arterien"
+      ],
+      "u": [
+        "Dusodril"
+      ],
+      "q": [
+        "dc_naftidrofuryl",
+        "wp_naftidrofuryl"
+      ]
+    },
+    {
+      "b": "Pentoxifyllin",
+      "k": "medikament",
+      "r": [
+        "med",
+        "arterien"
+      ],
+      "u": [
+        "Trental"
+      ],
+      "q": [
+        "dc_pentoxifyllin",
+        "wp_pentoxifyllin"
+      ]
+    },
+    {
+      "b": "Iloprost",
+      "k": "medikament",
+      "r": [
+        "med",
+        "arterien"
+      ],
+      "u": [
+        "Ilomedin"
+      ],
+      "q": [
+        "dc_iloprost",
+        "wp_prostacyclin"
+      ]
+    },
+    {
+      "b": "Alprostadil",
+      "k": "medikament",
+      "r": [
+        "med",
+        "arterien"
+      ],
+      "u": [
+        "Prostaglandin",
+        "Prostavasin"
+      ],
+      "q": [
+        "dc_alprostadil",
+        "wp_prostaglandin_e1"
+      ]
+    },
+    {
+      "b": "Statine",
+      "k": "medikament",
+      "r": [
+        "med",
+        "arterien"
+      ],
+      "u": [
+        "Cholesterinsenker",
+        "Statin"
+      ],
+      "q": [
+        "dc_statin"
+      ]
+    },
+    {
+      "b": "Atorvastatin",
+      "k": "medikament",
+      "r": [
+        "med",
+        "arterien"
+      ],
+      "u": [
+        "Sortis"
+      ],
+      "q": [
+        "dc_atorvastatin",
+        "wp_atorvastatin"
+      ]
+    },
+    {
+      "b": "Simvastatin",
+      "k": "medikament",
+      "r": [
+        "med",
+        "arterien"
+      ],
+      "u": [
+        "Zocor"
+      ],
+      "q": [
+        "dc_simvastatin",
+        "wp_simvastatin"
+      ]
+    },
+    {
+      "b": "Polidocanol",
+      "k": "medikament",
+      "r": [
+        "med",
+        "interv"
+      ],
+      "u": [
+        "Verödungsmittel",
+        "Aethoxysklerol"
+      ],
+      "q": [
+        "dc_polidocanol",
+        "wp_macrogollaurylether",
+        "pi_phlebology_55e2c7"
+      ]
+    },
+    {
+      "b": "Heparin-Salbe",
+      "k": "medikament",
+      "r": [
+        "med",
+        "venen"
+      ],
+      "u": [
+        "Heparinsalbe",
+        "Heparingel",
+        "Thrombareduct"
+      ],
+      "q": [
+        "dc_heparin",
+        "wp_heparin"
+      ]
+    },
+    {
+      "b": "Rosskastaniensamenextrakt",
+      "k": "medikament",
+      "r": [
+        "med",
+        "venen"
+      ],
+      "u": [
+        "Rosskastanie",
+        "Venostasin"
+      ],
+      "q": [
+        "wp_gewöhnliche_rosskastanie"
+      ]
+    },
+    {
+      "b": "Rotes Weinlaub",
+      "k": "medikament",
+      "r": [
+        "med",
+        "venen"
+      ],
+      "u": [
+        "rotes Weinlaub"
+      ],
+      "q": [
+        "pi_internistenimnetz_03dbe5"
+      ]
+    },
+    {
+      "b": "Zustand nach",
+      "k": "abkuerzung",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "Z. n."
+      ],
+      "a": [
+        "Z.n."
+      ],
+      "q": [
+        "dc_zustand_nach"
+      ]
+    },
+    {
+      "b": "Verdacht auf",
+      "k": "abkuerzung",
+      "r": [
+        "allg"
+      ],
+      "u": [],
+      "a": [
+        "V.a."
+      ],
+      "q": [
+        "dc_verdacht_auf"
+      ]
+    },
+    {
+      "b": "Ohne Befund",
+      "k": "abkuerzung",
+      "r": [
+        "allg"
+      ],
+      "u": [],
+      "a": [
+        "o.B."
+      ],
+      "q": [
+        "dc_ohne_befund"
+      ]
+    },
+    {
+      "b": "Vena cava inferior",
+      "k": "anatomie",
+      "r": [
+        "venen",
+        "thrombose"
+      ],
+      "u": [
+        "untere Hohlvene"
+      ],
+      "a": [
+        "VCI"
+      ],
+      "q": [
+        "dc_vena_cava_inferior"
+      ]
+    },
+    {
+      "b": "Vena iliaca communis",
+      "k": "anatomie",
+      "r": [
+        "venen",
+        "thrombose"
+      ],
+      "u": [
+        "Beckenvene"
+      ],
+      "q": [
+        "dc_vena_iliaca_communis"
+      ]
+    },
+    {
+      "b": "Arteria brachialis",
+      "k": "anatomie",
+      "r": [
+        "arterien"
+      ],
+      "u": [
+        "Oberarmarterie"
+      ],
+      "q": [
+        "dc_arteria_brachialis"
+      ]
+    },
+    {
+      "b": "Arteria radialis",
+      "k": "anatomie",
+      "r": [
+        "arterien"
+      ],
+      "u": [
+        "Speichenarterie",
+        "Puls am Handgelenk"
+      ],
+      "q": [
+        "dc_arteria_radialis"
+      ]
+    },
+    {
+      "b": "Arteria renalis",
+      "k": "anatomie",
+      "r": [
+        "arterien"
+      ],
+      "u": [
+        "Nierenarterie"
+      ],
+      "q": [
+        "dc_arteria_renalis"
+      ]
+    },
+    {
+      "b": "Aortenbogen",
+      "k": "anatomie",
+      "r": [
+        "aneurysma",
+        "carotis"
+      ],
+      "u": [],
+      "q": [
+        "dc_aortenbogen"
+      ]
+    },
+    {
+      "b": "Endothel",
+      "k": "anatomie",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "Gefäßinnenwand"
+      ],
+      "q": [
+        "dc_endothel",
+        "pi_internistenimnetz_7c461d"
+      ]
+    },
+    {
+      "b": "Gefäßwand",
+      "k": "anatomie",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "Intima",
+        "Media",
+        "Adventitia"
+      ],
+      "q": [
+        "dc_gefäßwand"
+      ]
+    },
+    {
+      "b": "Hämostase",
+      "k": "physiologie",
+      "r": [
+        "thrombose"
+      ],
+      "u": [
+        "Blutstillung"
+      ],
+      "q": [
+        "dc_hämostase"
+      ]
+    },
+    {
+      "b": "Gerinnungsfaktor",
+      "k": "physiologie",
+      "r": [
+        "thrombose"
+      ],
+      "u": [
+        "Gerinnungsfaktoren"
+      ],
+      "q": [
+        "dc_gerinnungsfaktor"
+      ]
+    },
+    {
+      "b": "Thrombus",
+      "k": "befund",
+      "r": [
+        "thrombose"
+      ],
+      "u": [
+        "Blutgerinnsel",
+        "Gerinnsel"
+      ],
+      "q": [
+        "dc_thrombus"
+      ]
+    },
+    {
+      "b": "Embolie",
+      "k": "erkrankung",
+      "r": [
+        "arterien",
+        "thrombose"
+      ],
+      "u": [],
+      "q": [
+        "dc_embolie"
+      ]
+    },
+    {
+      "b": "May-Thurner-Syndrom",
+      "k": "erkrankung",
+      "r": [
+        "thrombose"
+      ],
+      "u": [
+        "Beckenvenensporn",
+        "Cockett-Syndrom"
+      ],
+      "q": [
+        "dc_maythurnersyndrom"
+      ]
+    },
+    {
+      "b": "Thoracic-outlet-Syndrom",
+      "k": "erkrankung",
+      "r": [
+        "arterien",
+        "venen"
+      ],
+      "u": [],
+      "a": [
+        "TOS"
+      ],
+      "q": [
+        "dc_thoracicoutletsyndrom"
+      ]
+    },
+    {
+      "b": "Heparininduzierte Thrombozytopenie",
+      "k": "erkrankung",
+      "r": [
+        "thrombose",
+        "med"
+      ],
+      "u": [],
+      "a": [
+        "HIT"
+      ],
+      "q": [
+        "dc_heparininduzierte_thrombozytopenie"
+      ]
+    },
+    {
+      "b": "Vena-cava-Filter",
+      "k": "instrument",
+      "r": [
+        "thrombose"
+      ],
+      "u": [
+        "Cava-Filter",
+        "Kavafilter"
+      ],
+      "q": [
+        "dc_venacavafilter"
+      ]
+    },
+    {
+      "b": "Thrombolyse",
+      "k": "behandlung",
+      "r": [
+        "thrombose",
+        "interv"
+      ],
+      "u": [
+        "Lyse",
+        "Lysetherapie"
+      ],
+      "q": [
+        "dc_thrombolyse"
+      ]
+    },
+    {
+      "b": "Akrozyanose",
+      "k": "befund",
+      "r": [
+        "arterien"
+      ],
+      "u": [
+        "blaue Hände"
+      ],
+      "q": [
+        "dc_akrozyanose"
+      ]
+    },
+    {
+      "b": "Livedo reticularis",
+      "k": "befund",
+      "r": [
+        "arterien"
+      ],
+      "u": [],
+      "q": [
+        "dc_livedo_reticularis"
+      ]
+    },
+    {
+      "b": "Erythromelalgie",
+      "k": "erkrankung",
+      "r": [
+        "arterien"
+      ],
+      "u": [],
+      "q": [
+        "dc_erythromelalgie"
+      ]
+    },
+    {
+      "b": "Lymphozele",
+      "k": "befund",
+      "r": [
+        "nachsorge",
+        "lymph"
+      ],
+      "u": [],
+      "q": [
+        "dc_lymphozele"
+      ]
+    },
+    {
+      "b": "Phlebödem",
+      "k": "erkrankung",
+      "r": [
+        "venen",
+        "lymph"
+      ],
+      "u": [],
+      "q": [
+        "dc_phlebödem"
+      ]
+    },
+    {
+      "b": "Lipolymphödem",
+      "k": "erkrankung",
+      "r": [
+        "lymph"
+      ],
+      "u": [],
+      "q": [
+        "dc_lipolymphödem"
+      ]
+    },
+    {
+      "b": "Elephantiasis",
+      "k": "erkrankung",
+      "r": [
+        "lymph"
+      ],
+      "u": [],
+      "q": [
+        "dc_elephantiasis"
+      ]
+    },
+    {
+      "b": "Wundabstrich",
+      "k": "diagnostik",
+      "r": [
+        "wunde"
+      ],
+      "u": [
+        "Abstrich"
+      ],
+      "q": [
+        "dc_wundabstrich"
+      ]
+    },
+    {
+      "b": "Madentherapie",
+      "k": "behandlung",
+      "r": [
+        "wunde"
+      ],
+      "u": [
+        "Biochirurgie",
+        "Maden"
+      ],
+      "q": [
+        "dc_madentherapie"
+      ]
+    },
+    {
+      "b": "Zinkleimverband",
+      "k": "behandlung",
+      "r": [
+        "wunde",
+        "venen"
+      ],
+      "u": [
+        "Zinkleim"
+      ],
+      "q": [
+        "pi_internistenimnetz_03dbe5"
+      ]
+    },
+    {
+      "b": "Medizinischer Thromboseprophylaxestrumpf",
+      "k": "material",
+      "r": [
+        "thrombose",
+        "nachsorge"
+      ],
+      "u": [
+        "Antithrombosestrumpf",
+        "Thrombosestrümpfe"
+      ],
+      "a": [
+        "MTPS"
+      ],
+      "q": [
+        "dc_medizinischer_thromboseprophylaxestrumpf"
+      ]
+    },
+    {
+      "b": "Dialyseshunt",
+      "k": "behandlung",
+      "r": [
+        "arterien",
+        "interv"
+      ],
+      "u": [
+        "Shunt",
+        "Cimino-Shunt"
+      ],
+      "q": [
+        "dc_dialyseshunt"
+      ]
+    },
+    {
+      "b": "Arteriovenöse Fistel",
+      "k": "erkrankung",
+      "r": [
+        "arterien"
+      ],
+      "u": [
+        "AV-Fistel"
+      ],
+      "q": [
+        "dc_arteriovenöse_fistel"
+      ]
+    },
+    {
+      "b": "Takayasu-Arteriitis",
+      "k": "erkrankung",
+      "r": [
+        "arterien"
+      ],
+      "u": [],
+      "q": [
+        "dc_takayasuarteriitis"
+      ]
+    },
+    {
+      "b": "Klippel-Trénaunay-Syndrom",
+      "k": "erkrankung",
+      "r": [
+        "venen"
+      ],
+      "u": [],
+      "q": [
+        "dc_klippeltrnaunaysyndrom"
+      ]
+    },
+    {
+      "b": "Kompartmentsyndrom",
+      "k": "erkrankung",
+      "r": [
+        "nachsorge",
+        "arterien"
+      ],
+      "u": [
+        "Logensyndrom"
+      ],
+      "q": [
+        "dc_kompartmentsyndrom"
+      ]
+    },
+    {
+      "b": "Argatroban",
+      "k": "medikament",
+      "r": [
+        "med",
+        "thrombose"
+      ],
+      "u": [
+        "Argatra"
+      ],
+      "q": [
+        "dc_argatroban",
+        "wp_argatroban"
+      ]
+    },
+    {
+      "b": "Ezetimib",
+      "k": "medikament",
+      "r": [
+        "med",
+        "arterien"
+      ],
+      "u": [
+        "Ezetrol"
+      ],
+      "q": [
+        "dc_ezetimib",
+        "wp_ezetimib"
+      ]
+    },
+    {
+      "b": "Arterielle Hypertonie",
+      "k": "erkrankung",
+      "r": [
+        "allg",
+        "arterien"
+      ],
+      "u": [
+        "Bluthochdruck",
+        "hoher Blutdruck"
+      ],
+      "q": [
+        "dc_arterielle_hypertonie",
+        "pi_herzstiftung_a1fac9"
+      ]
+    },
+    {
+      "b": "Diabetes mellitus",
+      "k": "erkrankung",
+      "r": [
+        "allg",
+        "arterien"
+      ],
+      "u": [
+        "Zucker",
+        "Zuckerkrankheit"
+      ],
+      "a": [
+        "DM"
+      ],
+      "q": [
+        "dc_diabetes_mellitus"
+      ]
+    },
+    {
+      "b": "Nikotinabusus",
+      "k": "erkrankung",
+      "r": [
+        "allg",
+        "arterien"
+      ],
+      "u": [
+        "Rauchen",
+        "Raucher"
+      ],
+      "q": [
+        "dc_nikotinabusus",
+        "pi_herzstiftung_47e2a1"
+      ]
+    },
+    {
+      "b": "Hypercholesterinämie",
+      "k": "erkrankung",
+      "r": [
+        "allg",
+        "arterien"
+      ],
+      "u": [
+        "hohes Cholesterin"
+      ],
+      "q": [
+        "dc_hypercholesterinämie",
+        "pi_herzstiftung_d723b0"
+      ]
+    }
+  ],
+  "praxissprache": {
+    "hinweis": "Wie in angiologischen und phlebologischen Praxen gesprochen wird: Gefäße mit Kürzel („VSM“, „VSP“, „AFS“), Stadien mit Klassifikation („Fontaine zwei b“, „C3“ nach CEAP, „Hach drei“), Untersuchungen als Kürzel („FKDS“, „ABI“, „KUS“).",
+    "regeln": [
+      "Venen-Kürzel: „VSM“ = Vena saphena magna (große Rosenvene), „VSP“ = Vena saphena parva (kleine Rosenvene), „Krosse“/„Crosse“ = Mündung in die tiefe Vene, „Perforans“ = Verbindungsvene.",
+      "Arterien-Kürzel: „AFC“ (A. femoralis communis), „AFS“ (A. femoralis superficialis), „AP“ (A. poplitea), „ACI/ACE/ACC“ (A. carotis interna/externa/communis).",
+      "Klassifikationen werden als Zahl gesprochen: „Hach zwei“ (Stammvarikose bis unterhalb des Knies), „CEAP C3“ (Ödem), „Fontaine zwei b“ (Gehstrecke unter 200 m), „Rutherford drei“.",
+      "Untersuchungen: „FKDS“/„Duplex“ (farbkodierte Duplexsonografie), „KUS“ (Kompressionsultraschall), „ABI“ (Knöchel-Arm-Index), „LRR“ (Lichtreflexionsrheografie).",
+      "Kompression: „KKL zwei“ = Kompressionsklasse 2; „MKS“ = medizinischer Kompressionsstrumpf; „flachgestrickt“ vs. „rundgestrickt“.",
+      "Antikoagulanzien: „NMH“ (niedermolekulares Heparin, „Thrombosespritze“), „NOAK/DOAK“, „Marcumar“ für Phenprocoumon."
+    ],
+    "pruefaelle": [
+      {
+        "gesagt": "FKDS: Stammvarikose der VSM Hach drei, Krosse insuffizient",
+        "gemeint": "Farbkodierte Duplexsonografie: Stammvarikose der Vena saphena magna Stadium III nach Hach, Mündungsklappe (Krosse) undicht"
+      },
+      {
+        "gesagt": "CEAP C4a, Kompression KKL zwei verordnen",
+        "gemeint": "Klinisches Stadium C4a nach CEAP (Hautveränderungen); Verordnung von Kompressionsstrümpfen der Klasse 2"
+      },
+      {
+        "gesagt": "ABI rechts null komma sechs, Fontaine zwei b",
+        "gemeint": "Knöchel-Arm-Index rechts 0,6; pAVK Stadium IIb nach Fontaine (Gehstrecke unter 200 Meter)"
+      },
+      {
+        "gesagt": "KUS: TVT der V. poplitea links, Start mit Xarelto",
+        "gemeint": "Kompressionsultraschall: tiefe Beinvenenthrombose der linken Kniekehlenvene; Beginn der Antikoagulation mit Rivaroxaban"
+      },
+      {
+        "gesagt": "OVT am Unterschenkel, Abstand zur Krosse mehr als drei Zentimeter",
+        "gemeint": "Oberflächliche Venenthrombose am Unterschenkel, mehr als 3 cm von der Mündung entfernt"
+      },
+      {
+        "gesagt": "ACI-Stenose rechts siebzig Prozent nach NASCET",
+        "gemeint": "Verengung der rechten inneren Halsschlagader um 70 % (Messung nach NASCET)"
+      },
+      {
+        "gesagt": "BAA viereinhalb Zentimeter, Kontrolle in einem Jahr",
+        "gemeint": "Bauchaortenaneurysma mit 4,5 cm Durchmesser, Verlaufskontrolle in einem Jahr"
+      },
+      {
+        "gesagt": "Schaum mit Aethoxysklerol an den Seitenästen",
+        "gemeint": "Schaumsklerosierung der Seitenastvarizen mit Polidocanol"
+      },
+      {
+        "gesagt": "EVLA der VSM geplant, danach Miniphlebektomie",
+        "gemeint": "Endovenöse Laserablation der großen Rosenvene, anschließend Entfernung von Seitenästen über kleine Schnitte"
+      },
+      {
+        "gesagt": "Ulcus cruris venosum, Fibrinbeläge, Kompressionsverband, VW zweimal die Woche",
+        "gemeint": "Venöses Unterschenkelgeschwür mit Fibrinbelägen; Kompressionsverband; Verbandswechsel zweimal pro Woche"
+      },
+      {
+        "gesagt": "Stemmer positiv, Lymphödem Stadium zwei, MLD und flachgestrickt",
+        "gemeint": "Positives Stemmer-Zeichen, Lymphödem Stadium II; manuelle Lymphdrainage und flachgestrickte Kompressionsversorgung"
+      },
+      {
+        "gesagt": "Post-PTA AFS, Pulse tastbar, Wunde reizlos",
+        "gemeint": "Nach Ballondilatation der oberflächlichen Oberschenkelarterie: Fußpulse tastbar, Wunde ohne Entzündungszeichen"
+      }
+    ]
+  }
+}

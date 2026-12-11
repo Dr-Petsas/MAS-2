@@ -1,0 +1,6487 @@
+{
+  "specialtyKey": "diabetologie-endokrinologie",
+  "specialtyNameDe": "Diabetologie / Endokrinologie",
+  "version": 1,
+  "stand": "2026-12-09",
+  "hinweis": "Erster Stand. Einträge aus den genannten Quellen zusammengestellt (Fachbegriffe und Handelsnamen gegen DocCheck Flexikon bzw. die genannten Fachquellen geprüft); fachliche Durchsicht durch eine Ärztin/einen Arzt steht aus. Keine Dosierungen, keine Gebühren, keine Abrechnungsziffern.",
+  "quellen": {
+    "katalog": {
+      "titel": "Pickadoc Fachkatalog Diabetologie / Endokrinologie (Besuchsgründe)",
+      "url": "docgendaweb/functions/src/data/landingpages-catalog/diabetologie-endokrinologie.json"
+    },
+    "agp": {
+      "titel": "DDG/AGDT, Stellungnahme CGM-Parameter (Time in Range, AGP, GMI)",
+      "url": "https://www.ddg.info/fileadmin/user_upload/AGDT_Stellungnahme_CGM-Parameter_V220825.pdf"
+    },
+    "awmf_adip": {
+      "titel": "AWMF 050-001, S3-Leitlinie Prävention und Therapie der Adipositas (2024)",
+      "url": "https://register.awmf.org/assets/guidelines/050-001l_S3_Praevention-Therapie-Adipositas_2024-10.pdf"
+    },
+    "ddg_berater": {
+      "titel": "DDG, Porträt Diabetesberaterin",
+      "url": "https://ddg.info/fileadmin/user_upload/Portraet_Diabetesberaterin.pdf"
+    },
+    "ddg_schulung": {
+      "titel": "Techniker Krankenkasse, Diabetikerschulung",
+      "url": "https://www.tk.de/techniker/gesundheit-und-medizin/behandlungen-und-medizin/diabetes/diabetikerschulung-2013650"
+    },
+    "dsch_aid": {
+      "titel": "diabetesschweiz, Übersichtstabelle AID-Systeme (Stand 02/2026)",
+      "url": "https://www.diabetesschweiz.ch/fileadmin/user_upload/01_Betroffene_und_Angehoerige/Services/Technische_Hilfsmittel/AID_DE_01_2026.pdf"
+    },
+    "dsch_cgm": {
+      "titel": "diabetesschweiz, Übersichtstabelle Glukosesensoren-Systeme (Stand 02/2026)",
+      "url": "https://www.diabetesschweiz.ch/fileadmin/user_upload/01_Betroffene_und_Angehoerige/Services/Technische_Hilfsmittel/CGM_Systeme_DE_01_2026.pdf"
+    },
+    "dsch_pumpen": {
+      "titel": "diabetesschweiz, Übersichtstabelle Insulinpumpen (Stand 02/2026)",
+      "url": "https://www.diabetesschweiz.ch/fileadmin/user_upload/01_Betroffene_und_Angehoerige/Services/Technische_Hilfsmittel/Insulinpumpen_DE_02_2026.pdf"
+    },
+    "dvo": {
+      "titel": "DVO, Leitlinie Osteoporose 2023, Kurzfassung",
+      "url": "https://leitlinien.dv-osteologie.org/wp-content/uploads/2024/04/Kurzfassung-Leitlinie-DVO-2023-V2.2.pdf"
+    },
+    "ema_suliqua": {
+      "titel": "EMA, Suliqua (Insulin glargin/Lixisenatid), EPAR",
+      "url": "https://www.ema.europa.eu/de/medicines/human/EPAR/suliqua"
+    },
+    "eversense": {
+      "titel": "Senseonics, Eversense CGM Deutschland",
+      "url": "https://www.eversensecgm.de/"
+    },
+    "kbv_dmp": {
+      "titel": "KBV, Disease-Management-Programme (DMP)",
+      "url": "https://www.kbv.de/praxis/patientenversorgung/dmp"
+    },
+    "msd_mronj": {
+      "titel": "MSD Manual Profi, Medikamentenbedingte Osteonekrose des Kiefers (MRONJ)",
+      "url": "https://www.msdmanuals.com/de/profi/zahn-mund-kieferkrankheiten/zahn%C3%A4rztliche-notf%C3%A4lle/medikamentenbedingte-osteonekrose-des-kiefers-mronj"
+    },
+    "nvl_dm2": {
+      "titel": "AWMF nvl-001, Nationale VersorgungsLeitlinie Typ-2-Diabetes (2026)",
+      "url": "https://register.awmf.org/assets/guidelines/nvl-001l_S3_Typ-2-Diabetes_2026-02.pdf"
+    },
+    "wp_alendronsaeure": {
+      "titel": "Wikipedia (de), Alendronsäure (Handelsnamen)",
+      "url": "https://de.wikipedia.org/wiki/Alendrons%C3%A4ure"
+    },
+    "wp_glucagon": {
+      "titel": "Wikipedia (de), Glucagon (Handelsnamen)",
+      "url": "https://de.wikipedia.org/wiki/Glucagon"
+    },
+    "wp_humaninsulin": {
+      "titel": "Wikipedia (de), Humaninsulin (Handelsnamen)",
+      "url": "https://de.wikipedia.org/wiki/Humaninsulin"
+    },
+    "wp_hydrocortison": {
+      "titel": "Wikipedia (de), Hydrocortison (Handelsnamen)",
+      "url": "https://de.wikipedia.org/wiki/Hydrocortison"
+    },
+    "wp_insulin_lispro": {
+      "titel": "Wikipedia (de), Insulin lispro (Handelsnamen)",
+      "url": "https://de.wikipedia.org/wiki/Insulin_lispro"
+    },
+    "wp_levothyroxin": {
+      "titel": "Wikipedia (de), Levothyroxin (Handelsnamen)",
+      "url": "https://de.wikipedia.org/wiki/Levothyroxin"
+    },
+    "wp_liothyronin": {
+      "titel": "Wikipedia (de), Liothyronin (Handelsnamen)",
+      "url": "https://de.wikipedia.org/wiki/Liothyronin"
+    },
+    "wp_liraglutid": {
+      "titel": "Wikipedia (de), Liraglutid (Handelsnamen)",
+      "url": "https://de.wikipedia.org/wiki/Liraglutid"
+    },
+    "wp_lixisenatid": {
+      "titel": "Wikipedia (de), Lixisenatid (Handelsnamen)",
+      "url": "https://de.wikipedia.org/wiki/Lixisenatid"
+    },
+    "wp_metformin": {
+      "titel": "Wikipedia (de), Metformin (Handelsnamen)",
+      "url": "https://de.wikipedia.org/wiki/Metformin"
+    },
+    "wp_orlistat": {
+      "titel": "Wikipedia (de), Orlistat (Handelsnamen)",
+      "url": "https://de.wikipedia.org/wiki/Orlistat"
+    },
+    "wp_raloxifen": {
+      "titel": "Wikipedia (de), Raloxifen (Handelsnamen)",
+      "url": "https://de.wikipedia.org/wiki/Raloxifen"
+    },
+    "wp_risedronsaeure": {
+      "titel": "Wikipedia (de), Risedronsäure (Handelsnamen)",
+      "url": "https://de.wikipedia.org/wiki/Risedrons%C3%A4ure"
+    },
+    "wp_saxagliptin": {
+      "titel": "Wikipedia (de), Saxagliptin (Handelsnamen)",
+      "url": "https://de.wikipedia.org/wiki/Saxagliptin"
+    },
+    "wp_testosteron": {
+      "titel": "Wikipedia (de), Testosteron (Handelsnamen)",
+      "url": "https://de.wikipedia.org/wiki/Testosteron"
+    },
+    "wp_vildagliptin": {
+      "titel": "Wikipedia (de), Vildagliptin (Handelsnamen)",
+      "url": "https://de.wikipedia.org/wiki/Vildagliptin"
+    },
+    "dc_acarbose": {
+      "titel": "DocCheck Flexikon, Acarbose",
+      "url": "https://flexikon.doccheck.com/de/Acarbose"
+    },
+    "dc_acth": {
+      "titel": "DocCheck Flexikon, ACTH",
+      "url": "https://flexikon.doccheck.com/de/ACTH"
+    },
+    "dc_acth_stimulationstest": {
+      "titel": "DocCheck Flexikon, ACTH-Stimulationstest",
+      "url": "https://flexikon.doccheck.com/de/ACTH-Stimulationstest"
+    },
+    "dc_adipositas": {
+      "titel": "DocCheck Flexikon, Adipositas",
+      "url": "https://flexikon.doccheck.com/de/Adipositas"
+    },
+    "dc_adipositas_permagna": {
+      "titel": "DocCheck Flexikon, Adipositas permagna",
+      "url": "https://flexikon.doccheck.com/de/Adipositas_permagna"
+    },
+    "dc_adrenogenitales_syndrom": {
+      "titel": "DocCheck Flexikon, Adrenogenitales Syndrom",
+      "url": "https://flexikon.doccheck.com/de/Adrenogenitales_Syndrom"
+    },
+    "dc_aid_system": {
+      "titel": "DocCheck Flexikon, AID-System",
+      "url": "https://flexikon.doccheck.com/de/AID-System"
+    },
+    "dc_akromegalie": {
+      "titel": "DocCheck Flexikon, Akromegalie",
+      "url": "https://flexikon.doccheck.com/de/Akromegalie"
+    },
+    "dc_albumin_kreatinin_quotient": {
+      "titel": "DocCheck Flexikon, Albumin-Kreatinin-Quotient",
+      "url": "https://flexikon.doccheck.com/de/Albumin-Kreatinin-Quotient"
+    },
+    "dc_aldosteron_renin_quotient": {
+      "titel": "DocCheck Flexikon, Aldosteron-Renin-Quotient",
+      "url": "https://flexikon.doccheck.com/de/Aldosteron-Renin-Quotient"
+    },
+    "dc_alendronsaeure": {
+      "titel": "DocCheck Flexikon, Alendronsäure",
+      "url": "https://flexikon.doccheck.com/de/Alendronsäure"
+    },
+    "dc_amenorrhoe": {
+      "titel": "DocCheck Flexikon, Amenorrhö",
+      "url": "https://flexikon.doccheck.com/de/Amenorrhö"
+    },
+    "dc_anti_mueller_hormon": {
+      "titel": "DocCheck Flexikon, Anti-Müller-Hormon",
+      "url": "https://flexikon.doccheck.com/de/Anti-Müller-Hormon"
+    },
+    "dc_anti_tpo": {
+      "titel": "DocCheck Flexikon, Anti-TPO",
+      "url": "https://flexikon.doccheck.com/de/Anti-TPO"
+    },
+    "dc_antithyreoglobulin": {
+      "titel": "DocCheck Flexikon, Antithyreoglobulin",
+      "url": "https://flexikon.doccheck.com/de/Antithyreoglobulin"
+    },
+    "dc_arterielle_hypertonie": {
+      "titel": "DocCheck Flexikon, Arterielle Hypertonie",
+      "url": "https://flexikon.doccheck.com/de/Arterielle_Hypertonie"
+    },
+    "dc_bariatrische_chirurgie": {
+      "titel": "DocCheck Flexikon, Bariatrische Chirurgie",
+      "url": "https://flexikon.doccheck.com/de/Bariatrische_Chirurgie"
+    },
+    "dc_basalrate": {
+      "titel": "DocCheck Flexikon, Basalrate",
+      "url": "https://flexikon.doccheck.com/de/Basalrate"
+    },
+    "dc_bauchumfang": {
+      "titel": "DocCheck Flexikon, Bauchumfang",
+      "url": "https://flexikon.doccheck.com/de/Bauchumfang"
+    },
+    "dc_binge_eating_stoerung": {
+      "titel": "DocCheck Flexikon, Binge-Eating-Störung",
+      "url": "https://flexikon.doccheck.com/de/Binge-Eating-Störung"
+    },
+    "dc_bioelektrische_impedanzanalyse": {
+      "titel": "DocCheck Flexikon, Bioelektrische Impedanzanalyse",
+      "url": "https://flexikon.doccheck.com/de/Bioelektrische_Impedanzanalyse"
+    },
+    "dc_bisphosphonat": {
+      "titel": "DocCheck Flexikon, Bisphosphonat",
+      "url": "https://flexikon.doccheck.com/de/Bisphosphonat"
+    },
+    "dc_blutzucker": {
+      "titel": "DocCheck Flexikon, Blutzucker",
+      "url": "https://flexikon.doccheck.com/de/Blutzucker"
+    },
+    "dc_blutzuckermessgeraet": {
+      "titel": "DocCheck Flexikon, Blutzuckermessgerät",
+      "url": "https://flexikon.doccheck.com/de/Blutzuckermessgerät"
+    },
+    "dc_body_mass_index": {
+      "titel": "DocCheck Flexikon, Body Mass Index",
+      "url": "https://flexikon.doccheck.com/de/Body_Mass_Index"
+    },
+    "dc_broteinheit": {
+      "titel": "DocCheck Flexikon, Broteinheit",
+      "url": "https://flexikon.doccheck.com/de/Broteinheit"
+    },
+    "dc_broteinheit_faktor": {
+      "titel": "DocCheck Flexikon, Broteinheit-Faktor",
+      "url": "https://flexikon.doccheck.com/de/Broteinheit-Faktor"
+    },
+    "dc_c_peptid": {
+      "titel": "DocCheck Flexikon, C-Peptid",
+      "url": "https://flexikon.doccheck.com/de/C-Peptid"
+    },
+    "dc_cabergolin": {
+      "titel": "DocCheck Flexikon, Cabergolin",
+      "url": "https://flexikon.doccheck.com/de/Cabergolin"
+    },
+    "dc_calciferol": {
+      "titel": "DocCheck Flexikon, Calciferol",
+      "url": "https://flexikon.doccheck.com/de/Calciferol"
+    },
+    "dc_calcitonin": {
+      "titel": "DocCheck Flexikon, Calcitonin",
+      "url": "https://flexikon.doccheck.com/de/Calcitonin"
+    },
+    "dc_calcium": {
+      "titel": "DocCheck Flexikon, Calcium",
+      "url": "https://flexikon.doccheck.com/de/Calcium"
+    },
+    "dc_carbimazol": {
+      "titel": "DocCheck Flexikon, Carbimazol",
+      "url": "https://flexikon.doccheck.com/de/Carbimazol"
+    },
+    "dc_charcot_fuss": {
+      "titel": "DocCheck Flexikon, Charcot-Fuß",
+      "url": "https://flexikon.doccheck.com/de/Charcot-Fuß"
+    },
+    "dc_cholecalciferol": {
+      "titel": "DocCheck Flexikon, Cholecalciferol",
+      "url": "https://flexikon.doccheck.com/de/Cholecalciferol"
+    },
+    "dc_coma_diabeticum": {
+      "titel": "DocCheck Flexikon, Coma diabeticum",
+      "url": "https://flexikon.doccheck.com/de/Coma_diabeticum"
+    },
+    "dc_cortisol": {
+      "titel": "DocCheck Flexikon, Cortisol",
+      "url": "https://flexikon.doccheck.com/de/Cortisol"
+    },
+    "dc_cushing_syndrom": {
+      "titel": "DocCheck Flexikon, Cushing-Syndrom",
+      "url": "https://flexikon.doccheck.com/de/Cushing-Syndrom"
+    },
+    "dc_dapagliflozin": {
+      "titel": "DocCheck Flexikon, Dapagliflozin",
+      "url": "https://flexikon.doccheck.com/de/Dapagliflozin"
+    },
+    "dc_dawn_phaenomen": {
+      "titel": "DocCheck Flexikon, Dawn-Phänomen",
+      "url": "https://flexikon.doccheck.com/de/Dawn-Phänomen"
+    },
+    "dc_dehydroepiandrosteron": {
+      "titel": "DocCheck Flexikon, Dehydroepiandrosteron",
+      "url": "https://flexikon.doccheck.com/de/Dehydroepiandrosteron"
+    },
+    "dc_denosumab": {
+      "titel": "DocCheck Flexikon, Denosumab",
+      "url": "https://flexikon.doccheck.com/de/Denosumab"
+    },
+    "dc_desmopressin": {
+      "titel": "DocCheck Flexikon, Desmopressin",
+      "url": "https://flexikon.doccheck.com/de/Desmopressin"
+    },
+    "dc_deutsche_diabetes_gesellschaft": {
+      "titel": "DocCheck Flexikon, Deutsche Diabetes Gesellschaft",
+      "url": "https://flexikon.doccheck.com/de/Deutsche_Diabetes_Gesellschaft"
+    },
+    "dc_dexamethason_kurztest": {
+      "titel": "DocCheck Flexikon, Dexamethason-Kurztest",
+      "url": "https://flexikon.doccheck.com/de/Dexamethason-Kurztest"
+    },
+    "dc_diabetes_insipidus": {
+      "titel": "DocCheck Flexikon, Diabetes insipidus",
+      "url": "https://flexikon.doccheck.com/de/Diabetes_insipidus"
+    },
+    "dc_diabetes_mellitus": {
+      "titel": "DocCheck Flexikon, Diabetes mellitus",
+      "url": "https://flexikon.doccheck.com/de/Diabetes_mellitus"
+    },
+    "dc_diabetes_mellitus_typ_1": {
+      "titel": "DocCheck Flexikon, Diabetes mellitus Typ 1",
+      "url": "https://flexikon.doccheck.com/de/Diabetes_mellitus_Typ_1"
+    },
+    "dc_diabetes_mellitus_typ_2": {
+      "titel": "DocCheck Flexikon, Diabetes mellitus Typ 2",
+      "url": "https://flexikon.doccheck.com/de/Diabetes_mellitus_Typ_2"
+    },
+    "dc_diabetesschulung": {
+      "titel": "DocCheck Flexikon, Diabetesschulung",
+      "url": "https://flexikon.doccheck.com/de/Diabetesschulung"
+    },
+    "dc_diabetische_ketoazidose": {
+      "titel": "DocCheck Flexikon, Diabetische Ketoazidose",
+      "url": "https://flexikon.doccheck.com/de/Diabetische_Ketoazidose"
+    },
+    "dc_diabetische_makulopathie": {
+      "titel": "DocCheck Flexikon, Diabetische Makulopathie",
+      "url": "https://flexikon.doccheck.com/de/Diabetische_Makulopathie"
+    },
+    "dc_diabetische_nephropathie": {
+      "titel": "DocCheck Flexikon, Diabetische Nephropathie",
+      "url": "https://flexikon.doccheck.com/de/Diabetische_Nephropathie"
+    },
+    "dc_diabetische_polyneuropathie": {
+      "titel": "DocCheck Flexikon, Diabetische Polyneuropathie",
+      "url": "https://flexikon.doccheck.com/de/Diabetische_Polyneuropathie"
+    },
+    "dc_diabetische_retinopathie": {
+      "titel": "DocCheck Flexikon, Diabetische Retinopathie",
+      "url": "https://flexikon.doccheck.com/de/Diabetische_Retinopathie"
+    },
+    "dc_diabetisches_fusssyndrom": {
+      "titel": "DocCheck Flexikon, Diabetisches Fußsyndrom",
+      "url": "https://flexikon.doccheck.com/de/Diabetisches_Fußsyndrom"
+    },
+    "dc_diabetisches_makulaoedem": {
+      "titel": "DocCheck Flexikon, Diabetisches Makulaödem",
+      "url": "https://flexikon.doccheck.com/de/Diabetisches_Makulaödem"
+    },
+    "dc_distale_radiusfraktur": {
+      "titel": "DocCheck Flexikon, Distale Radiusfraktur",
+      "url": "https://flexikon.doccheck.com/de/Distale_Radiusfraktur"
+    },
+    "dc_dpp_4_inhibitor": {
+      "titel": "DocCheck Flexikon, DPP-4-Inhibitor",
+      "url": "https://flexikon.doccheck.com/de/DPP-4-Inhibitor"
+    },
+    "dc_dulaglutid": {
+      "titel": "DocCheck Flexikon, Dulaglutid",
+      "url": "https://flexikon.doccheck.com/de/Dulaglutid"
+    },
+    "dc_durstversuch": {
+      "titel": "DocCheck Flexikon, Durstversuch",
+      "url": "https://flexikon.doccheck.com/de/Durstversuch"
+    },
+    "dc_echogenitaet": {
+      "titel": "DocCheck Flexikon, Echogenität",
+      "url": "https://flexikon.doccheck.com/de/Echogenität"
+    },
+    "dc_empagliflozin": {
+      "titel": "DocCheck Flexikon, Empagliflozin",
+      "url": "https://flexikon.doccheck.com/de/Empagliflozin"
+    },
+    "dc_endokrine_orbitopathie": {
+      "titel": "DocCheck Flexikon, Endokrine Orbitopathie",
+      "url": "https://flexikon.doccheck.com/de/Endokrine_Orbitopathie"
+    },
+    "dc_erektile_dysfunktion": {
+      "titel": "DocCheck Flexikon, Erektile Dysfunktion",
+      "url": "https://flexikon.doccheck.com/de/Erektile_Dysfunktion"
+    },
+    "dc_ernaehrungsberatung": {
+      "titel": "DocCheck Flexikon, Ernährungsberatung",
+      "url": "https://flexikon.doccheck.com/de/Ernährungsberatung"
+    },
+    "dc_ertugliflozin": {
+      "titel": "DocCheck Flexikon, Ertugliflozin",
+      "url": "https://flexikon.doccheck.com/de/Ertugliflozin"
+    },
+    "dc_estradiol": {
+      "titel": "DocCheck Flexikon, Estradiol",
+      "url": "https://flexikon.doccheck.com/de/Estradiol"
+    },
+    "dc_exenatid": {
+      "titel": "DocCheck Flexikon, Exenatid",
+      "url": "https://flexikon.doccheck.com/de/Exenatid"
+    },
+    "dc_fahreignung": {
+      "titel": "DocCheck Flexikon, Fahreignung",
+      "url": "https://flexikon.doccheck.com/de/Fahreignung"
+    },
+    "dc_feinnadelbiopsie": {
+      "titel": "DocCheck Flexikon, Feinnadelbiopsie",
+      "url": "https://flexikon.doccheck.com/de/Feinnadelbiopsie"
+    },
+    "dc_fludrocortison": {
+      "titel": "DocCheck Flexikon, Fludrocortison",
+      "url": "https://flexikon.doccheck.com/de/Fludrocortison"
+    },
+    "dc_follikelstimulierendes_hormon": {
+      "titel": "DocCheck Flexikon, Follikelstimulierendes Hormon",
+      "url": "https://flexikon.doccheck.com/de/Follikelstimulierendes_Hormon"
+    },
+    "dc_fragilitaetsfraktur": {
+      "titel": "DocCheck Flexikon, Fragilitätsfraktur",
+      "url": "https://flexikon.doccheck.com/de/Fragilitätsfraktur"
+    },
+    "dc_fructosamin": {
+      "titel": "DocCheck Flexikon, Fructosamin",
+      "url": "https://flexikon.doccheck.com/de/Fructosamin"
+    },
+    "dc_gastroparese": {
+      "titel": "DocCheck Flexikon, Gastroparese",
+      "url": "https://flexikon.doccheck.com/de/Gastroparese"
+    },
+    "dc_geschlechtsinkongruenz": {
+      "titel": "DocCheck Flexikon, Geschlechtsinkongruenz",
+      "url": "https://flexikon.doccheck.com/de/Geschlechtsinkongruenz"
+    },
+    "dc_gestoerte_glukosetoleranz": {
+      "titel": "DocCheck Flexikon, Gestörte Glukosetoleranz",
+      "url": "https://flexikon.doccheck.com/de/Gestörte_Glukosetoleranz"
+    },
+    "dc_glibenclamid": {
+      "titel": "DocCheck Flexikon, Glibenclamid",
+      "url": "https://flexikon.doccheck.com/de/Glibenclamid"
+    },
+    "dc_gliclazid": {
+      "titel": "DocCheck Flexikon, Gliclazid",
+      "url": "https://flexikon.doccheck.com/de/Gliclazid"
+    },
+    "dc_glimepirid": {
+      "titel": "DocCheck Flexikon, Glimepirid",
+      "url": "https://flexikon.doccheck.com/de/Glimepirid"
+    },
+    "dc_glomerulaere_filtrationsrate": {
+      "titel": "DocCheck Flexikon, Glomeruläre Filtrationsrate",
+      "url": "https://flexikon.doccheck.com/de/Glomeruläre_Filtrationsrate"
+    },
+    "dc_glp_1_rezeptoragonist": {
+      "titel": "DocCheck Flexikon, GLP-1-Rezeptoragonist",
+      "url": "https://flexikon.doccheck.com/de/GLP-1-Rezeptoragonist"
+    },
+    "dc_glucagon": {
+      "titel": "DocCheck Flexikon, Glucagon",
+      "url": "https://flexikon.doccheck.com/de/Glucagon"
+    },
+    "dc_glukose": {
+      "titel": "DocCheck Flexikon, Glukose",
+      "url": "https://flexikon.doccheck.com/de/Glukose"
+    },
+    "dc_glukosurie": {
+      "titel": "DocCheck Flexikon, Glukosurie",
+      "url": "https://flexikon.doccheck.com/de/Glukosurie"
+    },
+    "dc_glutamatdecarboxylase_antikoerper": {
+      "titel": "DocCheck Flexikon, Glutamatdecarboxylase-Antikörper",
+      "url": "https://flexikon.doccheck.com/de/Glutamatdecarboxylase-Antikörper"
+    },
+    "dc_glykaemischer_index": {
+      "titel": "DocCheck Flexikon, Glykämischer Index",
+      "url": "https://flexikon.doccheck.com/de/Glykämischer_Index"
+    },
+    "dc_glykiertes_haemoglobin": {
+      "titel": "DocCheck Flexikon, Glykiertes Hämoglobin",
+      "url": "https://flexikon.doccheck.com/de/Glykiertes_Hämoglobin"
+    },
+    "dc_grundumsatz": {
+      "titel": "DocCheck Flexikon, Grundumsatz",
+      "url": "https://flexikon.doccheck.com/de/Grundumsatz"
+    },
+    "dc_gynaekomastie": {
+      "titel": "DocCheck Flexikon, Gynäkomastie",
+      "url": "https://flexikon.doccheck.com/de/Gynäkomastie"
+    },
+    "dc_hashimoto_thyreoiditis": {
+      "titel": "DocCheck Flexikon, Hashimoto-Thyreoiditis",
+      "url": "https://flexikon.doccheck.com/de/Hashimoto-Thyreoiditis"
+    },
+    "dc_hemithyreoidektomie": {
+      "titel": "DocCheck Flexikon, Hemithyreoidektomie",
+      "url": "https://flexikon.doccheck.com/de/Hemithyreoidektomie"
+    },
+    "dc_hirsutismus": {
+      "titel": "DocCheck Flexikon, Hirsutismus",
+      "url": "https://flexikon.doccheck.com/de/Hirsutismus"
+    },
+    "dc_hitzewallung": {
+      "titel": "DocCheck Flexikon, Hitzewallung",
+      "url": "https://flexikon.doccheck.com/de/Hitzewallung"
+    },
+    "dc_hormonersatztherapie": {
+      "titel": "DocCheck Flexikon, Hormonersatztherapie",
+      "url": "https://flexikon.doccheck.com/de/Hormonersatztherapie"
+    },
+    "dc_humaninsulin": {
+      "titel": "DocCheck Flexikon, Humaninsulin",
+      "url": "https://flexikon.doccheck.com/de/Humaninsulin"
+    },
+    "dc_hyperglykaemie": {
+      "titel": "DocCheck Flexikon, Hyperglykämie",
+      "url": "https://flexikon.doccheck.com/de/Hyperglykämie"
+    },
+    "dc_hyperkeratose": {
+      "titel": "DocCheck Flexikon, Hyperkeratose",
+      "url": "https://flexikon.doccheck.com/de/Hyperkeratose"
+    },
+    "dc_hyperosmolares_diabetisches_koma": {
+      "titel": "DocCheck Flexikon, Hyperosmolares diabetisches Koma",
+      "url": "https://flexikon.doccheck.com/de/Hyperosmolares_diabetisches_Koma"
+    },
+    "dc_hyperparathyreoidismus": {
+      "titel": "DocCheck Flexikon, Hyperparathyreoidismus",
+      "url": "https://flexikon.doccheck.com/de/Hyperparathyreoidismus"
+    },
+    "dc_hyperprolaktinaemie": {
+      "titel": "DocCheck Flexikon, Hyperprolaktinämie",
+      "url": "https://flexikon.doccheck.com/de/Hyperprolaktinämie"
+    },
+    "dc_hyperthyreose": {
+      "titel": "DocCheck Flexikon, Hyperthyreose",
+      "url": "https://flexikon.doccheck.com/de/Hyperthyreose"
+    },
+    "dc_hypoglykaemie": {
+      "titel": "DocCheck Flexikon, Hypoglykämie",
+      "url": "https://flexikon.doccheck.com/de/Hypoglykämie"
+    },
+    "dc_hypogonadismus": {
+      "titel": "DocCheck Flexikon, Hypogonadismus",
+      "url": "https://flexikon.doccheck.com/de/Hypogonadismus"
+    },
+    "dc_hypoparathyreoidismus": {
+      "titel": "DocCheck Flexikon, Hypoparathyreoidismus",
+      "url": "https://flexikon.doccheck.com/de/Hypoparathyreoidismus"
+    },
+    "dc_hypophyse": {
+      "titel": "DocCheck Flexikon, Hypophyse",
+      "url": "https://flexikon.doccheck.com/de/Hypophyse"
+    },
+    "dc_hypophysenadenom": {
+      "titel": "DocCheck Flexikon, Hypophysenadenom",
+      "url": "https://flexikon.doccheck.com/de/Hypophysenadenom"
+    },
+    "dc_hypopituitarismus": {
+      "titel": "DocCheck Flexikon, Hypopituitarismus",
+      "url": "https://flexikon.doccheck.com/de/Hypopituitarismus"
+    },
+    "dc_hypothyreose": {
+      "titel": "DocCheck Flexikon, Hypothyreose",
+      "url": "https://flexikon.doccheck.com/de/Hypothyreose"
+    },
+    "dc_ibandronsaeure": {
+      "titel": "DocCheck Flexikon, Ibandronsäure",
+      "url": "https://flexikon.doccheck.com/de/Ibandronsäure"
+    },
+    "dc_inselzellantikoerper": {
+      "titel": "DocCheck Flexikon, Inselzellantikörper",
+      "url": "https://flexikon.doccheck.com/de/Inselzellantikörper"
+    },
+    "dc_insulin": {
+      "titel": "DocCheck Flexikon, Insulin",
+      "url": "https://flexikon.doccheck.com/de/Insulin"
+    },
+    "dc_insulin_aspart": {
+      "titel": "DocCheck Flexikon, Insulin aspart",
+      "url": "https://flexikon.doccheck.com/de/Insulin_aspart"
+    },
+    "dc_insulin_degludec": {
+      "titel": "DocCheck Flexikon, Insulin degludec",
+      "url": "https://flexikon.doccheck.com/de/Insulin_degludec"
+    },
+    "dc_insulin_detemir": {
+      "titel": "DocCheck Flexikon, Insulin detemir",
+      "url": "https://flexikon.doccheck.com/de/Insulin_detemir"
+    },
+    "dc_insulin_glargin": {
+      "titel": "DocCheck Flexikon, Insulin glargin",
+      "url": "https://flexikon.doccheck.com/de/Insulin_glargin"
+    },
+    "dc_insulin_glulisin": {
+      "titel": "DocCheck Flexikon, Insulin glulisin",
+      "url": "https://flexikon.doccheck.com/de/Insulin_glulisin"
+    },
+    "dc_insulin_icodec": {
+      "titel": "DocCheck Flexikon, Insulin icodec",
+      "url": "https://flexikon.doccheck.com/de/Insulin_icodec"
+    },
+    "dc_insulin_like_growth_factor_1": {
+      "titel": "DocCheck Flexikon, Insulin-like growth factor 1",
+      "url": "https://flexikon.doccheck.com/de/Insulin-like_growth_factor_1"
+    },
+    "dc_insulin_lispro": {
+      "titel": "DocCheck Flexikon, Insulin lispro",
+      "url": "https://flexikon.doccheck.com/de/Insulin_lispro"
+    },
+    "dc_insulinanaloga": {
+      "titel": "DocCheck Flexikon, Insulinanaloga",
+      "url": "https://flexikon.doccheck.com/de/Insulinanaloga"
+    },
+    "dc_insulinpen": {
+      "titel": "DocCheck Flexikon, Insulinpen",
+      "url": "https://flexikon.doccheck.com/de/Insulinpen"
+    },
+    "dc_insulinpumpe": {
+      "titel": "DocCheck Flexikon, Insulinpumpe",
+      "url": "https://flexikon.doccheck.com/de/Insulinpumpe"
+    },
+    "dc_insulinpumpentherapie": {
+      "titel": "DocCheck Flexikon, Insulinpumpentherapie",
+      "url": "https://flexikon.doccheck.com/de/Insulinpumpentherapie"
+    },
+    "dc_insulinresistenz": {
+      "titel": "DocCheck Flexikon, Insulinresistenz",
+      "url": "https://flexikon.doccheck.com/de/Insulinresistenz"
+    },
+    "dc_insulintherapie": {
+      "titel": "DocCheck Flexikon, Insulintherapie",
+      "url": "https://flexikon.doccheck.com/de/Insulintherapie"
+    },
+    "dc_intensivierte_konventionelle_insulintherapie": {
+      "titel": "DocCheck Flexikon, Intensivierte konventionelle Insulintherapie",
+      "url": "https://flexikon.doccheck.com/de/Intensivierte_konventionelle_Insulintherapie"
+    },
+    "dc_internationale_einheit": {
+      "titel": "DocCheck Flexikon, Internationale Einheit",
+      "url": "https://flexikon.doccheck.com/de/Internationale_Einheit"
+    },
+    "dc_inzidentalom": {
+      "titel": "DocCheck Flexikon, Inzidentalom",
+      "url": "https://flexikon.doccheck.com/de/Inzidentalom"
+    },
+    "dc_iodid": {
+      "titel": "DocCheck Flexikon, Iodid",
+      "url": "https://flexikon.doccheck.com/de/Iodid"
+    },
+    "dc_jodmangel": {
+      "titel": "DocCheck Flexikon, Jodmangel",
+      "url": "https://flexikon.doccheck.com/de/Jodmangel"
+    },
+    "dc_jojo_effekt": {
+      "titel": "DocCheck Flexikon, Jojo-Effekt",
+      "url": "https://flexikon.doccheck.com/de/Jojo-Effekt"
+    },
+    "dc_kaliumiodid": {
+      "titel": "DocCheck Flexikon, Kaliumiodid",
+      "url": "https://flexikon.doccheck.com/de/Kaliumiodid"
+    },
+    "dc_kalorie": {
+      "titel": "DocCheck Flexikon, Kalorie",
+      "url": "https://flexikon.doccheck.com/de/Kalorie"
+    },
+    "dc_katecholamin": {
+      "titel": "DocCheck Flexikon, Katecholamin",
+      "url": "https://flexikon.doccheck.com/de/Katecholamin"
+    },
+    "dc_kernspintomographie": {
+      "titel": "DocCheck Flexikon, Kernspintomographie",
+      "url": "https://flexikon.doccheck.com/de/Kernspintomographie"
+    },
+    "dc_ketonkoerper": {
+      "titel": "DocCheck Flexikon, Ketonkörper",
+      "url": "https://flexikon.doccheck.com/de/Ketonkörper"
+    },
+    "dc_klimakterium": {
+      "titel": "DocCheck Flexikon, Klimakterium",
+      "url": "https://flexikon.doccheck.com/de/Klimakterium"
+    },
+    "dc_knochenstoffwechsel": {
+      "titel": "DocCheck Flexikon, Knochenstoffwechsel",
+      "url": "https://flexikon.doccheck.com/de/Knochenstoffwechsel"
+    },
+    "dc_kohlenhydrat": {
+      "titel": "DocCheck Flexikon, Kohlenhydrat",
+      "url": "https://flexikon.doccheck.com/de/Kohlenhydrat"
+    },
+    "dc_kohlenhydrateinheit": {
+      "titel": "DocCheck Flexikon, Kohlenhydrateinheit",
+      "url": "https://flexikon.doccheck.com/de/Kohlenhydrateinheit"
+    },
+    "dc_kontinuierliche_glukosemessung": {
+      "titel": "DocCheck Flexikon, Kontinuierliche Glukosemessung",
+      "url": "https://flexikon.doccheck.com/de/Kontinuierliche_Glukosemessung"
+    },
+    "dc_konventionelle_insulintherapie": {
+      "titel": "DocCheck Flexikon, Konventionelle Insulintherapie",
+      "url": "https://flexikon.doccheck.com/de/Konventionelle_Insulintherapie"
+    },
+    "dc_kreatinin": {
+      "titel": "DocCheck Flexikon, Kreatinin",
+      "url": "https://flexikon.doccheck.com/de/Kreatinin"
+    },
+    "dc_lanzette": {
+      "titel": "DocCheck Flexikon, Lanzette",
+      "url": "https://flexikon.doccheck.com/de/Lanzette"
+    },
+    "dc_latente_hypothyreose": {
+      "titel": "DocCheck Flexikon, Latente Hypothyreose",
+      "url": "https://flexikon.doccheck.com/de/Latente_Hypothyreose"
+    },
+    "dc_latenter_autoimmundiabetes": {
+      "titel": "DocCheck Flexikon, Latenter Autoimmundiabetes",
+      "url": "https://flexikon.doccheck.com/de/Latenter_Autoimmundiabetes"
+    },
+    "dc_leptin": {
+      "titel": "DocCheck Flexikon, Leptin",
+      "url": "https://flexikon.doccheck.com/de/Leptin"
+    },
+    "dc_levothyroxin": {
+      "titel": "DocCheck Flexikon, Levothyroxin",
+      "url": "https://flexikon.doccheck.com/de/Levothyroxin"
+    },
+    "dc_libido": {
+      "titel": "DocCheck Flexikon, Libido",
+      "url": "https://flexikon.doccheck.com/de/Libido"
+    },
+    "dc_linagliptin": {
+      "titel": "DocCheck Flexikon, Linagliptin",
+      "url": "https://flexikon.doccheck.com/de/Linagliptin"
+    },
+    "dc_lipasehemmer": {
+      "titel": "DocCheck Flexikon, Lipasehemmer",
+      "url": "https://flexikon.doccheck.com/de/Lipasehemmer"
+    },
+    "dc_lipoedem": {
+      "titel": "DocCheck Flexikon, Lipödem",
+      "url": "https://flexikon.doccheck.com/de/Lipödem"
+    },
+    "dc_lipohypertrophie": {
+      "titel": "DocCheck Flexikon, Lipohypertrophie",
+      "url": "https://flexikon.doccheck.com/de/Lipohypertrophie"
+    },
+    "dc_liraglutid": {
+      "titel": "DocCheck Flexikon, Liraglutid",
+      "url": "https://flexikon.doccheck.com/de/Liraglutid"
+    },
+    "dc_luteinisierendes_hormon": {
+      "titel": "DocCheck Flexikon, Luteinisierendes Hormon",
+      "url": "https://flexikon.doccheck.com/de/Luteinisierendes_Hormon"
+    },
+    "dc_magenballon": {
+      "titel": "DocCheck Flexikon, Magenballon",
+      "url": "https://flexikon.doccheck.com/de/Magenballon"
+    },
+    "dc_magenbypass": {
+      "titel": "DocCheck Flexikon, Magenbypass",
+      "url": "https://flexikon.doccheck.com/de/Magenbypass"
+    },
+    "dc_makroangiopathie": {
+      "titel": "DocCheck Flexikon, Makroangiopathie",
+      "url": "https://flexikon.doccheck.com/de/Makroangiopathie"
+    },
+    "dc_malum_perforans": {
+      "titel": "DocCheck Flexikon, Malum perforans",
+      "url": "https://flexikon.doccheck.com/de/Malum_perforans"
+    },
+    "dc_metabolisches_syndrom": {
+      "titel": "DocCheck Flexikon, Metabolisches Syndrom",
+      "url": "https://flexikon.doccheck.com/de/Metabolisches_Syndrom"
+    },
+    "dc_metanephrin": {
+      "titel": "DocCheck Flexikon, Metanephrin",
+      "url": "https://flexikon.doccheck.com/de/Metanephrin"
+    },
+    "dc_metformin": {
+      "titel": "DocCheck Flexikon, Metformin",
+      "url": "https://flexikon.doccheck.com/de/Metformin"
+    },
+    "dc_mikroalbuminurie": {
+      "titel": "DocCheck Flexikon, Mikroalbuminurie",
+      "url": "https://flexikon.doccheck.com/de/Mikroalbuminurie"
+    },
+    "dc_mikroangiopathie": {
+      "titel": "DocCheck Flexikon, Mikroangiopathie",
+      "url": "https://flexikon.doccheck.com/de/Mikroangiopathie"
+    },
+    "dc_mischinsulin": {
+      "titel": "DocCheck Flexikon, Mischinsulin",
+      "url": "https://flexikon.doccheck.com/de/Mischinsulin"
+    },
+    "dc_mody": {
+      "titel": "DocCheck Flexikon, MODY",
+      "url": "https://flexikon.doccheck.com/de/MODY"
+    },
+    "dc_monofilament": {
+      "titel": "DocCheck Flexikon, Monofilament",
+      "url": "https://flexikon.doccheck.com/de/Monofilament"
+    },
+    "dc_morbus_addison": {
+      "titel": "DocCheck Flexikon, Morbus Addison",
+      "url": "https://flexikon.doccheck.com/de/Morbus_Addison"
+    },
+    "dc_morbus_basedow": {
+      "titel": "DocCheck Flexikon, Morbus Basedow",
+      "url": "https://flexikon.doccheck.com/de/Morbus_Basedow"
+    },
+    "dc_nebenniere": {
+      "titel": "DocCheck Flexikon, Nebenniere",
+      "url": "https://flexikon.doccheck.com/de/Nebenniere"
+    },
+    "dc_nebenniereninsuffizienz": {
+      "titel": "DocCheck Flexikon, Nebenniereninsuffizienz",
+      "url": "https://flexikon.doccheck.com/de/Nebenniereninsuffizienz"
+    },
+    "dc_nebenschilddruese": {
+      "titel": "DocCheck Flexikon, Nebenschilddrüse",
+      "url": "https://flexikon.doccheck.com/de/Nebenschilddrüse"
+    },
+    "dc_normalinsulin": {
+      "titel": "DocCheck Flexikon, Normalinsulin",
+      "url": "https://flexikon.doccheck.com/de/Normalinsulin"
+    },
+    "dc_nph_insulin": {
+      "titel": "DocCheck Flexikon, NPH-Insulin",
+      "url": "https://flexikon.doccheck.com/de/NPH-Insulin"
+    },
+    "dc_nuechternblutzucker": {
+      "titel": "DocCheck Flexikon, Nüchternblutzucker",
+      "url": "https://flexikon.doccheck.com/de/Nüchternblutzucker"
+    },
+    "dc_octreotid": {
+      "titel": "DocCheck Flexikon, Octreotid",
+      "url": "https://flexikon.doccheck.com/de/Octreotid"
+    },
+    "dc_ophthalmoskopie": {
+      "titel": "DocCheck Flexikon, Ophthalmoskopie",
+      "url": "https://flexikon.doccheck.com/de/Ophthalmoskopie"
+    },
+    "dc_oraler_glukosetoleranztest": {
+      "titel": "DocCheck Flexikon, Oraler Glukosetoleranztest",
+      "url": "https://flexikon.doccheck.com/de/Oraler_Glukosetoleranztest"
+    },
+    "dc_osteodensitometrie": {
+      "titel": "DocCheck Flexikon, Osteodensitometrie",
+      "url": "https://flexikon.doccheck.com/de/Osteodensitometrie"
+    },
+    "dc_osteomalazie": {
+      "titel": "DocCheck Flexikon, Osteomalazie",
+      "url": "https://flexikon.doccheck.com/de/Osteomalazie"
+    },
+    "dc_osteopenie": {
+      "titel": "DocCheck Flexikon, Osteopenie",
+      "url": "https://flexikon.doccheck.com/de/Osteopenie"
+    },
+    "dc_osteoporose": {
+      "titel": "DocCheck Flexikon, Osteoporose",
+      "url": "https://flexikon.doccheck.com/de/Osteoporose"
+    },
+    "dc_pallaesthesie": {
+      "titel": "DocCheck Flexikon, Pallästhesie",
+      "url": "https://flexikon.doccheck.com/de/Pallästhesie"
+    },
+    "dc_pankreas": {
+      "titel": "DocCheck Flexikon, Pankreas",
+      "url": "https://flexikon.doccheck.com/de/Pankreas"
+    },
+    "dc_parathormon": {
+      "titel": "DocCheck Flexikon, Parathormon",
+      "url": "https://flexikon.doccheck.com/de/Parathormon"
+    },
+    "dc_perchlorat": {
+      "titel": "DocCheck Flexikon, Perchlorat",
+      "url": "https://flexikon.doccheck.com/de/Perchlorat"
+    },
+    "dc_phaeochromozytom": {
+      "titel": "DocCheck Flexikon, Phäochromozytom",
+      "url": "https://flexikon.doccheck.com/de/Phäochromozytom"
+    },
+    "dc_pioglitazon": {
+      "titel": "DocCheck Flexikon, Pioglitazon",
+      "url": "https://flexikon.doccheck.com/de/Pioglitazon"
+    },
+    "dc_podologie": {
+      "titel": "DocCheck Flexikon, Podologie",
+      "url": "https://flexikon.doccheck.com/de/Podologie"
+    },
+    "dc_pollakisurie": {
+      "titel": "DocCheck Flexikon, Pollakisurie",
+      "url": "https://flexikon.doccheck.com/de/Pollakisurie"
+    },
+    "dc_polydipsie": {
+      "titel": "DocCheck Flexikon, Polydipsie",
+      "url": "https://flexikon.doccheck.com/de/Polydipsie"
+    },
+    "dc_polyendokrines_metabolisches_ovarialsyndrom": {
+      "titel": "DocCheck Flexikon, Polyendokrines metabolisches Ovarialsyndrom",
+      "url": "https://flexikon.doccheck.com/de/Polyendokrines_metabolisches_Ovarialsyndrom"
+    },
+    "dc_polyneuropathie": {
+      "titel": "DocCheck Flexikon, Polyneuropathie",
+      "url": "https://flexikon.doccheck.com/de/Polyneuropathie"
+    },
+    "dc_polyurie": {
+      "titel": "DocCheck Flexikon, Polyurie",
+      "url": "https://flexikon.doccheck.com/de/Polyurie"
+    },
+    "dc_postpartale_thyreoiditis": {
+      "titel": "DocCheck Flexikon, Postpartale Thyreoiditis",
+      "url": "https://flexikon.doccheck.com/de/Postpartale_Thyreoiditis"
+    },
+    "dc_praediabetes": {
+      "titel": "DocCheck Flexikon, Prädiabetes",
+      "url": "https://flexikon.doccheck.com/de/Prädiabetes"
+    },
+    "dc_primaerer_hyperaldosteronismus": {
+      "titel": "DocCheck Flexikon, Primärer Hyperaldosteronismus",
+      "url": "https://flexikon.doccheck.com/de/Primärer_Hyperaldosteronismus"
+    },
+    "dc_primaerer_hyperparathyreoidismus": {
+      "titel": "DocCheck Flexikon, Primärer Hyperparathyreoidismus",
+      "url": "https://flexikon.doccheck.com/de/Primärer_Hyperparathyreoidismus"
+    },
+    "dc_progesteron": {
+      "titel": "DocCheck Flexikon, Progesteron",
+      "url": "https://flexikon.doccheck.com/de/Progesteron"
+    },
+    "dc_prolaktin": {
+      "titel": "DocCheck Flexikon, Prolaktin",
+      "url": "https://flexikon.doccheck.com/de/Prolaktin"
+    },
+    "dc_prolaktinom": {
+      "titel": "DocCheck Flexikon, Prolaktinom",
+      "url": "https://flexikon.doccheck.com/de/Prolaktinom"
+    },
+    "dc_propylthiouracil": {
+      "titel": "DocCheck Flexikon, Propylthiouracil",
+      "url": "https://flexikon.doccheck.com/de/Propylthiouracil"
+    },
+    "dc_radiojodtherapie": {
+      "titel": "DocCheck Flexikon, Radiojodtherapie",
+      "url": "https://flexikon.doccheck.com/de/Radiojodtherapie"
+    },
+    "dc_raloxifen": {
+      "titel": "DocCheck Flexikon, Raloxifen",
+      "url": "https://flexikon.doccheck.com/de/Raloxifen"
+    },
+    "dc_recurrensparese": {
+      "titel": "DocCheck Flexikon, Recurrensparese",
+      "url": "https://flexikon.doccheck.com/de/Recurrensparese"
+    },
+    "dc_repaglinid": {
+      "titel": "DocCheck Flexikon, Repaglinid",
+      "url": "https://flexikon.doccheck.com/de/Repaglinid"
+    },
+    "dc_risedronat": {
+      "titel": "DocCheck Flexikon, Risedronat",
+      "url": "https://flexikon.doccheck.com/de/Risedronat"
+    },
+    "dc_romosozumab": {
+      "titel": "DocCheck Flexikon, Romosozumab",
+      "url": "https://flexikon.doccheck.com/de/Romosozumab"
+    },
+    "dc_roux_y_magenbypass": {
+      "titel": "DocCheck Flexikon, Roux-Y-Magenbypass",
+      "url": "https://flexikon.doccheck.com/de/Roux-Y-Magenbypass"
+    },
+    "dc_sammelurin": {
+      "titel": "DocCheck Flexikon, Sammelurin",
+      "url": "https://flexikon.doccheck.com/de/Sammelurin"
+    },
+    "dc_sarkopenie": {
+      "titel": "DocCheck Flexikon, Sarkopenie",
+      "url": "https://flexikon.doccheck.com/de/Sarkopenie"
+    },
+    "dc_saxagliptin": {
+      "titel": "DocCheck Flexikon, Saxagliptin",
+      "url": "https://flexikon.doccheck.com/de/Saxagliptin"
+    },
+    "dc_schenkelhalsfraktur": {
+      "titel": "DocCheck Flexikon, Schenkelhalsfraktur",
+      "url": "https://flexikon.doccheck.com/de/Schenkelhalsfraktur"
+    },
+    "dc_schilddruese": {
+      "titel": "DocCheck Flexikon, Schilddrüse",
+      "url": "https://flexikon.doccheck.com/de/Schilddrüse"
+    },
+    "dc_schilddruesenautonomie": {
+      "titel": "DocCheck Flexikon, Schilddrüsenautonomie",
+      "url": "https://flexikon.doccheck.com/de/Schilddrüsenautonomie"
+    },
+    "dc_schilddruesenkarzinom": {
+      "titel": "DocCheck Flexikon, Schilddrüsenkarzinom",
+      "url": "https://flexikon.doccheck.com/de/Schilddrüsenkarzinom"
+    },
+    "dc_schilddruesenknoten": {
+      "titel": "DocCheck Flexikon, Schilddrüsenknoten",
+      "url": "https://flexikon.doccheck.com/de/Schilddrüsenknoten"
+    },
+    "dc_schilddruesenresektion": {
+      "titel": "DocCheck Flexikon, Schilddrüsenresektion",
+      "url": "https://flexikon.doccheck.com/de/Schilddrüsenresektion"
+    },
+    "dc_schilddruesensonographie": {
+      "titel": "DocCheck Flexikon, Schilddrüsensonographie",
+      "url": "https://flexikon.doccheck.com/de/Schilddrüsensonographie"
+    },
+    "dc_schilddruesenszintigraphie": {
+      "titel": "DocCheck Flexikon, Schilddrüsenszintigraphie",
+      "url": "https://flexikon.doccheck.com/de/Schilddrüsenszintigraphie"
+    },
+    "dc_schlauchgastrektomie": {
+      "titel": "DocCheck Flexikon, Schlauchgastrektomie",
+      "url": "https://flexikon.doccheck.com/de/Schlauchgastrektomie"
+    },
+    "dc_schwangerschaftsdiabetes": {
+      "titel": "DocCheck Flexikon, Schwangerschaftsdiabetes",
+      "url": "https://flexikon.doccheck.com/de/Schwangerschaftsdiabetes"
+    },
+    "dc_sella_turcica": {
+      "titel": "DocCheck Flexikon, Sella turcica",
+      "url": "https://flexikon.doccheck.com/de/Sella_turcica"
+    },
+    "dc_semaglutid": {
+      "titel": "DocCheck Flexikon, Semaglutid",
+      "url": "https://flexikon.doccheck.com/de/Semaglutid"
+    },
+    "dc_sexualhormonbindendes_globulin": {
+      "titel": "DocCheck Flexikon, Sexualhormonbindendes Globulin",
+      "url": "https://flexikon.doccheck.com/de/Sexualhormonbindendes_Globulin"
+    },
+    "dc_sglt_2_inhibitor": {
+      "titel": "DocCheck Flexikon, SGLT-2-Inhibitor",
+      "url": "https://flexikon.doccheck.com/de/SGLT-2-Inhibitor"
+    },
+    "dc_sitagliptin": {
+      "titel": "DocCheck Flexikon, Sitagliptin",
+      "url": "https://flexikon.doccheck.com/de/Sitagliptin"
+    },
+    "dc_somatotropin": {
+      "titel": "DocCheck Flexikon, Somatotropin",
+      "url": "https://flexikon.doccheck.com/de/Somatotropin"
+    },
+    "dc_somogyi_phaenomen": {
+      "titel": "DocCheck Flexikon, Somogyi-Phänomen",
+      "url": "https://flexikon.doccheck.com/de/Somogyi-Phänomen"
+    },
+    "dc_spritz_ess_abstand": {
+      "titel": "DocCheck Flexikon, Spritz-Ess-Abstand",
+      "url": "https://flexikon.doccheck.com/de/Spritz-Ess-Abstand"
+    },
+    "dc_stimmgabel_nach_rydel_und_seiffer": {
+      "titel": "DocCheck Flexikon, Stimmgabel nach Rydel und Seiffer",
+      "url": "https://flexikon.doccheck.com/de/Stimmgabel_nach_Rydel_und_Seiffer"
+    },
+    "dc_stimmgabeltest": {
+      "titel": "DocCheck Flexikon, Stimmgabeltest",
+      "url": "https://flexikon.doccheck.com/de/Stimmgabeltest"
+    },
+    "dc_stoffwechsel": {
+      "titel": "DocCheck Flexikon, Stoffwechsel",
+      "url": "https://flexikon.doccheck.com/de/Stoffwechsel"
+    },
+    "dc_struma": {
+      "titel": "DocCheck Flexikon, Struma",
+      "url": "https://flexikon.doccheck.com/de/Struma"
+    },
+    "dc_sturzprophylaxe": {
+      "titel": "DocCheck Flexikon, Sturzprophylaxe",
+      "url": "https://flexikon.doccheck.com/de/Sturzprophylaxe"
+    },
+    "dc_subkutane_injektion": {
+      "titel": "DocCheck Flexikon, Subkutane Injektion",
+      "url": "https://flexikon.doccheck.com/de/Subkutane_Injektion"
+    },
+    "dc_sulfonylharnstoff": {
+      "titel": "DocCheck Flexikon, Sulfonylharnstoff",
+      "url": "https://flexikon.doccheck.com/de/Sulfonylharnstoff"
+    },
+    "dc_supplementaere_insulintherapie": {
+      "titel": "DocCheck Flexikon, Supplementäre Insulintherapie",
+      "url": "https://flexikon.doccheck.com/de/Supplementäre_Insulintherapie"
+    },
+    "dc_t_wert": {
+      "titel": "DocCheck Flexikon, T-Wert",
+      "url": "https://flexikon.doccheck.com/de/T-Wert"
+    },
+    "dc_teriparatid": {
+      "titel": "DocCheck Flexikon, Teriparatid",
+      "url": "https://flexikon.doccheck.com/de/Teriparatid"
+    },
+    "dc_testosteron": {
+      "titel": "DocCheck Flexikon, Testosteron",
+      "url": "https://flexikon.doccheck.com/de/Testosteron"
+    },
+    "dc_thiamazol": {
+      "titel": "DocCheck Flexikon, Thiamazol",
+      "url": "https://flexikon.doccheck.com/de/Thiamazol"
+    },
+    "dc_thyreoglobulin": {
+      "titel": "DocCheck Flexikon, Thyreoglobulin",
+      "url": "https://flexikon.doccheck.com/de/Thyreoglobulin"
+    },
+    "dc_thyreoiditis_de_quervain": {
+      "titel": "DocCheck Flexikon, Thyreoiditis de Quervain",
+      "url": "https://flexikon.doccheck.com/de/Thyreoiditis_de_Quervain"
+    },
+    "dc_thyreotoxische_krise": {
+      "titel": "DocCheck Flexikon, Thyreotoxische Krise",
+      "url": "https://flexikon.doccheck.com/de/Thyreotoxische_Krise"
+    },
+    "dc_thyrotropin": {
+      "titel": "DocCheck Flexikon, Thyrotropin",
+      "url": "https://flexikon.doccheck.com/de/Thyrotropin"
+    },
+    "dc_thyroxin": {
+      "titel": "DocCheck Flexikon, Thyroxin",
+      "url": "https://flexikon.doccheck.com/de/Thyroxin"
+    },
+    "dc_tirads": {
+      "titel": "DocCheck Flexikon, TIRADS",
+      "url": "https://flexikon.doccheck.com/de/TIRADS"
+    },
+    "dc_tirzepatid": {
+      "titel": "DocCheck Flexikon, Tirzepatid",
+      "url": "https://flexikon.doccheck.com/de/Tirzepatid"
+    },
+    "dc_trak": {
+      "titel": "DocCheck Flexikon, TRAK",
+      "url": "https://flexikon.doccheck.com/de/TRAK"
+    },
+    "dc_triiodthyronin": {
+      "titel": "DocCheck Flexikon, Triiodthyronin",
+      "url": "https://flexikon.doccheck.com/de/Triiodthyronin"
+    },
+    "dc_verzoegerungsinsulin": {
+      "titel": "DocCheck Flexikon, Verzögerungsinsulin",
+      "url": "https://flexikon.doccheck.com/de/Verzögerungsinsulin"
+    },
+    "dc_vildagliptin": {
+      "titel": "DocCheck Flexikon, Vildagliptin",
+      "url": "https://flexikon.doccheck.com/de/Vildagliptin"
+    },
+    "dc_viszeralfett": {
+      "titel": "DocCheck Flexikon, Viszeralfett",
+      "url": "https://flexikon.doccheck.com/de/Viszeralfett"
+    },
+    "dc_vitamin_d_mangel": {
+      "titel": "DocCheck Flexikon, Vitamin-D-Mangel",
+      "url": "https://flexikon.doccheck.com/de/Vitamin-D-Mangel"
+    },
+    "dc_wagner_armstrong_klassifikation": {
+      "titel": "DocCheck Flexikon, Wagner-Armstrong-Klassifikation",
+      "url": "https://flexikon.doccheck.com/de/Wagner-Armstrong-Klassifikation"
+    },
+    "dc_waist_to_height_ratio": {
+      "titel": "DocCheck Flexikon, Waist-to-Height Ratio",
+      "url": "https://flexikon.doccheck.com/de/Waist-to-Height_Ratio"
+    },
+    "dc_wirbelkoerperfraktur": {
+      "titel": "DocCheck Flexikon, Wirbelkörperfraktur",
+      "url": "https://flexikon.doccheck.com/de/Wirbelkörperfraktur"
+    },
+    "dc_z_score": {
+      "titel": "DocCheck Flexikon, Z-Score",
+      "url": "https://flexikon.doccheck.com/de/Z-Score"
+    },
+    "dc_zoledronsaeure": {
+      "titel": "DocCheck Flexikon, Zoledronsäure",
+      "url": "https://flexikon.doccheck.com/de/Zoledronsäure"
+    },
+    "dc_zyklusstoerung": {
+      "titel": "DocCheck Flexikon, Zyklusstörung",
+      "url": "https://flexikon.doccheck.com/de/Zyklusstörung"
+    },
+    "dc_zytologie": {
+      "titel": "DocCheck Flexikon, Zytologie",
+      "url": "https://flexikon.doccheck.com/de/Zytologie"
+    }
+  },
+  "bereiche": {
+    "dia": "Diabetes",
+    "ins": "Insulin, Sensoren und Pumpen",
+    "schul": "Schulung",
+    "folge": "Folgeerkrankungen",
+    "sd": "Schilddrüse",
+    "hormon": "Hormonstörungen",
+    "nn": "Nebennieren / Hypophyse",
+    "osteo": "Osteoporose",
+    "adip": "Adipositas"
+  },
+  "eintraege": [
+    {
+      "b": "Pollakisurie",
+      "k": "symptom",
+      "r": [
+        "dia"
+      ],
+      "u": [
+        "muss ständig aufs Klo",
+        "häufiger Harndrang"
+      ],
+      "q": [
+        "dc_pollakisurie"
+      ]
+    },
+    {
+      "b": "Arterielle Hypertonie",
+      "k": "erkrankung",
+      "r": [
+        "folge"
+      ],
+      "u": [
+        "Bluthochdruck",
+        "hoher Blutdruck",
+        "Hochdruck",
+        "Druck zu hoch"
+      ],
+      "a": [
+        "aHT",
+        "HTN"
+      ],
+      "q": [
+        "dc_arterielle_hypertonie"
+      ]
+    },
+    {
+      "b": "Disease-Management-Programm",
+      "k": "abkuerzung",
+      "r": [
+        "dia"
+      ],
+      "u": [
+        "Chronikerprogramm",
+        "DMP-Termin",
+        "DMP Diabetes",
+        "DMP KHK",
+        "DMP COPD",
+        "DMP Asthma"
+      ],
+      "a": [
+        "DMP"
+      ],
+      "q": [
+        "kbv_dmp"
+      ]
+    },
+    {
+      "b": "Diabetes mellitus Typ 2",
+      "k": "erkrankung",
+      "r": [
+        "dia"
+      ],
+      "u": [
+        "Zucker",
+        "Zuckerkrankheit",
+        "Alterszucker",
+        "Typ-2-Diabetes",
+        "Diabetes"
+      ],
+      "a": [
+        "DM2",
+        "T2DM"
+      ],
+      "q": [
+        "katalog",
+        "dc_diabetes_mellitus_typ_2",
+        "kbv_dmp"
+      ]
+    },
+    {
+      "b": "Diabetes mellitus Typ 1",
+      "k": "erkrankung",
+      "r": [
+        "dia"
+      ],
+      "u": [
+        "Typ-1-Diabetes",
+        "Typ 1er",
+        "jugendlicher Diabetes"
+      ],
+      "a": [
+        "DM1",
+        "T1DM"
+      ],
+      "q": [
+        "katalog",
+        "dc_diabetes_mellitus_typ_1"
+      ]
+    },
+    {
+      "b": "Adipositas",
+      "k": "erkrankung",
+      "r": [
+        "adip"
+      ],
+      "u": [
+        "Übergewicht",
+        "Fettleibigkeit",
+        "zu viel auf den Rippen"
+      ],
+      "q": [
+        "katalog",
+        "dc_adipositas"
+      ]
+    },
+    {
+      "b": "Metabolisches Syndrom",
+      "k": "erkrankung",
+      "r": [
+        "dia"
+      ],
+      "u": [
+        "Wohlstandssyndrom"
+      ],
+      "q": [
+        "dc_metabolisches_syndrom"
+      ]
+    },
+    {
+      "b": "Hypothyreose",
+      "k": "erkrankung",
+      "r": [
+        "sd"
+      ],
+      "u": [
+        "Schilddrüsenunterfunktion",
+        "Unterfunktion"
+      ],
+      "q": [
+        "dc_hypothyreose"
+      ]
+    },
+    {
+      "b": "Hyperthyreose",
+      "k": "erkrankung",
+      "r": [
+        "sd"
+      ],
+      "u": [
+        "Schilddrüsenüberfunktion",
+        "Überfunktion"
+      ],
+      "q": [
+        "katalog",
+        "dc_hyperthyreose"
+      ]
+    },
+    {
+      "b": "Taillenumfang",
+      "k": "befund",
+      "r": [
+        "adip"
+      ],
+      "u": [
+        "Bauchumfang",
+        "Bauchumfang messen"
+      ],
+      "q": [
+        "dc_bauchumfang"
+      ]
+    },
+    {
+      "b": "Kreatinin",
+      "k": "diagnostik",
+      "r": [
+        "folge"
+      ],
+      "u": [
+        "Krea",
+        "Nierenwert"
+      ],
+      "a": [
+        "Krea"
+      ],
+      "q": [
+        "dc_kreatinin"
+      ]
+    },
+    {
+      "b": "Glomeruläre Filtrationsrate",
+      "k": "diagnostik",
+      "r": [
+        "folge"
+      ],
+      "u": [
+        "GFR",
+        "eGFR",
+        "Nierenfunktion"
+      ],
+      "a": [
+        "GFR",
+        "eGFR"
+      ],
+      "q": [
+        "dc_glomerulaere_filtrationsrate"
+      ]
+    },
+    {
+      "b": "Calcium",
+      "k": "diagnostik",
+      "r": [
+        "osteo"
+      ],
+      "u": [
+        "Kalzium",
+        "Ca"
+      ],
+      "a": [
+        "Ca"
+      ],
+      "q": [
+        "dc_calcium"
+      ]
+    },
+    {
+      "b": "Blutzucker",
+      "k": "diagnostik",
+      "r": [
+        "dia"
+      ],
+      "u": [
+        "Zucker",
+        "Zuckerwert",
+        "BZ",
+        "Blutzucker"
+      ],
+      "a": [
+        "BZ"
+      ],
+      "q": [
+        "dc_blutzucker"
+      ]
+    },
+    {
+      "b": "Nüchternblutzucker",
+      "k": "diagnostik",
+      "r": [
+        "dia"
+      ],
+      "u": [
+        "Nüchternzucker",
+        "nüchtern BZ"
+      ],
+      "a": [
+        "NBZ"
+      ],
+      "q": [
+        "dc_nuechternblutzucker"
+      ]
+    },
+    {
+      "b": "HbA1c",
+      "k": "diagnostik",
+      "r": [
+        "dia"
+      ],
+      "u": [
+        "Langzeitzucker",
+        "Langzeitblutzucker",
+        "Zuckergedächtnis",
+        "A1c",
+        "HbA1c-Wert"
+      ],
+      "a": [
+        "HbA1c"
+      ],
+      "q": [
+        "katalog",
+        "dc_glykiertes_haemoglobin"
+      ]
+    },
+    {
+      "b": "Schilddrüsenlabor",
+      "k": "diagnostik",
+      "r": [
+        "sd"
+      ],
+      "u": [
+        "Schilddrüsenwerte",
+        "Schilddrüse im Blut",
+        "TSH"
+      ],
+      "q": [
+        "katalog"
+      ]
+    },
+    {
+      "b": "Thyreoidea-stimulierendes Hormon",
+      "k": "diagnostik",
+      "r": [
+        "sd"
+      ],
+      "u": [
+        "TSH",
+        "Schilddrüsenwert",
+        "basales TSH"
+      ],
+      "a": [
+        "TSH",
+        "bTSH"
+      ],
+      "q": [
+        "dc_thyrotropin"
+      ]
+    },
+    {
+      "b": "Freies Thyroxin",
+      "k": "diagnostik",
+      "r": [
+        "sd"
+      ],
+      "u": [
+        "fT4",
+        "freies T4"
+      ],
+      "a": [
+        "fT4"
+      ],
+      "q": [
+        "dc_thyroxin"
+      ]
+    },
+    {
+      "b": "Freies Trijodthyronin",
+      "k": "diagnostik",
+      "r": [
+        "sd"
+      ],
+      "u": [
+        "fT3",
+        "freies T3"
+      ],
+      "a": [
+        "fT3"
+      ],
+      "q": [
+        "dc_triiodthyronin"
+      ]
+    },
+    {
+      "b": "25-Hydroxy-Vitamin D",
+      "k": "diagnostik",
+      "r": [
+        "osteo"
+      ],
+      "u": [
+        "Vitamin D",
+        "Vitamin-D-Spiegel",
+        "Vit D"
+      ],
+      "a": [
+        "25-OH-D"
+      ],
+      "q": [
+        "dc_calciferol"
+      ]
+    },
+    {
+      "b": "Albumin-Kreatinin-Quotient",
+      "k": "diagnostik",
+      "r": [
+        "folge"
+      ],
+      "u": [
+        "Eiweiß im Urin",
+        "Mikroalbumin",
+        "UACR"
+      ],
+      "a": [
+        "UACR",
+        "AKR"
+      ],
+      "q": [
+        "dc_albumin_kreatinin_quotient",
+        "dc_mikroalbuminurie"
+      ]
+    },
+    {
+      "b": "Schilddrüsensonographie",
+      "k": "diagnostik",
+      "r": [
+        "sd"
+      ],
+      "u": [
+        "Schilddrüsenultraschall",
+        "Schilddrüse schallen",
+        "SD-Sono"
+      ],
+      "a": [
+        "SD-Sono"
+      ],
+      "q": [
+        "katalog",
+        "dc_schilddruesensonographie"
+      ]
+    },
+    {
+      "b": "Colecalciferol",
+      "k": "medikament",
+      "r": [
+        "osteo"
+      ],
+      "u": [
+        "Vitamin D",
+        "Vitamin-D-Tropfen",
+        "Vigantol",
+        "Dekristol"
+      ],
+      "a": [
+        "Vit. D3"
+      ],
+      "q": [
+        "dc_cholecalciferol",
+        "dc_calciferol"
+      ]
+    },
+    {
+      "b": "Levothyroxin",
+      "k": "medikament",
+      "r": [
+        "sd"
+      ],
+      "u": [
+        "Schilddrüsenhormon",
+        "Schilddrüsentablette",
+        "L-Thyrox",
+        "Euthyrox",
+        "L-Thyroxin",
+        "Berlthyrox"
+      ],
+      "a": [
+        "L-T4"
+      ],
+      "q": [
+        "dc_levothyroxin",
+        "wp_levothyroxin"
+      ]
+    },
+    {
+      "b": "Thiamazol",
+      "k": "medikament",
+      "r": [
+        "sd"
+      ],
+      "u": [
+        "Schilddrüsenblocker",
+        "Thyreostatikum",
+        "Favistan",
+        "Thiamazol"
+      ],
+      "q": [
+        "dc_thiamazol"
+      ]
+    },
+    {
+      "b": "Carbimazol",
+      "k": "medikament",
+      "r": [
+        "sd"
+      ],
+      "u": [
+        "Schilddrüsenblocker"
+      ],
+      "q": [
+        "dc_carbimazol"
+      ]
+    },
+    {
+      "b": "Kaliumiodid",
+      "k": "medikament",
+      "r": [
+        "sd"
+      ],
+      "u": [
+        "Jodtabletten",
+        "Jodid"
+      ],
+      "q": [
+        "dc_kaliumiodid",
+        "dc_iodid"
+      ]
+    },
+    {
+      "b": "Metformin",
+      "k": "medikament",
+      "r": [
+        "dia"
+      ],
+      "u": [
+        "Metformin",
+        "Zuckertablette",
+        "Biguanid",
+        "Glucophage",
+        "Siofor",
+        "Janumet",
+        "Eucreas",
+        "Synjardy",
+        "Velmetia",
+        "Komboglyze",
+        "Xigduo"
+      ],
+      "q": [
+        "dc_metformin",
+        "wp_metformin"
+      ]
+    },
+    {
+      "b": "Sitagliptin",
+      "k": "medikament",
+      "r": [
+        "dia"
+      ],
+      "u": [
+        "Gliptin",
+        "DPP-4-Hemmer",
+        "Zuckertablette",
+        "Januvia",
+        "Xelevia",
+        "Janumet",
+        "Velmetia"
+      ],
+      "a": [
+        "DPP-4"
+      ],
+      "q": [
+        "dc_sitagliptin"
+      ]
+    },
+    {
+      "b": "Saxagliptin",
+      "k": "medikament",
+      "r": [
+        "dia"
+      ],
+      "u": [
+        "Gliptin",
+        "Onglyza",
+        "Komboglyze"
+      ],
+      "q": [
+        "dc_saxagliptin",
+        "wp_saxagliptin"
+      ]
+    },
+    {
+      "b": "Vildagliptin",
+      "k": "medikament",
+      "r": [
+        "dia"
+      ],
+      "u": [
+        "Gliptin",
+        "Galvus",
+        "Eucreas"
+      ],
+      "q": [
+        "dc_vildagliptin",
+        "wp_vildagliptin"
+      ]
+    },
+    {
+      "b": "Linagliptin",
+      "k": "medikament",
+      "r": [
+        "dia"
+      ],
+      "u": [
+        "Gliptin",
+        "Trajenta"
+      ],
+      "q": [
+        "dc_linagliptin"
+      ]
+    },
+    {
+      "b": "DPP-4-Inhibitor",
+      "k": "medikament",
+      "r": [
+        "dia"
+      ],
+      "u": [
+        "Gliptine",
+        "DPP-4-Hemmer"
+      ],
+      "a": [
+        "DPP-4"
+      ],
+      "q": [
+        "dc_dpp_4_inhibitor"
+      ]
+    },
+    {
+      "b": "Empagliflozin",
+      "k": "medikament",
+      "r": [
+        "dia"
+      ],
+      "u": [
+        "SGLT2-Hemmer",
+        "Gliflozin",
+        "Zuckerausscheider",
+        "Jardiance"
+      ],
+      "a": [
+        "SGLT2"
+      ],
+      "q": [
+        "dc_empagliflozin"
+      ]
+    },
+    {
+      "b": "Dapagliflozin",
+      "k": "medikament",
+      "r": [
+        "dia"
+      ],
+      "u": [
+        "SGLT2-Hemmer",
+        "Gliflozin",
+        "Forxiga",
+        "Xigduo",
+        "Qtern"
+      ],
+      "a": [
+        "SGLT2"
+      ],
+      "q": [
+        "dc_dapagliflozin"
+      ]
+    },
+    {
+      "b": "Ertugliflozin",
+      "k": "medikament",
+      "r": [
+        "dia"
+      ],
+      "u": [
+        "SGLT2-Hemmer",
+        "Steglatro"
+      ],
+      "q": [
+        "dc_ertugliflozin"
+      ]
+    },
+    {
+      "b": "SGLT2-Inhibitor",
+      "k": "medikament",
+      "r": [
+        "dia"
+      ],
+      "u": [
+        "Gliflozine",
+        "SGLT2-Hemmer",
+        "Zucker über den Urin ausscheiden"
+      ],
+      "a": [
+        "SGLT2"
+      ],
+      "q": [
+        "dc_sglt_2_inhibitor"
+      ]
+    },
+    {
+      "b": "Glimepirid",
+      "k": "medikament",
+      "r": [
+        "dia"
+      ],
+      "u": [
+        "Sulfonylharnstoff",
+        "Amaryl"
+      ],
+      "a": [
+        "SH"
+      ],
+      "q": [
+        "dc_glimepirid"
+      ]
+    },
+    {
+      "b": "Glibenclamid",
+      "k": "medikament",
+      "r": [
+        "dia"
+      ],
+      "u": [
+        "Sulfonylharnstoff",
+        "Euglucon",
+        "Maninil"
+      ],
+      "a": [
+        "SH"
+      ],
+      "q": [
+        "dc_glibenclamid"
+      ]
+    },
+    {
+      "b": "Gliclazid",
+      "k": "medikament",
+      "r": [
+        "dia"
+      ],
+      "u": [
+        "Sulfonylharnstoff",
+        "Diamicron"
+      ],
+      "q": [
+        "dc_gliclazid"
+      ]
+    },
+    {
+      "b": "Sulfonylharnstoff",
+      "k": "medikament",
+      "r": [
+        "dia"
+      ],
+      "u": [
+        "Sulfonylharnstoffe",
+        "Glibenclamid"
+      ],
+      "a": [
+        "SH"
+      ],
+      "q": [
+        "dc_sulfonylharnstoff"
+      ]
+    },
+    {
+      "b": "Repaglinid",
+      "k": "medikament",
+      "r": [
+        "dia"
+      ],
+      "u": [
+        "Glinid",
+        "NovoNorm"
+      ],
+      "q": [
+        "dc_repaglinid"
+      ]
+    },
+    {
+      "b": "Pioglitazon",
+      "k": "medikament",
+      "r": [
+        "dia"
+      ],
+      "u": [
+        "Glitazon",
+        "Actos",
+        "Competact"
+      ],
+      "q": [
+        "dc_pioglitazon"
+      ]
+    },
+    {
+      "b": "Acarbose",
+      "k": "medikament",
+      "r": [
+        "dia"
+      ],
+      "u": [
+        "Glucobay",
+        "Alpha-Glukosidase-Hemmer"
+      ],
+      "q": [
+        "dc_acarbose"
+      ]
+    },
+    {
+      "b": "Semaglutid",
+      "k": "medikament",
+      "r": [
+        "dia",
+        "adip"
+      ],
+      "u": [
+        "Abnehmspritze",
+        "GLP-1",
+        "Ozempic",
+        "Wegovy",
+        "Rybelsus"
+      ],
+      "a": [
+        "GLP-1-RA"
+      ],
+      "q": [
+        "dc_semaglutid"
+      ]
+    },
+    {
+      "b": "Liraglutid",
+      "k": "medikament",
+      "r": [
+        "dia",
+        "adip"
+      ],
+      "u": [
+        "GLP-1",
+        "Abnehmspritze",
+        "Victoza",
+        "Saxenda",
+        "Xultophy"
+      ],
+      "a": [
+        "GLP-1-RA"
+      ],
+      "q": [
+        "dc_liraglutid",
+        "wp_liraglutid"
+      ]
+    },
+    {
+      "b": "Dulaglutid",
+      "k": "medikament",
+      "r": [
+        "dia"
+      ],
+      "u": [
+        "GLP-1",
+        "Wochenspritze",
+        "Trulicity"
+      ],
+      "a": [
+        "GLP-1-RA"
+      ],
+      "q": [
+        "dc_dulaglutid"
+      ]
+    },
+    {
+      "b": "Exenatid",
+      "k": "medikament",
+      "r": [
+        "dia"
+      ],
+      "u": [
+        "GLP-1",
+        "Byetta",
+        "Bydureon"
+      ],
+      "q": [
+        "dc_exenatid"
+      ]
+    },
+    {
+      "b": "Lixisenatid",
+      "k": "medikament",
+      "r": [
+        "dia"
+      ],
+      "u": [
+        "GLP-1",
+        "Lyxumia",
+        "Suliqua"
+      ],
+      "q": [
+        "ema_suliqua",
+        "wp_lixisenatid"
+      ]
+    },
+    {
+      "b": "Tirzepatid",
+      "k": "medikament",
+      "r": [
+        "dia",
+        "adip"
+      ],
+      "u": [
+        "Abnehmspritze",
+        "Mounjaro",
+        "Doppelagonist"
+      ],
+      "a": [
+        "GIP/GLP-1"
+      ],
+      "q": [
+        "dc_tirzepatid"
+      ]
+    },
+    {
+      "b": "GLP-1-Rezeptoragonist",
+      "k": "medikament",
+      "r": [
+        "dia"
+      ],
+      "u": [
+        "GLP-1",
+        "Abnehmspritze",
+        "Inkretin"
+      ],
+      "a": [
+        "GLP-1-RA"
+      ],
+      "q": [
+        "dc_glp_1_rezeptoragonist"
+      ]
+    },
+    {
+      "b": "Orlistat",
+      "k": "medikament",
+      "r": [
+        "adip"
+      ],
+      "u": [
+        "Fettblocker",
+        "Abnehmtablette",
+        "Xenical",
+        "alli"
+      ],
+      "q": [
+        "dc_lipasehemmer",
+        "wp_orlistat"
+      ]
+    },
+    {
+      "b": "Verlaufskontrolle Diabetes",
+      "k": "diagnostik",
+      "r": [
+        "dia"
+      ],
+      "u": [
+        "Zuckerkontrolle",
+        "Diabetes-Kontrolle",
+        "Quartalskontrolle"
+      ],
+      "q": [
+        "dc_diabetes_mellitus",
+        "katalog"
+      ]
+    },
+    {
+      "b": "Prädiabetes",
+      "k": "erkrankung",
+      "r": [
+        "dia"
+      ],
+      "u": [
+        "Vorstufe von Diabetes",
+        "gestörte Glukosetoleranz",
+        "erhöhter Nüchternzucker"
+      ],
+      "a": [
+        "IFG",
+        "IGT"
+      ],
+      "q": [
+        "dc_praediabetes"
+      ]
+    },
+    {
+      "b": "Schilddrüsenabklärung",
+      "k": "diagnostik",
+      "r": [
+        "sd"
+      ],
+      "u": [
+        "Schilddrüse abklären",
+        "Schilddrüse untersuchen"
+      ],
+      "q": [
+        "dc_schilddruese",
+        "katalog"
+      ]
+    },
+    {
+      "b": "Struma",
+      "k": "erkrankung",
+      "r": [
+        "sd"
+      ],
+      "u": [
+        "Kropf",
+        "vergrößerte Schilddrüse",
+        "dicker Hals"
+      ],
+      "q": [
+        "dc_struma"
+      ]
+    },
+    {
+      "b": "Schilddrüsenknoten",
+      "k": "befund",
+      "r": [
+        "sd"
+      ],
+      "u": [
+        "Knoten in der Schilddrüse",
+        "kalter Knoten",
+        "heißer Knoten"
+      ],
+      "q": [
+        "dc_schilddruesenknoten"
+      ]
+    },
+    {
+      "b": "Pankreas",
+      "k": "anatomie",
+      "r": [
+        "dia"
+      ],
+      "u": [
+        "Bauchspeicheldrüse"
+      ],
+      "q": [
+        "dc_pankreas"
+      ]
+    },
+    {
+      "b": "Schilddrüse",
+      "k": "anatomie",
+      "r": [
+        "sd"
+      ],
+      "u": [
+        "Schilddrüse",
+        "SD"
+      ],
+      "a": [
+        "SD"
+      ],
+      "q": [
+        "dc_schilddruese"
+      ]
+    },
+    {
+      "b": "Stoffwechsel",
+      "k": "physiologie",
+      "r": [
+        "dia"
+      ],
+      "u": [
+        "Stoffwechsel"
+      ],
+      "q": [
+        "dc_stoffwechsel"
+      ]
+    },
+    {
+      "b": "Diabetes mellitus",
+      "k": "erkrankung",
+      "r": [
+        "dia"
+      ],
+      "u": [
+        "Zucker",
+        "Zuckerkrankheit",
+        "Diabetes",
+        "Diabetiker"
+      ],
+      "a": [
+        "DM"
+      ],
+      "q": [
+        "dc_diabetes_mellitus"
+      ]
+    },
+    {
+      "b": "Gestationsdiabetes",
+      "k": "erkrankung",
+      "r": [
+        "dia"
+      ],
+      "u": [
+        "Schwangerschaftsdiabetes",
+        "Zucker in der Schwangerschaft"
+      ],
+      "a": [
+        "GDM"
+      ],
+      "q": [
+        "katalog",
+        "dc_schwangerschaftsdiabetes"
+      ]
+    },
+    {
+      "b": "LADA",
+      "k": "erkrankung",
+      "r": [
+        "dia"
+      ],
+      "u": [
+        "Typ-1-Diabetes im Erwachsenenalter",
+        "Typ 1,5"
+      ],
+      "a": [
+        "LADA"
+      ],
+      "q": [
+        "dc_latenter_autoimmundiabetes"
+      ]
+    },
+    {
+      "b": "MODY",
+      "k": "erkrankung",
+      "r": [
+        "dia"
+      ],
+      "u": [
+        "erblicher Diabetes"
+      ],
+      "a": [
+        "MODY"
+      ],
+      "q": [
+        "dc_mody"
+      ]
+    },
+    {
+      "b": "Pankreopriver Diabetes",
+      "k": "erkrankung",
+      "r": [
+        "dia"
+      ],
+      "u": [
+        "Typ-3c-Diabetes",
+        "Diabetes nach Bauchspeicheldrüsenentzündung"
+      ],
+      "a": [
+        "T3cDM"
+      ],
+      "q": [
+        "dc_diabetes_mellitus"
+      ]
+    },
+    {
+      "b": "Oraler Glukosetoleranztest",
+      "k": "diagnostik",
+      "r": [
+        "dia"
+      ],
+      "u": [
+        "Zuckerbelastungstest",
+        "Zuckertest",
+        "Zuckerlösung trinken",
+        "Glukosetest"
+      ],
+      "a": [
+        "oGTT",
+        "OGTT"
+      ],
+      "q": [
+        "katalog",
+        "dc_oraler_glukosetoleranztest"
+      ]
+    },
+    {
+      "b": "Glukosetoleranzstörung",
+      "k": "befund",
+      "r": [
+        "dia"
+      ],
+      "u": [
+        "gestörte Glukosetoleranz",
+        "Vorstufe Diabetes"
+      ],
+      "a": [
+        "IGT"
+      ],
+      "q": [
+        "dc_gestoerte_glukosetoleranz",
+        "dc_praediabetes"
+      ]
+    },
+    {
+      "b": "Insulinresistenz",
+      "k": "physiologie",
+      "r": [
+        "dia"
+      ],
+      "u": [
+        "Insulin wirkt nicht richtig",
+        "Insulinresistenz"
+      ],
+      "q": [
+        "dc_insulinresistenz"
+      ]
+    },
+    {
+      "b": "Insulin",
+      "k": "physiologie",
+      "r": [
+        "dia"
+      ],
+      "u": [
+        "Insulin",
+        "Hormon der Bauchspeicheldrüse"
+      ],
+      "q": [
+        "dc_insulin"
+      ]
+    },
+    {
+      "b": "Glukagon",
+      "k": "physiologie",
+      "r": [
+        "dia"
+      ],
+      "u": [
+        "Gegenspieler von Insulin"
+      ],
+      "q": [
+        "dc_glucagon"
+      ]
+    },
+    {
+      "b": "C-Peptid",
+      "k": "diagnostik",
+      "r": [
+        "dia"
+      ],
+      "u": [
+        "C-Peptid",
+        "Eigeninsulin messen"
+      ],
+      "q": [
+        "dc_c_peptid"
+      ]
+    },
+    {
+      "b": "Autoantikörper bei Typ-1-Diabetes",
+      "k": "diagnostik",
+      "r": [
+        "dia"
+      ],
+      "u": [
+        "Diabetes-Antikörper",
+        "GAD-Antikörper",
+        "Inselzellantikörper"
+      ],
+      "a": [
+        "GADA",
+        "IA-2A",
+        "ICA",
+        "ZnT8"
+      ],
+      "q": [
+        "dc_glutamatdecarboxylase_antikoerper",
+        "dc_inselzellantikoerper"
+      ]
+    },
+    {
+      "b": "Glukose im Urin",
+      "k": "befund",
+      "r": [
+        "dia"
+      ],
+      "u": [
+        "Zucker im Urin",
+        "Glukosurie"
+      ],
+      "q": [
+        "dc_glukosurie"
+      ]
+    },
+    {
+      "b": "Ketonkörper",
+      "k": "diagnostik",
+      "r": [
+        "dia"
+      ],
+      "u": [
+        "Ketone",
+        "Aceton",
+        "Ketonmessung"
+      ],
+      "q": [
+        "dc_ketonkoerper"
+      ]
+    },
+    {
+      "b": "Fructosamin",
+      "k": "diagnostik",
+      "r": [
+        "dia"
+      ],
+      "u": [
+        "Fructosamin"
+      ],
+      "q": [
+        "dc_fructosamin"
+      ]
+    },
+    {
+      "b": "Hypoglykämie",
+      "k": "erkrankung",
+      "r": [
+        "dia"
+      ],
+      "u": [
+        "Unterzucker",
+        "Unterzuckerung",
+        "Hypo",
+        "Zucker zu niedrig"
+      ],
+      "a": [
+        "Hypo"
+      ],
+      "q": [
+        "dc_hypoglykaemie"
+      ]
+    },
+    {
+      "b": "Hyperglykämie",
+      "k": "befund",
+      "r": [
+        "dia"
+      ],
+      "u": [
+        "Überzucker",
+        "Zucker zu hoch",
+        "Hyper"
+      ],
+      "a": [
+        "Hyper"
+      ],
+      "q": [
+        "dc_hyperglykaemie"
+      ]
+    },
+    {
+      "b": "Diabetische Ketoazidose",
+      "k": "erkrankung",
+      "r": [
+        "dia"
+      ],
+      "u": [
+        "Ketoazidose",
+        "Übersäuerung",
+        "Ketoazidose mit Acetongeruch"
+      ],
+      "a": [
+        "DKA"
+      ],
+      "q": [
+        "dc_diabetische_ketoazidose"
+      ]
+    },
+    {
+      "b": "Hyperosmolares hyperglykämisches Syndrom",
+      "k": "erkrankung",
+      "r": [
+        "dia"
+      ],
+      "u": [
+        "hyperosmolares Koma"
+      ],
+      "a": [
+        "HHS"
+      ],
+      "q": [
+        "dc_hyperosmolares_diabetisches_koma"
+      ]
+    },
+    {
+      "b": "Coma diabeticum",
+      "k": "erkrankung",
+      "r": [
+        "dia"
+      ],
+      "u": [
+        "diabetisches Koma",
+        "Zuckerkoma"
+      ],
+      "q": [
+        "dc_coma_diabeticum"
+      ]
+    },
+    {
+      "b": "Hypoglykämiewahrnehmungsstörung",
+      "k": "befund",
+      "r": [
+        "dia"
+      ],
+      "u": [
+        "merkt Unterzucker nicht mehr",
+        "Hypo-Wahrnehmung gestört"
+      ],
+      "q": [
+        "dc_hypoglykaemie"
+      ]
+    },
+    {
+      "b": "Dawn-Phänomen",
+      "k": "physiologie",
+      "r": [
+        "dia"
+      ],
+      "u": [
+        "Morgenhoch",
+        "hoher Zucker am Morgen"
+      ],
+      "q": [
+        "dc_dawn_phaenomen"
+      ]
+    },
+    {
+      "b": "Somogyi-Effekt",
+      "k": "physiologie",
+      "r": [
+        "dia"
+      ],
+      "u": [
+        "nächtliche Unterzuckerung mit morgendlichem Hoch"
+      ],
+      "q": [
+        "dc_somogyi_phaenomen"
+      ]
+    },
+    {
+      "b": "Polyurie",
+      "k": "symptom",
+      "r": [
+        "dia"
+      ],
+      "u": [
+        "viel Wasserlassen",
+        "muss ständig pinkeln"
+      ],
+      "q": [
+        "dc_polyurie"
+      ]
+    },
+    {
+      "b": "Polydipsie",
+      "k": "symptom",
+      "r": [
+        "dia"
+      ],
+      "u": [
+        "großer Durst",
+        "ständig Durst",
+        "trinkt viel"
+      ],
+      "q": [
+        "dc_polydipsie"
+      ]
+    },
+    {
+      "b": "Blutzuckerselbstkontrolle",
+      "k": "diagnostik",
+      "r": [
+        "dia"
+      ],
+      "u": [
+        "Zucker messen",
+        "Blutzucker messen",
+        "piksen",
+        "Messgerät",
+        "Teststreifen"
+      ],
+      "a": [
+        "BZSK"
+      ],
+      "q": [
+        "dc_blutzuckermessgeraet"
+      ]
+    },
+    {
+      "b": "Blutzuckermessgerät",
+      "k": "instrument",
+      "r": [
+        "dia"
+      ],
+      "u": [
+        "Messgerät",
+        "BZ-Gerät",
+        "Zuckermessgerät"
+      ],
+      "q": [
+        "dc_blutzuckermessgeraet"
+      ]
+    },
+    {
+      "b": "Stechhilfe",
+      "k": "instrument",
+      "r": [
+        "dia"
+      ],
+      "u": [
+        "Stechhilfe",
+        "Lanzette",
+        "Piekser"
+      ],
+      "q": [
+        "dc_lanzette",
+        "dc_blutzuckermessgeraet"
+      ]
+    },
+    {
+      "b": "Teststreifen",
+      "k": "material",
+      "r": [
+        "dia"
+      ],
+      "u": [
+        "Teststreifen",
+        "Streifen"
+      ],
+      "q": [
+        "dc_blutzuckermessgeraet"
+      ]
+    },
+    {
+      "b": "Zielwert",
+      "k": "befund",
+      "r": [
+        "dia"
+      ],
+      "u": [
+        "Zielbereich",
+        "HbA1c-Ziel"
+      ],
+      "q": [
+        "dc_glykiertes_haemoglobin",
+        "nvl_dm2"
+      ]
+    },
+    {
+      "b": "Nationale VersorgungsLeitlinie Typ-2-Diabetes",
+      "k": "abkuerzung",
+      "r": [
+        "dia"
+      ],
+      "u": [
+        "Leitlinie",
+        "NVL"
+      ],
+      "a": [
+        "NVL"
+      ],
+      "q": [
+        "nvl_dm2"
+      ]
+    },
+    {
+      "b": "Insulintherapie",
+      "k": "behandlung",
+      "r": [
+        "ins"
+      ],
+      "u": [
+        "Insulin spritzen",
+        "auf Insulin umstellen",
+        "Spritzen"
+      ],
+      "q": [
+        "katalog",
+        "dc_insulintherapie"
+      ]
+    },
+    {
+      "b": "Intensivierte konventionelle Insulintherapie",
+      "k": "behandlung",
+      "r": [
+        "ins"
+      ],
+      "u": [
+        "Basis-Bolus",
+        "ICT",
+        "intensivierte Therapie"
+      ],
+      "a": [
+        "ICT",
+        "BBT"
+      ],
+      "q": [
+        "dc_intensivierte_konventionelle_insulintherapie"
+      ]
+    },
+    {
+      "b": "Konventionelle Insulintherapie",
+      "k": "behandlung",
+      "r": [
+        "ins"
+      ],
+      "u": [
+        "Mischinsulin zweimal täglich",
+        "CT"
+      ],
+      "a": [
+        "CT"
+      ],
+      "q": [
+        "dc_konventionelle_insulintherapie"
+      ]
+    },
+    {
+      "b": "Basalunterstützte orale Therapie",
+      "k": "behandlung",
+      "r": [
+        "ins"
+      ],
+      "u": [
+        "Basalinsulin plus Tabletten",
+        "BOT"
+      ],
+      "a": [
+        "BOT"
+      ],
+      "q": [
+        "dc_insulintherapie"
+      ]
+    },
+    {
+      "b": "Supplementäre Insulintherapie",
+      "k": "behandlung",
+      "r": [
+        "ins"
+      ],
+      "u": [
+        "Essensinsulin ohne Basal",
+        "SIT"
+      ],
+      "a": [
+        "SIT"
+      ],
+      "q": [
+        "dc_supplementaere_insulintherapie",
+        "dc_insulintherapie"
+      ]
+    },
+    {
+      "b": "Basalinsulin",
+      "k": "medikament",
+      "r": [
+        "ins"
+      ],
+      "u": [
+        "Langzeitinsulin",
+        "Basal",
+        "Verzögerungsinsulin",
+        "das lange Insulin"
+      ],
+      "q": [
+        "dc_verzoegerungsinsulin"
+      ]
+    },
+    {
+      "b": "Bolusinsulin",
+      "k": "medikament",
+      "r": [
+        "ins"
+      ],
+      "u": [
+        "Essensinsulin",
+        "Mahlzeiteninsulin",
+        "kurzes Insulin",
+        "Korrekturinsulin"
+      ],
+      "q": [
+        "dc_insulin"
+      ]
+    },
+    {
+      "b": "Insulinanalogon",
+      "k": "medikament",
+      "r": [
+        "ins"
+      ],
+      "u": [
+        "Analoginsulin",
+        "Analogon"
+      ],
+      "q": [
+        "dc_insulinanaloga"
+      ]
+    },
+    {
+      "b": "Humaninsulin",
+      "k": "medikament",
+      "r": [
+        "ins"
+      ],
+      "u": [
+        "Normalinsulin",
+        "Altinsulin",
+        "Normal",
+        "H-Insulin",
+        "Actrapid",
+        "Huminsulin",
+        "Insuman",
+        "Berlinsulin"
+      ],
+      "q": [
+        "dc_normalinsulin",
+        "dc_humaninsulin",
+        "dc_insulin",
+        "wp_humaninsulin"
+      ]
+    },
+    {
+      "b": "NPH-Insulin",
+      "k": "medikament",
+      "r": [
+        "ins"
+      ],
+      "u": [
+        "NPH",
+        "Verzögerungsinsulin",
+        "trübes Insulin",
+        "Protaphane",
+        "Huminsulin Basal"
+      ],
+      "a": [
+        "NPH"
+      ],
+      "q": [
+        "dc_nph_insulin",
+        "dc_insulin"
+      ]
+    },
+    {
+      "b": "Mischinsulin",
+      "k": "medikament",
+      "r": [
+        "ins"
+      ],
+      "u": [
+        "Mischinsulin",
+        "Mix-Insulin",
+        "30/70",
+        "Actraphane",
+        "NovoMix"
+      ],
+      "q": [
+        "dc_mischinsulin",
+        "dc_insulin"
+      ]
+    },
+    {
+      "b": "Insulin lispro",
+      "k": "medikament",
+      "r": [
+        "ins"
+      ],
+      "u": [
+        "kurzes Insulin",
+        "Humalog",
+        "Liprolog",
+        "Lyumjev"
+      ],
+      "q": [
+        "dc_insulin_lispro",
+        "dc_insulin",
+        "dc_insulinanaloga",
+        "wp_insulin_lispro"
+      ]
+    },
+    {
+      "b": "Insulin aspart",
+      "k": "medikament",
+      "r": [
+        "ins"
+      ],
+      "u": [
+        "kurzes Insulin",
+        "NovoRapid",
+        "Fiasp"
+      ],
+      "q": [
+        "dc_insulin_aspart",
+        "dc_insulin"
+      ]
+    },
+    {
+      "b": "Insulin glulisin",
+      "k": "medikament",
+      "r": [
+        "ins"
+      ],
+      "u": [
+        "kurzes Insulin",
+        "Apidra"
+      ],
+      "q": [
+        "dc_insulin_glulisin"
+      ]
+    },
+    {
+      "b": "Insulin glargin",
+      "k": "medikament",
+      "r": [
+        "ins"
+      ],
+      "u": [
+        "Langzeitinsulin",
+        "Lantus",
+        "Toujeo",
+        "Abasaglar"
+      ],
+      "q": [
+        "dc_insulin_glargin",
+        "dc_insulin"
+      ]
+    },
+    {
+      "b": "Insulin detemir",
+      "k": "medikament",
+      "r": [
+        "ins"
+      ],
+      "u": [
+        "Langzeitinsulin",
+        "Levemir"
+      ],
+      "q": [
+        "dc_insulin_detemir"
+      ]
+    },
+    {
+      "b": "Insulin degludec",
+      "k": "medikament",
+      "r": [
+        "ins"
+      ],
+      "u": [
+        "Langzeitinsulin",
+        "Tresiba"
+      ],
+      "q": [
+        "dc_insulin_degludec"
+      ]
+    },
+    {
+      "b": "Insulin icodec",
+      "k": "medikament",
+      "r": [
+        "ins"
+      ],
+      "u": [
+        "Wocheninsulin",
+        "einmal pro Woche Insulin",
+        "Awiqli"
+      ],
+      "q": [
+        "dc_insulin_icodec"
+      ]
+    },
+    {
+      "b": "Insulin degludec/Liraglutid",
+      "k": "medikament",
+      "r": [
+        "ins"
+      ],
+      "u": [
+        "Kombination Insulin und GLP-1",
+        "Xultophy"
+      ],
+      "a": [
+        "IDegLira"
+      ],
+      "q": [
+        "dc_insulin_degludec",
+        "wp_liraglutid"
+      ]
+    },
+    {
+      "b": "Insulin glargin/Lixisenatid",
+      "k": "medikament",
+      "r": [
+        "ins"
+      ],
+      "u": [
+        "Kombination Insulin und GLP-1",
+        "Suliqua"
+      ],
+      "a": [
+        "iGlarLixi"
+      ],
+      "q": [
+        "ema_suliqua",
+        "wp_lixisenatid"
+      ]
+    },
+    {
+      "b": "Insulin-Pen",
+      "k": "instrument",
+      "r": [
+        "ins"
+      ],
+      "u": [
+        "Pen",
+        "Insulinpen",
+        "Fertigpen"
+      ],
+      "q": [
+        "dc_insulinpen"
+      ]
+    },
+    {
+      "b": "Smart Pen",
+      "k": "instrument",
+      "r": [
+        "ins"
+      ],
+      "u": [
+        "smarter Pen",
+        "Pen mit App",
+        "InPen"
+      ],
+      "q": [
+        "dc_insulinpen",
+        "dsch_cgm"
+      ]
+    },
+    {
+      "b": "Pen-Nadel",
+      "k": "material",
+      "r": [
+        "ins"
+      ],
+      "u": [
+        "Nadel",
+        "Pennadel",
+        "Kanüle"
+      ],
+      "q": [
+        "dc_insulinpen"
+      ]
+    },
+    {
+      "b": "Spritzstelle",
+      "k": "anatomie",
+      "r": [
+        "ins"
+      ],
+      "u": [
+        "Bauch",
+        "Oberschenkel",
+        "Spritzareal",
+        "Injektionsstelle"
+      ],
+      "q": [
+        "dc_insulintherapie",
+        "dc_subkutane_injektion"
+      ]
+    },
+    {
+      "b": "Lipohypertrophie",
+      "k": "befund",
+      "r": [
+        "ins"
+      ],
+      "u": [
+        "Spritzbeule",
+        "Verhärtung an der Spritzstelle",
+        "Fettpolster vom Spritzen"
+      ],
+      "q": [
+        "dc_lipohypertrophie"
+      ]
+    },
+    {
+      "b": "Spritz-Ess-Abstand",
+      "k": "abkuerzung",
+      "r": [
+        "ins"
+      ],
+      "u": [
+        "Abstand zwischen Spritzen und Essen",
+        "SEA"
+      ],
+      "a": [
+        "SEA"
+      ],
+      "q": [
+        "dc_spritz_ess_abstand"
+      ]
+    },
+    {
+      "b": "BE-Faktor",
+      "k": "abkuerzung",
+      "r": [
+        "ins"
+      ],
+      "u": [
+        "KE-Faktor",
+        "Insulin pro BE",
+        "Faktor"
+      ],
+      "q": [
+        "dc_broteinheit_faktor",
+        "dc_broteinheit"
+      ]
+    },
+    {
+      "b": "Broteinheit",
+      "k": "abkuerzung",
+      "r": [
+        "ins",
+        "schul"
+      ],
+      "u": [
+        "BE",
+        "Broteinheit"
+      ],
+      "a": [
+        "BE"
+      ],
+      "q": [
+        "dc_broteinheit"
+      ]
+    },
+    {
+      "b": "Kohlenhydrateinheit",
+      "k": "abkuerzung",
+      "r": [
+        "ins",
+        "schul"
+      ],
+      "u": [
+        "KE",
+        "KHE",
+        "Kohlenhydrateinheit"
+      ],
+      "a": [
+        "KE",
+        "KHE"
+      ],
+      "q": [
+        "dc_kohlenhydrateinheit"
+      ]
+    },
+    {
+      "b": "Insulineinheit",
+      "k": "abkuerzung",
+      "r": [
+        "ins"
+      ],
+      "u": [
+        "Einheiten",
+        "IE",
+        "E"
+      ],
+      "a": [
+        "IE",
+        "E"
+      ],
+      "q": [
+        "dc_internationale_einheit"
+      ]
+    },
+    {
+      "b": "Milligramm pro Deziliter",
+      "k": "abkuerzung",
+      "r": [
+        "ins"
+      ],
+      "u": [
+        "Milligramm",
+        "mg/dl"
+      ],
+      "a": [
+        "mg/dl"
+      ],
+      "q": [
+        "dc_blutzucker"
+      ]
+    },
+    {
+      "b": "Millimol pro Liter",
+      "k": "abkuerzung",
+      "r": [
+        "ins"
+      ],
+      "u": [
+        "Millimol",
+        "mmol/l"
+      ],
+      "a": [
+        "mmol/l"
+      ],
+      "q": [
+        "dc_blutzucker"
+      ]
+    },
+    {
+      "b": "Insulinpumpentherapie",
+      "k": "behandlung",
+      "r": [
+        "ins"
+      ],
+      "u": [
+        "Pumpe",
+        "Insulinpumpe",
+        "Pumpentherapie",
+        "CSII"
+      ],
+      "a": [
+        "CSII"
+      ],
+      "q": [
+        "katalog",
+        "dc_insulinpumpe"
+      ]
+    },
+    {
+      "b": "Insulinpumpe",
+      "k": "instrument",
+      "r": [
+        "ins"
+      ],
+      "u": [
+        "Pumpe",
+        "Insulinpumpe",
+        "Patchpumpe",
+        "Pod",
+        "Schlauchpumpe"
+      ],
+      "q": [
+        "katalog",
+        "dc_insulinpumpe",
+        "dsch_pumpen"
+      ]
+    },
+    {
+      "b": "Basalrate",
+      "k": "abkuerzung",
+      "r": [
+        "ins"
+      ],
+      "u": [
+        "Basalrate",
+        "BR",
+        "Grundrate"
+      ],
+      "a": [
+        "BR"
+      ],
+      "q": [
+        "dc_basalrate"
+      ]
+    },
+    {
+      "b": "Temporäre Basalrate",
+      "k": "abkuerzung",
+      "r": [
+        "ins"
+      ],
+      "u": [
+        "TBR",
+        "temporäre Basalrate",
+        "Basalrate absenken"
+      ],
+      "a": [
+        "TBR"
+      ],
+      "q": [
+        "dc_basalrate"
+      ]
+    },
+    {
+      "b": "Bolus",
+      "k": "abkuerzung",
+      "r": [
+        "ins"
+      ],
+      "u": [
+        "Bolus",
+        "Essensbolus",
+        "Korrekturbolus",
+        "dualer Bolus",
+        "verzögerter Bolus"
+      ],
+      "q": [
+        "dc_insulinpumpentherapie",
+        "dc_insulinpumpe"
+      ]
+    },
+    {
+      "b": "Bolusrechner",
+      "k": "instrument",
+      "r": [
+        "ins"
+      ],
+      "u": [
+        "Bolusrechner",
+        "Bolusvorschlag"
+      ],
+      "q": [
+        "dc_insulinpumpe",
+        "dsch_pumpen"
+      ]
+    },
+    {
+      "b": "Infusionsset",
+      "k": "material",
+      "r": [
+        "ins"
+      ],
+      "u": [
+        "Katheter",
+        "Kanüle",
+        "Schlauch",
+        "Teflonkanüle",
+        "Stahlkanüle"
+      ],
+      "q": [
+        "dc_insulinpumpe",
+        "dsch_pumpen"
+      ]
+    },
+    {
+      "b": "Katheterwechsel",
+      "k": "behandlung",
+      "r": [
+        "ins"
+      ],
+      "u": [
+        "Katheter wechseln",
+        "Set wechseln",
+        "Pod wechseln"
+      ],
+      "q": [
+        "dc_insulinpumpe"
+      ]
+    },
+    {
+      "b": "Automatisierte Insulinabgabe",
+      "k": "behandlung",
+      "r": [
+        "ins"
+      ],
+      "u": [
+        "Closed Loop",
+        "Loop",
+        "AID",
+        "Hybrid-Closed-Loop",
+        "System regelt selbst"
+      ],
+      "a": [
+        "AID",
+        "HCL"
+      ],
+      "q": [
+        "dc_aid_system",
+        "dsch_aid"
+      ]
+    },
+    {
+      "b": "MiniMed 780G",
+      "k": "instrument",
+      "r": [
+        "ins"
+      ],
+      "u": [
+        "780G",
+        "Medtronic-Pumpe",
+        "SmartGuard"
+      ],
+      "q": [
+        "dsch_aid",
+        "dsch_pumpen"
+      ]
+    },
+    {
+      "b": "Omnipod 5",
+      "k": "instrument",
+      "r": [
+        "ins"
+      ],
+      "u": [
+        "Omnipod",
+        "Pod",
+        "schlauchlose Pumpe",
+        "Patchpumpe"
+      ],
+      "q": [
+        "dsch_aid",
+        "dsch_pumpen"
+      ]
+    },
+    {
+      "b": "t:slim X2",
+      "k": "instrument",
+      "r": [
+        "ins"
+      ],
+      "u": [
+        "Tandem",
+        "t:slim",
+        "Control-IQ"
+      ],
+      "q": [
+        "dsch_pumpen"
+      ]
+    },
+    {
+      "b": "mylife YpsoPump",
+      "k": "instrument",
+      "r": [
+        "ins"
+      ],
+      "u": [
+        "Ypsopump",
+        "Ypsomed",
+        "mylife Loop",
+        "CamAPS"
+      ],
+      "q": [
+        "dsch_pumpen",
+        "dsch_aid"
+      ]
+    },
+    {
+      "b": "CamAPS FX",
+      "k": "instrument",
+      "r": [
+        "ins"
+      ],
+      "u": [
+        "CamAPS",
+        "Loop-App"
+      ],
+      "q": [
+        "dsch_aid"
+      ]
+    },
+    {
+      "b": "Accu-Chek Insight",
+      "k": "instrument",
+      "r": [
+        "ins"
+      ],
+      "u": [
+        "Insight",
+        "Roche-Pumpe"
+      ],
+      "q": [
+        "dsch_pumpen"
+      ]
+    },
+    {
+      "b": "Kontinuierliche Glukosemessung",
+      "k": "diagnostik",
+      "r": [
+        "ins"
+      ],
+      "u": [
+        "CGM",
+        "Sensor",
+        "Zuckersensor",
+        "Gewebezucker",
+        "rtCGM"
+      ],
+      "a": [
+        "CGM",
+        "rtCGM"
+      ],
+      "q": [
+        "katalog",
+        "dc_kontinuierliche_glukosemessung",
+        "dsch_cgm"
+      ]
+    },
+    {
+      "b": "CGM-Sensor",
+      "k": "instrument",
+      "r": [
+        "ins"
+      ],
+      "u": [
+        "Sensor",
+        "Pflaster am Arm",
+        "Knopf am Arm",
+        "Sensor setzen",
+        "Sensorwechsel"
+      ],
+      "q": [
+        "katalog",
+        "dc_kontinuierliche_glukosemessung",
+        "dsch_cgm"
+      ]
+    },
+    {
+      "b": "Flash Glucose Monitoring",
+      "k": "diagnostik",
+      "r": [
+        "ins"
+      ],
+      "u": [
+        "Scannen",
+        "Libre scannen",
+        "FGM",
+        "iscCGM"
+      ],
+      "a": [
+        "FGM",
+        "iscCGM"
+      ],
+      "q": [
+        "dsch_cgm"
+      ]
+    },
+    {
+      "b": "FreeStyle Libre",
+      "k": "instrument",
+      "r": [
+        "ins"
+      ],
+      "u": [
+        "Libre",
+        "Libre 2",
+        "Libre 3",
+        "Libre 3 Plus",
+        "der Libre",
+        "LibreLink"
+      ],
+      "q": [
+        "dsch_cgm"
+      ]
+    },
+    {
+      "b": "Dexcom G7",
+      "k": "instrument",
+      "r": [
+        "ins"
+      ],
+      "u": [
+        "Dexcom",
+        "G7",
+        "G6",
+        "Dexcom-Sensor"
+      ],
+      "q": [
+        "dsch_cgm"
+      ]
+    },
+    {
+      "b": "Guardian 4",
+      "k": "instrument",
+      "r": [
+        "ins"
+      ],
+      "u": [
+        "Guardian",
+        "Medtronic-Sensor",
+        "Simplera"
+      ],
+      "q": [
+        "dsch_cgm"
+      ]
+    },
+    {
+      "b": "Eversense",
+      "k": "instrument",
+      "r": [
+        "ins"
+      ],
+      "u": [
+        "implantierter Sensor",
+        "Eversense"
+      ],
+      "q": [
+        "eversense",
+        "dsch_cgm"
+      ]
+    },
+    {
+      "b": "Accu-Chek SmartGuide",
+      "k": "instrument",
+      "r": [
+        "ins"
+      ],
+      "u": [
+        "SmartGuide",
+        "Roche-Sensor"
+      ],
+      "q": [
+        "dsch_cgm"
+      ]
+    },
+    {
+      "b": "Gewebeglukose",
+      "k": "physiologie",
+      "r": [
+        "ins"
+      ],
+      "u": [
+        "Gewebezucker",
+        "Zucker im Gewebe",
+        "Sensorwert"
+      ],
+      "q": [
+        "dc_kontinuierliche_glukosemessung"
+      ]
+    },
+    {
+      "b": "Time in Range",
+      "k": "befund",
+      "r": [
+        "ins"
+      ],
+      "u": [
+        "Zeit im Zielbereich",
+        "TIR",
+        "Zielbereichszeit"
+      ],
+      "a": [
+        "TIR",
+        "TBR",
+        "TAR"
+      ],
+      "q": [
+        "agp"
+      ]
+    },
+    {
+      "b": "Ambulantes Glukoseprofil",
+      "k": "befund",
+      "r": [
+        "ins"
+      ],
+      "u": [
+        "AGP",
+        "Glukosebericht",
+        "CGM-Auswertung",
+        "Kurve"
+      ],
+      "a": [
+        "AGP"
+      ],
+      "q": [
+        "agp"
+      ]
+    },
+    {
+      "b": "Glukosemanagement-Indikator",
+      "k": "befund",
+      "r": [
+        "ins"
+      ],
+      "u": [
+        "GMI",
+        "geschätzter HbA1c"
+      ],
+      "a": [
+        "GMI"
+      ],
+      "q": [
+        "agp"
+      ]
+    },
+    {
+      "b": "Variationskoeffizient",
+      "k": "befund",
+      "r": [
+        "ins"
+      ],
+      "u": [
+        "Schwankungen",
+        "Glukosevariabilität",
+        "CV"
+      ],
+      "a": [
+        "CV"
+      ],
+      "q": [
+        "agp"
+      ]
+    },
+    {
+      "b": "Trendpfeil",
+      "k": "befund",
+      "r": [
+        "ins"
+      ],
+      "u": [
+        "Pfeil nach oben",
+        "Pfeil nach unten",
+        "Trendpfeil"
+      ],
+      "q": [
+        "dc_kontinuierliche_glukosemessung",
+        "dsch_cgm"
+      ]
+    },
+    {
+      "b": "Alarm bei Unterzucker",
+      "k": "befund",
+      "r": [
+        "ins"
+      ],
+      "u": [
+        "Alarm",
+        "Hypo-Alarm",
+        "Sensor piept"
+      ],
+      "q": [
+        "dsch_cgm"
+      ]
+    },
+    {
+      "b": "Kalibrierung",
+      "k": "behandlung",
+      "r": [
+        "ins"
+      ],
+      "u": [
+        "kalibrieren",
+        "blutig gegenmessen"
+      ],
+      "q": [
+        "dsch_cgm"
+      ]
+    },
+    {
+      "b": "Glukagon-Notfallset",
+      "k": "medikament",
+      "r": [
+        "ins"
+      ],
+      "u": [
+        "Notfallspritze",
+        "Glukagonspritze",
+        "Nasenspray bei Unterzucker",
+        "Baqsimi",
+        "GlucaGen"
+      ],
+      "q": [
+        "dc_glucagon",
+        "wp_glucagon"
+      ]
+    },
+    {
+      "b": "Traubenzucker",
+      "k": "material",
+      "r": [
+        "ins"
+      ],
+      "u": [
+        "Traubenzucker",
+        "Saft bei Hypo",
+        "schnelle BE"
+      ],
+      "q": [
+        "dc_glukose",
+        "dc_hypoglykaemie"
+      ]
+    },
+    {
+      "b": "Diabetesschulung",
+      "k": "behandlung",
+      "r": [
+        "schul"
+      ],
+      "u": [
+        "Schulung",
+        "Diabetes-Schulung",
+        "Kurs",
+        "DMP-Schulung"
+      ],
+      "q": [
+        "katalog",
+        "dc_diabetesschulung",
+        "ddg_schulung"
+      ]
+    },
+    {
+      "b": "Ernährungsberatung",
+      "k": "behandlung",
+      "r": [
+        "schul"
+      ],
+      "u": [
+        "Ernährungsberatung",
+        "Diätberatung",
+        "Ernährungsumstellung"
+      ],
+      "q": [
+        "katalog",
+        "dc_ernaehrungsberatung"
+      ]
+    },
+    {
+      "b": "Kohlenhydrate",
+      "k": "physiologie",
+      "r": [
+        "schul"
+      ],
+      "u": [
+        "KH",
+        "Kohlenhydrate",
+        "Zucker und Stärke"
+      ],
+      "a": [
+        "KH"
+      ],
+      "q": [
+        "dc_kohlenhydrat"
+      ]
+    },
+    {
+      "b": "Glykämischer Index",
+      "k": "physiologie",
+      "r": [
+        "schul"
+      ],
+      "u": [
+        "GI",
+        "wie schnell Zucker ins Blut geht"
+      ],
+      "a": [
+        "GI"
+      ],
+      "q": [
+        "dc_glykaemischer_index"
+      ]
+    },
+    {
+      "b": "Diabetesberaterin",
+      "k": "abkuerzung",
+      "r": [
+        "schul"
+      ],
+      "u": [
+        "Diabetesberaterin DDG",
+        "Diabetesassistentin",
+        "Beraterin"
+      ],
+      "a": [
+        "DB",
+        "DA"
+      ],
+      "q": [
+        "ddg_berater",
+        "ddg_schulung"
+      ]
+    },
+    {
+      "b": "Deutsche Diabetes Gesellschaft",
+      "k": "abkuerzung",
+      "r": [
+        "schul"
+      ],
+      "u": [
+        "DDG",
+        "Fachgesellschaft"
+      ],
+      "a": [
+        "DDG"
+      ],
+      "q": [
+        "dc_deutsche_diabetes_gesellschaft",
+        "ddg_schulung"
+      ]
+    },
+    {
+      "b": "Sport und Diabetes",
+      "k": "behandlung",
+      "r": [
+        "schul"
+      ],
+      "u": [
+        "Bewegung",
+        "Sport mit Insulin",
+        "Sport-BE"
+      ],
+      "q": [
+        "ddg_schulung",
+        "dc_diabetes_mellitus"
+      ]
+    },
+    {
+      "b": "Lebensstilintervention",
+      "k": "behandlung",
+      "r": [
+        "schul"
+      ],
+      "u": [
+        "Abnehmen und Bewegung",
+        "Lebensstiländerung"
+      ],
+      "q": [
+        "dc_diabetes_mellitus_typ_2"
+      ]
+    },
+    {
+      "b": "Fahrtauglichkeit bei Diabetes",
+      "k": "abkuerzung",
+      "r": [
+        "schul"
+      ],
+      "u": [
+        "Autofahren mit Insulin",
+        "Führerschein und Zucker"
+      ],
+      "q": [
+        "dc_fahreignung"
+      ]
+    },
+    {
+      "b": "Diabetisches Fußsyndrom",
+      "k": "erkrankung",
+      "r": [
+        "folge"
+      ],
+      "u": [
+        "Diabetischer Fuß",
+        "Zuckerfuß",
+        "offene Stelle am Fuß"
+      ],
+      "a": [
+        "DFS"
+      ],
+      "q": [
+        "katalog",
+        "dc_diabetisches_fusssyndrom"
+      ]
+    },
+    {
+      "b": "Fußuntersuchung",
+      "k": "diagnostik",
+      "r": [
+        "folge"
+      ],
+      "u": [
+        "Fuß-Check",
+        "Füße anschauen",
+        "Fußinspektion"
+      ],
+      "q": [
+        "katalog",
+        "dc_diabetisches_fusssyndrom",
+        "nvl_dm2"
+      ]
+    },
+    {
+      "b": "Monofilament-Test",
+      "k": "diagnostik",
+      "r": [
+        "folge"
+      ],
+      "u": [
+        "Monofilament",
+        "Fädchentest",
+        "Berührungstest am Fuß"
+      ],
+      "q": [
+        "dc_monofilament"
+      ]
+    },
+    {
+      "b": "Stimmgabeltest",
+      "k": "diagnostik",
+      "r": [
+        "folge"
+      ],
+      "u": [
+        "Stimmgabel",
+        "Vibrationsempfinden",
+        "Rydel-Seiffer"
+      ],
+      "q": [
+        "dc_stimmgabeltest",
+        "dc_stimmgabel_nach_rydel_und_seiffer"
+      ]
+    },
+    {
+      "b": "Pallästhesie",
+      "k": "befund",
+      "r": [
+        "folge"
+      ],
+      "u": [
+        "Vibrationsempfinden"
+      ],
+      "q": [
+        "dc_pallaesthesie"
+      ]
+    },
+    {
+      "b": "Diabetische Polyneuropathie",
+      "k": "erkrankung",
+      "r": [
+        "folge"
+      ],
+      "u": [
+        "Nervenschaden",
+        "Kribbeln in den Füßen",
+        "taube Füße",
+        "Ameisenlaufen"
+      ],
+      "a": [
+        "PNP",
+        "DPN"
+      ],
+      "q": [
+        "dc_diabetische_polyneuropathie",
+        "dc_polyneuropathie"
+      ]
+    },
+    {
+      "b": "Diabetische Retinopathie",
+      "k": "erkrankung",
+      "r": [
+        "folge"
+      ],
+      "u": [
+        "Augenschaden durch Zucker",
+        "Netzhautschaden"
+      ],
+      "a": [
+        "DR"
+      ],
+      "q": [
+        "dc_diabetische_retinopathie"
+      ]
+    },
+    {
+      "b": "Diabetische Makulopathie",
+      "k": "erkrankung",
+      "r": [
+        "folge"
+      ],
+      "u": [
+        "Makulaödem"
+      ],
+      "a": [
+        "DMÖ"
+      ],
+      "q": [
+        "dc_diabetische_makulopathie",
+        "dc_diabetisches_makulaoedem"
+      ]
+    },
+    {
+      "b": "Diabetische Nephropathie",
+      "k": "erkrankung",
+      "r": [
+        "folge"
+      ],
+      "u": [
+        "Nierenschaden durch Zucker"
+      ],
+      "a": [
+        "DN"
+      ],
+      "q": [
+        "dc_diabetische_nephropathie"
+      ]
+    },
+    {
+      "b": "Mikroalbuminurie",
+      "k": "befund",
+      "r": [
+        "folge"
+      ],
+      "u": [
+        "Eiweiß im Urin",
+        "Mikroalbumin"
+      ],
+      "q": [
+        "dc_mikroalbuminurie"
+      ]
+    },
+    {
+      "b": "Makroangiopathie",
+      "k": "erkrankung",
+      "r": [
+        "folge"
+      ],
+      "u": [
+        "große Gefäße geschädigt"
+      ],
+      "q": [
+        "dc_makroangiopathie"
+      ]
+    },
+    {
+      "b": "Mikroangiopathie",
+      "k": "erkrankung",
+      "r": [
+        "folge"
+      ],
+      "u": [
+        "kleine Gefäße geschädigt"
+      ],
+      "q": [
+        "dc_mikroangiopathie"
+      ]
+    },
+    {
+      "b": "Charcot-Fuß",
+      "k": "erkrankung",
+      "r": [
+        "folge"
+      ],
+      "u": [
+        "Charcot",
+        "diabetische Neuroosteoarthropathie"
+      ],
+      "a": [
+        "DNOAP"
+      ],
+      "q": [
+        "dc_charcot_fuss"
+      ]
+    },
+    {
+      "b": "Malum perforans",
+      "k": "erkrankung",
+      "r": [
+        "folge"
+      ],
+      "u": [
+        "Druckgeschwür am Fuß",
+        "Ulkus an der Fußsohle"
+      ],
+      "q": [
+        "dc_malum_perforans"
+      ]
+    },
+    {
+      "b": "Wagner-Armstrong-Klassifikation",
+      "k": "befund",
+      "r": [
+        "folge"
+      ],
+      "u": [
+        "Wagner-Stadium"
+      ],
+      "q": [
+        "dc_wagner_armstrong_klassifikation"
+      ]
+    },
+    {
+      "b": "Diabetische Gastroparese",
+      "k": "erkrankung",
+      "r": [
+        "folge"
+      ],
+      "u": [
+        "Magenlähmung",
+        "Magen entleert sich langsam"
+      ],
+      "q": [
+        "dc_gastroparese"
+      ]
+    },
+    {
+      "b": "Erektile Dysfunktion",
+      "k": "erkrankung",
+      "r": [
+        "folge"
+      ],
+      "u": [
+        "Erektionsstörung",
+        "Potenzstörung"
+      ],
+      "a": [
+        "ED"
+      ],
+      "q": [
+        "dc_erektile_dysfunktion"
+      ]
+    },
+    {
+      "b": "Diabetesschutzschuh",
+      "k": "material",
+      "r": [
+        "folge"
+      ],
+      "u": [
+        "Diabetikerschuhe",
+        "Einlagen",
+        "orthopädische Schuhe"
+      ],
+      "q": [
+        "dc_diabetisches_fusssyndrom"
+      ]
+    },
+    {
+      "b": "Podologie",
+      "k": "behandlung",
+      "r": [
+        "folge"
+      ],
+      "u": [
+        "medizinische Fußpflege",
+        "Podologe"
+      ],
+      "q": [
+        "dc_podologie"
+      ]
+    },
+    {
+      "b": "Hyperkeratose",
+      "k": "befund",
+      "r": [
+        "folge"
+      ],
+      "u": [
+        "Hornhaut",
+        "Schwiele"
+      ],
+      "q": [
+        "dc_hyperkeratose"
+      ]
+    },
+    {
+      "b": "Augenhintergrunduntersuchung",
+      "k": "diagnostik",
+      "r": [
+        "folge"
+      ],
+      "u": [
+        "Augenarzt",
+        "Augenhintergrund",
+        "Netzhautkontrolle",
+        "Fundoskopie"
+      ],
+      "q": [
+        "dc_ophthalmoskopie"
+      ]
+    },
+    {
+      "b": "Erstvorstellung Schilddrüse",
+      "k": "diagnostik",
+      "r": [
+        "sd"
+      ],
+      "u": [
+        "Schilddrüsenabklärung",
+        "Schilddrüse untersuchen lassen"
+      ],
+      "q": [
+        "katalog",
+        "dc_schilddruese"
+      ]
+    },
+    {
+      "b": "Hashimoto-Thyreoiditis",
+      "k": "erkrankung",
+      "r": [
+        "sd"
+      ],
+      "u": [
+        "Hashimoto",
+        "Schilddrüsenentzündung",
+        "Autoimmunthyreoiditis"
+      ],
+      "a": [
+        "AIT",
+        "HT"
+      ],
+      "q": [
+        "katalog",
+        "dc_hashimoto_thyreoiditis"
+      ]
+    },
+    {
+      "b": "Morbus Basedow",
+      "k": "erkrankung",
+      "r": [
+        "sd"
+      ],
+      "u": [
+        "Basedow",
+        "Graves",
+        "Überfunktion mit Augen"
+      ],
+      "q": [
+        "katalog",
+        "dc_morbus_basedow"
+      ]
+    },
+    {
+      "b": "Endokrine Orbitopathie",
+      "k": "erkrankung",
+      "r": [
+        "sd"
+      ],
+      "u": [
+        "Glupschaugen",
+        "hervortretende Augen"
+      ],
+      "a": [
+        "EO"
+      ],
+      "q": [
+        "dc_endokrine_orbitopathie"
+      ]
+    },
+    {
+      "b": "Schilddrüsenautonomie",
+      "k": "erkrankung",
+      "r": [
+        "sd"
+      ],
+      "u": [
+        "heißer Knoten",
+        "autonomes Adenom",
+        "Autonomie"
+      ],
+      "q": [
+        "dc_schilddruesenautonomie"
+      ]
+    },
+    {
+      "b": "Schilddrüsenkarzinom",
+      "k": "erkrankung",
+      "r": [
+        "sd"
+      ],
+      "u": [
+        "Schilddrüsenkrebs"
+      ],
+      "q": [
+        "dc_schilddruesenkarzinom"
+      ]
+    },
+    {
+      "b": "Subakute Thyreoiditis de Quervain",
+      "k": "erkrankung",
+      "r": [
+        "sd"
+      ],
+      "u": [
+        "schmerzhafte Schilddrüsenentzündung",
+        "de Quervain"
+      ],
+      "q": [
+        "dc_thyreoiditis_de_quervain"
+      ]
+    },
+    {
+      "b": "Postpartale Thyreoiditis",
+      "k": "erkrankung",
+      "r": [
+        "sd"
+      ],
+      "u": [
+        "Schilddrüsenentzündung nach Geburt"
+      ],
+      "q": [
+        "dc_postpartale_thyreoiditis"
+      ]
+    },
+    {
+      "b": "Latente Hypothyreose",
+      "k": "befund",
+      "r": [
+        "sd"
+      ],
+      "u": [
+        "leichte Unterfunktion",
+        "TSH etwas erhöht"
+      ],
+      "q": [
+        "dc_latente_hypothyreose",
+        "dc_hypothyreose"
+      ]
+    },
+    {
+      "b": "Thyreoperoxidase-Antikörper",
+      "k": "diagnostik",
+      "r": [
+        "sd"
+      ],
+      "u": [
+        "TPO",
+        "TPO-Antikörper",
+        "Hashimoto-Antikörper"
+      ],
+      "a": [
+        "TPO-AK",
+        "Anti-TPO"
+      ],
+      "q": [
+        "dc_anti_tpo"
+      ]
+    },
+    {
+      "b": "Thyreoglobulin-Antikörper",
+      "k": "diagnostik",
+      "r": [
+        "sd"
+      ],
+      "u": [
+        "TAK",
+        "Tg-Antikörper"
+      ],
+      "a": [
+        "TAK",
+        "Tg-AK"
+      ],
+      "q": [
+        "dc_antithyreoglobulin"
+      ]
+    },
+    {
+      "b": "TSH-Rezeptor-Antikörper",
+      "k": "diagnostik",
+      "r": [
+        "sd"
+      ],
+      "u": [
+        "TRAK",
+        "Basedow-Antikörper"
+      ],
+      "a": [
+        "TRAK",
+        "TRAb"
+      ],
+      "q": [
+        "dc_trak"
+      ]
+    },
+    {
+      "b": "Thyreoglobulin",
+      "k": "diagnostik",
+      "r": [
+        "sd"
+      ],
+      "u": [
+        "Tg",
+        "Tumormarker Schilddrüse"
+      ],
+      "a": [
+        "Tg"
+      ],
+      "q": [
+        "dc_thyreoglobulin"
+      ]
+    },
+    {
+      "b": "Calcitonin",
+      "k": "diagnostik",
+      "r": [
+        "sd"
+      ],
+      "u": [
+        "Calcitonin"
+      ],
+      "q": [
+        "dc_calcitonin"
+      ]
+    },
+    {
+      "b": "Schilddrüsenszintigraphie",
+      "k": "diagnostik",
+      "r": [
+        "sd"
+      ],
+      "u": [
+        "Szinti",
+        "Szintigraphie",
+        "Schilddrüsenszinti"
+      ],
+      "q": [
+        "dc_schilddruesenszintigraphie"
+      ]
+    },
+    {
+      "b": "Feinnadelpunktion der Schilddrüse",
+      "k": "diagnostik",
+      "r": [
+        "sd"
+      ],
+      "u": [
+        "Punktion",
+        "Feinnadelpunktion",
+        "Schilddrüse punktieren"
+      ],
+      "a": [
+        "FNP",
+        "FNA"
+      ],
+      "q": [
+        "katalog",
+        "dc_feinnadelbiopsie"
+      ]
+    },
+    {
+      "b": "Zytologie",
+      "k": "diagnostik",
+      "r": [
+        "sd"
+      ],
+      "u": [
+        "Zellen anschauen",
+        "zytologischer Befund"
+      ],
+      "q": [
+        "dc_zytologie"
+      ]
+    },
+    {
+      "b": "TI-RADS",
+      "k": "befund",
+      "r": [
+        "sd"
+      ],
+      "u": [
+        "TIRADS",
+        "Knotenklassifikation"
+      ],
+      "a": [
+        "TI-RADS"
+      ],
+      "q": [
+        "dc_tirads"
+      ]
+    },
+    {
+      "b": "Echoarm",
+      "k": "befund",
+      "r": [
+        "sd"
+      ],
+      "u": [
+        "echoarm",
+        "dunkel im Ultraschall"
+      ],
+      "q": [
+        "dc_echogenitaet"
+      ]
+    },
+    {
+      "b": "Schilddrüsenvolumen",
+      "k": "befund",
+      "r": [
+        "sd"
+      ],
+      "u": [
+        "Volumen",
+        "Milliliter Schilddrüse"
+      ],
+      "q": [
+        "dc_schilddruese"
+      ]
+    },
+    {
+      "b": "Thyreoidektomie",
+      "k": "behandlung",
+      "r": [
+        "sd"
+      ],
+      "u": [
+        "Schilddrüsen-OP",
+        "Schilddrüse raus",
+        "Schilddrüsenentfernung"
+      ],
+      "a": [
+        "TE"
+      ],
+      "q": [
+        "katalog",
+        "dc_schilddruesenresektion"
+      ]
+    },
+    {
+      "b": "Hemithyreoidektomie",
+      "k": "behandlung",
+      "r": [
+        "sd"
+      ],
+      "u": [
+        "halbe Schilddrüse raus",
+        "Hemi"
+      ],
+      "q": [
+        "katalog",
+        "dc_hemithyreoidektomie"
+      ]
+    },
+    {
+      "b": "Radiojodtherapie",
+      "k": "behandlung",
+      "r": [
+        "sd"
+      ],
+      "u": [
+        "Radiojod",
+        "Jodtherapie",
+        "RJT"
+      ],
+      "a": [
+        "RJT",
+        "RIT"
+      ],
+      "q": [
+        "dc_radiojodtherapie"
+      ]
+    },
+    {
+      "b": "Hypoparathyreoidismus",
+      "k": "erkrankung",
+      "r": [
+        "sd"
+      ],
+      "u": [
+        "Nebenschilddrüsenunterfunktion",
+        "Kribbeln nach Schilddrüsen-OP"
+      ],
+      "q": [
+        "dc_hypoparathyreoidismus"
+      ]
+    },
+    {
+      "b": "Recurrensparese",
+      "k": "erkrankung",
+      "r": [
+        "sd"
+      ],
+      "u": [
+        "Stimmbandlähmung",
+        "heiser nach OP"
+      ],
+      "q": [
+        "dc_recurrensparese"
+      ]
+    },
+    {
+      "b": "Liothyronin",
+      "k": "medikament",
+      "r": [
+        "sd"
+      ],
+      "u": [
+        "T3-Tablette",
+        "Thybon",
+        "Novothyral"
+      ],
+      "q": [
+        "dc_triiodthyronin",
+        "wp_liothyronin"
+      ]
+    },
+    {
+      "b": "Perchlorat",
+      "k": "medikament",
+      "r": [
+        "sd"
+      ],
+      "u": [
+        "Irenat"
+      ],
+      "q": [
+        "dc_perchlorat"
+      ]
+    },
+    {
+      "b": "Propylthiouracil",
+      "k": "medikament",
+      "r": [
+        "sd"
+      ],
+      "u": [
+        "PTU",
+        "Propycil"
+      ],
+      "a": [
+        "PTU"
+      ],
+      "q": [
+        "dc_propylthiouracil"
+      ]
+    },
+    {
+      "b": "Jodmangel",
+      "k": "erkrankung",
+      "r": [
+        "sd"
+      ],
+      "u": [
+        "zu wenig Jod"
+      ],
+      "q": [
+        "dc_jodmangel"
+      ]
+    },
+    {
+      "b": "Thyreotoxische Krise",
+      "k": "erkrankung",
+      "r": [
+        "sd"
+      ],
+      "u": [
+        "schwere Überfunktion"
+      ],
+      "q": [
+        "dc_thyreotoxische_krise"
+      ]
+    },
+    {
+      "b": "Nebenschilddrüse",
+      "k": "anatomie",
+      "r": [
+        "sd",
+        "osteo"
+      ],
+      "u": [
+        "Epithelkörperchen"
+      ],
+      "q": [
+        "dc_nebenschilddruese"
+      ]
+    },
+    {
+      "b": "Primärer Hyperparathyreoidismus",
+      "k": "erkrankung",
+      "r": [
+        "sd"
+      ],
+      "u": [
+        "Nebenschilddrüsenüberfunktion",
+        "pHPT"
+      ],
+      "a": [
+        "pHPT"
+      ],
+      "q": [
+        "dc_primaerer_hyperparathyreoidismus",
+        "dc_hyperparathyreoidismus"
+      ]
+    },
+    {
+      "b": "Parathormon",
+      "k": "diagnostik",
+      "r": [
+        "sd",
+        "osteo"
+      ],
+      "u": [
+        "PTH",
+        "Nebenschilddrüsenhormon"
+      ],
+      "a": [
+        "PTH"
+      ],
+      "q": [
+        "dc_parathormon"
+      ]
+    },
+    {
+      "b": "Polyzystisches Ovarialsyndrom",
+      "k": "erkrankung",
+      "r": [
+        "hormon"
+      ],
+      "u": [
+        "PCO",
+        "PCOS",
+        "Zysten an den Eierstöcken"
+      ],
+      "a": [
+        "PCOS"
+      ],
+      "q": [
+        "katalog",
+        "dc_polyendokrines_metabolisches_ovarialsyndrom"
+      ]
+    },
+    {
+      "b": "Hirsutismus",
+      "k": "symptom",
+      "r": [
+        "hormon"
+      ],
+      "u": [
+        "vermehrte Behaarung",
+        "Bartwuchs bei Frauen"
+      ],
+      "q": [
+        "katalog",
+        "dc_hirsutismus"
+      ]
+    },
+    {
+      "b": "Amenorrhö",
+      "k": "symptom",
+      "r": [
+        "hormon"
+      ],
+      "u": [
+        "Periode bleibt aus",
+        "keine Regel"
+      ],
+      "q": [
+        "dc_amenorrhoe"
+      ]
+    },
+    {
+      "b": "Zyklusstörung",
+      "k": "symptom",
+      "r": [
+        "hormon"
+      ],
+      "u": [
+        "unregelmäßige Periode"
+      ],
+      "q": [
+        "dc_zyklusstoerung"
+      ]
+    },
+    {
+      "b": "Klimakterium",
+      "k": "physiologie",
+      "r": [
+        "hormon"
+      ],
+      "u": [
+        "Wechseljahre",
+        "Menopause"
+      ],
+      "q": [
+        "dc_klimakterium"
+      ]
+    },
+    {
+      "b": "Hitzewallung",
+      "k": "symptom",
+      "r": [
+        "hormon"
+      ],
+      "u": [
+        "Hitzewallungen",
+        "fliegende Hitze"
+      ],
+      "q": [
+        "dc_hitzewallung"
+      ]
+    },
+    {
+      "b": "Hypogonadismus",
+      "k": "erkrankung",
+      "r": [
+        "hormon"
+      ],
+      "u": [
+        "Testosteronmangel",
+        "Hormonmangel beim Mann"
+      ],
+      "q": [
+        "katalog",
+        "dc_hypogonadismus"
+      ]
+    },
+    {
+      "b": "Testosteron",
+      "k": "diagnostik",
+      "r": [
+        "hormon"
+      ],
+      "u": [
+        "Testosteron",
+        "Männerhormon"
+      ],
+      "q": [
+        "dc_testosteron",
+        "wp_testosteron"
+      ]
+    },
+    {
+      "b": "Gynäkomastie",
+      "k": "befund",
+      "r": [
+        "hormon"
+      ],
+      "u": [
+        "Brustwachstum beim Mann",
+        "Männerbrust"
+      ],
+      "q": [
+        "dc_gynaekomastie"
+      ]
+    },
+    {
+      "b": "Libidoverlust",
+      "k": "symptom",
+      "r": [
+        "hormon"
+      ],
+      "u": [
+        "keine Lust",
+        "Libido weg"
+      ],
+      "q": [
+        "dc_libido"
+      ]
+    },
+    {
+      "b": "Luteinisierendes Hormon",
+      "k": "diagnostik",
+      "r": [
+        "hormon"
+      ],
+      "u": [
+        "LH"
+      ],
+      "a": [
+        "LH"
+      ],
+      "q": [
+        "dc_luteinisierendes_hormon"
+      ]
+    },
+    {
+      "b": "Follikelstimulierendes Hormon",
+      "k": "diagnostik",
+      "r": [
+        "hormon"
+      ],
+      "u": [
+        "FSH"
+      ],
+      "a": [
+        "FSH"
+      ],
+      "q": [
+        "dc_follikelstimulierendes_hormon"
+      ]
+    },
+    {
+      "b": "Östradiol",
+      "k": "diagnostik",
+      "r": [
+        "hormon"
+      ],
+      "u": [
+        "Östrogen",
+        "E2"
+      ],
+      "a": [
+        "E2"
+      ],
+      "q": [
+        "dc_estradiol"
+      ]
+    },
+    {
+      "b": "Progesteron",
+      "k": "diagnostik",
+      "r": [
+        "hormon"
+      ],
+      "u": [
+        "Gelbkörperhormon"
+      ],
+      "q": [
+        "dc_progesteron"
+      ]
+    },
+    {
+      "b": "Sexualhormon-bindendes Globulin",
+      "k": "diagnostik",
+      "r": [
+        "hormon"
+      ],
+      "u": [
+        "SHBG"
+      ],
+      "a": [
+        "SHBG"
+      ],
+      "q": [
+        "dc_sexualhormonbindendes_globulin"
+      ]
+    },
+    {
+      "b": "Dehydroepiandrosteronsulfat",
+      "k": "diagnostik",
+      "r": [
+        "hormon"
+      ],
+      "u": [
+        "DHEAS",
+        "DHEA-S"
+      ],
+      "a": [
+        "DHEAS"
+      ],
+      "q": [
+        "dc_dehydroepiandrosteron"
+      ]
+    },
+    {
+      "b": "Anti-Müller-Hormon",
+      "k": "diagnostik",
+      "r": [
+        "hormon"
+      ],
+      "u": [
+        "AMH",
+        "Eizellreserve"
+      ],
+      "a": [
+        "AMH"
+      ],
+      "q": [
+        "dc_anti_mueller_hormon"
+      ]
+    },
+    {
+      "b": "Adrenogenitales Syndrom",
+      "k": "erkrankung",
+      "r": [
+        "hormon"
+      ],
+      "u": [
+        "AGS"
+      ],
+      "a": [
+        "AGS"
+      ],
+      "q": [
+        "dc_adrenogenitales_syndrom"
+      ]
+    },
+    {
+      "b": "Hormonersatztherapie",
+      "k": "behandlung",
+      "r": [
+        "hormon"
+      ],
+      "u": [
+        "Hormontherapie",
+        "Hormone in den Wechseljahren"
+      ],
+      "a": [
+        "HRT",
+        "HET"
+      ],
+      "q": [
+        "dc_hormonersatztherapie"
+      ]
+    },
+    {
+      "b": "Testosteronersatztherapie",
+      "k": "behandlung",
+      "r": [
+        "hormon"
+      ],
+      "u": [
+        "Testosterongel",
+        "Testosteronspritze"
+      ],
+      "q": [
+        "dc_testosteron",
+        "wp_testosteron"
+      ]
+    },
+    {
+      "b": "Transidentität",
+      "k": "abkuerzung",
+      "r": [
+        "hormon"
+      ],
+      "u": [
+        "Geschlechtsangleichende Hormontherapie"
+      ],
+      "q": [
+        "dc_geschlechtsinkongruenz"
+      ]
+    },
+    {
+      "b": "Nebenniere",
+      "k": "anatomie",
+      "r": [
+        "nn"
+      ],
+      "u": [
+        "Nebenniere"
+      ],
+      "a": [
+        "NN"
+      ],
+      "q": [
+        "katalog",
+        "dc_nebenniere"
+      ]
+    },
+    {
+      "b": "Nebenniereninzidentalom",
+      "k": "befund",
+      "r": [
+        "nn"
+      ],
+      "u": [
+        "Zufallsbefund Nebenniere",
+        "Knoten an der Nebenniere"
+      ],
+      "q": [
+        "katalog",
+        "dc_inzidentalom"
+      ]
+    },
+    {
+      "b": "Cushing-Syndrom",
+      "k": "erkrankung",
+      "r": [
+        "nn"
+      ],
+      "u": [
+        "Cushing",
+        "zu viel Cortisol",
+        "Vollmondgesicht"
+      ],
+      "q": [
+        "dc_cushing_syndrom"
+      ]
+    },
+    {
+      "b": "Morbus Addison",
+      "k": "erkrankung",
+      "r": [
+        "nn"
+      ],
+      "u": [
+        "Addison",
+        "Nebennierenschwäche",
+        "Nebenniereninsuffizienz"
+      ],
+      "q": [
+        "dc_morbus_addison"
+      ]
+    },
+    {
+      "b": "Nebenniereninsuffizienz",
+      "k": "erkrankung",
+      "r": [
+        "nn"
+      ],
+      "u": [
+        "Cortisolmangel",
+        "Nebennierenschwäche"
+      ],
+      "a": [
+        "NNI"
+      ],
+      "q": [
+        "dc_nebenniereninsuffizienz"
+      ]
+    },
+    {
+      "b": "Addison-Krise",
+      "k": "erkrankung",
+      "r": [
+        "nn"
+      ],
+      "u": [
+        "Nebennierenkrise"
+      ],
+      "q": [
+        "dc_morbus_addison"
+      ]
+    },
+    {
+      "b": "Primärer Hyperaldosteronismus",
+      "k": "erkrankung",
+      "r": [
+        "nn"
+      ],
+      "u": [
+        "Conn-Syndrom",
+        "Conn",
+        "zu viel Aldosteron"
+      ],
+      "a": [
+        "PHA"
+      ],
+      "q": [
+        "dc_primaerer_hyperaldosteronismus"
+      ]
+    },
+    {
+      "b": "Phäochromozytom",
+      "k": "erkrankung",
+      "r": [
+        "nn"
+      ],
+      "u": [
+        "Phäo",
+        "Blutdruckspitzen mit Herzrasen"
+      ],
+      "q": [
+        "dc_phaeochromozytom"
+      ]
+    },
+    {
+      "b": "Cortisol",
+      "k": "diagnostik",
+      "r": [
+        "nn"
+      ],
+      "u": [
+        "Cortisol",
+        "Kortisol",
+        "Stresshormon"
+      ],
+      "q": [
+        "dc_cortisol"
+      ]
+    },
+    {
+      "b": "Dexamethason-Hemmtest",
+      "k": "diagnostik",
+      "r": [
+        "nn"
+      ],
+      "u": [
+        "Dexa-Test",
+        "Dexamethasontest",
+        "Hemmtest"
+      ],
+      "a": [
+        "DST"
+      ],
+      "q": [
+        "dc_dexamethason_kurztest"
+      ]
+    },
+    {
+      "b": "ACTH-Kurztest",
+      "k": "diagnostik",
+      "r": [
+        "nn"
+      ],
+      "u": [
+        "Synacthen-Test",
+        "ACTH-Test"
+      ],
+      "q": [
+        "dc_acth_stimulationstest"
+      ]
+    },
+    {
+      "b": "Adrenocorticotropes Hormon",
+      "k": "diagnostik",
+      "r": [
+        "nn"
+      ],
+      "u": [
+        "ACTH"
+      ],
+      "a": [
+        "ACTH"
+      ],
+      "q": [
+        "dc_acth"
+      ]
+    },
+    {
+      "b": "Aldosteron-Renin-Quotient",
+      "k": "diagnostik",
+      "r": [
+        "nn"
+      ],
+      "u": [
+        "ARQ",
+        "Aldosteron und Renin"
+      ],
+      "a": [
+        "ARQ",
+        "ARR"
+      ],
+      "q": [
+        "dc_aldosteron_renin_quotient"
+      ]
+    },
+    {
+      "b": "Metanephrine",
+      "k": "diagnostik",
+      "r": [
+        "nn"
+      ],
+      "u": [
+        "Metanephrine im Plasma",
+        "Katecholamine"
+      ],
+      "q": [
+        "dc_metanephrin",
+        "dc_katecholamin"
+      ]
+    },
+    {
+      "b": "24-Stunden-Sammelurin",
+      "k": "diagnostik",
+      "r": [
+        "nn"
+      ],
+      "u": [
+        "Sammelurin",
+        "Urin sammeln",
+        "Kanister"
+      ],
+      "a": [
+        "24h-SU"
+      ],
+      "q": [
+        "dc_sammelurin"
+      ]
+    },
+    {
+      "b": "Speichelcortisol",
+      "k": "diagnostik",
+      "r": [
+        "nn"
+      ],
+      "u": [
+        "Mitternachtsspeichel",
+        "Speicheltest"
+      ],
+      "q": [
+        "dc_cushing_syndrom",
+        "dc_cortisol"
+      ]
+    },
+    {
+      "b": "Hydrocortison",
+      "k": "medikament",
+      "r": [
+        "nn"
+      ],
+      "u": [
+        "Cortison-Ersatz",
+        "Hydrocortison",
+        "Plenadren"
+      ],
+      "q": [
+        "dc_cortisol",
+        "wp_hydrocortison"
+      ]
+    },
+    {
+      "b": "Fludrocortison",
+      "k": "medikament",
+      "r": [
+        "nn"
+      ],
+      "u": [
+        "Mineralokortikoid",
+        "Astonin H"
+      ],
+      "q": [
+        "dc_fludrocortison"
+      ]
+    },
+    {
+      "b": "Notfallausweis Nebenniereninsuffizienz",
+      "k": "material",
+      "r": [
+        "nn"
+      ],
+      "u": [
+        "Cortison-Notfallausweis",
+        "Notfallausweis"
+      ],
+      "q": [
+        "dc_nebenniereninsuffizienz"
+      ]
+    },
+    {
+      "b": "Hypophyse",
+      "k": "anatomie",
+      "r": [
+        "nn"
+      ],
+      "u": [
+        "Hirnanhangsdrüse"
+      ],
+      "a": [
+        "HVL",
+        "HHL"
+      ],
+      "q": [
+        "katalog",
+        "dc_hypophyse"
+      ]
+    },
+    {
+      "b": "Hypophysenadenom",
+      "k": "erkrankung",
+      "r": [
+        "nn"
+      ],
+      "u": [
+        "Tumor der Hirnanhangsdrüse",
+        "Adenom"
+      ],
+      "q": [
+        "katalog",
+        "dc_hypophysenadenom"
+      ]
+    },
+    {
+      "b": "Prolaktinom",
+      "k": "erkrankung",
+      "r": [
+        "nn"
+      ],
+      "u": [
+        "Prolaktinom"
+      ],
+      "q": [
+        "dc_prolaktinom"
+      ]
+    },
+    {
+      "b": "Hyperprolaktinämie",
+      "k": "befund",
+      "r": [
+        "nn"
+      ],
+      "u": [
+        "Prolaktin erhöht"
+      ],
+      "q": [
+        "dc_hyperprolaktinaemie"
+      ]
+    },
+    {
+      "b": "Prolaktin",
+      "k": "diagnostik",
+      "r": [
+        "nn"
+      ],
+      "u": [
+        "Prolaktin",
+        "Milchhormon"
+      ],
+      "a": [
+        "PRL"
+      ],
+      "q": [
+        "dc_prolaktin"
+      ]
+    },
+    {
+      "b": "Akromegalie",
+      "k": "erkrankung",
+      "r": [
+        "nn"
+      ],
+      "u": [
+        "Wachstumshormonüberschuss",
+        "Hände und Füße wachsen"
+      ],
+      "q": [
+        "dc_akromegalie"
+      ]
+    },
+    {
+      "b": "Insulin-like growth factor 1",
+      "k": "diagnostik",
+      "r": [
+        "nn"
+      ],
+      "u": [
+        "IGF-1"
+      ],
+      "a": [
+        "IGF-1"
+      ],
+      "q": [
+        "dc_insulin_like_growth_factor_1"
+      ]
+    },
+    {
+      "b": "Wachstumshormon",
+      "k": "diagnostik",
+      "r": [
+        "nn"
+      ],
+      "u": [
+        "Somatotropin",
+        "GH",
+        "STH"
+      ],
+      "a": [
+        "GH",
+        "STH"
+      ],
+      "q": [
+        "dc_somatotropin"
+      ]
+    },
+    {
+      "b": "Hypophyseninsuffizienz",
+      "k": "erkrankung",
+      "r": [
+        "nn"
+      ],
+      "u": [
+        "Hypopituitarismus",
+        "Hypophysenunterfunktion"
+      ],
+      "q": [
+        "dc_hypopituitarismus"
+      ]
+    },
+    {
+      "b": "Diabetes insipidus",
+      "k": "erkrankung",
+      "r": [
+        "nn"
+      ],
+      "u": [
+        "Wasserharnruhr",
+        "AVP-Mangel"
+      ],
+      "a": [
+        "DI"
+      ],
+      "q": [
+        "dc_diabetes_insipidus"
+      ]
+    },
+    {
+      "b": "Durstversuch",
+      "k": "diagnostik",
+      "r": [
+        "nn"
+      ],
+      "u": [
+        "Dursttest"
+      ],
+      "q": [
+        "dc_durstversuch"
+      ]
+    },
+    {
+      "b": "Cabergolin",
+      "k": "medikament",
+      "r": [
+        "nn"
+      ],
+      "u": [
+        "Prolaktinsenker",
+        "Dopaminagonist",
+        "Dostinex"
+      ],
+      "q": [
+        "dc_cabergolin"
+      ]
+    },
+    {
+      "b": "Desmopressin",
+      "k": "medikament",
+      "r": [
+        "nn"
+      ],
+      "u": [
+        "Minirin"
+      ],
+      "a": [
+        "DDAVP"
+      ],
+      "q": [
+        "dc_desmopressin"
+      ]
+    },
+    {
+      "b": "Somatostatin-Analogon",
+      "k": "medikament",
+      "r": [
+        "nn"
+      ],
+      "u": [
+        "Somatostatin-Analoga",
+        "Octreotid",
+        "Sandostatin"
+      ],
+      "q": [
+        "dc_octreotid"
+      ]
+    },
+    {
+      "b": "Sella-MRT",
+      "k": "diagnostik",
+      "r": [
+        "nn"
+      ],
+      "u": [
+        "MRT der Hypophyse",
+        "Hypophysen-MRT"
+      ],
+      "q": [
+        "dc_sella_turcica",
+        "dc_kernspintomographie"
+      ]
+    },
+    {
+      "b": "Osteoporose",
+      "k": "erkrankung",
+      "r": [
+        "osteo"
+      ],
+      "u": [
+        "Knochenschwund",
+        "brüchige Knochen",
+        "poröse Knochen"
+      ],
+      "q": [
+        "katalog",
+        "dc_osteoporose"
+      ]
+    },
+    {
+      "b": "Osteopenie",
+      "k": "befund",
+      "r": [
+        "osteo"
+      ],
+      "u": [
+        "Vorstufe von Osteoporose",
+        "verminderte Knochendichte"
+      ],
+      "q": [
+        "dc_osteopenie"
+      ]
+    },
+    {
+      "b": "Knochendichtemessung",
+      "k": "diagnostik",
+      "r": [
+        "osteo"
+      ],
+      "u": [
+        "Knochendichte",
+        "DXA",
+        "DEXA",
+        "Osteodensitometrie"
+      ],
+      "a": [
+        "DXA",
+        "DEXA"
+      ],
+      "q": [
+        "katalog",
+        "dc_osteodensitometrie"
+      ]
+    },
+    {
+      "b": "T-Score",
+      "k": "befund",
+      "r": [
+        "osteo"
+      ],
+      "u": [
+        "T-Wert",
+        "minus zwei komma fünf"
+      ],
+      "q": [
+        "dc_t_wert"
+      ]
+    },
+    {
+      "b": "Z-Score",
+      "k": "befund",
+      "r": [
+        "osteo"
+      ],
+      "u": [
+        "Z-Wert"
+      ],
+      "q": [
+        "dc_z_score"
+      ]
+    },
+    {
+      "b": "Fragilitätsfraktur",
+      "k": "erkrankung",
+      "r": [
+        "osteo"
+      ],
+      "u": [
+        "Knochenbruch ohne richtigen Unfall",
+        "osteoporotische Fraktur"
+      ],
+      "q": [
+        "dc_fragilitaetsfraktur",
+        "dc_osteoporose"
+      ]
+    },
+    {
+      "b": "Wirbelkörperfraktur",
+      "k": "erkrankung",
+      "r": [
+        "osteo"
+      ],
+      "u": [
+        "Wirbelbruch",
+        "Wirbel eingebrochen",
+        "Sinterungsfraktur"
+      ],
+      "a": [
+        "WKF"
+      ],
+      "q": [
+        "dc_wirbelkoerperfraktur"
+      ]
+    },
+    {
+      "b": "Schenkelhalsfraktur",
+      "k": "erkrankung",
+      "r": [
+        "osteo"
+      ],
+      "u": [
+        "Oberschenkelhalsbruch",
+        "Hüftbruch"
+      ],
+      "a": [
+        "SHF"
+      ],
+      "q": [
+        "dc_schenkelhalsfraktur"
+      ]
+    },
+    {
+      "b": "Distale Radiusfraktur",
+      "k": "erkrankung",
+      "r": [
+        "osteo"
+      ],
+      "u": [
+        "Handgelenksbruch",
+        "Speichenbruch"
+      ],
+      "q": [
+        "dc_distale_radiusfraktur"
+      ]
+    },
+    {
+      "b": "Dachverband Osteologie",
+      "k": "abkuerzung",
+      "r": [
+        "osteo"
+      ],
+      "u": [
+        "DVO",
+        "DVO-Leitlinie"
+      ],
+      "a": [
+        "DVO"
+      ],
+      "q": [
+        "dvo"
+      ]
+    },
+    {
+      "b": "Frakturrisiko",
+      "k": "befund",
+      "r": [
+        "osteo"
+      ],
+      "u": [
+        "Bruchrisiko",
+        "Frakturrisiko"
+      ],
+      "q": [
+        "dvo",
+        "dc_osteoporose"
+      ]
+    },
+    {
+      "b": "Kortikoidinduzierte Osteoporose",
+      "k": "erkrankung",
+      "r": [
+        "osteo"
+      ],
+      "u": [
+        "Osteoporose durch Cortison"
+      ],
+      "q": [
+        "dc_osteoporose"
+      ]
+    },
+    {
+      "b": "Knochenstoffwechsel",
+      "k": "physiologie",
+      "r": [
+        "osteo"
+      ],
+      "u": [
+        "Knochenumbau",
+        "Knochenstoffwechsel"
+      ],
+      "q": [
+        "dc_knochenstoffwechsel"
+      ]
+    },
+    {
+      "b": "Knochenmarker",
+      "k": "diagnostik",
+      "r": [
+        "osteo"
+      ],
+      "u": [
+        "Knochenumbaumarker",
+        "CTX",
+        "P1NP"
+      ],
+      "a": [
+        "CTX",
+        "P1NP"
+      ],
+      "q": [
+        "dc_osteoporose"
+      ]
+    },
+    {
+      "b": "Alendronsäure",
+      "k": "medikament",
+      "r": [
+        "osteo"
+      ],
+      "u": [
+        "Bisphosphonat",
+        "Wochentablette Knochen",
+        "Alendronat",
+        "Fosamax",
+        "Fosavance"
+      ],
+      "q": [
+        "dc_alendronsaeure",
+        "wp_alendronsaeure"
+      ]
+    },
+    {
+      "b": "Risedronsäure",
+      "k": "medikament",
+      "r": [
+        "osteo"
+      ],
+      "u": [
+        "Bisphosphonat",
+        "Actonel"
+      ],
+      "q": [
+        "dc_risedronat",
+        "wp_risedronsaeure"
+      ]
+    },
+    {
+      "b": "Ibandronsäure",
+      "k": "medikament",
+      "r": [
+        "osteo"
+      ],
+      "u": [
+        "Bisphosphonat",
+        "Bonviva",
+        "Bondronat"
+      ],
+      "q": [
+        "dc_ibandronsaeure"
+      ]
+    },
+    {
+      "b": "Zoledronsäure",
+      "k": "medikament",
+      "r": [
+        "osteo"
+      ],
+      "u": [
+        "Jahresinfusion",
+        "Knocheninfusion",
+        "Aclasta",
+        "Zometa"
+      ],
+      "q": [
+        "dc_zoledronsaeure"
+      ]
+    },
+    {
+      "b": "Bisphosphonat",
+      "k": "medikament",
+      "r": [
+        "osteo"
+      ],
+      "u": [
+        "Bisphosphonate",
+        "Knochentabletten"
+      ],
+      "q": [
+        "katalog",
+        "dc_bisphosphonat"
+      ]
+    },
+    {
+      "b": "Denosumab",
+      "k": "medikament",
+      "r": [
+        "osteo"
+      ],
+      "u": [
+        "Prolia",
+        "Halbjahresspritze",
+        "Knochenspritze",
+        "Xgeva"
+      ],
+      "q": [
+        "katalog",
+        "dc_denosumab"
+      ]
+    },
+    {
+      "b": "Teriparatid",
+      "k": "medikament",
+      "r": [
+        "osteo"
+      ],
+      "u": [
+        "Forsteo",
+        "tägliche Knochenaufbauspritze",
+        "Movymia",
+        "Terrosa"
+      ],
+      "q": [
+        "dc_teriparatid"
+      ]
+    },
+    {
+      "b": "Romosozumab",
+      "k": "medikament",
+      "r": [
+        "osteo"
+      ],
+      "u": [
+        "Evenity",
+        "Knochenaufbauspritze"
+      ],
+      "q": [
+        "dc_romosozumab"
+      ]
+    },
+    {
+      "b": "Raloxifen",
+      "k": "medikament",
+      "r": [
+        "osteo"
+      ],
+      "u": [
+        "SERM",
+        "Evista",
+        "Optruma"
+      ],
+      "q": [
+        "dc_raloxifen",
+        "wp_raloxifen"
+      ]
+    },
+    {
+      "b": "Calcium-Supplement",
+      "k": "medikament",
+      "r": [
+        "osteo"
+      ],
+      "u": [
+        "Calciumtabletten",
+        "Kalziumtabletten",
+        "Calcium mit Vitamin D"
+      ],
+      "q": [
+        "dc_calcium"
+      ]
+    },
+    {
+      "b": "Kieferosteonekrose",
+      "k": "erkrankung",
+      "r": [
+        "osteo"
+      ],
+      "u": [
+        "Kiefernekrose",
+        "Kieferknochen stirbt ab"
+      ],
+      "a": [
+        "ONJ",
+        "MRONJ"
+      ],
+      "q": [
+        "msd_mronj"
+      ]
+    },
+    {
+      "b": "Sturzprophylaxe",
+      "k": "behandlung",
+      "r": [
+        "osteo"
+      ],
+      "u": [
+        "Sturzvorbeugung",
+        "Gleichgewichtstraining"
+      ],
+      "q": [
+        "dc_sturzprophylaxe"
+      ]
+    },
+    {
+      "b": "Sarkopenie",
+      "k": "erkrankung",
+      "r": [
+        "osteo"
+      ],
+      "u": [
+        "Muskelschwund im Alter"
+      ],
+      "q": [
+        "dc_sarkopenie"
+      ]
+    },
+    {
+      "b": "Osteomalazie",
+      "k": "erkrankung",
+      "r": [
+        "osteo"
+      ],
+      "u": [
+        "Knochenerweichung"
+      ],
+      "q": [
+        "dc_osteomalazie"
+      ]
+    },
+    {
+      "b": "Vitamin-D-Mangel",
+      "k": "erkrankung",
+      "r": [
+        "osteo"
+      ],
+      "u": [
+        "zu wenig Vitamin D"
+      ],
+      "q": [
+        "dc_vitamin_d_mangel"
+      ]
+    },
+    {
+      "b": "Adipositas-Grad",
+      "k": "befund",
+      "r": [
+        "adip"
+      ],
+      "u": [
+        "Adipositas Grad 1",
+        "Grad 2",
+        "Grad 3",
+        "krankhaftes Übergewicht"
+      ],
+      "q": [
+        "katalog",
+        "dc_adipositas",
+        "dc_body_mass_index"
+      ]
+    },
+    {
+      "b": "Adipositas permagna",
+      "k": "erkrankung",
+      "r": [
+        "adip"
+      ],
+      "u": [
+        "starkes Übergewicht",
+        "BMI über 40"
+      ],
+      "q": [
+        "dc_adipositas_permagna",
+        "dc_adipositas"
+      ]
+    },
+    {
+      "b": "Viszerales Fett",
+      "k": "anatomie",
+      "r": [
+        "adip"
+      ],
+      "u": [
+        "Bauchfett",
+        "Fett um die Organe"
+      ],
+      "q": [
+        "dc_viszeralfett"
+      ]
+    },
+    {
+      "b": "Waist-to-Height-Ratio",
+      "k": "befund",
+      "r": [
+        "adip"
+      ],
+      "u": [
+        "Taille zu Größe"
+      ],
+      "a": [
+        "WHtR"
+      ],
+      "q": [
+        "dc_waist_to_height_ratio"
+      ]
+    },
+    {
+      "b": "Bioelektrische Impedanzanalyse",
+      "k": "diagnostik",
+      "r": [
+        "adip"
+      ],
+      "u": [
+        "Körperfettmessung",
+        "BIA",
+        "Körperzusammensetzung"
+      ],
+      "a": [
+        "BIA"
+      ],
+      "q": [
+        "dc_bioelektrische_impedanzanalyse"
+      ]
+    },
+    {
+      "b": "Multimodales Therapiekonzept",
+      "k": "behandlung",
+      "r": [
+        "adip"
+      ],
+      "u": [
+        "Ernährung, Bewegung und Verhalten",
+        "Abnehmprogramm",
+        "Gewichtsreduktionsprogramm"
+      ],
+      "q": [
+        "dc_adipositas",
+        "awmf_adip"
+      ]
+    },
+    {
+      "b": "Formuladiät",
+      "k": "behandlung",
+      "r": [
+        "adip"
+      ],
+      "u": [
+        "Eiweißshakes",
+        "Ersatzmahlzeiten"
+      ],
+      "q": [
+        "awmf_adip"
+      ]
+    },
+    {
+      "b": "Bariatrische Chirurgie",
+      "k": "behandlung",
+      "r": [
+        "adip"
+      ],
+      "u": [
+        "Adipositaschirurgie",
+        "Magenverkleinerung",
+        "Abnehm-OP"
+      ],
+      "q": [
+        "dc_bariatrische_chirurgie"
+      ]
+    },
+    {
+      "b": "Schlauchmagen",
+      "k": "behandlung",
+      "r": [
+        "adip"
+      ],
+      "u": [
+        "Sleeve",
+        "Schlauchmagen-OP"
+      ],
+      "a": [
+        "SG"
+      ],
+      "q": [
+        "dc_schlauchgastrektomie"
+      ]
+    },
+    {
+      "b": "Magenbypass",
+      "k": "behandlung",
+      "r": [
+        "adip"
+      ],
+      "u": [
+        "Bypass-OP",
+        "Roux-en-Y"
+      ],
+      "a": [
+        "RYGB"
+      ],
+      "q": [
+        "dc_magenbypass",
+        "dc_roux_y_magenbypass"
+      ]
+    },
+    {
+      "b": "Magenballon",
+      "k": "behandlung",
+      "r": [
+        "adip"
+      ],
+      "u": [
+        "Ballon im Magen"
+      ],
+      "q": [
+        "dc_magenballon"
+      ]
+    },
+    {
+      "b": "Jo-Jo-Effekt",
+      "k": "befund",
+      "r": [
+        "adip"
+      ],
+      "u": [
+        "Jojo-Effekt",
+        "wieder zugenommen"
+      ],
+      "q": [
+        "dc_jojo_effekt"
+      ]
+    },
+    {
+      "b": "Grundumsatz",
+      "k": "physiologie",
+      "r": [
+        "adip"
+      ],
+      "u": [
+        "Kalorienbedarf in Ruhe"
+      ],
+      "q": [
+        "dc_grundumsatz"
+      ]
+    },
+    {
+      "b": "Kalorie",
+      "k": "abkuerzung",
+      "r": [
+        "adip"
+      ],
+      "u": [
+        "Kalorien",
+        "kcal"
+      ],
+      "a": [
+        "kcal"
+      ],
+      "q": [
+        "dc_kalorie"
+      ]
+    },
+    {
+      "b": "Leptin",
+      "k": "physiologie",
+      "r": [
+        "adip"
+      ],
+      "u": [
+        "Sättigungshormon"
+      ],
+      "q": [
+        "dc_leptin"
+      ]
+    },
+    {
+      "b": "Binge-Eating-Störung",
+      "k": "erkrankung",
+      "r": [
+        "adip"
+      ],
+      "u": [
+        "Essanfälle",
+        "Fressattacken"
+      ],
+      "a": [
+        "BED"
+      ],
+      "q": [
+        "dc_binge_eating_stoerung"
+      ]
+    },
+    {
+      "b": "Lipödem",
+      "k": "erkrankung",
+      "r": [
+        "adip"
+      ],
+      "u": [
+        "Reiterhosen",
+        "Fettverteilungsstörung an den Beinen"
+      ],
+      "q": [
+        "dc_lipoedem"
+      ]
+    },
+    {
+      "b": "Ernährungsprotokoll",
+      "k": "diagnostik",
+      "r": [
+        "adip"
+      ],
+      "u": [
+        "Ernährungstagebuch",
+        "aufschreiben, was man isst"
+      ],
+      "q": [
+        "dc_ernaehrungsberatung"
+      ]
+    }
+  ],
+  "praxissprache": {
+    "hinweis": "So sprechen Diabetologinnen, Endokrinologen und Diabetesberaterinnen im Gespräch und beim Auslesen von Sensor und Pumpe.",
+    "regeln": [
+      "Insuline werden meist mit Handelsnamen gesagt: „Lantus“, „Toujeo“, „Tresiba“, „Levemir“ (Basal), „NovoRapid“, „Humalog“, „Fiasp“, „Lyumjev“, „Apidra“ (Bolus), „Actrapid“ (Normalinsulin).",
+      "Therapieformen als Kürzel: „ICT“ (Basis-Bolus), „CT“ (konventionell), „BOT“ (Basalinsulin plus Tabletten), „SIT“, „CSII“ bzw. „Pumpe“, „AID“ bzw. „Loop“/„Closed Loop“.",
+      "Sensoren: „Libre“, „Dexcom“ bzw. „G7“, „Guardian“, „Simplera“; Kennzahlen „TIR“ (Time in Range), „GMI“, „CV“, „AGP“.",
+      "Einheiten: „Einheiten“ bzw. „IE“ beim Insulin, „BE“/„KE“ bei Kohlenhydraten, Blutzucker in „mg/dl“ (gesprochen nur die Zahl: „zweihundertvierzig“).",
+      "Schilddrüse: „TSH“, „fT3“, „fT4“, „TPO“ (Antikörper), „TRAK“, „Szinti“, „FNP“ (Feinnadelpunktion), „TI-RADS“.",
+      "Osteoporose: „DXA“ oder „DEXA“ (Knochendichtemessung), „T-Score minus zwei Komma sieben“, „Prolia“, „Forsteo“, „Evenity“."
+    ],
+    "pruefaelle": [
+      {
+        "gesagt": "Lantus abends weiter, NovoRapid nach BE-Faktor",
+        "gemeint": "Insulin glargin abends als Basalinsulin; Insulin aspart zu den Mahlzeiten nach BE-Faktor (ICT)"
+      },
+      {
+        "gesagt": "wir stellen auf BOT um, Metformin bleibt",
+        "gemeint": "Basalunterstützte orale Therapie: Basalinsulin zusätzlich zu Metformin"
+      },
+      {
+        "gesagt": "TIR achtundsechzig Prozent, TBR unter vier, GMI sieben Komma eins",
+        "gemeint": "Time in Range 68 %, Zeit unter dem Zielbereich unter 4 %, Glukosemanagement-Indikator 7,1 %"
+      },
+      {
+        "gesagt": "Libre ausgelesen, nachts Hypos um drei",
+        "gemeint": "FreeStyle-Libre-Daten ausgewertet; nächtliche Hypoglykämien gegen 3 Uhr"
+      },
+      {
+        "gesagt": "Umstieg auf die 780G mit Simplera, Schulung nächste Woche",
+        "gemeint": "Wechsel auf AID-System MiniMed 780G mit Simplera-Sensor; Pumpenschulung"
+      },
+      {
+        "gesagt": "Basalrate von zwei bis sechs Uhr um zehn Prozent runter",
+        "gemeint": "Basalrate der Insulinpumpe nachts (2–6 Uhr) um 10 % senken"
+      },
+      {
+        "gesagt": "oGTT: nüchtern fünfundneunzig, nach zwei Stunden hundertsechzig",
+        "gemeint": "Oraler Glukosetoleranztest: Nüchternwert 95 mg/dl, 2-Stunden-Wert 160 mg/dl"
+      },
+      {
+        "gesagt": "Fuß: Monofilament beidseits nicht gespürt, Stimmgabel drei von acht",
+        "gemeint": "Diabetischer Fuß-Check: Monofilament-Test beidseits negativ, Vibrationsempfinden 3/8 (Polyneuropathie)"
+      },
+      {
+        "gesagt": "TSH supprimiert, TRAK positiv, das ist ein Basedow",
+        "gemeint": "TSH erniedrigt, TSH-Rezeptor-Antikörper positiv: Morbus Basedow"
+      },
+      {
+        "gesagt": "TPO hoch, echoarm im Sono, Hashimoto, wir starten L-Thyrox",
+        "gemeint": "TPO-Antikörper erhöht, echoarme Schilddrüse: Hashimoto-Thyreoiditis; Beginn mit Levothyroxin"
+      },
+      {
+        "gesagt": "Knoten links TI-RADS vier, wir machen eine FNP",
+        "gemeint": "Schilddrüsenknoten links, TI-RADS 4; Feinnadelpunktion geplant"
+      },
+      {
+        "gesagt": "DXA T-Score minus drei Komma eins an der LWS, wir starten Prolia",
+        "gemeint": "Knochendichtemessung: T-Score −3,1 an der Lendenwirbelsäule (Osteoporose); Beginn mit Denosumab"
+      },
+      {
+        "gesagt": "Ozempic steigern, HbA1c sechs Komma neun",
+        "gemeint": "Semaglutid-Dosis erhöhen; HbA1c 6,9 %"
+      },
+      {
+        "gesagt": "Dexa-Hemmtest und ARQ wegen des Inzidentaloms",
+        "gemeint": "Dexamethason-Hemmtest und Aldosteron-Renin-Quotient zur Abklärung eines Nebenniereninzidentaloms"
+      }
+    ]
+  }
+}

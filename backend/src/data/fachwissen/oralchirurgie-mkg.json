@@ -1,0 +1,6298 @@
+{
+  "specialtyKey": "oralchirurgie-mkg",
+  "specialtyNameDe": "Oralchirurgie / Mund-Kiefer-Gesichtschirurgie",
+  "version": 1,
+  "stand": "2026-12-09",
+  "hinweis": "Erster Stand. Einträge aus den genannten Quellen zusammengestellt; fachliche Durchsicht durch eine MKG-Chirurgin/einen MKG-Chirurgen steht aus. Keine Gebühren. BEMA-Kürzel nur zur Zuordnung (aus zahnmedizin.json bzw. BEMA-Kurzfassung).",
+  "quellen": {
+    "katalog": {
+      "titel": "Pickadoc Fachkatalog Oralchirurgie / MKG (Besuchsgründe)",
+      "url": "docgendaweb/functions/src/data/landingpages-catalog/oralchirurgie-mkg.json"
+    },
+    "doccheck_kch": {
+      "titel": "DocCheck Flexikon, Kategorie Kieferchirurgie",
+      "url": "https://flexikon.doccheck.com/de/Kategorie:Kieferchirurgie"
+    },
+    "doccheck_zm": {
+      "titel": "DocCheck Flexikon, Kategorie Zahnmedizin",
+      "url": "https://flexikon.doccheck.com/de/Kategorie:Zahnmedizin"
+    },
+    "dgmkg": {
+      "titel": "DGMKG, Patientenbroschüre „Es geht um Ihr Gesicht“",
+      "url": "https://www.klinikum.uni-heidelberg.de/fileadmin/mzk/mkg/pdf/DGMKG_Patientenbroschuere.pdf"
+    },
+    "awmf_wz": {
+      "titel": "AWMF 007-003, S2k-Leitlinie Operative Entfernung von Weisheitszähnen (2019)",
+      "url": "https://register.awmf.org/assets/guidelines/007-003l_S2k_Weisheitszahnentfernung_2019-08.pdf"
+    },
+    "krebshilfe_mund": {
+      "titel": "Leitlinienprogramm Onkologie, Patientenleitlinie Mundhöhlenkrebs (Deutsche Krebshilfe)",
+      "url": "https://www.krebshilfe.de/infomaterial/Patientenleitlinien/Mundhoehlenkrebs_Patientenleitlinie_DeutscheKrebshilfe.pdf"
+    },
+    "awmf_mundhoehle": {
+      "titel": "AWMF 007-100OL, S3-Leitlinie Diagnostik und Therapie des Mundhöhlenkarzinoms (2021)",
+      "url": "https://register.awmf.org/assets/guidelines/007-100OLl_S3-Diagnostik-Therapie-Mundhoehlenkarzinom_2021-03.pdf"
+    },
+    "hd_dysgnathie": {
+      "titel": "Universitätsklinikum Heidelberg, Patienteninformation Dysgnathie (2015)",
+      "url": "https://www.klinikum.uni-heidelberg.de/fileadmin/mzk/mkg/pdf/150910MZK_BR_SF_Dysgnathie_ID12270_neu.pdf"
+    },
+    "ukd_dysgnathie": {
+      "titel": "Universitätsklinikum Düsseldorf, Patienteninformation Dysgnathiechirurgie",
+      "url": "https://uniklinik-duesseldorf.de/fileadmin/Fuer-Patienten-und-Besucher/Kliniken-Zentren-Institute/Kliniken/Klinik_fuer_Mund_Kiefer_und_Plastische_Gesichtschirurgie/Downloads/Broschuere_Dysgnathie_01.compressed.pdf"
+    },
+    "opjournal_dysg": {
+      "titel": "OP-Journal 2011; 27(3): 200–221, Dysgnathiechirurgie (BSSO, Le-Fort-I-Osteotomie)",
+      "url": "https://thieme-connect.de/products/ejournals/abstract/10.1055/s-0031-1280410"
+    },
+    "doccheck_ortho": {
+      "titel": "DocCheck Flexikon, Orthognathische Chirurgie",
+      "url": "https://flexikon.doccheck.com/de/Orthognathische_Chirurgie"
+    },
+    "doccheck_parotis": {
+      "titel": "DocCheck Flexikon, Parotistumor",
+      "url": "https://flexikon.doccheck.com/de/Parotistumor"
+    },
+    "doccheck_parotidektomie": {
+      "titel": "DocCheck Flexikon, Parotidektomie",
+      "url": "https://flexikon.doccheck.com/de/Parotidektomie"
+    },
+    "doccheck_sialolith": {
+      "titel": "DocCheck Flexikon, Sialolithiasis",
+      "url": "https://flexikon.doccheck.com/de/Sialolithiasis"
+    },
+    "doccheck_lefort": {
+      "titel": "DocCheck Flexikon, Le-Fort-Einteilung",
+      "url": "https://flexikon.doccheck.com/de/Le-Fort-Einteilung"
+    },
+    "doccheck_lat_mgf": {
+      "titel": "DocCheck Flexikon, Laterale Mittelgesichtsfraktur",
+      "url": "https://flexikon.doccheck.com/de/Laterale_Mittelgesichtsfraktur"
+    },
+    "doccheck_kieferbruch": {
+      "titel": "DocCheck Flexikon, Kieferbruch",
+      "url": "https://flexikon.doccheck.com/de/Kieferbruch"
+    },
+    "amboss_uk": {
+      "titel": "AMBOSS, Unterkieferfraktur",
+      "url": "https://www.amboss.com/de/wissen/unterkieferfraktur"
+    },
+    "quint_uk": {
+      "titel": "Quintessenz, Management von UK-Frakturen (2021)",
+      "url": "https://admin.quintessence-publishing.com/kvm/de/article-download/1217615/qdent/2021/01/management-von-uk-frakturen"
+    },
+    "iza": {
+      "titel": "BZÄK/KZBV Arzneimittelkommission, Informationen über Zahnärztliche Arzneimittel (IZA)",
+      "url": "https://www.bzaek.de/iza"
+    },
+    "doccheck_ibuprofen": {
+      "titel": "DocCheck Flexikon, Ibuprofen",
+      "url": "https://flexikon.doccheck.com/de/Ibuprofen"
+    },
+    "doccheck_paracetamol": {
+      "titel": "DocCheck Flexikon, Paracetamol",
+      "url": "https://flexikon.doccheck.com/de/Paracetamol"
+    },
+    "doccheck_metamizol": {
+      "titel": "DocCheck Flexikon, Metamizol (Novalgin)",
+      "url": "https://flexikon.doccheck.com/de/Metamizol"
+    },
+    "doccheck_dexa": {
+      "titel": "DocCheck Flexikon, Dexamethason",
+      "url": "https://flexikon.doccheck.com/de/Dexamethason"
+    },
+    "doccheck_rivaroxaban": {
+      "titel": "DocCheck Flexikon, Rivaroxaban",
+      "url": "https://flexikon.doccheck.com/de/Rivaroxaban"
+    },
+    "doccheck_apixaban": {
+      "titel": "DocCheck Flexikon, Apixaban",
+      "url": "https://flexikon.doccheck.com/de/Apixaban"
+    },
+    "doccheck_phenprocoumon": {
+      "titel": "DocCheck Flexikon, Phenprocoumon",
+      "url": "https://flexikon.doccheck.com/de/Phenprocoumon"
+    },
+    "doccheck_clopidogrel": {
+      "titel": "DocCheck Flexikon, Clopidogrel",
+      "url": "https://flexikon.doccheck.com/de/Clopidogrel"
+    },
+    "kzbv_bema_kurz": {
+      "titel": "KZBV, BEMA Kurzfassung Stand 01.01.2026",
+      "url": "https://www.kzbv.de/wp-content/uploads/KZBV_BEMA_Kurzfassung_2026-01-01.pdf"
+    }
+  },
+  "bereiche": {
+    "beratung": "Beratung / OP-Planung",
+    "x": "Zahnentfernung",
+    "wz": "Weisheitszähne",
+    "imp": "Implantologie",
+    "aug": "Knochenaufbau",
+    "wsr": "Wurzelspitzenresektion",
+    "schleimhaut": "Mundschleimhaut / Biopsie",
+    "tumor": "Tumoren und Rekonstruktion",
+    "speichel": "Speicheldrüsen",
+    "trauma": "Traumatologie / Kieferbruch",
+    "mgf": "Mittelgesicht",
+    "kg": "Kiefergelenk / Kieferfehlstellung",
+    "dysg": "Dysgnathie-Chirurgie",
+    "spalte": "Fehlbildungen / Spalten",
+    "entz": "Entzündungen / Abszesse",
+    "nach": "Nachsorge / Nahtentfernung",
+    "an": "Betäubung und Narkose",
+    "rtg": "Röntgen und Bildgebung",
+    "aesth": "Ästhetische Gesichtschirurgie",
+    "allg": "Allgemein, Anamnese, Medikamente"
+  },
+  "eintraege": [
+    {
+      "b": "Erstberatung Oralchirurgie",
+      "k": "behandlung",
+      "r": [
+        "beratung"
+      ],
+      "u": [
+        "Erstberatung",
+        "Beratung beim Kieferchirurgen",
+        "Überweisung zum Kieferchirurgen"
+      ],
+      "q": [
+        "katalog"
+      ]
+    },
+    {
+      "b": "OP-Aufklärung ambulanter Eingriff",
+      "k": "behandlung",
+      "r": [
+        "beratung"
+      ],
+      "u": [
+        "Aufklärung",
+        "Aufklärungsgespräch",
+        "OP-Aufklärung"
+      ],
+      "q": [
+        "katalog"
+      ]
+    },
+    {
+      "b": "DVT-Planungsbesprechung",
+      "k": "behandlung",
+      "r": [
+        "beratung",
+        "rtg"
+      ],
+      "u": [
+        "DVT besprechen",
+        "Planung am 3D-Röntgen"
+      ],
+      "q": [
+        "katalog",
+        "dgmkg"
+      ]
+    },
+    {
+      "b": "Zweitmeinung chirurgischer Eingriff",
+      "k": "behandlung",
+      "r": [
+        "beratung"
+      ],
+      "u": [
+        "Zweitmeinung",
+        "zweite Meinung zur OP"
+      ],
+      "q": [
+        "katalog"
+      ]
+    },
+    {
+      "b": "Einfache Zahnentfernung",
+      "k": "behandlung",
+      "r": [
+        "x"
+      ],
+      "u": [
+        "Zahn ziehen",
+        "Zahn raus",
+        "ne X",
+        "Extraktion"
+      ],
+      "a": [
+        "X1",
+        "X2",
+        "43",
+        "44"
+      ],
+      "q": [
+        "katalog",
+        "doccheck_zm",
+        "kzbv_bema_kurz"
+      ]
+    },
+    {
+      "b": "Operative Zahnentfernung",
+      "k": "behandlung",
+      "r": [
+        "x",
+        "wz"
+      ],
+      "u": [
+        "Zahn operativ entfernen",
+        "Osteotomie",
+        "Ost",
+        "Zahn rausoperieren"
+      ],
+      "a": [
+        "Ost1",
+        "Ost2",
+        "47a",
+        "48"
+      ],
+      "q": [
+        "katalog",
+        "doccheck_zm",
+        "kzbv_bema_kurz"
+      ]
+    },
+    {
+      "b": "Entfernung eines abgebrochenen Zahnes",
+      "k": "behandlung",
+      "r": [
+        "x"
+      ],
+      "u": [
+        "abgebrochener Zahn",
+        "Zahn tief abgebrochen",
+        "X3",
+        "Wurzelrest entfernen"
+      ],
+      "a": [
+        "X3",
+        "45"
+      ],
+      "q": [
+        "katalog",
+        "kzbv_bema_kurz"
+      ]
+    },
+    {
+      "b": "Nachkontrolle nach Zahnentfernung",
+      "k": "behandlung",
+      "r": [
+        "x",
+        "nach"
+      ],
+      "u": [
+        "Nachkontrolle",
+        "Wundkontrolle nach dem Ziehen"
+      ],
+      "q": [
+        "katalog"
+      ]
+    },
+    {
+      "b": "Weisheitszahn-Beratung",
+      "k": "behandlung",
+      "r": [
+        "wz",
+        "beratung"
+      ],
+      "u": [
+        "Beratung Weisheitszähne",
+        "müssen die Achter raus"
+      ],
+      "q": [
+        "katalog",
+        "awmf_wz"
+      ]
+    },
+    {
+      "b": "Weisheitszahn-OP einseitig",
+      "k": "behandlung",
+      "r": [
+        "wz"
+      ],
+      "u": [
+        "eine Seite Weisheitszähne",
+        "Weisheitszähne einseitig"
+      ],
+      "q": [
+        "katalog",
+        "awmf_wz"
+      ]
+    },
+    {
+      "b": "Weisheitszahn-OP beidseitig",
+      "k": "behandlung",
+      "r": [
+        "wz"
+      ],
+      "u": [
+        "alle vier Weisheitszähne",
+        "beide Seiten",
+        "alle Achter raus"
+      ],
+      "q": [
+        "katalog",
+        "awmf_wz"
+      ]
+    },
+    {
+      "b": "Weisheitszahn-Nachsorge",
+      "k": "behandlung",
+      "r": [
+        "wz",
+        "nach"
+      ],
+      "u": [
+        "Nachsorge Weisheitszähne",
+        "Kontrolle nach Weisheitszahn-OP"
+      ],
+      "q": [
+        "katalog"
+      ]
+    },
+    {
+      "b": "Implantatberatung",
+      "k": "behandlung",
+      "r": [
+        "imp",
+        "beratung"
+      ],
+      "u": [
+        "Beratung Implantat",
+        "Implantat ja oder nein"
+      ],
+      "q": [
+        "katalog",
+        "dgmkg"
+      ]
+    },
+    {
+      "b": "Implantatplanung mit DVT",
+      "k": "diagnostik",
+      "r": [
+        "imp",
+        "rtg"
+      ],
+      "u": [
+        "Implantatplanung",
+        "3D-Planung",
+        "Planung mit DVT"
+      ],
+      "q": [
+        "katalog",
+        "dgmkg"
+      ]
+    },
+    {
+      "b": "Implantation eines Einzelzahnimplantats",
+      "k": "behandlung",
+      "r": [
+        "imp"
+      ],
+      "u": [
+        "Implantat setzen",
+        "Einzelzahnimplantat",
+        "Implantat-OP"
+      ],
+      "q": [
+        "katalog",
+        "dgmkg"
+      ]
+    },
+    {
+      "b": "Implantatkontrolle",
+      "k": "behandlung",
+      "r": [
+        "imp",
+        "nach"
+      ],
+      "u": [
+        "Kontrolle Implantat",
+        "Implantat nachschauen"
+      ],
+      "q": [
+        "katalog"
+      ]
+    },
+    {
+      "b": "Knochenaufbau-Beratung",
+      "k": "behandlung",
+      "r": [
+        "aug",
+        "beratung"
+      ],
+      "u": [
+        "Beratung Knochenaufbau",
+        "zu wenig Knochen"
+      ],
+      "q": [
+        "katalog",
+        "dgmkg"
+      ]
+    },
+    {
+      "b": "Sinuslift-Aufklärung",
+      "k": "behandlung",
+      "r": [
+        "aug",
+        "beratung"
+      ],
+      "u": [
+        "Aufklärung Sinuslift"
+      ],
+      "q": [
+        "katalog"
+      ]
+    },
+    {
+      "b": "Augmentation",
+      "k": "behandlung",
+      "r": [
+        "aug"
+      ],
+      "u": [
+        "Knochenaufbau",
+        "Knochen aufbauen",
+        "Augmentations-OP"
+      ],
+      "q": [
+        "katalog",
+        "doccheck_kch",
+        "dgmkg"
+      ]
+    },
+    {
+      "b": "Kontrolle nach Knochenaufbau",
+      "k": "behandlung",
+      "r": [
+        "aug",
+        "nach"
+      ],
+      "u": [
+        "Kontrolle Knochenaufbau"
+      ],
+      "q": [
+        "katalog"
+      ]
+    },
+    {
+      "b": "WSR-Beratung",
+      "k": "behandlung",
+      "r": [
+        "wsr",
+        "beratung"
+      ],
+      "u": [
+        "Beratung Wurzelspitzenresektion",
+        "Zahn chirurgisch erhalten"
+      ],
+      "q": [
+        "katalog",
+        "dgmkg"
+      ]
+    },
+    {
+      "b": "Wurzelspitzenresektion Frontzahn",
+      "k": "behandlung",
+      "r": [
+        "wsr"
+      ],
+      "u": [
+        "WSR vorne",
+        "Wurzelspitze kappen vorne"
+      ],
+      "a": [
+        "WR1",
+        "54a"
+      ],
+      "q": [
+        "katalog",
+        "kzbv_bema_kurz"
+      ]
+    },
+    {
+      "b": "Wurzelspitzenresektion Seitenzahn",
+      "k": "behandlung",
+      "r": [
+        "wsr"
+      ],
+      "u": [
+        "WSR hinten",
+        "WSR am Backenzahn"
+      ],
+      "a": [
+        "WR2",
+        "54b"
+      ],
+      "q": [
+        "katalog",
+        "kzbv_bema_kurz"
+      ]
+    },
+    {
+      "b": "WSR-Nachkontrolle",
+      "k": "behandlung",
+      "r": [
+        "wsr",
+        "nach"
+      ],
+      "u": [
+        "Kontrolle nach WSR",
+        "Röntgenkontrolle nach WSR"
+      ],
+      "q": [
+        "katalog"
+      ]
+    },
+    {
+      "b": "Abklärung einer Schleimhautveränderung",
+      "k": "diagnostik",
+      "r": [
+        "schleimhaut"
+      ],
+      "u": [
+        "weißer Fleck im Mund",
+        "Stelle im Mund anschauen lassen",
+        "Schleimhautveränderung"
+      ],
+      "q": [
+        "katalog",
+        "krebshilfe_mund"
+      ]
+    },
+    {
+      "b": "Biopsie der Mundschleimhaut",
+      "k": "diagnostik",
+      "r": [
+        "schleimhaut",
+        "tumor"
+      ],
+      "u": [
+        "Gewebeprobe",
+        "Probe entnehmen",
+        "Biopsie",
+        "PE"
+      ],
+      "a": [
+        "PE"
+      ],
+      "q": [
+        "katalog",
+        "krebshilfe_mund",
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Zystenabklärung",
+      "k": "diagnostik",
+      "r": [
+        "schleimhaut"
+      ],
+      "u": [
+        "Zyste abklären",
+        "Zyste im Kiefer"
+      ],
+      "q": [
+        "katalog",
+        "doccheck_kch"
+      ]
+    },
+    {
+      "b": "Befundbesprechung Histologie",
+      "k": "behandlung",
+      "r": [
+        "schleimhaut",
+        "tumor"
+      ],
+      "u": [
+        "Ergebnis der Gewebeprobe",
+        "Histo besprechen",
+        "histologisches Ergebnis"
+      ],
+      "q": [
+        "katalog",
+        "krebshilfe_mund"
+      ]
+    },
+    {
+      "b": "Akuter Zahnunfall",
+      "k": "erkrankung",
+      "r": [
+        "trauma"
+      ],
+      "u": [
+        "Zahnunfall",
+        "Zahn ausgeschlagen",
+        "Zahn abgebrochen nach Sturz"
+      ],
+      "q": [
+        "katalog",
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Abklärung einer Kieferverletzung",
+      "k": "diagnostik",
+      "r": [
+        "trauma"
+      ],
+      "u": [
+        "Kiefer verletzt",
+        "Verdacht auf Kieferbruch"
+      ],
+      "q": [
+        "katalog",
+        "dgmkg"
+      ]
+    },
+    {
+      "b": "Wundversorgung im Gesicht",
+      "k": "behandlung",
+      "r": [
+        "trauma"
+      ],
+      "u": [
+        "Platzwunde nähen",
+        "Schnittwunde im Gesicht",
+        "Gesichtswunde versorgen"
+      ],
+      "q": [
+        "katalog",
+        "dgmkg"
+      ]
+    },
+    {
+      "b": "Traumakontrolle",
+      "k": "behandlung",
+      "r": [
+        "trauma",
+        "nach"
+      ],
+      "u": [
+        "Kontrolle nach Unfall"
+      ],
+      "q": [
+        "katalog"
+      ]
+    },
+    {
+      "b": "Kiefergelenkbeschwerden",
+      "k": "symptom",
+      "r": [
+        "kg"
+      ],
+      "u": [
+        "Kiefergelenkschmerzen",
+        "Kiefer tut weh",
+        "Knacken im Kiefer"
+      ],
+      "q": [
+        "katalog",
+        "dgmkg"
+      ]
+    },
+    {
+      "b": "Chirurgische Abklärung einer CMD",
+      "k": "diagnostik",
+      "r": [
+        "kg"
+      ],
+      "u": [
+        "CMD abklären",
+        "Kiefergelenk chirurgisch abklären"
+      ],
+      "q": [
+        "katalog",
+        "doccheck_kch"
+      ]
+    },
+    {
+      "b": "Dysgnathie-Beratung",
+      "k": "behandlung",
+      "r": [
+        "dysg",
+        "kg"
+      ],
+      "u": [
+        "Beratung Kieferfehlstellung",
+        "Dysgnathiesprechstunde"
+      ],
+      "q": [
+        "katalog",
+        "hd_dysgnathie",
+        "ukd_dysgnathie"
+      ]
+    },
+    {
+      "b": "Zweitmeinung Kieferfehlstellung",
+      "k": "behandlung",
+      "r": [
+        "dysg",
+        "kg"
+      ],
+      "u": [
+        "Zweitmeinung Kiefer-OP"
+      ],
+      "q": [
+        "katalog"
+      ]
+    },
+    {
+      "b": "Nahtentfernung",
+      "k": "behandlung",
+      "r": [
+        "nach"
+      ],
+      "u": [
+        "Fäden ziehen",
+        "Fäden raus"
+      ],
+      "q": [
+        "katalog",
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "OP-Wundkontrolle",
+      "k": "behandlung",
+      "r": [
+        "nach"
+      ],
+      "u": [
+        "Wundkontrolle",
+        "Wunde anschauen"
+      ],
+      "q": [
+        "katalog"
+      ]
+    },
+    {
+      "b": "Schwellung nach OP",
+      "k": "symptom",
+      "r": [
+        "nach"
+      ],
+      "u": [
+        "dicke Backe nach der OP",
+        "geschwollen nach OP",
+        "postoperative Schwellung"
+      ],
+      "q": [
+        "katalog",
+        "awmf_wz"
+      ]
+    },
+    {
+      "b": "Abschlusskontrolle nach Eingriff",
+      "k": "behandlung",
+      "r": [
+        "nach"
+      ],
+      "u": [
+        "Abschlusskontrolle",
+        "letzte Kontrolle"
+      ],
+      "q": [
+        "katalog"
+      ]
+    },
+    {
+      "b": "Extraktion",
+      "k": "behandlung",
+      "r": [
+        "x"
+      ],
+      "u": [
+        "Zahn ziehen",
+        "X",
+        "Zahn raus"
+      ],
+      "a": [
+        "X"
+      ],
+      "q": [
+        "doccheck_zm",
+        "kzbv_bema_kurz"
+      ]
+    },
+    {
+      "b": "Entfernen eines einwurzeligen Zahnes",
+      "k": "behandlung",
+      "r": [
+        "x"
+      ],
+      "u": [
+        "X1",
+        "Frontzahn ziehen"
+      ],
+      "a": [
+        "X1",
+        "43"
+      ],
+      "q": [
+        "kzbv_bema_kurz"
+      ]
+    },
+    {
+      "b": "Entfernen eines mehrwurzeligen Zahnes",
+      "k": "behandlung",
+      "r": [
+        "x"
+      ],
+      "u": [
+        "X2",
+        "Backenzahn ziehen"
+      ],
+      "a": [
+        "X2",
+        "44"
+      ],
+      "q": [
+        "kzbv_bema_kurz"
+      ]
+    },
+    {
+      "b": "Entfernen eines tieffrakturierten Zahnes",
+      "k": "behandlung",
+      "r": [
+        "x"
+      ],
+      "u": [
+        "X3",
+        "tief abgebrochen"
+      ],
+      "a": [
+        "X3",
+        "45"
+      ],
+      "q": [
+        "kzbv_bema_kurz"
+      ]
+    },
+    {
+      "b": "Osteotomie (Zahnentfernung)",
+      "k": "behandlung",
+      "r": [
+        "x",
+        "wz"
+      ],
+      "u": [
+        "Ost1",
+        "Zahn herausfräsen"
+      ],
+      "a": [
+        "Ost1",
+        "47a"
+      ],
+      "q": [
+        "kzbv_bema_kurz",
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Entfernen eines verlagerten oder retinierten Zahnes",
+      "k": "behandlung",
+      "r": [
+        "x",
+        "wz"
+      ],
+      "u": [
+        "Ost2",
+        "verlagerten Zahn entfernen",
+        "Zahn liegt im Knochen"
+      ],
+      "a": [
+        "Ost2",
+        "48"
+      ],
+      "q": [
+        "kzbv_bema_kurz",
+        "dgmkg"
+      ]
+    },
+    {
+      "b": "Hemisektion und Teilextraktion",
+      "k": "behandlung",
+      "r": [
+        "x",
+        "wsr"
+      ],
+      "u": [
+        "Hem",
+        "halber Zahn raus",
+        "eine Wurzel entfernen"
+      ],
+      "a": [
+        "Hem",
+        "47b"
+      ],
+      "q": [
+        "kzbv_bema_kurz",
+        "dgmkg"
+      ]
+    },
+    {
+      "b": "Chirurgische Wundrevision",
+      "k": "behandlung",
+      "r": [
+        "x",
+        "nach"
+      ],
+      "u": [
+        "XN",
+        "Wunde nochmal aufmachen"
+      ],
+      "a": [
+        "XN",
+        "46"
+      ],
+      "q": [
+        "kzbv_bema_kurz"
+      ]
+    },
+    {
+      "b": "Blutstillung",
+      "k": "behandlung",
+      "r": [
+        "x",
+        "nach"
+      ],
+      "u": [
+        "Nbl1",
+        "Blutung stillen",
+        "Tupfer drauf beißen"
+      ],
+      "a": [
+        "Nbl1",
+        "36"
+      ],
+      "q": [
+        "kzbv_bema_kurz"
+      ]
+    },
+    {
+      "b": "Blutstillung durch Umstechen",
+      "k": "behandlung",
+      "r": [
+        "x",
+        "nach"
+      ],
+      "u": [
+        "Nbl2",
+        "Umstechung"
+      ],
+      "a": [
+        "Nbl2",
+        "37"
+      ],
+      "q": [
+        "kzbv_bema_kurz"
+      ]
+    },
+    {
+      "b": "Nachbehandlung nach chirurgischem Eingriff",
+      "k": "behandlung",
+      "r": [
+        "nach"
+      ],
+      "u": [
+        "N",
+        "Nachbehandlung"
+      ],
+      "a": [
+        "N",
+        "38"
+      ],
+      "q": [
+        "kzbv_bema_kurz"
+      ]
+    },
+    {
+      "b": "Alveolotomie",
+      "k": "behandlung",
+      "r": [
+        "x"
+      ],
+      "u": [
+        "Alv",
+        "Knochenkante glätten"
+      ],
+      "a": [
+        "Alv",
+        "62"
+      ],
+      "q": [
+        "kzbv_bema_kurz"
+      ]
+    },
+    {
+      "b": "Knochenresektion am Alveolarfortsatz",
+      "k": "behandlung",
+      "r": [
+        "x",
+        "aug"
+      ],
+      "u": [
+        "KnR",
+        "Knochen abtragen"
+      ],
+      "a": [
+        "KnR",
+        "58"
+      ],
+      "q": [
+        "kzbv_bema_kurz"
+      ]
+    },
+    {
+      "b": "Plastischer Verschluss einer eröffneten Kieferhöhle",
+      "k": "behandlung",
+      "r": [
+        "x"
+      ],
+      "u": [
+        "Pla1",
+        "Kieferhöhle verschließen",
+        "plastische Deckung"
+      ],
+      "a": [
+        "Pla1",
+        "51a"
+      ],
+      "q": [
+        "kzbv_bema_kurz",
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Mund-Antrum-Verbindung",
+      "k": "erkrankung",
+      "r": [
+        "x"
+      ],
+      "u": [
+        "MAV",
+        "Loch zur Kieferhöhle",
+        "Luft kommt durch die Nase"
+      ],
+      "a": [
+        "MAV"
+      ],
+      "q": [
+        "doccheck_kch",
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Nasenblasversuch",
+      "k": "diagnostik",
+      "r": [
+        "x"
+      ],
+      "u": [
+        "Nase zuhalten und pusten",
+        "Blasversuch"
+      ],
+      "q": [
+        "doccheck_kch"
+      ]
+    },
+    {
+      "b": "Trepanation des Kieferknochens",
+      "k": "behandlung",
+      "r": [
+        "entz"
+      ],
+      "u": [
+        "Trep2",
+        "Knochen eröffnen"
+      ],
+      "a": [
+        "Trep2",
+        "52"
+      ],
+      "q": [
+        "kzbv_bema_kurz"
+      ]
+    },
+    {
+      "b": "Sequestrotomie",
+      "k": "behandlung",
+      "r": [
+        "entz"
+      ],
+      "u": [
+        "Ost3",
+        "abgestorbenen Knochen entfernen"
+      ],
+      "a": [
+        "Ost3",
+        "53"
+      ],
+      "q": [
+        "kzbv_bema_kurz"
+      ]
+    },
+    {
+      "b": "Zystektomie",
+      "k": "behandlung",
+      "r": [
+        "schleimhaut"
+      ],
+      "u": [
+        "Zyste entfernen",
+        "Zy1"
+      ],
+      "a": [
+        "Zy1",
+        "56a"
+      ],
+      "q": [
+        "kzbv_bema_kurz",
+        "doccheck_kch"
+      ]
+    },
+    {
+      "b": "Zystostomie",
+      "k": "behandlung",
+      "r": [
+        "schleimhaut"
+      ],
+      "u": [
+        "Zyste eröffnen",
+        "Zy2"
+      ],
+      "a": [
+        "Zy2",
+        "56b"
+      ],
+      "q": [
+        "kzbv_bema_kurz",
+        "doccheck_kch"
+      ]
+    },
+    {
+      "b": "Exzision von Mundschleimhaut",
+      "k": "behandlung",
+      "r": [
+        "schleimhaut"
+      ],
+      "u": [
+        "Exz1",
+        "Schleimhaut ausschneiden",
+        "Granulationsgewebe entfernen"
+      ],
+      "a": [
+        "Exz1",
+        "49"
+      ],
+      "q": [
+        "kzbv_bema_kurz"
+      ]
+    },
+    {
+      "b": "Exzision einer Schleimhautwucherung",
+      "k": "behandlung",
+      "r": [
+        "schleimhaut"
+      ],
+      "u": [
+        "Exz2",
+        "Wucherung entfernen"
+      ],
+      "a": [
+        "Exz2",
+        "50"
+      ],
+      "q": [
+        "kzbv_bema_kurz"
+      ]
+    },
+    {
+      "b": "Beseitigen störender Schleimhautbänder",
+      "k": "behandlung",
+      "r": [
+        "schleimhaut"
+      ],
+      "u": [
+        "SMS",
+        "Bändchen durchtrennen",
+        "Zungenbändchen",
+        "Lippenbändchen"
+      ],
+      "a": [
+        "SMS",
+        "57"
+      ],
+      "q": [
+        "kzbv_bema_kurz",
+        "doccheck_kch"
+      ]
+    },
+    {
+      "b": "Frenotomie",
+      "k": "behandlung",
+      "r": [
+        "schleimhaut",
+        "spalte"
+      ],
+      "u": [
+        "Zungenbändchen durchtrennen",
+        "Bändchen schneiden"
+      ],
+      "q": [
+        "doccheck_kch"
+      ]
+    },
+    {
+      "b": "Mundboden- oder Vestibulumplastik",
+      "k": "behandlung",
+      "r": [
+        "aug"
+      ],
+      "u": [
+        "Pla2",
+        "Vestibulumplastik",
+        "Mundvorhof vertiefen"
+      ],
+      "a": [
+        "Pla2",
+        "59"
+      ],
+      "q": [
+        "kzbv_bema_kurz"
+      ]
+    },
+    {
+      "b": "Tuberplastik",
+      "k": "behandlung",
+      "r": [
+        "aug"
+      ],
+      "u": [
+        "Pla3"
+      ],
+      "a": [
+        "Pla3",
+        "60"
+      ],
+      "q": [
+        "kzbv_bema_kurz"
+      ]
+    },
+    {
+      "b": "Reimplantation eines Zahnes",
+      "k": "behandlung",
+      "r": [
+        "trauma"
+      ],
+      "u": [
+        "RI",
+        "Zahn wieder einsetzen",
+        "Replantation"
+      ],
+      "a": [
+        "RI",
+        "55"
+      ],
+      "q": [
+        "kzbv_bema_kurz",
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Zahnkeimtransplantation",
+      "k": "behandlung",
+      "r": [
+        "x",
+        "trauma"
+      ],
+      "u": [
+        "Zahn umpflanzen",
+        "Zahnkeim verpflanzen"
+      ],
+      "q": [
+        "doccheck_kch"
+      ]
+    },
+    {
+      "b": "Germektomie",
+      "k": "behandlung",
+      "r": [
+        "wz"
+      ],
+      "u": [
+        "Zahnkeim entfernen",
+        "Weisheitszahnkeim entfernen"
+      ],
+      "q": [
+        "doccheck_kch"
+      ]
+    },
+    {
+      "b": "Freilegung eines retinierten Zahnes",
+      "k": "behandlung",
+      "r": [
+        "x"
+      ],
+      "u": [
+        "FI",
+        "Eckzahn freilegen",
+        "Zahn freilegen für die Spange"
+      ],
+      "a": [
+        "FI",
+        "63"
+      ],
+      "q": [
+        "kzbv_bema_kurz",
+        "dgmkg"
+      ]
+    },
+    {
+      "b": "Zahnretention",
+      "k": "befund",
+      "r": [
+        "x",
+        "wz"
+      ],
+      "u": [
+        "retinierter Zahn",
+        "Zahn liegt noch im Knochen",
+        "nicht durchgebrochen"
+      ],
+      "a": [
+        "r"
+      ],
+      "q": [
+        "doccheck_kch",
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Teilretinierter Zahn",
+      "k": "befund",
+      "r": [
+        "wz"
+      ],
+      "u": [
+        "halb durchgebrochen",
+        "teilretiniert"
+      ],
+      "a": [
+        "t"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Verlagerter Zahn",
+      "k": "befund",
+      "r": [
+        "x",
+        "wz"
+      ],
+      "u": [
+        "verlagerter Zahn",
+        "Zahn liegt quer"
+      ],
+      "q": [
+        "dgmkg",
+        "kzbv_bema_kurz"
+      ]
+    },
+    {
+      "b": "Wurzelrest",
+      "k": "befund",
+      "r": [
+        "x"
+      ],
+      "u": [
+        "Wurzelrest",
+        "Stumpf",
+        "Wurzel steckt noch"
+      ],
+      "a": [
+        "w"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Zahnfach",
+      "k": "anatomie",
+      "r": [
+        "x"
+      ],
+      "u": [
+        "Alveole",
+        "Loch nach dem Ziehen"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Alveolitis sicca",
+      "k": "erkrankung",
+      "r": [
+        "x",
+        "nach"
+      ],
+      "u": [
+        "trockene Alveole",
+        "Wundschmerz nach dem Ziehen",
+        "Loch tut weh"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Nachblutung",
+      "k": "symptom",
+      "r": [
+        "x",
+        "nach"
+      ],
+      "u": [
+        "blutet noch",
+        "Blutung nach dem Ziehen",
+        "Nachblutung"
+      ],
+      "q": [
+        "doccheck_zm",
+        "awmf_wz"
+      ]
+    },
+    {
+      "b": "Wundheilungsstörung",
+      "k": "erkrankung",
+      "r": [
+        "nach"
+      ],
+      "u": [
+        "Wunde heilt schlecht",
+        "Wundinfektion"
+      ],
+      "q": [
+        "awmf_wz"
+      ]
+    },
+    {
+      "b": "Naht",
+      "k": "behandlung",
+      "r": [
+        "nach"
+      ],
+      "u": [
+        "Fäden",
+        "nähen",
+        "Naht"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Socket Preservation",
+      "k": "behandlung",
+      "r": [
+        "aug",
+        "x"
+      ],
+      "u": [
+        "Alveole auffüllen",
+        "Knochen erhalten nach dem Ziehen"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Weisheitszahn",
+      "k": "anatomie",
+      "r": [
+        "wz"
+      ],
+      "u": [
+        "Achter",
+        "Weisheitszahn",
+        "Achter unten"
+      ],
+      "a": [
+        "8er"
+      ],
+      "q": [
+        "doccheck_zm",
+        "awmf_wz"
+      ]
+    },
+    {
+      "b": "Dentitio difficilis",
+      "k": "erkrankung",
+      "r": [
+        "wz"
+      ],
+      "u": [
+        "Weisheitszahn entzündet",
+        "Weisheitszahn bricht schwer durch",
+        "Zahnfleisch über dem Weisheitszahn entzündet"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Perikoronitis",
+      "k": "erkrankung",
+      "r": [
+        "wz",
+        "entz"
+      ],
+      "u": [
+        "Entzündung um den Weisheitszahn",
+        "Schlupfwinkelinfektion"
+      ],
+      "q": [
+        "awmf_wz",
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Koronektomie",
+      "k": "behandlung",
+      "r": [
+        "wz"
+      ],
+      "u": [
+        "Teilentfernung",
+        "nur die Krone entfernen",
+        "intentionelle Teilentfernung"
+      ],
+      "q": [
+        "awmf_wz"
+      ]
+    },
+    {
+      "b": "Schädigung des Nervus alveolaris inferior",
+      "k": "erkrankung",
+      "r": [
+        "wz",
+        "x"
+      ],
+      "u": [
+        "Nerv verletzt",
+        "Unterlippe taub",
+        "Kinn taub",
+        "Gefühlsstörung an der Lippe"
+      ],
+      "q": [
+        "awmf_wz",
+        "dgmkg"
+      ]
+    },
+    {
+      "b": "Schädigung des Nervus lingualis",
+      "k": "erkrankung",
+      "r": [
+        "wz"
+      ],
+      "u": [
+        "Zunge taub",
+        "Geschmacksstörung an der Zunge"
+      ],
+      "q": [
+        "awmf_wz"
+      ]
+    },
+    {
+      "b": "Parästhesie",
+      "k": "symptom",
+      "r": [
+        "wz",
+        "an"
+      ],
+      "u": [
+        "Kribbeln",
+        "pelzig",
+        "Taubheitsgefühl"
+      ],
+      "q": [
+        "awmf_wz",
+        "iza"
+      ]
+    },
+    {
+      "b": "Schädigung des Nachbarzahnes",
+      "k": "erkrankung",
+      "r": [
+        "wz"
+      ],
+      "u": [
+        "Siebener beschädigt",
+        "Nachbarzahn verletzt"
+      ],
+      "q": [
+        "awmf_wz"
+      ]
+    },
+    {
+      "b": "Kieferfraktur bei Weisheitszahnentfernung",
+      "k": "erkrankung",
+      "r": [
+        "wz",
+        "trauma"
+      ],
+      "u": [
+        "Kiefer gebrochen nach Weisheitszahn-OP"
+      ],
+      "q": [
+        "awmf_wz"
+      ]
+    },
+    {
+      "b": "Mundöffnungsbehinderung",
+      "k": "symptom",
+      "r": [
+        "wz",
+        "kg"
+      ],
+      "u": [
+        "kriege den Mund nicht auf",
+        "Kieferklemme"
+      ],
+      "q": [
+        "doccheck_zm",
+        "doccheck_kch"
+      ]
+    },
+    {
+      "b": "Nervus alveolaris inferior",
+      "k": "anatomie",
+      "r": [
+        "wz",
+        "an"
+      ],
+      "u": [
+        "Unterkiefernerv",
+        "der Nerv unten",
+        "Nervkanal"
+      ],
+      "a": [
+        "N. alv. inf."
+      ],
+      "q": [
+        "doccheck_zm",
+        "dgmkg"
+      ]
+    },
+    {
+      "b": "Nervus lingualis",
+      "k": "anatomie",
+      "r": [
+        "wz"
+      ],
+      "u": [
+        "Zungennerv"
+      ],
+      "q": [
+        "awmf_wz"
+      ]
+    },
+    {
+      "b": "Trigeminus",
+      "k": "anatomie",
+      "r": [
+        "an",
+        "kg"
+      ],
+      "u": [
+        "Gesichtsnerv Trigeminus",
+        "Trigeminusäste"
+      ],
+      "q": [
+        "dgmkg",
+        "awmf_wz"
+      ]
+    },
+    {
+      "b": "Dentales Implantat",
+      "k": "behandlung",
+      "r": [
+        "imp"
+      ],
+      "u": [
+        "Implantat",
+        "künstliche Zahnwurzel",
+        "Schraube im Kiefer",
+        "neue Zahnwurzel"
+      ],
+      "q": [
+        "dgmkg",
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Titanimplantat",
+      "k": "material",
+      "r": [
+        "imp"
+      ],
+      "u": [
+        "Titan",
+        "Implantat aus Titan"
+      ],
+      "q": [
+        "dgmkg"
+      ]
+    },
+    {
+      "b": "Zirkonoxidimplantat",
+      "k": "material",
+      "r": [
+        "imp"
+      ],
+      "u": [
+        "Keramikimplantat",
+        "Zirkon"
+      ],
+      "q": [
+        "dgmkg"
+      ]
+    },
+    {
+      "b": "Implantatinsertion",
+      "k": "behandlung",
+      "r": [
+        "imp"
+      ],
+      "u": [
+        "Implantat setzen",
+        "Implantat einbringen"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Freilegung eines Implantats",
+      "k": "behandlung",
+      "r": [
+        "imp"
+      ],
+      "u": [
+        "Implantat freilegen",
+        "Gingivaformer setzen",
+        "Freilegung"
+      ],
+      "q": [
+        "doccheck_zm",
+        "katalog"
+      ]
+    },
+    {
+      "b": "Gingivaformer",
+      "k": "material",
+      "r": [
+        "imp"
+      ],
+      "u": [
+        "Heilkappe",
+        "Healing Cap"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Abutment",
+      "k": "material",
+      "r": [
+        "imp"
+      ],
+      "u": [
+        "Aufbau",
+        "Pfosten",
+        "Zwischenelement"
+      ],
+      "q": [
+        "doccheck_zm",
+        "dgmkg"
+      ]
+    },
+    {
+      "b": "Implantatkrone",
+      "k": "material",
+      "r": [
+        "imp"
+      ],
+      "u": [
+        "Krone auf dem Implantat",
+        "implantatgetragene Zahnnachbildung"
+      ],
+      "q": [
+        "dgmkg"
+      ]
+    },
+    {
+      "b": "Osseointegration",
+      "k": "physiologie",
+      "r": [
+        "imp"
+      ],
+      "u": [
+        "Einheilen",
+        "Implantat wächst ein",
+        "Einheilzeit"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Bohrschablone",
+      "k": "material",
+      "r": [
+        "imp"
+      ],
+      "u": [
+        "Schablone",
+        "Navigationsschablone",
+        "OP-Schablone"
+      ],
+      "q": [
+        "doccheck_zm",
+        "dgmkg"
+      ]
+    },
+    {
+      "b": "Periimplantitis",
+      "k": "erkrankung",
+      "r": [
+        "imp",
+        "entz"
+      ],
+      "u": [
+        "Entzündung am Implantat",
+        "Implantat entzündet"
+      ],
+      "q": [
+        "doccheck_kch",
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Implantatverlust",
+      "k": "befund",
+      "r": [
+        "imp"
+      ],
+      "u": [
+        "Implantat locker",
+        "Implantat verloren"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Sinuslift",
+      "k": "behandlung",
+      "r": [
+        "aug",
+        "imp"
+      ],
+      "u": [
+        "Kieferhöhlenboden anheben",
+        "Sinusbodenelevation",
+        "Sinuslift"
+      ],
+      "q": [
+        "doccheck_kch",
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Schneider-Membran",
+      "k": "anatomie",
+      "r": [
+        "aug"
+      ],
+      "u": [
+        "Kieferhöhlenschleimhaut",
+        "Schneidersche Membran"
+      ],
+      "q": [
+        "doccheck_kch"
+      ]
+    },
+    {
+      "b": "Gesteuerte Knochenregeneration",
+      "k": "behandlung",
+      "r": [
+        "aug"
+      ],
+      "u": [
+        "GBR",
+        "Knochenregeneration mit Membran"
+      ],
+      "a": [
+        "GBR"
+      ],
+      "q": [
+        "doccheck_kch"
+      ]
+    },
+    {
+      "b": "Knochentransplantat",
+      "k": "material",
+      "r": [
+        "aug"
+      ],
+      "u": [
+        "Eigenknochen",
+        "körpereigener Knochen",
+        "Knochenblock"
+      ],
+      "q": [
+        "dgmkg"
+      ]
+    },
+    {
+      "b": "Knochenersatzmaterial",
+      "k": "material",
+      "r": [
+        "aug"
+      ],
+      "u": [
+        "künstlicher Knochen",
+        "Knochenersatz",
+        "Bio-Oss"
+      ],
+      "a": [
+        "KEM"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Membran (Augmentation)",
+      "k": "material",
+      "r": [
+        "aug"
+      ],
+      "u": [
+        "Kollagenmembran",
+        "Folie"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Platelet-rich Fibrin",
+      "k": "material",
+      "r": [
+        "aug",
+        "imp"
+      ],
+      "u": [
+        "PRF",
+        "Eigenblut"
+      ],
+      "a": [
+        "PRF"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Alveolarkammatrophie",
+      "k": "befund",
+      "r": [
+        "aug",
+        "imp"
+      ],
+      "u": [
+        "Knochen zurückgebildet",
+        "zu wenig Knochen",
+        "Kieferschwund"
+      ],
+      "q": [
+        "dgmkg"
+      ]
+    },
+    {
+      "b": "Alveolarfortsatz",
+      "k": "anatomie",
+      "r": [
+        "aug",
+        "imp"
+      ],
+      "u": [
+        "Kieferkamm",
+        "Kieferknochen"
+      ],
+      "q": [
+        "krebshilfe_mund",
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Kieferhöhle",
+      "k": "anatomie",
+      "r": [
+        "aug",
+        "x"
+      ],
+      "u": [
+        "Nebenhöhle",
+        "Sinus maxillaris"
+      ],
+      "q": [
+        "doccheck_zm",
+        "dgmkg"
+      ]
+    },
+    {
+      "b": "Wurzelspitzenresektion",
+      "k": "behandlung",
+      "r": [
+        "wsr"
+      ],
+      "u": [
+        "WSR",
+        "Wurzelspitze kappen",
+        "Wurzelspitze abschneiden",
+        "Zahn chirurgisch erhalten"
+      ],
+      "a": [
+        "WSR",
+        "WR1",
+        "WR2",
+        "WR3"
+      ],
+      "q": [
+        "doccheck_zm",
+        "dgmkg",
+        "kzbv_bema_kurz"
+      ]
+    },
+    {
+      "b": "Wurzelspitzenresektion je weitere Wurzelspitze",
+      "k": "behandlung",
+      "r": [
+        "wsr"
+      ],
+      "u": [
+        "WR3",
+        "zweite Wurzel"
+      ],
+      "a": [
+        "WR3",
+        "54c"
+      ],
+      "q": [
+        "kzbv_bema_kurz"
+      ]
+    },
+    {
+      "b": "Zystektomie mit Osteotomie oder WSR",
+      "k": "behandlung",
+      "r": [
+        "wsr",
+        "schleimhaut"
+      ],
+      "u": [
+        "Zy3",
+        "Zyste mit WSR"
+      ],
+      "a": [
+        "Zy3",
+        "56c"
+      ],
+      "q": [
+        "kzbv_bema_kurz"
+      ]
+    },
+    {
+      "b": "Zystostomie mit Osteotomie oder WSR",
+      "k": "behandlung",
+      "r": [
+        "wsr",
+        "schleimhaut"
+      ],
+      "u": [
+        "Zy4"
+      ],
+      "a": [
+        "Zy4",
+        "56d"
+      ],
+      "q": [
+        "kzbv_bema_kurz"
+      ]
+    },
+    {
+      "b": "Apikale Parodontitis",
+      "k": "erkrankung",
+      "r": [
+        "wsr"
+      ],
+      "u": [
+        "Entzündung an der Wurzelspitze",
+        "Herd an der Wurzel"
+      ],
+      "q": [
+        "dgmkg",
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Leukoplakie",
+      "k": "erkrankung",
+      "r": [
+        "schleimhaut",
+        "tumor"
+      ],
+      "u": [
+        "weißer Fleck",
+        "weiße Stelle an der Schleimhaut",
+        "Krebsvorstufe"
+      ],
+      "q": [
+        "krebshilfe_mund",
+        "doccheck_kch"
+      ]
+    },
+    {
+      "b": "Erythroplakie",
+      "k": "erkrankung",
+      "r": [
+        "schleimhaut",
+        "tumor"
+      ],
+      "u": [
+        "roter Fleck",
+        "rote Stelle an der Schleimhaut"
+      ],
+      "q": [
+        "krebshilfe_mund",
+        "doccheck_kch"
+      ]
+    },
+    {
+      "b": "Carcinoma in situ",
+      "k": "befund",
+      "r": [
+        "schleimhaut",
+        "tumor"
+      ],
+      "u": [
+        "Krebsvorstufe",
+        "oberflächlicher Krebs"
+      ],
+      "a": [
+        "CIS"
+      ],
+      "q": [
+        "krebshilfe_mund"
+      ]
+    },
+    {
+      "b": "Bürstenbiopsie",
+      "k": "diagnostik",
+      "r": [
+        "schleimhaut"
+      ],
+      "u": [
+        "Bürstenabstrich",
+        "Abstrich mit dem Bürstchen"
+      ],
+      "q": [
+        "doccheck_kch"
+      ]
+    },
+    {
+      "b": "Gewinnung von Zellmaterial zur zytologischen Untersuchung",
+      "k": "diagnostik",
+      "r": [
+        "schleimhaut"
+      ],
+      "u": [
+        "Abstrich"
+      ],
+      "a": [
+        "05"
+      ],
+      "q": [
+        "kzbv_bema_kurz"
+      ]
+    },
+    {
+      "b": "Histologische Untersuchung",
+      "k": "diagnostik",
+      "r": [
+        "schleimhaut",
+        "tumor"
+      ],
+      "u": [
+        "Histo",
+        "Gewebeuntersuchung",
+        "Pathologie"
+      ],
+      "q": [
+        "krebshilfe_mund",
+        "dgmkg"
+      ]
+    },
+    {
+      "b": "Lokale medikamentöse Behandlung von Schleimhauterkrankungen",
+      "k": "behandlung",
+      "r": [
+        "schleimhaut"
+      ],
+      "u": [
+        "Mu",
+        "Salbe auf die Schleimhaut"
+      ],
+      "a": [
+        "Mu",
+        "105"
+      ],
+      "q": [
+        "kzbv_bema_kurz"
+      ]
+    },
+    {
+      "b": "Kieferzyste",
+      "k": "erkrankung",
+      "r": [
+        "schleimhaut"
+      ],
+      "u": [
+        "Zyste",
+        "Zyste im Knochen"
+      ],
+      "q": [
+        "doccheck_zm",
+        "doccheck_kch"
+      ]
+    },
+    {
+      "b": "Odontogene Keratozyste",
+      "k": "erkrankung",
+      "r": [
+        "schleimhaut"
+      ],
+      "u": [
+        "Keratozyste"
+      ],
+      "q": [
+        "doccheck_kch"
+      ]
+    },
+    {
+      "b": "Gingivale Zyste",
+      "k": "erkrankung",
+      "r": [
+        "schleimhaut"
+      ],
+      "u": [
+        "Zahnfleischzyste"
+      ],
+      "q": [
+        "doccheck_kch"
+      ]
+    },
+    {
+      "b": "Kalzifizierende odontogene Zyste",
+      "k": "erkrankung",
+      "r": [
+        "schleimhaut"
+      ],
+      "u": [
+        "verkalkende Zyste"
+      ],
+      "q": [
+        "doccheck_kch"
+      ]
+    },
+    {
+      "b": "Peripheres Riesenzellgranulom",
+      "k": "erkrankung",
+      "r": [
+        "schleimhaut"
+      ],
+      "u": [
+        "Riesenzellgranulom"
+      ],
+      "q": [
+        "doccheck_kch"
+      ]
+    },
+    {
+      "b": "Eosinophiles Granulom",
+      "k": "erkrankung",
+      "r": [
+        "schleimhaut"
+      ],
+      "u": [
+        "Granulom"
+      ],
+      "q": [
+        "doccheck_kch"
+      ]
+    },
+    {
+      "b": "Cherubismus",
+      "k": "erkrankung",
+      "r": [
+        "schleimhaut",
+        "spalte"
+      ],
+      "u": [
+        "Cherubismus"
+      ],
+      "q": [
+        "doccheck_kch"
+      ]
+    },
+    {
+      "b": "Mundschleimhaut",
+      "k": "anatomie",
+      "r": [
+        "schleimhaut"
+      ],
+      "u": [
+        "Schleimhaut",
+        "Mundhöhle"
+      ],
+      "q": [
+        "krebshilfe_mund"
+      ]
+    },
+    {
+      "b": "Mundboden",
+      "k": "anatomie",
+      "r": [
+        "schleimhaut",
+        "tumor"
+      ],
+      "u": [
+        "Mundboden",
+        "unter der Zunge"
+      ],
+      "q": [
+        "krebshilfe_mund",
+        "doccheck_kch"
+      ]
+    },
+    {
+      "b": "Zunge",
+      "k": "anatomie",
+      "r": [
+        "schleimhaut",
+        "tumor"
+      ],
+      "u": [
+        "Zunge",
+        "Zungenrand"
+      ],
+      "q": [
+        "krebshilfe_mund"
+      ]
+    },
+    {
+      "b": "Wange",
+      "k": "anatomie",
+      "r": [
+        "schleimhaut"
+      ],
+      "u": [
+        "Wangenschleimhaut",
+        "Backe"
+      ],
+      "q": [
+        "krebshilfe_mund",
+        "doccheck_kch"
+      ]
+    },
+    {
+      "b": "Gaumen",
+      "k": "anatomie",
+      "r": [
+        "schleimhaut",
+        "spalte"
+      ],
+      "u": [
+        "harter Gaumen",
+        "weicher Gaumen",
+        "Gaumensegel"
+      ],
+      "q": [
+        "krebshilfe_mund",
+        "dgmkg"
+      ]
+    },
+    {
+      "b": "Zahnfleisch",
+      "k": "anatomie",
+      "r": [
+        "schleimhaut"
+      ],
+      "u": [
+        "Gingiva",
+        "Zahnfleisch"
+      ],
+      "q": [
+        "krebshilfe_mund"
+      ]
+    },
+    {
+      "b": "Mundspülung",
+      "k": "material",
+      "r": [
+        "nach",
+        "schleimhaut"
+      ],
+      "u": [
+        "Spüllösung",
+        "Mundspülung"
+      ],
+      "q": [
+        "doccheck_kch"
+      ]
+    },
+    {
+      "b": "Mundhöhlenkarzinom",
+      "k": "erkrankung",
+      "r": [
+        "tumor"
+      ],
+      "u": [
+        "Mundhöhlenkrebs",
+        "Krebs im Mund",
+        "bösartiger Tumor im Mund"
+      ],
+      "q": [
+        "krebshilfe_mund",
+        "awmf_mundhoehle",
+        "doccheck_kch"
+      ]
+    },
+    {
+      "b": "Plattenepithelkarzinom des Kopf-Hals-Bereichs",
+      "k": "erkrankung",
+      "r": [
+        "tumor"
+      ],
+      "u": [
+        "Plattenepithelkarzinom",
+        "Krebs der Schleimhaut"
+      ],
+      "q": [
+        "krebshilfe_mund",
+        "doccheck_kch"
+      ]
+    },
+    {
+      "b": "Mundbodenkarzinom",
+      "k": "erkrankung",
+      "r": [
+        "tumor"
+      ],
+      "u": [
+        "Mundbodenkrebs",
+        "Krebs unter der Zunge"
+      ],
+      "q": [
+        "doccheck_kch"
+      ]
+    },
+    {
+      "b": "Kopf-Hals-Tumor",
+      "k": "erkrankung",
+      "r": [
+        "tumor"
+      ],
+      "u": [
+        "Kopf-Hals-Krebs",
+        "Tumor im Kopf-Hals-Bereich"
+      ],
+      "q": [
+        "doccheck_kch"
+      ]
+    },
+    {
+      "b": "Hautkrebs im Gesicht",
+      "k": "erkrankung",
+      "r": [
+        "tumor"
+      ],
+      "u": [
+        "Tumor der Gesichtshaut",
+        "Sonnenschaden"
+      ],
+      "q": [
+        "dgmkg"
+      ]
+    },
+    {
+      "b": "Tabak und Alkohol als Risikofaktoren",
+      "k": "befund",
+      "r": [
+        "tumor",
+        "allg"
+      ],
+      "u": [
+        "Raucher",
+        "Rauchen",
+        "Alkohol"
+      ],
+      "q": [
+        "krebshilfe_mund",
+        "dgmkg"
+      ]
+    },
+    {
+      "b": "HPV-Infektion",
+      "k": "erkrankung",
+      "r": [
+        "tumor"
+      ],
+      "u": [
+        "HPV",
+        "Humane Papillomviren"
+      ],
+      "a": [
+        "HPV"
+      ],
+      "q": [
+        "krebshilfe_mund"
+      ]
+    },
+    {
+      "b": "TNM-Klassifikation",
+      "k": "abkuerzung",
+      "r": [
+        "tumor"
+      ],
+      "u": [
+        "TNM",
+        "Tumorstadium",
+        "Staging"
+      ],
+      "a": [
+        "TNM",
+        "T1",
+        "N0",
+        "M0"
+      ],
+      "q": [
+        "krebshilfe_mund"
+      ]
+    },
+    {
+      "b": "Staging",
+      "k": "diagnostik",
+      "r": [
+        "tumor"
+      ],
+      "u": [
+        "Ausbreitungsdiagnostik",
+        "Stadium bestimmen"
+      ],
+      "q": [
+        "krebshilfe_mund"
+      ]
+    },
+    {
+      "b": "Computertomographie",
+      "k": "diagnostik",
+      "r": [
+        "tumor",
+        "rtg",
+        "trauma"
+      ],
+      "u": [
+        "CT"
+      ],
+      "a": [
+        "CT"
+      ],
+      "q": [
+        "krebshilfe_mund",
+        "doccheck_lat_mgf"
+      ]
+    },
+    {
+      "b": "Magnetresonanztomographie",
+      "k": "diagnostik",
+      "r": [
+        "tumor",
+        "rtg"
+      ],
+      "u": [
+        "MRT",
+        "Kernspin"
+      ],
+      "a": [
+        "MRT"
+      ],
+      "q": [
+        "krebshilfe_mund"
+      ]
+    },
+    {
+      "b": "PET-CT",
+      "k": "diagnostik",
+      "r": [
+        "tumor",
+        "rtg"
+      ],
+      "u": [
+        "PET"
+      ],
+      "a": [
+        "PET-CT"
+      ],
+      "q": [
+        "krebshilfe_mund"
+      ]
+    },
+    {
+      "b": "Ultraschall der Halslymphknoten",
+      "k": "diagnostik",
+      "r": [
+        "tumor",
+        "speichel"
+      ],
+      "u": [
+        "Ultraschall am Hals",
+        "Sono Hals"
+      ],
+      "q": [
+        "krebshilfe_mund"
+      ]
+    },
+    {
+      "b": "Halslymphknoten",
+      "k": "anatomie",
+      "r": [
+        "tumor"
+      ],
+      "u": [
+        "Lymphknoten am Hals",
+        "Halslymphknoten"
+      ],
+      "q": [
+        "krebshilfe_mund"
+      ]
+    },
+    {
+      "b": "Neck Dissection",
+      "k": "behandlung",
+      "r": [
+        "tumor"
+      ],
+      "u": [
+        "Halslymphknoten ausräumen",
+        "Lymphknotenausräumung am Hals",
+        "Neck Dissection"
+      ],
+      "a": [
+        "ND"
+      ],
+      "q": [
+        "krebshilfe_mund",
+        "awmf_mundhoehle",
+        "doccheck_kch"
+      ]
+    },
+    {
+      "b": "Wächterlymphknoten-Biopsie",
+      "k": "diagnostik",
+      "r": [
+        "tumor"
+      ],
+      "u": [
+        "Wächterlymphknoten",
+        "Sentinel"
+      ],
+      "q": [
+        "krebshilfe_mund",
+        "awmf_mundhoehle"
+      ]
+    },
+    {
+      "b": "Tumorresektion",
+      "k": "behandlung",
+      "r": [
+        "tumor"
+      ],
+      "u": [
+        "Tumor entfernen",
+        "Tumor-OP"
+      ],
+      "q": [
+        "krebshilfe_mund",
+        "dgmkg"
+      ]
+    },
+    {
+      "b": "Kontinuitätsresektion",
+      "k": "behandlung",
+      "r": [
+        "tumor"
+      ],
+      "u": [
+        "Teil des Unterkiefers entfernen",
+        "Kieferteilentfernung"
+      ],
+      "q": [
+        "doccheck_kch"
+      ]
+    },
+    {
+      "b": "Glossektomie",
+      "k": "behandlung",
+      "r": [
+        "tumor"
+      ],
+      "u": [
+        "Zungenteilentfernung",
+        "Zunge entfernen"
+      ],
+      "q": [
+        "doccheck_kch"
+      ]
+    },
+    {
+      "b": "Rekonstruktion (MKG)",
+      "k": "behandlung",
+      "r": [
+        "tumor"
+      ],
+      "u": [
+        "Wiederaufbau",
+        "Wiederherstellung",
+        "Rekonstruktion"
+      ],
+      "q": [
+        "krebshilfe_mund",
+        "dgmkg",
+        "awmf_mundhoehle"
+      ]
+    },
+    {
+      "b": "Freier mikrovaskulärer Gewebetransfer",
+      "k": "behandlung",
+      "r": [
+        "tumor"
+      ],
+      "u": [
+        "Gewebe von anderer Körperstelle",
+        "mikrochirurgischer Lappen",
+        "Transplantat mit Gefäßanschluss"
+      ],
+      "q": [
+        "dgmkg",
+        "krebshilfe_mund"
+      ]
+    },
+    {
+      "b": "Jejunumtransplantat",
+      "k": "behandlung",
+      "r": [
+        "tumor"
+      ],
+      "u": [
+        "Dünndarmtransplantat"
+      ],
+      "q": [
+        "doccheck_kch"
+      ]
+    },
+    {
+      "b": "Abbé-Lappen",
+      "k": "behandlung",
+      "r": [
+        "tumor"
+      ],
+      "u": [
+        "Lippenlappen",
+        "Abbé"
+      ],
+      "q": [
+        "doccheck_kch"
+      ]
+    },
+    {
+      "b": "Estlander-Lappen",
+      "k": "behandlung",
+      "r": [
+        "tumor"
+      ],
+      "u": [
+        "Estlander"
+      ],
+      "q": [
+        "doccheck_kch"
+      ]
+    },
+    {
+      "b": "Computergestützte Rekonstruktionsplanung",
+      "k": "diagnostik",
+      "r": [
+        "tumor",
+        "dysg"
+      ],
+      "u": [
+        "CAD/CAM",
+        "Planung am Computer",
+        "3D-Planung"
+      ],
+      "a": [
+        "CAD/CAM"
+      ],
+      "q": [
+        "krebshilfe_mund",
+        "awmf_mundhoehle"
+      ]
+    },
+    {
+      "b": "Strahlentherapie",
+      "k": "behandlung",
+      "r": [
+        "tumor"
+      ],
+      "u": [
+        "Bestrahlung",
+        "Radiotherapie"
+      ],
+      "q": [
+        "krebshilfe_mund",
+        "dgmkg"
+      ]
+    },
+    {
+      "b": "Radiochemotherapie",
+      "k": "behandlung",
+      "r": [
+        "tumor"
+      ],
+      "u": [
+        "Strahlen-Chemotherapie",
+        "Chemo und Bestrahlung"
+      ],
+      "q": [
+        "krebshilfe_mund"
+      ]
+    },
+    {
+      "b": "Chemotherapie",
+      "k": "behandlung",
+      "r": [
+        "tumor"
+      ],
+      "u": [
+        "Chemo"
+      ],
+      "q": [
+        "krebshilfe_mund"
+      ]
+    },
+    {
+      "b": "Immuntherapie",
+      "k": "behandlung",
+      "r": [
+        "tumor"
+      ],
+      "u": [
+        "Immuntherapie"
+      ],
+      "q": [
+        "krebshilfe_mund",
+        "awmf_mundhoehle"
+      ]
+    },
+    {
+      "b": "Tumorkonferenz",
+      "k": "abkuerzung",
+      "r": [
+        "tumor"
+      ],
+      "u": [
+        "Tumorboard",
+        "interdisziplinäre Konferenz"
+      ],
+      "q": [
+        "krebshilfe_mund"
+      ]
+    },
+    {
+      "b": "Tumornachsorge",
+      "k": "behandlung",
+      "r": [
+        "tumor",
+        "nach"
+      ],
+      "u": [
+        "Nachsorge",
+        "Nachsorgetermin"
+      ],
+      "q": [
+        "krebshilfe_mund"
+      ]
+    },
+    {
+      "b": "Rezidiv (Tumor)",
+      "k": "befund",
+      "r": [
+        "tumor"
+      ],
+      "u": [
+        "Rückfall",
+        "Tumor ist wiedergekommen"
+      ],
+      "q": [
+        "krebshilfe_mund"
+      ]
+    },
+    {
+      "b": "Mukositis",
+      "k": "erkrankung",
+      "r": [
+        "tumor"
+      ],
+      "u": [
+        "Entzündung der Mundschleimhaut",
+        "wunde Mundschleimhaut"
+      ],
+      "q": [
+        "krebshilfe_mund"
+      ]
+    },
+    {
+      "b": "Xerostomie",
+      "k": "symptom",
+      "r": [
+        "tumor",
+        "speichel"
+      ],
+      "u": [
+        "Mundtrockenheit",
+        "trockener Mund"
+      ],
+      "q": [
+        "krebshilfe_mund"
+      ]
+    },
+    {
+      "b": "Osteoradionekrose",
+      "k": "erkrankung",
+      "r": [
+        "tumor"
+      ],
+      "u": [
+        "Kiefernekrose nach Bestrahlung",
+        "abgestorbener Kieferknochen nach Bestrahlung"
+      ],
+      "a": [
+        "ORN"
+      ],
+      "q": [
+        "krebshilfe_mund"
+      ]
+    },
+    {
+      "b": "Schluckstörung",
+      "k": "symptom",
+      "r": [
+        "tumor"
+      ],
+      "u": [
+        "kann schlecht schlucken",
+        "verschluckt sich"
+      ],
+      "q": [
+        "krebshilfe_mund"
+      ]
+    },
+    {
+      "b": "Lymphödem",
+      "k": "symptom",
+      "r": [
+        "tumor"
+      ],
+      "u": [
+        "Schwellung am Hals",
+        "Lymphstau"
+      ],
+      "q": [
+        "krebshilfe_mund"
+      ]
+    },
+    {
+      "b": "Hyperbare Oxygenation",
+      "k": "behandlung",
+      "r": [
+        "tumor"
+      ],
+      "u": [
+        "Druckkammer",
+        "Sauerstoffüberdrucktherapie"
+      ],
+      "a": [
+        "HBO"
+      ],
+      "q": [
+        "doccheck_kch"
+      ]
+    },
+    {
+      "b": "Glandula parotidea",
+      "k": "anatomie",
+      "r": [
+        "speichel"
+      ],
+      "u": [
+        "Ohrspeicheldrüse",
+        "Parotis"
+      ],
+      "q": [
+        "krebshilfe_mund",
+        "doccheck_parotis"
+      ]
+    },
+    {
+      "b": "Glandula submandibularis",
+      "k": "anatomie",
+      "r": [
+        "speichel"
+      ],
+      "u": [
+        "Unterkieferspeicheldrüse",
+        "Submandibularis"
+      ],
+      "q": [
+        "krebshilfe_mund",
+        "doccheck_sialolith"
+      ]
+    },
+    {
+      "b": "Glandula sublingualis",
+      "k": "anatomie",
+      "r": [
+        "speichel"
+      ],
+      "u": [
+        "Unterzungenspeicheldrüse"
+      ],
+      "q": [
+        "krebshilfe_mund"
+      ]
+    },
+    {
+      "b": "Kleine Speicheldrüsen",
+      "k": "anatomie",
+      "r": [
+        "speichel"
+      ],
+      "u": [
+        "kleine Speicheldrüsen"
+      ],
+      "q": [
+        "krebshilfe_mund",
+        "dgmkg"
+      ]
+    },
+    {
+      "b": "Sialolithiasis",
+      "k": "erkrankung",
+      "r": [
+        "speichel"
+      ],
+      "u": [
+        "Speichelstein",
+        "Speichelsteinleiden",
+        "Stein in der Speicheldrüse"
+      ],
+      "q": [
+        "doccheck_sialolith",
+        "doccheck_kch"
+      ]
+    },
+    {
+      "b": "Speichelkolik",
+      "k": "symptom",
+      "r": [
+        "speichel"
+      ],
+      "u": [
+        "Schwellung beim Essen",
+        "Schmerzen nach dem Essen an der Drüse"
+      ],
+      "q": [
+        "doccheck_sialolith"
+      ]
+    },
+    {
+      "b": "Sialadenitis",
+      "k": "erkrankung",
+      "r": [
+        "speichel",
+        "entz"
+      ],
+      "u": [
+        "Speicheldrüsenentzündung",
+        "Drüse entzündet"
+      ],
+      "q": [
+        "doccheck_sialolith",
+        "dgmkg"
+      ]
+    },
+    {
+      "b": "Parotitis",
+      "k": "erkrankung",
+      "r": [
+        "speichel",
+        "entz"
+      ],
+      "u": [
+        "Entzündung der Ohrspeicheldrüse"
+      ],
+      "q": [
+        "doccheck_parotidektomie"
+      ]
+    },
+    {
+      "b": "Sialendoskopie",
+      "k": "behandlung",
+      "r": [
+        "speichel"
+      ],
+      "u": [
+        "Speichelgangspiegelung",
+        "Stein mit Körbchen entfernen"
+      ],
+      "q": [
+        "doccheck_sialolith"
+      ]
+    },
+    {
+      "b": "Lithotripsie (Speichelstein)",
+      "k": "behandlung",
+      "r": [
+        "speichel"
+      ],
+      "u": [
+        "Stein zertrümmern",
+        "Stoßwelle"
+      ],
+      "q": [
+        "doccheck_sialolith"
+      ]
+    },
+    {
+      "b": "Gangschlitzung",
+      "k": "behandlung",
+      "r": [
+        "speichel"
+      ],
+      "u": [
+        "Speichelgang aufschneiden"
+      ],
+      "q": [
+        "doccheck_sialolith"
+      ]
+    },
+    {
+      "b": "Submandibulektomie",
+      "k": "behandlung",
+      "r": [
+        "speichel"
+      ],
+      "u": [
+        "Unterkieferspeicheldrüse entfernen"
+      ],
+      "q": [
+        "doccheck_sialolith",
+        "doccheck_kch"
+      ]
+    },
+    {
+      "b": "Sialagoga",
+      "k": "medikament",
+      "r": [
+        "speichel"
+      ],
+      "u": [
+        "Speichelfluss anregen",
+        "saure Drops",
+        "Zitronenbonbons"
+      ],
+      "q": [
+        "doccheck_sialolith"
+      ]
+    },
+    {
+      "b": "Speicheldrüsentumor",
+      "k": "erkrankung",
+      "r": [
+        "speichel",
+        "tumor"
+      ],
+      "u": [
+        "Tumor der Speicheldrüse",
+        "Knoten an der Drüse"
+      ],
+      "q": [
+        "doccheck_kch",
+        "doccheck_parotis"
+      ]
+    },
+    {
+      "b": "Parotistumor",
+      "k": "erkrankung",
+      "r": [
+        "speichel",
+        "tumor"
+      ],
+      "u": [
+        "Tumor der Ohrspeicheldrüse",
+        "Knoten vor dem Ohr"
+      ],
+      "q": [
+        "doccheck_parotis"
+      ]
+    },
+    {
+      "b": "Pleomorphes Adenom",
+      "k": "erkrankung",
+      "r": [
+        "speichel",
+        "tumor"
+      ],
+      "u": [
+        "gutartiger Speicheldrüsentumor",
+        "Mischtumor"
+      ],
+      "q": [
+        "doccheck_parotis"
+      ]
+    },
+    {
+      "b": "Warthin-Tumor",
+      "k": "erkrankung",
+      "r": [
+        "speichel",
+        "tumor"
+      ],
+      "u": [
+        "Zystadenolymphom"
+      ],
+      "q": [
+        "doccheck_parotis"
+      ]
+    },
+    {
+      "b": "Mukoepidermoidkarzinom",
+      "k": "erkrankung",
+      "r": [
+        "speichel",
+        "tumor"
+      ],
+      "u": [
+        "bösartiger Speicheldrüsentumor"
+      ],
+      "q": [
+        "doccheck_parotis"
+      ]
+    },
+    {
+      "b": "Adenoid-zystisches Karzinom",
+      "k": "erkrankung",
+      "r": [
+        "speichel",
+        "tumor"
+      ],
+      "u": [
+        "adenoid-zystisch"
+      ],
+      "a": [
+        "ACC"
+      ],
+      "q": [
+        "doccheck_parotis"
+      ]
+    },
+    {
+      "b": "Azinuszellkarzinom",
+      "k": "erkrankung",
+      "r": [
+        "speichel",
+        "tumor"
+      ],
+      "u": [
+        "Azinuszellkarzinom"
+      ],
+      "q": [
+        "doccheck_parotis"
+      ]
+    },
+    {
+      "b": "Parotidektomie",
+      "k": "behandlung",
+      "r": [
+        "speichel",
+        "tumor"
+      ],
+      "u": [
+        "Ohrspeicheldrüse entfernen",
+        "Parotis-OP"
+      ],
+      "q": [
+        "doccheck_parotidektomie"
+      ]
+    },
+    {
+      "b": "Fazialisparese",
+      "k": "erkrankung",
+      "r": [
+        "speichel",
+        "trauma"
+      ],
+      "u": [
+        "Gesichtslähmung",
+        "Gesichtsnerv gelähmt",
+        "Mundwinkel hängt"
+      ],
+      "q": [
+        "doccheck_parotidektomie",
+        "doccheck_parotis"
+      ]
+    },
+    {
+      "b": "Frey-Syndrom",
+      "k": "erkrankung",
+      "r": [
+        "speichel"
+      ],
+      "u": [
+        "Schwitzen beim Essen an der Wange",
+        "gustatorisches Schwitzen"
+      ],
+      "q": [
+        "doccheck_parotidektomie"
+      ]
+    },
+    {
+      "b": "Speicheldrüsenmukozele",
+      "k": "erkrankung",
+      "r": [
+        "speichel",
+        "schleimhaut"
+      ],
+      "u": [
+        "Mukozele",
+        "Schleimzyste an der Lippe"
+      ],
+      "q": [
+        "doccheck_kch"
+      ]
+    },
+    {
+      "b": "Kieferfraktur",
+      "k": "erkrankung",
+      "r": [
+        "trauma"
+      ],
+      "u": [
+        "Kieferbruch",
+        "Kiefer gebrochen"
+      ],
+      "q": [
+        "doccheck_kieferbruch",
+        "doccheck_kch",
+        "amboss_uk"
+      ]
+    },
+    {
+      "b": "Unterkieferfraktur",
+      "k": "erkrankung",
+      "r": [
+        "trauma"
+      ],
+      "u": [
+        "Unterkiefer gebrochen",
+        "UK-Fraktur"
+      ],
+      "a": [
+        "UK-Fraktur"
+      ],
+      "q": [
+        "amboss_uk",
+        "quint_uk",
+        "doccheck_kch"
+      ]
+    },
+    {
+      "b": "Kieferwinkelfraktur",
+      "k": "erkrankung",
+      "r": [
+        "trauma"
+      ],
+      "u": [
+        "Bruch am Kieferwinkel"
+      ],
+      "q": [
+        "amboss_uk"
+      ]
+    },
+    {
+      "b": "Collumfraktur",
+      "k": "erkrankung",
+      "r": [
+        "trauma",
+        "kg"
+      ],
+      "u": [
+        "Gelenkfortsatzfraktur",
+        "Bruch am Kiefergelenk",
+        "Kollumfraktur"
+      ],
+      "q": [
+        "doccheck_kch",
+        "amboss_uk"
+      ]
+    },
+    {
+      "b": "Alveolarfortsatzfraktur",
+      "k": "erkrankung",
+      "r": [
+        "trauma"
+      ],
+      "u": [
+        "Bruch des Kieferkamms",
+        "Zähne mit Knochenstück verschoben"
+      ],
+      "q": [
+        "doccheck_kch"
+      ]
+    },
+    {
+      "b": "Okklusionsstörung",
+      "k": "symptom",
+      "r": [
+        "trauma",
+        "kg"
+      ],
+      "u": [
+        "Zähne passen nicht mehr aufeinander",
+        "Biss stimmt nicht",
+        "Bissstörung"
+      ],
+      "q": [
+        "amboss_uk",
+        "dgmkg"
+      ]
+    },
+    {
+      "b": "Stufenbildung",
+      "k": "befund",
+      "r": [
+        "trauma",
+        "mgf"
+      ],
+      "u": [
+        "Stufe tastbar",
+        "Knochenstufe"
+      ],
+      "q": [
+        "doccheck_lat_mgf"
+      ]
+    },
+    {
+      "b": "Schienenverband",
+      "k": "behandlung",
+      "r": [
+        "trauma"
+      ],
+      "u": [
+        "Drahtschiene",
+        "Schuchardt-Schiene",
+        "Kiefer verdrahten"
+      ],
+      "q": [
+        "doccheck_kieferbruch",
+        "doccheck_kch"
+      ]
+    },
+    {
+      "b": "Mandibulo-maxilläre Fixation",
+      "k": "behandlung",
+      "r": [
+        "trauma"
+      ],
+      "u": [
+        "Kiefer zusammengebunden",
+        "Gummizüge",
+        "Kiefer verschnürt"
+      ],
+      "a": [
+        "MMF",
+        "IMF"
+      ],
+      "q": [
+        "quint_uk"
+      ]
+    },
+    {
+      "b": "Osteosynthese",
+      "k": "behandlung",
+      "r": [
+        "trauma",
+        "dysg"
+      ],
+      "u": [
+        "Platte",
+        "Schrauben",
+        "Titanplatte",
+        "Miniplatte",
+        "Plattenosteosynthese"
+      ],
+      "q": [
+        "doccheck_kieferbruch",
+        "quint_uk",
+        "doccheck_lat_mgf"
+      ]
+    },
+    {
+      "b": "Resorbierbares Osteosynthesematerial",
+      "k": "material",
+      "r": [
+        "trauma"
+      ],
+      "u": [
+        "Platten, die sich auflösen",
+        "resorbierbare Platten"
+      ],
+      "q": [
+        "dgmkg"
+      ]
+    },
+    {
+      "b": "Metallentfernung",
+      "k": "behandlung",
+      "r": [
+        "trauma",
+        "dysg"
+      ],
+      "u": [
+        "Platte raus",
+        "ME",
+        "Metallplatten entfernen"
+      ],
+      "a": [
+        "ME"
+      ],
+      "q": [
+        "doccheck_zm",
+        "hd_dysgnathie",
+        "ukd_dysgnathie"
+      ]
+    },
+    {
+      "b": "Transdentale Fixation",
+      "k": "behandlung",
+      "r": [
+        "trauma"
+      ],
+      "u": [
+        "transdentale Fixation"
+      ],
+      "q": [
+        "doccheck_kch"
+      ]
+    },
+    {
+      "b": "Zahnluxation",
+      "k": "erkrankung",
+      "r": [
+        "trauma"
+      ],
+      "u": [
+        "Zahn verschoben",
+        "Zahn locker nach Sturz"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Avulsion",
+      "k": "erkrankung",
+      "r": [
+        "trauma"
+      ],
+      "u": [
+        "Zahn ausgeschlagen",
+        "Zahn ganz raus"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Zahnrettungsbox",
+      "k": "material",
+      "r": [
+        "trauma"
+      ],
+      "u": [
+        "Dentosafe",
+        "Zahnbox",
+        "Zahnrettungsbox"
+      ],
+      "q": [
+        "doccheck_kch",
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Kiefergelenkluxation",
+      "k": "erkrankung",
+      "r": [
+        "trauma",
+        "kg"
+      ],
+      "u": [
+        "Kiefer ausgerenkt",
+        "Mund geht nicht mehr zu"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Schädelbasisfraktur",
+      "k": "erkrankung",
+      "r": [
+        "trauma",
+        "mgf"
+      ],
+      "u": [
+        "Schädelbasisbruch"
+      ],
+      "q": [
+        "doccheck_kch"
+      ]
+    },
+    {
+      "b": "Gesichtsweichteilverletzung",
+      "k": "erkrankung",
+      "r": [
+        "trauma"
+      ],
+      "u": [
+        "Platzwunde",
+        "Schnittwunde im Gesicht",
+        "Gesichtsverletzung"
+      ],
+      "q": [
+        "dgmkg"
+      ]
+    },
+    {
+      "b": "Sensibilitätsstörung nach Trauma",
+      "k": "symptom",
+      "r": [
+        "trauma",
+        "mgf"
+      ],
+      "u": [
+        "Taubheitsgefühl",
+        "Sensibilitätsdefizit",
+        "Wange taub"
+      ],
+      "q": [
+        "dgmkg",
+        "doccheck_lat_mgf"
+      ]
+    },
+    {
+      "b": "Mittelgesichtsfraktur",
+      "k": "erkrankung",
+      "r": [
+        "mgf",
+        "trauma"
+      ],
+      "u": [
+        "Oberkiefer gebrochen",
+        "Mittelgesicht gebrochen"
+      ],
+      "q": [
+        "doccheck_kch",
+        "doccheck_lefort"
+      ]
+    },
+    {
+      "b": "Le-Fort-Einteilung",
+      "k": "abkuerzung",
+      "r": [
+        "mgf"
+      ],
+      "u": [
+        "Le Fort eins",
+        "Le Fort zwei",
+        "Le Fort drei"
+      ],
+      "a": [
+        "Le Fort I",
+        "Le Fort II",
+        "Le Fort III"
+      ],
+      "q": [
+        "doccheck_lefort"
+      ]
+    },
+    {
+      "b": "Le-Fort-I-Fraktur",
+      "k": "erkrankung",
+      "r": [
+        "mgf"
+      ],
+      "u": [
+        "Oberkieferquerfraktur",
+        "Guérin-Fraktur",
+        "Le Fort eins"
+      ],
+      "a": [
+        "Le Fort I"
+      ],
+      "q": [
+        "doccheck_lefort",
+        "doccheck_kch"
+      ]
+    },
+    {
+      "b": "Le-Fort-II-Fraktur",
+      "k": "erkrankung",
+      "r": [
+        "mgf"
+      ],
+      "u": [
+        "pyramidenförmige Oberkieferfraktur",
+        "Le Fort zwei"
+      ],
+      "a": [
+        "Le Fort II"
+      ],
+      "q": [
+        "doccheck_lefort"
+      ]
+    },
+    {
+      "b": "Le-Fort-III-Fraktur",
+      "k": "erkrankung",
+      "r": [
+        "mgf"
+      ],
+      "u": [
+        "Abriss des Mittelgesichts von der Schädelbasis",
+        "Le Fort drei"
+      ],
+      "a": [
+        "Le Fort III"
+      ],
+      "q": [
+        "doccheck_lefort"
+      ]
+    },
+    {
+      "b": "Zentrale Mittelgesichtsfraktur",
+      "k": "erkrankung",
+      "r": [
+        "mgf"
+      ],
+      "u": [
+        "zentrale Mittelgesichtsfraktur"
+      ],
+      "q": [
+        "doccheck_kch"
+      ]
+    },
+    {
+      "b": "Laterale Mittelgesichtsfraktur",
+      "k": "erkrankung",
+      "r": [
+        "mgf"
+      ],
+      "u": [
+        "Jochbeinfraktur",
+        "Jochbein gebrochen",
+        "Wangenknochen gebrochen"
+      ],
+      "q": [
+        "doccheck_lat_mgf"
+      ]
+    },
+    {
+      "b": "Jochbogenfraktur",
+      "k": "erkrankung",
+      "r": [
+        "mgf"
+      ],
+      "u": [
+        "Jochbogen gebrochen"
+      ],
+      "q": [
+        "doccheck_lat_mgf"
+      ]
+    },
+    {
+      "b": "Tripod-Fraktur",
+      "k": "erkrankung",
+      "r": [
+        "mgf"
+      ],
+      "u": [
+        "Dreifußfraktur",
+        "Tripod"
+      ],
+      "q": [
+        "doccheck_kch",
+        "doccheck_lat_mgf"
+      ]
+    },
+    {
+      "b": "Orbitabodenfraktur",
+      "k": "erkrankung",
+      "r": [
+        "mgf"
+      ],
+      "u": [
+        "Augenhöhlenboden gebrochen",
+        "Orbitaboden"
+      ],
+      "q": [
+        "doccheck_lat_mgf"
+      ]
+    },
+    {
+      "b": "Blow-out-Fraktur",
+      "k": "erkrankung",
+      "r": [
+        "mgf"
+      ],
+      "u": [
+        "Blow-out",
+        "Augenhöhlenbruch"
+      ],
+      "q": [
+        "doccheck_kch"
+      ]
+    },
+    {
+      "b": "Blow-in-Fraktur",
+      "k": "erkrankung",
+      "r": [
+        "mgf"
+      ],
+      "u": [
+        "Blow-in"
+      ],
+      "q": [
+        "doccheck_kch"
+      ]
+    },
+    {
+      "b": "Monokelhämatom",
+      "k": "symptom",
+      "r": [
+        "mgf"
+      ],
+      "u": [
+        "blaues Auge",
+        "Bluterguss um ein Auge"
+      ],
+      "q": [
+        "doccheck_kch"
+      ]
+    },
+    {
+      "b": "Diplopie",
+      "k": "symptom",
+      "r": [
+        "mgf"
+      ],
+      "u": [
+        "Doppelbilder",
+        "sieht doppelt"
+      ],
+      "q": [
+        "doccheck_lat_mgf",
+        "dgmkg"
+      ]
+    },
+    {
+      "b": "Hypästhesie des Nervus infraorbitalis",
+      "k": "symptom",
+      "r": [
+        "mgf"
+      ],
+      "u": [
+        "Wange taub",
+        "Oberlippe taub",
+        "Taubheit unter dem Auge"
+      ],
+      "q": [
+        "doccheck_lat_mgf",
+        "doccheck_lefort"
+      ]
+    },
+    {
+      "b": "Hämatosinus",
+      "k": "befund",
+      "r": [
+        "mgf"
+      ],
+      "u": [
+        "Blut in der Kieferhöhle"
+      ],
+      "q": [
+        "doccheck_lat_mgf"
+      ]
+    },
+    {
+      "b": "Henkeltopfaufnahme",
+      "k": "diagnostik",
+      "r": [
+        "mgf",
+        "rtg"
+      ],
+      "u": [
+        "Henkeltopf",
+        "Jochbogenaufnahme"
+      ],
+      "q": [
+        "doccheck_kch",
+        "doccheck_lat_mgf"
+      ]
+    },
+    {
+      "b": "Stromeyer-Haken",
+      "k": "instrument",
+      "r": [
+        "mgf"
+      ],
+      "u": [
+        "Haken zur Jochbogenreposition"
+      ],
+      "q": [
+        "doccheck_lat_mgf"
+      ]
+    },
+    {
+      "b": "Reposition",
+      "k": "behandlung",
+      "r": [
+        "mgf",
+        "trauma"
+      ],
+      "u": [
+        "Knochen wieder einrichten",
+        "einrichten"
+      ],
+      "q": [
+        "doccheck_lat_mgf"
+      ]
+    },
+    {
+      "b": "Mittelgesicht (Anatomie)",
+      "k": "anatomie",
+      "r": [
+        "mgf"
+      ],
+      "u": [
+        "Mittelgesicht"
+      ],
+      "q": [
+        "doccheck_kch"
+      ]
+    },
+    {
+      "b": "Jochbein",
+      "k": "anatomie",
+      "r": [
+        "mgf",
+        "aesth"
+      ],
+      "u": [
+        "Wangenknochen",
+        "Jochbein"
+      ],
+      "q": [
+        "doccheck_lat_mgf",
+        "dgmkg"
+      ]
+    },
+    {
+      "b": "Orbita",
+      "k": "anatomie",
+      "r": [
+        "mgf"
+      ],
+      "u": [
+        "Augenhöhle"
+      ],
+      "q": [
+        "doccheck_lat_mgf"
+      ]
+    },
+    {
+      "b": "Nervus infraorbitalis",
+      "k": "anatomie",
+      "r": [
+        "mgf"
+      ],
+      "u": [
+        "Nerv unter dem Auge"
+      ],
+      "q": [
+        "doccheck_lat_mgf"
+      ]
+    },
+    {
+      "b": "Exenteratio orbitae",
+      "k": "behandlung",
+      "r": [
+        "tumor",
+        "mgf"
+      ],
+      "u": [
+        "Augenhöhle ausräumen"
+      ],
+      "q": [
+        "doccheck_kch"
+      ]
+    },
+    {
+      "b": "Caldwell-Luc-Operation",
+      "k": "behandlung",
+      "r": [
+        "mgf",
+        "entz"
+      ],
+      "u": [
+        "Kieferhöhlen-OP von der Mundhöhle aus"
+      ],
+      "q": [
+        "doccheck_kch"
+      ]
+    },
+    {
+      "b": "Kraniomandibuläre Dysfunktion",
+      "k": "erkrankung",
+      "r": [
+        "kg"
+      ],
+      "u": [
+        "CMD",
+        "Kiefergelenkprobleme",
+        "kraniomandibuläre Schmerzen"
+      ],
+      "a": [
+        "CMD"
+      ],
+      "q": [
+        "doccheck_kch",
+        "dgmkg"
+      ]
+    },
+    {
+      "b": "Kiefergelenkknacken",
+      "k": "symptom",
+      "r": [
+        "kg"
+      ],
+      "u": [
+        "Knacken",
+        "es knackt beim Öffnen"
+      ],
+      "q": [
+        "dgmkg",
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Kiefergelenkarthrose",
+      "k": "erkrankung",
+      "r": [
+        "kg"
+      ],
+      "u": [
+        "Verschleiß im Kiefergelenk",
+        "Arthrose"
+      ],
+      "q": [
+        "dgmkg"
+      ]
+    },
+    {
+      "b": "Rheumatische Kiefergelenkerkrankung",
+      "k": "erkrankung",
+      "r": [
+        "kg"
+      ],
+      "u": [
+        "Rheuma im Kiefergelenk"
+      ],
+      "q": [
+        "dgmkg"
+      ]
+    },
+    {
+      "b": "Kieferklemme",
+      "k": "symptom",
+      "r": [
+        "kg",
+        "entz"
+      ],
+      "u": [
+        "kriegt den Mund nicht auf",
+        "eingeschränkte Mundöffnung"
+      ],
+      "q": [
+        "doccheck_kch",
+        "doccheck_lat_mgf"
+      ]
+    },
+    {
+      "b": "Verspannungskopfschmerz",
+      "k": "symptom",
+      "r": [
+        "kg"
+      ],
+      "u": [
+        "Kopfschmerzen",
+        "Nackenverspannung"
+      ],
+      "q": [
+        "dgmkg"
+      ]
+    },
+    {
+      "b": "Trigeminusneuralgie",
+      "k": "erkrankung",
+      "r": [
+        "kg"
+      ],
+      "u": [
+        "einschießende Gesichtsschmerzen",
+        "Nervenschmerz im Gesicht"
+      ],
+      "q": [
+        "dgmkg"
+      ]
+    },
+    {
+      "b": "Gesichtsschmerz",
+      "k": "symptom",
+      "r": [
+        "kg"
+      ],
+      "u": [
+        "Gesichtsschmerzen",
+        "Kieferschmerz"
+      ],
+      "q": [
+        "dgmkg"
+      ]
+    },
+    {
+      "b": "Aufbissschiene",
+      "k": "behandlung",
+      "r": [
+        "kg"
+      ],
+      "u": [
+        "Schiene",
+        "Knirscherschiene",
+        "Michiganschiene",
+        "Nachtschiene"
+      ],
+      "a": [
+        "K1",
+        "K2"
+      ],
+      "q": [
+        "dgmkg",
+        "doccheck_zm",
+        "kzbv_bema_kurz"
+      ]
+    },
+    {
+      "b": "Kondylushyperplasie",
+      "k": "erkrankung",
+      "r": [
+        "kg",
+        "dysg"
+      ],
+      "u": [
+        "Gelenkköpfchen wächst einseitig"
+      ],
+      "q": [
+        "doccheck_kch"
+      ]
+    },
+    {
+      "b": "Kiefergelenk",
+      "k": "anatomie",
+      "r": [
+        "kg"
+      ],
+      "u": [
+        "Kiefergelenk",
+        "Gelenk vor dem Ohr"
+      ],
+      "a": [
+        "KG",
+        "TMJ"
+      ],
+      "q": [
+        "doccheck_zm",
+        "dgmkg"
+      ]
+    },
+    {
+      "b": "Kaumuskulatur",
+      "k": "anatomie",
+      "r": [
+        "kg"
+      ],
+      "u": [
+        "Kaumuskeln",
+        "Kiefermuskulatur"
+      ],
+      "q": [
+        "dgmkg",
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Bruxismus",
+      "k": "erkrankung",
+      "r": [
+        "kg"
+      ],
+      "u": [
+        "Zähneknirschen",
+        "Pressen",
+        "knirscht nachts"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Dysgnathie",
+      "k": "erkrankung",
+      "r": [
+        "dysg",
+        "kg"
+      ],
+      "u": [
+        "Kieferfehlstellung",
+        "Fehlbiss",
+        "Kiefer stehen falsch"
+      ],
+      "q": [
+        "doccheck_kch",
+        "hd_dysgnathie",
+        "ukd_dysgnathie"
+      ]
+    },
+    {
+      "b": "Dysgnathie-Chirurgie",
+      "k": "behandlung",
+      "r": [
+        "dysg"
+      ],
+      "u": [
+        "orthognathe Chirurgie",
+        "Kieferumstellung",
+        "Umstellungsosteotomie",
+        "Kiefer-OP",
+        "Fehlbisschirurgie"
+      ],
+      "q": [
+        "doccheck_ortho",
+        "hd_dysgnathie",
+        "ukd_dysgnathie",
+        "dgmkg"
+      ]
+    },
+    {
+      "b": "Bimaxilläre Umstellungsosteotomie",
+      "k": "behandlung",
+      "r": [
+        "dysg"
+      ],
+      "u": [
+        "beide Kiefer umstellen",
+        "Bimax"
+      ],
+      "q": [
+        "doccheck_ortho",
+        "opjournal_dysg"
+      ]
+    },
+    {
+      "b": "Le-Fort-I-Osteotomie",
+      "k": "behandlung",
+      "r": [
+        "dysg"
+      ],
+      "u": [
+        "Oberkiefer verlagern",
+        "Le Fort eins",
+        "Downfracture"
+      ],
+      "a": [
+        "Le Fort I"
+      ],
+      "q": [
+        "opjournal_dysg"
+      ]
+    },
+    {
+      "b": "Bilaterale sagittale Spaltungsosteotomie",
+      "k": "behandlung",
+      "r": [
+        "dysg"
+      ],
+      "u": [
+        "sagittale Spaltung",
+        "Unterkiefer verlagern",
+        "Obwegeser-Dal Pont"
+      ],
+      "a": [
+        "BSSO"
+      ],
+      "q": [
+        "opjournal_dysg"
+      ]
+    },
+    {
+      "b": "Kinnkorrektur",
+      "k": "behandlung",
+      "r": [
+        "dysg",
+        "aesth"
+      ],
+      "u": [
+        "Kinnplastik",
+        "Kinnverlagerung",
+        "Genioplastik"
+      ],
+      "q": [
+        "doccheck_kch",
+        "ukd_dysgnathie"
+      ]
+    },
+    {
+      "b": "Kinnverkleinerung",
+      "k": "behandlung",
+      "r": [
+        "dysg",
+        "aesth"
+      ],
+      "u": [
+        "Kinn verkleinern"
+      ],
+      "q": [
+        "doccheck_kch"
+      ]
+    },
+    {
+      "b": "Chirurgisch unterstützte Gaumennahterweiterung",
+      "k": "behandlung",
+      "r": [
+        "dysg"
+      ],
+      "u": [
+        "chirurgisch unterstützte Aufdehnung des Oberkiefers"
+      ],
+      "q": [
+        "ukd_dysgnathie"
+      ]
+    },
+    {
+      "b": "Distraktionsosteogenese",
+      "k": "behandlung",
+      "r": [
+        "dysg"
+      ],
+      "u": [
+        "Kieferknochendehnung",
+        "Knochen dehnen",
+        "künstliche Wachstumsfuge"
+      ],
+      "q": [
+        "dgmkg"
+      ]
+    },
+    {
+      "b": "Kieferorthopädische Vorbehandlung",
+      "k": "behandlung",
+      "r": [
+        "dysg"
+      ],
+      "u": [
+        "Vorbehandlung mit fester Spange",
+        "Zahnbögen ausformen"
+      ],
+      "q": [
+        "hd_dysgnathie",
+        "ukd_dysgnathie"
+      ]
+    },
+    {
+      "b": "Kieferorthopädische Nachbehandlung",
+      "k": "behandlung",
+      "r": [
+        "dysg"
+      ],
+      "u": [
+        "Feineinstellung der Zähne nach der OP"
+      ],
+      "q": [
+        "hd_dysgnathie",
+        "ukd_dysgnathie"
+      ]
+    },
+    {
+      "b": "OP-Splint",
+      "k": "material",
+      "r": [
+        "dysg"
+      ],
+      "u": [
+        "Splint",
+        "Bissschablone",
+        "Operationssplint"
+      ],
+      "q": [
+        "ukd_dysgnathie",
+        "opjournal_dysg"
+      ]
+    },
+    {
+      "b": "Modell-OP",
+      "k": "diagnostik",
+      "r": [
+        "dysg"
+      ],
+      "u": [
+        "Modelloperation",
+        "Planung am Gipsmodell"
+      ],
+      "q": [
+        "ukd_dysgnathie"
+      ]
+    },
+    {
+      "b": "Computergestützte Dysgnathieplanung",
+      "k": "diagnostik",
+      "r": [
+        "dysg"
+      ],
+      "u": [
+        "3D-Planung",
+        "Profilsimulation",
+        "virtuelle OP-Planung"
+      ],
+      "q": [
+        "ukd_dysgnathie",
+        "dgmkg"
+      ]
+    },
+    {
+      "b": "Patientenspezifische Titanplatten",
+      "k": "material",
+      "r": [
+        "dysg"
+      ],
+      "u": [
+        "vorgebogene Platten",
+        "Sägeschablonen"
+      ],
+      "q": [
+        "ukd_dysgnathie"
+      ]
+    },
+    {
+      "b": "Intermaxilläre Gummizüge",
+      "k": "material",
+      "r": [
+        "dysg",
+        "trauma"
+      ],
+      "u": [
+        "Gummizüge",
+        "lockere Gummis zwischen den Kiefern"
+      ],
+      "q": [
+        "ukd_dysgnathie"
+      ]
+    },
+    {
+      "b": "Weiche Kost",
+      "k": "abkuerzung",
+      "r": [
+        "dysg",
+        "nach"
+      ],
+      "u": [
+        "nur weiche Kost",
+        "nichts Hartes essen"
+      ],
+      "q": [
+        "hd_dysgnathie",
+        "ukd_dysgnathie"
+      ]
+    },
+    {
+      "b": "Rückbiss",
+      "k": "erkrankung",
+      "r": [
+        "dysg"
+      ],
+      "u": [
+        "Rückbiss",
+        "fliehendes Kinn",
+        "Unterkiefer zu weit hinten"
+      ],
+      "q": [
+        "hd_dysgnathie",
+        "ukd_dysgnathie"
+      ]
+    },
+    {
+      "b": "Vorbiss",
+      "k": "erkrankung",
+      "r": [
+        "dysg"
+      ],
+      "u": [
+        "Vorbiss",
+        "Progenie",
+        "dominierendes Kinn",
+        "prominentes Kinn"
+      ],
+      "q": [
+        "hd_dysgnathie",
+        "doccheck_kch"
+      ]
+    },
+    {
+      "b": "Offener Biss (skelettal)",
+      "k": "erkrankung",
+      "r": [
+        "dysg"
+      ],
+      "u": [
+        "offener Biss",
+        "Zähne gehen vorne nicht zusammen"
+      ],
+      "q": [
+        "ukd_dysgnathie"
+      ]
+    },
+    {
+      "b": "Mandibuläre Prognathie",
+      "k": "erkrankung",
+      "r": [
+        "dysg"
+      ],
+      "u": [
+        "Unterkiefer zu groß"
+      ],
+      "q": [
+        "doccheck_kch"
+      ]
+    },
+    {
+      "b": "Mandibuläre Retrognathie",
+      "k": "erkrankung",
+      "r": [
+        "dysg"
+      ],
+      "u": [
+        "Unterkiefer zu klein",
+        "Unterkiefer zu weit hinten"
+      ],
+      "q": [
+        "doccheck_kch"
+      ]
+    },
+    {
+      "b": "Mikrogenie",
+      "k": "erkrankung",
+      "r": [
+        "dysg"
+      ],
+      "u": [
+        "kleines Kinn",
+        "Vogelgesicht"
+      ],
+      "q": [
+        "doccheck_kch"
+      ]
+    },
+    {
+      "b": "Orthognathie",
+      "k": "physiologie",
+      "r": [
+        "dysg"
+      ],
+      "u": [
+        "Normalbiss",
+        "harmonisches Profil"
+      ],
+      "q": [
+        "doccheck_kch",
+        "hd_dysgnathie"
+      ]
+    },
+    {
+      "b": "Fernröntgenseitenbild",
+      "k": "diagnostik",
+      "r": [
+        "dysg",
+        "rtg"
+      ],
+      "u": [
+        "FRS",
+        "Seitenbild vom Schädel",
+        "kephalometrische Auswertung"
+      ],
+      "a": [
+        "FRS"
+      ],
+      "q": [
+        "doccheck_kch",
+        "ukd_dysgnathie"
+      ]
+    },
+    {
+      "b": "SNA-, SNB- und ANB-Winkel",
+      "k": "diagnostik",
+      "r": [
+        "dysg",
+        "rtg"
+      ],
+      "u": [
+        "SNA",
+        "SNB",
+        "ANB"
+      ],
+      "a": [
+        "SNA",
+        "SNB",
+        "ANB"
+      ],
+      "q": [
+        "doccheck_kch"
+      ]
+    },
+    {
+      "b": "Obstruktive Schlafapnoe",
+      "k": "erkrankung",
+      "r": [
+        "dysg"
+      ],
+      "u": [
+        "Schnarchen",
+        "Atemaussetzer",
+        "Schlafapnoe"
+      ],
+      "a": [
+        "OSA"
+      ],
+      "q": [
+        "dgmkg"
+      ]
+    },
+    {
+      "b": "Unterkieferprotrusionsschiene",
+      "k": "material",
+      "r": [
+        "dysg"
+      ],
+      "u": [
+        "Schnarchschiene",
+        "Zahnschiene gegen Schnarchen"
+      ],
+      "a": [
+        "UP1",
+        "UP3"
+      ],
+      "q": [
+        "dgmkg",
+        "kzbv_bema_kurz"
+      ]
+    },
+    {
+      "b": "Lippen-Kiefer-Gaumenspalte",
+      "k": "erkrankung",
+      "r": [
+        "spalte"
+      ],
+      "u": [
+        "Spalte",
+        "LKG-Spalte",
+        "Spaltkind"
+      ],
+      "a": [
+        "LKG",
+        "LKGS"
+      ],
+      "q": [
+        "dgmkg",
+        "doccheck_kch"
+      ]
+    },
+    {
+      "b": "Lippen-Kieferspalte",
+      "k": "erkrankung",
+      "r": [
+        "spalte"
+      ],
+      "u": [
+        "Lippenspalte mit Kieferspalte"
+      ],
+      "q": [
+        "doccheck_kch"
+      ]
+    },
+    {
+      "b": "Isolierte Gaumenspalte",
+      "k": "erkrankung",
+      "r": [
+        "spalte"
+      ],
+      "u": [
+        "Gaumenspalte"
+      ],
+      "q": [
+        "dgmkg"
+      ]
+    },
+    {
+      "b": "Lippenkerbe",
+      "k": "erkrankung",
+      "r": [
+        "spalte"
+      ],
+      "u": [
+        "Kerbe in der Lippe"
+      ],
+      "q": [
+        "doccheck_kch"
+      ]
+    },
+    {
+      "b": "Trinkplatte",
+      "k": "material",
+      "r": [
+        "spalte"
+      ],
+      "u": [
+        "Gaumenplatte für Neugeborene",
+        "Kunststoffplatte nach der Geburt"
+      ],
+      "q": [
+        "dgmkg"
+      ]
+    },
+    {
+      "b": "Lippenplastik",
+      "k": "behandlung",
+      "r": [
+        "spalte"
+      ],
+      "u": [
+        "Lippenspalte verschließen",
+        "Lippe zumachen"
+      ],
+      "q": [
+        "dgmkg"
+      ]
+    },
+    {
+      "b": "Gaumenplastik",
+      "k": "behandlung",
+      "r": [
+        "spalte"
+      ],
+      "u": [
+        "Gaumen verschließen"
+      ],
+      "q": [
+        "dgmkg"
+      ]
+    },
+    {
+      "b": "Kraniofaziale Dysmorphie",
+      "k": "erkrankung",
+      "r": [
+        "spalte"
+      ],
+      "u": [
+        "Fehlbildung des Gesichtsschädels"
+      ],
+      "q": [
+        "doccheck_kch"
+      ]
+    },
+    {
+      "b": "Parry-Romberg-Syndrom",
+      "k": "erkrankung",
+      "r": [
+        "spalte"
+      ],
+      "u": [
+        "halbseitiger Gesichtsschwund"
+      ],
+      "q": [
+        "doccheck_kch"
+      ]
+    },
+    {
+      "b": "Logopädie",
+      "k": "behandlung",
+      "r": [
+        "spalte"
+      ],
+      "u": [
+        "Logopäde",
+        "Sprachtherapie"
+      ],
+      "q": [
+        "dgmkg"
+      ]
+    },
+    {
+      "b": "Abszess",
+      "k": "erkrankung",
+      "r": [
+        "entz"
+      ],
+      "u": [
+        "Eiter",
+        "dicke Backe",
+        "Eiterbeule"
+      ],
+      "q": [
+        "doccheck_zm",
+        "dgmkg"
+      ]
+    },
+    {
+      "b": "Abszesseröffnung",
+      "k": "behandlung",
+      "r": [
+        "entz"
+      ],
+      "u": [
+        "Abszess aufschneiden",
+        "Eiter ablassen",
+        "Inzision",
+        "Inz"
+      ],
+      "a": [
+        "Inz1",
+        "Ä161"
+      ],
+      "q": [
+        "dgmkg",
+        "kzbv_bema_kurz",
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Submandibulärer Abszess",
+      "k": "erkrankung",
+      "r": [
+        "entz"
+      ],
+      "u": [
+        "Abszess unter dem Unterkiefer",
+        "Schwellung am Hals"
+      ],
+      "q": [
+        "doccheck_kch"
+      ]
+    },
+    {
+      "b": "Perimandibulärer Abszess",
+      "k": "erkrankung",
+      "r": [
+        "entz"
+      ],
+      "u": [
+        "Abszess am Unterkiefer"
+      ],
+      "q": [
+        "doccheck_kch"
+      ]
+    },
+    {
+      "b": "Paramandibulärer Abszess",
+      "k": "erkrankung",
+      "r": [
+        "entz"
+      ],
+      "u": [
+        "Abszess neben dem Unterkiefer"
+      ],
+      "q": [
+        "doccheck_kch"
+      ]
+    },
+    {
+      "b": "Submentaler Abszess",
+      "k": "erkrankung",
+      "r": [
+        "entz"
+      ],
+      "u": [
+        "Abszess unter dem Kinn"
+      ],
+      "q": [
+        "doccheck_kch"
+      ]
+    },
+    {
+      "b": "Pterygomandibulärer Abszess",
+      "k": "erkrankung",
+      "r": [
+        "entz"
+      ],
+      "u": [
+        "Logenabszess",
+        "Kieferklemme mit Schluckbeschwerden"
+      ],
+      "q": [
+        "doccheck_kch"
+      ]
+    },
+    {
+      "b": "Wangenabszess",
+      "k": "erkrankung",
+      "r": [
+        "entz"
+      ],
+      "u": [
+        "dicke Wange"
+      ],
+      "q": [
+        "doccheck_kch"
+      ]
+    },
+    {
+      "b": "Zungenabszess",
+      "k": "erkrankung",
+      "r": [
+        "entz"
+      ],
+      "u": [
+        "Zunge geschwollen"
+      ],
+      "q": [
+        "doccheck_kch"
+      ]
+    },
+    {
+      "b": "Mundbodenabszess",
+      "k": "erkrankung",
+      "r": [
+        "entz"
+      ],
+      "u": [
+        "Schwellung unter der Zunge"
+      ],
+      "q": [
+        "doccheck_kch"
+      ]
+    },
+    {
+      "b": "Mundbodenphlegmone",
+      "k": "erkrankung",
+      "r": [
+        "entz"
+      ],
+      "u": [
+        "Phlegmone",
+        "Mundbodenentzündung"
+      ],
+      "q": [
+        "doccheck_kch"
+      ]
+    },
+    {
+      "b": "Kieferhöhlenempyem",
+      "k": "erkrankung",
+      "r": [
+        "entz"
+      ],
+      "u": [
+        "Eiter in der Kieferhöhle",
+        "Kieferhöhlenentzündung"
+      ],
+      "q": [
+        "doccheck_kch"
+      ]
+    },
+    {
+      "b": "Osteomyelitis des Kiefers",
+      "k": "erkrankung",
+      "r": [
+        "entz"
+      ],
+      "u": [
+        "Knochenentzündung im Kiefer",
+        "Knochenmarkentzündung"
+      ],
+      "q": [
+        "kzbv_bema_kurz"
+      ]
+    },
+    {
+      "b": "Antiresorptiva-assoziierte Kiefernekrose",
+      "k": "erkrankung",
+      "r": [
+        "entz",
+        "allg"
+      ],
+      "u": [
+        "Kieferknochen stirbt ab",
+        "MRONJ",
+        "Kiefernekrose durch Knochenmedikamente"
+      ],
+      "a": [
+        "MRONJ",
+        "ARONJ"
+      ],
+      "q": [
+        "doccheck_kch",
+        "iza"
+      ]
+    },
+    {
+      "b": "Spatium paramandibulare",
+      "k": "anatomie",
+      "r": [
+        "entz"
+      ],
+      "u": [
+        "Loge neben dem Unterkiefer"
+      ],
+      "q": [
+        "doccheck_kch"
+      ]
+    },
+    {
+      "b": "Spatium massetericomandibulare",
+      "k": "anatomie",
+      "r": [
+        "entz"
+      ],
+      "u": [
+        "Loge am Kaumuskel"
+      ],
+      "q": [
+        "doccheck_kch"
+      ]
+    },
+    {
+      "b": "Drainage",
+      "k": "behandlung",
+      "r": [
+        "entz"
+      ],
+      "u": [
+        "Lasche",
+        "Gummilasche",
+        "Drain"
+      ],
+      "q": [
+        "doccheck_kch"
+      ]
+    },
+    {
+      "b": "Schwellung",
+      "k": "symptom",
+      "r": [
+        "entz",
+        "nach"
+      ],
+      "u": [
+        "dicke Backe",
+        "geschwollen"
+      ],
+      "q": [
+        "doccheck_zm",
+        "awmf_wz"
+      ]
+    },
+    {
+      "b": "Facelift",
+      "k": "behandlung",
+      "r": [
+        "aesth"
+      ],
+      "u": [
+        "Gesichtsstraffung",
+        "Lifting"
+      ],
+      "q": [
+        "dgmkg"
+      ]
+    },
+    {
+      "b": "Lidkorrektur",
+      "k": "behandlung",
+      "r": [
+        "aesth"
+      ],
+      "u": [
+        "Schlupflider",
+        "Tränensäcke entfernen",
+        "Lidstraffung"
+      ],
+      "q": [
+        "dgmkg"
+      ]
+    },
+    {
+      "b": "Nasenkorrektur",
+      "k": "behandlung",
+      "r": [
+        "aesth"
+      ],
+      "u": [
+        "Nasen-OP",
+        "Höcker entfernen",
+        "Schiefnase begradigen"
+      ],
+      "q": [
+        "dgmkg"
+      ]
+    },
+    {
+      "b": "Eigenfettunterspritzung",
+      "k": "behandlung",
+      "r": [
+        "aesth"
+      ],
+      "u": [
+        "Eigenfett",
+        "Unterspritzung",
+        "Faltenunterspritzung"
+      ],
+      "q": [
+        "dgmkg"
+      ]
+    },
+    {
+      "b": "Botulinumtoxin-Behandlung",
+      "k": "behandlung",
+      "r": [
+        "aesth",
+        "speichel"
+      ],
+      "u": [
+        "Botox",
+        "Falten glätten"
+      ],
+      "q": [
+        "dgmkg"
+      ]
+    },
+    {
+      "b": "Konturplastik",
+      "k": "behandlung",
+      "r": [
+        "aesth"
+      ],
+      "u": [
+        "Jochbeinaufbau",
+        "Kinnaufbau"
+      ],
+      "q": [
+        "dgmkg"
+      ]
+    },
+    {
+      "b": "Lokalanästhesie",
+      "k": "behandlung",
+      "r": [
+        "an"
+      ],
+      "u": [
+        "Spritze",
+        "Betäubung",
+        "örtliche Betäubung",
+        "LA"
+      ],
+      "a": [
+        "LA"
+      ],
+      "q": [
+        "iza",
+        "dgmkg"
+      ]
+    },
+    {
+      "b": "Infiltrationsanästhesie",
+      "k": "behandlung",
+      "r": [
+        "an"
+      ],
+      "u": [
+        "Spritze oben",
+        "I"
+      ],
+      "a": [
+        "I",
+        "40"
+      ],
+      "q": [
+        "iza",
+        "kzbv_bema_kurz"
+      ]
+    },
+    {
+      "b": "Leitungsanästhesie intraoral",
+      "k": "behandlung",
+      "r": [
+        "an"
+      ],
+      "u": [
+        "Leitung",
+        "Spritze unten hinten",
+        "L1"
+      ],
+      "a": [
+        "L1",
+        "41a"
+      ],
+      "q": [
+        "iza",
+        "kzbv_bema_kurz"
+      ]
+    },
+    {
+      "b": "Leitungsanästhesie extraoral",
+      "k": "behandlung",
+      "r": [
+        "an"
+      ],
+      "u": [
+        "L2"
+      ],
+      "a": [
+        "L2",
+        "41b"
+      ],
+      "q": [
+        "kzbv_bema_kurz"
+      ]
+    },
+    {
+      "b": "Vollnarkose",
+      "k": "behandlung",
+      "r": [
+        "an"
+      ],
+      "u": [
+        "Narkose",
+        "ITN",
+        "schlafen lassen",
+        "in Narkose"
+      ],
+      "a": [
+        "ITN"
+      ],
+      "q": [
+        "dgmkg",
+        "iza",
+        "hd_dysgnathie"
+      ]
+    },
+    {
+      "b": "Sedierung",
+      "k": "behandlung",
+      "r": [
+        "an"
+      ],
+      "u": [
+        "Dämmerschlaf",
+        "Beruhigungsmittel"
+      ],
+      "q": [
+        "dgmkg",
+        "iza"
+      ]
+    },
+    {
+      "b": "Articain",
+      "k": "medikament",
+      "r": [
+        "an"
+      ],
+      "u": [
+        "Ultracain",
+        "Septanest",
+        "Ubistesin",
+        "die Betäubung"
+      ],
+      "q": [
+        "iza"
+      ]
+    },
+    {
+      "b": "Epinephrin (Vasokonstriktor)",
+      "k": "medikament",
+      "r": [
+        "an"
+      ],
+      "u": [
+        "Adrenalin",
+        "Adrenalinzusatz"
+      ],
+      "q": [
+        "iza"
+      ]
+    },
+    {
+      "b": "Taubheitsgefühl nach Betäubung",
+      "k": "symptom",
+      "r": [
+        "an"
+      ],
+      "u": [
+        "taub",
+        "pelzig",
+        "Lippe ist noch taub"
+      ],
+      "q": [
+        "iza"
+      ]
+    },
+    {
+      "b": "Orthopantomogramm",
+      "k": "diagnostik",
+      "r": [
+        "rtg"
+      ],
+      "u": [
+        "OPG",
+        "Panoramaaufnahme",
+        "großes Röntgenbild"
+      ],
+      "a": [
+        "OPG",
+        "Ä935d"
+      ],
+      "q": [
+        "doccheck_kch",
+        "kzbv_bema_kurz"
+      ]
+    },
+    {
+      "b": "Digitale Volumentomographie",
+      "k": "diagnostik",
+      "r": [
+        "rtg",
+        "imp"
+      ],
+      "u": [
+        "DVT",
+        "3D-Röntgen",
+        "Volumentomografie"
+      ],
+      "a": [
+        "DVT"
+      ],
+      "q": [
+        "doccheck_kch",
+        "dgmkg"
+      ]
+    },
+    {
+      "b": "Zahnfilm",
+      "k": "diagnostik",
+      "r": [
+        "rtg",
+        "wsr"
+      ],
+      "u": [
+        "Einzelbild",
+        "kleines Röntgenbild",
+        "Rö2"
+      ],
+      "a": [
+        "Rö2",
+        "Ä925a"
+      ],
+      "q": [
+        "kzbv_bema_kurz"
+      ]
+    },
+    {
+      "b": "Amoxicillin",
+      "k": "medikament",
+      "r": [
+        "allg",
+        "entz"
+      ],
+      "u": [
+        "Amoxi",
+        "Antibiotikum",
+        "Penizillin"
+      ],
+      "q": [
+        "iza"
+      ]
+    },
+    {
+      "b": "Amoxicillin mit Clavulansäure",
+      "k": "medikament",
+      "r": [
+        "allg",
+        "entz"
+      ],
+      "u": [
+        "Amoxiclav",
+        "Augmentan"
+      ],
+      "q": [
+        "iza"
+      ]
+    },
+    {
+      "b": "Clindamycin",
+      "k": "medikament",
+      "r": [
+        "allg",
+        "entz"
+      ],
+      "u": [
+        "Clinda",
+        "Sobelin",
+        "Antibiotikum bei Penizillinallergie"
+      ],
+      "q": [
+        "iza"
+      ]
+    },
+    {
+      "b": "Chlorhexidin",
+      "k": "medikament",
+      "r": [
+        "nach",
+        "schleimhaut"
+      ],
+      "u": [
+        "CHX",
+        "Chlorhexamed",
+        "Mundspülung"
+      ],
+      "a": [
+        "CHX"
+      ],
+      "q": [
+        "iza"
+      ]
+    },
+    {
+      "b": "Ibuprofen",
+      "k": "medikament",
+      "r": [
+        "allg",
+        "nach"
+      ],
+      "u": [
+        "Ibu",
+        "Aktren",
+        "Schmerzmittel"
+      ],
+      "q": [
+        "doccheck_ibuprofen",
+        "iza"
+      ]
+    },
+    {
+      "b": "Paracetamol",
+      "k": "medikament",
+      "r": [
+        "allg",
+        "nach"
+      ],
+      "u": [
+        "ben-u-ron",
+        "Schmerzmittel"
+      ],
+      "q": [
+        "doccheck_paracetamol"
+      ]
+    },
+    {
+      "b": "Metamizol",
+      "k": "medikament",
+      "r": [
+        "allg",
+        "nach"
+      ],
+      "u": [
+        "Novalgin",
+        "Novaminsulfon",
+        "Schmerztropfen"
+      ],
+      "q": [
+        "doccheck_metamizol"
+      ]
+    },
+    {
+      "b": "Dexamethason",
+      "k": "medikament",
+      "r": [
+        "nach",
+        "wz"
+      ],
+      "u": [
+        "Cortison",
+        "Fortecortin",
+        "gegen die Schwellung"
+      ],
+      "q": [
+        "doccheck_dexa",
+        "iza"
+      ]
+    },
+    {
+      "b": "Tranexamsäure",
+      "k": "medikament",
+      "r": [
+        "x",
+        "nach"
+      ],
+      "u": [
+        "Cyklokapron",
+        "Blutstillung"
+      ],
+      "q": [
+        "iza"
+      ]
+    },
+    {
+      "b": "Acetylsalicylsäure",
+      "k": "medikament",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "ASS",
+        "Aspirin",
+        "Blutverdünner"
+      ],
+      "a": [
+        "ASS"
+      ],
+      "q": [
+        "iza"
+      ]
+    },
+    {
+      "b": "Phenprocoumon",
+      "k": "medikament",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "Marcumar",
+        "Falithrom",
+        "Blutverdünner",
+        "INR"
+      ],
+      "q": [
+        "doccheck_phenprocoumon",
+        "iza"
+      ]
+    },
+    {
+      "b": "Rivaroxaban",
+      "k": "medikament",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "Xarelto",
+        "Blutverdünner"
+      ],
+      "q": [
+        "doccheck_rivaroxaban"
+      ]
+    },
+    {
+      "b": "Apixaban",
+      "k": "medikament",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "Eliquis",
+        "Blutverdünner"
+      ],
+      "q": [
+        "doccheck_apixaban"
+      ]
+    },
+    {
+      "b": "Clopidogrel",
+      "k": "medikament",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "Plavix",
+        "Iscover",
+        "Blutverdünner"
+      ],
+      "q": [
+        "doccheck_clopidogrel"
+      ]
+    },
+    {
+      "b": "Bisphosphonate",
+      "k": "medikament",
+      "r": [
+        "allg",
+        "entz"
+      ],
+      "u": [
+        "Knochenmittel",
+        "Alendronat",
+        "Zoledronat",
+        "Infusion gegen Osteoporose"
+      ],
+      "q": [
+        "iza"
+      ]
+    },
+    {
+      "b": "Denosumab",
+      "k": "medikament",
+      "r": [
+        "allg",
+        "entz"
+      ],
+      "u": [
+        "Prolia",
+        "Xgeva",
+        "Spritze gegen Osteoporose"
+      ],
+      "q": [
+        "iza"
+      ]
+    },
+    {
+      "b": "Antikoagulation",
+      "k": "befund",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "nimmt Blutverdünner",
+        "Blutgerinnung",
+        "blutet leicht"
+      ],
+      "q": [
+        "iza"
+      ]
+    },
+    {
+      "b": "Herz-Kreislauf-Erkrankung (Risiko)",
+      "k": "befund",
+      "r": [
+        "allg",
+        "beratung"
+      ],
+      "u": [
+        "Herzpatient",
+        "Herz-Kreislauf"
+      ],
+      "q": [
+        "dgmkg"
+      ]
+    },
+    {
+      "b": "Stoffwechselerkrankung (Risiko)",
+      "k": "befund",
+      "r": [
+        "allg",
+        "beratung"
+      ],
+      "u": [
+        "Diabetes",
+        "Zucker"
+      ],
+      "q": [
+        "dgmkg"
+      ]
+    },
+    {
+      "b": "Rauchen (Heilungsrisiko)",
+      "k": "befund",
+      "r": [
+        "allg",
+        "dysg"
+      ],
+      "u": [
+        "nicht rauchen nach der OP",
+        "Raucher"
+      ],
+      "q": [
+        "hd_dysgnathie"
+      ]
+    },
+    {
+      "b": "Arbeitsunfähigkeit",
+      "k": "abkuerzung",
+      "r": [
+        "nach",
+        "dysg"
+      ],
+      "u": [
+        "AU",
+        "krankgeschrieben",
+        "Krankschreibung"
+      ],
+      "a": [
+        "AU"
+      ],
+      "q": [
+        "hd_dysgnathie",
+        "ukd_dysgnathie"
+      ]
+    },
+    {
+      "b": "Stationärer Aufenthalt",
+      "k": "abkuerzung",
+      "r": [
+        "beratung",
+        "dysg"
+      ],
+      "u": [
+        "stationär",
+        "im Krankenhaus bleiben"
+      ],
+      "q": [
+        "hd_dysgnathie",
+        "ukd_dysgnathie"
+      ]
+    },
+    {
+      "b": "Ambulanter Eingriff",
+      "k": "abkuerzung",
+      "r": [
+        "beratung"
+      ],
+      "u": [
+        "ambulant",
+        "am selben Tag nach Hause"
+      ],
+      "q": [
+        "katalog",
+        "dgmkg"
+      ]
+    },
+    {
+      "b": "Facharzt für Mund-Kiefer-Gesichtschirurgie",
+      "k": "abkuerzung",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "MKG-Chirurg",
+        "Kieferchirurg",
+        "MKG"
+      ],
+      "a": [
+        "MKG"
+      ],
+      "q": [
+        "doccheck_kch",
+        "dgmkg"
+      ]
+    },
+    {
+      "b": "Oralchirurgie",
+      "k": "abkuerzung",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "Oralchirurg",
+        "zahnärztliche Chirurgie"
+      ],
+      "q": [
+        "dgmkg"
+      ]
+    },
+    {
+      "b": "Konsiliarische Erörterung",
+      "k": "abkuerzung",
+      "r": [
+        "beratung"
+      ],
+      "u": [
+        "Ksl",
+        "Rücksprache mit dem Hauszahnarzt"
+      ],
+      "a": [
+        "Ksl",
+        "181a"
+      ],
+      "q": [
+        "kzbv_bema_kurz"
+      ]
+    },
+    {
+      "b": "Beratung",
+      "k": "abkuerzung",
+      "r": [
+        "beratung"
+      ],
+      "u": [
+        "Ber",
+        "Beratung"
+      ],
+      "a": [
+        "Ber",
+        "Ä1"
+      ],
+      "q": [
+        "kzbv_bema_kurz"
+      ]
+    },
+    {
+      "b": "Eingehende Untersuchung",
+      "k": "diagnostik",
+      "r": [
+        "beratung"
+      ],
+      "u": [
+        "U",
+        "01"
+      ],
+      "a": [
+        "01"
+      ],
+      "q": [
+        "kzbv_bema_kurz"
+      ]
+    },
+    {
+      "b": "Oberkiefer",
+      "k": "anatomie",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "oben",
+        "OK",
+        "Maxilla"
+      ],
+      "a": [
+        "OK"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Unterkiefer",
+      "k": "anatomie",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "unten",
+        "UK",
+        "Mandibula"
+      ],
+      "a": [
+        "UK"
+      ],
+      "q": [
+        "doccheck_zm"
+      ]
+    },
+    {
+      "b": "Kieferwinkel",
+      "k": "anatomie",
+      "r": [
+        "trauma"
+      ],
+      "u": [
+        "Kieferwinkel"
+      ],
+      "q": [
+        "amboss_uk"
+      ]
+    },
+    {
+      "b": "Gelenkfortsatz",
+      "k": "anatomie",
+      "r": [
+        "trauma",
+        "kg"
+      ],
+      "u": [
+        "Collum",
+        "Gelenkhals"
+      ],
+      "q": [
+        "amboss_uk",
+        "doccheck_kch"
+      ]
+    }
+  ],
+  "bema": {
+    "hinweis": "Nummern, Kürzel und Bezeichnungen aus der BEMA-Kurzfassung 01.01.2026 (Auszug Chirurgie, wie in zahnmedizin.json). Keine Bewertungszahlen (die gehören zu PlanR).",
+    "q": [
+      "kzbv_bema_kurz"
+    ],
+    "positionen": [
+      {
+        "nr": "Ä1",
+        "kz": "Ber",
+        "name": "Beratung eines Kranken, auch fernmündlich"
+      },
+      {
+        "nr": "01",
+        "kz": "U",
+        "name": "Eingehende Untersuchung einschließlich Beratung"
+      },
+      {
+        "nr": "05",
+        "kz": "",
+        "name": "Gewinnung von Zellmaterial zur zytologischen Untersuchung"
+      },
+      {
+        "nr": "Ä161",
+        "kz": "Inz1",
+        "name": "Eröffnung eines oberflächlichen Abszesses"
+      },
+      {
+        "nr": "Ä925a",
+        "kz": "Rö2",
+        "name": "Röntgendiagnostik der Zähne, bis zwei Aufnahmen"
+      },
+      {
+        "nr": "Ä935d",
+        "kz": "",
+        "name": "Orthopantomogramm"
+      },
+      {
+        "nr": "36",
+        "kz": "Nbl1",
+        "name": "Stillung einer übermäßigen Blutung"
+      },
+      {
+        "nr": "37",
+        "kz": "Nbl2",
+        "name": "Blutstillung durch Umstechen oder Knochenbolzung"
+      },
+      {
+        "nr": "38",
+        "kz": "N",
+        "name": "Nachbehandlung nach chirurgischem Eingriff"
+      },
+      {
+        "nr": "40",
+        "kz": "I",
+        "name": "Infiltrationsanästhesie"
+      },
+      {
+        "nr": "41a",
+        "kz": "L1",
+        "name": "Leitungsanästhesie, intraoral"
+      },
+      {
+        "nr": "41b",
+        "kz": "L2",
+        "name": "Leitungsanästhesie, extraoral"
+      },
+      {
+        "nr": "43",
+        "kz": "X1",
+        "name": "Entfernen eines einwurzeligen Zahnes"
+      },
+      {
+        "nr": "44",
+        "kz": "X2",
+        "name": "Entfernen eines mehrwurzeligen Zahnes"
+      },
+      {
+        "nr": "45",
+        "kz": "X3",
+        "name": "Entfernen eines tieffrakturierten Zahnes"
+      },
+      {
+        "nr": "46",
+        "kz": "XN",
+        "name": "Chirurgische Wundrevision"
+      },
+      {
+        "nr": "47a",
+        "kz": "Ost1",
+        "name": "Entfernen eines Zahnes durch Osteotomie"
+      },
+      {
+        "nr": "47b",
+        "kz": "Hem",
+        "name": "Hemisektion und Teilextraktion"
+      },
+      {
+        "nr": "48",
+        "kz": "Ost2",
+        "name": "Entfernen eines verlagerten/retinierten Zahnes durch Osteotomie"
+      },
+      {
+        "nr": "49",
+        "kz": "Exz1",
+        "name": "Exzision von Mundschleimhaut oder Granulationsgewebe"
+      },
+      {
+        "nr": "50",
+        "kz": "Exz2",
+        "name": "Exzision einer Schleimhautwucherung"
+      },
+      {
+        "nr": "51a",
+        "kz": "Pla1",
+        "name": "Plastischer Verschluss einer eröffneten Kieferhöhle"
+      },
+      {
+        "nr": "51b",
+        "kz": "Pla0",
+        "name": "Plastischer Verschluss Kieferhöhle mit Osteotomie"
+      },
+      {
+        "nr": "52",
+        "kz": "Trep2",
+        "name": "Trepanation des Kieferknochens"
+      },
+      {
+        "nr": "53",
+        "kz": "Ost3",
+        "name": "Sequestrotomie bei Osteomyelitis"
+      },
+      {
+        "nr": "54a",
+        "kz": "WR1",
+        "name": "Wurzelspitzenresektion Frontzahn"
+      },
+      {
+        "nr": "54b",
+        "kz": "WR2",
+        "name": "Wurzelspitzenresektion Seitenzahn"
+      },
+      {
+        "nr": "54c",
+        "kz": "WR3",
+        "name": "Wurzelspitzenresektion, je weitere Wurzelspitze"
+      },
+      {
+        "nr": "55",
+        "kz": "RI",
+        "name": "Reimplantation eines Zahnes"
+      },
+      {
+        "nr": "56a",
+        "kz": "Zy1",
+        "name": "Zystektomie"
+      },
+      {
+        "nr": "56b",
+        "kz": "Zy2",
+        "name": "Orale Zystostomie"
+      },
+      {
+        "nr": "56c",
+        "kz": "Zy3",
+        "name": "Zystektomie mit Osteotomie oder WSR"
+      },
+      {
+        "nr": "56d",
+        "kz": "Zy4",
+        "name": "Zystostomie mit Osteotomie oder WSR"
+      },
+      {
+        "nr": "57",
+        "kz": "SMS",
+        "name": "Beseitigen störender Schleimhautbänder"
+      },
+      {
+        "nr": "58",
+        "kz": "KnR",
+        "name": "Knochenresektion am Alveolarfortsatz"
+      },
+      {
+        "nr": "59",
+        "kz": "Pla2",
+        "name": "Mundboden- oder Vestibulumplastik"
+      },
+      {
+        "nr": "60",
+        "kz": "Pla3",
+        "name": "Tuberplastik"
+      },
+      {
+        "nr": "61",
+        "kz": "Dia",
+        "name": "Korrektur des Lippenbändchens bei Diastema"
+      },
+      {
+        "nr": "62",
+        "kz": "Alv",
+        "name": "Alveolotomie"
+      },
+      {
+        "nr": "63",
+        "kz": "FI",
+        "name": "Freilegung eines retinierten Zahnes zur KFO-Einstellung"
+      },
+      {
+        "nr": "105",
+        "kz": "Mu",
+        "name": "Lokale medikamentöse Behandlung von Schleimhauterkrankungen"
+      },
+      {
+        "nr": "181a",
+        "kz": "Ksla",
+        "name": "Konsiliarische Erörterung"
+      },
+      {
+        "nr": "K1",
+        "kz": "",
+        "name": "Aufbissbehelf mit adjustierter Oberfläche"
+      },
+      {
+        "nr": "K2",
+        "kz": "",
+        "name": "Aufbissbehelf ohne adjustierte Oberfläche"
+      },
+      {
+        "nr": "UP1",
+        "kz": "",
+        "name": "Untersuchung zur Unterkieferprotrusionsschiene"
+      },
+      {
+        "nr": "UP3",
+        "kz": "",
+        "name": "Eingliedern einer Unterkieferprotrusionsschiene"
+      }
+    ]
+  },
+  "praxissprache": {
+    "hinweis": "So sprechen Oralchirurgen und MKG-Chirurgen im Gespräch. Typische Formulierungen, aus den Quellen abgeleitet; fachliche Durchsicht steht aus.",
+    "regeln": [
+      "Zähne werden nach FDI gesprochen: „achtunddreißig“ oder „drei acht“ = 38. „Die Achter“ = Weisheitszähne.",
+      "BEMA-Kürzel werden wie Wörter gesprochen: „ne X“, „X2“, „Ost2“, „WR1“, „Zy1“, „Pla1“, „ne L1“.",
+      "„Ost“ bzw. „operativ“ heißt Zahnentfernung durch Osteotomie; „Ost2“ beim verlagerten/retinierten Zahn.",
+      "Frakturen werden kurz benannt: „UK-Fraktur“, „Kieferwinkel“, „Collum“, „Le Fort eins/zwei/drei“, „Jochbein“, „Blow-out“.",
+      "MAV = Mund-Antrum-Verbindung; „Nase zu, pusten“ = Nasenblasversuch; „plastisch decken“ = Pla1.",
+      "Dysgnathie: „Bimax“ = beide Kiefer, „BSSO“ bzw. „sagittale Spaltung“ = Unterkiefer, „Le Fort eins“ = Oberkiefer, „Splint“ = OP-Splint, „ME“ = Metallentfernung."
+    ],
+    "pruefaelle": [
+      {
+        "gesagt": "achtunddreißig verlagert, Ost2 in L1",
+        "gemeint": "Entfernung des verlagerten Weisheitszahns 38 durch Osteotomie in intraoraler Leitungsanästhesie",
+        "bema": "48 Ost2, 41a L1"
+      },
+      {
+        "gesagt": "alle vier Achter in ITN",
+        "gemeint": "Entfernung aller vier Weisheitszähne in Vollnarkose (Intubationsnarkose)"
+      },
+      {
+        "gesagt": "sechzehn X2, MAV, Nasenblasversuch positiv, plastisch gedeckt",
+        "gemeint": "Extraktion Zahn 16, Mund-Antrum-Verbindung festgestellt, plastischer Verschluss der Kieferhöhle",
+        "bema": "44 X2, 51a Pla1"
+      },
+      {
+        "gesagt": "WSR an der elf mit Zystektomie",
+        "gemeint": "Wurzelspitzenresektion Frontzahn 11 mit Entfernung einer Zyste",
+        "bema": "54a WR1, 56c Zy3"
+      },
+      {
+        "gesagt": "PE vom Zungenrand links, ab in die Histo",
+        "gemeint": "Probeexzision (Biopsie) vom linken Zungenrand, Gewebe zur histologischen Untersuchung"
+      },
+      {
+        "gesagt": "Leukoplakie Wange rechts, Bürstenbiopsie",
+        "gemeint": "Weiße Schleimhautveränderung an der rechten Wangenschleimhaut, zytologischer Bürstenabstrich",
+        "bema": "05"
+      },
+      {
+        "gesagt": "UK-Fraktur Kieferwinkel links, Miniplatte, keine MMF",
+        "gemeint": "Unterkieferfraktur am linken Kieferwinkel, Versorgung mit Miniplattenosteosynthese ohne mandibulo-maxilläre Fixation"
+      },
+      {
+        "gesagt": "Jochbein rechts, Infraorbitalis hypästhetisch, Doppelbilder",
+        "gemeint": "Laterale Mittelgesichtsfraktur rechts mit Taubheit im Versorgungsgebiet des N. infraorbitalis und Diplopie"
+      },
+      {
+        "gesagt": "Bimax mit Splint, ME nach neun Monaten",
+        "gemeint": "Bimaxilläre Umstellungsosteotomie (Le-Fort-I und sagittale Spaltung) mit OP-Splint, Metallentfernung etwa nach neun Monaten"
+      },
+      {
+        "gesagt": "Sinuslift extern, KEM und Membran, Implantat zweizeitig",
+        "gemeint": "Externer Sinuslift mit Knochenersatzmaterial und Kollagenmembran, Implantation in einem zweiten Eingriff"
+      },
+      {
+        "gesagt": "Speichelstein im Wharton, Sialendoskopie",
+        "gemeint": "Speichelstein im Ausführungsgang der Unterkieferspeicheldrüse, Entfernung per Sialendoskopie"
+      },
+      {
+        "gesagt": "Patient nimmt Xarelto und hatte Zometa",
+        "gemeint": "Patient unter Rivaroxaban (Blutverdünner) und mit Bisphosphonat-Infusion (Zoledronat) in der Vorgeschichte: Blutungs- und Kiefernekroserisiko beachten"
+      },
+      {
+        "gesagt": "perimandibulärer Abszess, Inzision von extraoral, Lasche",
+        "gemeint": "Perimandibulärer Abszess, Eröffnung von außen mit Einlage einer Drainage (Gummilasche)"
+      },
+      {
+        "gesagt": "Fäden raus, Wunde reizlos",
+        "gemeint": "Nahtentfernung, Wunde ohne Entzündungszeichen",
+        "bema": "38 N"
+      }
+    ]
+  }
+}

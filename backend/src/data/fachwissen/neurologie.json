@@ -1,0 +1,6822 @@
+{
+  "specialtyKey": "neurologie",
+  "specialtyNameDe": "Neurologie",
+  "version": 1,
+  "stand": "2026-12-09",
+  "hinweis": "Erster Stand. Einträge aus den genannten Quellen zusammengestellt; fachliche Durchsicht durch eine Neurologin/einen Neurologen steht aus. Keine Gebühren, keine Abrechnungsziffern, keine Dosierungen.",
+  "quellen": {
+    "doccheck_neuro": {
+      "titel": "DocCheck Flexikon, Fachgebiet Neurologie",
+      "url": "https://flexikon.doccheck.com/de/Kategorie:Neurologie"
+    },
+    "doccheck_pharma": {
+      "titel": "DocCheck Flexikon, Fachgebiet Pharmakologie",
+      "url": "https://flexikon.doccheck.com/de/Kategorie:Pharmakologie"
+    },
+    "doccheck_unters": {
+      "titel": "DocCheck Flexikon, Neurologische Untersuchung",
+      "url": "https://flexikon.doccheck.com/de/Neurologische_Untersuchung"
+    },
+    "amboss_unters": {
+      "titel": "AMBOSS, Neurologische Untersuchung",
+      "url": "https://www.amboss.com/de/wissen/Neurologische_Untersuchung"
+    },
+    "msd_reflexe": {
+      "titel": "MSD Manual Profi, Wie Reflexe zu beurteilen sind",
+      "url": "https://www.msdmanuals.com/de-de/profi/neurologische-krankheiten/neurologische-untersuchung/wie-reflexe-zu-beurteilen-sind"
+    },
+    "gb_kopf_nerven": {
+      "titel": "gesund.bund.de, Krankheiten Kopf und Nerven (Übersicht)",
+      "url": "https://gesund.bund.de/themen/kopf-und-nerven"
+    },
+    "gb_migraene": {
+      "titel": "gesund.bund.de, Migräne",
+      "url": "https://gesund.bund.de/migraene"
+    },
+    "gb_spannungskopf": {
+      "titel": "gesund.bund.de, Spannungskopfschmerzen",
+      "url": "https://gesund.bund.de/spannungskopfschmerzen"
+    },
+    "gb_cluster": {
+      "titel": "gesund.bund.de, Cluster-Kopfschmerzen",
+      "url": "https://gesund.bund.de/cluster-kopfschmerzen"
+    },
+    "gb_trigeminus": {
+      "titel": "gesund.bund.de, Trigeminusneuralgie",
+      "url": "https://gesund.bund.de/trigeminusneuralgie"
+    },
+    "gb_schlaganfall": {
+      "titel": "gesund.bund.de, Schlaganfall",
+      "url": "https://gesund.bund.de/schlaganfall"
+    },
+    "gb_tia": {
+      "titel": "gesund.bund.de, Transitorische ischämische Attacke (TIA)",
+      "url": "https://gesund.bund.de/transitorische-ischaemische-attacke-tia"
+    },
+    "gb_aneurysma": {
+      "titel": "gesund.bund.de, Hirnaneurysma",
+      "url": "https://gesund.bund.de/hirnaneurysma"
+    },
+    "gb_ms": {
+      "titel": "gesund.bund.de, Multiple Sklerose",
+      "url": "https://gesund.bund.de/multiple-sklerose"
+    },
+    "gb_parkinson": {
+      "titel": "gesund.bund.de, Parkinson-Erkrankung",
+      "url": "https://gesund.bund.de/parkinson-erkrankung"
+    },
+    "gb_alzheimer": {
+      "titel": "gesund.bund.de, Alzheimer-Demenz",
+      "url": "https://gesund.bund.de/alzheimer-demenz"
+    },
+    "gb_vaskdemenz": {
+      "titel": "gesund.bund.de, Vaskuläre Demenz",
+      "url": "https://gesund.bund.de/vaskulaere-demenz"
+    },
+    "gb_rls": {
+      "titel": "gesund.bund.de, Restless-Legs-Syndrom",
+      "url": "https://gesund.bund.de/restless-legs-syndrom"
+    },
+    "gb_pnp": {
+      "titel": "gesund.bund.de, Polyneuropathie",
+      "url": "https://gesund.bund.de/polyneuropathie"
+    },
+    "gb_diabpnp": {
+      "titel": "gesund.bund.de, Diabetische Neuropathie",
+      "url": "https://gesund.bund.de/diabetische-neuropathie"
+    },
+    "gb_vitb": {
+      "titel": "gesund.bund.de, Vitamin-B-Mangel",
+      "url": "https://gesund.bund.de/vitamin-b-mangel"
+    },
+    "gb_epilepsie": {
+      "titel": "gesund.bund.de, Epilepsie",
+      "url": "https://gesund.bund.de/epilepsie"
+    },
+    "gb_bppv": {
+      "titel": "gesund.bund.de, Gutartiger Lagerungsschwindel",
+      "url": "https://gesund.bund.de/gutartiger-lagerungsschwindel"
+    },
+    "gb_fazialis": {
+      "titel": "gesund.bund.de, Gesichtslähmung (Fazialisparese)",
+      "url": "https://gesund.bund.de/gesichtslaehmung-fazialisparese"
+    },
+    "gb_als": {
+      "titel": "gesund.bund.de, Amyotrophe Lateralsklerose (ALS)",
+      "url": "https://gesund.bund.de/amyotrophe-lateralsklerose"
+    },
+    "gb_meningitis": {
+      "titel": "gesund.bund.de, Hirnhautentzündung (Meningitis)",
+      "url": "https://gesund.bund.de/meningitis"
+    },
+    "gb_enzephalitis": {
+      "titel": "gesund.bund.de, Gehirnentzündung (Enzephalitis)",
+      "url": "https://gesund.bund.de/enzephalitis"
+    },
+    "gb_fsme": {
+      "titel": "gesund.bund.de, Frühsommer-Meningoenzephalitis (FSME)",
+      "url": "https://gesund.bund.de/fruehsommer-meningoenzephalitis-fsme"
+    },
+    "gb_hirntumor": {
+      "titel": "gesund.bund.de, Hirntumoren",
+      "url": "https://gesund.bund.de/hirntumoren"
+    },
+    "gb_commotio": {
+      "titel": "gesund.bund.de, Gehirnerschütterung bei Erwachsenen",
+      "url": "https://gesund.bund.de/gehirnerschuetterung-erwachsene"
+    },
+    "gb_guertelrose": {
+      "titel": "gesund.bund.de, Gürtelrose",
+      "url": "https://gesund.bund.de/guertelrose"
+    },
+    "gb_schlaf": {
+      "titel": "gesund.bund.de, Schlafstörungen",
+      "url": "https://gesund.bund.de/schlafstoerungen"
+    },
+    "gb_fibro": {
+      "titel": "gesund.bund.de, Fibromyalgie",
+      "url": "https://gesund.bund.de/fibromyalgie"
+    },
+    "gb_neuralg_amyo": {
+      "titel": "gesund.bund.de, Neuralgische Amyotrophie",
+      "url": "https://gesund.bund.de/neuralgische-amyotrophie"
+    },
+    "awmf_migraene": {
+      "titel": "DGN/DMKG, Ergänzung der S1-Leitlinie Migräne: Prophylaxe mit monoklonalen Antikörpern gegen CGRP (AWMF 030-057)",
+      "url": "https://register.awmf.org/assets/guideline_bkp/030-057addendum_S1_Migra%cc%88ne-Therapie-Prophylaxe_2019-12.pdf"
+    },
+    "akdae_migraene": {
+      "titel": "AkdÄ, Arzneiverordnung in der Praxis: Migräneprophylaxe (2022)",
+      "url": "https://www.akdae.de/Arzneimitteltherapie/AVP/20220511-Migraeneprophylaxe.pdf"
+    },
+    "onmeda_migraenemittel": {
+      "titel": "onmeda, Wirkstoffgruppe Migränemittel",
+      "url": "https://www.onmeda.de/therapie/wirkstoffgruppen/migraenemittel-id205124/"
+    },
+    "awmf_ms": {
+      "titel": "DGN, Patientenleitlinie Multiple Sklerose (AWMF 030-050p, 2022)",
+      "url": "https://register.awmf.org/assets/guidelines/030-050p_S2e_Multiple-Sklerose_2022-05_01.pdf"
+    },
+    "amboss_ms": {
+      "titel": "AMBOSS, Multiple Sklerose",
+      "url": "https://www.amboss.com/de/wissen/Multiple_Sklerose"
+    },
+    "awmf_parkinson": {
+      "titel": "DGN, Patientenleitlinie Parkinson-Krankheit (AWMF 030-010p, 2025)",
+      "url": "https://register.awmf.org/assets/guidelines/030-010p_Parkinson_Krankheit_2025-01.pdf"
+    },
+    "katalog": {
+      "titel": "Pickadoc Fachkatalog Neurologie (Besuchsgründe)",
+      "url": "docgendaweb/functions/src/data/landingpages-catalog/neurologie.json"
+    }
+  },
+  "bereiche": {
+    "erst": "Erstvorstellung und Anamnese",
+    "befund": "Neurologische Untersuchung und Befund",
+    "diag": "Diagnostik",
+    "kopf": "Kopf- und Gesichtsschmerz",
+    "schwindel": "Schwindel",
+    "nerv": "Nerven, Polyneuropathie und Rücken",
+    "vask": "Schlaganfall und Gefäße",
+    "ms": "Multiple Sklerose und Entzündungen",
+    "bew": "Parkinson und Bewegungsstörungen",
+    "demenz": "Demenz und Gedächtnis",
+    "anfall": "Epilepsie und Anfälle",
+    "schlaf": "Schlaf und Restless Legs",
+    "verlauf": "Verlauf und Kontrolle",
+    "therapie": "Therapie",
+    "allg": "Allgemein und Anatomie"
+  },
+  "eintraege": [
+    {
+      "b": "Neurologische Erstvorstellung",
+      "k": "behandlung",
+      "r": [
+        "erst"
+      ],
+      "u": [
+        "erster Termin beim Neurologen",
+        "Erstvorstellung",
+        "Neuvorstellung"
+      ],
+      "q": [
+        "katalog"
+      ]
+    },
+    {
+      "b": "Neurologische Zweitmeinung",
+      "k": "behandlung",
+      "r": [
+        "erst"
+      ],
+      "u": [
+        "Zweitmeinung",
+        "zweite Meinung"
+      ],
+      "q": [
+        "katalog"
+      ]
+    },
+    {
+      "b": "Migräne",
+      "k": "erkrankung",
+      "r": [
+        "kopf"
+      ],
+      "u": [
+        "Migräneanfall",
+        "Migräneattacke",
+        "einseitige Kopfschmerzen"
+      ],
+      "q": [
+        "gb_migraene",
+        "katalog"
+      ]
+    },
+    {
+      "b": "Spannungskopfschmerz",
+      "k": "erkrankung",
+      "r": [
+        "kopf"
+      ],
+      "u": [
+        "Spannungskopfschmerzen",
+        "drückender Kopfschmerz",
+        "Kopfschmerz wie ein Band",
+        "Schraubstockgefühl"
+      ],
+      "a": [
+        "TTH"
+      ],
+      "q": [
+        "gb_spannungskopf",
+        "katalog"
+      ]
+    },
+    {
+      "b": "Drehschwindel",
+      "k": "symptom",
+      "r": [
+        "schwindel"
+      ],
+      "u": [
+        "alles dreht sich",
+        "Karussellgefühl",
+        "Schwindel"
+      ],
+      "q": [
+        "gb_bppv",
+        "doccheck_neuro",
+        "katalog"
+      ]
+    },
+    {
+      "b": "Parästhesie",
+      "k": "symptom",
+      "r": [
+        "nerv"
+      ],
+      "u": [
+        "Kribbeln",
+        "Ameisenlaufen",
+        "Taubheitsgefühl",
+        "eingeschlafene Hände",
+        "pelziges Gefühl"
+      ],
+      "q": [
+        "doccheck_neuro",
+        "gb_pnp",
+        "katalog"
+      ]
+    },
+    {
+      "b": "Hypästhesie",
+      "k": "symptom",
+      "r": [
+        "nerv"
+      ],
+      "u": [
+        "Taubheitsgefühl",
+        "taub",
+        "verminderte Berührungsempfindung"
+      ],
+      "q": [
+        "doccheck_neuro",
+        "katalog"
+      ]
+    },
+    {
+      "b": "Schlaganfall-Nachsorge",
+      "k": "behandlung",
+      "r": [
+        "vask",
+        "verlauf"
+      ],
+      "u": [
+        "Nachsorge nach Schlaganfall",
+        "Kontrolle nach Schlaganfall"
+      ],
+      "q": [
+        "gb_schlaganfall",
+        "katalog"
+      ]
+    },
+    {
+      "b": "Multiple Sklerose",
+      "k": "erkrankung",
+      "r": [
+        "ms"
+      ],
+      "u": [
+        "MS",
+        "Encephalomyelitis disseminata",
+        "Krankheit mit den tausend Gesichtern"
+      ],
+      "a": [
+        "MS",
+        "ED"
+      ],
+      "q": [
+        "gb_ms",
+        "amboss_ms",
+        "katalog"
+      ]
+    },
+    {
+      "b": "MS-Verdacht",
+      "k": "befund",
+      "r": [
+        "ms",
+        "erst"
+      ],
+      "u": [
+        "Verdacht auf MS",
+        "V. a. MS"
+      ],
+      "a": [
+        "V. a. MS"
+      ],
+      "q": [
+        "katalog",
+        "gb_ms"
+      ]
+    },
+    {
+      "b": "Morbus Parkinson",
+      "k": "erkrankung",
+      "r": [
+        "bew"
+      ],
+      "u": [
+        "Parkinson",
+        "Parkinson-Krankheit",
+        "Schüttellähmung",
+        "idiopathisches Parkinson-Syndrom"
+      ],
+      "a": [
+        "IPS",
+        "MP"
+      ],
+      "q": [
+        "gb_parkinson",
+        "awmf_parkinson",
+        "katalog"
+      ]
+    },
+    {
+      "b": "Parkinson-Verdacht",
+      "k": "befund",
+      "r": [
+        "bew",
+        "erst"
+      ],
+      "u": [
+        "Verdacht auf Parkinson"
+      ],
+      "a": [
+        "V. a. IPS"
+      ],
+      "q": [
+        "katalog",
+        "gb_parkinson"
+      ]
+    },
+    {
+      "b": "Demenz-Abklärung",
+      "k": "diagnostik",
+      "r": [
+        "demenz",
+        "erst"
+      ],
+      "u": [
+        "Gedächtnisabklärung",
+        "Gedächtnissprechstunde",
+        "Vergesslichkeit abklären"
+      ],
+      "q": [
+        "gb_alzheimer",
+        "katalog"
+      ]
+    },
+    {
+      "b": "Restless-Legs-Syndrom",
+      "k": "erkrankung",
+      "r": [
+        "schlaf"
+      ],
+      "u": [
+        "Restless Legs",
+        "unruhige Beine",
+        "Syndrom der unruhigen Beine",
+        "Kribbeln in den Beinen abends"
+      ],
+      "a": [
+        "RLS"
+      ],
+      "q": [
+        "gb_rls",
+        "katalog"
+      ]
+    },
+    {
+      "b": "Polyneuropathie",
+      "k": "erkrankung",
+      "r": [
+        "nerv"
+      ],
+      "u": [
+        "PNP",
+        "Nervenschaden an Füßen und Händen",
+        "Brennen in den Füßen",
+        "Gefühlsstörung an den Füßen"
+      ],
+      "a": [
+        "PNP"
+      ],
+      "q": [
+        "gb_pnp",
+        "katalog"
+      ]
+    },
+    {
+      "b": "Polyneuropathie-Verdacht",
+      "k": "befund",
+      "r": [
+        "nerv",
+        "erst"
+      ],
+      "u": [
+        "Verdacht auf PNP"
+      ],
+      "a": [
+        "V. a. PNP"
+      ],
+      "q": [
+        "katalog",
+        "gb_pnp"
+      ]
+    },
+    {
+      "b": "Trigeminusneuralgie",
+      "k": "erkrankung",
+      "r": [
+        "kopf"
+      ],
+      "u": [
+        "Gesichtsschmerz",
+        "einschießender Gesichtsschmerz",
+        "Gesichtsnervenschmerz",
+        "Trigeminus"
+      ],
+      "q": [
+        "gb_trigeminus",
+        "katalog"
+      ]
+    },
+    {
+      "b": "Ischialgie",
+      "k": "erkrankung",
+      "r": [
+        "nerv"
+      ],
+      "u": [
+        "Ischias",
+        "Ischiasschmerz",
+        "Nervenschmerz im Bein",
+        "Schmerz zieht ins Bein"
+      ],
+      "q": [
+        "doccheck_neuro",
+        "katalog"
+      ]
+    },
+    {
+      "b": "Lumboischialgie",
+      "k": "erkrankung",
+      "r": [
+        "nerv"
+      ],
+      "u": [
+        "Rückenschmerz mit Ausstrahlung ins Bein",
+        "Hexenschuss mit Ausstrahlung"
+      ],
+      "a": [
+        "LWS-Syndrom mit Ausstrahlung"
+      ],
+      "q": [
+        "doccheck_neuro"
+      ]
+    },
+    {
+      "b": "Krampfanfall-Abklärung",
+      "k": "diagnostik",
+      "r": [
+        "anfall",
+        "erst"
+      ],
+      "u": [
+        "Anfall abklären",
+        "erster Anfall",
+        "Abklärung nach Krampfanfall"
+      ],
+      "q": [
+        "gb_epilepsie",
+        "katalog"
+      ]
+    },
+    {
+      "b": "Elektroenzephalografie",
+      "k": "diagnostik",
+      "r": [
+        "diag",
+        "anfall"
+      ],
+      "u": [
+        "EEG",
+        "Hirnstrommessung",
+        "Hirnströme messen"
+      ],
+      "a": [
+        "EEG"
+      ],
+      "q": [
+        "doccheck_neuro",
+        "gb_epilepsie",
+        "katalog"
+      ]
+    },
+    {
+      "b": "Elektromyografie",
+      "k": "diagnostik",
+      "r": [
+        "diag",
+        "nerv"
+      ],
+      "u": [
+        "EMG",
+        "Muskelstrommessung",
+        "Nadel-EMG"
+      ],
+      "a": [
+        "EMG"
+      ],
+      "q": [
+        "doccheck_neuro",
+        "gb_pnp",
+        "katalog"
+      ]
+    },
+    {
+      "b": "Nervenleitgeschwindigkeit",
+      "k": "diagnostik",
+      "r": [
+        "diag",
+        "nerv"
+      ],
+      "u": [
+        "NLG",
+        "Nervenmessung",
+        "Nervenleitmessung",
+        "Elektroneurografie"
+      ],
+      "a": [
+        "NLG",
+        "ENG"
+      ],
+      "q": [
+        "doccheck_neuro",
+        "gb_pnp",
+        "katalog"
+      ]
+    },
+    {
+      "b": "Doppler- und Duplexsonografie der Halsgefäße",
+      "k": "diagnostik",
+      "r": [
+        "diag",
+        "vask"
+      ],
+      "u": [
+        "Doppler",
+        "Ultraschall der Halsschlagader",
+        "Carotis-Doppler",
+        "Gefäßultraschall am Hals"
+      ],
+      "a": [
+        "ECD",
+        "Duplex",
+        "Doppler"
+      ],
+      "q": [
+        "doccheck_neuro",
+        "gb_schlaganfall",
+        "katalog"
+      ]
+    },
+    {
+      "b": "Schlafanamnese",
+      "k": "diagnostik",
+      "r": [
+        "schlaf",
+        "diag"
+      ],
+      "u": [
+        "Fragen zum Schlaf",
+        "Schlaftagebuch"
+      ],
+      "q": [
+        "gb_schlaf",
+        "katalog"
+      ]
+    },
+    {
+      "b": "Hirnleistungstest",
+      "k": "diagnostik",
+      "r": [
+        "demenz",
+        "diag"
+      ],
+      "u": [
+        "Gedächtnistest",
+        "Demenztest",
+        "kognitiver Test"
+      ],
+      "a": [
+        "MMST",
+        "MoCA",
+        "DemTect",
+        "Uhrentest"
+      ],
+      "q": [
+        "gb_alzheimer",
+        "katalog"
+      ]
+    },
+    {
+      "b": "MS-Verlaufskontrolle",
+      "k": "behandlung",
+      "r": [
+        "ms",
+        "verlauf"
+      ],
+      "u": [
+        "MS-Kontrolle",
+        "Verlaufskontrolle MS"
+      ],
+      "q": [
+        "katalog",
+        "awmf_ms"
+      ]
+    },
+    {
+      "b": "Migräne-Verlauf",
+      "k": "behandlung",
+      "r": [
+        "kopf",
+        "verlauf"
+      ],
+      "u": [
+        "Migränekontrolle",
+        "Kopfschmerzkontrolle"
+      ],
+      "q": [
+        "katalog",
+        "gb_migraene"
+      ]
+    },
+    {
+      "b": "Parkinson-Verlauf",
+      "k": "behandlung",
+      "r": [
+        "bew",
+        "verlauf"
+      ],
+      "u": [
+        "Parkinson-Kontrolle"
+      ],
+      "q": [
+        "katalog",
+        "awmf_parkinson"
+      ]
+    },
+    {
+      "b": "Epilepsie-Kontrolle",
+      "k": "behandlung",
+      "r": [
+        "anfall",
+        "verlauf"
+      ],
+      "u": [
+        "Anfallskontrolle",
+        "Epilepsie-Verlauf"
+      ],
+      "q": [
+        "katalog",
+        "gb_epilepsie"
+      ]
+    },
+    {
+      "b": "Demenz-Verlauf",
+      "k": "behandlung",
+      "r": [
+        "demenz",
+        "verlauf"
+      ],
+      "u": [
+        "Demenz-Kontrolle"
+      ],
+      "q": [
+        "katalog",
+        "gb_alzheimer"
+      ]
+    },
+    {
+      "b": "Botulinumtoxin-Therapie bei chronischer Migräne",
+      "k": "behandlung",
+      "r": [
+        "kopf",
+        "therapie"
+      ],
+      "u": [
+        "Botox",
+        "Botox-Spritzen",
+        "Botox gegen Migräne",
+        "Botox-Sitzung"
+      ],
+      "a": [
+        "BTX",
+        "PREEMPT"
+      ],
+      "q": [
+        "awmf_migraene",
+        "akdae_migraene",
+        "katalog"
+      ]
+    },
+    {
+      "b": "CGRP-Antikörper-Therapie",
+      "k": "behandlung",
+      "r": [
+        "kopf",
+        "therapie"
+      ],
+      "u": [
+        "Antikörperspritze",
+        "Migräne-Antikörper",
+        "Migränespritze",
+        "Pen gegen Migräne"
+      ],
+      "a": [
+        "CGRP-mAK"
+      ],
+      "q": [
+        "awmf_migraene",
+        "akdae_migraene",
+        "katalog"
+      ]
+    },
+    {
+      "b": "Lumbalpunktion",
+      "k": "diagnostik",
+      "r": [
+        "diag",
+        "ms"
+      ],
+      "u": [
+        "LP",
+        "Nervenwasseruntersuchung",
+        "Rückenmarkspunktion",
+        "Liquorpunktion",
+        "Nervenwasser abnehmen"
+      ],
+      "a": [
+        "LP"
+      ],
+      "q": [
+        "doccheck_neuro",
+        "gb_ms",
+        "katalog"
+      ]
+    },
+    {
+      "b": "Anamnese",
+      "k": "diagnostik",
+      "r": [
+        "erst"
+      ],
+      "u": [
+        "Vorgeschichte",
+        "Krankengeschichte"
+      ],
+      "q": [
+        "doccheck_unters"
+      ]
+    },
+    {
+      "b": "Fremdanamnese",
+      "k": "diagnostik",
+      "r": [
+        "erst",
+        "anfall",
+        "demenz"
+      ],
+      "u": [
+        "Angaben der Angehörigen",
+        "Augenzeugenbericht"
+      ],
+      "q": [
+        "doccheck_neuro"
+      ]
+    },
+    {
+      "b": "Neurologischer Status",
+      "k": "befund",
+      "r": [
+        "befund"
+      ],
+      "u": [
+        "neurologische Untersuchung",
+        "Neurostatus"
+      ],
+      "q": [
+        "doccheck_unters",
+        "amboss_unters"
+      ]
+    },
+    {
+      "b": "Hirnnervenstatus",
+      "k": "befund",
+      "r": [
+        "befund"
+      ],
+      "u": [
+        "Hirnnerven prüfen"
+      ],
+      "a": [
+        "HN",
+        "HN I–XII"
+      ],
+      "q": [
+        "doccheck_unters",
+        "amboss_unters"
+      ]
+    },
+    {
+      "b": "Muskeleigenreflex",
+      "k": "befund",
+      "r": [
+        "befund"
+      ],
+      "u": [
+        "Reflexe",
+        "Sehnenreflex"
+      ],
+      "a": [
+        "MER",
+        "MEF"
+      ],
+      "q": [
+        "msd_reflexe",
+        "doccheck_unters"
+      ]
+    },
+    {
+      "b": "Bizepssehnenreflex",
+      "k": "befund",
+      "r": [
+        "befund"
+      ],
+      "u": [
+        "Bizepsreflex"
+      ],
+      "a": [
+        "BSR"
+      ],
+      "q": [
+        "msd_reflexe",
+        "doccheck_unters"
+      ]
+    },
+    {
+      "b": "Trizepssehnenreflex",
+      "k": "befund",
+      "r": [
+        "befund"
+      ],
+      "u": [
+        "Trizepsreflex"
+      ],
+      "a": [
+        "TSR"
+      ],
+      "q": [
+        "msd_reflexe",
+        "doccheck_unters"
+      ]
+    },
+    {
+      "b": "Radiusperiostreflex",
+      "k": "befund",
+      "r": [
+        "befund"
+      ],
+      "u": [
+        "Brachioradialisreflex"
+      ],
+      "a": [
+        "RPR"
+      ],
+      "q": [
+        "msd_reflexe",
+        "doccheck_unters"
+      ]
+    },
+    {
+      "b": "Patellarsehnenreflex",
+      "k": "befund",
+      "r": [
+        "befund"
+      ],
+      "u": [
+        "Kniesehnenreflex",
+        "Kniereflex"
+      ],
+      "a": [
+        "PSR"
+      ],
+      "q": [
+        "msd_reflexe",
+        "doccheck_unters"
+      ]
+    },
+    {
+      "b": "Achillessehnenreflex",
+      "k": "befund",
+      "r": [
+        "befund",
+        "nerv"
+      ],
+      "u": [
+        "ASR",
+        "Achillesreflex"
+      ],
+      "a": [
+        "ASR"
+      ],
+      "q": [
+        "msd_reflexe",
+        "doccheck_unters"
+      ]
+    },
+    {
+      "b": "Babinski-Zeichen",
+      "k": "befund",
+      "r": [
+        "befund"
+      ],
+      "u": [
+        "Babinski",
+        "Babinski positiv",
+        "Babinski negativ"
+      ],
+      "a": [
+        "Bab."
+      ],
+      "q": [
+        "msd_reflexe",
+        "doccheck_unters"
+      ]
+    },
+    {
+      "b": "Pyramidenbahnzeichen",
+      "k": "befund",
+      "r": [
+        "befund"
+      ],
+      "u": [
+        "Pyramidenzeichen",
+        "pathologische Reflexe"
+      ],
+      "a": [
+        "PBZ"
+      ],
+      "q": [
+        "msd_reflexe",
+        "doccheck_neuro"
+      ]
+    },
+    {
+      "b": "Klonus",
+      "k": "befund",
+      "r": [
+        "befund"
+      ],
+      "u": [
+        "Fußklonus",
+        "unerschöpflicher Klonus"
+      ],
+      "q": [
+        "msd_reflexe"
+      ]
+    },
+    {
+      "b": "Seitendifferenz",
+      "k": "befund",
+      "r": [
+        "befund"
+      ],
+      "u": [
+        "seitengleich",
+        "seitenungleich",
+        "rechts betont",
+        "links betont"
+      ],
+      "a": [
+        "sd"
+      ],
+      "q": [
+        "doccheck_unters"
+      ]
+    },
+    {
+      "b": "Romberg-Stehversuch",
+      "k": "diagnostik",
+      "r": [
+        "befund",
+        "schwindel"
+      ],
+      "u": [
+        "Romberg",
+        "Stehversuch mit geschlossenen Augen"
+      ],
+      "q": [
+        "doccheck_unters",
+        "amboss_unters"
+      ]
+    },
+    {
+      "b": "Unterberger-Tretversuch",
+      "k": "diagnostik",
+      "r": [
+        "befund",
+        "schwindel"
+      ],
+      "u": [
+        "Unterberger",
+        "Tretversuch"
+      ],
+      "q": [
+        "doccheck_unters"
+      ]
+    },
+    {
+      "b": "Finger-Nase-Versuch",
+      "k": "diagnostik",
+      "r": [
+        "befund"
+      ],
+      "u": [
+        "Finger zur Nase",
+        "FNV"
+      ],
+      "a": [
+        "FNV"
+      ],
+      "q": [
+        "doccheck_unters",
+        "amboss_unters"
+      ]
+    },
+    {
+      "b": "Knie-Hacke-Versuch",
+      "k": "diagnostik",
+      "r": [
+        "befund"
+      ],
+      "u": [
+        "Ferse aufs Knie",
+        "KHV"
+      ],
+      "a": [
+        "KHV"
+      ],
+      "q": [
+        "doccheck_unters"
+      ]
+    },
+    {
+      "b": "Armvorhalteversuch",
+      "k": "diagnostik",
+      "r": [
+        "befund"
+      ],
+      "u": [
+        "Arme vorhalten",
+        "Arme ausstrecken und Augen zu"
+      ],
+      "a": [
+        "AVV"
+      ],
+      "q": [
+        "doccheck_unters"
+      ]
+    },
+    {
+      "b": "Beinvorhalteversuch",
+      "k": "diagnostik",
+      "r": [
+        "befund"
+      ],
+      "u": [
+        "Beine anheben und halten"
+      ],
+      "a": [
+        "BVV"
+      ],
+      "q": [
+        "doccheck_unters"
+      ]
+    },
+    {
+      "b": "Diadochokinese",
+      "k": "diagnostik",
+      "r": [
+        "befund"
+      ],
+      "u": [
+        "schnelle Wechselbewegungen",
+        "Glühbirne eindrehen"
+      ],
+      "q": [
+        "doccheck_unters"
+      ]
+    },
+    {
+      "b": "Dysdiadochokinese",
+      "k": "befund",
+      "r": [
+        "befund"
+      ],
+      "u": [
+        "verlangsamte Wechselbewegungen"
+      ],
+      "q": [
+        "doccheck_neuro"
+      ]
+    },
+    {
+      "b": "Lasègue-Zeichen",
+      "k": "befund",
+      "r": [
+        "befund",
+        "nerv"
+      ],
+      "u": [
+        "Lasègue",
+        "Lasègue positiv",
+        "Bein gestreckt anheben"
+      ],
+      "q": [
+        "doccheck_neuro",
+        "doccheck_unters"
+      ]
+    },
+    {
+      "b": "Meningismus",
+      "k": "befund",
+      "r": [
+        "befund",
+        "ms"
+      ],
+      "u": [
+        "Nackensteifigkeit",
+        "steifer Nacken"
+      ],
+      "q": [
+        "gb_meningitis",
+        "doccheck_neuro"
+      ]
+    },
+    {
+      "b": "Kraftgrad",
+      "k": "befund",
+      "r": [
+        "befund"
+      ],
+      "u": [
+        "Kraft",
+        "Kraftprüfung",
+        "Kraft fünf von fünf"
+      ],
+      "a": [
+        "KG 0–5",
+        "5/5"
+      ],
+      "q": [
+        "doccheck_unters",
+        "amboss_unters"
+      ]
+    },
+    {
+      "b": "Paresen",
+      "k": "befund",
+      "r": [
+        "befund"
+      ],
+      "u": [
+        "Lähmung",
+        "Schwäche",
+        "Kraftminderung"
+      ],
+      "q": [
+        "doccheck_neuro"
+      ]
+    },
+    {
+      "b": "Hemiparese",
+      "k": "befund",
+      "r": [
+        "befund",
+        "vask"
+      ],
+      "u": [
+        "Halbseitenlähmung",
+        "Lähmung einer Körperhälfte"
+      ],
+      "q": [
+        "gb_schlaganfall",
+        "doccheck_neuro"
+      ]
+    },
+    {
+      "b": "Monoparese",
+      "k": "befund",
+      "r": [
+        "befund"
+      ],
+      "u": [
+        "Lähmung eines Arms oder Beins"
+      ],
+      "q": [
+        "doccheck_neuro"
+      ]
+    },
+    {
+      "b": "Paraparese",
+      "k": "befund",
+      "r": [
+        "befund"
+      ],
+      "u": [
+        "Lähmung beider Beine"
+      ],
+      "q": [
+        "doccheck_neuro"
+      ]
+    },
+    {
+      "b": "Fußheberparese",
+      "k": "befund",
+      "r": [
+        "befund",
+        "nerv"
+      ],
+      "u": [
+        "Fußheberschwäche",
+        "Fallfuß",
+        "Fuß hängt"
+      ],
+      "q": [
+        "doccheck_neuro"
+      ]
+    },
+    {
+      "b": "Spastik",
+      "k": "befund",
+      "r": [
+        "befund",
+        "ms",
+        "vask"
+      ],
+      "u": [
+        "Spastik",
+        "steife Muskeln",
+        "verkrampfte Muskeln"
+      ],
+      "q": [
+        "doccheck_neuro",
+        "awmf_ms"
+      ]
+    },
+    {
+      "b": "Rigor",
+      "k": "befund",
+      "r": [
+        "befund",
+        "bew"
+      ],
+      "u": [
+        "Muskelsteifigkeit",
+        "Zahnradphänomen"
+      ],
+      "q": [
+        "gb_parkinson",
+        "doccheck_neuro"
+      ]
+    },
+    {
+      "b": "Zahnradphänomen",
+      "k": "befund",
+      "r": [
+        "befund",
+        "bew"
+      ],
+      "u": [
+        "ruckartiger Widerstand"
+      ],
+      "q": [
+        "doccheck_neuro"
+      ]
+    },
+    {
+      "b": "Muskeltonus",
+      "k": "befund",
+      "r": [
+        "befund"
+      ],
+      "u": [
+        "Tonus",
+        "Muskelspannung"
+      ],
+      "q": [
+        "doccheck_unters"
+      ]
+    },
+    {
+      "b": "Atrophie",
+      "k": "befund",
+      "r": [
+        "befund",
+        "nerv"
+      ],
+      "u": [
+        "Muskelschwund",
+        "Muskel wird dünner"
+      ],
+      "q": [
+        "doccheck_neuro",
+        "gb_als"
+      ]
+    },
+    {
+      "b": "Faszikulationen",
+      "k": "befund",
+      "r": [
+        "befund",
+        "nerv"
+      ],
+      "u": [
+        "Muskelzucken",
+        "Muskelzuckungen",
+        "Muskelflimmern"
+      ],
+      "q": [
+        "gb_als",
+        "doccheck_neuro"
+      ]
+    },
+    {
+      "b": "Sensibilität",
+      "k": "befund",
+      "r": [
+        "befund",
+        "nerv"
+      ],
+      "u": [
+        "Gefühl",
+        "Berührungsempfinden"
+      ],
+      "q": [
+        "doccheck_unters"
+      ]
+    },
+    {
+      "b": "Pallästhesie",
+      "k": "diagnostik",
+      "r": [
+        "befund",
+        "nerv"
+      ],
+      "u": [
+        "Vibrationsempfinden",
+        "Stimmgabeltest",
+        "Stimmgabel"
+      ],
+      "a": [
+        "/8"
+      ],
+      "q": [
+        "doccheck_neuro",
+        "gb_pnp"
+      ]
+    },
+    {
+      "b": "Lagesinn",
+      "k": "befund",
+      "r": [
+        "befund"
+      ],
+      "u": [
+        "Lageempfinden",
+        "Gelenkstellung erkennen"
+      ],
+      "q": [
+        "doccheck_unters"
+      ]
+    },
+    {
+      "b": "Dermatom",
+      "k": "anatomie",
+      "r": [
+        "nerv",
+        "allg"
+      ],
+      "u": [
+        "Hautsegment"
+      ],
+      "a": [
+        "L5",
+        "S1",
+        "C6",
+        "C7"
+      ],
+      "q": [
+        "doccheck_neuro"
+      ]
+    },
+    {
+      "b": "Radikuläres Syndrom",
+      "k": "befund",
+      "r": [
+        "nerv"
+      ],
+      "u": [
+        "Nervenwurzelreizung",
+        "eingeklemmter Nerv"
+      ],
+      "q": [
+        "doccheck_neuro"
+      ]
+    },
+    {
+      "b": "Gangbild",
+      "k": "befund",
+      "r": [
+        "befund",
+        "bew"
+      ],
+      "u": [
+        "Gang",
+        "Laufen"
+      ],
+      "q": [
+        "doccheck_unters"
+      ]
+    },
+    {
+      "b": "Ataxie",
+      "k": "symptom",
+      "r": [
+        "befund",
+        "ms"
+      ],
+      "u": [
+        "Gangunsicherheit",
+        "unsicherer Gang",
+        "Koordinationsstörung",
+        "Schwanken"
+      ],
+      "q": [
+        "doccheck_neuro",
+        "gb_ms"
+      ]
+    },
+    {
+      "b": "Gangstörung",
+      "k": "symptom",
+      "r": [
+        "befund",
+        "bew"
+      ],
+      "u": [
+        "Gangunsicherheit",
+        "kleinschrittiger Gang",
+        "Schlurfen"
+      ],
+      "q": [
+        "gb_parkinson",
+        "doccheck_neuro"
+      ]
+    },
+    {
+      "b": "Nystagmus",
+      "k": "befund",
+      "r": [
+        "befund",
+        "schwindel"
+      ],
+      "u": [
+        "Augenzittern",
+        "Augenrucken"
+      ],
+      "q": [
+        "doccheck_neuro",
+        "gb_bppv"
+      ]
+    },
+    {
+      "b": "Pupillenreaktion",
+      "k": "befund",
+      "r": [
+        "befund"
+      ],
+      "u": [
+        "Pupillen",
+        "Pupillen isokor",
+        "lichtreagibel"
+      ],
+      "a": [
+        "isokor",
+        "LR"
+      ],
+      "q": [
+        "doccheck_unters"
+      ]
+    },
+    {
+      "b": "Doppelbilder",
+      "k": "symptom",
+      "r": [
+        "befund",
+        "ms"
+      ],
+      "u": [
+        "Diplopie",
+        "doppelt sehen"
+      ],
+      "q": [
+        "doccheck_neuro",
+        "gb_ms"
+      ]
+    },
+    {
+      "b": "Dysarthrie",
+      "k": "symptom",
+      "r": [
+        "befund",
+        "vask",
+        "bew"
+      ],
+      "u": [
+        "verwaschene Sprache",
+        "undeutliches Sprechen",
+        "lallen"
+      ],
+      "q": [
+        "gb_schlaganfall",
+        "doccheck_neuro"
+      ]
+    },
+    {
+      "b": "Aphasie",
+      "k": "symptom",
+      "r": [
+        "vask"
+      ],
+      "u": [
+        "Sprachstörung",
+        "Wortfindungsstörung",
+        "findet die Wörter nicht"
+      ],
+      "q": [
+        "gb_schlaganfall",
+        "doccheck_neuro"
+      ]
+    },
+    {
+      "b": "Dysphagie",
+      "k": "symptom",
+      "r": [
+        "vask",
+        "bew"
+      ],
+      "u": [
+        "Schluckstörung",
+        "verschluckt sich"
+      ],
+      "q": [
+        "gb_schlaganfall",
+        "doccheck_neuro"
+      ]
+    },
+    {
+      "b": "Neglect",
+      "k": "symptom",
+      "r": [
+        "vask"
+      ],
+      "u": [
+        "Vernachlässigung einer Seite"
+      ],
+      "q": [
+        "amboss_unters",
+        "doccheck_neuro"
+      ]
+    },
+    {
+      "b": "Gesichtsfeldausfall",
+      "k": "symptom",
+      "r": [
+        "vask"
+      ],
+      "u": [
+        "Hemianopsie",
+        "sieht auf einer Seite nichts"
+      ],
+      "q": [
+        "gb_schlaganfall",
+        "doccheck_neuro"
+      ]
+    },
+    {
+      "b": "Vigilanz",
+      "k": "befund",
+      "r": [
+        "befund"
+      ],
+      "u": [
+        "wach",
+        "Bewusstseinslage"
+      ],
+      "a": [
+        "wach, orientiert"
+      ],
+      "q": [
+        "amboss_unters"
+      ]
+    },
+    {
+      "b": "Orientierung",
+      "k": "befund",
+      "r": [
+        "befund",
+        "demenz"
+      ],
+      "u": [
+        "zeitlich, örtlich, zur Person orientiert",
+        "allseits orientiert"
+      ],
+      "a": [
+        "z/ö/p/s"
+      ],
+      "q": [
+        "doccheck_neuro"
+      ]
+    },
+    {
+      "b": "Glasgow Coma Scale",
+      "k": "diagnostik",
+      "r": [
+        "befund",
+        "vask"
+      ],
+      "u": [
+        "GCS",
+        "Komaskala"
+      ],
+      "a": [
+        "GCS"
+      ],
+      "q": [
+        "doccheck_neuro"
+      ]
+    },
+    {
+      "b": "NIH Stroke Scale",
+      "k": "diagnostik",
+      "r": [
+        "vask"
+      ],
+      "u": [
+        "NIHSS",
+        "Schlaganfallskala"
+      ],
+      "a": [
+        "NIHSS"
+      ],
+      "q": [
+        "doccheck_neuro"
+      ]
+    },
+    {
+      "b": "Modified Rankin Scale",
+      "k": "diagnostik",
+      "r": [
+        "vask",
+        "verlauf"
+      ],
+      "u": [
+        "Rankin",
+        "mRS"
+      ],
+      "a": [
+        "mRS"
+      ],
+      "q": [
+        "doccheck_neuro"
+      ]
+    },
+    {
+      "b": "Expanded Disability Status Scale",
+      "k": "diagnostik",
+      "r": [
+        "ms",
+        "verlauf"
+      ],
+      "u": [
+        "EDSS",
+        "Behinderungsgrad bei MS"
+      ],
+      "a": [
+        "EDSS"
+      ],
+      "q": [
+        "amboss_ms",
+        "awmf_ms"
+      ]
+    },
+    {
+      "b": "Hoehn-und-Yahr-Stadium",
+      "k": "diagnostik",
+      "r": [
+        "bew",
+        "verlauf"
+      ],
+      "u": [
+        "Hoehn-Yahr",
+        "Parkinson-Stadium"
+      ],
+      "a": [
+        "H&Y"
+      ],
+      "q": [
+        "doccheck_neuro"
+      ]
+    },
+    {
+      "b": "Unified Parkinson Disease Rating Scale",
+      "k": "diagnostik",
+      "r": [
+        "bew",
+        "verlauf"
+      ],
+      "u": [
+        "UPDRS"
+      ],
+      "a": [
+        "UPDRS",
+        "MDS-UPDRS"
+      ],
+      "q": [
+        "doccheck_neuro"
+      ]
+    },
+    {
+      "b": "Mini-Mental-Status-Test",
+      "k": "diagnostik",
+      "r": [
+        "demenz"
+      ],
+      "u": [
+        "Mini-Mental",
+        "MMST",
+        "Mini-Mental-Test"
+      ],
+      "a": [
+        "MMST",
+        "MMSE"
+      ],
+      "q": [
+        "doccheck_neuro",
+        "gb_alzheimer"
+      ]
+    },
+    {
+      "b": "Montreal Cognitive Assessment",
+      "k": "diagnostik",
+      "r": [
+        "demenz"
+      ],
+      "u": [
+        "MoCA",
+        "MoCA-Test"
+      ],
+      "a": [
+        "MoCA"
+      ],
+      "q": [
+        "doccheck_neuro"
+      ]
+    },
+    {
+      "b": "DemTect",
+      "k": "diagnostik",
+      "r": [
+        "demenz"
+      ],
+      "u": [
+        "DemTect-Test"
+      ],
+      "a": [
+        "DemTect"
+      ],
+      "q": [
+        "doccheck_neuro"
+      ]
+    },
+    {
+      "b": "Uhrentest",
+      "k": "diagnostik",
+      "r": [
+        "demenz"
+      ],
+      "u": [
+        "Uhr zeichnen",
+        "Uhrzeichentest"
+      ],
+      "a": [
+        "CDT"
+      ],
+      "q": [
+        "doccheck_neuro",
+        "gb_alzheimer"
+      ]
+    },
+    {
+      "b": "Neuropsychologische Testung",
+      "k": "diagnostik",
+      "r": [
+        "demenz",
+        "diag"
+      ],
+      "u": [
+        "Neuropsychologie",
+        "ausführliche Gedächtnistestung"
+      ],
+      "q": [
+        "gb_alzheimer",
+        "doccheck_neuro"
+      ]
+    },
+    {
+      "b": "Kopfschmerzkalender",
+      "k": "diagnostik",
+      "r": [
+        "kopf",
+        "verlauf"
+      ],
+      "u": [
+        "Kopfschmerztagebuch",
+        "Migränetagebuch",
+        "Migräne-App"
+      ],
+      "q": [
+        "gb_migraene"
+      ]
+    },
+    {
+      "b": "Anfallskalender",
+      "k": "diagnostik",
+      "r": [
+        "anfall",
+        "verlauf"
+      ],
+      "u": [
+        "Anfallstagebuch"
+      ],
+      "q": [
+        "gb_epilepsie"
+      ]
+    },
+    {
+      "b": "Magnetresonanztomografie",
+      "k": "diagnostik",
+      "r": [
+        "diag"
+      ],
+      "u": [
+        "MRT",
+        "Kernspin",
+        "Röhre",
+        "MR vom Kopf"
+      ],
+      "a": [
+        "MRT",
+        "cMRT",
+        "MRT Schädel",
+        "MRT HWS",
+        "MRT LWS"
+      ],
+      "q": [
+        "doccheck_neuro",
+        "gb_ms"
+      ]
+    },
+    {
+      "b": "Kontrastmittel",
+      "k": "material",
+      "r": [
+        "diag"
+      ],
+      "u": [
+        "KM",
+        "Gadolinium",
+        "mit Kontrastmittel"
+      ],
+      "a": [
+        "KM"
+      ],
+      "q": [
+        "doccheck_neuro",
+        "awmf_ms"
+      ]
+    },
+    {
+      "b": "Computertomografie",
+      "k": "diagnostik",
+      "r": [
+        "diag",
+        "vask"
+      ],
+      "u": [
+        "CT",
+        "CCT",
+        "CT vom Kopf"
+      ],
+      "a": [
+        "CT",
+        "cCT"
+      ],
+      "q": [
+        "doccheck_neuro",
+        "gb_schlaganfall"
+      ]
+    },
+    {
+      "b": "CT-Angiografie",
+      "k": "diagnostik",
+      "r": [
+        "diag",
+        "vask"
+      ],
+      "u": [
+        "Gefäßdarstellung im CT"
+      ],
+      "a": [
+        "CTA"
+      ],
+      "q": [
+        "doccheck_neuro"
+      ]
+    },
+    {
+      "b": "MR-Angiografie",
+      "k": "diagnostik",
+      "r": [
+        "diag",
+        "vask"
+      ],
+      "u": [
+        "Gefäßdarstellung im MRT"
+      ],
+      "a": [
+        "MRA",
+        "TOF"
+      ],
+      "q": [
+        "doccheck_neuro"
+      ]
+    },
+    {
+      "b": "Evozierte Potenziale",
+      "k": "diagnostik",
+      "r": [
+        "diag",
+        "ms"
+      ],
+      "u": [
+        "EP",
+        "Nervenleitung zum Gehirn messen"
+      ],
+      "a": [
+        "EP"
+      ],
+      "q": [
+        "doccheck_neuro",
+        "awmf_ms"
+      ]
+    },
+    {
+      "b": "Visuell evozierte Potenziale",
+      "k": "diagnostik",
+      "r": [
+        "diag",
+        "ms"
+      ],
+      "u": [
+        "VEP",
+        "Sehnerv messen"
+      ],
+      "a": [
+        "VEP"
+      ],
+      "q": [
+        "doccheck_neuro",
+        "awmf_ms"
+      ]
+    },
+    {
+      "b": "Somatosensibel evozierte Potenziale",
+      "k": "diagnostik",
+      "r": [
+        "diag",
+        "ms"
+      ],
+      "u": [
+        "SEP",
+        "SSEP"
+      ],
+      "a": [
+        "SEP",
+        "SSEP"
+      ],
+      "q": [
+        "doccheck_neuro",
+        "awmf_ms"
+      ]
+    },
+    {
+      "b": "Motorisch evozierte Potenziale",
+      "k": "diagnostik",
+      "r": [
+        "diag",
+        "ms"
+      ],
+      "u": [
+        "MEP",
+        "Magnetstimulation"
+      ],
+      "a": [
+        "MEP"
+      ],
+      "q": [
+        "doccheck_neuro"
+      ]
+    },
+    {
+      "b": "Akustisch evozierte Potenziale",
+      "k": "diagnostik",
+      "r": [
+        "diag"
+      ],
+      "u": [
+        "AEP",
+        "BERA"
+      ],
+      "a": [
+        "AEP",
+        "FAEP"
+      ],
+      "q": [
+        "doccheck_neuro"
+      ]
+    },
+    {
+      "b": "Transkranielle Dopplersonografie",
+      "k": "diagnostik",
+      "r": [
+        "diag",
+        "vask"
+      ],
+      "u": [
+        "TCD",
+        "Doppler durch den Schädel"
+      ],
+      "a": [
+        "TCD",
+        "TCCS"
+      ],
+      "q": [
+        "doccheck_neuro"
+      ]
+    },
+    {
+      "b": "Schlaf-EEG",
+      "k": "diagnostik",
+      "r": [
+        "diag",
+        "anfall"
+      ],
+      "u": [
+        "EEG nach Schlafentzug",
+        "Schlafentzugs-EEG"
+      ],
+      "q": [
+        "doccheck_neuro",
+        "gb_epilepsie"
+      ]
+    },
+    {
+      "b": "Langzeit-EEG",
+      "k": "diagnostik",
+      "r": [
+        "diag",
+        "anfall"
+      ],
+      "u": [
+        "Video-EEG",
+        "EEG über 24 Stunden"
+      ],
+      "q": [
+        "doccheck_neuro",
+        "gb_epilepsie"
+      ]
+    },
+    {
+      "b": "Polysomnografie",
+      "k": "diagnostik",
+      "r": [
+        "schlaf",
+        "diag"
+      ],
+      "u": [
+        "Schlaflabor",
+        "PSG"
+      ],
+      "a": [
+        "PSG"
+      ],
+      "q": [
+        "gb_schlaf",
+        "doccheck_neuro"
+      ]
+    },
+    {
+      "b": "Liquordiagnostik",
+      "k": "diagnostik",
+      "r": [
+        "diag",
+        "ms"
+      ],
+      "u": [
+        "Nervenwasseruntersuchung",
+        "Liquor"
+      ],
+      "a": [
+        "Liquor"
+      ],
+      "q": [
+        "doccheck_neuro",
+        "awmf_ms"
+      ]
+    },
+    {
+      "b": "Oligoklonale Banden",
+      "k": "befund",
+      "r": [
+        "ms",
+        "diag"
+      ],
+      "u": [
+        "OKB",
+        "Banden im Nervenwasser"
+      ],
+      "a": [
+        "OKB"
+      ],
+      "q": [
+        "amboss_ms",
+        "awmf_ms"
+      ]
+    },
+    {
+      "b": "Liquorzellzahl",
+      "k": "befund",
+      "r": [
+        "diag"
+      ],
+      "u": [
+        "Zellzahl im Nervenwasser",
+        "Pleozytose"
+      ],
+      "a": [
+        "Zellzahl"
+      ],
+      "q": [
+        "doccheck_neuro"
+      ]
+    },
+    {
+      "b": "Laborkontrolle unter Immuntherapie",
+      "k": "diagnostik",
+      "r": [
+        "ms",
+        "verlauf"
+      ],
+      "u": [
+        "Blutbild-Kontrolle",
+        "Laborwerte vor der nächsten Infusion"
+      ],
+      "a": [
+        "BB",
+        "Diff-BB",
+        "Lymphozyten"
+      ],
+      "q": [
+        "awmf_ms"
+      ]
+    },
+    {
+      "b": "Vitamin-B12-Bestimmung",
+      "k": "diagnostik",
+      "r": [
+        "nerv",
+        "diag"
+      ],
+      "u": [
+        "B12-Spiegel",
+        "Vitamin B12 im Blut"
+      ],
+      "a": [
+        "Vit. B12",
+        "Holo-TC"
+      ],
+      "q": [
+        "gb_vitb",
+        "gb_pnp"
+      ]
+    },
+    {
+      "b": "Medikamentenspiegel",
+      "k": "diagnostik",
+      "r": [
+        "anfall",
+        "verlauf"
+      ],
+      "u": [
+        "Spiegel bestimmen",
+        "Blutspiegel"
+      ],
+      "a": [
+        "Spiegel"
+      ],
+      "q": [
+        "doccheck_pharma",
+        "gb_epilepsie"
+      ]
+    },
+    {
+      "b": "Dopamin-Transporter-Szintigrafie",
+      "k": "diagnostik",
+      "r": [
+        "bew",
+        "diag"
+      ],
+      "u": [
+        "DaTSCAN",
+        "DAT-Scan"
+      ],
+      "a": [
+        "DaTSCAN",
+        "DAT-SPECT"
+      ],
+      "q": [
+        "doccheck_neuro",
+        "awmf_parkinson"
+      ]
+    },
+    {
+      "b": "Amyloid-PET",
+      "k": "diagnostik",
+      "r": [
+        "demenz",
+        "diag"
+      ],
+      "u": [
+        "PET bei Demenz"
+      ],
+      "a": [
+        "PET"
+      ],
+      "q": [
+        "doccheck_neuro"
+      ]
+    },
+    {
+      "b": "Kipptischuntersuchung",
+      "k": "diagnostik",
+      "r": [
+        "diag"
+      ],
+      "u": [
+        "Kipptisch",
+        "Schellong-Test"
+      ],
+      "q": [
+        "doccheck_neuro"
+      ]
+    },
+    {
+      "b": "Lagerungsprobe",
+      "k": "diagnostik",
+      "r": [
+        "schwindel"
+      ],
+      "u": [
+        "Dix-Hallpike",
+        "Lagerungstest"
+      ],
+      "q": [
+        "gb_bppv",
+        "doccheck_neuro"
+      ]
+    },
+    {
+      "b": "Kopfimpulstest",
+      "k": "diagnostik",
+      "r": [
+        "schwindel"
+      ],
+      "u": [
+        "Kopf-Impuls-Test",
+        "Halmagyi-Test"
+      ],
+      "a": [
+        "HIT",
+        "vHIT"
+      ],
+      "q": [
+        "doccheck_neuro"
+      ]
+    },
+    {
+      "b": "Migräne mit Aura",
+      "k": "erkrankung",
+      "r": [
+        "kopf"
+      ],
+      "u": [
+        "Aura",
+        "Flimmern vor den Augen",
+        "Zickzacklinien",
+        "Sehstörung vor dem Kopfschmerz"
+      ],
+      "q": [
+        "gb_migraene",
+        "doccheck_neuro"
+      ]
+    },
+    {
+      "b": "Migräne ohne Aura",
+      "k": "erkrankung",
+      "r": [
+        "kopf"
+      ],
+      "u": [
+        "normale Migräne",
+        "einfache Migräne"
+      ],
+      "q": [
+        "gb_migraene"
+      ]
+    },
+    {
+      "b": "Chronische Migräne",
+      "k": "erkrankung",
+      "r": [
+        "kopf"
+      ],
+      "u": [
+        "Kopfschmerz an mehr als 15 Tagen im Monat"
+      ],
+      "a": [
+        "CM"
+      ],
+      "q": [
+        "awmf_migraene",
+        "akdae_migraene"
+      ]
+    },
+    {
+      "b": "Episodische Migräne",
+      "k": "erkrankung",
+      "r": [
+        "kopf"
+      ],
+      "a": [
+        "EM"
+      ],
+      "q": [
+        "awmf_migraene",
+        "akdae_migraene"
+      ]
+    },
+    {
+      "b": "Migränetage",
+      "k": "befund",
+      "r": [
+        "kopf",
+        "verlauf"
+      ],
+      "u": [
+        "Kopfschmerztage",
+        "Migränetage im Monat"
+      ],
+      "a": [
+        "MMD"
+      ],
+      "q": [
+        "awmf_migraene",
+        "akdae_migraene"
+      ]
+    },
+    {
+      "b": "Kopfschmerz durch Medikamentenübergebrauch",
+      "k": "erkrankung",
+      "r": [
+        "kopf"
+      ],
+      "u": [
+        "Schmerzmittelkopfschmerz",
+        "zu viele Schmerzmittel",
+        "Medikamentenkopfschmerz"
+      ],
+      "a": [
+        "MOH",
+        "MÜK"
+      ],
+      "q": [
+        "gb_migraene",
+        "doccheck_neuro"
+      ]
+    },
+    {
+      "b": "Medikamentenpause",
+      "k": "behandlung",
+      "r": [
+        "kopf",
+        "therapie"
+      ],
+      "u": [
+        "Schmerzmittelpause",
+        "Entzug von Schmerzmitteln"
+      ],
+      "q": [
+        "gb_migraene"
+      ]
+    },
+    {
+      "b": "Clusterkopfschmerz",
+      "k": "erkrankung",
+      "r": [
+        "kopf"
+      ],
+      "u": [
+        "Cluster",
+        "Bing-Horton-Syndrom",
+        "Schmerz hinter dem Auge"
+      ],
+      "q": [
+        "gb_cluster"
+      ]
+    },
+    {
+      "b": "Sauerstoffinhalation bei Clusterkopfschmerz",
+      "k": "behandlung",
+      "r": [
+        "kopf",
+        "therapie"
+      ],
+      "u": [
+        "Sauerstoff",
+        "O2 über Maske"
+      ],
+      "a": [
+        "O2"
+      ],
+      "q": [
+        "gb_cluster"
+      ]
+    },
+    {
+      "b": "Kopfschmerz",
+      "k": "symptom",
+      "r": [
+        "kopf"
+      ],
+      "u": [
+        "Kopfweh",
+        "Brummschädel",
+        "Schädelweh",
+        "Kopf tut weh"
+      ],
+      "a": [
+        "KS"
+      ],
+      "q": [
+        "gb_spannungskopf",
+        "gb_migraene"
+      ]
+    },
+    {
+      "b": "Photophobie",
+      "k": "symptom",
+      "r": [
+        "kopf"
+      ],
+      "u": [
+        "Lichtempfindlichkeit",
+        "Licht stört"
+      ],
+      "q": [
+        "gb_migraene"
+      ]
+    },
+    {
+      "b": "Phonophobie",
+      "k": "symptom",
+      "r": [
+        "kopf"
+      ],
+      "u": [
+        "Lärmempfindlichkeit",
+        "Geräusche stören"
+      ],
+      "q": [
+        "gb_migraene"
+      ]
+    },
+    {
+      "b": "Übelkeit und Erbrechen bei Migräne",
+      "k": "symptom",
+      "r": [
+        "kopf"
+      ],
+      "u": [
+        "Übelkeit",
+        "Brechreiz",
+        "erbrechen"
+      ],
+      "q": [
+        "gb_migraene"
+      ]
+    },
+    {
+      "b": "Aura",
+      "k": "symptom",
+      "r": [
+        "kopf"
+      ],
+      "u": [
+        "Flimmern",
+        "Lichtblitze",
+        "Augenflimmern",
+        "Kribbeln vor dem Anfall"
+      ],
+      "q": [
+        "gb_migraene"
+      ]
+    },
+    {
+      "b": "Donnerschlagkopfschmerz",
+      "k": "symptom",
+      "r": [
+        "kopf",
+        "vask"
+      ],
+      "u": [
+        "schlimmster Kopfschmerz des Lebens",
+        "Vernichtungskopfschmerz"
+      ],
+      "q": [
+        "gb_aneurysma",
+        "doccheck_neuro"
+      ]
+    },
+    {
+      "b": "Subarachnoidalblutung",
+      "k": "erkrankung",
+      "r": [
+        "vask",
+        "kopf"
+      ],
+      "u": [
+        "Hirnblutung",
+        "geplatztes Aneurysma"
+      ],
+      "a": [
+        "SAB"
+      ],
+      "q": [
+        "gb_aneurysma",
+        "doccheck_neuro"
+      ]
+    },
+    {
+      "b": "Hirnaneurysma",
+      "k": "erkrankung",
+      "r": [
+        "vask"
+      ],
+      "u": [
+        "Aneurysma im Kopf",
+        "Gefäßaussackung"
+      ],
+      "q": [
+        "gb_aneurysma"
+      ]
+    },
+    {
+      "b": "Gesichtsschmerz",
+      "k": "symptom",
+      "r": [
+        "kopf"
+      ],
+      "u": [
+        "Schmerz im Gesicht",
+        "einschießender Schmerz"
+      ],
+      "q": [
+        "gb_trigeminus"
+      ]
+    },
+    {
+      "b": "Nervus trigeminus",
+      "k": "anatomie",
+      "r": [
+        "kopf",
+        "allg"
+      ],
+      "u": [
+        "Trigeminus",
+        "fünfter Hirnnerv",
+        "Drillingsnerv"
+      ],
+      "a": [
+        "N. V",
+        "V1–V3"
+      ],
+      "q": [
+        "gb_trigeminus",
+        "doccheck_neuro"
+      ]
+    },
+    {
+      "b": "Postzosterneuralgie",
+      "k": "erkrankung",
+      "r": [
+        "nerv",
+        "kopf"
+      ],
+      "u": [
+        "Nervenschmerzen nach Gürtelrose",
+        "Post-Zoster-Schmerz"
+      ],
+      "a": [
+        "PZN"
+      ],
+      "q": [
+        "gb_guertelrose"
+      ]
+    },
+    {
+      "b": "Okzipitalneuralgie",
+      "k": "erkrankung",
+      "r": [
+        "kopf"
+      ],
+      "u": [
+        "Hinterkopfnervenschmerz"
+      ],
+      "q": [
+        "doccheck_neuro"
+      ]
+    },
+    {
+      "b": "Schwindel",
+      "k": "symptom",
+      "r": [
+        "schwindel"
+      ],
+      "u": [
+        "mir ist schwindlig",
+        "Schwank",
+        "Benommenheit",
+        "Drehgefühl"
+      ],
+      "a": [
+        "Vertigo"
+      ],
+      "q": [
+        "gb_bppv",
+        "doccheck_neuro"
+      ]
+    },
+    {
+      "b": "Schwankschwindel",
+      "k": "symptom",
+      "r": [
+        "schwindel"
+      ],
+      "u": [
+        "wie auf einem Schiff",
+        "unsicher auf den Beinen"
+      ],
+      "q": [
+        "doccheck_neuro"
+      ]
+    },
+    {
+      "b": "Benigner paroxysmaler Lagerungsschwindel",
+      "k": "erkrankung",
+      "r": [
+        "schwindel"
+      ],
+      "u": [
+        "Lagerungsschwindel",
+        "Schwindel beim Umdrehen im Bett",
+        "Ohrsteinchen"
+      ],
+      "a": [
+        "BPLS",
+        "BPPV"
+      ],
+      "q": [
+        "gb_bppv"
+      ]
+    },
+    {
+      "b": "Befreiungsmanöver",
+      "k": "behandlung",
+      "r": [
+        "schwindel",
+        "therapie"
+      ],
+      "u": [
+        "Lagerungsübungen",
+        "Epley-Manöver",
+        "Sémont-Manöver"
+      ],
+      "q": [
+        "gb_bppv"
+      ]
+    },
+    {
+      "b": "Neuritis vestibularis",
+      "k": "erkrankung",
+      "r": [
+        "schwindel"
+      ],
+      "u": [
+        "Entzündung des Gleichgewichtsnervs",
+        "Gleichgewichtsnervenentzündung",
+        "Vestibularisausfall"
+      ],
+      "q": [
+        "doccheck_neuro"
+      ]
+    },
+    {
+      "b": "Morbus Menière",
+      "k": "erkrankung",
+      "r": [
+        "schwindel"
+      ],
+      "u": [
+        "Menière",
+        "Schwindel mit Ohrgeräusch und Hörverlust"
+      ],
+      "q": [
+        "doccheck_neuro"
+      ]
+    },
+    {
+      "b": "Vestibuläre Migräne",
+      "k": "erkrankung",
+      "r": [
+        "schwindel",
+        "kopf"
+      ],
+      "u": [
+        "Schwindelmigräne"
+      ],
+      "q": [
+        "doccheck_neuro"
+      ]
+    },
+    {
+      "b": "Gleichgewichtsorgan",
+      "k": "anatomie",
+      "r": [
+        "schwindel",
+        "allg"
+      ],
+      "u": [
+        "Innenohr",
+        "Vestibularorgan",
+        "Bogengänge"
+      ],
+      "q": [
+        "gb_bppv"
+      ]
+    },
+    {
+      "b": "Diabetische Polyneuropathie",
+      "k": "erkrankung",
+      "r": [
+        "nerv"
+      ],
+      "u": [
+        "diabetische Neuropathie",
+        "Nervenschaden durch Diabetes"
+      ],
+      "a": [
+        "DPNP"
+      ],
+      "q": [
+        "gb_diabpnp"
+      ]
+    },
+    {
+      "b": "Alkoholische Polyneuropathie",
+      "k": "erkrankung",
+      "r": [
+        "nerv"
+      ],
+      "u": [
+        "Nervenschaden durch Alkohol"
+      ],
+      "q": [
+        "gb_pnp"
+      ]
+    },
+    {
+      "b": "Small-Fiber-Neuropathie",
+      "k": "erkrankung",
+      "r": [
+        "nerv"
+      ],
+      "u": [
+        "Neuropathie der kleinen Fasern"
+      ],
+      "a": [
+        "SFN"
+      ],
+      "q": [
+        "doccheck_neuro"
+      ]
+    },
+    {
+      "b": "Neuropathischer Schmerz",
+      "k": "symptom",
+      "r": [
+        "nerv"
+      ],
+      "u": [
+        "Nervenschmerz",
+        "brennender Schmerz",
+        "elektrisierender Schmerz"
+      ],
+      "q": [
+        "gb_pnp",
+        "gb_trigeminus"
+      ]
+    },
+    {
+      "b": "Karpaltunnelsyndrom",
+      "k": "erkrankung",
+      "r": [
+        "nerv"
+      ],
+      "u": [
+        "Karpaltunnel",
+        "eingeschlafene Hände nachts",
+        "Nerv im Handgelenk eingeklemmt"
+      ],
+      "a": [
+        "KTS",
+        "CTS"
+      ],
+      "q": [
+        "doccheck_neuro"
+      ]
+    },
+    {
+      "b": "Sulcus-ulnaris-Syndrom",
+      "k": "erkrankung",
+      "r": [
+        "nerv"
+      ],
+      "u": [
+        "Musikantenknochen",
+        "Ulnarisrinne",
+        "Kribbeln im kleinen Finger"
+      ],
+      "a": [
+        "SUS"
+      ],
+      "q": [
+        "doccheck_neuro"
+      ]
+    },
+    {
+      "b": "Bandscheibenvorfall",
+      "k": "erkrankung",
+      "r": [
+        "nerv"
+      ],
+      "u": [
+        "Bandscheibe",
+        "BSV",
+        "Prolaps"
+      ],
+      "a": [
+        "BSV",
+        "NPP"
+      ],
+      "q": [
+        "doccheck_neuro"
+      ]
+    },
+    {
+      "b": "Bandscheibenvorwölbung",
+      "k": "befund",
+      "r": [
+        "nerv"
+      ],
+      "u": [
+        "Protrusion"
+      ],
+      "q": [
+        "doccheck_neuro"
+      ]
+    },
+    {
+      "b": "Spinalkanalstenose",
+      "k": "erkrankung",
+      "r": [
+        "nerv"
+      ],
+      "u": [
+        "enger Spinalkanal",
+        "Schaufensterkrankheit der Wirbelsäule"
+      ],
+      "q": [
+        "doccheck_neuro"
+      ]
+    },
+    {
+      "b": "Zervikobrachialgie",
+      "k": "erkrankung",
+      "r": [
+        "nerv"
+      ],
+      "u": [
+        "Nackenschmerz mit Ausstrahlung in den Arm",
+        "HWS-Syndrom mit Ausstrahlung"
+      ],
+      "a": [
+        "HWS-Syndrom"
+      ],
+      "q": [
+        "doccheck_neuro"
+      ]
+    },
+    {
+      "b": "Lumbago",
+      "k": "erkrankung",
+      "r": [
+        "nerv"
+      ],
+      "u": [
+        "Hexenschuss",
+        "Kreuzschmerz",
+        "LWS-Syndrom"
+      ],
+      "a": [
+        "LWS-Syndrom"
+      ],
+      "q": [
+        "doccheck_neuro"
+      ]
+    },
+    {
+      "b": "Kaudasyndrom",
+      "k": "erkrankung",
+      "r": [
+        "nerv"
+      ],
+      "u": [
+        "Reithosenanästhesie",
+        "Taubheit im Genitalbereich"
+      ],
+      "q": [
+        "doccheck_neuro"
+      ]
+    },
+    {
+      "b": "Guillain-Barré-Syndrom",
+      "k": "erkrankung",
+      "r": [
+        "nerv"
+      ],
+      "u": [
+        "GBS",
+        "aufsteigende Lähmung"
+      ],
+      "a": [
+        "GBS"
+      ],
+      "q": [
+        "doccheck_neuro"
+      ]
+    },
+    {
+      "b": "Fazialisparese",
+      "k": "erkrankung",
+      "r": [
+        "nerv",
+        "vask"
+      ],
+      "u": [
+        "Gesichtslähmung",
+        "hängender Mundwinkel",
+        "Lidschluss geht nicht"
+      ],
+      "q": [
+        "gb_fazialis"
+      ]
+    },
+    {
+      "b": "Idiopathische Fazialisparese",
+      "k": "erkrankung",
+      "r": [
+        "nerv"
+      ],
+      "u": [
+        "Bell-Parese",
+        "periphere Gesichtslähmung"
+      ],
+      "q": [
+        "gb_fazialis"
+      ]
+    },
+    {
+      "b": "Neuralgische Schulteramyotrophie",
+      "k": "erkrankung",
+      "r": [
+        "nerv"
+      ],
+      "u": [
+        "neuralgische Amyotrophie",
+        "Parsonage-Turner"
+      ],
+      "q": [
+        "gb_neuralg_amyo"
+      ]
+    },
+    {
+      "b": "Amyotrophe Lateralsklerose",
+      "k": "erkrankung",
+      "r": [
+        "nerv"
+      ],
+      "u": [
+        "ALS"
+      ],
+      "a": [
+        "ALS"
+      ],
+      "q": [
+        "gb_als"
+      ]
+    },
+    {
+      "b": "Myasthenia gravis",
+      "k": "erkrankung",
+      "r": [
+        "nerv"
+      ],
+      "u": [
+        "Myasthenie",
+        "belastungsabhängige Muskelschwäche",
+        "hängende Lider"
+      ],
+      "a": [
+        "MG"
+      ],
+      "q": [
+        "doccheck_neuro"
+      ]
+    },
+    {
+      "b": "Fibromyalgie",
+      "k": "erkrankung",
+      "r": [
+        "nerv"
+      ],
+      "u": [
+        "Fibromyalgiesyndrom",
+        "Weichteilrheuma",
+        "Ganzkörperschmerz"
+      ],
+      "a": [
+        "FMS"
+      ],
+      "q": [
+        "gb_fibro"
+      ]
+    },
+    {
+      "b": "Nervus ischiadicus",
+      "k": "anatomie",
+      "r": [
+        "nerv",
+        "allg"
+      ],
+      "u": [
+        "Ischiasnerv"
+      ],
+      "q": [
+        "doccheck_neuro"
+      ]
+    },
+    {
+      "b": "Nervus medianus",
+      "k": "anatomie",
+      "r": [
+        "nerv",
+        "allg"
+      ],
+      "u": [
+        "Mittelnerv",
+        "Medianus"
+      ],
+      "q": [
+        "doccheck_neuro"
+      ]
+    },
+    {
+      "b": "Nervus ulnaris",
+      "k": "anatomie",
+      "r": [
+        "nerv",
+        "allg"
+      ],
+      "u": [
+        "Ellennerv",
+        "Ulnaris"
+      ],
+      "q": [
+        "doccheck_neuro"
+      ]
+    },
+    {
+      "b": "Nervus peroneus",
+      "k": "anatomie",
+      "r": [
+        "nerv",
+        "allg"
+      ],
+      "u": [
+        "Wadenbeinnerv",
+        "Peroneus",
+        "Fibularis"
+      ],
+      "q": [
+        "doccheck_neuro"
+      ]
+    },
+    {
+      "b": "Nervenwurzel",
+      "k": "anatomie",
+      "r": [
+        "nerv",
+        "allg"
+      ],
+      "u": [
+        "Wurzel"
+      ],
+      "q": [
+        "doccheck_neuro"
+      ]
+    },
+    {
+      "b": "Peripheres Nervensystem",
+      "k": "anatomie",
+      "r": [
+        "allg",
+        "nerv"
+      ],
+      "u": [
+        "Nerven in Armen und Beinen"
+      ],
+      "a": [
+        "PNS"
+      ],
+      "q": [
+        "doccheck_neuro"
+      ]
+    },
+    {
+      "b": "Schlaganfall",
+      "k": "erkrankung",
+      "r": [
+        "vask"
+      ],
+      "u": [
+        "Hirninfarkt",
+        "Apoplex",
+        "Hirnschlag"
+      ],
+      "a": [
+        "Apoplex",
+        "Insult"
+      ],
+      "q": [
+        "gb_schlaganfall"
+      ]
+    },
+    {
+      "b": "Ischämischer Schlaganfall",
+      "k": "erkrankung",
+      "r": [
+        "vask"
+      ],
+      "u": [
+        "Hirninfarkt",
+        "Durchblutungsstörung im Gehirn"
+      ],
+      "a": [
+        "Insult"
+      ],
+      "q": [
+        "gb_schlaganfall"
+      ]
+    },
+    {
+      "b": "Intrazerebrale Blutung",
+      "k": "erkrankung",
+      "r": [
+        "vask"
+      ],
+      "u": [
+        "Hirnblutung"
+      ],
+      "a": [
+        "ICB"
+      ],
+      "q": [
+        "gb_schlaganfall",
+        "doccheck_neuro"
+      ]
+    },
+    {
+      "b": "Transitorische ischämische Attacke",
+      "k": "erkrankung",
+      "r": [
+        "vask"
+      ],
+      "u": [
+        "TIA",
+        "kleiner Schlaganfall",
+        "Mini-Schlaganfall",
+        "Schlaganfall-Warnzeichen"
+      ],
+      "a": [
+        "TIA"
+      ],
+      "q": [
+        "gb_tia"
+      ]
+    },
+    {
+      "b": "Karotisstenose",
+      "k": "erkrankung",
+      "r": [
+        "vask"
+      ],
+      "u": [
+        "verengte Halsschlagader",
+        "Verkalkung der Halsschlagader"
+      ],
+      "a": [
+        "ACI-Stenose"
+      ],
+      "q": [
+        "gb_schlaganfall",
+        "doccheck_neuro"
+      ]
+    },
+    {
+      "b": "Arteria carotis interna",
+      "k": "anatomie",
+      "r": [
+        "vask",
+        "allg"
+      ],
+      "u": [
+        "Halsschlagader",
+        "Carotis",
+        "Karotis"
+      ],
+      "a": [
+        "ACI"
+      ],
+      "q": [
+        "doccheck_neuro"
+      ]
+    },
+    {
+      "b": "Arteria cerebri media",
+      "k": "anatomie",
+      "r": [
+        "vask",
+        "allg"
+      ],
+      "u": [
+        "mittlere Hirnarterie",
+        "Media"
+      ],
+      "a": [
+        "ACM",
+        "MCA"
+      ],
+      "q": [
+        "doccheck_neuro"
+      ]
+    },
+    {
+      "b": "Arteria vertebralis",
+      "k": "anatomie",
+      "r": [
+        "vask",
+        "allg"
+      ],
+      "u": [
+        "Wirbelarterie",
+        "Vertebralis"
+      ],
+      "a": [
+        "AV"
+      ],
+      "q": [
+        "doccheck_neuro"
+      ]
+    },
+    {
+      "b": "Plaque",
+      "k": "befund",
+      "r": [
+        "vask"
+      ],
+      "u": [
+        "Ablagerung",
+        "Verkalkung"
+      ],
+      "q": [
+        "doccheck_neuro"
+      ]
+    },
+    {
+      "b": "Vorhofflimmern",
+      "k": "erkrankung",
+      "r": [
+        "vask"
+      ],
+      "u": [
+        "Herzstolpern",
+        "unregelmäßiger Herzschlag",
+        "VHF"
+      ],
+      "a": [
+        "VHF",
+        "AF"
+      ],
+      "q": [
+        "gb_schlaganfall"
+      ]
+    },
+    {
+      "b": "Thrombolyse",
+      "k": "behandlung",
+      "r": [
+        "vask",
+        "therapie"
+      ],
+      "u": [
+        "Lyse",
+        "Blutgerinnsel auflösen"
+      ],
+      "a": [
+        "rtPA"
+      ],
+      "q": [
+        "gb_schlaganfall",
+        "doccheck_neuro"
+      ]
+    },
+    {
+      "b": "Thrombektomie",
+      "k": "behandlung",
+      "r": [
+        "vask",
+        "therapie"
+      ],
+      "u": [
+        "Katheter holt Gerinnsel raus",
+        "mechanische Rekanalisation"
+      ],
+      "a": [
+        "MT"
+      ],
+      "q": [
+        "gb_schlaganfall",
+        "doccheck_neuro"
+      ]
+    },
+    {
+      "b": "Stroke Unit",
+      "k": "behandlung",
+      "r": [
+        "vask"
+      ],
+      "u": [
+        "Schlaganfallstation",
+        "Schlaganfall-Spezialstation"
+      ],
+      "a": [
+        "SU"
+      ],
+      "q": [
+        "gb_schlaganfall"
+      ]
+    },
+    {
+      "b": "Sekundärprophylaxe",
+      "k": "behandlung",
+      "r": [
+        "vask",
+        "therapie"
+      ],
+      "u": [
+        "Vorbeugung eines erneuten Schlaganfalls"
+      ],
+      "q": [
+        "gb_schlaganfall",
+        "gb_tia"
+      ]
+    },
+    {
+      "b": "FAST-Test",
+      "k": "diagnostik",
+      "r": [
+        "vask"
+      ],
+      "u": [
+        "Face Arm Speech Time"
+      ],
+      "a": [
+        "FAST"
+      ],
+      "q": [
+        "gb_schlaganfall"
+      ]
+    },
+    {
+      "b": "Zustand nach Schlaganfall",
+      "k": "befund",
+      "r": [
+        "vask",
+        "verlauf"
+      ],
+      "u": [
+        "nach dem Schlaganfall"
+      ],
+      "a": [
+        "Z. n. Apoplex",
+        "Z. n. Insult",
+        "St. p. Insult"
+      ],
+      "q": [
+        "doccheck_neuro",
+        "gb_schlaganfall"
+      ]
+    },
+    {
+      "b": "Schub",
+      "k": "befund",
+      "r": [
+        "ms"
+      ],
+      "u": [
+        "MS-Schub",
+        "Krankheitsschub",
+        "neuer Schub"
+      ],
+      "q": [
+        "gb_ms",
+        "amboss_ms"
+      ]
+    },
+    {
+      "b": "Schubförmig remittierende MS",
+      "k": "erkrankung",
+      "r": [
+        "ms"
+      ],
+      "u": [
+        "schubförmige MS"
+      ],
+      "a": [
+        "RRMS",
+        "RMS"
+      ],
+      "q": [
+        "amboss_ms",
+        "awmf_ms"
+      ]
+    },
+    {
+      "b": "Sekundär progrediente MS",
+      "k": "erkrankung",
+      "r": [
+        "ms"
+      ],
+      "u": [
+        "sekundär fortschreitende MS"
+      ],
+      "a": [
+        "SPMS"
+      ],
+      "q": [
+        "amboss_ms",
+        "awmf_ms"
+      ]
+    },
+    {
+      "b": "Primär progrediente MS",
+      "k": "erkrankung",
+      "r": [
+        "ms"
+      ],
+      "u": [
+        "primär fortschreitende MS"
+      ],
+      "a": [
+        "PPMS"
+      ],
+      "q": [
+        "amboss_ms",
+        "awmf_ms"
+      ]
+    },
+    {
+      "b": "Klinisch isoliertes Syndrom",
+      "k": "erkrankung",
+      "r": [
+        "ms"
+      ],
+      "u": [
+        "erstes MS-Ereignis"
+      ],
+      "a": [
+        "KIS",
+        "CIS"
+      ],
+      "q": [
+        "amboss_ms",
+        "awmf_ms"
+      ]
+    },
+    {
+      "b": "Optikusneuritis",
+      "k": "erkrankung",
+      "r": [
+        "ms"
+      ],
+      "u": [
+        "Sehnerventzündung",
+        "Retrobulbärneuritis",
+        "verschwommenes Sehen auf einem Auge"
+      ],
+      "a": [
+        "RBN"
+      ],
+      "q": [
+        "gb_ms",
+        "amboss_ms"
+      ]
+    },
+    {
+      "b": "Fatigue",
+      "k": "symptom",
+      "r": [
+        "ms",
+        "bew"
+      ],
+      "u": [
+        "Erschöpfung",
+        "bleierne Müdigkeit"
+      ],
+      "q": [
+        "gb_ms",
+        "awmf_ms"
+      ]
+    },
+    {
+      "b": "Uhthoff-Phänomen",
+      "k": "symptom",
+      "r": [
+        "ms"
+      ],
+      "u": [
+        "Verschlechterung bei Wärme"
+      ],
+      "q": [
+        "amboss_ms"
+      ]
+    },
+    {
+      "b": "Lhermitte-Zeichen",
+      "k": "befund",
+      "r": [
+        "ms"
+      ],
+      "u": [
+        "Stromschlag beim Kopfbeugen"
+      ],
+      "q": [
+        "amboss_ms"
+      ]
+    },
+    {
+      "b": "Läsion",
+      "k": "befund",
+      "r": [
+        "ms",
+        "diag"
+      ],
+      "u": [
+        "Entzündungsherd",
+        "Herd",
+        "Fleck im MRT"
+      ],
+      "q": [
+        "gb_ms",
+        "amboss_ms"
+      ]
+    },
+    {
+      "b": "Kontrastmittelaufnehmende Läsion",
+      "k": "befund",
+      "r": [
+        "ms",
+        "diag"
+      ],
+      "u": [
+        "aktiver Herd",
+        "frischer Herd"
+      ],
+      "a": [
+        "Gd+",
+        "KM-aufnehmend"
+      ],
+      "q": [
+        "amboss_ms",
+        "awmf_ms"
+      ]
+    },
+    {
+      "b": "Demyelinisierung",
+      "k": "physiologie",
+      "r": [
+        "ms"
+      ],
+      "u": [
+        "Entmarkung",
+        "Myelinschaden"
+      ],
+      "q": [
+        "amboss_ms"
+      ]
+    },
+    {
+      "b": "Myelin",
+      "k": "anatomie",
+      "r": [
+        "ms",
+        "allg"
+      ],
+      "u": [
+        "Myelinscheide",
+        "Nervenhülle",
+        "Isolierschicht der Nerven"
+      ],
+      "q": [
+        "doccheck_neuro",
+        "gb_ms"
+      ]
+    },
+    {
+      "b": "Kortison-Stoßtherapie",
+      "k": "behandlung",
+      "r": [
+        "ms",
+        "therapie"
+      ],
+      "u": [
+        "Kortisonstoß",
+        "Stoßtherapie",
+        "Kortison-Infusion",
+        "Kortisonpuls"
+      ],
+      "a": [
+        "Methylprednisolon i. v."
+      ],
+      "q": [
+        "awmf_ms",
+        "gb_ms"
+      ]
+    },
+    {
+      "b": "Plasmapherese",
+      "k": "behandlung",
+      "r": [
+        "ms",
+        "therapie"
+      ],
+      "u": [
+        "Blutwäsche",
+        "Plasmaaustausch"
+      ],
+      "a": [
+        "PE",
+        "PLEX"
+      ],
+      "q": [
+        "awmf_ms"
+      ]
+    },
+    {
+      "b": "Immunadsorption",
+      "k": "behandlung",
+      "r": [
+        "ms",
+        "therapie"
+      ],
+      "u": [
+        "Blutwäsche"
+      ],
+      "a": [
+        "IA"
+      ],
+      "q": [
+        "awmf_ms"
+      ]
+    },
+    {
+      "b": "Verlaufsmodifizierende Therapie",
+      "k": "behandlung",
+      "r": [
+        "ms",
+        "therapie"
+      ],
+      "u": [
+        "Basistherapie",
+        "Immuntherapie",
+        "Dauertherapie bei MS"
+      ],
+      "a": [
+        "DMT",
+        "VMT"
+      ],
+      "q": [
+        "awmf_ms",
+        "gb_ms"
+      ]
+    },
+    {
+      "b": "Progressive multifokale Leukenzephalopathie",
+      "k": "erkrankung",
+      "r": [
+        "ms"
+      ],
+      "u": [
+        "PML",
+        "Hirninfektion unter Immuntherapie"
+      ],
+      "a": [
+        "PML",
+        "JCV"
+      ],
+      "q": [
+        "awmf_ms"
+      ]
+    },
+    {
+      "b": "Meningitis",
+      "k": "erkrankung",
+      "r": [
+        "ms"
+      ],
+      "u": [
+        "Hirnhautentzündung"
+      ],
+      "q": [
+        "gb_meningitis"
+      ]
+    },
+    {
+      "b": "Enzephalitis",
+      "k": "erkrankung",
+      "r": [
+        "ms"
+      ],
+      "u": [
+        "Gehirnentzündung"
+      ],
+      "q": [
+        "gb_enzephalitis"
+      ]
+    },
+    {
+      "b": "Frühsommer-Meningoenzephalitis",
+      "k": "erkrankung",
+      "r": [
+        "ms"
+      ],
+      "u": [
+        "FSME",
+        "Zeckenhirnhautentzündung"
+      ],
+      "a": [
+        "FSME"
+      ],
+      "q": [
+        "gb_fsme"
+      ]
+    },
+    {
+      "b": "Neuroborreliose",
+      "k": "erkrankung",
+      "r": [
+        "ms",
+        "nerv"
+      ],
+      "u": [
+        "Borreliose am Nervensystem",
+        "Zecken-Borreliose"
+      ],
+      "q": [
+        "doccheck_neuro"
+      ]
+    },
+    {
+      "b": "Tremor",
+      "k": "symptom",
+      "r": [
+        "bew"
+      ],
+      "u": [
+        "Zittern",
+        "zittrige Hände"
+      ],
+      "q": [
+        "gb_parkinson",
+        "doccheck_neuro"
+      ]
+    },
+    {
+      "b": "Ruhetremor",
+      "k": "symptom",
+      "r": [
+        "bew"
+      ],
+      "u": [
+        "Zittern in Ruhe",
+        "Pillendrehen"
+      ],
+      "q": [
+        "gb_parkinson"
+      ]
+    },
+    {
+      "b": "Essentieller Tremor",
+      "k": "erkrankung",
+      "r": [
+        "bew"
+      ],
+      "u": [
+        "familiäres Zittern",
+        "Händezittern beim Halten"
+      ],
+      "a": [
+        "ET"
+      ],
+      "q": [
+        "doccheck_neuro"
+      ]
+    },
+    {
+      "b": "Bradykinese",
+      "k": "symptom",
+      "r": [
+        "bew"
+      ],
+      "u": [
+        "Verlangsamung",
+        "langsame Bewegungen"
+      ],
+      "q": [
+        "gb_parkinson",
+        "awmf_parkinson"
+      ]
+    },
+    {
+      "b": "Hypomimie",
+      "k": "symptom",
+      "r": [
+        "bew"
+      ],
+      "u": [
+        "Maskengesicht",
+        "starre Mimik"
+      ],
+      "q": [
+        "gb_parkinson"
+      ]
+    },
+    {
+      "b": "Mikrografie",
+      "k": "symptom",
+      "r": [
+        "bew"
+      ],
+      "u": [
+        "Schrift wird kleiner"
+      ],
+      "q": [
+        "gb_parkinson"
+      ]
+    },
+    {
+      "b": "Posturale Instabilität",
+      "k": "symptom",
+      "r": [
+        "bew"
+      ],
+      "u": [
+        "Gleichgewichtsstörung",
+        "Fallneigung",
+        "Stürze"
+      ],
+      "q": [
+        "awmf_parkinson"
+      ]
+    },
+    {
+      "b": "Freezing",
+      "k": "symptom",
+      "r": [
+        "bew"
+      ],
+      "u": [
+        "Einfrieren",
+        "Starthemmung",
+        "bleibt am Boden kleben"
+      ],
+      "q": [
+        "awmf_parkinson"
+      ]
+    },
+    {
+      "b": "Wirkungsfluktuationen",
+      "k": "symptom",
+      "r": [
+        "bew",
+        "verlauf"
+      ],
+      "u": [
+        "Wirkschwankungen",
+        "On-Off",
+        "Off-Phasen",
+        "Wearing-off"
+      ],
+      "a": [
+        "On/Off"
+      ],
+      "q": [
+        "awmf_parkinson"
+      ]
+    },
+    {
+      "b": "Dyskinesien",
+      "k": "symptom",
+      "r": [
+        "bew"
+      ],
+      "u": [
+        "Überbewegungen",
+        "unwillkürliche Bewegungen"
+      ],
+      "q": [
+        "awmf_parkinson"
+      ]
+    },
+    {
+      "b": "REM-Schlaf-Verhaltensstörung",
+      "k": "erkrankung",
+      "r": [
+        "bew",
+        "schlaf"
+      ],
+      "u": [
+        "schlägt im Schlaf um sich",
+        "Träume ausleben"
+      ],
+      "a": [
+        "RBD"
+      ],
+      "q": [
+        "awmf_parkinson",
+        "doccheck_neuro"
+      ]
+    },
+    {
+      "b": "Atypisches Parkinson-Syndrom",
+      "k": "erkrankung",
+      "r": [
+        "bew"
+      ],
+      "u": [
+        "Parkinson-Plus"
+      ],
+      "a": [
+        "MSA",
+        "PSP"
+      ],
+      "q": [
+        "awmf_parkinson",
+        "doccheck_neuro"
+      ]
+    },
+    {
+      "b": "Tiefe Hirnstimulation",
+      "k": "behandlung",
+      "r": [
+        "bew",
+        "therapie"
+      ],
+      "u": [
+        "Hirnschrittmacher",
+        "THS",
+        "DBS"
+      ],
+      "a": [
+        "THS",
+        "DBS"
+      ],
+      "q": [
+        "awmf_parkinson"
+      ]
+    },
+    {
+      "b": "Medikamentenpumpe bei Parkinson",
+      "k": "behandlung",
+      "r": [
+        "bew",
+        "therapie"
+      ],
+      "u": [
+        "Parkinsonpumpe",
+        "Duodopa-Pumpe",
+        "Apomorphinpumpe"
+      ],
+      "q": [
+        "awmf_parkinson"
+      ]
+    },
+    {
+      "b": "Dystonie",
+      "k": "erkrankung",
+      "r": [
+        "bew"
+      ],
+      "u": [
+        "Fehlhaltung durch Muskelkrämpfe",
+        "Schiefhals"
+      ],
+      "q": [
+        "doccheck_neuro"
+      ]
+    },
+    {
+      "b": "Torticollis spasmodicus",
+      "k": "erkrankung",
+      "r": [
+        "bew"
+      ],
+      "u": [
+        "Schiefhals",
+        "zervikale Dystonie"
+      ],
+      "q": [
+        "doccheck_neuro"
+      ]
+    },
+    {
+      "b": "Blepharospasmus",
+      "k": "erkrankung",
+      "r": [
+        "bew"
+      ],
+      "u": [
+        "Lidkrampf"
+      ],
+      "q": [
+        "doccheck_neuro"
+      ]
+    },
+    {
+      "b": "Basalganglien",
+      "k": "anatomie",
+      "r": [
+        "bew",
+        "allg"
+      ],
+      "q": [
+        "doccheck_neuro",
+        "gb_parkinson"
+      ]
+    },
+    {
+      "b": "Substantia nigra",
+      "k": "anatomie",
+      "r": [
+        "bew",
+        "allg"
+      ],
+      "u": [
+        "schwarze Substanz"
+      ],
+      "q": [
+        "gb_parkinson",
+        "doccheck_neuro"
+      ]
+    },
+    {
+      "b": "Dopamin",
+      "k": "physiologie",
+      "r": [
+        "bew"
+      ],
+      "u": [
+        "Botenstoff Dopamin"
+      ],
+      "q": [
+        "gb_parkinson",
+        "awmf_parkinson"
+      ]
+    },
+    {
+      "b": "Chorea Huntington",
+      "k": "erkrankung",
+      "r": [
+        "bew"
+      ],
+      "u": [
+        "Huntington",
+        "Veitstanz"
+      ],
+      "q": [
+        "doccheck_neuro"
+      ]
+    },
+    {
+      "b": "Demenz",
+      "k": "erkrankung",
+      "r": [
+        "demenz"
+      ],
+      "u": [
+        "Vergesslichkeit",
+        "Gedächtnisstörung",
+        "verkalkt"
+      ],
+      "q": [
+        "gb_alzheimer",
+        "gb_vaskdemenz"
+      ]
+    },
+    {
+      "b": "Alzheimer-Demenz",
+      "k": "erkrankung",
+      "r": [
+        "demenz"
+      ],
+      "u": [
+        "Alzheimer",
+        "Morbus Alzheimer"
+      ],
+      "a": [
+        "AD"
+      ],
+      "q": [
+        "gb_alzheimer"
+      ]
+    },
+    {
+      "b": "Vaskuläre Demenz",
+      "k": "erkrankung",
+      "r": [
+        "demenz",
+        "vask"
+      ],
+      "u": [
+        "gefäßbedingte Demenz",
+        "Durchblutungsstörung im Gehirn"
+      ],
+      "a": [
+        "VaD"
+      ],
+      "q": [
+        "gb_vaskdemenz"
+      ]
+    },
+    {
+      "b": "Lewy-Körperchen-Demenz",
+      "k": "erkrankung",
+      "r": [
+        "demenz",
+        "bew"
+      ],
+      "u": [
+        "Lewy-Body-Demenz"
+      ],
+      "a": [
+        "DLB"
+      ],
+      "q": [
+        "doccheck_neuro"
+      ]
+    },
+    {
+      "b": "Frontotemporale Demenz",
+      "k": "erkrankung",
+      "r": [
+        "demenz"
+      ],
+      "u": [
+        "Pick-Krankheit"
+      ],
+      "a": [
+        "FTD"
+      ],
+      "q": [
+        "doccheck_neuro"
+      ]
+    },
+    {
+      "b": "Leichte kognitive Störung",
+      "k": "erkrankung",
+      "r": [
+        "demenz"
+      ],
+      "u": [
+        "leichte Gedächtnisstörung",
+        "MCI"
+      ],
+      "a": [
+        "MCI"
+      ],
+      "q": [
+        "gb_alzheimer",
+        "doccheck_neuro"
+      ]
+    },
+    {
+      "b": "Kurzzeitgedächtnis",
+      "k": "physiologie",
+      "r": [
+        "demenz"
+      ],
+      "u": [
+        "Merkfähigkeit",
+        "vergisst Neues"
+      ],
+      "q": [
+        "gb_alzheimer"
+      ]
+    },
+    {
+      "b": "Normaldruckhydrozephalus",
+      "k": "erkrankung",
+      "r": [
+        "demenz",
+        "bew"
+      ],
+      "u": [
+        "Altershirndruck",
+        "Hydrozephalus"
+      ],
+      "a": [
+        "NPH"
+      ],
+      "q": [
+        "doccheck_neuro"
+      ]
+    },
+    {
+      "b": "Hippocampus",
+      "k": "anatomie",
+      "r": [
+        "demenz",
+        "allg"
+      ],
+      "q": [
+        "gb_alzheimer",
+        "doccheck_neuro"
+      ]
+    },
+    {
+      "b": "Epilepsie",
+      "k": "erkrankung",
+      "r": [
+        "anfall"
+      ],
+      "u": [
+        "Fallsucht",
+        "Anfallsleiden",
+        "Krampfleiden"
+      ],
+      "q": [
+        "gb_epilepsie"
+      ]
+    },
+    {
+      "b": "Epileptischer Anfall",
+      "k": "symptom",
+      "r": [
+        "anfall"
+      ],
+      "u": [
+        "Krampfanfall",
+        "Anfall",
+        "Krampf"
+      ],
+      "q": [
+        "gb_epilepsie"
+      ]
+    },
+    {
+      "b": "Generalisierter tonisch-klonischer Anfall",
+      "k": "symptom",
+      "r": [
+        "anfall"
+      ],
+      "u": [
+        "Grand mal",
+        "großer Anfall"
+      ],
+      "a": [
+        "GTKA",
+        "Grand mal"
+      ],
+      "q": [
+        "gb_epilepsie",
+        "doccheck_neuro"
+      ]
+    },
+    {
+      "b": "Fokaler Anfall",
+      "k": "symptom",
+      "r": [
+        "anfall"
+      ],
+      "u": [
+        "Herdanfall",
+        "einfach-fokaler Anfall"
+      ],
+      "q": [
+        "gb_epilepsie",
+        "doccheck_neuro"
+      ]
+    },
+    {
+      "b": "Fokaler Anfall mit Bewusstseinsstörung",
+      "k": "symptom",
+      "r": [
+        "anfall"
+      ],
+      "u": [
+        "komplex-fokaler Anfall"
+      ],
+      "a": [
+        "KFA"
+      ],
+      "q": [
+        "doccheck_neuro"
+      ]
+    },
+    {
+      "b": "Absence",
+      "k": "symptom",
+      "r": [
+        "anfall"
+      ],
+      "u": [
+        "Petit mal",
+        "Abwesenheit",
+        "kurze Aussetzer"
+      ],
+      "q": [
+        "gb_epilepsie",
+        "doccheck_neuro"
+      ]
+    },
+    {
+      "b": "Status epilepticus",
+      "k": "erkrankung",
+      "r": [
+        "anfall"
+      ],
+      "u": [
+        "Daueranfall",
+        "Dauerkrampf"
+      ],
+      "q": [
+        "doccheck_neuro",
+        "gb_epilepsie"
+      ]
+    },
+    {
+      "b": "Synkope",
+      "k": "symptom",
+      "r": [
+        "anfall"
+      ],
+      "u": [
+        "Ohnmacht",
+        "Kreislaufkollaps",
+        "umgekippt"
+      ],
+      "q": [
+        "doccheck_neuro"
+      ]
+    },
+    {
+      "b": "Psychogener nicht-epileptischer Anfall",
+      "k": "erkrankung",
+      "r": [
+        "anfall"
+      ],
+      "u": [
+        "dissoziativer Anfall"
+      ],
+      "a": [
+        "PNEA",
+        "PNES"
+      ],
+      "q": [
+        "doccheck_neuro"
+      ]
+    },
+    {
+      "b": "Zungenbiss",
+      "k": "befund",
+      "r": [
+        "anfall"
+      ],
+      "u": [
+        "auf die Zunge gebissen",
+        "seitlicher Zungenbiss"
+      ],
+      "q": [
+        "doccheck_neuro",
+        "gb_epilepsie"
+      ]
+    },
+    {
+      "b": "Einnässen im Anfall",
+      "k": "befund",
+      "r": [
+        "anfall"
+      ],
+      "u": [
+        "Urinabgang",
+        "eingenässt"
+      ],
+      "q": [
+        "gb_epilepsie"
+      ]
+    },
+    {
+      "b": "Postiktaler Zustand",
+      "k": "befund",
+      "r": [
+        "anfall"
+      ],
+      "u": [
+        "Nachschlaf",
+        "Verwirrtheit nach dem Anfall",
+        "Dämmerzustand"
+      ],
+      "q": [
+        "doccheck_neuro"
+      ]
+    },
+    {
+      "b": "Aura bei Epilepsie",
+      "k": "symptom",
+      "r": [
+        "anfall"
+      ],
+      "u": [
+        "Vorgefühl",
+        "Vorbote"
+      ],
+      "q": [
+        "gb_epilepsie"
+      ]
+    },
+    {
+      "b": "Anfallsfreiheit",
+      "k": "befund",
+      "r": [
+        "anfall",
+        "verlauf"
+      ],
+      "u": [
+        "anfallsfrei"
+      ],
+      "q": [
+        "gb_epilepsie"
+      ]
+    },
+    {
+      "b": "Fahreignung",
+      "k": "befund",
+      "r": [
+        "anfall",
+        "verlauf"
+      ],
+      "u": [
+        "Autofahren",
+        "Führerschein",
+        "darf ich Auto fahren"
+      ],
+      "q": [
+        "gb_epilepsie",
+        "doccheck_neuro"
+      ]
+    },
+    {
+      "b": "Epilepsietypische Potenziale",
+      "k": "befund",
+      "r": [
+        "anfall",
+        "diag"
+      ],
+      "u": [
+        "Spikes",
+        "Sharp waves",
+        "Krampfpotenziale"
+      ],
+      "a": [
+        "ETP",
+        "ETPs"
+      ],
+      "q": [
+        "doccheck_neuro"
+      ]
+    },
+    {
+      "b": "Gelegenheitsanfall",
+      "k": "erkrankung",
+      "r": [
+        "anfall"
+      ],
+      "u": [
+        "provozierter Anfall",
+        "Anfall bei Schlafentzug oder Alkohol"
+      ],
+      "q": [
+        "doccheck_neuro",
+        "gb_epilepsie"
+      ]
+    },
+    {
+      "b": "Insomnie",
+      "k": "erkrankung",
+      "r": [
+        "schlaf"
+      ],
+      "u": [
+        "Schlaflosigkeit",
+        "Einschlafstörung",
+        "Durchschlafstörung",
+        "kann nicht schlafen"
+      ],
+      "q": [
+        "gb_schlaf"
+      ]
+    },
+    {
+      "b": "Schlafapnoe",
+      "k": "erkrankung",
+      "r": [
+        "schlaf"
+      ],
+      "u": [
+        "Atemaussetzer im Schlaf",
+        "Schnarchen mit Atempausen"
+      ],
+      "a": [
+        "OSAS",
+        "SAS"
+      ],
+      "q": [
+        "gb_schlaf",
+        "doccheck_neuro"
+      ]
+    },
+    {
+      "b": "Narkolepsie",
+      "k": "erkrankung",
+      "r": [
+        "schlaf"
+      ],
+      "u": [
+        "Schlafkrankheit",
+        "Schlafattacken"
+      ],
+      "q": [
+        "doccheck_neuro"
+      ]
+    },
+    {
+      "b": "Tagesmüdigkeit",
+      "k": "symptom",
+      "r": [
+        "schlaf"
+      ],
+      "u": [
+        "Tagesschläfrigkeit",
+        "ständig müde"
+      ],
+      "q": [
+        "gb_schlaf",
+        "doccheck_neuro"
+      ]
+    },
+    {
+      "b": "Periodische Beinbewegungen im Schlaf",
+      "k": "symptom",
+      "r": [
+        "schlaf"
+      ],
+      "u": [
+        "Beinzucken im Schlaf"
+      ],
+      "a": [
+        "PLMS"
+      ],
+      "q": [
+        "gb_rls",
+        "doccheck_neuro"
+      ]
+    },
+    {
+      "b": "Augmentation",
+      "k": "befund",
+      "r": [
+        "schlaf",
+        "verlauf"
+      ],
+      "u": [
+        "Beschwerden werden unter Therapie stärker"
+      ],
+      "q": [
+        "gb_rls"
+      ]
+    },
+    {
+      "b": "Ferritin",
+      "k": "diagnostik",
+      "r": [
+        "schlaf",
+        "diag"
+      ],
+      "u": [
+        "Eisenspeicher",
+        "Eisenwert"
+      ],
+      "q": [
+        "gb_rls"
+      ]
+    },
+    {
+      "b": "Hirntumor",
+      "k": "erkrankung",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "Tumor im Kopf",
+        "Glioblastom",
+        "Meningeom"
+      ],
+      "q": [
+        "gb_hirntumor"
+      ]
+    },
+    {
+      "b": "Gehirnerschütterung",
+      "k": "erkrankung",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "Commotio",
+        "Schädel-Hirn-Trauma",
+        "SHT"
+      ],
+      "a": [
+        "SHT",
+        "Commotio cerebri"
+      ],
+      "q": [
+        "gb_commotio"
+      ]
+    },
+    {
+      "b": "Gürtelrose",
+      "k": "erkrankung",
+      "r": [
+        "nerv"
+      ],
+      "u": [
+        "Herpes zoster",
+        "Zoster"
+      ],
+      "q": [
+        "gb_guertelrose"
+      ]
+    },
+    {
+      "b": "Vitamin-B12-Mangel",
+      "k": "erkrankung",
+      "r": [
+        "nerv"
+      ],
+      "u": [
+        "B12-Mangel"
+      ],
+      "q": [
+        "gb_vitb"
+      ]
+    },
+    {
+      "b": "Funikuläre Myelose",
+      "k": "erkrankung",
+      "r": [
+        "nerv"
+      ],
+      "u": [
+        "Rückenmarksschaden durch B12-Mangel"
+      ],
+      "q": [
+        "gb_vitb",
+        "doccheck_neuro"
+      ]
+    },
+    {
+      "b": "Schwäche",
+      "k": "symptom",
+      "r": [
+        "befund"
+      ],
+      "u": [
+        "kraftlos",
+        "Arm wird schwach",
+        "Bein knickt weg"
+      ],
+      "q": [
+        "doccheck_neuro"
+      ]
+    },
+    {
+      "b": "Muskelkrämpfe",
+      "k": "symptom",
+      "r": [
+        "nerv"
+      ],
+      "u": [
+        "Wadenkrämpfe",
+        "Krampf"
+      ],
+      "q": [
+        "doccheck_neuro"
+      ]
+    },
+    {
+      "b": "Gedächtnisstörung",
+      "k": "symptom",
+      "r": [
+        "demenz"
+      ],
+      "u": [
+        "vergesslich",
+        "vergisst alles",
+        "Gedächtnis lässt nach"
+      ],
+      "q": [
+        "gb_alzheimer"
+      ]
+    },
+    {
+      "b": "Konzentrationsstörung",
+      "k": "symptom",
+      "r": [
+        "demenz"
+      ],
+      "u": [
+        "kann mich nicht konzentrieren"
+      ],
+      "q": [
+        "gb_alzheimer",
+        "gb_ms"
+      ]
+    },
+    {
+      "b": "Sehstörung",
+      "k": "symptom",
+      "r": [
+        "ms",
+        "vask"
+      ],
+      "u": [
+        "verschwommen sehen",
+        "Schleier vor dem Auge"
+      ],
+      "q": [
+        "gb_ms",
+        "gb_schlaganfall"
+      ]
+    },
+    {
+      "b": "Blasenstörung",
+      "k": "symptom",
+      "r": [
+        "ms"
+      ],
+      "u": [
+        "Harndrang",
+        "Inkontinenz",
+        "Blase hält nicht"
+      ],
+      "q": [
+        "gb_ms",
+        "awmf_ms"
+      ]
+    },
+    {
+      "b": "Zentrales Nervensystem",
+      "k": "anatomie",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "Gehirn und Rückenmark",
+        "Nerven"
+      ],
+      "a": [
+        "ZNS"
+      ],
+      "q": [
+        "doccheck_neuro",
+        "gb_kopf_nerven"
+      ]
+    },
+    {
+      "b": "Großhirn",
+      "k": "anatomie",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "Hirnrinde",
+        "Cortex"
+      ],
+      "q": [
+        "doccheck_neuro"
+      ]
+    },
+    {
+      "b": "Kleinhirn",
+      "k": "anatomie",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "Cerebellum"
+      ],
+      "q": [
+        "doccheck_neuro"
+      ]
+    },
+    {
+      "b": "Hirnstamm",
+      "k": "anatomie",
+      "r": [
+        "allg"
+      ],
+      "q": [
+        "doccheck_neuro"
+      ]
+    },
+    {
+      "b": "Rückenmark",
+      "k": "anatomie",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "Myelon"
+      ],
+      "q": [
+        "doccheck_neuro"
+      ]
+    },
+    {
+      "b": "Liquor cerebrospinalis",
+      "k": "anatomie",
+      "r": [
+        "allg",
+        "diag"
+      ],
+      "u": [
+        "Nervenwasser",
+        "Hirnwasser"
+      ],
+      "a": [
+        "Liquor"
+      ],
+      "q": [
+        "doccheck_neuro"
+      ]
+    },
+    {
+      "b": "Hirnnerven",
+      "k": "anatomie",
+      "r": [
+        "allg",
+        "befund"
+      ],
+      "u": [
+        "Gesichtsnerven"
+      ],
+      "a": [
+        "HN"
+      ],
+      "q": [
+        "doccheck_neuro"
+      ]
+    },
+    {
+      "b": "Nervus facialis",
+      "k": "anatomie",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "Gesichtsnerv",
+        "siebter Hirnnerv"
+      ],
+      "a": [
+        "N. VII"
+      ],
+      "q": [
+        "gb_fazialis"
+      ]
+    },
+    {
+      "b": "Halswirbelsäule",
+      "k": "anatomie",
+      "r": [
+        "allg",
+        "nerv"
+      ],
+      "u": [
+        "HWS",
+        "Nacken"
+      ],
+      "a": [
+        "HWS"
+      ],
+      "q": [
+        "doccheck_neuro"
+      ]
+    },
+    {
+      "b": "Lendenwirbelsäule",
+      "k": "anatomie",
+      "r": [
+        "allg",
+        "nerv"
+      ],
+      "u": [
+        "LWS",
+        "unterer Rücken",
+        "Kreuz"
+      ],
+      "a": [
+        "LWS"
+      ],
+      "q": [
+        "doccheck_neuro"
+      ]
+    },
+    {
+      "b": "Blut-Hirn-Schranke",
+      "k": "physiologie",
+      "r": [
+        "allg"
+      ],
+      "a": [
+        "BHS"
+      ],
+      "q": [
+        "doccheck_neuro"
+      ]
+    },
+    {
+      "b": "Neurotransmitter",
+      "k": "physiologie",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "Botenstoffe"
+      ],
+      "q": [
+        "doccheck_neuro"
+      ]
+    },
+    {
+      "b": "Calcitonin Gene-Related Peptide",
+      "k": "physiologie",
+      "r": [
+        "kopf"
+      ],
+      "u": [
+        "CGRP"
+      ],
+      "a": [
+        "CGRP"
+      ],
+      "q": [
+        "awmf_migraene"
+      ]
+    },
+    {
+      "b": "Sumatriptan",
+      "k": "medikament",
+      "r": [
+        "kopf"
+      ],
+      "u": [
+        "Imigran",
+        "Triptan",
+        "Migränetablette",
+        "Migräne-Nasenspray",
+        "Migränespritze"
+      ],
+      "q": [
+        "onmeda_migraenemittel",
+        "gb_migraene"
+      ]
+    },
+    {
+      "b": "Rizatriptan",
+      "k": "medikament",
+      "r": [
+        "kopf"
+      ],
+      "u": [
+        "Maxalt",
+        "Triptan",
+        "Schmelztablette"
+      ],
+      "q": [
+        "onmeda_migraenemittel"
+      ]
+    },
+    {
+      "b": "Zolmitriptan",
+      "k": "medikament",
+      "r": [
+        "kopf"
+      ],
+      "u": [
+        "AscoTop",
+        "Triptan"
+      ],
+      "q": [
+        "onmeda_migraenemittel"
+      ]
+    },
+    {
+      "b": "Naratriptan",
+      "k": "medikament",
+      "r": [
+        "kopf"
+      ],
+      "u": [
+        "Formigran",
+        "Naramig",
+        "Triptan"
+      ],
+      "q": [
+        "onmeda_migraenemittel"
+      ]
+    },
+    {
+      "b": "Eletriptan",
+      "k": "medikament",
+      "r": [
+        "kopf"
+      ],
+      "u": [
+        "Relpax",
+        "Triptan"
+      ],
+      "q": [
+        "onmeda_migraenemittel"
+      ]
+    },
+    {
+      "b": "Almotriptan",
+      "k": "medikament",
+      "r": [
+        "kopf"
+      ],
+      "u": [
+        "Triptan"
+      ],
+      "q": [
+        "onmeda_migraenemittel"
+      ]
+    },
+    {
+      "b": "Frovatriptan",
+      "k": "medikament",
+      "r": [
+        "kopf"
+      ],
+      "u": [
+        "Triptan"
+      ],
+      "q": [
+        "onmeda_migraenemittel"
+      ]
+    },
+    {
+      "b": "Triptane",
+      "k": "medikament",
+      "r": [
+        "kopf"
+      ],
+      "u": [
+        "Triptan",
+        "Migränemittel"
+      ],
+      "q": [
+        "onmeda_migraenemittel",
+        "gb_migraene"
+      ]
+    },
+    {
+      "b": "Acetylsalicylsäure",
+      "k": "medikament",
+      "r": [
+        "kopf",
+        "vask"
+      ],
+      "u": [
+        "ASS",
+        "Aspirin",
+        "Blutverdünner"
+      ],
+      "a": [
+        "ASS"
+      ],
+      "q": [
+        "doccheck_pharma",
+        "gb_migraene",
+        "gb_schlaganfall"
+      ]
+    },
+    {
+      "b": "Ibuprofen",
+      "k": "medikament",
+      "r": [
+        "kopf"
+      ],
+      "u": [
+        "Ibu",
+        "Schmerztablette"
+      ],
+      "q": [
+        "doccheck_pharma",
+        "gb_migraene"
+      ]
+    },
+    {
+      "b": "Paracetamol",
+      "k": "medikament",
+      "r": [
+        "kopf"
+      ],
+      "u": [
+        "ben-u-ron",
+        "Schmerztablette"
+      ],
+      "q": [
+        "doccheck_pharma",
+        "gb_spannungskopf"
+      ]
+    },
+    {
+      "b": "Metamizol",
+      "k": "medikament",
+      "r": [
+        "kopf",
+        "therapie"
+      ],
+      "u": [
+        "Novalgin",
+        "Novaminsulfon"
+      ],
+      "q": [
+        "doccheck_pharma"
+      ]
+    },
+    {
+      "b": "Metoclopramid",
+      "k": "medikament",
+      "r": [
+        "kopf"
+      ],
+      "u": [
+        "MCP",
+        "Paspertin",
+        "Mittel gegen Übelkeit"
+      ],
+      "a": [
+        "MCP"
+      ],
+      "q": [
+        "doccheck_pharma",
+        "gb_migraene"
+      ]
+    },
+    {
+      "b": "Erenumab",
+      "k": "medikament",
+      "r": [
+        "kopf"
+      ],
+      "u": [
+        "Aimovig",
+        "Migräne-Antikörper",
+        "Pen"
+      ],
+      "q": [
+        "awmf_migraene",
+        "akdae_migraene"
+      ]
+    },
+    {
+      "b": "Fremanezumab",
+      "k": "medikament",
+      "r": [
+        "kopf"
+      ],
+      "u": [
+        "Ajovy",
+        "Migräne-Antikörper"
+      ],
+      "q": [
+        "awmf_migraene",
+        "akdae_migraene"
+      ]
+    },
+    {
+      "b": "Galcanezumab",
+      "k": "medikament",
+      "r": [
+        "kopf"
+      ],
+      "u": [
+        "Emgality",
+        "Migräne-Antikörper"
+      ],
+      "q": [
+        "awmf_migraene",
+        "akdae_migraene"
+      ]
+    },
+    {
+      "b": "Eptinezumab",
+      "k": "medikament",
+      "r": [
+        "kopf"
+      ],
+      "u": [
+        "Vyepti",
+        "Migräne-Antikörper-Infusion"
+      ],
+      "q": [
+        "awmf_migraene"
+      ]
+    },
+    {
+      "b": "OnabotulinumtoxinA",
+      "k": "medikament",
+      "r": [
+        "kopf",
+        "bew"
+      ],
+      "u": [
+        "Botox",
+        "Botulinumtoxin",
+        "Nervengift"
+      ],
+      "a": [
+        "BTX"
+      ],
+      "q": [
+        "awmf_migraene",
+        "akdae_migraene"
+      ]
+    },
+    {
+      "b": "Metoprolol",
+      "k": "medikament",
+      "r": [
+        "kopf"
+      ],
+      "u": [
+        "Betablocker",
+        "Beloc"
+      ],
+      "q": [
+        "akdae_migraene",
+        "awmf_migraene"
+      ]
+    },
+    {
+      "b": "Propranolol",
+      "k": "medikament",
+      "r": [
+        "kopf",
+        "bew"
+      ],
+      "u": [
+        "Betablocker",
+        "Dociton"
+      ],
+      "q": [
+        "akdae_migraene",
+        "awmf_migraene"
+      ]
+    },
+    {
+      "b": "Topiramat",
+      "k": "medikament",
+      "r": [
+        "kopf",
+        "anfall"
+      ],
+      "u": [
+        "Topamax"
+      ],
+      "q": [
+        "akdae_migraene",
+        "awmf_migraene"
+      ]
+    },
+    {
+      "b": "Flunarizin",
+      "k": "medikament",
+      "r": [
+        "kopf"
+      ],
+      "u": [
+        "Sibelium"
+      ],
+      "q": [
+        "akdae_migraene",
+        "awmf_migraene"
+      ]
+    },
+    {
+      "b": "Amitriptylin",
+      "k": "medikament",
+      "r": [
+        "kopf",
+        "nerv"
+      ],
+      "u": [
+        "Saroten",
+        "Antidepressivum gegen Schmerzen"
+      ],
+      "q": [
+        "akdae_migraene",
+        "gb_spannungskopf"
+      ]
+    },
+    {
+      "b": "Candesartan",
+      "k": "medikament",
+      "r": [
+        "kopf"
+      ],
+      "u": [
+        "Blutdruckmittel zur Migräneprophylaxe"
+      ],
+      "q": [
+        "akdae_migraene"
+      ]
+    },
+    {
+      "b": "Migräneprophylaxe",
+      "k": "behandlung",
+      "r": [
+        "kopf",
+        "therapie"
+      ],
+      "u": [
+        "Vorbeugung",
+        "vorbeugende Therapie",
+        "Prophylaxe"
+      ],
+      "q": [
+        "akdae_migraene",
+        "awmf_migraene"
+      ]
+    },
+    {
+      "b": "Akuttherapie der Migräne",
+      "k": "behandlung",
+      "r": [
+        "kopf",
+        "therapie"
+      ],
+      "u": [
+        "Attackentherapie",
+        "Bedarfsmedikation"
+      ],
+      "q": [
+        "gb_migraene",
+        "onmeda_migraenemittel"
+      ]
+    },
+    {
+      "b": "Antiepileptika",
+      "k": "medikament",
+      "r": [
+        "anfall"
+      ],
+      "u": [
+        "Antikonvulsiva",
+        "Anfallsmedikamente",
+        "Mittel gegen Krampfanfälle"
+      ],
+      "a": [
+        "AED",
+        "ASM"
+      ],
+      "q": [
+        "doccheck_pharma",
+        "gb_epilepsie"
+      ]
+    },
+    {
+      "b": "Levetiracetam",
+      "k": "medikament",
+      "r": [
+        "anfall"
+      ],
+      "u": [
+        "Keppra"
+      ],
+      "a": [
+        "LEV"
+      ],
+      "q": [
+        "doccheck_pharma",
+        "gb_epilepsie"
+      ]
+    },
+    {
+      "b": "Lamotrigin",
+      "k": "medikament",
+      "r": [
+        "anfall"
+      ],
+      "u": [
+        "Lamictal"
+      ],
+      "a": [
+        "LTG"
+      ],
+      "q": [
+        "doccheck_pharma",
+        "gb_epilepsie"
+      ]
+    },
+    {
+      "b": "Valproinsäure",
+      "k": "medikament",
+      "r": [
+        "anfall"
+      ],
+      "u": [
+        "Valproat",
+        "Ergenyl",
+        "Orfiril"
+      ],
+      "a": [
+        "VPA"
+      ],
+      "q": [
+        "doccheck_pharma",
+        "gb_epilepsie"
+      ]
+    },
+    {
+      "b": "Carbamazepin",
+      "k": "medikament",
+      "r": [
+        "anfall",
+        "kopf"
+      ],
+      "u": [
+        "Tegretal",
+        "Timonil"
+      ],
+      "a": [
+        "CBZ"
+      ],
+      "q": [
+        "doccheck_pharma",
+        "gb_trigeminus"
+      ]
+    },
+    {
+      "b": "Oxcarbazepin",
+      "k": "medikament",
+      "r": [
+        "anfall",
+        "kopf"
+      ],
+      "u": [
+        "Trileptal",
+        "Timox"
+      ],
+      "a": [
+        "OXC"
+      ],
+      "q": [
+        "doccheck_pharma",
+        "gb_trigeminus"
+      ]
+    },
+    {
+      "b": "Lacosamid",
+      "k": "medikament",
+      "r": [
+        "anfall"
+      ],
+      "u": [
+        "Vimpat"
+      ],
+      "a": [
+        "LCM"
+      ],
+      "q": [
+        "doccheck_pharma"
+      ]
+    },
+    {
+      "b": "Lorazepam",
+      "k": "medikament",
+      "r": [
+        "anfall"
+      ],
+      "u": [
+        "Tavor",
+        "Notfallmedikament"
+      ],
+      "q": [
+        "doccheck_pharma"
+      ]
+    },
+    {
+      "b": "Midazolam",
+      "k": "medikament",
+      "r": [
+        "anfall"
+      ],
+      "u": [
+        "Buccolam",
+        "Notfallmedikament in die Wangentasche"
+      ],
+      "q": [
+        "doccheck_pharma"
+      ]
+    },
+    {
+      "b": "Diazepam",
+      "k": "medikament",
+      "r": [
+        "anfall"
+      ],
+      "u": [
+        "Valium",
+        "Rektiole"
+      ],
+      "q": [
+        "doccheck_pharma"
+      ]
+    },
+    {
+      "b": "Pregabalin",
+      "k": "medikament",
+      "r": [
+        "nerv"
+      ],
+      "u": [
+        "Lyrica"
+      ],
+      "q": [
+        "doccheck_pharma",
+        "gb_pnp"
+      ]
+    },
+    {
+      "b": "Gabapentin",
+      "k": "medikament",
+      "r": [
+        "nerv"
+      ],
+      "u": [
+        "Neurontin"
+      ],
+      "q": [
+        "doccheck_pharma",
+        "gb_pnp"
+      ]
+    },
+    {
+      "b": "Duloxetin",
+      "k": "medikament",
+      "r": [
+        "nerv"
+      ],
+      "u": [
+        "Cymbalta",
+        "Ariclaim"
+      ],
+      "q": [
+        "doccheck_pharma",
+        "gb_diabpnp"
+      ]
+    },
+    {
+      "b": "Capsaicin-Pflaster",
+      "k": "medikament",
+      "r": [
+        "nerv"
+      ],
+      "u": [
+        "Qutenza",
+        "Chili-Pflaster"
+      ],
+      "q": [
+        "doccheck_pharma",
+        "gb_pnp"
+      ]
+    },
+    {
+      "b": "Lidocain-Pflaster",
+      "k": "medikament",
+      "r": [
+        "nerv"
+      ],
+      "u": [
+        "Versatis"
+      ],
+      "q": [
+        "doccheck_pharma"
+      ]
+    },
+    {
+      "b": "Cyanocobalamin",
+      "k": "medikament",
+      "r": [
+        "nerv"
+      ],
+      "u": [
+        "Vitamin B12",
+        "B12-Spritze"
+      ],
+      "a": [
+        "Vit. B12"
+      ],
+      "q": [
+        "gb_vitb"
+      ]
+    },
+    {
+      "b": "Prednisolon",
+      "k": "medikament",
+      "r": [
+        "nerv",
+        "ms"
+      ],
+      "u": [
+        "Kortison",
+        "Decortin H"
+      ],
+      "q": [
+        "doccheck_pharma",
+        "gb_fazialis"
+      ]
+    },
+    {
+      "b": "Methylprednisolon",
+      "k": "medikament",
+      "r": [
+        "ms"
+      ],
+      "u": [
+        "Kortison",
+        "Urbason"
+      ],
+      "a": [
+        "MP"
+      ],
+      "q": [
+        "awmf_ms",
+        "doccheck_pharma"
+      ]
+    },
+    {
+      "b": "Levodopa",
+      "k": "medikament",
+      "r": [
+        "bew",
+        "schlaf"
+      ],
+      "u": [
+        "L-Dopa",
+        "Madopar",
+        "Nacom",
+        "Isicom",
+        "Dopa"
+      ],
+      "a": [
+        "L-Dopa"
+      ],
+      "q": [
+        "awmf_parkinson",
+        "gb_parkinson"
+      ]
+    },
+    {
+      "b": "Levodopa mit Decarboxylasehemmer",
+      "k": "medikament",
+      "r": [
+        "bew"
+      ],
+      "u": [
+        "Madopar",
+        "Nacom",
+        "Levodopa/Carbidopa",
+        "Levodopa/Benserazid"
+      ],
+      "q": [
+        "awmf_parkinson"
+      ]
+    },
+    {
+      "b": "Dopaminagonisten",
+      "k": "medikament",
+      "r": [
+        "bew",
+        "schlaf"
+      ],
+      "u": [
+        "Dopaminagonist"
+      ],
+      "a": [
+        "DA"
+      ],
+      "q": [
+        "awmf_parkinson",
+        "gb_rls"
+      ]
+    },
+    {
+      "b": "Pramipexol",
+      "k": "medikament",
+      "r": [
+        "bew",
+        "schlaf"
+      ],
+      "u": [
+        "Sifrol"
+      ],
+      "q": [
+        "awmf_parkinson",
+        "gb_rls"
+      ]
+    },
+    {
+      "b": "Ropinirol",
+      "k": "medikament",
+      "r": [
+        "bew",
+        "schlaf"
+      ],
+      "u": [
+        "Requip"
+      ],
+      "q": [
+        "awmf_parkinson",
+        "gb_rls"
+      ]
+    },
+    {
+      "b": "Rotigotin",
+      "k": "medikament",
+      "r": [
+        "bew",
+        "schlaf"
+      ],
+      "u": [
+        "Neupro",
+        "Parkinson-Pflaster"
+      ],
+      "q": [
+        "awmf_parkinson",
+        "gb_rls"
+      ]
+    },
+    {
+      "b": "MAO-B-Hemmer",
+      "k": "medikament",
+      "r": [
+        "bew"
+      ],
+      "u": [
+        "Rasagilin",
+        "Safinamid",
+        "Selegilin"
+      ],
+      "q": [
+        "awmf_parkinson"
+      ]
+    },
+    {
+      "b": "Rasagilin",
+      "k": "medikament",
+      "r": [
+        "bew"
+      ],
+      "u": [
+        "Azilect"
+      ],
+      "q": [
+        "awmf_parkinson"
+      ]
+    },
+    {
+      "b": "Safinamid",
+      "k": "medikament",
+      "r": [
+        "bew"
+      ],
+      "u": [
+        "Xadago"
+      ],
+      "q": [
+        "awmf_parkinson"
+      ]
+    },
+    {
+      "b": "COMT-Hemmer",
+      "k": "medikament",
+      "r": [
+        "bew"
+      ],
+      "u": [
+        "Entacapon",
+        "Opicapon",
+        "Stalevo",
+        "Ongentys"
+      ],
+      "q": [
+        "awmf_parkinson"
+      ]
+    },
+    {
+      "b": "Amantadin",
+      "k": "medikament",
+      "r": [
+        "bew"
+      ],
+      "u": [
+        "PK-Merz"
+      ],
+      "q": [
+        "awmf_parkinson",
+        "doccheck_pharma"
+      ]
+    },
+    {
+      "b": "Apomorphin",
+      "k": "medikament",
+      "r": [
+        "bew"
+      ],
+      "u": [
+        "Apomorphin-Pen",
+        "Apomorphinpumpe"
+      ],
+      "q": [
+        "awmf_parkinson"
+      ]
+    },
+    {
+      "b": "Acetylcholinesterasehemmer",
+      "k": "medikament",
+      "r": [
+        "demenz"
+      ],
+      "u": [
+        "Antidementivum",
+        "Demenzmittel"
+      ],
+      "a": [
+        "AChE-I"
+      ],
+      "q": [
+        "gb_alzheimer",
+        "doccheck_pharma"
+      ]
+    },
+    {
+      "b": "Donepezil",
+      "k": "medikament",
+      "r": [
+        "demenz"
+      ],
+      "u": [
+        "Aricept"
+      ],
+      "q": [
+        "gb_alzheimer",
+        "doccheck_pharma"
+      ]
+    },
+    {
+      "b": "Rivastigmin",
+      "k": "medikament",
+      "r": [
+        "demenz"
+      ],
+      "u": [
+        "Exelon",
+        "Demenzpflaster"
+      ],
+      "q": [
+        "gb_alzheimer",
+        "doccheck_pharma"
+      ]
+    },
+    {
+      "b": "Galantamin",
+      "k": "medikament",
+      "r": [
+        "demenz"
+      ],
+      "u": [
+        "Reminyl"
+      ],
+      "q": [
+        "gb_alzheimer",
+        "doccheck_pharma"
+      ]
+    },
+    {
+      "b": "Memantin",
+      "k": "medikament",
+      "r": [
+        "demenz"
+      ],
+      "u": [
+        "Axura",
+        "Ebixa"
+      ],
+      "q": [
+        "gb_alzheimer",
+        "doccheck_pharma"
+      ]
+    },
+    {
+      "b": "Clopidogrel",
+      "k": "medikament",
+      "r": [
+        "vask"
+      ],
+      "u": [
+        "Plavix",
+        "Iscover",
+        "Blutverdünner"
+      ],
+      "q": [
+        "doccheck_pharma",
+        "gb_schlaganfall"
+      ]
+    },
+    {
+      "b": "Direkte orale Antikoagulanzien",
+      "k": "medikament",
+      "r": [
+        "vask"
+      ],
+      "u": [
+        "Blutverdünner",
+        "neue Blutverdünner",
+        "Eliquis",
+        "Xarelto",
+        "Lixiana",
+        "Pradaxa"
+      ],
+      "a": [
+        "DOAK",
+        "NOAK"
+      ],
+      "q": [
+        "doccheck_pharma",
+        "gb_schlaganfall"
+      ]
+    },
+    {
+      "b": "Apixaban",
+      "k": "medikament",
+      "r": [
+        "vask"
+      ],
+      "u": [
+        "Eliquis",
+        "Blutverdünner"
+      ],
+      "q": [
+        "doccheck_pharma"
+      ]
+    },
+    {
+      "b": "Rivaroxaban",
+      "k": "medikament",
+      "r": [
+        "vask"
+      ],
+      "u": [
+        "Xarelto",
+        "Blutverdünner"
+      ],
+      "q": [
+        "doccheck_pharma"
+      ]
+    },
+    {
+      "b": "Edoxaban",
+      "k": "medikament",
+      "r": [
+        "vask"
+      ],
+      "u": [
+        "Lixiana",
+        "Blutverdünner"
+      ],
+      "q": [
+        "doccheck_pharma"
+      ]
+    },
+    {
+      "b": "Phenprocoumon",
+      "k": "medikament",
+      "r": [
+        "vask"
+      ],
+      "u": [
+        "Marcumar",
+        "Falithrom",
+        "Blutverdünner"
+      ],
+      "q": [
+        "doccheck_pharma"
+      ]
+    },
+    {
+      "b": "Statine",
+      "k": "medikament",
+      "r": [
+        "vask"
+      ],
+      "u": [
+        "Cholesterinsenker",
+        "Atorvastatin",
+        "Simvastatin"
+      ],
+      "q": [
+        "doccheck_pharma",
+        "gb_schlaganfall"
+      ]
+    },
+    {
+      "b": "Interferon beta",
+      "k": "medikament",
+      "r": [
+        "ms"
+      ],
+      "u": [
+        "Interferon",
+        "Avonex",
+        "Rebif",
+        "Betaferon",
+        "Plegridy",
+        "Spritzentherapie"
+      ],
+      "a": [
+        "IFN-β"
+      ],
+      "q": [
+        "awmf_ms",
+        "amboss_ms"
+      ]
+    },
+    {
+      "b": "Glatirameracetat",
+      "k": "medikament",
+      "r": [
+        "ms"
+      ],
+      "u": [
+        "Copaxone",
+        "Clift"
+      ],
+      "a": [
+        "GA"
+      ],
+      "q": [
+        "awmf_ms",
+        "amboss_ms"
+      ]
+    },
+    {
+      "b": "Dimethylfumarat",
+      "k": "medikament",
+      "r": [
+        "ms"
+      ],
+      "u": [
+        "Tecfidera"
+      ],
+      "a": [
+        "DMF"
+      ],
+      "q": [
+        "awmf_ms",
+        "amboss_ms"
+      ]
+    },
+    {
+      "b": "Teriflunomid",
+      "k": "medikament",
+      "r": [
+        "ms"
+      ],
+      "u": [
+        "Aubagio"
+      ],
+      "q": [
+        "awmf_ms",
+        "amboss_ms"
+      ]
+    },
+    {
+      "b": "Fingolimod",
+      "k": "medikament",
+      "r": [
+        "ms"
+      ],
+      "u": [
+        "Gilenya"
+      ],
+      "q": [
+        "awmf_ms",
+        "amboss_ms"
+      ]
+    },
+    {
+      "b": "Ozanimod",
+      "k": "medikament",
+      "r": [
+        "ms"
+      ],
+      "u": [
+        "Zeposia"
+      ],
+      "q": [
+        "awmf_ms"
+      ]
+    },
+    {
+      "b": "Ponesimod",
+      "k": "medikament",
+      "r": [
+        "ms"
+      ],
+      "u": [
+        "Ponvory"
+      ],
+      "q": [
+        "awmf_ms"
+      ]
+    },
+    {
+      "b": "Siponimod",
+      "k": "medikament",
+      "r": [
+        "ms"
+      ],
+      "u": [
+        "Mayzent"
+      ],
+      "q": [
+        "awmf_ms"
+      ]
+    },
+    {
+      "b": "Natalizumab",
+      "k": "medikament",
+      "r": [
+        "ms"
+      ],
+      "u": [
+        "Tysabri",
+        "Infusion alle vier Wochen"
+      ],
+      "q": [
+        "awmf_ms",
+        "amboss_ms"
+      ]
+    },
+    {
+      "b": "Ocrelizumab",
+      "k": "medikament",
+      "r": [
+        "ms"
+      ],
+      "u": [
+        "Ocrevus",
+        "Infusion alle sechs Monate"
+      ],
+      "q": [
+        "awmf_ms",
+        "amboss_ms"
+      ]
+    },
+    {
+      "b": "Ofatumumab",
+      "k": "medikament",
+      "r": [
+        "ms"
+      ],
+      "u": [
+        "Kesimpta",
+        "MS-Pen"
+      ],
+      "q": [
+        "awmf_ms"
+      ]
+    },
+    {
+      "b": "Ublituximab",
+      "k": "medikament",
+      "r": [
+        "ms"
+      ],
+      "u": [
+        "Briumvi"
+      ],
+      "q": [
+        "awmf_ms"
+      ]
+    },
+    {
+      "b": "Alemtuzumab",
+      "k": "medikament",
+      "r": [
+        "ms"
+      ],
+      "u": [
+        "Lemtrada"
+      ],
+      "q": [
+        "awmf_ms",
+        "amboss_ms"
+      ]
+    },
+    {
+      "b": "Cladribin",
+      "k": "medikament",
+      "r": [
+        "ms"
+      ],
+      "u": [
+        "Mavenclad"
+      ],
+      "q": [
+        "awmf_ms",
+        "amboss_ms"
+      ]
+    },
+    {
+      "b": "Fampridin",
+      "k": "medikament",
+      "r": [
+        "ms"
+      ],
+      "u": [
+        "Fampyra"
+      ],
+      "q": [
+        "awmf_ms"
+      ]
+    },
+    {
+      "b": "Baclofen",
+      "k": "medikament",
+      "r": [
+        "ms",
+        "bew"
+      ],
+      "u": [
+        "Lioresal",
+        "Mittel gegen Spastik"
+      ],
+      "q": [
+        "awmf_ms",
+        "doccheck_pharma"
+      ]
+    },
+    {
+      "b": "Nabiximols",
+      "k": "medikament",
+      "r": [
+        "ms"
+      ],
+      "u": [
+        "Sativex",
+        "Cannabisspray"
+      ],
+      "q": [
+        "awmf_ms"
+      ]
+    },
+    {
+      "b": "Physiotherapie",
+      "k": "behandlung",
+      "r": [
+        "therapie"
+      ],
+      "u": [
+        "Krankengymnastik",
+        "KG",
+        "Physio"
+      ],
+      "a": [
+        "KG"
+      ],
+      "q": [
+        "awmf_parkinson",
+        "awmf_ms"
+      ]
+    },
+    {
+      "b": "Ergotherapie",
+      "k": "behandlung",
+      "r": [
+        "therapie"
+      ],
+      "u": [
+        "Ergo"
+      ],
+      "q": [
+        "awmf_parkinson",
+        "gb_schlaganfall"
+      ]
+    },
+    {
+      "b": "Logopädie",
+      "k": "behandlung",
+      "r": [
+        "therapie"
+      ],
+      "u": [
+        "Sprachtherapie",
+        "Schlucktherapie"
+      ],
+      "q": [
+        "awmf_parkinson",
+        "gb_schlaganfall"
+      ]
+    },
+    {
+      "b": "Neurologische Rehabilitation",
+      "k": "behandlung",
+      "r": [
+        "therapie",
+        "vask"
+      ],
+      "u": [
+        "Reha",
+        "Neuro-Reha",
+        "Anschlussheilbehandlung",
+        "AHB"
+      ],
+      "a": [
+        "AHB"
+      ],
+      "q": [
+        "gb_schlaganfall"
+      ]
+    },
+    {
+      "b": "Schienenversorgung bei Karpaltunnelsyndrom",
+      "k": "behandlung",
+      "r": [
+        "nerv",
+        "therapie"
+      ],
+      "u": [
+        "Nachtschiene",
+        "Handgelenkschiene"
+      ],
+      "q": [
+        "doccheck_neuro"
+      ]
+    },
+    {
+      "b": "Infusion",
+      "k": "behandlung",
+      "r": [
+        "therapie",
+        "ms"
+      ],
+      "u": [
+        "Tropf",
+        "Infusionstermin"
+      ],
+      "a": [
+        "i. v."
+      ],
+      "q": [
+        "awmf_ms"
+      ]
+    },
+    {
+      "b": "Subkutane Injektion",
+      "k": "behandlung",
+      "r": [
+        "therapie"
+      ],
+      "u": [
+        "Spritze unter die Haut",
+        "Pen"
+      ],
+      "a": [
+        "s. c."
+      ],
+      "q": [
+        "awmf_migraene",
+        "awmf_ms"
+      ]
+    },
+    {
+      "b": "Verdacht auf",
+      "k": "abkuerzung",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "Verdacht"
+      ],
+      "a": [
+        "V. a."
+      ],
+      "q": [
+        "doccheck_neuro"
+      ]
+    },
+    {
+      "b": "Zustand nach",
+      "k": "abkuerzung",
+      "r": [
+        "allg"
+      ],
+      "a": [
+        "Z. n.",
+        "St. p."
+      ],
+      "q": [
+        "doccheck_neuro"
+      ]
+    },
+    {
+      "b": "Ausschluss",
+      "k": "abkuerzung",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "ausschließen"
+      ],
+      "a": [
+        "Ausschl.",
+        "DD"
+      ],
+      "q": [
+        "doccheck_neuro"
+      ]
+    },
+    {
+      "b": "Differenzialdiagnose",
+      "k": "abkuerzung",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "DD",
+        "was es sonst noch sein könnte"
+      ],
+      "a": [
+        "DD"
+      ],
+      "q": [
+        "doccheck_neuro"
+      ]
+    },
+    {
+      "b": "Beidseits",
+      "k": "abkuerzung",
+      "r": [
+        "befund"
+      ],
+      "u": [
+        "auf beiden Seiten"
+      ],
+      "a": [
+        "bds."
+      ],
+      "q": [
+        "doccheck_unters"
+      ]
+    },
+    {
+      "b": "Seitenangabe rechts und links",
+      "k": "abkuerzung",
+      "r": [
+        "befund"
+      ],
+      "u": [
+        "rechts",
+        "links"
+      ],
+      "a": [
+        "re.",
+        "li."
+      ],
+      "q": [
+        "doccheck_unters"
+      ]
+    },
+    {
+      "b": "Obere Extremität",
+      "k": "abkuerzung",
+      "r": [
+        "befund"
+      ],
+      "u": [
+        "Arme"
+      ],
+      "a": [
+        "OE"
+      ],
+      "q": [
+        "doccheck_unters"
+      ]
+    },
+    {
+      "b": "Untere Extremität",
+      "k": "abkuerzung",
+      "r": [
+        "befund"
+      ],
+      "u": [
+        "Beine"
+      ],
+      "a": [
+        "UE"
+      ],
+      "q": [
+        "doccheck_unters"
+      ]
+    },
+    {
+      "b": "Ohne pathologischen Befund",
+      "k": "abkuerzung",
+      "r": [
+        "befund"
+      ],
+      "u": [
+        "unauffällig",
+        "alles normal"
+      ],
+      "a": [
+        "o. p. B.",
+        "o. B."
+      ],
+      "q": [
+        "doccheck_unters"
+      ]
+    },
+    {
+      "b": "Kein Hinweis auf",
+      "k": "abkuerzung",
+      "r": [
+        "befund"
+      ],
+      "u": [
+        "nichts gefunden"
+      ],
+      "a": [
+        "kein Anhalt für",
+        "k. A."
+      ],
+      "q": [
+        "doccheck_unters"
+      ]
+    },
+    {
+      "b": "Arbeitsunfähigkeit",
+      "k": "abkuerzung",
+      "r": [
+        "allg"
+      ],
+      "u": [
+        "krankgeschrieben",
+        "Krankschreibung",
+        "gelber Schein"
+      ],
+      "a": [
+        "AU"
+      ],
+      "q": [
+        "doccheck_neuro"
+      ]
+    }
+  ],
+  "praxissprache": {
+    "hinweis": "So sprechen Neurologinnen und Neurologen im Gespräch und beim Diktat. Das Sprachmodell soll Kürzel und Kurzformen erkennen und ausgeschrieben verstehen.",
+    "regeln": [
+      "Reflexe werden als Kürzel gesprochen: „BSR, TSR, RPR, PSR, ASR“; dazu „seitengleich“, „lebhaft“, „abgeschwächt“, „erloschen“ oder „nicht auslösbar“.",
+      "Kraftgrade werden als Zahl von null bis fünf gesagt: „Kraft fünf von fünf“, „Fußheber vier minus“ = Kraftgrad 4- der Fußhebung.",
+      "Nervenwurzeln und Wirbelsäulenabschnitte werden mit Buchstabe und Zahl gesprochen: „L fünf“ (L5), „S eins“ (S1), „C sieben“ (C7); „HWS“ und „LWS“ für Hals- und Lendenwirbelsäule.",
+      "Skalen und Tests werden als Kürzel genannt: EDSS, NIHSS, mRS, GCS, MMST, MoCA, UPDRS.",
+      "Untersuchungen werden als Buchstaben gesprochen: EEG, EMG, NLG, VEP, SEP, MEP, LP, MRT, CT.",
+      "„V. a.“ heißt Verdacht auf, „Z. n.“ heißt Zustand nach, „o. p. B.“ heißt ohne pathologischen Befund.",
+      "Medikamente werden oft mit Handelsnamen genannt (Keppra, Madopar, Aimovig, Ocrevus); im Transkript bleibt der gesagte Name stehen, das Modell ordnet den Wirkstoff zu."
+    ],
+    "pruefaelle": [
+      {
+        "gesagt": "MER seitengleich mittellebhaft, Babinski bds. negativ",
+        "gemeint": "Muskeleigenreflexe beidseits gleich und mittellebhaft auslösbar, kein Babinski-Zeichen auf beiden Seiten"
+      },
+      {
+        "gesagt": "ASR links nicht auslösbar, Lasègue links bei vierzig Grad positiv",
+        "gemeint": "Achillessehnenreflex links fehlt, Lasègue-Zeichen links bei 40° positiv (Hinweis auf Wurzelreizung, z. B. S1)"
+      },
+      {
+        "gesagt": "Fußheber rechts vier minus, Hypästhesie im Dermatom L fünf",
+        "gemeint": "Kraftgrad 4- der Fußhebung rechts, verminderte Berührungsempfindung im Hautsegment L5"
+      },
+      {
+        "gesagt": "wir machen NLG und EMG, V. a. PNP",
+        "gemeint": "Nervenleitgeschwindigkeit und Elektromyografie bei Verdacht auf Polyneuropathie"
+      },
+      {
+        "gesagt": "Pallästhesie an den Großzehen vier Achtel",
+        "gemeint": "Vibrationsempfinden an den Großzehen mit der Stimmgabel 4/8 (vermindert)"
+      },
+      {
+        "gesagt": "MRT Schädel mit KM und LP mit OKB",
+        "gemeint": "Magnetresonanztomografie des Kopfes mit Kontrastmittel und Lumbalpunktion mit Bestimmung oligoklonaler Banden"
+      },
+      {
+        "gesagt": "RRMS, EDSS zwei Komma fünf, unter Ocrevus stabil",
+        "gemeint": "Schubförmig remittierende MS, Behinderungsgrad EDSS 2,5, unter Ocrelizumab stabiler Verlauf"
+      },
+      {
+        "gesagt": "Schub, wir machen Kortisonstoß über drei Tage",
+        "gemeint": "Akuter MS-Schub, hochdosierte Methylprednisolon-Infusion über drei Tage"
+      },
+      {
+        "gesagt": "Z. n. Insult links, ASS und Statin weiter, mRS eins",
+        "gemeint": "Zustand nach Schlaganfall links, Acetylsalicylsäure und Statin fortführen, modifizierte Rankin-Skala 1"
+      },
+      {
+        "gesagt": "Botox nach PREEMPT, nächste Sitzung in zwölf Wochen",
+        "gemeint": "OnabotulinumtoxinA-Injektionen nach dem PREEMPT-Schema bei chronischer Migräne, nächste Behandlung in 12 Wochen"
+      },
+      {
+        "gesagt": "Triptan an maximal zehn Tagen im Monat, sonst MOH",
+        "gemeint": "Triptane an höchstens zehn Tagen pro Monat einnehmen, sonst droht ein Kopfschmerz durch Medikamentenübergebrauch"
+      },
+      {
+        "gesagt": "unter Madopar deutliche Off-Phasen, Wearing-off",
+        "gemeint": "Unter Levodopa/Benserazid Wirkungsfluktuationen mit nachlassender Wirkung vor der nächsten Dosis"
+      },
+      {
+        "gesagt": "MoCA zweiundzwanzig, Uhrentest auffällig, V. a. MCI",
+        "gemeint": "Montreal Cognitive Assessment 22 Punkte, Uhrentest auffällig, Verdacht auf leichte kognitive Störung"
+      },
+      {
+        "gesagt": "GTKA mit lateralem Zungenbiss, Keppra auf, EEG mit ETPs",
+        "gemeint": "Generalisierter tonisch-klonischer Anfall mit seitlichem Zungenbiss, Levetiracetam erhöhen, im EEG epilepsietypische Potenziale"
+      },
+      {
+        "gesagt": "Duplex der Halsgefäße: ACI-Stenose rechts, nicht hämodynamisch relevant",
+        "gemeint": "Ultraschall der Halsschlagadern: Verengung der Arteria carotis interna rechts ohne relevante Durchblutungsbehinderung"
+      }
+    ]
+  }
+}
