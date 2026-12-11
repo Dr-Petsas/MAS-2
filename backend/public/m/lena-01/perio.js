@@ -4002,6 +4002,45 @@
     return true;
   }
 
+  // ── 01-Diktat ueber das Sprachmodell (Michael 11.12.2026) ───────────────
+  // /treatment/befund01-parse liefert Einzelbefunde mit fester Befund-ID
+  // (perio-legend.js), Zaehnen und Flaechen. Hier nur noch SETZEN, nie
+  // umschalten: ein zweites Diktat desselben Befunds loescht ihn nicht.
+  function applyBefund01(list) {
+    let n = 0;
+    (Array.isArray(list) ? list : []).forEach((b) => {
+      const id = String(b && b.befund || "");
+      if (!id) return;
+      if (id.startsWith("alle_fehlend") || id.startsWith("alle_ersetzt")) {
+        applyArchFinding(id); n++; return;
+      }
+      const flaechen = (Array.isArray(b.flaechen) ? b.flaechen : []).filter((k) => SURF_LABEL_01[k]);
+      (Array.isArray(b.zaehne) ? b.zaehne : []).forEach((z) => {
+        const fdi = Number(z);
+        if (!state[fdi]) return;
+        const s = st(fdi);
+        PerioChart.ensureChart(s);
+        selected = fdi;
+        if (PerioChart.isSurfacePaint(id) && id !== "versiegelung") {
+          if (s.missing) return;
+          (flaechen.length ? flaechen : ["okklusal"])
+            .forEach((k) => PerioChart.toggleSurfaceMarker(s, k, id, "set"));
+          n++; return;
+        }
+        if (id === "zahn_fehlt") { s.missing = true; markOf(s).zahn_fehlt = true; n++; return; }
+        if (PerioChart.isRootPaint(id)) {
+          if (!s.missing && !PerioChart.hasRootMarker(s, id)) PerioChart.toggleRootMarker(s, id, "toggle");
+          n++; return;
+        }
+        if (id === "sensibilitaet") { if (!markOf(s).sensibilitaet) markOf(s).sensibilitaet = "+"; n++; return; }
+        applyFindingToTooth(fdi, id, "set");
+        n++;
+      });
+    });
+    if (n) render();
+    return n;
+  }
+
   // ── 01-Modus-Bruecke (Chef 15.08.2026) ──────────────────────────────────
   // Der 01-Flow (lena-01-flow.js) braucht den Befund als lesbaren Text (PVS)
   // und grobe Fach-Zaehler (Fuehrung/Luecken). Die Modell-Logik bleibt HIER —
@@ -4157,6 +4196,7 @@
   window.Lena01 = {
     selectTooth,
     applyVoiceEvent,
+    applyBefund01,
     paintSchema: paintSchemaStage,
     getSelected: () => selected,
     setTab: setTab01,

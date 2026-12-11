@@ -20,6 +20,38 @@
     { id: "cap", tab: "Chir", ask: "Wo ist eine apikale Aufhellung, CAP?", more: "Noch eine CAP — oder weiter?", none: "Keine CAP. Kons ist durch." },
   ];
 
+  // Weitere Reiter der aufgefaecherten 01 (Michael 11.12.2026: fehlende
+  // Befunde abfragen). Je Reiter EINE Frage, nur wenn dort noch nichts steht.
+  // Die Beispiele kommen aus der Legende selbst (perio-legend.js).
+  var TAB_ORDER = ["general", "Pro", "ZE", "IMP", "Par", "Chir", "KB", "Schleimhaeute", "KFO"];
+  function tabQuestions() {
+    var PL = g.PerioLegend;
+    if (!PL || !PL.TABS || !PL.LEGENDS) return [];
+    var out = [];
+    TAB_ORDER.forEach(function (tabId) {
+      var tab = PL.TABS.filter(function (t) { return t.id === tabId; })[0];
+      var items = (PL.LEGENDS[tabId] || []).filter(function (it) { return !it.arch; });
+      if (!tab || !items.length) return;
+      var bsp = items.slice(0, 4).map(function (it) { return it.label; }).join(", ");
+      out.push({
+        id: null, tab: tabId, tabLabel: tab.label, ids: items.map(function (it) { return it.id; }),
+        ask: tab.title + ": noch nichts eingetragen. Gibt es etwas, zum Beispiel " + bsp + "?",
+        more: "", none: "Nichts bei " + tab.label + ". Weiter.",
+      });
+    });
+    return out;
+  }
+  var QUESTIONS = null;
+  function questions() {
+    if (!QUESTIONS) QUESTIONS = KONS.concat(tabQuestions());
+    return QUESTIONS;
+  }
+  function tabHasFindings(q) {
+    if (!q || !q.ids) return false;
+    for (var i = 0; i < q.ids.length; i++) if (hits(q.ids[i]).length) return true;
+    return false;
+  }
+
   var SKIP = /^(keine|keiner|keins|kein|nichts|nein|weiter|fertig|passt|ok|okay|nächste|naechste|skip)$/i;
   var idx = -1;
   var active = false;
@@ -36,10 +68,12 @@
     return list.map(function (t) { return String(t.fdi); }).join(", ");
   }
   function current() {
-    return idx >= 0 && idx < KONS.length ? KONS[idx] : null;
+    var qs = questions();
+    return idx >= 0 && idx < qs.length ? qs[idx] : null;
   }
   function questionText(q) {
     if (!q) return "";
+    if (!q.id) return q.ask + " Sonst: keine.";
     var where = recap(q.id);
     if (where) return "Schon da: " + where + ". " + q.more;
     return q.ask + " Zahn und Fläche — oder keine.";
@@ -59,13 +93,16 @@
     var q = current();
     if (!q) return;
     if (g.Lena01 && Lena01.setTab) Lena01.setTab(q.tab);
-    if (g.Lena01 && Lena01.armFinding) Lena01.armFinding(q.id);
+    if (g.Lena01 && Lena01.armFinding) Lena01.armFinding(q.id || null);
     speak(questionText(q));
     if (typeof g.Lena01Ask.onPaint === "function") g.Lena01Ask.onPaint();
   }
   function next() {
     idx += 1;
-    while (idx < KONS.length) {
+    var qs = questions();
+    while (idx < qs.length) {
+      // Reiter-Fragen nur, wenn dort noch nichts steht.
+      if (!qs[idx].id && tabHasFindings(qs[idx])) { idx += 1; continue; }
       applyQuestion();
       return true;
     }
@@ -99,10 +136,10 @@
     if (!host) return false;
     var q = current();
     if (!active || !q) return false;
-    var where = recap(q.id);
+    var where = q.id ? recap(q.id) : "";
     host.innerHTML =
       '<div class="l01-ask">' +
-      '<div class="l01-step-title">Kons · ' + (idx + 1) + "/" + KONS.length + " · " + q.id + "</div>" +
+      '<div class="l01-step-title">' + (q.tabLabel || "Kons") + " · " + (idx + 1) + "/" + questions().length + (q.id ? " · " + q.id : "") + "</div>" +
       '<div class="l01-step-hint">' + questionText(q) + "</div>" +
       (where ? '<div class="l01-ask-have">schon da: ' + where + "</div>" : "") +
       '<div class="l01-ask-btns">' +

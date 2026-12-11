@@ -21,6 +21,7 @@
 import express from "express";
 import admin from "./../firebase.js";
 import { AUTH_ENFORCED } from "../auth.js";
+import { parseBefund01Diktat } from "../lena/befund01Diktat.js";
 import {
   structureTreatment,
   billTreatment,
@@ -1306,6 +1307,33 @@ router.post("/treatment/smalltalk", async (req, res) => {
     const k = readIds(req);
     if (!k) return res.status(400).json({ ok: false, error: "bad_ids" });
     const r = await flagSmalltalk(k.clientId, k.locationId, k.appointmentId);
+    res.set("Cache-Control", "no-store");
+    if (!r.ok) return res.status(502).json(r);
+    res.json(r);
+  } catch (e) {
+    res.status(500).json({ ok: false, error: String(e?.message || e) });
+  }
+});
+
+// POST /treatment/befund01-parse (Michael 11.12.2026) — ein diktierter Satz im
+// 01-Modus -> Einzelbefunde je Reiter der aufgefaecherten 01 (Qwen). Antwort:
+// { ok, befunde:[{zaehne,befund,reiter,flaechen}], unklar:[Rueckfrage] }.
+// Die 01-Seite (perio-voice.js) setzt die Befunde und stellt Rueckfragen.
+// Notaus: LENA_01_LLM=0 -> 503, die Seite nimmt dann die alten Textmuster.
+router.post("/treatment/befund01-parse", async (req, res) => {
+  try {
+    if (String(process.env.LENA_01_LLM || "1") === "0") {
+      return res.status(503).json({ ok: false, error: "disabled" });
+    }
+    const k = readIds(req);
+    if (!k) return res.status(400).json({ ok: false, error: "bad_ids" });
+    const text = String(req.body?.text || "").slice(0, 1200);
+    if (!text.trim()) return res.status(400).json({ ok: false, error: "no_text" });
+    const snap = await apptRef(k.clientId, k.locationId, k.appointmentId).get();
+    if (!snap.exists) return res.status(404).json({ ok: false, error: "appointment_not_found" });
+    const ctx = (Array.isArray(req.body?.context) ? req.body.context : [])
+      .map((x) => String(x || "").slice(0, 400)).slice(-4);
+    const r = await parseBefund01Diktat(text, ctx);
     res.set("Cache-Control", "no-store");
     if (!r.ok) return res.status(502).json(r);
     res.json(r);
