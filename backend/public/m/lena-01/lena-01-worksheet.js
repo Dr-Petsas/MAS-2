@@ -92,7 +92,10 @@
     if (h1) h1.textContent = "Worksheet" + (name ? " · " + name : "");
     nav = document.createElement("aside");
     nav.id = "wsNav";
-    document.body.insertBefore(nav, document.body.firstChild);
+    // Michael 11.12. 20:05: Planer als schmale Zeile oben statt Spalte links (mehr Platz).
+    var hdr = document.querySelector("body > header");
+    if (hdr && hdr.parentNode) hdr.parentNode.insertBefore(nav, hdr.nextSibling);
+    else document.body.insertBefore(nav, document.body.firstChild);
 
     var left = document.querySelector(".half-schema .left-befund");
     head = document.createElement("div");
@@ -200,7 +203,7 @@
     var pr = progress();
     var perSec = {};
     pr.all.forEach(function (p) { perSec[p.sec] = (perSec[p.sec] || 0) + 1; });
-    var html = '<div class="ws-nh">Behandlungsplaner</div><div class="ws-path"></div>';
+    var html = '';
     html += '<button type="button" class="ws-ni ws-all' + (store.cur === "all" ? " on" : "") + '" data-sec="all">' +
       '<span class="d"></span><span class="t"><b>Allgemein</b><small>alle Befunde, alle Behandlungen</small></span>' +
       '<span class="c">' + pr.all.length + "</span></button>";

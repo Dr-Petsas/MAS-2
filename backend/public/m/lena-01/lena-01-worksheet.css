@@ -129,3 +129,23 @@ html.ws-on body.ws:not(.ws-allg) #l01Mund { display: none !important; }
 html.ws-on body.ws-slm #legendPro,
 html.ws-on body.ws-slm .half-schema .zoom-pane { visibility: hidden; }
 html.ws-on body.ws-slm #legendPro { display: none; }
+
+/* ── Horizontal (Michael 11.12. 20:05): Planer als Zeile unter dem Kopf ── */
+html.ws-on body.ws { padding-left: 0; }
+#wsNav {
+  position: static; width: auto; bottom: auto; overflow: visible; display: flex; align-items: stretch; gap: 6px;
+  padding: 6px 14px; border-right: 0; border-bottom: 1px solid #e2e7ea; background: #f5f9f9;
+}
+#wsNav .ws-ni { flex: 1 1 0; min-width: 0; margin: 0; padding: 6px 9px; align-items: center; gap: 8px; }
+#wsNav .ws-ni .t { min-width: 0; }
+#wsNav .ws-ni .t b { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 13px; }
+#wsNav .ws-ni .t small { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 11.5px; }
+#wsNav .ws-ni .d { margin-top: 0; }
+#wsNav .ws-ni:not(:last-of-type)::after {
+  content: ""; position: absolute; right: -6px; top: 50%; width: 6px; height: 3px; background: var(--c, #7d9fa7);
+}
+#wsNav .ws-goalbox { flex: 1.2 1 0; min-width: 0; margin: 0; padding: 6px 12px; }
+#wsNav .ws-goalbox b { font-size: 13.5px; white-space: nowrap; }
+#wsNav .ws-goalbox small { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 11px; }
+#wsNav .ws-goalbox .bar { margin: 4px 0 2px; height: 5px; }
+#wsNav .ws-goalbox small:first-of-type { display: none; }
