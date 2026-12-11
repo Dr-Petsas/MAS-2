@@ -93,8 +93,13 @@ const gemerkt = new Map();
 export function merken(clientId, eintrag, jetzt = Date.now()) { gemerkt.set(clientId, { ...eintrag, ms: jetzt }); }
 export function holen(clientId, jetzt = Date.now()) {
   const e = gemerkt.get(clientId);
-  if (!e || jetzt - e.ms > MERKEN_MS) return null;
+  // Nach dem Probeanruf laenger: das Einstellen mit Lisa kann mit Korrekturen dauern.
+  if (!e || jetzt - e.ms > (e.probe ? 4 * MERKEN_MS : MERKEN_MS)) return null;
   return e;
+}
+/** Praxen, deren Vorschlag einen Probeanruf hatte und noch auf den Start wartet. */
+export function mitProbeanruf() {
+  return [...gemerkt.entries()].filter(([k, e]) => !k.includes(":") && e?.probe?.anrufId && !e.startet).map(([k]) => k);
 }
 export function vergessen(clientId) { gemerkt.delete(clientId); }
 

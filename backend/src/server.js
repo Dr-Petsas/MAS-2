@@ -574,6 +574,16 @@ server.listen(PORT, () => {
       import("./clara/zeitraumLauf.js").then(({ takt }) => fuerAlleMandanten("zeitraum.takt", (cid) => takt(cid)))
         .catch((e) => log.warn("zeitraum.takt_import", { error: String(e?.message || e) }));
     }, 60_000);
+    // Freigabe im Probeanruf startet den Lauf von selbst (Michael 11.12.2026). Nur Praxen mit wartendem Probeanruf.
+    setInterval(async () => {
+      try {
+        const { mitProbeanruf } = await import("./clara/lueckeDelegieren.js");
+        const praxen = mitProbeanruf();
+        if (!praxen.length) return;
+        const { probeFreigabeStarten } = await import("./routes/tools.js");
+        for (const cid of praxen) await probeFreigabeStarten(cid).catch((e) => log.warn("luecke.freigabe_start_fehler", { clientId: cid, error: String(e?.message || e).slice(0, 200) }));
+      } catch (e) { log.warn("luecke.freigabe_takt", { error: String(e?.message || e) }); }
+    }, 10_000);
   }
 
   // Adressbuch-Backfill: Bestands-Telefonate (Brain) und Nummern aus Mail-

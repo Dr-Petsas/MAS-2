@@ -87,3 +87,13 @@ test("Karte markiert die hinten Angestellten", () => {
   assert.match(k.items[2].text, /hinten angestellt/);
   assert.match(k.footer, /Antippen/);
 });
+
+test("Freigabe im Probeanruf: wartende Praxen werden gefunden, nach dem Start nicht mehr", async () => {
+  const { merken, holen, mitProbeanruf, vergessen } = await import("../src/clara/lueckeDelegieren.js");
+  merken("praxisA", { auftrag: { patienten: [] }, probe: { anrufId: "p1", ms: Date.now() } });
+  merken("praxisB", { auftrag: { patienten: [] } });
+  assert.deepEqual(mitProbeanruf().filter((k) => k.startsWith("praxis")), ["praxisA"]);
+  merken("praxisA", { ...holen("praxisA"), startet: true });
+  assert.deepEqual(mitProbeanruf().filter((k) => k.startsWith("praxis")), []);
+  vergessen("praxisA"); vergessen("praxisB");
+});

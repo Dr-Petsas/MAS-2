@@ -3175,6 +3175,9 @@ export async function lueckeJa(clientId, { nachHinten = [], garNicht = [], probe
       return { ok: true, gestartet: false, message: "Die Lücke kann ich gerade nicht mehr zuordnen. Angelegt ist nichts. Für welche Lücke soll ich es noch einmal zusammenstellen?" };
     }
     const n = vorschlag.auftrag.patienten.length;
+    // Nur einmal starten, auch wenn Freigabe im Probeanruf, Clara und der Flipscreen zugleich "los" sagen.
+    if (lueckeGemerkt(clientId)?.startet) return { ok: true, gestartet: false, message: "Lisa startet die Anrufe gerade schon." };
+    lueckeMerken(clientId, { ...vorschlag, startet: true });
     const z = await zeitraumStarten(clientId, {
       von: l.date, bis: l.date, calendarId: String(l.calendarId || ""), locationId: vorschlag.auftrag.locationId,
       luecken, einzeln: true, ausser: vorschlag.ausser || [], hinten: vorschlag.hinten || [],
@@ -3192,8 +3195,25 @@ export async function lueckeJa(clientId, { nachHinten = [], garNicht = [], probe
     };
   } catch (e) {
     log.warn("luecke.lisa_start_fehler", { clientId, error: String(e?.message || e).slice(0, 200) });
+    const v2 = lueckeGemerkt(clientId);
+    if (v2?.startet) lueckeMerken(clientId, { ...v2, startet: false });
     return { ok: true, gestartet: false, message: e?.abgelehnt ? `Lisa kann nicht starten: ${String(e.message)} Angelegt ist nichts.` : "Der Start bei Lisa hat gerade nicht geklappt. Angelegt ist nichts, niemand wird angerufen." };
   }
+}
+
+/**
+ * Gibt der Behandler im Probeanruf frei ("passt, leg los"), verabschiedet Lisa sich und legt auf; danach startet der
+ * Lauf von selbst (Michael 11.12.2026: "Clara braucht es dafuer nicht"). Freigeben kann nur der Probeanruf: die
+ * Freigabe liest die Plattform aus genau diesem ausgehenden Anruf an den Behandler (lisaV8 anrufstand).
+ */
+export async function probeFreigabeStarten(clientId) {
+  const v = lueckeGemerkt(clientId);
+  if (!v?.probe?.anrufId || v.startet) return null;
+  const st = await zeitraumAnrufLive(clientId, v.auftrag.locationId, v.probe.anrufId).catch(() => null);
+  if (!st || st.freigegeben !== true || ["angenommen", "waehlt", "klingelt", "laeuft"].includes(String(st.zustand || ""))) return null;
+  const r = await lueckeJa(clientId, {});
+  log.info("luecke.start_nach_freigabe", { clientId, gestartet: !!r.gestartet, zeitraumId: r.zeitraumId || "" });
+  return r;
 }
 
 /** Sprechtext nach einer Aenderung der Reihe (nach hinten, gar nicht). */
