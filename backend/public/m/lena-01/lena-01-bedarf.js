@@ -268,8 +268,10 @@
       if (!t) return;
       var pm = t.pocket ? +t.pocket.m || 0 : 0;
       var pd = t.pocket ? +t.pocket.d || 0 : 0;
-      if (pm > 3 || pd > 3 || mark(t, "bop") || mark(t, "gingivitis") || mark(t, "furkation") || mark(t, "periimplantitis")) paro += 1;
-      if (mark(t, "plaque") || mark(t, "zahnstein") || mark(t, "konkremente") || mark(t, "verfaerbung")) pro += 1;
+      if (pm > 3 || pd > 3 || mark(t, "furkation") || mark(t, "periimplantitis")) paro += 1;
+      // Gingivitis / Blutung = PZR (Michael 11.12.2026); PAR nur bei Taschen > 3 mm.
+      if (mark(t, "plaque") || mark(t, "zahnstein") || mark(t, "konkremente") || mark(t, "verfaerbung")
+          || mark(t, "gingivitis") || mark(t, "bop")) pro += 1;
       if (mark(t, "abrasion") || mark(t, "kg_knacken") || mark(t, "kg_schmerz")) kb += 1;
       if (mark(t, "retiniert") || mark(t, "impaktiert")) {
         items.push({
@@ -283,6 +285,18 @@
         if (mark(t, id)) mucosa.push(id + " " + fdi);
       });
     });
+    // Befunde ohne Zahnangabe (teeth.mund, perio.js): zaehlen wie ein Zahn.
+    var mund = teeth && teeth.mund && teeth.mund.mark ? teeth.mund : null;
+    if (mund) {
+      var mm = { mark: mund.mark };
+      if (mark(mm, "furkation") || mark(mm, "periimplantitis")) paro += 1;
+      if (mark(mm, "plaque") || mark(mm, "zahnstein") || mark(mm, "konkremente") || mark(mm, "verfaerbung")
+          || mark(mm, "gingivitis") || mark(mm, "bop")) pro += 1;
+      if (mark(mm, "abrasion") || mark(mm, "kg_knacken") || mark(mm, "kg_schmerz")) kb += 1;
+      ["leukoplakie", "erythroplakie", "ulcus", "tumorverdacht"].forEach(function (id) {
+        if (mark(mm, id)) mucosa.push(id + (mund.region && mund.region[id] ? " " + mund.region[id] : ""));
+      });
+    }
     if (paro) {
       items.push({
         id: "par-strecke", fach: "Par",
@@ -295,7 +309,7 @@
       items.push({
         id: "pzr", fach: "Pro",
         title: "PZR / Professionelle Reinigung",
-        hint: "Plaque / Zahnstein / Verfärbung",
+        hint: "Plaque / Zahnstein / Verfärbung / Gingivitis / Blutung",
         antraege: [],
       });
     }

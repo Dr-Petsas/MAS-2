@@ -4006,6 +4006,42 @@
   // /treatment/befund01-parse liefert Einzelbefunde mit fester Befund-ID
   // (perio-legend.js), Zaehnen und Flaechen. Hier nur noch SETZEN, nie
   // umschalten: ein zweites Diktat desselben Befunds loescht ihn nicht.
+  // Befunde ohne Zahnangabe (Michael 11.12.2026: Gingivitis, Blutung,
+  // Kiefergelenk duerfen nicht verloren gehen, sonst greift der Bedarf nicht).
+  // Liegen unter dem Schluessel "mund" neben den Zaehnen in teethRaw.
+  const mund = { mark: {}, region: {} };
+  function paintMund() {
+    let host = document.getElementById("l01Mund");
+    const ids = Object.keys(mund.mark).filter((k) => mund.mark[k]);
+    if (!host) {
+      const nav = document.getElementById("befundTabs");
+      if (!nav || !nav.parentNode) return;
+      host = document.createElement("div");
+      host.id = "l01Mund";
+      host.style.cssText = "display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 2px 2px;font:600 12px/1.3 system-ui,sans-serif";
+      nav.parentNode.insertBefore(host, nav.nextSibling);
+    }
+    host.hidden = !ids.length;
+    host.textContent = "";
+    if (!ids.length) return;
+    const lab = document.createElement("span");
+    lab.textContent = "Ohne Zahnangabe:";
+    lab.style.cssText = "color:#64748b;font-weight:800;letter-spacing:.02em";
+    host.appendChild(lab);
+    const lbl = findingLabelMap01();
+    const tabOf = (window.PerioLegend && PerioLegend.FINDING_TAB) || {};
+    ids.forEach((id) => {
+      const chip = document.createElement("button");
+      chip.type = "button";
+      chip.title = "Entfernen";
+      chip.style.cssText = "border:1px solid #e4b6dc;background:#fdf3fa;color:#6b1a5f;border-radius:999px;padding:3px 9px;cursor:pointer;font:inherit";
+      const tab = tabOf[id] && window.PerioLegend ? (PerioLegend.TABS.find((t) => t.id === tabOf[id]) || {}).label : "";
+      chip.textContent = (tab ? tab + " · " : "") + (lbl[id] || id) + (mund.region[id] ? " (" + mund.region[id] + ")" : "") + "  ×";
+      chip.addEventListener("click", () => { delete mund.mark[id]; delete mund.region[id]; paintMund(); });
+      host.appendChild(chip);
+    });
+  }
+
   function applyBefund01(list) {
     let n = 0;
     (Array.isArray(list) ? list : []).forEach((b) => {
@@ -4015,6 +4051,13 @@
         applyArchFinding(id); n++; return;
       }
       const flaechen = (Array.isArray(b.flaechen) ? b.flaechen : []).filter((k) => SURF_LABEL_01[k]);
+      if (!(Array.isArray(b.zaehne) && b.zaehne.length)) {
+        mund.mark[id] = true;
+        if (b.region) mund.region[id] = String(b.region).slice(0, 60);
+        n++;
+        paintMund();
+        return;
+      }
       (Array.isArray(b.zaehne) ? b.zaehne : []).forEach((z) => {
         const fdi = Number(z);
         if (!state[fdi]) return;
@@ -4131,10 +4174,21 @@
       lines.push("Zahnbefund:");
       snap.teeth.forEach((t) => lines.push("  " + t.fdi + ": " + t.parts.join(", ")));
     }
+    const mIds = Object.keys(mund.mark).filter((k) => mund.mark[k]);
+    if (mIds.length) {
+      const lbl = findingLabelMap01();
+      lines.push("Ohne Zahnangabe:");
+      mIds.forEach((id) => lines.push("  " + (lbl[id] || id) + (mund.region[id] ? " (" + mund.region[id] + ")" : "")));
+    }
     return lines.join("\n");
   }
   function loadTeeth01(raw, silent) {
     if (!raw || typeof raw !== "object") return false;
+    if (raw.mund && typeof raw.mund === "object") {
+      mund.mark = Object.assign({}, raw.mund.mark || {});
+      mund.region = Object.assign({}, raw.mund.region || {});
+      paintMund();
+    }
     Object.keys(raw).forEach((key) => {
       const fdi = Number(key);
       if (!fdi) return;
@@ -4163,10 +4217,13 @@
         pocket: s.pocket ? { m: +s.pocket.m || 0, d: +s.pocket.d || 0 } : { m: 1, d: 1 },
       };
     });
+    if (Object.keys(mund.mark).length) out.mund = { mark: Object.assign({}, mund.mark), region: Object.assign({}, mund.region) };
     return out;
   }
   function findingsById01(id) {
-    return snapshot01().teeth.filter((t) => (t.ids || []).indexOf(id) >= 0);
+    const list = snapshot01().teeth.filter((t) => (t.ids || []).indexOf(id) >= 0);
+    if (mund.mark[id]) list.push({ fdi: mund.region[id] || "ohne Zahn", ids: [id], parts: [] });
+    return list;
   }
   function armFinding01(id) {
     armedFinding = id || null;

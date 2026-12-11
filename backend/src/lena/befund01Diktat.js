@@ -73,6 +73,11 @@ export function buildSystemPrompt(legend = loadLegend()) {
     "",
     "Zahnangaben: FDI-Schema, zweistellig (11–48, Milchzähne 51–85). Gesprochene Ziffern",
     "zusammensetzen: 'drei sechs' = 36. 'regio' gehört zur Zahnnummer.",
+    "Zahlwörter sind die Zahl selbst: 'zwölf' = 12, 'fünfzehn' = 15, 'siebenundzwanzig' = 27.",
+    "Bereiche ('33 bis 43', 'von 14 bis 17'): nur die Zähne im Bogen dazwischen. Über die",
+    "Mitte geht es vom einen Quadranten zum anderen: 33 bis 43 = 33,32,31,41,42,43.",
+    "Korrigiert sich der Arzt ('nein', 'Quatsch', 'ich meine', 'Korrektur'), gilt nur die",
+    "korrigierte Aussage; die verworfene trägst du nicht ein.",
     "Flächen nur aus: okklusal, mesial, distal, vestibulaer, lingual_palatinal.",
     "Kürzel der Flächen: O/occlusal/inzisal = okklusal, M = mesial, D = distal,",
     "B/V/bukkal/labial/vestibulär = vestibulaer, L/P/lingual/palatinal = lingual_palatinal.",
@@ -92,19 +97,22 @@ export function buildSystemPrompt(legend = loadLegend()) {
     "Gesagte Flächenzahl (F3, F4) ohne genannte Flächen: flaechen leer lassen, nicht raten.",
     "Bezieht sich ein Befund ohne Zahnnummer erkennbar auf den zuletzt genannten Zahn im",
     "Kontext, nimm diesen Zahn. Ganzkiefer-Befunde (arch) ohne Zahn.",
+    "Wird eine Zahnnummer genannt, gehört sie IMMER in zaehne, nie in region.",
+    "Befunde OHNE Zahnangabe (z. B. Gingivitis generalisiert, Blutung, Kiefergelenk knackt,",
+    "Aphthe an der Wange, Engstand in der Front) NICHT weglassen und KEINE Zähne raten:",
+    "zaehne leer lassen und den gesagten Ort kurz in \"region\" schreiben",
+    "(z. B. \"Oberkiefer generalisiert\", \"Wange links\", \"UK-Front\").",
     "",
     "Regeln:",
     "- ERFINDE NICHTS. Nur was gesagt wurde. Kein Befund ohne Bezug im Satz.",
-    "- Passt etwas zu keiner ID oder ist der Zahn unklar, schreibe es in 'unklar'",
-    "  (auch bei Befunden wie Aphthe, Kiefergelenk oder Engstand ohne genaue Zahnangabe:",
-    "  dann KEINEN Befund mit geratenen Zähnen, sondern nach Zahn/Region fragen),",
+    "- Passt etwas zu keiner ID, schreibe es in 'unklar'",
     "  als kurze Rückfrage an den Arzt (Deutsch, ein Satz).",
     "- Steuerwörter und Smalltalk sind keine Befunde. Sagt der Arzt sinngemäß, dass es",
     "  hier nichts (mehr) gibt oder es weitergehen soll (z. B. 'keine', 'nichts',",
     "  'weiter', 'fertig'), setze \"steuer\": \"weiter\", sonst \"steuer\": \"\".",
     "",
     "Antworte NUR mit JSON, ohne Erklärung:",
-    '{"befunde":[{"zaehne":[36],"befund":"karies","flaechen":["mesial","okklusal"]}],"unklar":[],"steuer":""}',
+    '{"befunde":[{"zaehne":[36],"befund":"karies","flaechen":["mesial","okklusal"],"region":""}],"unklar":[],"steuer":""}',
   ].join("\n");
 }
 
@@ -126,10 +134,12 @@ export function sanitize(raw, legend = loadLegend()) {
     if (!meta) { verworfen.push({ grund: "unbekannte_id", eintrag: b }); continue; }
     const zaehne = (Array.isArray(b?.zaehne) ? b.zaehne : [b?.zaehne])
       .map((z) => Number(z)).filter((z) => FDI_OK.has(z));
-    if (!meta.arch && !zaehne.length) { verworfen.push({ grund: "kein_zahn", eintrag: b }); continue; }
+    // Ohne Zahn (Michael 11.12.: Gingivitis/Blutung/Kiefergelenk duerfen nicht
+    // verloren gehen) -> Befund im Reiter ohne Zahn, mit gesagtem Ort.
+    const region = String(b?.region || "").trim().slice(0, 60);
     const flaechen = [...new Set((Array.isArray(b?.flaechen) ? b.flaechen : [])
       .map((f) => String(f || "").trim().toLowerCase()).filter((f) => FLAECHEN_SET.has(f)))];
-    befunde.push({ zaehne: meta.arch ? [] : [...new Set(zaehne)], befund: id, reiter: meta.tab, flaechen });
+    befunde.push({ zaehne: meta.arch ? [] : [...new Set(zaehne)], befund: id, reiter: meta.tab, flaechen, ...(region && !zaehne.length ? { region } : {}) });
   }
   const unklar = (Array.isArray(raw?.unklar) ? raw.unklar : [])
     .map((u) => String(u || "").trim()).filter(Boolean).slice(0, 3);
