@@ -94,10 +94,12 @@ export function buildSystemPrompt(legend = loadLegend()) {
     "- ERFINDE NICHTS. Nur was gesagt wurde. Kein Befund ohne Bezug im Satz.",
     "- Passt etwas zu keiner ID oder ist der Zahn unklar, schreibe es in 'unklar'",
     "  als kurze Rückfrage an den Arzt (Deutsch, ein Satz).",
-    "- Steuerwörter (weiter, nächster, fertig, Pause) und Smalltalk sind keine Befunde.",
+    "- Steuerwörter und Smalltalk sind keine Befunde. Sagt der Arzt sinngemäß, dass es",
+    "  hier nichts (mehr) gibt oder es weitergehen soll (z. B. 'keine', 'nichts',",
+    "  'weiter', 'fertig'), setze \"steuer\": \"weiter\", sonst \"steuer\": \"\".",
     "",
     "Antworte NUR mit JSON, ohne Erklärung:",
-    '{"befunde":[{"zaehne":[36],"befund":"karies","flaechen":["mesial","okklusal"]}],"unklar":[]}',
+    '{"befunde":[{"zaehne":[36],"befund":"karies","flaechen":["mesial","okklusal"]}],"unklar":[],"steuer":""}',
   ].join("\n");
 }
 
@@ -126,7 +128,8 @@ export function sanitize(raw, legend = loadLegend()) {
   }
   const unklar = (Array.isArray(raw?.unklar) ? raw.unklar : [])
     .map((u) => String(u || "").trim()).filter(Boolean).slice(0, 3);
-  return { befunde, unklar, verworfen };
+  const steuer = String(raw?.steuer || "").trim().toLowerCase() === "weiter" ? "weiter" : "";
+  return { befunde, unklar, steuer, verworfen };
 }
 
 /**

@@ -1322,7 +1322,7 @@ router.post("/treatment/smalltalk", async (req, res) => {
 // 01-Modus -> Einzelbefunde je Reiter der aufgefaecherten 01 (Qwen). Antwort:
 // { ok, befunde:[{zaehne,befund,reiter,flaechen}], unklar:[Rueckfrage] }.
 // Die 01-Seite (perio-voice.js) setzt die Befunde und stellt Rueckfragen.
-// Notaus: LENA_01_LLM=0 -> 503, die Seite nimmt dann die alten Textmuster.
+// Notaus: LENA_01_LLM=0 -> 503, die Seite legt den Satz dann als Freitext ab.
 router.post("/treatment/befund01-parse", async (req, res) => {
   try {
     if (String(process.env.LENA_01_LLM || "1") === "0") {

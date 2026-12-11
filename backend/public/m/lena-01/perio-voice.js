@@ -38,27 +38,14 @@
   // 01-Diktat ueber das Sprachmodell (Michael 11.12.2026): jeder Satz geht an
   // /treatment/befund01-parse. Qwen ordnet jeden Befund dem richtigen Reiter zu.
   // Saetze laufen nacheinander (Reihenfolge = Diktat). Faellt der Dienst aus,
-  // nimmt die Seite die alten festen Muster (LenaVoiceChart.parseUtterance).
+  // wird der Satz NICHT geraten (keine festen Textmuster, Michael 10.12.):
+  // er bleibt als Freitext im Transkript und Lena sagt Bescheid.
   let queue = Promise.resolve();
   let booted = false;
   const onlyNew = new URLSearchParams(location.search).get("neu") === "1";
   const recent = [];
 
-  function fallbackParse(text) {
-    const events = window.LenaVoiceChart.parseUtterance(text);
-    events.forEach((ev) => {
-      if (ev.fdi) {
-        lastFdi = ev.fdi;
-        window.Lena01.selectTooth(ev.fdi);
-      }
-      const payload = { fdi: ev.fdi || lastFdi, codes: ev.codes || [], surfaces: ev.surfaces || [] };
-      if (payload.fdi && (payload.codes.length || payload.surfaces.length)) {
-        window.Lena01.applyVoiceEvent(payload);
-      }
-    });
-  }
-
-  function showRueckfrage(list) {
+  function showRueckfrage(list, prefix) {
     const msg = (list || []).filter(Boolean).join(" ");
     if (!msg) return;
     let el = document.getElementById("l01Rueckfrage");
@@ -71,7 +58,7 @@
         "color:#5a4300;font:600 14px/1.35 system-ui,sans-serif;box-shadow:0 10px 26px rgba(0,0,0,.14)";
       document.body.appendChild(el);
     }
-    el.textContent = "Lena fragt: " + msg;
+    el.textContent = (prefix || "Lena fragt: ") + msg;
     el.hidden = false;
     clearTimeout(el._t);
     el._t = setTimeout(() => { el.hidden = true; }, 9000);
@@ -107,10 +94,13 @@
         }
         if (list.length && window.Lena01.applyBefund01) window.Lena01.applyBefund01(list);
         if (Array.isArray(data.unklar) && data.unklar.length) showRueckfrage(data.unklar);
+        // Abfrage-Modus: „keine / weiter“ versteht das Sprachmodell, nicht ein Muster.
+        if (data.steuer === "weiter" && !list.length && window.Lena01Ask && Lena01Ask.isActive()) Lena01Ask.next();
         return;
       }
-    } catch (_) { /* Netz/Dienst weg -> Muster */ }
-    fallbackParse(text);
+    } catch (_) { /* Netz/Dienst weg */ }
+    showRueckfrage(["„" + text + "“ steht als Freitext im Transkript, bitte von Hand eintragen."],
+      "Lena konnte den Satz gerade nicht auswerten: ");
   }
 
   async function pull() {
@@ -140,16 +130,12 @@
       }
       for (const s of data.segments) {
         if (!s || s.struck || !s.id) continue;
-        // SOFORT reagieren wie bisher (Chef 24.07.: Speed). Die qwen-Korrektur
-        // (textCorrected) wird OPPORTUNISTISCH genommen, wenn sie schon da ist —
-        // aber NIE darauf gewartet. parseUtterance mappt gesprochene Zahlen
-        // ohnehin ins FDI-Schema, also kostet Roh keine Genauigkeit.
+        // Die qwen-Korrektur (textCorrected) wird genommen, wenn sie schon da ist.
         const corrected = typeof s.textCorrected === "string" ? s.textCorrected.trim() : "";
         const text = corrected || (typeof s.text === "string" ? s.text.trim() : "");
         if (!text) continue;
         if (known.has(s.id)) continue;
         known.add(s.id);
-        if (window.Lena01Ask && Lena01Ask.isActive() && Lena01Ask.hear(text)) continue;
         queue = queue.then(() => handleText(ctx, text)).catch(() => {});
       }
     } catch (_) {}
