@@ -764,8 +764,8 @@
       Dok.liste = [{ id: "demodok", vorlage: "demo-pzr", name: "", zustand: "unterschrieben", am: war.toISOString(), bis: "" }];
       stand.fertig[1] = iso(war);
       Kal.liste = [
-        Kal.demoTermin(war, "Prophylaxe", "Prophylaxe (Beispiel)", 60),
-        Kal.demoTermin(d, "Füllung", "Praxis (Beispiel)", 45),
+        Kal.demoTermin(war, "PRO Professionelle Zahnreinigung", "Prophylaxe (Beispiel)", 30),
+        Kal.demoTermin(d, "KCH Füllung groß", "Praxis (Beispiel)", 90),
       ];
       Kal.liste[0].zustand = "behandelt";
       stand.termine["1-prophylaxe"] = Kal.liste[0].id;

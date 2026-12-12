@@ -49,9 +49,26 @@
   // ── Demo: erfundener Kalender ───────────────────────────────────────────
   var DEMO_OPT = { ok: true, tz: "Europe/Berlin", vorKalender: "demo-1",
     kalender: [{ id: "demo-1", name: "Praxis (Beispiel)" }, { id: "demo-2", name: "Prophylaxe (Beispiel)" }],
-    motive: [["Prophylaxe", 60], ["Füllung", 45], ["Wurzelbehandlung", 60], ["Chirurgie", 45], ["Zahnersatz", 60], ["Beratung", 30]].map(function (m, i) {
-      return { id: "demo-m" + i, name: m[0], dauer: m[1], gruppe: "Zahnmedizin" };
-    }) };
+    // Die echten Besuchsgruende aus dem Pickadoc-Katalog Zahnmedizin (Nummer = blueprintId), damit Termin und Video in der Demo wie in der Praxis heissen.
+    motive: [
+      ["pro-professionelle-zahnreinigung-30min", "PRO Professionelle Zahnreinigung", 30],
+      ["kch-fuellung-gross-90min", "KCH Füllung groß", 90],
+      ["kch-endo-gross-90min", "KCH Endo groß", 90],
+      ["kch-extraktion-klein-15min", "KCH Extraktion klein", 15],
+      ["kch-osteotomie-klein-30min", "KCH Osteotomie klein", 30],
+      ["kch-wsr-klein-30min", "KCH WSR klein", 30],
+      ["kch-kontrolluntersuchung-15min", "KCH Kontrolluntersuchung", 15],
+      ["par-1-besprechung-planerstellung-15min", "PAR 1 Besprechung, Planerstellung", 15],
+      ["par-3-antiinfektioese-therapie-ait-geschlossen-60min", "PAR 3 Antiinfektiöse Therapie (AIT) geschlossen", 60],
+      ["imp-implantation-op-klein-30min", "IMP Implantation OP klein", 30],
+      ["imp-kontrolluntersuchung-15min", "IMP Kontrolluntersuchung", 15],
+      ["ze-praep-klein-45min", "ZE Präp klein", 45],
+      ["ze-praep-gross-90min", "ZE Präp groß", 90],
+      ["ze-abformung-scan-30min", "ZE Abformung / Scan", 30],
+      ["kb-abformung-scan-15min", "KB Abformung / Scan", 15],
+      ["kb-klin-funktionsanalyse-30min", "KB Klin. Funktionsanalyse", 30],
+      ["slm-besprechung-15min", "SLM Besprechung", 15],
+    ].map(function (m) { return { id: m[0], name: m[1], dauer: m[2], gruppe: "Zahnmedizin" }; }) };
   function demoWeb(was, d) {
     if (was === "optionen") return DEMO_OPT;
     var m = DEMO_OPT.motive.filter(function (x) { return x.id === d.motivId; })[0];

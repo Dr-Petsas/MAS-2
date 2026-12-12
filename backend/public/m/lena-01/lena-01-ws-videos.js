@@ -3,7 +3,8 @@
  *
  * Jeder Termin im Worksheet hat einen Besuchsgrund der Praxis; gezeigt wird das
  * Video, das in ClonR an diesem Besuchsgrund haengt. Abgespielt wird am Stuhl,
- * verschickt wird nichts. ?demo=1: ohne echtes Video, nur der Platz dafuer.
+ * verschickt wird nichts. ?demo=1: ein Video laeuft, sobald es als
+ * video/<Nummer des Besuchsgrunds>.mp4 neben dieser Datei liegt.
  */
 (function (g) {
   "use strict";
@@ -18,8 +19,11 @@
       var neu = motive.filter(function (id, i) { return id && motive.indexOf(id) === i && !(id in da) && !laeuft[id]; }).slice(0, 30);
       if (!neu.length) return Promise.resolve();
       if (demo) {
-        neu.forEach(function (id) { da[id] = [{ kalenderId: "", fassungen: [{ sprache: "de", url: "", bild: "" }] }]; });
-        return Promise.resolve();
+        return Promise.all(neu.map(function (id) {
+          var url = "/m/lena-01/video/" + id + ".mp4";
+          return fetch(url, { method: "HEAD" }).then(function (r) { return r.ok && /^video\//.test(r.headers.get("content-type") || ""); }).catch(function () { return false; })
+            .then(function (ok) { da[id] = ok ? [{ kalenderId: "", fassungen: [{ sprache: "de", url: url, bild: "" }] }] : []; });
+        }));
       }
       neu.forEach(function (id) { laeuft[id] = true; });
       return Lena01Speicher.ruf("videos", { motive: neu }).then(function (j) { if (j.ok) Object.assign(da, j.videos); })
@@ -52,8 +56,7 @@
     function malen() {
       var f = video.fassungen[i];
       dlg.innerHTML = '<header><h2 id="wsVideoTitel">' + esc(titel) + '</h2><button type="button" class="ws-btn ghost" data-k="zu">Schließen</button></header>' +
-        (f.url ? '<video controls autoplay playsinline src="' + esc(f.url) + '"' + (f.bild ? ' poster="' + esc(f.bild) + '"' : "") + "></video>"
-          : '<div class="platz"><b>Hier läuft das Video Ihrer Praxis aus ClonR</b><span>Besuchsgrund ' + esc(titel) + " · in der Demo ohne echtes Video</span></div>") +
+        '<video controls autoplay playsinline src="' + esc(f.url) + '"' + (f.bild ? ' poster="' + esc(f.bild) + '"' : "") + "></video>" +
         '<p class="fehler" role="alert" hidden>Das Video lässt sich hier nicht abspielen. <a target="_blank" rel="noopener" href="' + esc(f.url) + '">In neuem Fenster öffnen</a></p>' +
         (video.fassungen.length > 1 ? '<div class="spr" role="group" aria-label="Sprache">' + video.fassungen.map(function (x, n) {
           return '<button type="button" data-k="' + n + '" aria-pressed="' + (n === i) + '">' + esc(sprache(x.sprache)) + "</button>";

@@ -15,11 +15,14 @@
   var demo = Lena01Speicher.demo;
 
   // ── Zuordnung ───────────────────────────────────────────────────────────
-  var DEMO_MOTIV = [[/^pzr/, "Prophylaxe"], [/^(wk|rev$)/, "Wurzelbehandlung"], [/^fu/, "Füllung"], [/^(ext|ost|rev-wsr)/, "Chirurgie"], [/^(kr|br|tp|imp)/, "Zahnersatz"]];
+  var DEMO_MOTIV = [[/rev-wsr/, "KCH WSR klein"], [/^ost|_ost/, "KCH Osteotomie klein"], [/^ext/, "KCH Extraktion klein"], [/(^|_)(wk|rev)/, "KCH Endo groß"], [/^fu/, "KCH Füllung groß"],
+    [/^pzr/, "PRO Professionelle Zahnreinigung"], [/^muko/, "KCH Kontrolluntersuchung"], [/^par-messen/, "PAR 1 Besprechung, Planerstellung"], [/^periimpl/, "IMP Kontrolluntersuchung"],
+    [/^par/, "PAR 3 Antiinfektiöse Therapie (AIT) geschlossen"], [/^imp/, "IMP Implantation OP klein"], [/^kr/, "ZE Präp klein"], [/^br/, "ZE Präp groß"], [/^tp/, "ZE Abformung / Scan"],
+    [/^kb-fa/, "KB Klin. Funktionsanalyse"], [/^kb/, "KB Abformung / Scan"], [/^slm|^sb/, "SLM Besprechung"]];
   var DEMO_VORLAGE = { pzr: "demo-pzr", mkv: "demo-mkv", "op-ext": "demo-ext", "op-ost": "demo-ost" };
   function demoZuordnung(art, key) {
     if (art === "vorlage") return { id: DEMO_VORLAGE[key] || "", von: "lena" };
-    var t = DEMO_MOTIV.filter(function (m) { return m[0].test(key); })[0], name = t ? t[1] : "Beratung";
+    var t = DEMO_MOTIV.filter(function (m) { return m[0].test(key); })[0], name = t ? t[1] : "KCH Kontrolluntersuchung";
     var m = Lena01Kalender.optionen && Lena01Kalender.optionen.motive.filter(function (x) { return x.name === name; })[0];
     return { id: m ? m.id : "", von: "lena", name: name, dokumente: [] };
   }
