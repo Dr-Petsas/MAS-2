@@ -5,6 +5,7 @@ import assert from "node:assert/strict";
 import vm from "node:vm";
 import { readFileSync } from "node:fs";
 import { worksheetBereinigen, worksheetLaden, worksheetSpeichern, worksheetTermine, worksheetDokumente } from "../src/lena/worksheetStore.js";
+import { worksheetPlaene } from "../src/lena/worksheetPlaene.js";
 import { worksheetZuordnung, worksheetZuordnungMerken } from "../src/lena/worksheetZuordnung.js";
 
 function falscheDb(docs) {
@@ -129,6 +130,29 @@ test("Zuordnung: einmal fragen, merken, Wahl der Praxis gewinnt, Erfundenes fael
   // Ausfall des Sprachmodells: nichts behaupten, nichts merken.
   const leer = await worksheetZuordnung(db, k("a1"), { art: "besuchsgrund", wuensche: [{ key: "kr", text: "Krone" }] }, { frage: async () => ({ ok: false }) });
   assert.deepEqual(leer, { ok: true, zuordnung: {} });
+});
+
+test("Plaene aus PlanR: nur dieser Patient, Geburtsdatum entscheidet bei gleichem Namen", async () => {
+  const db = falscheDb({ ...termin("a1", { patient: { id: "p1", firstName: "Anna", lastName: "Müller" } }),
+    "clients/c1/locations/l1/patients/p1": { firstName: "Anna", lastName: "Müller", birthDate: Date.parse("1980-05-03T00:00:00Z") } });
+  const hkp = (id, name, geburt, mehr = {}) => ({ id, status: "genehmigt", planJson: "{}", versorgungText: "Brücke", erstellt: "2026-12-12T09:00:00Z", summen: { eigenanteil: 10 },
+    patient: { firstName: "Anna", lastName: name, birthDate: geburt }, verlauf: [{ at: "2026-12-13T09:00:00Z", was: "Status: genehmigt" }], ...mehr });
+  const geburt = { "I-1": "03.05.1980", "I-2": "1955-01-01", "I-3": "" };
+  const quellen = {
+    hkpListe: async () => [hkp("h1", "Mueller", "1980-05-03"), hkp("h2", "Müller", "1999-01-01"), hkp("h3", "Meier", "1980-05-03"), hkp("h4", "Müller", "1980-05-03", { status: "verworfen" })],
+    entwuerfe: async () => [{ modul: "privat-kb", patient: { vorname: "Anna", name: "Müller", geburtsdatum: "1980-05-03" }, erstellt: "2026-12-10T09:00:00Z" }],
+    planr: async (_c, pfad, o) => (pfad.endsWith("plaene")
+      ? { ok: true, plaene: [...Object.keys(geburt).map((nummer) => ({ modul: "privat-impl", nummer, patient: "Müller, Anna", status: "entwurf", geaendert: "2026-12-11T09:00:00Z" })), { modul: "privat-impl", nummer: "I-9", patient: "Anna-Lena Müller" }] }
+      : { ok: true, plan: { patient: { geburtsdatum: geburt[o.query.nummer] } } }),
+  };
+  const r = await worksheetPlaene(db, k("a1"), quellen);
+  assert.deepEqual(r.plaene.map((p) => [p.modul, p.nummer, p.pruefen]),
+    [["hkp", "h1", false], ["privat-impl", "I-1", false], ["privat-impl", "I-3", true], ["privat-kb", "", false]]);
+  assert.equal(r.plaene[0].genehmigtAm, "2026-12-13T09:00:00Z");
+  // PlanR weg: HKPs aus MAS bleiben sichtbar, der Ausfall wird gemeldet.
+  const aus = await worksheetPlaene(db, k("a1"), { ...quellen, planr: async () => ({ ok: false, status: 0, meldung: "PlanR ist gerade nicht erreichbar." }) });
+  assert.deepEqual([aus.planr, aus.plaene.length], ["fehler", 2]);
+  assert.equal((await worksheetPlaene(db, k("a1"), { ...quellen, planr: async () => ({ ok: false, status: 404 }) })).planr, "fehlt");
 });
 
 // ── Bedarf ────────────────────────────────────────────────────────────────

@@ -60,13 +60,22 @@
     "op-wsr": "Aufklärung und Einwilligung für eine Wurzelspitzenresektion",
   };
 
+  // planr = der Plan entsteht in PlanR. anlegen: false, solange PlanR diesen Planer noch nicht anbietet.
+  var PLANR = {
+    hkp: { module: ["hkp"], anlegen: true },
+    kva: { module: ["privat-impl", "privat-kv"], anlegen: true },
+    par: { module: ["kassen-par"], anlegen: false },
+    schiene: { module: ["kassen-kb", "privat-kb"], anlegen: true, hinweis: "Kassenplan in PlanR noch nicht verfügbar, privat geht" },
+    funktion: { module: ["privat-kb"], anlegen: true },
+  };
+
   function dokumente(posten) {
     var out = [];
     function add(id, title, hint, sec, wahl, p) {
       var d = out.filter(function (x) { return x.id === id; })[0];
-      if (!d) { d = { id: id, title: title, hint: hint, sec: sec, wahl: !!wahl, signr: SIGNR[id] || "", seit: "" }; out.push(d); }
+      if (!d) { d = { id: id, title: title, hint: hint, sec: sec, wahl: !!wahl, signr: SIGNR[id] || "", planr: PLANR[id] || null, seit: "" }; out.push(d); }
       // Aufklaerung und Mehrkosten gelten fuer diese Behandlung: eine aeltere Unterschrift zaehlt nicht.
-      if (id !== "pzr" && SIGNR[id] && p && !p.erledigt && String(p.seit || "") > d.seit) d.seit = String(p.seit);
+      if (id !== "pzr" && (SIGNR[id] || PLANR[id]) && p && !p.erledigt && String(p.seit || "") > d.seit) d.seit = String(p.seit);
     }
     posten.forEach(function (p) {
       if (p.fach === "Pro") add("pzr", "Vereinbarung Zahnreinigung", "privat, vor dem Termin", p.sec, false, p);
@@ -82,8 +91,8 @@
           return Object.assign({}, p, { antraege: a });
         });
       Lena01Plan.antraegeFor(mitAntrag).forEach(function (a) {
-        var von = a.from[0] && posten.filter(function (p) { return p.id === a.from[0].id; })[0];
-        add(a.id, a.title, a.hint, von ? von.sec : 3);
+        posten.filter(function (p) { return a.from.some(function (f) { return f.id === p.id; }); })
+          .forEach(function (p) { add(a.id, a.title, a.hint, p.sec, false, p); });
       });
     }
     return out.sort(function (a, b) { return a.sec - b.sec; });

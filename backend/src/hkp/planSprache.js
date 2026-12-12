@@ -81,6 +81,9 @@ async function planr(clientId, pfad, { query = {}, body = null, ms = 8000 } = {}
   }
 }
 
+/** Dieselbe Verbindung zu PlanR für Lenas Worksheet (lena/worksheetPlaene.js). */
+export const planrHolen = planr;
+
 // --- Gedächtnis des Gesprächs (je Praxis): zuletzt besprochener Plan, Verlauf je Plan, Stände fürs Rückgängig ---
 const letzter = new Map();
 // Offene Rückfrage "Welchen Plan meinen Sie?" (je Praxis): die genannten Pläne in ihrer Reihenfolge und der Satz, auf

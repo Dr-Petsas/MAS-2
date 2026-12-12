@@ -31,6 +31,7 @@
   var Kal = g.Lena01Kalender;
   var Dok = g.Lena01Dokumente;
   var Zu = g.Lena01Zuordnung;
+  var Plan = g.Lena01Plaene;
 
   // ui = nur Anzeige (dieses Fenster); stand = der Plan des Patienten.
   var ui = { cur: "all", view: "befund", mode: "hoeren", vorlage: "", dokFehler: {}, dokLaeuft: "" };
@@ -181,6 +182,8 @@
       sichern(); paint();
     } else if (act === "signr") {
       bereitstellen(v);
+    } else if (act === "planr" || act === "planr-neu") {
+      planrOeffnen(v, act === "planr-neu");
     } else if (act === "vorlage") {
       ui.vorlage = ui.vorlage === v ? "" : v;
       paint();
@@ -479,8 +482,57 @@
       paint();
     });
   }
+  // ── Plaene aus PlanR ────────────────────────────────────────────────────
+  function planStand(d) { return Plan.stand(d.planr.module, d.seit && Kal.iso(d.seit)); }
+  function planrOeffnen(id, neu) {
+    var d = Weg.dokumente(posten()).filter(function (x) { return x.id === id; })[0];
+    if (!d || !d.planr) return;
+    delete ui.dokFehler[id];
+    // Sofort weiterreichen: ein neuer Tab geht nur direkt auf den Klick auf.
+    Plan.oeffnen(neu ? null : planStand(d).plan, { modul: d.planr.module[0], titel: d.title }).then(function (r) {
+      if (!r.ok) {
+        ui.dokFehler[id] = r.error === "demo" ? "Beispielplan: In der Demo öffnet sich PlanR nicht."
+          : r.error === "blockiert" ? "Der Browser hat das neue Fenster blockiert. Bitte Pop-ups für Pickadoc erlauben."
+          : "PlanR ließ sich nicht öffnen. Bitte über Sophie öffnen.";
+      }
+      paint();
+    });
+  }
+  function planText(x) {
+    var p = x.plan, geld = p.betrag ? (p.modul === "hkp" ? "Eigenanteil " : "") + p.betrag.toLocaleString("de-DE", { style: "currency", currency: "EUR" }) : "";
+    return [p.bezeichnung || (p.modul === "hkp" ? "" : p.titel), x.art === "aelter" ? "älter als diese Planung, vom " + tag(Kal.iso(p.am)) : "", x.art === "genehmigt" && p.genehmigtAm ? "" : p.statusText, geld,
+      x.mehr ? (x.mehr === 1 ? "1 weiterer Plan" : x.mehr + " weitere Pläne") : "", p.pruefen ? "Geburtsdatum nicht abgeglichen, bitte prüfen" : ""]
+      .filter(Boolean).join(" · ");
+  }
+  function planZeile(d, am) {
+    var x = planStand(d), p = x.plan;
+    var knopf = function (act, text, klasse) {
+      return Kal.kannBuchen ? '<button type="button" class="' + klasse + '" data-ws="' + act + '" data-v="' + esc(d.id) + '" aria-label="' + esc(text + ": " + d.title) + '">' + text + "</button>" : "";
+    };
+    var html;
+    if (x.art === "genehmigt") {
+      html = '<div class="ws-hk on auto"><span>' + esc(d.title) + "<small>" + esc((p.genehmigtAm ? "genehmigt am " + tag(Kal.iso(p.genehmigtAm)) + " · " : "") + planText(x)) + "</small></span></div>" + knopf("planr", "Öffnen", "ws-leise");
+    } else {
+      var ohne = Plan.planr === "fehlt", bald = !d.planr.anlegen;
+      var sub = p ? "PlanR: " + planText(x) : x.art === "laedt" ? "PlanR lädt …" : x.art === "fehler" ? "PlanR ist gerade nicht erreichbar"
+        : ohne ? d.hint : bald ? "Planer in PlanR noch nicht verfügbar" : "noch kein Plan in PlanR" + (d.planr.hinweis ? " · " + d.planr.hinweis : "");
+      html = haken("dok", d.id, am, d.title, (am ? "von Hand abgehakt am " + tag(am) + (p ? " · " : "") : "") + (am && !p ? "" : sub));
+      if (p) html += knopf("planr", "Öffnen", x.art === "da" ? "ws-mini" : "ws-leise");
+      if (!am && !ohne && !bald && (x.art === "fehlt" || x.art === "aelter")) html += knopf("planr-neu", "In PlanR anlegen", "ws-mini");
+    }
+    html = '<div class="ws-zeile">' + html + "</div>";
+    if (ui.dokFehler[d.id]) html += '<p class="ws-df' + (Speicher.demo ? " info" : "") + '" role="alert">' + esc(ui.dokFehler[d.id]) + "</p>";
+    return html;
+  }
+  /** Tag der HKP-Zusage: aus PlanR, sonst von Hand abgehakt. */
+  function hkpZusage() {
+    var d = Weg.dokumente(posten()).filter(function (x) { return x.id === "hkp"; })[0], x = d && planStand(d);
+    return (x && x.art === "genehmigt" && x.plan.genehmigtAm && Kal.iso(x.plan.genehmigtAm)) || stand.dokumente.hkp || "";
+  }
+
   function dokZeile(d) {
     var am = stand.dokumente[d.id], s = d.s;
+    if (d.planr) return planZeile(d, am);
     if (!s) return haken("dok", d.id, am, d.title, am ? "liegt vor seit " + tag(am) : d.hint);
     var titel = s.name || d.title;
     if (s.art === "unterschrieben") {
@@ -552,7 +604,7 @@
   // Michaels Kennzahl: Tage vom Befund bis zur HKP-Zusage. Nur echte Daten.
   function kennzahl() {
     if (!stand.befundAm) return "";
-    var txt = "Befund vom " + tag(stand.befundAm), hkp = stand.dokumente.hkp;
+    var txt = "Befund vom " + tag(stand.befundAm), hkp = hkpZusage();
     var tage = function (n) { return n + (n === 1 ? " Tag" : " Tagen"); };
     if (hkp) return txt + " · HKP-Zusage nach " + tage(Math.max(0, tageZwischen(stand.befundAm, hkp)));
     if (Weg.dokumente(posten()).some(function (d) { return d.id === "hkp"; })) return txt + " · HKP-Zusage offen";
@@ -626,6 +678,7 @@
   function demoLaden(mitPlan) {
     Kal.liste = [];
     Dok.demoLeer();
+    Plan.demoLeer();
     einspielen({ befundAm: heute() });
     Lena01.applyBefund01([
       { zaehne: [36], befund: "karies", flaechen: ["mesial", "okklusal"] },
@@ -651,6 +704,7 @@
       stand.befundAm = iso(war);
       stand.posten.pzr.erledigt = iso(war);
       Dok.liste = [{ id: "demodok", vorlage: "demo-pzr", name: "", zustand: "unterschrieben", am: war.toISOString(), bis: "" }];
+      Plan.demoPlan("hkp", "Heil- und Kostenplan", "Brücke 24 bis 26", "wartet_auf_freigabe", "wartet auf Freigabe");
       stand.fertig[1] = iso(war);
       Kal.liste = [
         Kal.demoTermin(war, "Prophylaxe", "Prophylaxe (Beispiel)", 60),
@@ -689,7 +743,7 @@
     if (ui.view === "befund") return;
     var a = document.activeElement, drin = weg.contains(a) ? a : null;
     if (drin && drin.tagName === "SELECT") return;
-    var neu = JSON.stringify([Kal.liste, Kal.fehler, Kal.geladen, Kal.kannBuchen, Dok.liste, Dok.vorlagen, Dok.fehler, dokumente(posten()), ui.cur, ui.view]);
+    var neu = JSON.stringify([Kal.liste, Kal.fehler, Kal.geladen, Kal.kannBuchen, Dok.liste, Dok.vorlagen, Dok.fehler, Plan.liste, Plan.fehler, Plan.geladen, Plan.planr, dokumente(posten()), ui.cur, ui.view]);
     if (neu === gemalt) return;
     gemalt = neu;
     var act = drin && (drin.getAttribute("data-ws") || drin.getAttribute("data-wsc")), v = drin && drin.getAttribute("data-v");
@@ -715,13 +769,14 @@
       setInterval(tick, 1000);
       Kal.start().then(nachzeichnen);
       Dok.laden().then(nachzeichnen);
+      Plan.laden().then(nachzeichnen);
       if (Speicher.demo) return;
       // Im Kalender verschoben oder abgesagt: nachziehen, wenn jemand hinsieht.
       var zuletzt = Date.now();
       var holen = function () {
         if (document.hidden || Date.now() - zuletzt < 15000) return;
         zuletzt = Date.now();
-        Promise.all([Kal.laden(), Dok.laden()]).then(nachzeichnen);
+        Promise.all([Kal.laden(), Dok.laden(), Plan.laden()]).then(nachzeichnen);
       };
       g.addEventListener("focus", holen);
       setInterval(function () { if (Date.now() - zuletzt >= 120000) holen(); }, 30000);

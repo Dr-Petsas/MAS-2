@@ -23,6 +23,7 @@ import admin from "./../firebase.js";
 import { AUTH_ENFORCED } from "../auth.js";
 import { parseBefund01Diktat } from "../lena/befund01Diktat.js";
 import { worksheetLaden, worksheetSpeichern, worksheetTermine, worksheetDokumente } from "../lena/worksheetStore.js";
+import { worksheetPlaene } from "../lena/worksheetPlaene.js";
 import { worksheetZuordnung, worksheetZuordnungMerken } from "../lena/worksheetZuordnung.js";
 import {
   structureTreatment,
@@ -1380,14 +1381,14 @@ router.post("/treatment/befund01-parse", async (req, res) => {
   }
 });
 
-// POST /treatment/lena-worksheet/laden | /speichern | /termine | /dokumente (Michael 11.12.2026) —
-// Lenas Worksheet am Patienten des Termins (lena/worksheetStore.js), dazu seine Kalendertermine und SignR-Dokumente.
+// POST /treatment/lena-worksheet/laden | /speichern | /termine | /dokumente | /plaene (Michael 11.12.2026) —
+// Lenas Worksheet am Patienten des Termins (lena/worksheetStore.js), dazu seine Kalendertermine, SignR-Dokumente und Plaene aus PlanR (lena/worksheetPlaene.js).
 // /zuordnung | /zuordnung-merken: Behandlung -> Besuchsgrund bzw. Vorlage der Praxis (lena/worksheetZuordnung.js).
 // Speichern mit veralteter Fassung -> 409 samt aktuellem Stand.
 router.post("/treatment/lena-worksheet/:was", async (req, res) => {
   try {
     const was = req.params.was;
-    if (!["laden", "speichern", "termine", "dokumente", "zuordnung", "zuordnung-merken"].includes(was)) return res.status(404).json({ ok: false, error: "not_found" });
+    if (!["laden", "speichern", "termine", "dokumente", "plaene", "zuordnung", "zuordnung-merken"].includes(was)) return res.status(404).json({ ok: false, error: "not_found" });
     const k = readIds(req);
     if (!k) return res.status(400).json({ ok: false, error: "bad_ids" });
     const actor = await lenaActor(req, k.clientId);
@@ -1397,6 +1398,7 @@ router.post("/treatment/lena-worksheet/:was", async (req, res) => {
       ? await worksheetLaden(db, k)
       : was === "termine" ? await worksheetTermine(db, k)
       : was === "dokumente" ? await worksheetDokumente(db, k)
+      : was === "plaene" ? await worksheetPlaene(db, k)
       : was === "zuordnung" ? await worksheetZuordnung(db, k, req.body || {})
       : was === "zuordnung-merken" ? await worksheetZuordnungMerken(db, k, req.body || {})
       : await worksheetSpeichern(db, k, { rev: req.body?.rev, stand: req.body?.stand, updatedBy: actor.updatedBy });
