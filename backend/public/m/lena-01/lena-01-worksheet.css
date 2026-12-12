@@ -157,6 +157,11 @@ html.ws-on #wsTermin input[type="date"], html.ws-on #wsTermin select { border: 1
 #wsWeg .ws-x:hover { background: #f1f4f5; color: #a33429; }
 #wsWeg .ws-box { border: 1px solid var(--linie); border-radius: 12px; padding: 12px 14px 6px; background: #fff; }
 #wsWeg .ws-box .ws-hk + .ws-hk { border-top: 1px solid #edf1f2; }
+#wsWeg .ws-box .ws-zeile + .ws-hk, #wsWeg .ws-box .ws-hk + .ws-zeile { border-top: 1px solid #edf1f2; }
+#wsWeg .ws-box .ws-zeile { padding-right: 0; }
+#wsWeg .ws-vl { display: block; padding: 2px 0 10px 30px; font-size: 12.5px; color: var(--grau); }
+#wsWeg .ws-vl select { display: block; width: 100%; height: 36px; margin-top: 4px; border: 1px solid #c1ced2; border-radius: 8px; background: #fff; padding: 0 8px; font: 13px system-ui, sans-serif; color: var(--text); }
+#wsWeg .ws-df { margin: 0 0 8px; padding: 8px 12px; border-radius: 8px; background: #fbeceb; color: #8f2a21; font-size: 13px; font-weight: 600; }
 #wsWeg .ws-off { flex: 1; padding: 8px 0; }
 #wsWeg .ws-leer { border: 1px dashed #b9c8cd; border-radius: 12px; padding: 26px; text-align: center; }
 #wsWeg .ws-leer b { display: block; font-size: 16px; }

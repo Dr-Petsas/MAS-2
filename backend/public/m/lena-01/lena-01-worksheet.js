@@ -29,9 +29,11 @@
   var Speicher = g.Lena01Speicher;
   var Weg = g.Lena01Weg;
   var Kal = g.Lena01Kalender;
+  var Dok = g.Lena01Dokumente;
+  var Zu = g.Lena01Zuordnung;
 
   // ui = nur Anzeige (dieses Fenster); stand = der Plan des Patienten.
-  var ui = { cur: "all", view: "befund", mode: "hoeren" };
+  var ui = { cur: "all", view: "befund", mode: "hoeren", vorlage: "", dokFehler: {}, dokLaeuft: "" };
   var stand = leer();
   function leer() { return { posten: {}, termine: {}, dokumente: {}, uebergabe: {}, fertig: {}, befundAm: "" }; }
 
@@ -177,6 +179,13 @@
     } else if (act === "loesen") {
       delete stand.termine[v];
       sichern(); paint();
+    } else if (act === "signr") {
+      bereitstellen(v);
+    } else if (act === "vorlage") {
+      ui.vorlage = ui.vorlage === v ? "" : v;
+      paint();
+      var wahl = weg.querySelector("select[data-wsc=vorlage]");
+      if (wahl) wahl.focus({ preventScroll: true });
     } else if (act === "sb") {
       Lena01.setMund(v, !Lena01.mundMarks()[v]);
       tick();
@@ -186,6 +195,16 @@
     var b = e.target.closest("[data-wsc]");
     if (!b) return;
     var act = b.getAttribute("data-wsc"), v = b.getAttribute("data-v");
+    if (act === "vorlage") {
+      var id = b.value;
+      ui.vorlage = "";
+      delete ui.dokFehler[v];
+      Zu.merken("vorlage", v, id, Dok.name(id)).then(function (ok) {
+        if (!ok && id) ui.dokFehler[v] = "Die Vorlage wurde nicht gespeichert. Bitte noch einmal wählen.";
+        paint();
+      });
+      return;
+    }
     var ziel = { dok: stand.dokumente, ueb: stand.uebergabe }[act];
     if (act === "erledigt") { if (stand.posten[v]) stand.posten[v].erledigt = b.checked ? heute() : ""; }
     else {
@@ -378,7 +397,7 @@
       var belegt = Object.keys(stand.termine).map(function (k) { return stand.termine[k]; });
       return Kal.liste.filter(function (t) { return !t.dieser && t.zustand === "geplant" && Date.parse(t.start) > Date.now() && belegt.indexOf(t.id) < 0; });
     };
-    return { termin: x, ab: ab, frei: freie(), freie: freie,
+    return { termin: x, wunsch: Weg.wunsch(x), ab: ab, frei: freie(), freie: freie,
       zuordnen: function (t) { stand.termine[key] = t.id; sichern(); paint(); },
       naechster: function () {
         var n = offeneTermine(x.sec).filter(function (y) { return y.key !== key; })[0];
@@ -412,6 +431,84 @@
       }).join("") + "</section>";
   }
 
+  // ── Dokumente aus SignR ─────────────────────────────────────────────────
+  /** Noetige Dokumente samt Stand. Dazu, was die Praxis am Besuchsgrund als Pflicht hinterlegt hat. */
+  function dokumente(ps) {
+    var schon = {}, out = [];
+    Weg.dokumente(ps).forEach(function (d) {
+      if (d.signr) {
+        var z = Zu.finde("vorlage", d.id);
+        d.s = z || !Dok.geladen ? Dok.stand(z && z.id, d.seit && Kal.iso(d.seit)) : { art: "laedt" };
+        // Zwei Eingriffe, eine Vorlage: einmal genuegt. Es gilt die strengere Frist.
+        if (d.s.vorlage && schon[d.s.vorlage]) {
+          var a = schon[d.s.vorlage];
+          if (d.s.art !== "unterschrieben") a.s = d.s;
+          return;
+        }
+        if (d.s.vorlage) schon[d.s.vorlage] = d;
+      }
+      out.push(d);
+    });
+    Weg.termine(ps).forEach(function (t) {
+      var z = t.posten.some(offen) && Zu.finde("besuchsgrund", Weg.wunsch(t).key);
+      ((z && z.dokumente) || []).forEach(function (id) {
+        var s = Dok.stand(id);
+        if (schon[id] || !s.vorlage) return;
+        out.push(schon[id] = { id: "signr-" + id, title: s.name, hint: "Pflicht bei " + z.name, sec: t.sec, signr: "pflicht", s: s });
+      });
+    });
+    return out;
+  }
+  function zuordnen(ps) {
+    Promise.all([
+      Zu.hole("besuchsgrund", Weg.termine(ps).filter(function (t) { return t.posten.some(offen); }).map(Weg.wunsch)),
+      Zu.hole("vorlage", Weg.dokumente(ps).filter(function (d) { return d.signr; }).map(function (d) { return { key: d.id, text: d.signr }; })),
+    ]).then(nachzeichnen);
+  }
+  function bereitstellen(id) {
+    var d = dokumente(posten()).filter(function (x) { return x.id === id; })[0];
+    if (!d || !d.s.vorlage || ui.dokLaeuft) return;
+    ui.dokLaeuft = id; delete ui.dokFehler[id]; paint();
+    Dok.bereitstellen(d.s.vorlage).then(function (r) {
+      ui.dokLaeuft = "";
+      if (!r.ok) {
+        ui.dokFehler[id] = r.error === "arzt_felder" ? "Es fehlen noch Angaben des Arztes. Bitte im Termin unter Dokumente ergänzen und dort bereitstellen."
+          : r.error === "keine_antwort" ? "Keine Antwort. Bitte im Termin unter Dokumente nachsehen."
+          : "Das hat nicht geklappt. Bitte noch einmal versuchen.";
+      }
+      paint();
+    });
+  }
+  function dokZeile(d) {
+    var am = stand.dokumente[d.id], s = d.s;
+    if (!s) return haken("dok", d.id, am, d.title, am ? "liegt vor seit " + tag(am) : d.hint);
+    var titel = s.name || d.title;
+    if (s.art === "unterschrieben") {
+      return '<div class="ws-hk on auto"><span>' + esc(titel) + "<small>in SignR unterschrieben am " + tag(s.am) + "</small></span></div>";
+    }
+    var knopf = function (act, text, klasse) {
+      return '<button type="button" class="' + klasse + '" data-ws="' + act + '" data-v="' + esc(d.id) + '" aria-label="' + esc(text + ": " + titel) + '"' +
+        (ui.dokLaeuft ? " disabled" : "") + ">" + text + "</button>";
+    };
+    var sub = {
+      bereitgestellt: "bereitgestellt, Unterschrift fehlt", auswahl: "in SignR ausgewählt, noch nicht bereitgestellt",
+      frueher: "zuletzt unterschrieben am " + tag(s.am) + ", für diese Behandlung neu nötig", abgelaufen: "Unterschrift ist abgelaufen",
+      keine: "noch keine Vorlage aus SignR zugeordnet", laedt: "SignR lädt …", fehler: "SignR ist gerade nicht erreichbar",
+    }[s.art] || d.hint;
+    var html = haken("dok", d.id, am, titel, am ? "von Hand abgehakt am " + tag(am) : sub);
+    if (!am) {
+      if (Kal.kannBuchen && /^(fehlt|auswahl|frueher|abgelaufen)$/.test(s.art)) html += knopf("signr", ui.dokLaeuft === d.id ? "Moment …" : "Bereitstellen", "ws-mini");
+      if (d.signr !== "pflicht" && Dok.vorlagen.length && /^(keine|fehlt)$/.test(s.art)) html += knopf("vorlage", s.art === "keine" ? "Vorlage wählen" : "ändern", "ws-leise");
+    }
+    html = '<div class="ws-zeile">' + html + "</div>";
+    if (ui.vorlage === d.id) {
+      html += '<label class="ws-vl">Vorlage aus SignR, gilt ab jetzt für die Praxis<select data-wsc="vorlage" data-v="' + esc(d.id) + '"><option value="">Bitte wählen</option>' +
+        Dok.vorlagen.map(function (v) { return '<option value="' + esc(v.id) + '"' + (v.id === s.vorlage ? " selected" : "") + ">" + esc(v.name) + "</option>"; }).join("") + "</select></label>";
+    }
+    if (ui.dokFehler[d.id]) html += '<p class="ws-df" role="alert">' + esc(ui.dokFehler[d.id]) + "</p>";
+    return html;
+  }
+
   function paintWeg() {
     var s = sectionByN(ui.cur), zielSicht = ui.cur === 5;
     var html = '<div class="ws-wh" style="--c:' + (zielSicht ? GOAL.color : s ? s.color : "#1f2a30") + '"><h2>' +
@@ -421,6 +518,7 @@
     if (zielSicht) { weg.innerHTML = html + zielInhalt(); return; }
 
     var ps = postenVon(ui.cur);
+    zuordnen(ps);
     var rest = proposals(ui.cur).filter(function (p) { return !stand.posten[p.id] && !gruppeBelegt(p); });
     var t = Weg.termine(ps), letzte = 0;
     var termine = t.map(function (x) {
@@ -432,10 +530,7 @@
       (rest.length ? '<button type="button" class="ws-btn" data-ws="alle">Alle übernehmen</button>' : "") +
       '<button type="button" class="ws-btn ghost" data-ws="view" data-v="befund">Zum Befund</button></p></div>';
 
-    var docs = Weg.dokumente(ps).map(function (d) {
-      var am = stand.dokumente[d.id];
-      return haken("dok", d.id, am, d.title, am ? "liegt vor seit " + tag(am) : d.hint);
-    }).join("") || '<p class="ws-empty">Nichts vorzubereiten.</p>';
+    var docs = dokumente(ps).map(dokZeile).join("") || '<p class="ws-empty">Nichts vorzubereiten.</p>';
     var seite = box("Dokumente", docs);
     if (s) {
       var sb = Object.keys(Lena01.mundMarks()).some(function (k) { return /^sb_/.test(k); });
@@ -530,6 +625,7 @@
   var gesund = "{}";
   function demoLaden(mitPlan) {
     Kal.liste = [];
+    Dok.demoLeer();
     einspielen({ befundAm: heute() });
     Lena01.applyBefund01([
       { zaehne: [36], befund: "karies", flaechen: ["mesial", "okklusal"] },
@@ -554,7 +650,7 @@
       war.setHours(10, 0, 0, 0);
       stand.befundAm = iso(war);
       stand.posten.pzr.erledigt = iso(war);
-      stand.dokumente.pzr = iso(war);
+      Dok.liste = [{ id: "demodok", vorlage: "demo-pzr", name: "", zustand: "unterschrieben", am: war.toISOString(), bis: "" }];
       stand.fertig[1] = iso(war);
       Kal.liste = [
         Kal.demoTermin(war, "Prophylaxe", "Prophylaxe (Beispiel)", 60),
@@ -586,8 +682,21 @@
   };
   Speicher.veraltet = function (s) { einspielen(s); paint(); };
 
+  // Neue Daten von aussen: malen und der Tastatur ihren Platz lassen. Eine
+  // offene Auswahlliste bleibt unberuehrt.
+  var gemalt = "";
   function nachzeichnen() {
-    if (ui.view !== "befund" && !weg.contains(document.activeElement)) paint();
+    if (ui.view === "befund") return;
+    var a = document.activeElement, drin = weg.contains(a) ? a : null;
+    if (drin && drin.tagName === "SELECT") return;
+    var neu = JSON.stringify([Kal.liste, Kal.fehler, Kal.geladen, Kal.kannBuchen, Dok.liste, Dok.vorlagen, Dok.fehler, dokumente(posten()), ui.cur, ui.view]);
+    if (neu === gemalt) return;
+    gemalt = neu;
+    var act = drin && (drin.getAttribute("data-ws") || drin.getAttribute("data-wsc")), v = drin && drin.getAttribute("data-v");
+    paint();
+    if (!act) return;
+    var w = weg.querySelector('[data-ws="' + act + '"][data-v="' + v + '"], [data-wsc="' + act + '"][data-v="' + v + '"]');
+    if (w) w.focus({ preventScroll: true });
   }
 
   function boot() {
@@ -605,13 +714,14 @@
       }
       setInterval(tick, 1000);
       Kal.start().then(nachzeichnen);
+      Dok.laden().then(nachzeichnen);
       if (Speicher.demo) return;
       // Im Kalender verschoben oder abgesagt: nachziehen, wenn jemand hinsieht.
       var zuletzt = Date.now();
       var holen = function () {
         if (document.hidden || Date.now() - zuletzt < 15000) return;
         zuletzt = Date.now();
-        Kal.laden().then(nachzeichnen);
+        Promise.all([Kal.laden(), Dok.laden()]).then(nachzeichnen);
       };
       g.addEventListener("focus", holen);
       setInterval(function () { if (Date.now() - zuletzt >= 120000) holen(); }, 30000);

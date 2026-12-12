@@ -77,6 +77,7 @@
     return { id: "demotermin" + (++demoNr), start: new Date(start).toISOString(), ende: new Date(Date.parse(start) + dauer * 60000).toISOString(),
       motiv: motiv, arzt: arzt, zustand: "geplant", dieser: false };
   };
+  K.frag = frag;
   function frag(was, daten, frist) {
     return demo ? Promise.resolve(demoWeb(was, daten || {})) : web(was, daten, frist || 25000);
   }
@@ -97,12 +98,13 @@
 
   // ── Dialog „Termin waehlen“ ─────────────────────────────────────────────
   var dlg = null, f = null, lauf = 0;
-  // Zuletzt gewaehlter Besuchsgrund je Terminart, nur auf diesem Geraet.
-  function merkname(key) { return "lena01.motiv." + Lena01Zugang.ids().clientId + "." + String(key).replace(/^\d-/, "").split("-")[0]; }
+  // Zuletzt gewaehlter Behandler je Terminart, nur auf diesem Geraet. Den
+  // Besuchsgrund ordnet Lena zu (Lena01Zuordnung), er gilt fuer die Praxis.
+  function merkname(key) { return "lena01.behandler." + Lena01Zugang.ids().clientId + "." + String(key).replace(/^\d-/, "").split("-")[0]; }
   function gemerkt(key) { try { return (!demo && JSON.parse(localStorage.getItem(merkname(key)) || "null")) || {}; } catch (_) { return {}; } }
   function merken(key, o) { try { if (!demo) localStorage.setItem(merkname(key), JSON.stringify(o)); } catch (_) {} }
 
-  /** auftrag: {termin:{key,title,posten}, ab:ISO-Tag, frei:[Termine], zuordnen(termin), naechster():auftrag|null} */
+  /** auftrag: {termin:{key,title,posten}, wunsch:{key,text}, ab:ISO-Tag, frei:[Termine], zuordnen(termin), naechster():auftrag|null} */
   K.waehlen = function (auftrag) {
     if (!dlg) {
       dlg = document.createElement("dialog");
@@ -116,13 +118,32 @@
       dlg.addEventListener("close", function () { lauf++; });
     }
     var alt = gemerkt(auftrag.termin.key), o = K.optionen;
+    var z = Lena01Zuordnung.finde("besuchsgrund", auftrag.wunsch.key);
     var da = function (liste, id) { return (liste || []).some(function (x) { return x.id === id; }) ? id : ""; };
     f = { a: auftrag, ab: auftrag.ab, start: "", zeiten: null, weiterAb: "", fehler: "", bucht: false, fertig: null,
-      motivId: o ? da(o.motive, alt.motivId) : "", kalenderId: o ? da(o.kalender, alt.kalenderId) || da(o.kalender, o.vorKalender) : "" };
+      motivId: o && z ? da(o.motive, z.id) : "", kalenderId: o ? da(o.kalender, alt.kalenderId) || da(o.kalender, o.vorKalender) : "" };
+    passenderKalender();
     malen();
     if (!dlg.open) dlg.showModal();
     suchen();
+    if (z || !o) return;
+    var dieser = f;
+    f.ordnet = true; malen();
+    Lena01Zuordnung.hole("besuchsgrund", [auftrag.wunsch]).then(function () {
+      if (f !== dieser) return;
+      f.ordnet = false;
+      var neu = Lena01Zuordnung.finde("besuchsgrund", auftrag.wunsch.key);
+      // Wer in der Zwischenzeit selbst gewaehlt hat, behaelt seine Wahl.
+      if (!f.motivId && neu) { f.motivId = da(o.motive, neu.id); passenderKalender(); suchen(); } else malen();
+    });
   };
+  // Macht der vorgewaehlte Behandler diesen Besuchsgrund nicht, den ersten nehmen, der ihn macht.
+  function passenderKalender() {
+    var m = f.motivId && motiv(), l = (m && m.kalender) || [];
+    if (!l.length || l.indexOf(f.kalenderId) >= 0) return;
+    var k = K.optionen.kalender.filter(function (x) { return l.indexOf(x.id) >= 0; })[0];
+    f.kalenderId = k ? k.id : "";
+  }
 
   function motiv() { return K.optionen.motive.filter(function (m) { return m.id === f.motivId; })[0]; }
   function kalender() { return K.optionen.kalender.filter(function (k) { return k.id === f.kalenderId; })[0]; }
@@ -145,6 +166,7 @@
   }
 
   function zeitenHtml() {
+    if (!f.motivId && f.ordnet) return '<p class="leer">Suche den passenden Besuchsgrund …</p>';
     if (!f.motivId || !f.kalenderId) return '<p class="leer">Wählen Sie Besuchsgrund und Behandler, dann stehen hier die freien Zeiten.</p>';
     if (f.sucht) return '<p class="leer">Suche freie Zeiten …</p>';
     if (!f.zeiten) return "";
@@ -171,7 +193,7 @@
     }
     if (a.frei.length) {
       h += '<section class="frei"><h3>Schon im Kalender</h3>' + a.frei.map(function (t) {
-        return '<div><span>' + K.tag(t.start) + ", " + K.uhr(t.start) + " Uhr<small>" + esc([t.motiv, t.arzt].filter(Boolean).join(" · ")) +
+        return '<div><span>' + K.tag(t.start) + ", " + K.uhr(t.start) + " Uhr<small>" + (f.motivId && t.motivId === f.motivId ? "<b>passt</b> · " : "") + esc([t.motiv, t.arzt].filter(Boolean).join(" · ")) +
           '</small></span><button type="button" class="ws-mini" data-k="nimm" data-v="' + esc(t.id) + '">Zuordnen</button></div>';
       }).join("") + "</section>";
     }
@@ -231,7 +253,8 @@
       notiz: "Worksheet: " + f.a.termin.posten.map(function (p) { return p.title; }).join(", ") }, 60000).then(function (r) {
       f = auftrag; f.bucht = false;
       if (r.ok) {
-        merken(f.a.termin.key, { motivId: m.id, kalenderId: f.kalenderId });
+        merken(f.a.termin.key, { kalenderId: f.kalenderId });
+        Lena01Zuordnung.merken("besuchsgrund", f.a.wunsch.key, m.id, m.name);
         K.liste = K.liste.concat(r.termin).sort(function (a, b) { return a.start < b.start ? -1 : 1; });
         f.a.zuordnen(r.termin);
         f.fertig = r.termin;

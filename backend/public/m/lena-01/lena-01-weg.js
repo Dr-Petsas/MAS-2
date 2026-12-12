@@ -40,15 +40,39 @@
       .sort(function (a, b) { return a.sec - b.sec || a.rang - b.rang; });
   }
 
+  /** Was der Besuchsgrund treffen muss: key je Art Behandlung, text fuer Lena. */
+  function wunsch(t) {
+    var arten = t.posten.map(function (p) { return art(p.id); }).filter(function (a, i, l) { return l.indexOf(a) === i; }).sort();
+    return { key: arten.join("_").slice(0, 80), text: t.title + ": " + t.posten.map(function (p) { return p.title; }).join(", ") };
+  }
+
+  // Aufklaerung je Eingriff, nicht eine fuer alles.
+  var EINGRIFF = {
+    ext: ["op-ext", "Aufklärung Zahnentfernung"], "ext-endo": ["op-ext", "Aufklärung Zahnentfernung"],
+    ost: ["op-ost", "Aufklärung Osteotomie"], "rev-wsr": ["op-wsr", "Aufklärung Wurzelspitzenresektion"],
+  };
+  // signr = wird in SignR unterschrieben; der Text sagt Lena, welche Vorlage gemeint ist.
+  var SIGNR = {
+    pzr: "Vereinbarung über eine professionelle Zahnreinigung als Privatleistung",
+    mkv: "Mehrkostenvereinbarung für eine Füllung",
+    "op-ext": "Aufklärung und Einwilligung für die Entfernung eines Zahns",
+    "op-ost": "Aufklärung und Einwilligung für die operative Entfernung oder Freilegung eines verlagerten Zahns",
+    "op-wsr": "Aufklärung und Einwilligung für eine Wurzelspitzenresektion",
+  };
+
   function dokumente(posten) {
     var out = [];
-    function add(id, title, hint, sec, wahl) {
-      if (!out.some(function (d) { return d.id === id; })) out.push({ id: id, title: title, hint: hint, sec: sec, wahl: !!wahl });
+    function add(id, title, hint, sec, wahl, p) {
+      var d = out.filter(function (x) { return x.id === id; })[0];
+      if (!d) { d = { id: id, title: title, hint: hint, sec: sec, wahl: !!wahl, signr: SIGNR[id] || "", seit: "" }; out.push(d); }
+      // Aufklaerung und Mehrkosten gelten fuer diese Behandlung: eine aeltere Unterschrift zaehlt nicht.
+      if (id !== "pzr" && SIGNR[id] && p && !p.erledigt && String(p.seit || "") > d.seit) d.seit = String(p.seit);
     }
     posten.forEach(function (p) {
-      if (p.fach === "Pro") add("pzr", "Vereinbarung Zahnreinigung", "privat, vor dem Termin", p.sec);
-      if (p.fach === "Kons" && /^fu/.test(p.id)) add("mkv", "Mehrkostenvereinbarung", "nur wenn der Patient es wünscht", p.sec, true);
-      if (p.fach === "Chir") add("op", "Aufklärung Chirurgie", "ergänzt das Gespräch", p.sec);
+      if (p.fach === "Pro") add("pzr", "Vereinbarung Zahnreinigung", "privat, vor dem Termin", p.sec, false, p);
+      if (p.fach === "Kons" && /^fu/.test(p.id)) add("mkv", "Mehrkostenvereinbarung", "nur wenn der Patient es wünscht", p.sec, true, p);
+      var e = p.fach === "Chir" && EINGRIFF[art(p.id)];
+      if (e) add(e[0], e[1], "ergänzt das Gespräch", p.sec, false, p);
       if (p.id === "slm-ueberweisung") add("ueberweisung", "Überweisung Schlafmedizin", "UKPS erst mit Anordnung", p.sec);
     });
     if (g.Lena01Plan) {
@@ -103,5 +127,5 @@
     return out;
   }
 
-  g.Lena01Weg = { termine: termine, rang: function (p) { return terminVon(p).rang; }, dokumente: dokumente, UEBERGABE: UEBERGABE, patient: patient, art: art, zahn: zahn };
+  g.Lena01Weg = { termine: termine, wunsch: wunsch, rang: function (p) { return terminVon(p).rang; }, dokumente: dokumente, UEBERGABE: UEBERGABE, patient: patient, art: art, zahn: zahn };
 })(typeof globalThis !== "undefined" ? globalThis : window);

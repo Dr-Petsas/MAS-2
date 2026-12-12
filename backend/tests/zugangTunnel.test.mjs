@@ -164,7 +164,8 @@ test("01-Diktat und Lenas Worksheet: von aussen nur mit Geraet oder echter Anmel
   echt.use(treatmentRouter);
   const s3 = await new Promise((r) => { const s = echt.listen(0, "127.0.0.1", () => r(s)); });
   try {
-    for (const pfad of ["/treatment/befund01-parse", "/treatment/lena-worksheet/laden", "/treatment/lena-worksheet/speichern", "/treatment/lena-worksheet/termine"]) {
+    for (const pfad of ["/treatment/befund01-parse", "/treatment/lena-worksheet/laden", "/treatment/lena-worksheet/speichern", "/treatment/lena-worksheet/termine",
+      "/treatment/lena-worksheet/dokumente", "/treatment/lena-worksheet/zuordnung", "/treatment/lena-worksheet/zuordnung-merken"]) {
       const ruf = async (kopf) => {
         const r = await fetch(`http://127.0.0.1:${s3.address().port}${pfad}`, {
           method: "POST", headers: { "Content-Type": "application/json", ...TUNNEL, ...kopf },

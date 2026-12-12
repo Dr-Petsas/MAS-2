@@ -174,7 +174,9 @@ function isPublic(req) {
   // 01-Diktat und Lenas Worksheet (11.12.2026): gekoppeltes iPad (Geraetekennung) oder Anmeldung, geprueft in der
   // Route (lenaActor). Von aussen ohne beides lehnt die Route ab (req.zugang.geraetNoetig).
   if (req.method === "POST" && (p === "/treatment/befund01-parse" || p === "/treatment/lena-worksheet/laden"
-    || p === "/treatment/lena-worksheet/speichern" || p === "/treatment/lena-worksheet/termine")) return MIT_GERAET;
+    || p === "/treatment/lena-worksheet/speichern" || p === "/treatment/lena-worksheet/termine"
+    || p === "/treatment/lena-worksheet/dokumente" || p === "/treatment/lena-worksheet/zuordnung"
+    || p === "/treatment/lena-worksheet/zuordnung-merken")) return MIT_GERAET;
   // Meldungen der Plattform zum Kontaktverlauf (Cloud Functions, kein Nutzer-Login): beide Pfade pruefen
   // selbst ihren eigenen Schluessel im Kopf X-Service-Token (brain/kontaktVerlaufZugang.js, timing-safe).
   // Die Auskunft (GET /brain/kontakt-verlauf) gehoert nicht dazu.

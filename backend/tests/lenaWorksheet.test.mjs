@@ -4,13 +4,21 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import vm from "node:vm";
 import { readFileSync } from "node:fs";
-import { worksheetBereinigen, worksheetLaden, worksheetSpeichern, worksheetTermine } from "../src/lena/worksheetStore.js";
+import { worksheetBereinigen, worksheetLaden, worksheetSpeichern, worksheetTermine, worksheetDokumente } from "../src/lena/worksheetStore.js";
+import { worksheetZuordnung, worksheetZuordnungMerken } from "../src/lena/worksheetZuordnung.js";
 
 function falscheDb(docs) {
   const ref = (pfad) => ({
     pfad,
+    set: async (d) => { // merge wie Firestore: Felder tief zusammenfuehren
+      const tief = (a, b) => { for (const [x, v] of Object.entries(b)) a[x] = v && typeof v === "object" && !Array.isArray(v) ? tief(a[x] || {}, v) : v; return a; };
+      docs[pfad] = tief(docs[pfad] || {}, structuredClone(d));
+    },
     collection: (n) => ({
       doc: (id) => ref(`${pfad}/${n}/${id}`),
+      get: async () => Object.entries(docs)
+        .filter(([p]) => p.startsWith(`${pfad}/${n}/`) && !p.slice(`${pfad}/${n}/`.length).includes("/"))
+        .map(([p, d]) => ({ id: p.split("/").pop(), data: () => d })),
       where: (feld, _op, wert) => ({
         get: async () => Object.entries(docs)
           .filter(([p, d]) => p.startsWith(`${pfad}/${n}/`) && feld.split(".").reduce((o, t) => o?.[t], d) === wert)
@@ -76,6 +84,51 @@ test("Kalendertermine: nur dieser Patient, ohne abgesagte, geloeschte und alte",
   assert.deepEqual(r.termine.map((x) => [x.id, x.zustand, x.dieser]),
     [["behan1", "behandelt", false], ["verpa1", "verpasst", false], ["heute1", "geplant", true], ["spaet1", "geplant", false]]);
   assert.equal(r.termine[3].arzt, "Dr. A");
+});
+
+test("SignR: nur gueltig Unterschriebenes zaehlt, nur dieser Patient", async () => {
+  const jetzt = Date.parse("2026-12-12T08:00:00Z");
+  const zeit = (t) => ({ toDate: () => new Date(t) });
+  const pdoc = (pid, id, d) => ({ [`clients/c1/locations/l1/patients/${pid}/pdocuments/${id}`]: d });
+  const db = falscheDb({
+    ...termin("a1", { patient: { id: "p1" } }),
+    "clients/c1/locations/l1/pdocuments/v1": { name: "Aufklärung Extraktion" },
+    ...pdoc("p1", "d1", { templateId: "v1", status: "signed", pdfCreatedAt: zeit("2026-12-10T09:00:00Z"), expiresAt: zeit("2027-06-10T09:00:00Z") }),
+    ...pdoc("p1", "d2", { templateId: "v1", status: "signed", pdfCreatedAt: zeit("2025-01-10T09:00:00Z"), expiresAt: zeit("2025-07-10T09:00:00Z") }),
+    ...pdoc("p1", "d3", { templateId: "v1", status: "sent" }),
+    ...pdoc("p1", "d4", { templateId: "v1" }),
+    ...pdoc("p2", "d5", { templateId: "v1", status: "signed", pdfCreatedAt: zeit("2026-12-10T09:00:00Z") }),
+  });
+  const r = await worksheetDokumente(db, k("a1"), jetzt);
+  assert.deepEqual(r.vorlagen, [{ id: "v1", name: "Aufklärung Extraktion" }]);
+  assert.deepEqual(Object.fromEntries(r.dokumente.map((d) => [d.id, d.zustand])),
+    { d1: "unterschrieben", d2: "abgelaufen", d3: "bereitgestellt", d4: "auswahl" });
+});
+
+test("Zuordnung: einmal fragen, merken, Wahl der Praxis gewinnt, Erfundenes faellt weg", async () => {
+  const docs = {
+    "clients/c1/locations/l1/visitMotives/m1": { name: "Kons" },
+    "clients/c1/locations/l1/visitMotives/m2": { name: "OP", documentIds: ["v1"] },
+  };
+  const db = falscheDb(docs);
+  let fragen = 0, antwort = '{"zeilen":[{"zeile":1,"eintrag":1},{"zeile":2,"eintrag":2},{"zeile":3,"eintrag":9}]}';
+  const frage = async () => { fragen += 1; return { ok: true, text: antwort }; };
+  const w = { art: "besuchsgrund", wuensche: [{ key: "fu", text: "Füllung 36" }, { key: "ext", text: "Extraktion 18" }, { key: "slm", text: "Schlaf" }] };
+  const r = await worksheetZuordnung(db, k("a1"), w, { frage });
+  assert.deepEqual([r.zuordnung.fu.id, r.zuordnung.ext.id, r.zuordnung.ext.dokumente, r.zuordnung.slm], ["m1", "m2", ["v1"], undefined]);
+  const nurZwei = { ...w, wuensche: w.wuensche.slice(0, 2) };
+  await worksheetZuordnung(db, k("a1"), nurZwei, { frage });
+  assert.equal(fragen, 1);
+  await worksheetZuordnungMerken(db, k("a1"), { art: "besuchsgrund", key: "fu", id: "m2" });
+  assert.equal((await worksheetZuordnungMerken(db, k("a1"), { art: "besuchsgrund", key: "fu", id: "fremd" })).ok, false);
+  // Neue Liste: Lenas Zuordnung wird neu gefragt, die der Praxis bleibt.
+  docs["clients/c1/locations/l1/visitMotives/m3"] = { name: "Extraktion" };
+  antwort = '{"zeilen":[{"zeile":1,"eintrag":3}]}';
+  const n = await worksheetZuordnung(db, k("a1"), nurZwei, { frage });
+  assert.deepEqual([fragen, n.zuordnung.fu.id, n.zuordnung.ext.id], [2, "m2", "m3"]);
+  // Ausfall des Sprachmodells: nichts behaupten, nichts merken.
+  const leer = await worksheetZuordnung(db, k("a1"), { art: "besuchsgrund", wuensche: [{ key: "kr", text: "Krone" }] }, { frage: async () => ({ ok: false }) });
+  assert.deepEqual(leer, { ok: true, zuordnung: {} });
 });
 
 // ── Bedarf ────────────────────────────────────────────────────────────────

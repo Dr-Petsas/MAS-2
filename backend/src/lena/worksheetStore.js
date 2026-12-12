@@ -111,13 +111,44 @@ export async function worksheetTermine(db, k, jetzt = Date.now()) {
     const ps = Number(a.patientStatus) || 0;
     termine.push({
       id: d.id, start, ende: alsZeit(a.end),
-      motiv: text(a.visitMotive?.name, 120), arzt: text(a.calendar?.name, 120),
+      motiv: text(a.visitMotive?.name, 120), motivId: text(a.visitMotive?.id, 80), arzt: text(a.calendar?.name, 120),
       zustand: ps === 4 ? "verpasst" : ps === 2 ? "behandelt" : "geplant",
       dieser: d.id === k.appointmentId,
     });
   });
   termine.sort((x, y) => x.start.localeCompare(y.start));
   return { ok: true, termine };
+}
+
+/**
+ * SignR am Patienten (12.12.2026), nur lesen: seine Dokumente mit Stand und die
+ * Vorlagen der Praxis. Unterschrieben ist nur, was SignR so fuehrt.
+ */
+export async function worksheetDokumente(db, k, jetzt = Date.now()) {
+  const ort = db.collection("clients").doc(k.clientId).collection("locations").doc(k.locationId);
+  const snap = await ort.collection("appointments").doc(k.appointmentId).get();
+  if (!snap.exists) return { ok: false, error: "appointment_not_found" };
+  const pid = patientVon(snap.data());
+  const [vs, ds] = await Promise.all([
+    ort.collection("pdocuments").get(),
+    pid ? ort.collection("patients").doc(pid).collection("pdocuments").get() : null,
+  ]);
+  const vorlagen = [], dokumente = [];
+  vs.forEach((d) => { const name = text(d.data()?.name, 120); if (name) vorlagen.push({ id: d.id, name }); });
+  ds?.forEach((d) => {
+    const v = d.data() || {};
+    const bis = alsZeit(v.expiresAt);
+    const zustand = { none: "auswahl", sent: "bereitgestellt", signed: "unterschrieben", expired: "abgelaufen" }[v.status || "none"];
+    if (!zustand) return;
+    dokumente.push({
+      id: d.id, vorlage: String(v.templateId || d.id), name: text(v.name, 120),
+      zustand: zustand === "unterschrieben" && bis && Date.parse(bis) < jetzt ? "abgelaufen" : zustand,
+      am: zustand === "unterschrieben" ? alsZeit(v.pdfCreatedAt) : "", bis,
+    });
+  });
+  vorlagen.sort((a, b) => a.name.localeCompare(b.name, "de"));
+  dokumente.sort((a, b) => b.am.localeCompare(a.am));
+  return { ok: true, vorlagen, dokumente };
 }
 
 export async function worksheetLaden(db, k) {
