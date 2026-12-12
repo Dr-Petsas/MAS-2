@@ -31,16 +31,28 @@ async function auswahl(db, k, art) {
   return out.sort((a, b) => a.id.localeCompare(b.id));
 }
 
+// Ein falsches Dokument zur Unterschrift ist schlimmer als keines, deshalb ist
+// die Regel fuer Vorlagen strenger als die fuer Besuchsgruende.
+const REGELN = {
+  besuchsgrund: `- Uebliche Kuerzel: 01 = eingehende Untersuchung, keine Behandlung. Kons = konservierende Behandlung, also Fuellungen. Endo, WKB = Wurzelbehandlung. Ex = Extraktion. Ost = Osteotomie, die operative Entfernung eines Zahns, meist eines Weisheitszahns. ZE = Zahnersatz, auch Teilprothesen. PZR = Zahnreinigung.
+- Gesucht ist der erste Termin der Behandlung: bei Zahnersatz Praeparation oder Abformung, nie das Einsetzen.
+- Nur abklaeren oder ansehen ist eine Untersuchung oder Besprechung, keine Fuellung.`,
+  vorlage: `- Uebliche Kuerzel: PZR = Zahnreinigung. MKV = Mehrkostenvereinbarung, § 28 SGB V regelt sie fuer Fuellungen. Osteotomie = operative Entfernung eines Zahns. WSR = Wurzelspitzenresektion, ein chirurgischer Eingriff und keine Wurzelbehandlung. DSGVO = Datenschutz.
+- Die Vorlage muss genau diesen Eingriff oder diese Vereinbarung betreffen oder allgemein fuer Operationen gelten, wenn es um einen chirurgischen Eingriff geht (auch das Entfernen eines Zahns). Eine Vorlage fuer eine andere Behandlung, Anamnese oder Datenschutz passt nie: dann passt "nein".`,
+};
+
 export function zuordnungPrompt(art, liste, wuensche) {
   return [
     { role: "system", content: `Du ordnest in einer Zahnarztpraxis jeder Zeile genau einen Eintrag der Praxisliste zu: den passenden ${ARTEN[art].was}.
 Regeln:
 - Entscheide nach der fachlichen Bedeutung, nicht nach gleichen Woertern. Abkuerzungen der Praxis sind ueblich.
+${REGELN[art]}
 - Stehen mehrere Behandlungen in einer Zeile, zaehlt die aufwendigste.
 - Gibt es einen speziellen und einen allgemeinen Eintrag, nimm den speziellen. Ein allgemeiner Eintrag ist erlaubt, wenn er die Behandlung einschliesst.
-- Passt kein Eintrag, antworte mit 0. Rate nie.
-Antworte nur mit JSON: {"zeilen":[{"zeile":1,"eintrag":3}]}` },
-    { role: "user", content: `Praxisliste:\n${liste.map((o, i) => `${i + 1}. ${o.name}`).join("\n")}\n\nZeilen:\n${wuensche.map((w, i) => `${i + 1}. ${w.text}`).join("\n")}` },
+Gehe je Zeile so vor: Nimm den Eintrag der Praxisliste, der am naechsten liegt ("naechster_eintrag", woertlich abgeschrieben). Pruefe ihn dann streng: "passt" ist nur "ja", wenn er nach den Regeln wirklich fuer diese Zeile gilt, sonst "nein". In vielen Praxen fehlt ein passender Eintrag, "nein" ist dann richtig.
+Antworte nur mit JSON, eine Angabe fuer jede Zeile:
+{"zeilen":[{"zeile":1,"naechster_eintrag":"...","passt":"ja"}]}` },
+    { role: "user", content: `Praxisliste:\n${liste.map((o) => `- ${o.name}`).join("\n")}\n\nZeilen:\n${wuensche.map((w, i) => `${i + 1}. ${w.text}`).join("\n")}` },
   ];
 }
 
@@ -51,9 +63,12 @@ function lesen(antwort, liste, wuensche) {
   if (!Array.isArray(j?.zeilen)) return null;
   const out = {};
   for (const z of j.zeilen) {
-    const w = wuensche[Number(z?.zeile) - 1], nr = Number(z?.eintrag);
-    // 0 = ausdruecklich nichts Passendes. Eine Nummer ausserhalb der Liste ist keine Antwort.
-    if (w && Number.isInteger(nr) && nr >= 0 && nr <= liste.length) out[w.key] = nr ? liste[nr - 1].id : "";
+    const w = wuensche[Number(z?.zeile) - 1];
+    if (!w) continue;
+    const o = liste.find((x) => x.name === text(z.naechster_eintrag, 120));
+    // "nein" = ausdruecklich nichts Passendes. Was nicht in der Liste steht, gilt nicht.
+    if (z.passt === "nein") out[w.key] = "";
+    else if (z.passt === "ja" && o) out[w.key] = o.id;
   }
   return out;
 }
@@ -78,7 +93,7 @@ export async function worksheetZuordnung(db, k, { art, wuensche }, { frage = cha
   if (offen.length && liste.length && String(process.env.LENA_01_LLM || "1") !== "0") {
     const s = strongLlm();
     const r = await Promise.resolve(frage(zuordnungPrompt(art, liste, offen),
-      { temperature: 0, maxTokens: 400, timeoutMs: 20000, baseUrl: s.base, model: s.model })).catch(() => null);
+      { temperature: 0, maxTokens: 1200, timeoutMs: 20000, baseUrl: s.base, model: s.model })).catch(() => null);
     const neu = r?.ok ? lesen(r.text, liste, offen) : null;
     if (neu && Object.keys(neu).length) {
       const merken = {};

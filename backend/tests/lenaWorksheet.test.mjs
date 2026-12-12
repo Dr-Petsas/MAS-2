@@ -111,7 +111,7 @@ test("Zuordnung: einmal fragen, merken, Wahl der Praxis gewinnt, Erfundenes fael
     "clients/c1/locations/l1/visitMotives/m2": { name: "OP", documentIds: ["v1"] },
   };
   const db = falscheDb(docs);
-  let fragen = 0, antwort = '{"zeilen":[{"zeile":1,"eintrag":1},{"zeile":2,"eintrag":2},{"zeile":3,"eintrag":9}]}';
+  let fragen = 0, antwort = '{"zeilen":[{"zeile":1,"naechster_eintrag":"Kons","passt":"ja"},{"zeile":2,"naechster_eintrag":"OP","passt":"ja"},{"zeile":3,"naechster_eintrag":"Schlafanalyse","passt":"ja"}]}';
   const frage = async () => { fragen += 1; return { ok: true, text: antwort }; };
   const w = { art: "besuchsgrund", wuensche: [{ key: "fu", text: "Füllung 36" }, { key: "ext", text: "Extraktion 18" }, { key: "slm", text: "Schlaf" }] };
   const r = await worksheetZuordnung(db, k("a1"), w, { frage });
@@ -123,7 +123,7 @@ test("Zuordnung: einmal fragen, merken, Wahl der Praxis gewinnt, Erfundenes fael
   assert.equal((await worksheetZuordnungMerken(db, k("a1"), { art: "besuchsgrund", key: "fu", id: "fremd" })).ok, false);
   // Neue Liste: Lenas Zuordnung wird neu gefragt, die der Praxis bleibt.
   docs["clients/c1/locations/l1/visitMotives/m3"] = { name: "Extraktion" };
-  antwort = '{"zeilen":[{"zeile":1,"eintrag":3}]}';
+  antwort = '{"zeilen":[{"zeile":1,"naechster_eintrag":"Extraktion","passt":"ja"}]}';
   const n = await worksheetZuordnung(db, k("a1"), nurZwei, { frage });
   assert.deepEqual([fragen, n.zuordnung.fu.id, n.zuordnung.ext.id], [2, "m2", "m3"]);
   // Ausfall des Sprachmodells: nichts behaupten, nichts merken.
