@@ -175,7 +175,7 @@ function isPublic(req) {
   // Route (lenaActor). Von aussen ohne beides lehnt die Route ab (req.zugang.geraetNoetig).
   if (req.method === "POST" && (p === "/treatment/befund01-parse" || p === "/treatment/lena-worksheet/laden"
     || p === "/treatment/lena-worksheet/speichern" || p === "/treatment/lena-worksheet/termine"
-    || p === "/treatment/lena-worksheet/dokumente" || p === "/treatment/lena-worksheet/plaene" || p === "/treatment/lena-worksheet/zuordnung"
+    || p === "/treatment/lena-worksheet/dokumente" || p === "/treatment/lena-worksheet/plaene" || p === "/treatment/lena-worksheet/hkp-entwurf" || p === "/treatment/lena-worksheet/zuordnung"
     || p === "/treatment/lena-worksheet/zuordnung-merken")) return MIT_GERAET;
   // Meldungen der Plattform zum Kontaktverlauf (Cloud Functions, kein Nutzer-Login): beide Pfade pruefen
   // selbst ihren eigenen Schluessel im Kopf X-Service-Token (brain/kontaktVerlaufZugang.js, timing-safe).

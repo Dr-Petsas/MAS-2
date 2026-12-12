@@ -34,7 +34,7 @@ export function tagAus(v) {
   return Number.isFinite(d.getTime()) ? d.toISOString().slice(0, 10) : "";
 }
 
-async function patientLesen(db, k) {
+export async function patientLesen(db, k) {
   const ort = db.collection("clients").doc(k.clientId).collection("locations").doc(k.locationId);
   const snap = await ort.collection("appointments").doc(k.appointmentId).get();
   if (!snap.exists) return null;
@@ -42,7 +42,7 @@ async function patientLesen(db, k) {
   const pid = String(a.patient?.id || a.patientId || "").trim();
   const d = pid ? await ort.collection("patients").doc(pid).get() : null;
   const p = { ...(a.patient || {}), ...(d?.exists ? d.data() : {}) };
-  return { name: text(`${p.firstName || ""} ${p.lastName || ""}`, 160), vorname: text(p.firstName, 80), nachname: text(p.lastName, 80), geburt: tagAus(p.birthDate) };
+  return { id: pid, akte: p, name: text(`${p.firstName || ""} ${p.lastName || ""}`, 160), vorname: text(p.firstName, 80), nachname: text(p.lastName, 80), geburt: tagAus(p.birthDate) };
 }
 
 async function standardQuellen() {

@@ -32,6 +32,7 @@
   var Dok = g.Lena01Dokumente;
   var Zu = g.Lena01Zuordnung;
   var Plan = g.Lena01Plaene;
+  var Hkp = g.Lena01Hkp;
 
   // ui = nur Anzeige (dieses Fenster); stand = der Plan des Patienten.
   var ui = { cur: "all", view: "befund", mode: "hoeren", vorlage: "", dokFehler: {}, dokLaeuft: "" };
@@ -182,6 +183,8 @@
       sichern(); paint();
     } else if (act === "signr") {
       bereitstellen(v);
+    } else if (act === "hkp") {
+      hkpVorausfuellen();
     } else if (act === "planr" || act === "planr-neu") {
       planrOeffnen(v, act === "planr-neu");
     } else if (act === "vorlage") {
@@ -498,6 +501,23 @@
       paint();
     });
   }
+  /** Lena fuellt den HKP vor: Befund und offener Zahnersatz aus dem Worksheet. */
+  function hkpVorausfuellen() {
+    var d = Weg.dokumente(posten()).filter(function (x) { return x.id === "hkp"; })[0];
+    if (!d) return;
+    delete ui.dokFehler.hkp;
+    Hkp.waehlen({ posten: posten().filter(offen), teeth: raw(), befundAm: stand.befundAm, seit: d.seit,
+      planr: Kal.kannBuchen ? function (id) {
+        if (!id) return planrOeffnen("hkp", true);
+        Plan.oeffnen({ modul: "hkp", nummer: id }).then(function (r) {
+          if (!r.ok) { ui.dokFehler.hkp = "PlanR ließ sich nicht öffnen. Der Entwurf ist angelegt, bitte über Sophie öffnen."; paint(); }
+        });
+      } : null,
+      angelegt: function (r) {
+        if (Speicher.demo) Plan.demoPlan("hkp", "Heil- und Kostenplan", r.versorgungText, "wartet_auf_freigabe", "wartet auf Freigabe");
+        Plan.laden().then(paint);
+      } });
+  }
   function planText(x) {
     var p = x.plan, geld = p.betrag ? (p.modul === "hkp" ? "Eigenanteil " : "") + p.betrag.toLocaleString("de-DE", { style: "currency", currency: "EUR" }) : "";
     return [p.bezeichnung || (p.modul === "hkp" ? "" : p.titel), x.art === "aelter" ? "älter als diese Planung, vom " + tag(Kal.iso(p.am)) : "", x.art === "genehmigt" && p.genehmigtAm ? "" : p.statusText, geld,
@@ -518,7 +538,9 @@
         : ohne ? d.hint : bald ? "Planer in PlanR noch nicht verfügbar" : "noch kein Plan in PlanR" + (d.planr.hinweis ? " · " + d.planr.hinweis : "");
       html = haken("dok", d.id, am, d.title, (am ? "von Hand abgehakt am " + tag(am) + (p ? " · " : "") : "") + (am && !p ? "" : sub));
       if (p) html += knopf("planr", "Öffnen", x.art === "da" ? "ws-mini" : "ws-leise");
-      if (!am && !ohne && !bald && (x.art === "fehlt" || x.art === "aelter")) html += knopf("planr-neu", "In PlanR anlegen", "ws-mini");
+      if (!am && !ohne && !bald && (x.art === "fehlt" || x.art === "aelter")) {
+        html += d.id === "hkp" ? '<button type="button" class="ws-mini" data-ws="hkp" data-v="hkp">Von Lena vorausfüllen</button>' : knopf("planr-neu", "In PlanR anlegen", "ws-mini");
+      }
     }
     html = '<div class="ws-zeile">' + html + "</div>";
     if (ui.dokFehler[d.id]) html += '<p class="ws-df' + (Speicher.demo ? " info" : "") + '" role="alert">' + esc(ui.dokFehler[d.id]) + "</p>";
@@ -704,7 +726,6 @@
       stand.befundAm = iso(war);
       stand.posten.pzr.erledigt = iso(war);
       Dok.liste = [{ id: "demodok", vorlage: "demo-pzr", name: "", zustand: "unterschrieben", am: war.toISOString(), bis: "" }];
-      Plan.demoPlan("hkp", "Heil- und Kostenplan", "Brücke 24 bis 26", "wartet_auf_freigabe", "wartet auf Freigabe");
       stand.fertig[1] = iso(war);
       Kal.liste = [
         Kal.demoTermin(war, "Prophylaxe", "Prophylaxe (Beispiel)", 60),

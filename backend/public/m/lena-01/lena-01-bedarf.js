@@ -381,6 +381,15 @@
     gaps: function (teeth) {
       return [].concat(gapRuns(OK, teeth), gapRuns(UK, teeth));
     },
+    /** Zu einer Luecke: brauchbare Zaehne des Kiefers und die beiden Nachbarn (0 = keiner). */
+    nachbarn: function (teeth, fdis) {
+      var row = OK.indexOf(fdis[0]) >= 0 ? OK : UK;
+      var i = fdis.map(function (f) { return row.indexOf(f); }).sort(function (a, b) { return a - b; });
+      var da = row.filter(function (f) { return fdis.indexOf(f) < 0 && present(teeth, f); });
+      return { kiefer: row === OK ? "OK" : "UK", zaehne: da,
+        davor: da.filter(function (f) { return row.indexOf(f) < i[0]; }), danach: da.filter(function (f) { return row.indexOf(f) > i[i.length - 1]; }),
+        von: nachbar(row, i[0], -1, teeth), bis: nachbar(row, i[i.length - 1], 1, teeth) };
+    },
     konsFromTeeth: konsFromTeeth,
     zeFromGaps: zeFromGaps,
   };

@@ -137,9 +137,9 @@ html.ws-on body.ws-ohne-befund #skinSwitch { display: none !important; }
 #wsWeg .ws-kal { margin-left: auto; display: flex; align-items: center; gap: 10px; text-align: right; }
 #wsWeg .ws-kal b { display: block; font-size: 13.5px; white-space: nowrap; }
 #wsWeg .ws-kal small { display: block; font-size: 12.5px; color: #42515c; }
-#wsWeg .ws-leise { appearance: none; border: 0; background: none; color: #42515c; text-decoration: underline; font: 600 12.5px system-ui, sans-serif; padding: 6px 4px; cursor: pointer; }
+:is(#wsWeg, #wsHkp) .ws-leise { appearance: none; border: 0; background: none; color: #42515c; text-decoration: underline; font: 600 12.5px system-ui, sans-serif; padding: 6px 4px; cursor: pointer; }
 #wsWeg .ws-z.weg { background: #a33429; color: #fff; }
-html.ws-on #wsTermin input[type="date"], html.ws-on #wsTermin select { border: 1px solid #c1ced2; border-radius: 8px; background: #fff; padding: 5px 8px; font: 13px system-ui, sans-serif; color: var(--text); }
+html.ws-on :is(#wsTermin, #wsHkp) input[type="date"], html.ws-on :is(#wsTermin, #wsHkp) select { border: 1px solid #c1ced2; border-radius: 8px; background: #fff; padding: 5px 8px; font: 13px system-ui, sans-serif; color: var(--text); }
 #wsWeg .ws-z { font-size: 12.5px; font-weight: 700; border-radius: 999px; padding: 2px 10px; background: #fff; color: #8a4b08; white-space: nowrap; }
 #wsWeg .ws-z.da { color: #23616e; }
 #wsWeg .ws-z.ok { background: var(--ziel); color: #fff; }
@@ -201,41 +201,41 @@ html.ws-on #wsTermin input[type="date"], html.ws-on #wsTermin select { border: 1
 #wsWeg .ws-pt .ws-btn { margin-top: 8px; }
 
 /* Termin waehlen */
-#wsTermin {
+:is(#wsTermin, #wsHkp) {
   width: min(680px, calc(100vw - 32px)); max-height: calc(100vh - 32px); padding: 0; border: 0; border-radius: 16px; overflow: hidden;
   color: #1f2a30; font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; box-shadow: 0 18px 60px rgba(20, 40, 45, .35);
 }
-#wsTermin[open] { display: flex; flex-direction: column; }
-#wsTermin::backdrop { background: rgba(25, 45, 50, .45); }
-#wsTermin > * { padding-left: 22px; padding-right: 22px; }
-#wsTermin header { padding-top: 18px; }
-#wsTermin h2 { margin: 0; font-size: 20px; }
-#wsTermin header p { margin: 2px 0 0; color: #5d6a72; }
-#wsTermin h3 { margin: 0 0 4px; font-size: 14px; }
-#wsTermin .frei { margin-top: 14px; padding-top: 10px; padding-bottom: 10px; background: #eff5f6; max-height: 150px; overflow-y: auto; flex: none; }
-#wsTermin .frei > div { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 5px 0; }
-#wsTermin .frei small, #wsTermin footer small { display: block; font-size: 12.5px; color: #42515c; }
-#wsTermin .wahl { display: grid; grid-template-columns: 1.3fr 1.1fr auto; gap: 12px; margin-top: 14px; }
-#wsTermin .wahl label { font-size: 12.5px; font-weight: 600; color: #42515c; min-width: 0; }
-#wsTermin .wahl select, #wsTermin .wahl input { display: block; width: 100%; box-sizing: border-box; height: 38px; margin-top: 3px; }
-#wsTermin .zeiten { margin-top: 12px; padding-bottom: 12px; overflow-y: auto; min-height: 160px; flex: 1 1 auto; }
-#wsTermin .tagzeile { display: grid; grid-template-columns: 124px 1fr; gap: 10px; padding: 9px 0; border-top: 1px solid #edf1f2; }
-#wsTermin .tagzeile b { padding-top: 6px; font-size: 13.5px; }
-#wsTermin .tagzeile span { display: flex; flex-wrap: wrap; gap: 6px; }
-#wsTermin .tagzeile button { appearance: none; border: 1px solid #b9cdd2; background: #fff; border-radius: 8px; padding: 7px 12px; font: 600 13.5px system-ui, sans-serif; color: #23616e; cursor: pointer; }
-#wsTermin .tagzeile button:hover { background: #eff5f6; }
-#wsTermin .tagzeile button[aria-pressed="true"] { background: #2a7585; border-color: #2a7585; color: #fff; }
-#wsTermin .leer { color: #5d6a72; margin: 18px 0; }
-#wsTermin > p.leer { margin: 18px 0; }
-#wsTermin .fehler { margin: 0; padding-top: 8px; padding-bottom: 8px; background: #fbeceb; color: #8f2a21; font-weight: 600; }
-#wsTermin .ok { margin: 20px 22px 4px; padding: 16px 18px; border-radius: 12px; background: #e6f4ea; }
-#wsTermin .ok b { display: block; font-size: 17px; color: #1f6a3c; }
-#wsTermin footer { display: flex; align-items: center; justify-content: flex-end; gap: 10px; padding-top: 12px; padding-bottom: 16px; border-top: 1px solid #edf1f2; flex: none; }
-#wsTermin .ok + footer { border-top: 0; }
-#wsTermin footer > span { margin-right: auto; }
-#wsTermin footer .ws-btn { white-space: nowrap; }
-#wsTermin .ws-btn:disabled { opacity: .45; cursor: default; }
-@media (max-width: 620px) { #wsTermin .wahl { grid-template-columns: 1fr; } #wsTermin footer { flex-wrap: wrap; } }
+:is(#wsTermin, #wsHkp)[open] { display: flex; flex-direction: column; }
+:is(#wsTermin, #wsHkp)::backdrop { background: rgba(25, 45, 50, .45); }
+:is(#wsTermin, #wsHkp) > * { padding-left: 22px; padding-right: 22px; }
+:is(#wsTermin, #wsHkp) header { padding-top: 18px; }
+:is(#wsTermin, #wsHkp) h2 { margin: 0; font-size: 20px; }
+:is(#wsTermin, #wsHkp) header p { margin: 2px 0 0; color: #5d6a72; }
+:is(#wsTermin, #wsHkp) h3 { margin: 0 0 4px; font-size: 14px; }
+:is(#wsTermin, #wsHkp) .frei { margin-top: 14px; padding-top: 10px; padding-bottom: 10px; background: #eff5f6; max-height: 150px; overflow-y: auto; flex: none; }
+:is(#wsTermin, #wsHkp) .frei > div { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 5px 0; }
+:is(#wsTermin, #wsHkp) .frei small, :is(#wsTermin, #wsHkp) footer small { display: block; font-size: 12.5px; color: #42515c; }
+:is(#wsTermin, #wsHkp) .wahl { display: grid; grid-template-columns: 1.3fr 1.1fr auto; gap: 12px; margin-top: 14px; }
+:is(#wsTermin, #wsHkp) .wahl label { font-size: 12.5px; font-weight: 600; color: #42515c; min-width: 0; }
+:is(#wsTermin, #wsHkp) .wahl select, :is(#wsTermin, #wsHkp) .wahl input { display: block; width: 100%; box-sizing: border-box; height: 38px; margin-top: 3px; }
+:is(#wsTermin, #wsHkp) .zeiten { margin-top: 12px; padding-bottom: 12px; overflow-y: auto; min-height: 160px; flex: 1 1 auto; }
+:is(#wsTermin, #wsHkp) .tagzeile { display: grid; grid-template-columns: 124px 1fr; gap: 10px; padding: 9px 0; border-top: 1px solid #edf1f2; }
+:is(#wsTermin, #wsHkp) .tagzeile b { padding-top: 6px; font-size: 13.5px; }
+:is(#wsTermin, #wsHkp) .tagzeile span { display: flex; flex-wrap: wrap; gap: 6px; }
+:is(#wsTermin, #wsHkp) .tagzeile button { appearance: none; border: 1px solid #b9cdd2; background: #fff; border-radius: 8px; padding: 7px 12px; font: 600 13.5px system-ui, sans-serif; color: #23616e; cursor: pointer; }
+:is(#wsTermin, #wsHkp) .tagzeile button:hover { background: #eff5f6; }
+:is(#wsTermin, #wsHkp) .tagzeile button[aria-pressed="true"] { background: #2a7585; border-color: #2a7585; color: #fff; }
+:is(#wsTermin, #wsHkp) .leer { color: #5d6a72; margin: 18px 0; }
+:is(#wsTermin, #wsHkp) > p.leer { margin: 18px 0; }
+:is(#wsTermin, #wsHkp) .fehler { margin: 0; padding-top: 8px; padding-bottom: 8px; background: #fbeceb; color: #8f2a21; font-weight: 600; }
+:is(#wsTermin, #wsHkp) .ok { margin: 20px 22px 4px; padding: 16px 18px; border-radius: 12px; background: #e6f4ea; }
+:is(#wsTermin, #wsHkp) .ok b { display: block; font-size: 17px; color: #1f6a3c; }
+:is(#wsTermin, #wsHkp) footer { display: flex; align-items: center; justify-content: flex-end; gap: 10px; padding-top: 12px; padding-bottom: 16px; border-top: 1px solid #edf1f2; flex: none; }
+:is(#wsTermin, #wsHkp) .ok + footer { border-top: 0; }
+:is(#wsTermin, #wsHkp) footer > span { margin-right: auto; }
+:is(#wsTermin, #wsHkp) footer .ws-btn { white-space: nowrap; }
+:is(#wsTermin, #wsHkp) .ws-btn:disabled { opacity: .45; cursor: default; }
+@media (max-width: 620px) { :is(#wsTermin, #wsHkp) .wahl { grid-template-columns: 1fr; } :is(#wsTermin, #wsHkp) footer { flex-wrap: wrap; } }
 
 @media (max-width: 1180px) {
   html.ws-on body.ws .half-schema .schema-row { grid-template-columns: minmax(0, 1fr) 270px; grid-template-areas: "stage plan"; }
@@ -247,3 +247,20 @@ html.ws-on #wsTermin input[type="date"], html.ws-on #wsTermin select { border: 1
   #wsWeg .ws-cols, #wsWeg .ws-pat { grid-template-columns: minmax(0, 1fr); }
   #wsWeg .ws-goalrows { grid-template-columns: 1fr 1fr; }
 }
+
+/* HKP vorausfuellen */
+#wsHkp { width: min(560px, calc(100vw - 32px)); }
+#wsHkp .plan, #wsHkp .an { overflow-y: auto; flex: 1 1 auto; padding-top: 6px; padding-bottom: 14px; }
+#wsHkp .pz { padding: 12px 0; border-top: 1px solid #edf1f2; }
+#wsHkp .pz > b { font-size: 15px; }
+#wsHkp .pz small { display: block; margin-top: 4px; font-size: 12.5px; color: #42515c; }
+#wsHkp .pf { display: flex; gap: 12px; margin-top: 6px; }
+#wsHkp .pf label { font-size: 12.5px; font-weight: 600; color: #42515c; }
+#wsHkp .pf select { display: block; height: 38px; min-width: 110px; margin-top: 3px; }
+#wsHkp .zz { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+#wsHkp .zz button { appearance: none; min-width: 42px; border: 1px solid #b9cdd2; background: #fff; border-radius: 8px; padding: 8px 10px; font: 600 13.5px system-ui, sans-serif; color: #23616e; cursor: pointer; }
+#wsHkp .zz button[aria-pressed="true"] { background: #2a7585; border-color: #2a7585; color: #fff; }
+#wsHkp .an ul { margin: 6px 0 0; padding-left: 18px; }
+#wsHkp .an li { margin: 4px 0; color: #42515c; }
+#wsHkp header { display: block; padding-bottom: 12px; }
+#wsHkp .pz:first-child { border-top: 0; }
