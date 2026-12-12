@@ -264,3 +264,21 @@ html.ws-on :is(#wsTermin, #wsHkp) input[type="date"], html.ws-on :is(#wsTermin, 
 #wsHkp .an li { margin: 4px 0; color: #42515c; }
 #wsHkp header { display: block; padding-bottom: 12px; }
 #wsHkp .pz:first-child { border-top: 0; }
+
+/* Info-Videos aus ClonR */
+#wsWeg .ws-video { display: flex; align-items: center; gap: 12px; padding: 8px 14px; border-top: 1px solid #edf1f2; color: #42515c; font-size: 13px; }
+#wsWeg .ws-video span { flex: 1; }
+#wsWeg .ws-video img { width: 64px; height: 36px; object-fit: cover; border-radius: 6px; background: #eef4f5; }
+#wsWeg .ph-st li .ws-mini { margin-top: 8px; }
+#wsVideo { width: min(960px, calc(100vw - 32px)); max-height: calc(100vh - 32px); padding: 0; border: 0; border-radius: 16px; overflow: hidden; color: #1f2a30; font: 14px/1.45 system-ui, sans-serif; }
+#wsVideo::backdrop { background: rgba(25, 45, 50, .6); }
+#wsVideo header { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 18px; }
+#wsVideo h2 { margin: 0; font-size: 19px; }
+#wsVideo video { display: block; width: 100%; max-height: calc(100vh - 190px); background: #000; }
+#wsVideo [hidden] { display: none; }
+#wsVideo .platz { aspect-ratio: 16 / 9; max-height: calc(100vh - 190px); width: 100%; display: grid; place-content: center; gap: 6px; text-align: center; background: #eff5f6; color: #42515c; }
+#wsVideo .platz b { font-size: 18px; color: #23616e; }
+#wsVideo .fehler { margin: 0; padding: 22px 18px; background: #fbeceb; color: #8f2a21; }
+#wsVideo .spr { display: flex; flex-wrap: wrap; gap: 6px; padding: 12px 18px; }
+#wsVideo .spr button { appearance: none; border: 1px solid #b9cdd2; background: #fff; border-radius: 8px; padding: 7px 12px; font: 600 13.5px system-ui, sans-serif; color: #23616e; cursor: pointer; }
+#wsVideo .spr button[aria-pressed="true"] { background: #2a7585; border-color: #2a7585; color: #fff; }

@@ -33,6 +33,7 @@
   var Zu = g.Lena01Zuordnung;
   var Plan = g.Lena01Plaene;
   var Hkp = g.Lena01Hkp;
+  var Vid = g.Lena01Videos;
 
   // ui = nur Anzeige (dieses Fenster); stand = der Plan des Patienten.
   var ui = { cur: "all", view: "befund", mode: "hoeren", vorlage: "", dokFehler: {}, dokLaeuft: "" };
@@ -183,6 +184,9 @@
       sichern(); paint();
     } else if (act === "signr") {
       bereitstellen(v);
+    } else if (act === "video") {
+      var f = videoVon(v);
+      if (f && f.fassungen.length) Vid.zeigen(f.name, f);
     } else if (act === "hkp") {
       hkpVorausfuellen();
     } else if (act === "planr" || act === "planr-neu") {
@@ -434,7 +438,29 @@
         return '<div class="ws-zeile">' + haken("erledigt", p.id, p.erledigt, p.title, p.erledigt ? "erledigt am " + tag(p.erledigt) : p.hint) +
           (offen(p) ? '<button type="button" class="ws-x" data-ws="raus" data-v="' + esc(p.id) + '" aria-label="' + esc(p.title) +
             ' aus dem Worksheet nehmen">×</button>' : "") + "</div>";
-      }).join("") + "</section>";
+      }).join("") + (alle ? "" : videoZeile(x.key)) + "</section>";
+  }
+
+  // ── Info-Videos aus ClonR ───────────────────────────────────────────────
+  /** Video zum Besuchsgrund eines Termins. Vorrang: Behandler dieses Termins, dann der, bei dem der Patient gerade ist. */
+  function videoVon(key) {
+    var x = Weg.termine(posten()).filter(function (t) { return t.key === key; })[0];
+    var z = x && Zu.finde("besuchsgrund", Weg.wunsch(x).key), t = x && kalTermin(key).t;
+    var motiv = (t && t.motivId) || (z && z.id);
+    if (!motiv) return null;
+    var hier = Kal.liste.filter(function (y) { return y.dieser; })[0];
+    var v = Vid.finde(motiv, [t && t.kalenderId, hier && hier.kalenderId]);
+    return v && { motiv: motiv, name: (t && t.motivId && t.motiv) || (z && z.name) || x.title, fassungen: v.fassungen };
+  }
+  function videoKnopf(key, v) {
+    return '<button type="button" class="ws-mini" data-ws="video" data-v="' + esc(key) + '" aria-label="' + esc("Video ansehen: " + v.name) + '">▶ Video ansehen</button>';
+  }
+  function videoZeile(key) {
+    var v = videoVon(key);
+    if (!v) return "";
+    var f = v.fassungen[0];
+    return '<div class="ws-video">' + (f && f.bild ? '<img src="' + esc(f.bild) + '" alt="">' : "") + "<span>" + (f ? "Info-Video „" : "Noch kein Info-Video in ClonR für „") + esc(v.name) + "“</span>" +
+      (f ? videoKnopf(key, v) : "") + "</div>";
   }
 
   // ── Dokumente aus SignR ─────────────────────────────────────────────────
@@ -467,7 +493,13 @@
   }
   function zuordnen(ps) {
     Promise.all([
-      Zu.hole("besuchsgrund", Weg.termine(ps).filter(function (t) { return t.posten.some(offen); }).map(Weg.wunsch)),
+      // Erst der Besuchsgrund, daran haengt das Video.
+      Zu.hole("besuchsgrund", Weg.termine(ps).filter(function (t) { return t.posten.some(offen); }).map(Weg.wunsch)).then(function () {
+        return Vid.hole(Weg.termine(ps).filter(function (t) { return t.posten.some(offen); }).map(function (t) {
+          var z = Zu.finde("besuchsgrund", Weg.wunsch(t).key), k = kalTermin(t.key).t;
+          return (k && k.motivId) || (z && z.id);
+        }));
+      }),
       Zu.hole("vorlage", Weg.dokumente(ps).filter(function (d) { return d.signr; }).map(function (d) { return { key: d.id, text: d.signr }; })),
     ]).then(nachzeichnen);
   }
@@ -649,14 +681,18 @@
 
   // ── Patient ─────────────────────────────────────────────────────────────
   function paintPatient() {
-    var ps = posten(), jetzt = laufend(), er = erledigtVon(ps), rest = ps.length - er;
+    var ps = posten(), jetzt = laufend(), er = erledigtVon(ps), rest = ps.length - er, gezeigt = {};
+    zuordnen(postenVon(jetzt));
     var stufen = SECTIONS.filter(function (s) { return postenVon(s.n).length; }).map(function (s) {
       var eig = postenVon(s.n), ok = !eig.some(offen);
       var schritte = s.n !== jetzt ? "" : "<ul>" + Weg.termine(eig).map(function (t) {
         var tOk = !t.posten.some(offen), d = kalTermin(t.key).t;
-        return Weg.patient(t).map(function (x) {
+        // Dasselbe Video nur einmal, auch wenn es zu mehreren Terminen gehoert.
+        var v = tOk ? null : videoVon(t.key), zeigeVideo = v && v.fassungen.length && !gezeigt[v.motiv];
+        if (zeigeVideo) gezeigt[v.motiv] = true;
+        return Weg.patient(t).map(function (x, i) {
           return '<li class="' + (tOk ? "ok" : "") + '"><b>' + esc(x.title) + (x.zaehne > 1 ? " an " + x.zaehne + " Zähnen" : "") + "</b><span>" + esc(x.text) +
-            "</span><em>" + (tOk ? "Erledigt" : d && d.zustand !== "verpasst" ? "Ihr Termin: " + Kal.tag(d.start) + ", " + Kal.uhr(d.start) + " Uhr" : "Termin folgt") + "</em></li>";
+            "</span><em>" + (tOk ? "Erledigt" : d && d.zustand !== "verpasst" ? "Ihr Termin: " + Kal.tag(d.start) + ", " + Kal.uhr(d.start) + " Uhr" : "Termin folgt") + "</em>" + (zeigeVideo && !i ? videoKnopf(t.key, v) : "") + "</li>";
         }).join("");
       }).join("") + "</ul>";
       return '<div class="ph-st' + (ok ? " ok" : s.n === jetzt ? " jetzt" : "") + '" style="--c:' + s.color + '"><b>' + esc(s.name) + "</b><small>" +
@@ -764,7 +800,7 @@
     if (ui.view === "befund") return;
     var a = document.activeElement, drin = weg.contains(a) ? a : null;
     if (drin && drin.tagName === "SELECT") return;
-    var neu = JSON.stringify([Kal.liste, Kal.fehler, Kal.geladen, Kal.kannBuchen, Dok.liste, Dok.vorlagen, Dok.fehler, Plan.liste, Plan.fehler, Plan.geladen, Plan.planr, dokumente(posten()), ui.cur, ui.view]);
+    var neu = JSON.stringify([Kal.liste, Kal.fehler, Kal.geladen, Kal.kannBuchen, Dok.liste, Dok.vorlagen, Dok.fehler, Plan.liste, Plan.fehler, Plan.geladen, Plan.planr, dokumente(posten()), Weg.termine(posten()).map(function (t) { return videoVon(t.key); }), ui.cur, ui.view]);
     if (neu === gemalt) return;
     gemalt = neu;
     var act = drin && (drin.getAttribute("data-ws") || drin.getAttribute("data-wsc")), v = drin && drin.getAttribute("data-v");

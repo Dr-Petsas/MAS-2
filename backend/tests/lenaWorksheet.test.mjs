@@ -6,6 +6,7 @@ import vm from "node:vm";
 import { readFileSync } from "node:fs";
 import { worksheetBereinigen, worksheetLaden, worksheetSpeichern, worksheetTermine, worksheetDokumente } from "../src/lena/worksheetStore.js";
 import { worksheetPlaene } from "../src/lena/worksheetPlaene.js";
+import { worksheetVideos } from "../src/lena/worksheetVideos.js";
 import { worksheetZuordnung, worksheetZuordnungMerken } from "../src/lena/worksheetZuordnung.js";
 
 function falscheDb(docs) {
@@ -153,6 +154,23 @@ test("Plaene aus PlanR: nur dieser Patient, Geburtsdatum entscheidet bei gleiche
   const aus = await worksheetPlaene(db, k("a1"), { ...quellen, planr: async () => ({ ok: false, status: 0, meldung: "PlanR ist gerade nicht erreichbar." }) });
   assert.deepEqual([aus.planr, aus.plaene.length], ["fehler", 2]);
   assert.equal((await worksheetPlaene(db, k("a1"), { ...quellen, planr: async () => ({ ok: false, status: 404 }) })).planr, "fehlt");
+});
+
+test("Videos: nur was am Besuchsgrund haengt, je Behandler, fertig und nicht geloescht", async () => {
+  const v = (groupId, language, mehr = {}) => ({ groupId, language, status: "finished", isDeleted: false, videoUrl: `https://x/${groupId}-${language}.mp4`, thumbnailUrl: "", createdAt: "2026-12-01T00:00:00Z", ...mehr });
+  const m = "clients/c1/locations/l1/visitMotives", c = "clients/c1/clonRVideos";
+  const db = falscheDb({
+    [`${m}/m1`]: { name: "Füllung", landingPage: { videoGroups: [{ calendarId: "k1", videoGroupId: "g1" }, { calendarId: "k2", videoGroupId: "external" }, { calendarId: "k3", videoGroupId: "weg" }, { calendarId: "", videoGroupId: "g1" }],
+      externalVideoUrls: [{ calendarId: "", videoUrl: "https://x/extern.mp4" }] } },
+    [`${m}/m2`]: { name: "PZR" },
+    [`${c}/1`]: v("g1", "tr"), [`${c}/2`]: v("g1", "de", { videoUrl: "https://x/alt.mp4" }), [`${c}/3`]: v("g1", "de", { createdAt: "2026-12-05T00:00:00Z" }),
+    [`${c}/4`]: v("g1", "en", { isDeleted: true }), [`${c}/5`]: v("g1", "pl", { status: "inprogress" }), [`${c}/6`]: v("g1", "ru", { videoUrl: "javascript:alert(1)" }), [`${c}/7`]: v("g2", "de"),
+  });
+  const r = await worksheetVideos(db, k("a1"), { motive: ["m1", "m2", "gibtsnicht", "../x"] });
+  assert.deepEqual(r.videos, { m1: [
+    { kalenderId: "k1", fassungen: [{ sprache: "de", url: "https://x/g1-de.mp4", bild: "" }, { sprache: "tr", url: "https://x/g1-tr.mp4", bild: "" }] },
+    { kalenderId: "k2", fassungen: [{ sprache: "de", url: "https://x/extern.mp4", bild: "" }] },
+  ], m2: [], gibtsnicht: [] });
 });
 
 // ── Bedarf ────────────────────────────────────────────────────────────────

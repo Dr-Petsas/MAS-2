@@ -111,7 +111,7 @@ export async function worksheetTermine(db, k, jetzt = Date.now()) {
     const ps = Number(a.patientStatus) || 0;
     termine.push({
       id: d.id, start, ende: alsZeit(a.end),
-      motiv: text(a.visitMotive?.name, 120), motivId: text(a.visitMotive?.id, 80), arzt: text(a.calendar?.name, 120),
+      motiv: text(a.visitMotive?.name, 120), motivId: text(a.visitMotive?.id, 80), arzt: text(a.calendar?.name, 120), kalenderId: text(a.calendar?.id, 80),
       zustand: ps === 4 ? "verpasst" : ps === 2 ? "behandelt" : "geplant",
       dieser: d.id === k.appointmentId,
     });
