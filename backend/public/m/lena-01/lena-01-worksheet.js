@@ -187,6 +187,11 @@
     } else if (act === "raus") {
       delete stand.posten[v];
       sichern(); paint();
+    } else if (act === "auf") {
+      ui.auf = ui.auf === v ? "" : v;
+      paint();
+      var kopf = weg.querySelector('[data-ws="auf"][data-v="' + v + '"]');
+      if (kopf) kopf.focus({ preventScroll: true });
     } else if (act === "termin") {
       Kal.waehlen(auftrag(v));
     } else if (act === "loesen") {
@@ -244,6 +249,7 @@
   }
 
   function select(v, tab) {
+    if (ui.cur !== v) ui.auf = "";
     ui.cur = v;
     if (v === 5 && ui.view === "befund") ui.view = "weg";
     if (g.Lena01Ask) Lena01Ask.stop();
@@ -353,7 +359,7 @@
   function paintSug() {
     var list = proposals(ui.cur), top = sug.scrollTop;
     var neu = list.some(function (p) { return !stand.posten[p.id] && !gruppeBelegt(p); });
-    var html = '<div class="ws-sh"><span>Lena schlägt vor</span>' +
+    var html = '<div class="ws-sh"><span>Behandlungsbedarf</span>' +
       (neu ? '<button type="button" data-ws="alle">Alle übernehmen</button>' : "") + "</div>";
     SECTIONS.forEach(function (s) {
       var l = list.filter(function (p) { return p.sec === s.n; })
@@ -435,21 +441,38 @@
     if (t.zustand === "verpasst") return ["weg", "nicht erschienen", t];
     return ["da", t.zustand === "behandelt" ? "war da" : "Termin steht", t];
   }
-  function terminKarte(x) {
-    var alle = !x.posten.some(offen), st = terminStatus(x, alle), t = st[2];
+  /** Dokumente zu einem Termin, mit dem Stand aus der Gesamtliste (strengere Frist, keine Vorlage doppelt). */
+  function dokumenteZu(x) {
+    var alle = dokumente(posten()), schon = {};
+    return dokumente(x.posten).map(function (d) {
+      return alle.filter(function (a) { return a.id === d.id; })[0] ||
+        alle.filter(function (a) { return d.s && d.s.vorlage && a.s && a.s.vorlage === d.s.vorlage; })[0] || d;
+    }).filter(function (d) { var neu = !schon[d.id]; schon[d.id] = true; return neu; });
+  }
+  /** Eine Zeile Behandlungsbedarf. Termin, Dokumente und Video erst auf Klick (Michael 12.12.2026: nicht erschlagen). */
+  function bedarfZeile(x) {
+    var alle = !x.posten.some(offen), st = terminStatus(x, alle), t = st[2], auf = ui.auf === x.key;
     var knopf = function (act, text, klasse) {
       return '<button type="button" class="' + klasse + '" data-ws="' + act + '" data-v="' + esc(x.key) + '" aria-label="' + esc(text + ": " + x.title) + '">' + text + "</button>";
     };
-    return '<section class="ws-termin' + (alle ? " fertig" : "") + '" style="--c:' + sectionByN(x.sec).color + '"><header><b>' + esc(x.title) +
-      '</b><span class="ws-z ' + st[0] + '">' + st[1] + '</span><span class="ws-kal">' +
-      (t ? "<span><b>" + Kal.tag(t.start) + ", " + Kal.uhr(t.start) + " Uhr</b><small>" + esc([t.motiv, t.arzt].filter(Boolean).join(" · ")) + "</small></span>" : "") +
-      (alle ? "" : !stand.termine[x.key] || st[0] === "weg" ? knopf("termin", "Termin wählen", "ws-mini") : t && t.zustand === "geplant" ? knopf("loesen", "Lösen", "ws-leise") : "") +
-      "</span></header>" +
-      x.posten.map(function (p) {
+    var namen = x.posten.map(function (p) { return p.title; }).join(", ");
+    var html = '<section class="ws-bd' + (auf ? " auf" : "") + '"><button type="button" class="ws-bk" data-ws="auf" data-v="' + esc(x.key) + '" aria-expanded="' + auf + '">' +
+      "<span><b>" + esc(x.title) + "</b>" + (namen !== x.title ? "<small>" + esc(namen) + "</small>" : "") + "</span>" +
+      '<em class="' + st[0] + '">' + (!alle && t && t.zustand === "geplant" ? Kal.tag(t.start) : st[1]) + "</em></button>";
+    if (!auf) return html + "</section>";
+    html += '<div class="ws-bi">' + x.posten.map(function (p) {
         return '<div class="ws-zeile">' + haken("erledigt", p.id, p.erledigt, p.title, p.erledigt ? "erledigt am " + tag(p.erledigt) : p.hint) +
           (offen(p) ? '<button type="button" class="ws-x" data-ws="raus" data-v="' + esc(p.id) + '" aria-label="' + esc(p.title) +
             ' aus dem Worksheet nehmen">×</button>' : "") + "</div>";
-      }).join("") + (alle ? "" : videoZeile(x.key)) + "</section>";
+      }).join("") +
+      '<h4>Termin</h4><div class="ws-zeile ws-kal"><span>' +
+      (t ? "<b>" + Kal.tag(t.start) + ", " + Kal.uhr(t.start) + " Uhr</b><small>" + esc([t.motiv, t.arzt].filter(Boolean).join(" · ")) + "</small>" : esc(st[1])) + "</span>" +
+      (alle ? "" : !stand.termine[x.key] || st[0] === "weg" ? knopf("termin", "Termin wählen", "ws-mini") : t && t.zustand === "geplant" ? knopf("loesen", "Lösen", "ws-leise") : "") + "</div>";
+    var docs = dokumenteZu(x);
+    if (docs.length) html += "<h4>Dokumente</h4>" + docs.map(dokZeile).join("");
+    var video = alle ? "" : videoZeile(x.key);
+    if (video) html += "<h4>Info-Video</h4>" + video;
+    return html + "</div></section>";
   }
 
   // ── Info-Videos aus ClonR ───────────────────────────────────────────────
@@ -654,62 +677,40 @@
     };
     Lena01.snapshot().teeth.forEach(function (t) { (t.ids || []).forEach(function (id) { dazu(id, t.fdi); }); });
     Object.keys(Lena01.mundMarks()).forEach(function (id) { dazu(id, 0); });
-    // Die 01 zeigt immer alle Zaehne, also erklaert die Legende auch, was aus anderen Stufen eingezeichnet ist.
+    // Die 01 zeigt immer alle Zaehne, also erklaert die Legende auch, was aus anderen Stufen eingezeichnet ist: danach und blasser.
     sonst = Object.keys(zaehne).filter(function (id) { return hier.indexOf(id) < 0 && zaehne[id].length; });
     // Eigene Verlaufs-Namen: die gleichen Symbole stehen ausgeblendet in der Befund-Legende, von dort kaeme keine Farbe.
     var symbol = function (id) { return PerioLegend.iconSvg(art[id].icon).replace(/(id="|url\(#)/g, "$1ws-" + id + "-"); };
-    var legende = function (titel, ids, klasse) {
-      return '<div class="ws-leg ' + klasse + '"><h4>' + titel + "</h4>" + (ids.length ? "<ul>" + ids.map(function (id) {
-        return '<li><i aria-hidden="true">' + symbol(id) + "</i><span>" + esc(art[id].label) +
-          (zaehne[id].length ? "<b>" + zaehne[id].join(", ") + "</b>" : "") + "</span></li>";
-      }).join("") + "</ul>" : "<p>keine eingetragen</p>") + "</div>";
-    };
+    var legende = hier.concat(sonst).map(function (id) {
+      return '<li class="' + (hier.indexOf(id) < 0 ? "sonst" : "") + '"><i aria-hidden="true">' + symbol(id) + "</i><span>" + esc(art[id].label) +
+        (zaehne[id].length ? "<b>" + zaehne[id].join(", ") + "</b>" : "") + "</span></li>";
+    }).join("");
     var taschen = s && s.n === 2 && !schematisch() ? '<p class="ws-tasche"><b>Taschentiefe in mm</b><span>1–3</span><span class="m">4–5</span><span class="h">ab 6</span></p>' : "";
     return '<section class="ws-box ws-box01"><header><h3>01' + (stand.befundAm ? " vom " + tag(stand.befundAm) : "") + "</h3>" +
       '<div class="ws-skin" role="group" aria-label="Darstellung der 01">' + knoepfe("skin", [["grafik", "Grafisch"], ["schema", "Schematisch"]], schematisch() ? "schema" : "grafik") + "</div>" +
       (s || ui.cur === "all" ? '<button type="button" class="ws-leise" data-ws="view" data-v="befund">Befund bearbeiten</button>' : "") + "</header>" +
       '<div class="ws-01"></div>' +
-      taschen + legende(s ? "Legende · Befunde dieser Stufe" : "Legende", hier, "") + (sonst.length ? legende("Außerdem in der 01", sonst, "sonst") : "") + "</section>";
+      taschen + '<div class="ws-leg">' + (legende ? "<ul>" + legende + "</ul>" : "<p>Noch kein Befund eingetragen.</p>") + "</div></section>";
   }
 
+  /** Jeder Abschnitt gleich: links die 01 mit Legende und Befund, rechts der Behandlungsbedarf. Mehr nicht (Michael 12.12.2026). */
   function paintWeg() {
-    var s = sectionByN(ui.cur), zielSicht = ui.cur === 5;
-    var html = '<div class="ws-wh" style="--c:' + (zielSicht ? GOAL.color : s ? s.color : "#1f2a30") + '"><h2>' +
-      (zielSicht ? "5 · " + GOAL.name : s ? s.n + " · " + esc(s.name) : "Alle Stufen") + '</h2><span class="ws-kz">' + kennzahl() + "</span>" +
-      (s ? '<button type="button" class="ws-btn ghost" data-ws="sec" data-v="' + (s.n + 1) + '">Weiter: ' + (s.n + 1) + " · " +
-        esc((sectionByN(s.n + 1) || GOAL).name) + "</button>" : "") + "</div>";
-    if (zielSicht) { wegMalen(html + zielInhalt()); return; }
-
-    var ps = postenVon(ui.cur);
-    zuordnen(ps);
-    var rest = proposals(ui.cur).filter(function (p) { return !stand.posten[p.id] && !gruppeBelegt(p); });
-    var t = Weg.termine(ps), letzte = 0;
-    var termine = t.map(function (x) {
-      var kopf = ui.cur === "all" && x.sec !== letzte ? stufenTitel(sectionByN(x.sec)) : "";
-      letzte = x.sec;
-      return kopf + terminKarte(x);
-    }).join("") || '<div class="ws-leer"><b>Noch nichts übernommen</b><span>' +
-      (rest.length ? "Lena hat aus der 01 " + rest.length + (rest.length === 1 ? " Vorschlag." : " Vorschläge.") : "Für diese Stufe gibt es keinen Vorschlag.") + "</span><p>" +
-      (rest.length ? '<button type="button" class="ws-btn" data-ws="alle">Alle übernehmen</button>' : "") +
-      '<button type="button" class="ws-btn ghost" data-ws="view" data-v="befund">Zum Befund</button></p></div>';
-
-    var docs = dokumente(ps).map(dokZeile).join("") || '<p class="ws-empty">Nichts vorzubereiten.</p>';
-    var seite = box("Dokumente", docs);
-    if (s) {
-      var sb = Object.keys(Lena01.mundMarks()).some(function (k) { return /^sb_/.test(k); });
-      seite += box("Nebenbei für " + (s.n < 4 ? "Stufe " + (s.n + 1) : "den Recall"), Weg.UEBERGABE[s.n].map(function (u) {
-        var k = s.n + "-" + u[0], am = stand.uebergabe[k];
-        if (u[0] === "sb" && sb) return '<div class="ws-hk on auto"><span>' + esc(u[1]) + "<small>schon im Reiter SLM beantwortet</small></span></div>";
-        return haken("ueb", k, am, u[1], am ? "erledigt am " + tag(am) : "");
-      }).join(""));
+    var s = sectionByN(ui.cur), zielSicht = ui.cur === 5, rechts;
+    if (zielSicht) rechts = zielInhalt();
+    else {
+      zuordnen(postenVon(ui.cur));
+      var rest = proposals(ui.cur).filter(function (p) { return !stand.posten[p.id] && !gruppeBelegt(p); });
+      rechts = SECTIONS.filter(function (x) { return !s || x === s; }).map(function (x) {
+        var zeilen = Weg.termine(postenVon(x.n)).map(bedarfZeile).join("") + rest.filter(function (p) { return p.sec === x.n; }).map(function (p) {
+          return '<div class="ws-bd neu"><span><b>' + esc(p.title) + "</b>" + (p.hint ? "<small>" + esc(p.hint) + "</small>" : "") + '</span><button type="button" class="ws-mini" data-ws="take" data-v="' +
+            esc(p.id) + '" aria-label="' + esc(p.title) + ' übernehmen">Übernehmen</button></div>';
+        }).join("");
+        return zeilen && (s ? "" : stufenTitel(x)) + zeilen;
+      }).join("") || '<p class="ws-empty">' + (s ? "Aus dem Befund ergibt sich für diese Stufe kein Vorschlag." : "Noch kein Behandlungsbedarf. Er entsteht aus dem Befund.") + "</p>";
     }
-    if (rest.length && t.length) {
-      seite += box("Noch nicht übernommen", rest.map(function (p) {
-        return '<div class="ws-zeile"><span class="ws-off">' + esc(p.title) + '</span><button type="button" class="ws-mini" data-ws="take" data-v="' +
-          esc(p.id) + '" aria-label="' + esc(p.title) + ' übernehmen">Übernehmen</button></div>';
-      }).join(""));
-    }
-    wegMalen(html + '<div class="ws-cols"><div class="ws-c1"><h3>Termine in dieser Reihenfolge</h3>' + termine + '</div><div class="ws-c2">' + box01(s) + seite + "</div></div>");
+    wegMalen('<div class="ws-zwei" style="--c:' + (zielSicht ? GOAL.color : s ? s.color : "#2a7585") + '">' + box01(s) +
+      '<section class="ws-bedarf"><h3>' + (zielSicht ? GOAL.name : "Behandlungsbedarf") + "</h3>" + rechts +
+      (!s && stand.befundAm ? '<p class="ws-kz">' + kennzahl() + "</p>" : "") + "</section></div>");
   }
 
   // Michaels Kennzahl: Tage vom Befund bis zur HKP-Zusage. Nur echte Daten.
@@ -723,17 +724,12 @@
   }
   function zielInhalt() {
     var ps = posten(), durch = ps.length && !ps.some(offen);
-    return '<div class="ws-goalbig"><b>' + (durch ? "Geschafft. Ab jetzt gesund bleiben." : GOAL.sub) + "</b><span>" +
-      (durch ? "Alle übernommenen Behandlungen sind erledigt." : "Die Nachsorge beginnt, wenn die Stufen davor erledigt sind.") +
-      '</span></div>' + box01(null) + '<div class="ws-goalrows">' + SECTIONS.map(function (s) {
-        var eig = postenVon(s.n);
-        return '<button type="button" data-ws="sec" data-v="' + s.n + '" style="--c:' + s.color + '"><b>' + s.n + " · " + esc(s.name) + "</b><span>" +
-          (eig.length ? erledigtVon(eig) + " von " + eig.length + " erledigt" : stand.fertig[s.n] ? "nichts übernommen" : "01 offen") + "</span></button>";
-      }).join("") + "</div>" + box("Nachsorge", [["recall", "Recall-Abstand festgelegt"], ["upt", "UPT-Termine nach Zahnfleischbehandlung"],
-        ["schiene", "Schienenkontrolle"]].map(function (u) {
+    return '<p class="ws-ziel-t"><b>' + (durch ? "Geschafft. Ab jetzt gesund bleiben." : GOAL.sub) + "</b>" +
+      (durch ? "Alle übernommenen Behandlungen sind erledigt." : "Die Nachsorge beginnt, wenn die Stufen davor erledigt sind.") + "</p>" +
+      [["recall", "Recall-Abstand festgelegt"], ["upt", "UPT-Termine nach Zahnfleischbehandlung"], ["schiene", "Schienenkontrolle"]].map(function (u) {
         var k = "5-" + u[0], am = stand.uebergabe[k];
         return haken("ueb", k, am, u[1], am ? "seit " + tag(am) : "");
-      }).join(""));
+      }).join("");
   }
 
   // ── Patient ─────────────────────────────────────────────────────────────
