@@ -313,8 +313,19 @@ html.ws-on #schemaStage .zs-row-layer[data-layer="befund"] .zs-cell.has-mark { b
 #wsWeg .ws-01 #schemaStage .zs-num.is-sel, #wsWeg .ws-01 #schemaStage .zs-num.is-named { outline: 0; box-shadow: none; background: #fff; border-color: #c1ced2; }
 #wsWeg .ws-01 #schemaStage .zs-cell.is-sel { outline: 0; }
 #wsWeg .ws-01 #schemaStage .zs-fdi { color: var(--text); }
-html.ws-on .zs-kurz, #wsWeg .ws-bef { display: flex; flex-wrap: wrap; gap: 2px 14px; margin: 8px 0 6px; font-size: 13px; color: #42515c; }
-#wsWeg .ws-bef { border-top: 1px solid #edf1f2; padding-top: 6px; }
+html.ws-on .zs-kurz { display: flex; flex-wrap: wrap; gap: 2px 14px; margin: 8px 0 6px; font-size: 13px; color: #42515c; }
+#wsWeg .ws-leg { border-top: 1px solid #edf1f2; padding: 8px 0 6px; }
+#wsWeg .ws-tasche { display: flex; align-items: center; gap: 8px; margin: 8px 0; font-size: 13px; color: #42515c; }
+#wsWeg .ws-tasche span { border: 1px solid #c5cdd6; background: #eef1f4; color: #42515c; border-radius: 999px; padding: 1px 9px; font-weight: 700; }
+#wsWeg .ws-tasche .m { border-color: #d4a017; background: #fff3d6; color: #7a4d00; }
+#wsWeg .ws-tasche .h { border-color: #c43121; background: #ffe4e0; color: #9a1f2e; }
+#wsWeg .ws-leg h4 { margin: 0 0 6px; font-size: 12.5px; color: var(--grau); }
+#wsWeg .ws-leg p { margin: 0; font-size: 13px; color: var(--grau); }
+#wsWeg .ws-leg ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)); gap: 6px; }
+#wsWeg .ws-leg li { display: flex; align-items: center; gap: 8px; min-width: 0; font-size: 13px; line-height: 1.25; color: var(--text); }
+#wsWeg .ws-leg li i { flex: none; width: 30px; height: 30px; border-radius: 8px; background: #eef2f3; display: grid; place-items: center; }
+#wsWeg .ws-leg li svg { width: 24px; height: 24px; display: block; }
+#wsWeg .ws-leg li b { display: block; color: #8a4b08; }
 html.ws-on .zs-kurz { font-family: system-ui, sans-serif; }
 #wsWeg .ws-cols { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
 #wsWeg .ws-goalbig + .ws-box01 { margin-top: 12px; }

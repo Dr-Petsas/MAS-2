@@ -641,25 +641,35 @@
   function schematisch() { return document.body.classList.contains("skin-schema"); }
   /** Die 01 im Abschnitt: dieselbe Grafik bzw. dasselbe Schema wie im Befund, hier nur zum Ansehen. */
   function box01(s) {
-    var tabOf = PerioLegend.FINDING_TAB, label = {}, zaehne = {}, reihe = [];
-    Object.keys(PerioLegend.LEGENDS).forEach(function (t) { (PerioLegend.LEGENDS[t] || []).forEach(function (it) { label[it.id] = label[it.id] || it.label; }); });
+    var tabOf = PerioLegend.FINDING_TAB, art = {}, zaehne = {}, hier = [], sonst = [];
+    Object.keys(PerioLegend.LEGENDS).forEach(function (t) { (PerioLegend.LEGENDS[t] || []).forEach(function (it) { art[it.id] = art[it.id] || it; }); });
     // Zur Stufe gehoert auch der Befund, aus dem ihre Behandlung kommt (Brücke 25: Zahn fehlt 25).
     var geplant = s ? postenVon(s.n).map(function (p) { return p.id; }).join(" ").match(/\d{2}/g) || [] : [];
     var dazu = function (id, zahn) {
       var tab = id === "paro" ? "Par" : tabOf[id];
-      if (!label[id] || (s && s.tabs.indexOf(tab) < 0 && geplant.indexOf(String(zahn)) < 0)) return;
-      if (!zaehne[id]) { zaehne[id] = []; reihe.push(id); }
+      if (!art[id]) return;
+      if (!zaehne[id]) zaehne[id] = [];
+      if ((!s || s.tabs.indexOf(tab) >= 0 || geplant.indexOf(String(zahn)) >= 0) && hier.indexOf(id) < 0) hier.push(id);
       if (zahn && zaehne[id].indexOf(zahn) < 0) zaehne[id].push(zahn);
     };
     Lena01.snapshot().teeth.forEach(function (t) { (t.ids || []).forEach(function (id) { dazu(id, t.fdi); }); });
     Object.keys(Lena01.mundMarks()).forEach(function (id) { dazu(id, 0); });
+    // Die 01 zeigt immer alle Zaehne, also erklaert die Legende auch, was aus anderen Stufen eingezeichnet ist.
+    sonst = Object.keys(zaehne).filter(function (id) { return hier.indexOf(id) < 0 && zaehne[id].length; });
+    // Eigene Verlaufs-Namen: die gleichen Symbole stehen ausgeblendet in der Befund-Legende, von dort kaeme keine Farbe.
+    var symbol = function (id) { return PerioLegend.iconSvg(art[id].icon).replace(/(id="|url\(#)/g, "$1ws-" + id + "-"); };
+    var legende = function (titel, ids, klasse) {
+      return '<div class="ws-leg ' + klasse + '"><h4>' + titel + "</h4>" + (ids.length ? "<ul>" + ids.map(function (id) {
+        return '<li><i aria-hidden="true">' + symbol(id) + "</i><span>" + esc(art[id].label) +
+          (zaehne[id].length ? "<b>" + zaehne[id].join(", ") + "</b>" : "") + "</span></li>";
+      }).join("") + "</ul>" : "<p>keine eingetragen</p>") + "</div>";
+    };
+    var taschen = s && s.n === 2 && !schematisch() ? '<p class="ws-tasche"><b>Taschentiefe in mm</b><span>1–3</span><span class="m">4–5</span><span class="h">ab 6</span></p>' : "";
     return '<section class="ws-box ws-box01"><header><h3>01' + (stand.befundAm ? " vom " + tag(stand.befundAm) : "") + "</h3>" +
       '<div class="ws-skin" role="group" aria-label="Darstellung der 01">' + knoepfe("skin", [["grafik", "Grafisch"], ["schema", "Schematisch"]], schematisch() ? "schema" : "grafik") + "</div>" +
       (s || ui.cur === "all" ? '<button type="button" class="ws-leise" data-ws="view" data-v="befund">Befund bearbeiten</button>' : "") + "</header>" +
       '<div class="ws-01"></div>' +
-      '<p class="ws-bef"><b>' + (s ? "Befunde dieser Stufe" : "Alle Befunde") + ":</b> " + (reihe.length ? reihe.map(function (id) {
-        return "<span>" + esc(label[id]) + (zaehne[id].length ? " <b>" + zaehne[id].join(", ") + "</b>" : "") + "</span>";
-      }).join("") : "keine eingetragen") + "</p></section>";
+      taschen + legende(s ? "Legende · Befunde dieser Stufe" : "Legende", hier, "") + (sonst.length ? legende("Außerdem in der 01", sonst, "sonst") : "") + "</section>";
   }
 
   function paintWeg() {
