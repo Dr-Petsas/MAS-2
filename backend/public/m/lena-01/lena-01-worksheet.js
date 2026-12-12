@@ -139,6 +139,10 @@
     heim01.appendChild(sug);
     skin.querySelector('[data-skin="grafik"]').textContent = "Grafisch";
     skin.querySelector('[data-skin="schema"]').textContent = "Schematisch";
+    // Grafisch oder schematisch: bleibt an diesem Arbeitsplatz so, wie zuletzt gewaehlt (Michael 12.12.2026).
+    var merk = "lena01.darstellung";
+    try { if (localStorage.getItem(merk) === "schema") skin.querySelector('[data-skin="schema"]').click(); } catch (_) {}
+    skin.addEventListener("click", function () { try { localStorage.setItem(merk, schematisch() ? "schema" : "grafik"); } catch (_) {} });
     slm = el("div", "wsSlm");
     slm.hidden = true;
     document.querySelector(".half-schema .stage-wrap").appendChild(slm);
