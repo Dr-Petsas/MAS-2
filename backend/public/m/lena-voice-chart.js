@@ -861,6 +861,7 @@
     badge,
     summaryLines,
     renderSchemaHtml,
+    usedLegendKeys,
     markKeyOf,
     legendHtml,
     toggleLegendOpen,

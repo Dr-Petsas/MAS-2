@@ -280,3 +280,43 @@ html.ws-on :is(#wsTermin, #wsHkp) input[type="date"], html.ws-on :is(#wsTermin, 
 #wsVideo .spr { display: flex; flex-wrap: wrap; gap: 6px; padding: 12px 18px; }
 #wsVideo .spr button { appearance: none; border: 1px solid #b9cdd2; background: #fff; border-radius: 8px; padding: 7px 12px; font: 600 13.5px system-ui, sans-serif; color: #23616e; cursor: pointer; }
 #wsVideo .spr button[aria-pressed="true"] { background: #2a7585; border-color: #2a7585; color: #fff; }
+
+/* Schema in der Befund-Ansicht: ohne Lupe, dafuer lesbar gross */
+html.ws-on body.ws.skin-schema .half-schema .schema-row { grid-template-columns: minmax(0, 1fr) 320px; grid-template-areas: "stage plan"; }
+html.ws-on #schemaStage { padding: 0; }
+html.ws-on #schemaStage .zs-schema { gap: 14px; }
+html.ws-on #schemaStage .zs-block { border-color: var(--linie); background: #fff; padding: 8px; }
+html.ws-on #schemaStage .zs-block-h { font-size: 12px; color: var(--grau); }
+html.ws-on #schemaStage .zs-row { grid-template-columns: 20px minmax(0, 1fr); margin-bottom: 4px; }
+html.ws-on #schemaStage .zs-row-lab { font-size: 12px; color: var(--grau); }
+html.ws-on #schemaStage .zs-arch { gap: 3px; }
+html.ws-on #schemaStage .zs-cell { min-height: 46px; font-size: 14px; border-color: #d5dfe2; background: #f5f9f9; }
+html.ws-on #schemaStage .zs-row-nums .zs-cell { min-height: 30px; background: #fff; border-color: #c1ced2; }
+html.ws-on #schemaStage .zs-fdi { font-size: 13px; color: var(--text); }
+html.ws-on #schemaStage .zs-row-layer[data-layer="befund"] .zs-cell.has-mark { background: #fff3d6; border-color: #d4a017; color: #6b4a00; }
+
+/* Die 01 in jedem Abschnitt des Worksheets: ansehen, nicht bearbeiten */
+#wsWeg .ws-box01 header { padding: 0; border: 0; background: none; min-height: 0; display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+#wsWeg .ws-box01 h3 { margin: 0; }
+#wsWeg .ws-skin { display: inline-flex; border: 1px solid #c9d4d8; border-radius: 9px; overflow: hidden; }
+#wsWeg .ws-skin button { appearance: none; border: 0; background: #fff; color: var(--grau); padding: 6px 13px; font: 700 13px system-ui, sans-serif; cursor: pointer; }
+#wsWeg .ws-skin button[aria-pressed="true"] { background: #2a7585; color: #fff; }
+#wsWeg .ws-box01 header .ws-leise { margin-left: auto; }
+#wsWeg .ws-01 { pointer-events: none; }
+#wsWeg .ws-01 .stage-wrap { box-shadow: none; border-radius: 0; }
+#wsWeg .ws-01 :is(.selout, .flab-find) { display: none; }
+#wsWeg .ws-01 .flab { fill: #42515c; font-size: 24px; }
+#wsWeg .ws-goalbig + .ws-box01 .ws-01 { max-width: 900px; margin: 0 auto; }
+#wsWeg .ws-01 #schemaStage .zs-block { border: 0; padding: 4px 0; }
+#wsWeg .ws-01 #schemaStage .zs-cell { min-height: 38px; font-size: 12.5px; }
+#wsWeg .ws-01 #schemaStage .zs-row-nums .zs-cell { min-height: 26px; }
+#wsWeg .ws-01 #schemaStage .zs-num.is-sel, #wsWeg .ws-01 #schemaStage .zs-num.is-named { outline: 0; box-shadow: none; background: #fff; border-color: #c1ced2; }
+#wsWeg .ws-01 #schemaStage .zs-cell.is-sel { outline: 0; }
+#wsWeg .ws-01 #schemaStage .zs-fdi { color: var(--text); }
+html.ws-on .zs-kurz, #wsWeg .ws-bef { display: flex; flex-wrap: wrap; gap: 2px 14px; margin: 8px 0 6px; font-size: 13px; color: #42515c; }
+#wsWeg .ws-bef { border-top: 1px solid #edf1f2; padding-top: 6px; }
+html.ws-on .zs-kurz { font-family: system-ui, sans-serif; }
+#wsWeg .ws-cols { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+#wsWeg .ws-goalbig + .ws-box01 { margin-top: 12px; }
+@media (max-width: 1180px) { html.ws-on body.ws.skin-schema .half-schema .schema-row { grid-template-columns: minmax(0, 1fr) 270px; } }
+@media (max-width: 860px) { #wsWeg .ws-cols { grid-template-columns: minmax(0, 1fr); } }

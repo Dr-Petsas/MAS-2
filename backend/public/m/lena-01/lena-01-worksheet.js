@@ -107,7 +107,7 @@
   }
 
   // ── Grundgeruest ────────────────────────────────────────────────────────
-  var nav, head, askBox, sug, slm, weg, viewSw, statusEl;
+  var nav, head, askBox, sug, slm, weg, viewSw, statusEl, stage01, schema01, heim01;
   function el(tagName, id) { var e = document.createElement(tagName); e.id = id; return e; }
   function build() {
     document.body.classList.add("ws");
@@ -133,7 +133,12 @@
     left.insertBefore(askBox, left.firstChild);
     left.insertBefore(head, askBox);
     sug = el("aside", "wsSug");
-    document.querySelector(".half-schema .schema-row").appendChild(sug);
+    heim01 = document.querySelector(".half-schema .schema-row");
+    stage01 = heim01.querySelector(".stage-wrap");
+    schema01 = document.getElementById("schemaStage");
+    heim01.appendChild(sug);
+    skin.querySelector('[data-skin="grafik"]').textContent = "Grafisch";
+    skin.querySelector('[data-skin="schema"]').textContent = "Schematisch";
     slm = el("div", "wsSlm");
     slm.hidden = true;
     document.querySelector(".half-schema .stage-wrap").appendChild(slm);
@@ -152,6 +157,7 @@
     if (act === "sec") select(v === "all" ? "all" : Number(v));
     else if (act === "tab") { ui.view = "befund"; select(sectionOfTab(v).n, v); }
     else if (act === "view") { ui.view = v; select(v === "befund" && ui.cur === 5 ? "all" : ui.cur); }
+    else if (act === "skin") { document.querySelector('#skinSwitch [data-skin="' + v + '"]').click(); paint(); weg.querySelector('[data-ws="skin"][data-v="' + v + '"]').focus(); }
     else if (act === "mode") {
       ui.mode = v;
       if (v === "interview") startInterview(); else if (g.Lena01Ask) Lena01Ask.stop();
@@ -253,7 +259,8 @@
     paintView();
     paintNav();
     weg.hidden = ui.view === "befund";
-    if (ui.view === "befund") { paintHead(); paintAsk(); paintSug(); paintSlm(); }
+    if (ui.view !== "befund") { c.remove("ws-slm"); slm.hidden = true; }
+    if (ui.view === "befund") { nachHause(); paintHead(); paintAsk(); paintSug(); paintSlm(); }
     else if (ui.view === "weg") paintWeg();
     else paintPatient();
   }
@@ -615,13 +622,49 @@
     return html;
   }
 
+  /** Malt die Flaeche neu; die echte 01 wird dafuer kurz nach Hause geholt und danach in ihren Platz gesetzt. */
+  function wegMalen(html) {
+    nachHause();
+    weg.innerHTML = html;
+    var platz = weg.querySelector(".ws-01");
+    if (platz) { platz.appendChild(stage01); platz.appendChild(schema01); }
+  }
+  function nachHause() {
+    if (!weg.contains(stage01)) return;
+    heim01.insertBefore(stage01, sug);
+    heim01.insertBefore(schema01, sug);
+  }
+  function schematisch() { return document.body.classList.contains("skin-schema"); }
+  /** Die 01 im Abschnitt: dieselbe Grafik bzw. dasselbe Schema wie im Befund, hier nur zum Ansehen. */
+  function box01(s) {
+    var tabOf = PerioLegend.FINDING_TAB, label = {}, zaehne = {}, reihe = [];
+    Object.keys(PerioLegend.LEGENDS).forEach(function (t) { (PerioLegend.LEGENDS[t] || []).forEach(function (it) { label[it.id] = label[it.id] || it.label; }); });
+    // Zur Stufe gehoert auch der Befund, aus dem ihre Behandlung kommt (Brücke 25: Zahn fehlt 25).
+    var geplant = s ? postenVon(s.n).map(function (p) { return p.id; }).join(" ").match(/\d{2}/g) || [] : [];
+    var dazu = function (id, zahn) {
+      var tab = id === "paro" ? "Par" : tabOf[id];
+      if (!label[id] || (s && s.tabs.indexOf(tab) < 0 && geplant.indexOf(String(zahn)) < 0)) return;
+      if (!zaehne[id]) { zaehne[id] = []; reihe.push(id); }
+      if (zahn && zaehne[id].indexOf(zahn) < 0) zaehne[id].push(zahn);
+    };
+    Lena01.snapshot().teeth.forEach(function (t) { (t.ids || []).forEach(function (id) { dazu(id, t.fdi); }); });
+    Object.keys(Lena01.mundMarks()).forEach(function (id) { dazu(id, 0); });
+    return '<section class="ws-box ws-box01"><header><h3>01' + (stand.befundAm ? " vom " + tag(stand.befundAm) : "") + "</h3>" +
+      '<div class="ws-skin" role="group" aria-label="Darstellung der 01">' + knoepfe("skin", [["grafik", "Grafisch"], ["schema", "Schematisch"]], schematisch() ? "schema" : "grafik") + "</div>" +
+      (s || ui.cur === "all" ? '<button type="button" class="ws-leise" data-ws="view" data-v="befund">Befund bearbeiten</button>' : "") + "</header>" +
+      '<div class="ws-01"></div>' +
+      '<p class="ws-bef"><b>' + (s ? "Befunde dieser Stufe" : "Alle Befunde") + ":</b> " + (reihe.length ? reihe.map(function (id) {
+        return "<span>" + esc(label[id]) + (zaehne[id].length ? " <b>" + zaehne[id].join(", ") + "</b>" : "") + "</span>";
+      }).join("") : "keine eingetragen") + "</p></section>";
+  }
+
   function paintWeg() {
     var s = sectionByN(ui.cur), zielSicht = ui.cur === 5;
     var html = '<div class="ws-wh" style="--c:' + (zielSicht ? GOAL.color : s ? s.color : "#1f2a30") + '"><h2>' +
       (zielSicht ? "5 · " + GOAL.name : s ? s.n + " · " + esc(s.name) : "Alle Stufen") + '</h2><span class="ws-kz">' + kennzahl() + "</span>" +
       (s ? '<button type="button" class="ws-btn ghost" data-ws="sec" data-v="' + (s.n + 1) + '">Weiter: ' + (s.n + 1) + " · " +
         esc((sectionByN(s.n + 1) || GOAL).name) + "</button>" : "") + "</div>";
-    if (zielSicht) { weg.innerHTML = html + zielInhalt(); return; }
+    if (zielSicht) { wegMalen(html + zielInhalt()); return; }
 
     var ps = postenVon(ui.cur);
     zuordnen(ps);
@@ -652,7 +695,7 @@
           esc(p.id) + '" aria-label="' + esc(p.title) + ' übernehmen">Übernehmen</button></div>';
       }).join(""));
     }
-    weg.innerHTML = html + '<div class="ws-cols"><div class="ws-c1"><h3>Termine in dieser Reihenfolge</h3>' + termine + '</div><div class="ws-c2">' + seite + "</div></div>";
+    wegMalen(html + '<div class="ws-cols"><div class="ws-c1"><h3>Termine in dieser Reihenfolge</h3>' + termine + '</div><div class="ws-c2">' + box01(s) + seite + "</div></div>");
   }
 
   // Michaels Kennzahl: Tage vom Befund bis zur HKP-Zusage. Nur echte Daten.
@@ -668,7 +711,7 @@
     var ps = posten(), durch = ps.length && !ps.some(offen);
     return '<div class="ws-goalbig"><b>' + (durch ? "Geschafft. Ab jetzt gesund bleiben." : GOAL.sub) + "</b><span>" +
       (durch ? "Alle übernommenen Behandlungen sind erledigt." : "Die Nachsorge beginnt, wenn die Stufen davor erledigt sind.") +
-      '</span></div><div class="ws-goalrows">' + SECTIONS.map(function (s) {
+      '</span></div>' + box01(null) + '<div class="ws-goalrows">' + SECTIONS.map(function (s) {
         var eig = postenVon(s.n);
         return '<button type="button" data-ws="sec" data-v="' + s.n + '" style="--c:' + s.color + '"><b>' + s.n + " · " + esc(s.name) + "</b><span>" +
           (eig.length ? erledigtVon(eig) + " von " + eig.length + " erledigt" : stand.fertig[s.n] ? "nichts übernommen" : "01 offen") + "</span></button>";
@@ -698,13 +741,13 @@
       return '<div class="ph-st' + (ok ? " ok" : s.n === jetzt ? " jetzt" : "") + '" style="--c:' + s.color + '"><b>' + esc(s.name) + "</b><small>" +
         (ok ? "geschafft" : s.n === jetzt ? "läuft gerade" : "kommt danach") + "</small>" + schritte + "</div>";
     }).join("");
-    weg.innerHTML = '<div class="ws-pat"><div class="ws-ph"><div class="ph-hd"><small>Ihr Behandlungsweg</small><b>' +
+    wegMalen('<div class="ws-pat"><div class="ws-ph"><div class="ph-hd"><small>Ihr Behandlungsweg</small><b>' +
       (!ps.length ? "Ihr Plan entsteht gerade" : !rest ? "Geschafft!" : "Noch " + rest + (rest === 1 ? " Behandlung" : " Behandlungen")) +
       '</b><span class="bar"><i style="width:' + (ps.length ? Math.round(100 * er / ps.length) : 0) + '%"></i></span></div><div class="ph-b">' + stufen +
       '<div class="ph-st ziel' + (ps.length && !rest ? " ok" : "") + '" style="--c:' + GOAL.color + '"><b>' + GOAL.name + "</b><small>" + GOAL.sub + "</small></div></div></div>" +
       '<div class="ws-pt"><h2>So sieht es der Patient</h2><p>Nur was Sie übernommen haben, in einfachen Worten und ohne Kosten. Die laufende Stufe steht im Detail, die nächsten nur mit Namen.</p>' +
       "<p>Das ist eine Vorschau. Es wird nichts an den Patienten geschickt.</p>" +
-      '<button type="button" class="ws-btn ghost" data-ws="view" data-v="weg">Zurück zum Worksheet</button></div></div>';
+      '<button type="button" class="ws-btn ghost" data-ws="view" data-v="weg">Zurück zum Worksheet</button></div></div>');
   }
 
   // ── Takt: Aenderungen an der 01 (Diktat, Klick) nachziehen ─────────────

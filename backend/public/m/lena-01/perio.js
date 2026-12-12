@@ -3853,6 +3853,15 @@
     return chart;
   }
 
+  /** Worksheet: unter dem Schema nur die Kuerzel erklaeren, die gerade vorkommen. */
+  function schemaKuerzel() {
+    const VC = window.LenaVoiceChart, K = window.LenaZahnstatusKatalog;
+    if (!VC.usedLegendKeys || !K || !K.legendEntries) return "";
+    const used = VC.usedLegendKeys(chartFrom01());
+    const l = K.legendEntries().filter((e) => used.has(e.code));
+    return l.length ? '<p class="zs-kurz">' + l.map((e) => "<span><b>" + e.code + "</b> " + e.label + "</span>").join("") + "</p>" : "";
+  }
+
   function paintSchemaStage() {
     const host = document.getElementById("schemaStage");
     if (!host) return;
@@ -3862,7 +3871,7 @@
       ? VC.renderSchemaHtml(chartFrom01(), selected, named, { hideTherapy: true, hideLegend: true })
       : "";
     if (styled) {
-      host.innerHTML = styled;
+      host.innerHTML = styled + (document.documentElement.classList.contains("ws-on") ? schemaKuerzel() : "");
     } else {
       const lbl = findingLabelMap01();
       const cell = (fdi) => {
