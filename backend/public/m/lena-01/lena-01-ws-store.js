@@ -27,10 +27,11 @@
   }
 
   // ── Anmelde-Token aus der Web-App ───────────────────────────────────────
-  var token = "", tokenZeit = 0, warten = [];
+  var token = "", tokenZeit = 0, warten = [], eltern = "";
   g.addEventListener("message", function (e) {
     if (e.source !== g.parent || !e.data || e.data.type !== "lena-token") return;
     token = String(e.data.token || "");
+    eltern = e.origin;
     tokenZeit = Date.now();
     warten.splice(0).forEach(function (f) { f(); });
   });
@@ -51,7 +52,8 @@
       return h;
     });
   }
-  g.Lena01Zugang = { kopf: kopf, ids: ids };
+  // eltern() = Adresse der Web-App, sobald sie geantwortet hat.
+  g.Lena01Zugang = { kopf: kopf, ids: ids, eltern: function () { return eltern; } };
 
   // ── Worksheet ───────────────────────────────────────────────────────────
   var rev = 0, geladen = false, laeuft = false, nochmal = null, timer = 0;
@@ -68,6 +70,7 @@
   }
   var S = g.Lena01Speicher = {
     demo: demo,
+    ruf: ruf,
     melden: function () {},
     laden: function () {
       var k = ids();

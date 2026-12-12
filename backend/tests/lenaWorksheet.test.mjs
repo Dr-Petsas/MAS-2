@@ -4,12 +4,19 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import vm from "node:vm";
 import { readFileSync } from "node:fs";
-import { worksheetBereinigen, worksheetLaden, worksheetSpeichern } from "../src/lena/worksheetStore.js";
+import { worksheetBereinigen, worksheetLaden, worksheetSpeichern, worksheetTermine } from "../src/lena/worksheetStore.js";
 
 function falscheDb(docs) {
   const ref = (pfad) => ({
     pfad,
-    collection: (n) => ({ doc: (id) => ref(`${pfad}/${n}/${id}`) }),
+    collection: (n) => ({
+      doc: (id) => ref(`${pfad}/${n}/${id}`),
+      where: (feld, _op, wert) => ({
+        get: async () => Object.entries(docs)
+          .filter(([p, d]) => p.startsWith(`${pfad}/${n}/`) && feld.split(".").reduce((o, t) => o?.[t], d) === wert)
+          .map(([p, d]) => ({ id: p.split("/").pop(), data: () => d })),
+      }),
+    }),
     get: async () => ({ exists: pfad in docs, data: () => docs[pfad] }),
   });
   return {
@@ -44,11 +51,31 @@ test("veraltete Fassung ueberschreibt nichts; abgewaehlter Posten ist weg", asyn
 });
 test("unbekannter Termin und unsaubere Eingaben", async () => {
   assert.equal((await worksheetLaden(falscheDb({}), k("x"))).error, "appointment_not_found");
-  const s = worksheetBereinigen({ posten: { "a/b": { title: "x", sec: 1 }, ok: { title: "T", sec: 9 } }, termine: { t: "morgen" }, fertig: { 1: "2026-12-11", 7: "2026-12-11" }, fremd: 1 });
+  const s = worksheetBereinigen({ posten: { "a/b": { title: "x", sec: 1 }, ok: { title: "T", sec: 9 } }, termine: { t: "morgen / übermorgen" }, fertig: { 1: "2026-12-11", 7: "2026-12-11" }, fremd: 1 });
   assert.deepEqual(s.posten, {});
   assert.deepEqual(s.termine, {});
+  assert.deepEqual(worksheetBereinigen({ termine: { "1-kons-3": "AbC123xyz", "1-chir-1": "2026-12-18" } }).termine, { "1-kons-3": "AbC123xyz" });
   assert.deepEqual(s.fertig, { 1: "2026-12-11" });
   assert.ok(!("fremd" in s));
+});
+
+test("Kalendertermine: nur dieser Patient, ohne abgesagte, geloeschte und alte", async () => {
+  const jetzt = Date.parse("2026-12-12T08:00:00Z");
+  const t = (start, mehr = {}) => ({ patient: { id: "p1" }, start: { toDate: () => new Date(start) }, visitMotive: { name: "Füllung" }, calendar: { name: "Dr. A" }, ...mehr });
+  const db = falscheDb({
+    ...termin("heute1", t("2026-12-12T09:00:00Z")),
+    ...termin("spaet1", t("2027-01-08T09:00:00Z")),
+    ...termin("behan1", t("2026-11-01T09:00:00Z", { patientStatus: 2 })),
+    ...termin("verpa1", t("2026-11-02T09:00:00Z", { patientStatus: 4 })),
+    ...termin("abges1", t("2026-12-20T09:00:00Z", { patientStatus: 5 })),
+    ...termin("geloe1", t("2026-12-20T09:00:00Z", { isDeleted: true })),
+    ...termin("altes1", t("2024-01-01T09:00:00Z")),
+    ...termin("fremd1", t("2026-12-20T09:00:00Z", { patient: { id: "p2" } })),
+  });
+  const r = await worksheetTermine(db, k("heute1"), jetzt);
+  assert.deepEqual(r.termine.map((x) => [x.id, x.zustand, x.dieser]),
+    [["behan1", "behandelt", false], ["verpa1", "verpasst", false], ["heute1", "geplant", true], ["spaet1", "geplant", false]]);
+  assert.equal(r.termine[3].arzt, "Dr. A");
 });
 
 // ── Bedarf ────────────────────────────────────────────────────────────────

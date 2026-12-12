@@ -22,7 +22,7 @@ import express from "express";
 import admin from "./../firebase.js";
 import { AUTH_ENFORCED } from "../auth.js";
 import { parseBefund01Diktat } from "../lena/befund01Diktat.js";
-import { worksheetLaden, worksheetSpeichern } from "../lena/worksheetStore.js";
+import { worksheetLaden, worksheetSpeichern, worksheetTermine } from "../lena/worksheetStore.js";
 import {
   structureTreatment,
   billTreatment,
@@ -1379,13 +1379,13 @@ router.post("/treatment/befund01-parse", async (req, res) => {
   }
 });
 
-// POST /treatment/lena-worksheet/laden | /speichern (Michael 11.12.2026) —
-// Lenas Worksheet am Patienten des Termins (lena/worksheetStore.js).
+// POST /treatment/lena-worksheet/laden | /speichern | /termine (Michael 11.12.2026) —
+// Lenas Worksheet am Patienten des Termins (lena/worksheetStore.js), dazu seine Kalendertermine.
 // Speichern mit veralteter Fassung -> 409 samt aktuellem Stand.
 router.post("/treatment/lena-worksheet/:was", async (req, res) => {
   try {
     const was = req.params.was;
-    if (was !== "laden" && was !== "speichern") return res.status(404).json({ ok: false, error: "not_found" });
+    if (!["laden", "speichern", "termine"].includes(was)) return res.status(404).json({ ok: false, error: "not_found" });
     const k = readIds(req);
     if (!k) return res.status(400).json({ ok: false, error: "bad_ids" });
     const actor = await lenaActor(req, k.clientId);
@@ -1393,6 +1393,7 @@ router.post("/treatment/lena-worksheet/:was", async (req, res) => {
     const db = admin.firestore();
     const r = was === "laden"
       ? await worksheetLaden(db, k)
+      : was === "termine" ? await worksheetTermine(db, k)
       : await worksheetSpeichern(db, k, { rev: req.body?.rev, stand: req.body?.stand, updatedBy: actor.updatedBy });
     res.set("Cache-Control", "no-store");
     res.status(r.ok ? 200 : r.error === "veraltet" ? 409 : 404).json(r);

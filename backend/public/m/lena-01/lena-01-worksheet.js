@@ -5,7 +5,7 @@
  *   oben eine Zeile: Allgemein, Stufen 1 bis 4 mit ihren 01-Reitern unter
  *   einer farbigen Klammer, am Ende gruen das Ziel (Recall);
  *   Ansicht „Befund“: echte 01-Grafik, rechts Lenas Vorschlaege je Stufe;
- *   Ansicht „Worksheet“: Termine, Dokumente, Uebergabe an die naechste Stufe;
+ *   Ansicht „Worksheet“: Termine aus dem Kalender, Dokumente, Uebergabe an die naechste Stufe;
  *   Ansicht „Patient“: derselbe Plan in Patientensprache, ohne Kosten.
  * Ins Worksheet kommt nur, was der Arzt anklickt. Gespeichert wird am
  * Patienten (lena-01-ws-store.js). ?demo=1 = Beispielpatient, ohne Speichern.
@@ -28,6 +28,7 @@
     Par: "Par", KFO: "KFO", IMP: "IMP", ZE: "ZE", KB: "KB", SLM: "SLM" };
   var Speicher = g.Lena01Speicher;
   var Weg = g.Lena01Weg;
+  var Kal = g.Lena01Kalender;
 
   // ui = nur Anzeige (dieses Fenster); stand = der Plan des Patienten.
   var ui = { cur: "all", view: "befund", mode: "hoeren" };
@@ -171,6 +172,11 @@
     } else if (act === "raus") {
       delete stand.posten[v];
       sichern(); paint();
+    } else if (act === "termin") {
+      Kal.waehlen(auftrag(v));
+    } else if (act === "loesen") {
+      delete stand.termine[v];
+      sichern(); paint();
     } else if (act === "sb") {
       Lena01.setMund(v, !Lena01.mundMarks()[v]);
       tick();
@@ -180,10 +186,10 @@
     var b = e.target.closest("[data-wsc]");
     if (!b) return;
     var act = b.getAttribute("data-wsc"), v = b.getAttribute("data-v");
-    var ziel = { termin: stand.termine, dok: stand.dokumente, ueb: stand.uebergabe }[act];
+    var ziel = { dok: stand.dokumente, ueb: stand.uebergabe }[act];
     if (act === "erledigt") { if (stand.posten[v]) stand.posten[v].erledigt = b.checked ? heute() : ""; }
     else {
-      var wert = act === "termin" ? b.value : (b.checked ? heute() : "");
+      var wert = b.checked ? heute() : "";
       if (wert) ziel[v] = wert; else delete ziel[v];
     }
     sichern();
@@ -345,11 +351,60 @@
   function box(titel, inhalt) { return '<section class="ws-box"><h3>' + titel + "</h3>" + inhalt + "</section>"; }
   function stufenTitel(s) { return '<div class="ws-g" style="--c:' + s.color + '">' + s.n + " · " + esc(s.name) + "</div>"; }
 
+  // Kalendertermin zu einer Karte: {t, weg}. weg = war verknuepft, steht aber
+  // nicht mehr im Kalender (abgesagt). Solange die Liste fehlt, nichts behaupten.
+  function kalTermin(key) {
+    var id = stand.termine[key];
+    if (!id) return { t: null, weg: false };
+    var t = Kal.finde(id);
+    return { t: t, weg: !t && Kal.geladen && !Kal.fehler };
+  }
+  function offeneTermine(sec) {
+    return Weg.termine(postenVon(sec)).filter(function (x) {
+      var k = kalTermin(x.key);
+      return x.posten.some(offen) && (!stand.termine[x.key] || k.weg || (k.t && k.t.zustand === "verpasst"));
+    });
+  }
+  /** Alles, was der Dialog „Termin waehlen“ zu einer Karte braucht. */
+  function auftrag(key) {
+    var alle = Weg.termine(posten()), i = alle.map(function (x) { return x.key; }).indexOf(key), x = alle[i];
+    // Vorschlag ab dem Tag nach dem letzten Termin davor: die Reihenfolge bleibt.
+    var ab = heute();
+    alle.slice(0, i).forEach(function (y) {
+      var t = kalTermin(y.key).t;
+      if (t && Kal.iso(t.start) >= ab) ab = Kal.iso(Date.parse(t.start) + 86400000);
+    });
+    var freie = function () {
+      var belegt = Object.keys(stand.termine).map(function (k) { return stand.termine[k]; });
+      return Kal.liste.filter(function (t) { return !t.dieser && t.zustand === "geplant" && Date.parse(t.start) > Date.now() && belegt.indexOf(t.id) < 0; });
+    };
+    return { termin: x, ab: ab, frei: freie(), freie: freie,
+      zuordnen: function (t) { stand.termine[key] = t.id; sichern(); paint(); },
+      naechster: function () {
+        var n = offeneTermine(x.sec).filter(function (y) { return y.key !== key; })[0];
+        return n ? auftrag(n.key) : null;
+      } };
+  }
+
+  function terminStatus(x, alle) {
+    var k = kalTermin(x.key), t = k.t;
+    if (alle) return ["ok", "erledigt", t];
+    if (!stand.termine[x.key]) return ["", "Termin offen", null];
+    if (k.weg) return ["weg", "Termin abgesagt", null];
+    if (!t) return ["", Kal.fehler ? "Kalender nicht erreichbar" : "Kalender lädt …", null];
+    if (t.zustand === "verpasst") return ["weg", "nicht erschienen", t];
+    return ["da", t.zustand === "behandelt" ? "war da" : "Termin steht", t];
+  }
   function terminKarte(x) {
-    var alle = !x.posten.some(offen), d = stand.termine[x.key] || "";
+    var alle = !x.posten.some(offen), st = terminStatus(x, alle), t = st[2];
+    var knopf = function (act, text, klasse) {
+      return '<button type="button" class="' + klasse + '" data-ws="' + act + '" data-v="' + esc(x.key) + '" aria-label="' + esc(text + ": " + x.title) + '">' + text + "</button>";
+    };
     return '<section class="ws-termin' + (alle ? " fertig" : "") + '" style="--c:' + sectionByN(x.sec).color + '"><header><b>' + esc(x.title) +
-      '</b><span class="ws-z ' + (alle ? "ok" : d ? "da" : "") + '">' + (alle ? "erledigt" : d ? "Termin " + tag(d) : "Termin offen") +
-      '</span><label>Datum <input type="date" data-wsc="termin" data-v="' + esc(x.key) + '" value="' + d + '"></label></header>' +
+      '</b><span class="ws-z ' + st[0] + '">' + st[1] + '</span><span class="ws-kal">' +
+      (t ? "<span><b>" + Kal.tag(t.start) + ", " + Kal.uhr(t.start) + " Uhr</b><small>" + esc([t.motiv, t.arzt].filter(Boolean).join(" · ")) + "</small></span>" : "") +
+      (alle ? "" : !stand.termine[x.key] || st[0] === "weg" ? knopf("termin", "Termin wählen", "ws-mini") : t && t.zustand === "geplant" ? knopf("loesen", "Lösen", "ws-leise") : "") +
+      "</span></header>" +
       x.posten.map(function (p) {
         return '<div class="ws-zeile">' + haken("erledigt", p.id, p.erledigt, p.title, p.erledigt ? "erledigt am " + tag(p.erledigt) : p.hint) +
           (offen(p) ? '<button type="button" class="ws-x" data-ws="raus" data-v="' + esc(p.id) + '" aria-label="' + esc(p.title) +
@@ -429,10 +484,10 @@
     var stufen = SECTIONS.filter(function (s) { return postenVon(s.n).length; }).map(function (s) {
       var eig = postenVon(s.n), ok = !eig.some(offen);
       var schritte = s.n !== jetzt ? "" : "<ul>" + Weg.termine(eig).map(function (t) {
-        var tOk = !t.posten.some(offen), d = stand.termine[t.key];
+        var tOk = !t.posten.some(offen), d = kalTermin(t.key).t;
         return Weg.patient(t).map(function (x) {
           return '<li class="' + (tOk ? "ok" : "") + '"><b>' + esc(x.title) + (x.zaehne > 1 ? " an " + x.zaehne + " Zähnen" : "") + "</b><span>" + esc(x.text) +
-            "</span><em>" + (tOk ? "Erledigt" : d ? "Ihr Termin: " + tag(d) : "Termin folgt") + "</em></li>";
+            "</span><em>" + (tOk ? "Erledigt" : d && d.zustand !== "verpasst" ? "Ihr Termin: " + Kal.tag(d.start) + ", " + Kal.uhr(d.start) + " Uhr" : "Termin folgt") + "</em></li>";
         }).join("");
       }).join("") + "</ul>";
       return '<div class="ph-st' + (ok ? " ok" : s.n === jetzt ? " jetzt" : "") + '" style="--c:' + s.color + '"><b>' + esc(s.name) + "</b><small>" +
@@ -474,6 +529,7 @@
   // ── Demo: erfundener Beispielpatient, wird nie gespeichert ─────────────
   var gesund = "{}";
   function demoLaden(mitPlan) {
+    Kal.liste = [];
     einspielen({ befundAm: heute() });
     Lena01.applyBefund01([
       { zaehne: [36], befund: "karies", flaechen: ["mesial", "okklusal"] },
@@ -491,11 +547,22 @@
       proposals().forEach(function (p) { if (wahl.indexOf(p.id) >= 0) uebernehmen(p); });
       var d = new Date();
       d.setDate(d.getDate() + 7);
-      stand.posten.pzr.erledigt = heute();
-      stand.dokumente.pzr = heute();
-      stand.fertig[1] = heute();
-      stand.termine["1-prophylaxe"] = heute();
-      stand.termine["1-kons-3"] = iso(d);
+      while (d.getDay() === 0 || d.getDay() === 6) d.setDate(d.getDate() + 1);
+      d.setHours(9, 30, 0, 0);
+      var war = new Date();
+      do { war.setDate(war.getDate() - 1); } while (war.getDay() === 0 || war.getDay() === 6);
+      war.setHours(10, 0, 0, 0);
+      stand.befundAm = iso(war);
+      stand.posten.pzr.erledigt = iso(war);
+      stand.dokumente.pzr = iso(war);
+      stand.fertig[1] = iso(war);
+      Kal.liste = [
+        Kal.demoTermin(war, "Prophylaxe", "Prophylaxe (Beispiel)", 60),
+        Kal.demoTermin(d, "Füllung", "Praxis (Beispiel)", 45),
+      ];
+      Kal.liste[0].zustand = "behandelt";
+      stand.termine["1-prophylaxe"] = Kal.liste[0].id;
+      stand.termine["1-kons-3"] = Kal.liste[1].id;
     }
     lastZ = JSON.stringify(raw());
     ui.view = mitPlan ? "weg" : "befund";
@@ -519,6 +586,10 @@
   };
   Speicher.veraltet = function (s) { einspielen(s); paint(); };
 
+  function nachzeichnen() {
+    if (ui.view !== "befund" && !weg.contains(document.activeElement)) paint();
+  }
+
   function boot() {
     // perio.js laedt die Grafik asynchron; erst danach gibt es Zaehne.
     if (!g.Lena01 || !Lena01.setTabFilter || !Lena01.selectTooth(Lena01.getSelected() || 11)) { setTimeout(boot, 120); return; }
@@ -533,6 +604,17 @@
         select(posten().length ? laufend() : "all");
       }
       setInterval(tick, 1000);
+      Kal.start().then(nachzeichnen);
+      if (Speicher.demo) return;
+      // Im Kalender verschoben oder abgesagt: nachziehen, wenn jemand hinsieht.
+      var zuletzt = Date.now();
+      var holen = function () {
+        if (document.hidden || Date.now() - zuletzt < 15000) return;
+        zuletzt = Date.now();
+        Kal.laden().then(nachzeichnen);
+      };
+      g.addEventListener("focus", holen);
+      setInterval(function () { if (Date.now() - zuletzt >= 120000) holen(); }, 30000);
     });
   }
   if (document.readyState === "loading") g.addEventListener("DOMContentLoaded", boot);

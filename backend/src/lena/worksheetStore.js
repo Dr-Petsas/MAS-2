@@ -12,6 +12,8 @@ const DATUM = /^\d{4}-\d{2}-\d{2}$/;
 const SCHLUESSEL = /^[A-Za-z0-9_-]{1,80}$/;
 
 const text = (v, n) => String(v ?? "").replace(/\s+/g, " ").trim().slice(0, n);
+// Termine sind Verweise auf echte Kalendertermine (12.12.2026), nie ein von Hand getipptes Datum.
+const terminId = (v) => (/^[A-Za-z0-9_-]{6,80}$/.test(String(v || "")) && !datum(v) ? String(v) : "");
 const datum = (v) => (DATUM.test(String(v || "")) ? String(v) : "");
 const zeit = (v) => {
   const t = Date.parse(String(v || ""));
@@ -38,7 +40,7 @@ export function worksheetBereinigen(roh) {
     };
   }
   const termine = {};
-  for (const [k, v] of eintraege(r.termine, MAX_POSTEN)) if (datum(v)) termine[k] = datum(v);
+  for (const [k, v] of eintraege(r.termine, MAX_POSTEN)) if (terminId(v)) termine[k] = terminId(v);
   const dokumente = {};
   for (const [k, v] of eintraege(r.dokumente, 60)) if (datum(v)) dokumente[k] = datum(v);
   const uebergabe = {};
@@ -67,6 +69,8 @@ export function worksheetAntwort(d) {
   };
 }
 
+const patientVon = (a) => String(a?.patient?.id || a?.patientId || "").trim();
+
 /** Blatt-Kennung: Patient des Termins, sonst der Termin selbst. null = Termin fehlt. */
 async function blatt(db, k) {
   const snap = await db.collection("clients").doc(k.clientId)
@@ -74,9 +78,46 @@ async function blatt(db, k) {
     .collection("appointments").doc(k.appointmentId).get();
   if (!snap.exists) return null;
   const a = snap.data() || {};
-  const pid = String(a.patientId || a.patient?.id || "").trim();
+  const pid = patientVon(a);
   const id = /^[A-Za-z0-9_.-]{1,120}$/.test(pid) && !/^\.+$/.test(pid) ? pid : `termin_${k.appointmentId}`;
   return { id, ref: db.collection("clients").doc(k.clientId).collection("lenaWorksheets").doc(id) };
+}
+
+const alsZeit = (v) => {
+  const d = v?.toDate ? v.toDate() : v instanceof Date ? v : new Date(v || NaN);
+  return Number.isFinite(d.getTime()) ? d.toISOString() : "";
+};
+const geloescht = (a) => a.isDeleted === true || !!a.deletedAt || a.status === "declined" || Number(a.patientStatus) === 5;
+
+/**
+ * Echte Termine des Patienten an diesem Standort, aelteste zuerst: das letzte
+ * Jahr und alles Kuenftige. Abgesagte fehlen, daran erkennt das Worksheet eine
+ * Absage. Nur lesen.
+ */
+export async function worksheetTermine(db, k, jetzt = Date.now()) {
+  const alle = db.collection("clients").doc(k.clientId)
+    .collection("locations").doc(k.locationId).collection("appointments");
+  const snap = await alle.doc(k.appointmentId).get();
+  if (!snap.exists) return { ok: false, error: "appointment_not_found" };
+  const pid = patientVon(snap.data());
+  if (!pid) return { ok: true, termine: [] };
+  const q = await alle.where("patient.id", "==", pid).get();
+  const termine = [];
+  q.forEach((d) => {
+    const a = d.data() || {};
+    const start = alsZeit(a.start);
+    if (!start || geloescht(a) || (a.calendarItemType && a.calendarItemType !== "appointment")) return;
+    if (Date.parse(start) < jetzt - 365 * 86400000) return;
+    const ps = Number(a.patientStatus) || 0;
+    termine.push({
+      id: d.id, start, ende: alsZeit(a.end),
+      motiv: text(a.visitMotive?.name, 120), arzt: text(a.calendar?.name, 120),
+      zustand: ps === 4 ? "verpasst" : ps === 2 ? "behandelt" : "geplant",
+      dieser: d.id === k.appointmentId,
+    });
+  });
+  termine.sort((x, y) => x.start.localeCompare(y.start));
+  return { ok: true, termine };
 }
 
 export async function worksheetLaden(db, k) {
